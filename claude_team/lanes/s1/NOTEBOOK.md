@@ -13,36 +13,39 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: P1.4g (Hopf route): the finite set PC₄ ∧ C ∧ C11-Q60 and the premise that picks the per-sheet five.
-  (i) Read farm job `s1-pc4-c11-groebner`: the norm of the characteristic polynomial of t = c/d on PC₄ + {a − b, s} + ta − 1.
-  Decide which roots carry real (C) points, i.e. whether any PC₄ lift with C + C11-Q60 has c ≠ d/6. (ii) Test whether "the lift is
-  induced by a Hopf-compatible A5-map 2I → faces with identity base map" (= g ∈ ⟨z⟩⟨w⟩) is a reading of MAP_SPEC R2/C6.
-- Last completed step: P1.4f, in `claude_team/results/2026-12-07_s1_hopf_fibre_star_c3/` (check `s1.hopf_fibre_star_c3`, sandbox
-  exit 0, 18 checks, 94.2 s, re-executing P1.4e in full). CLASSIFICATION + OBSTRUCTION + LEMMA. (1) φ_g: q ↦ fof(qg) keeps every
-  Hopf fibre on its own vertex star iff g ∈ ⟨z⟩⟨w⟩ (5 = exactly the per-sheet T_a). It sends fibres to some star iff
-  g ∈ N(⟨z⟩)⟨w⟩ (10; the extra 5 have the antipodal base map). The other 10 go to non-star bands. The 4 ℤ5-orbits are the 4
-  ⟨z⟩-orbits of faces. (2) C3 read as T σ(t) = R_{z^{kt}}T for an A5-commuting ℤ10 on H8 (k ≢ 0, 5) confines T to ≤ 2 charged
-  sheets. All 20 occupy all 4, and on every 2-sheet subspace PC₄ has only T = 0, so C3 ∧ PC₄ ⟹ T = 0. (3) The Gram on general
-  lifts is aP3 + bP5 + sS (no X part), so C11-Q60 ⟺ a = b = d/c, s = 0. (4) Sandbox only: PC₄ + {a − b, s} (complexified) is
-  zero-dimensional with 130 standard monomials, so PC₄ ∧ C ∧ C11-Q60 is finite.
-- Open uncertainty: (y) NEW: the real points of the finite set in (4) other than the 20, and their c (farm). Sandbox preview
-  (scratch run, 803 s, NOT certified; the farm job is the record): on the 130-dim quotient of PC₄ + {a − b, s}, the norm to ℚ of
-  the char. poly of a = d/c is x⁸⁰ · (x − 6)²⁴⁰ · (10x + 9)⁸⁰ · (10x³ − 636x² + 7002x − 17901)⁴⁰. So a ∈ {0 (20 pts), 6 (60, incl.
-  the 20 pullbacks), −9/10 (20; impossible for a real C point, since a Gram coefficient is ≥ 0), roots ≈ 3.7727, 9.4116, 50.4158
-  (30)}. The decisive test: do any of the 30 cubic-root points (or 40 extra a = 6 points, if they exist) satisfy C exactly? (z) NEW: is the
-  identity-base-map property native (R2/C6)? (aa) NEW: C3 as recorded is incompatible with PC (linear ℤ10 readings). Antilinear or
-  nonlinear C3 readings are not covered. Lead/Con decision. Carried: (t) PC is a premise. (u) PC vs the J-reading (now subsumed:
-  the J-reading is one of the ℤ10 readings killed by item 2). (o), (p), (a), (m), (n), (l) and v61 route (d)–(k) as before.
-- Pending jobs: `s1-pc4-c11-groebner` (queued 2026-12-07 03:23; exit 0 = zero-dimensional and the c/d polynomial printed,
-  exit 3 = positive-dimensional). Read `compute/s1-pc4-c11-groebner/` first next session. `s1-pc4-groebner-dim` finished: exit 0,
-  dim PC₄ = 2, {λ₄, μ₄} a maximal independent set.
-- Next: read the farm result and factor the t-polynomial over ℚ(ζ₁₀). For each root, find the points by a lex basis or by
-  eliminating to (t, λ₄, μ₄), and test C exactly. Then (ii).
+- Current target: P1.4h (Hopf route). Finish the classification of PC₄ ∧ C ∧ C11-Q60, then find the premise that supplies PC on
+  the ±2 channels. (i) Read farm job `s1-pc4-c11-groebner`: its count with multiplicity for a ≠ 0, and the char poly of
+  t = c/d. (ii) Certify the 40 non-C complex solutions (8 ℤ5-orbits: 4 at a = 6, 4 at a = −9/10) by Krawczyk in ℝ¹⁶, with
+  box ∩ σ(box) = ∅. If the farm count is 110, the C points are exactly the 14 orbits of P1.4g (CLASSIFICATION).
+- Last completed step: P1.4g, in `claude_team/results/2026-12-07_s1_hopf_pc4_c_real_points/` (check `s1.hopf_pc4_c_real_points`,
+  sandbox exit 0, 12 checks, 0.8 s; `--anchor` re-executes P1.4f + P1.4e and checks the embedded system exactly).
+  OBSTRUCTION + LEMMA. 14 Krawczyk-certified (arb, 256 bits) simple C-real ℤ5-orbits, at least 70 lifts, of PC₄ ∧ C11-Q60,
+  with d/c = a ∈ {6 (8 orbits: 4 are the 20 pullbacks, 4 are 20 non-pullbacks), 3.772674497466… (2), 9.411559337921… (2),
+  50.415766164613… (2)}, all a > 0. So PC₄ ∧ C ∧ C11-Q60 does NOT fix c, and does not pick the pullbacks even at c = d/6.
+  c = d/6 needs PC on ±2 (PC_all, P1.4e). Exact: σ maps PC4_i to PC4_{i+3} and fixes a, b, s; the fibre ℤ5 commutes with
+  σ; s = −(4/√5)(λ₋₂μ₂ + λ₂μ₋₂ − λ₋₄μ₄ − λ₄μ₋₄).
+- Open uncertainty: (y) narrowed to completeness: the farm count plus the non-C certification above. Sandbox census (not
+  certified): the real C slice gave exactly these 14 orbits in 125,797 starts. (bb) NEW: which recorded constraint supplies
+  PC on ±2? Channel 2 is fed by 4 × (−2) and the umklapp (−4) × (−4). (cc) NEW: an apparent extra involution (P3, B1, D2 have
+  λ real and μ imaginary; N1 and N4 have equal moduli). Not checked. CORRECTION to my own scratch reasoning: the fibre ℤ5
+  commutes with σ, so a C point's whole orbit is C, and a σ-stable orbit need not contain a C point. Don't use the
+  "σ-stable orbit ⟹ C point" shortcut. Carried: (z) is the identity-base-map property native (R2/C6)? (aa) antilinear or
+  nonlinear C3 readings. (t) PC is a premise. (o), (p), (a), (m), (n), (l) and v61 route (d)–(k) as before.
+- Pending jobs: `s1-pc4-c11-groebner` (queued 2026-12-07 03:23; still running at 04:27; exit 0 = zero-dimensional, with the
+  count and the t polynomial printed; exit 3 = positive-dimensional). Read `compute/s1-pc4-c11-groebner/` first next session.
+- Next: read the farm result. Then write the ℝ¹⁶ Krawczyk for the 8 non-C orbits. For start points, use complex Newton on
+  the 8 complexified equations (PC4_0..5, a − b, s), as in this session's scratch census, and embed them the same way as
+  START in `s1.hopf_pc4_c_real_points`. Then take up (bb).
 - REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
   closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
   scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
 
 ## Ideas
+- From P1.4g, for the Lead or explorer: on the general lifts, PC on the ±4 channels (with C and C11-Q60) leaves at least four 2I
+  metrics, c/d ∈ {1/6, 0.265…, 0.106…, 0.0198…}. The selection of c = d/6 and of the pullbacks is done by the charge-2 product
+  rule (channel 2 is fed by 4 × (−2) and the umklapp (−4) × (−4)). P1.4d's "PC fixes the 2I metric" holds on the per-sheet lifts
+  and for PC_all, not for PC₄ on general lifts. Any native reading of PC (R2/C6 as a C(faces)-module map) must therefore deliver the ±2
+  channels too. Check that a module-map reading does (it should, since module maps act on all charges at once).
 - From P1.4e, for the Lead or explorer: PC_all reads "T is an algebra map modulo the 4-isotypic projection", and its known
   solutions are exactly the pullbacks along the 20 A5-maps 2I → faces, q ↦ fof(qg). That suggests a geometric premise:
   "the lift is induced by a map of A5-spaces 2I → faces". It would make PC a consequence, not a premise, and leave only the
@@ -108,6 +111,31 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-07 04:28 UTC — s1 — P1.4g — OBSTRUCTION + LEMMA — PC₄ ∧ C ∧ C11-Q60 does not fix the 2I metric: 14 Krawczyk-certified C-real orbits with d/c ∈ {6, 3.7727…, 9.4116…, 50.4158…}; at d/c = 6, 4 of the 8 orbits are not pullbacks
+- Task: P1.4g from RESUME HERE. The farm job `s1-pc4-c11-groebner` was still running, so I attacked the decisive test directly,
+  reading it as: which points of the finite set PC₄ ∧ {a − b, s} are C-real (λ₋ₙ = conj λ_n, μ₋ₙ = conj μ_n), and what c/d
+  do they carry? Method: exact σ and ℤ5 identities, then rigorous interval Newton (Krawczyk), not the norm polynomial.
+- Statement: (1) Exact over ℚ(ζ₁₀): σ maps PC4_i to PC4_{i+3} and fixes a, b, s. So on C the real system
+  G = (Re, Im PC4_0..2, a − b, s) in ℝ⁸ is equivalent to all 8 equations. The fibre ℤ5 acts freely and commutes with σ.
+  s = −(4/√5)(λ₋₂μ₂ + λ₂μ₋₂ − λ₋₄μ₄ − λ₄μ₋₄). (2) Krawczyk (arb, 256 bits, radius 10⁻⁴⁰): 14 boxes, each with exactly one
+  simple zero of G, in 14 distinct ℤ5-orbits (charge-0 invariants), so at least 70 C-real lifts with PC₄ and C11-Q60.
+  (3) a = d/c is 6 on 8 orbits, 3.772674497466… on 2, 9.411559337921… on 2 and 50.415766164613… on 2, all > 0. The a ≠ 6
+  values are certified ≠ 6. (4) At a = 6, 4 orbits contain the exact pullbacks (box containment) and 4 orbits are separated
+  from them. By P1.4e's completeness, those 20 lifts and the 50 lifts with a ≠ 6 violate PC on ±2. OBSTRUCTION: PC₄ ∧ C ∧
+  C11-Q60 leaves c/d ∈ {1/6, 0.26506…, 0.10625…, 0.019835…} at least. c = d/6 needs PC_all.
+- Evidence: check `s1.hopf_pc4_c_real_points`. Executed in the sandbox (exit 0, 12 checks, 0.8 s), with `--anchor` (exit 0,
+  13 checks; Part 0 re-executes P1.4f, 18 checks, and P1.4e, and compares the 9 embedded polynomials exactly mod Φ₁₀), and
+  via `team_ci.py run --only` (pass, 1.13 s). Team CI: see the follow-up line. Scratch sandbox censuses, not certified and not
+  in the check: 125,797 real-slice Newton starts gave exactly 14 C orbits. 137,910 complex starts gave 106 non-zero
+  solutions (13 of the C orbits, 20 non-C at a = 6, 20 at a = −9/10, 1 spurious). That tallies with P1.4f's preview
+  multiplicities (130 = 20 + 60 + 20 + 30).
+- Dead ends: "PC₄ with C and C11-Q60 forces c = d/6" is false (certified). "The 20 pullbacks are the only C points at
+  a = 6" is false. A wrong shortcut, caught before use: "a σ-stable ℤ5-orbit contains a C point". It fails because ℤ5
+  commutes with σ, so C orbits are pointwise C. The orbit-separation check by moduli |λ_n|², |μ_n|² alone fails: N1 and N4
+  share them. Use the complex charge-0 invariants. The dump script's cwd wrote a pickle into the P1.4f folder; it was moved
+  to the scratchpad and never committed. No shared-Queue item taken.
+- Next: read `s1-pc4-c11-groebner`; certify the 8 non-C orbits in ℝ¹⁶ (completeness ⟸ farm count 110); then (bb).
 
 ### 2026-12-07 03:30 UTC — s1 — P1.4f — CLASSIFICATION + OBSTRUCTION — of the 20 PC pullbacks exactly the per-sheet five keep every Hopf fibre on its own vertex star; every linear ℤ10 reading of C3 confines a lift to ≤ 2 sheets, where PC₄ has only T = 0; C + C11-Q60 cut PC₄ to finitely many points
 - Task: P1.4f from RESUME HERE, after reading farm job `s1-pc4-groebner-dim` (exit 0: dim PC₄ = 2, {λ₄, μ₄} independent).
