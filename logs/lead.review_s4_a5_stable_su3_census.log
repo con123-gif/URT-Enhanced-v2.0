@@ -1,0 +1,57 @@
+ok   A5 rebuilt: 60 exact rotations
+ok   orthogonal, det 1 (R R^T = I for all)
+ok   class sizes 1,15,20,12,12
+ok   character of 3 equals the trace of the rebuilt rotations
+ok   12 vertices
+ok   30 edges
+ok   20 faces
+ok   rotations permute the vertices and faces
+ok   vertex 12 = 1+3+3'+5
+ok   face 20 = 1+3+3'+2*4+5
+ok   rank C = 12, so hidden 8 = (im C)^perp has dim 8 and character chi20 - chi12
+ok   hidden 8 = 2*4, equal to the whole 4-isotypic part of face 20
+ok   End(4) = 1+3+3'+4+5
+ok   6 antipodal pairs, 64 codes, the 60 rotations permute the codes
+ok   codes 64 = 4*(1+3+3'+4+5) (rebuilt here; character (64,0,4,4,4))
+ok   adjoint 8 restricts along sigma=3 to 3+5
+ok   V(1,0) along sigma=3 is the irrep 3
+ok   V(2,2) = 27 -> 1+3'+2*4+3*5 (scout's independent table)
+ok   Weyl dimension formula (p+1)(q+1)(p+q+2)/2 for p+q<=7
+  vertex12  sigma=1 : 0 data 
+  vertex12  sigma=3 : 1 data [({'V(1,1)': '1'}, "1+3'", 0)]
+  vertex12  sigma=3': 1 data [({'V(1,1)': '1'}, '1+3', 0)]
+  face20    sigma=1 : 0 data 
+  face20    sigma=3 : 1 data [({'V(1,1)': '1'}, "1+3'+2*4", 0)]
+  face20    sigma=3': 1 data [({'V(1,1)': '1'}, '1+3+2*4', 0)]
+  End4      sigma=1 : 0 data 
+  End4      sigma=3 : 1 data [({'V(1,1)': '1'}, "1+3'+4", 0)]
+  End4      sigma=3': 1 data [({'V(1,1)': '1'}, '1+3+4', 0)]
+  hidden8   sigma=1 : 0 data 
+  hidden8   sigma=3 : 0 data 
+  hidden8   sigma=3': 0 data 
+  codes64   sigma=1 : 0 data 
+  codes64   sigma=3 : 194 data 
+  codes64   sigma=3': 194 data 
+ok   vertex12: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3' / 1+3, orbit dim 0
+ok   face20: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3'+2*4 / 1+3+2*4, orbit dim 0
+ok   End4: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3'+4 / 1+3+4, orbit dim 0
+ok   hidden 8: no A5-stable su(3) for any sigma
+ok   codes 64: sigma=1 none; 194 + 194 = 388 data
+  codes64 orbit-dimension histogram: {2: 2, 4: 2, 6: 4, 8: 6, 9: 10, 10: 4, 11: 4, 12: 4, 13: 8, 14: 26, 15: 14, 16: 10, 17: 8, 18: 12, 19: 44, 20: 36, 21: 56, 22: 30, 23: 22, 24: 22, 25: 38, 26: 22, 27: 2, 28: 2}
+ok   codes 64: orbit-dimension histogram equals the author's printed one
+ok   codes 64: su(3) irreps used are exactly V(1,0),V(1,1),V(2,0),V(2,1),V(2,2),V(3,0),V(3,1),V(4,0),V(5,0)
+ok   codes 64: 'adjoint once + trivial' has d = 6
+ok   vertex 12: second moment isotropic; t independent of S; t = (5 - sqrt5)/8
+ok   face 20 (centroids c_f = sum of the 3 vertices): t = 35/24 - 5 sqrt5/8
+ok   dim so(12)^A5 = 0, so(20)^A5 = 1, so(64)^A5 = 30 (character count)
+ok   so(20)^A5 has dim 1 by exact nullspace (python-flint)
+ok   nullspace basis has exactly one vector
+ok   the invariant line kills im C (vertex part), so it lives on the hidden 8
+ok   W^2 = lambda * Ph with lambda < 0: the invariant line is a complex structure on the hidden 8 (up to scale)
+ok   squares: 2->1, 3->3, 5A->5B, 5B->5A
+ok   so(1+3) = Lambda^2(1+3) = 2*3
+ok   z = so(1+3) + u(4) = 1+3*3+3'+4+5, dim 22, Hom_A5(3, z) = 3
+ok   nonzero A5-equivariant Lie homomorphisms (R^3,x) -> z: 2^3 - 1 = 7
+
+38/38 checks passed
+REVIEW CERTIFICATE PASSED: Theorem 2 (all five carriers, each A5 content rebuilt here), the Theorem 1(d) orbit dimensions, Theorem 4's u(1) = the unique A5-invariant line (a complex structure on the hidden 8), and Theorem 5's dim z = 22 and count 7, re-derived independently.

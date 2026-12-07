@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T04:13:38Z",
- "run_id": "47747468177",
- "sha": "843269018b7528cf7d49c9625c9118e46d513dfa",
+ "time": "2026-12-07T04:19:22Z",
+ "run_id": "47748308577",
+ "sha": "c6e6700e31872bd350f9c2e94796b98255628d7a",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.05,
-   "tail": "team structure: 8 lanes, 52 checks, 4 jobs, 0 violations",
-   "run_id": "47747468177",
+   "tail": "team structure: 8 lanes, 53 checks, 4 jobs, 0 violations",
+   "run_id": "47748308577",
    "carried": false
   },
   {
@@ -45,6 +45,20 @@
    "tail": "ok   R1 12 distinct vertices\nok   R1 every element permutes the 12 vertices exactly\nok   R1 <chi_1, chi_1> = 1 (absolutely irreducible)\nok   R1 <chi_3, chi_3> = 1 (absolutely irreducible)\nok   R1 <chi_3', chi_3'> = 1 (absolutely irreducible)\nok   R1 <chi_5, chi_5> = 1 (absolutely irreducible)\nok   R1 <chi3, chi3'> = 0 (3 and 3' inequivalent)\nok   R1 permutation module Q^12 = 1+3+3'+5\nok   R2 character formula: dim Hom_A5(L^2 V, V) = 14\nok   R2 orbit count: 14 antisymmetric invariant tensors\nok   R2 basis tensors antisymmetric and invariant (all 60 elements)\nok   R3 Hom_A5(L^2 V, 1) = 0\nok   R3 Hom_A5(L^2 W, 1) = 0 too (W = V - 1)\n     Jacobi rows 2640, quadratic monomials 105, rank 38 (python-flint fmpq_mat)\nok   R4 Jacobi quadrics span dimension 38\nok   R5 Lambda^2 3 = 3\nok   R5 Sym^2 3 = 1 + 5\nok   R5 3 (x) 3 - 1 = 3 + 5, trivial multiplicity 0\nok   R5 Lambda^2 3' = 3'\nok   R5 Sym^2 3' = 1 + 5\nok   R5 3' (x) 3' - 1 = 3' + 5, trivial multiplicity 0\nok   R5 W^A5 = 0\nok   R5 3 (x) 3' contains no 3 (= 4 + 5)\n25/25 checks passed\nLEAD REVIEW (partial scope): items 1, 2 (span 38), R3 and the Corollary's inputs re-derive; see RESULT.md",
    "run_id": "47716285765",
    "carried": true
+  },
+  {
+   "id": "lead.review_s4_a5_stable_su3_census",
+   "lane": "lead",
+   "problem": "P4.3",
+   "claim": "review",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-07_lead_review_s4_a5_stable_su3_census",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 7.45,
+   "tail": "  codes64   sigma=3 : 194 data \n  codes64   sigma=3': 194 data \nok   vertex12: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3' / 1+3, orbit dim 0\nok   face20: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3'+2*4 / 1+3+2*4, orbit dim 0\nok   End4: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3'+4 / 1+3+4, orbit dim 0\nok   hidden 8: no A5-stable su(3) for any sigma\nok   codes 64: sigma=1 none; 194 + 194 = 388 data\n  codes64 orbit-dimension histogram: {2: 2, 4: 2, 6: 4, 8: 6, 9: 10, 10: 4, 11: 4, 12: 4, 13: 8, 14: 26, 15: 14, 16: 10, 17: 8, 18: 12, 19: 44, 20: 36, 21: 56, 22: 30, 23: 22, 24: 22, 25: 38, 26: 22, 27: 2, 28: 2}\nok   codes 64: orbit-dimension histogram equals the author's printed one\nok   codes 64: su(3) irreps used are exactly V(1,0),V(1,1),V(2,0),V(2,1),V(2,2),V(3,0),V(3,1),V(4,0),V(5,0)\nok   codes 64: 'adjoint once + trivial' has d = 6\nok   vertex 12: second moment isotropic; t independent of S; t = (5 - sqrt5)/8\nok   face 20 (centroids c_f = sum of the 3 vertices): t = 35/24 - 5 sqrt5/8\nok   dim so(12)^A5 = 0, so(20)^A5 = 1, so(64)^A5 = 30 (character count)\nok   so(20)^A5 has dim 1 by exact nullspace (python-flint)\nok   nullspace basis has exactly one vector\nok   the invariant line kills im C (vertex part), so it lives on the hidden 8\nok   W^2 = lambda * Ph with lambda < 0: the invariant line is a complex structure on the hidden 8 (up to scale)\nok   squares: 2->1, 3->3, 5A->5B, 5B->5A\nok   so(1+3) = Lambda^2(1+3) = 2*3\nok   z = so(1+3) + u(4) = 1+3*3+3'+4+5, dim 22, Hom_A5(3, z) = 3\nok   nonzero A5-equivariant Lie homomorphisms (R^3,x) -> z: 2^3 - 1 = 7\n\n38/38 checks passed\nREVIEW CERTIFICATE PASSED: Theorem 2 (all five carriers, each A5 content rebuilt here), the Theorem 1(d) orbit dimensions, Theorem 4's u(1) = the unique A5-invariant line (a complex structure on the hidden 8), and Theorem 5's dim z = 22 and count 7, re-derived independently.",
+   "run_id": "47748308577",
+   "carried": false
   },
   {
    "id": "lead.review_s4_face_hodge",
@@ -226,7 +240,7 @@
    "wall": 38.88,
    "tail": "  ok   C1 charge +-2 at degree 1 is EMPTY: no A5-invariant source linear in y or ybar\nPart C2 \u2014 Hopf route (CONDITIONAL on the Q55 eigenvalue-15 targets being the A5 irrep 4; not rebuilt here)\n         Hom_A5(+2 <- b : bidegree (1,0), 4) = 2 [1 even, 1 odd]\n         Hom_A5(-2 <- bbar : bidegree (0,1), 4) = 2 [1 even, 1 odd]\n         Hom_A5(+4 <- b b : bidegree (2,0), 4) = 3 [2 even, 1 odd]\n         Hom_A5(-4 <- bbar bbar : bidegree (0,2), 4) = 3 [2 even, 1 odd]\n  ok   C2 Hom_A5(., 4) dimensions for the Q60 charge typing: 2, 2, 3, 3\nFull multiplicity table m_W(p,q) [total (even, odd)]:\n         (0,0): 1:1(1,0)  3:0(0,0)  3':0(0,0)  4:0(0,0)  5:0(0,0)\n         (1,0): 1:0(0,0)  3:0(0,0)  3':0(0,0)  4:2(1,1)  5:0(0,0)\n         (0,1): 1:0(0,0)  3:0(0,0)  3':0(0,0)  4:2(1,1)  5:0(0,0)\n         (2,0): 1:3(2,1)  3:1(0,1)  3':1(0,1)  4:3(2,1)  5:3(2,1)\n         (1,1): 1:4(2,2)  3:4(2,2)  3':4(2,2)  4:4(2,2)  5:4(2,2)\n         (0,2): 1:3(2,1)  3:1(0,1)  3':1(0,1)  4:3(2,1)  5:3(2,1)\n         (3,0): 1:4(2,2)  3:6(3,3)  3':6(3,3)  4:10(5,5)  5:8(4,4)\n         (2,1): 1:6(3,3)  3:14(7,7)  3':14(7,7)  4:22(11,11)  5:22(11,11)\n         (1,2): 1:6(3,3)  3:14(7,7)  3':14(7,7)  4:22(11,11)  5:22(11,11)\n         (0,3): 1:4(2,2)  3:6(3,3)  3':6(3,3)  4:10(5,5)  5:8(4,4)\n         (4,0): 1:11(7,4)  3:14(6,8)  3':14(6,8)  4:25(13,12)  5:27(15,12)\n         (3,1): 1:20(10,10)  3:48(24,24)  3':48(24,24)  4:68(34,34)  5:76(38,38)\n         (2,2): 1:29(17,12)  3:61(29,32)  3':61(29,32)  4:89(45,44)  5:109(57,52)\n         (1,3): 1:20(10,10)  3:48(24,24)  3':48(24,24)  4:68(34,34)  5:76(38,38)\n         (0,4): 1:11(7,4)  3:14(6,8)  3':14(6,8)  4:25(13,12)  5:27(15,12)\nelapsed 38.7 s\nPASS (executed): Parts A, B1, B2, B3, C1 exact; C2 printed as a conditional representation count",
    "run_id": "47747468177",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.v61_all_ties_reduced_norm",
@@ -422,7 +436,7 @@
    "wall": 46.73,
    "tail": "     kms              tested on 2/8: clock, time_generator;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights\n     time_reversal    tested on 4/8: dictionary, lift, chronology, source_weights;  never on: transport, coefficient_c, clock, time_generator\n     symmetry         tested on 4/8: dictionary, lift, coefficient_c, source_weights;  never on: chronology, transport, clock, time_generator\n     holonomy         tested on 3/8: lift, transport, clock;  never on: dictionary, chronology, coefficient_c, source_weights, time_generator\n     mdl              tested on 0/8: -;  never on: dictionary, lift, chronology, transport, coefficient_c, source_weights, clock, time_generator\n  D6 rows conditional (transitively) on the Q64/Q72 (D, sigma) selection: 17: ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99']\n     of which carry a conditional selection: ['Q73', 'Q77', 'Q82']\nPart E \u2014 (4,2,2,0) on the three conditionally selected dictionary orbits (archived Q65 x Q82, unmodified)\n  Q65 archived certificate executed unmodified in 20.1 s\n  Q82 archived certificate executed unmodified in 26.4 s\n  orbit 1 (likelihood / bridge / time reversal + bridge): (4,2,2,0) on 8/8 classes; poles P5 16+(4/3)c, P3 18+(3/2 +- sqrt(9/100)/2)c, dark 16+(3/2)c\n      8 classes: P3 weights 2 +- (0)/sqrt(9/100) = (2.000000, 2.000000)\n  orbit 3 (n-step conditioning, n = 3..11): (4,2,2,0) on 0/8 classes; poles P5 16+(21/10)c, P3 18+(3/2 +- sqrt(37/100)/2)c, dark 16+(13/15)c\n      4 classes: P3 weights 2 +- (-6/5)/sqrt(37/100) = (0.027212, 3.972788)\n      4 classes: P3 weights 2 +- (6/5)/sqrt(37/100) = (3.972788, 0.027212)\n  orbit X (n >= 12 and the Doob limit): (4,2,2,0) on 0/8 classes; poles P5 16+(47/30)c, P3 18+(3/2 +- sqrt(29/100)/2)c, dark 16+(1)c\n      4 classes: P3 weights 2 +- (-2/5)/sqrt(29/100) = (1.257219, 2.742781)\n      4 classes: P3 weights 2 +- (2/5)/sqrt(29/100) = (2.742781, 1.257219)\n\nSUMMARY  rows 39, cells 80, certificates 66, Gate A Q-numbers covered 47; matrix 8x18: tested 52, decided 46, never tested 92\nSUMMARY  unconditional selections 0; conditional selections disagree only on the dictionary (orbit 1 vs orbit 3 vs orbit 5 vs orbit X); never selected: coefficient_c, time_generator, transport\nSUMMARY  P2.3: mdl 0/8, max_entropy_rate 0/8, kms 2/8 (clock, time_generator)\nSUMMARY  (4,2,2,0) holds on orbit 1 and on none of the 16 classes of orbits 3 and X: the source weights exclude both large-deviation branches, for every c > 0\n\nPASS (ledger consistent with registry and log; classification numbers as stated)",
    "run_id": "47747468177",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_lift_criterion",
@@ -576,7 +590,7 @@
    "wall": 4.91,
    "tail": "      mean       P   P   -   P   P   P   -   -   -\n      var        P   P   -   -   P   P   -   -   -\n      h_eff*     P   P   -   P   P   P   -   P   -\n  PASS B2 bidegrees (source weight, scale dimension): chi (1,-1), m1 (1,1), m2 (1,2), kappa (-1,1), mean (0,1), var (0,2)\n  PASS B3 among the six, exactly two minimal axiom sets select a single observable, and they select DIFFERENT ones: {CL-int} -> normalized mean; {CL-ext, RG-W} -> static compliance. No other single axiom selects exactly one\n  PASS B4 none of the six is scale-invariant (RGi) and none is a function of LSZ pole data (P)\n  PASS B5 none of the six is both static-RG invariant and source-normalisation invariant\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 1+2 (symbolic)\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 2+1 (symbolic)\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 2x2 instance\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 5x5 instance\n  PASS C3 on H=[[2,1],[1,2]], b=e1 ((H^k)_11 = (3^k+1)/2 vs reduced (3/2)^k), among m_k, k=-3..3, exactly m_-1 and m_0 survive static reduction\n  PASS C4 the archived measure reduces (onto the source line) to m0*delta(h_eff), h_eff = m0/chi = 80916668/4356285 (source-weighted harmonic mean of the poles)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (1,1)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (3/7,11/2)\n  PASS C5 (t,s) maps (1,1) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (1,1) to (3/7,11/2)\n  PASS C5 (t,s) maps (3/7,11/2) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (3/7,11/2) to (1,1)\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('266/15', '4') and ('1', '1')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('389/20', '2') and ('5', '7/3')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('1/2', '9') and ('40', '1/5')\n  PASS C7 on Q82 orbit 1, h_eff(c) = 72*(c + 12)*(3*c + 40)*(11*c + 120)/(1691*c**2 + 40800*c + 244800); chi(c) strictly decreasing in c, so h_eff(c) is strictly increasing (h_eff(0) = 288/17): its value is fixed only once the chronology coefficient c is\n  PASS C8 h_eff(c) is non-constant in c\n  PASS C9 the mean-value cluster property also holds for h_eff (p=-1) and the RMS power mean (p=2); on the archived data the three differ (1117/60, 80916668/4356285, sqrt(500201/1440)), so CL-int does not select outside the six",
    "run_id": "47747468177",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.rho_dictionary_census",
@@ -629,10 +643,10 @@
    "folder": "claude_team/results/2026-12-06_s4_a5_stable_su3_census",
    "status": "pass",
    "returncode": 0,
-   "wall": 16.25,
+   "wall": 16.44,
    "tail": "A5-STABLE su(3) CENSUS (exact):\n  vertex12  = 1+3+3'+5               data: sigma=3: V(1,1)x[1] + 1x[1+3'] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3] (d=0)\n  face20    = 1+3+3'+2*4+5           data: sigma=3: V(1,1)x[1] + 1x[1+3'+2*4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+2*4] (d=0)\n  hidden8   = 2*4                    data: none\n  End4      = 1+3+3'+4+5             data: sigma=3: V(1,1)x[1] + 1x[1+3'+4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+4] (d=0)\n  codes64   = 4*1+4*3+4*3'+4*4+4*5: 388 data (194 with sigma=3, 194 with sigma=3'); su(3) irreps used: V(1,0)_R, V(1,1), V(2,0)_R, V(2,1)_R, V(2,2), V(3,0)_R, V(3,1)_R, V(4,0)_R, V(5,0)_R; orbit dims d: {2: 2, 4: 2, 6: 4, 8: 6, 9: 10, 10: 4, 11: 4, 12: 4, 13: 8, 14: 26, 15: 14, 16: 10, 17: 8, 18: 12, 19: 44, 20: 36, 21: 56, 22: 30, 23: 22, 24: 22, 25: 38, 26: 22, 27: 2, 28: 2}; sha256[:16] a7b4d0f731c69ceb\n  explicit g_3, g_3' on vertex12: t = lambda^2 = (5/8 + -1/8*sqrt5)\n  explicit g_3, g_3' on face20: t = lambda^2 = (35/24 + -5/8*sqrt5)\n  su(2) factor on face20: dim z(RW + g_3') = 22; kappa = (1400 + 600*sqrt5); mu = (2 + -2/3*sqrt5); A5-stable su(2) typed 3: 7\nTHEOREM (exact): vertex 12, face 20 and End(4) each carry exactly two A5-stable su(3) (the adjoint on sigma+5, sigma = 3, 3'), each unique; the hidden 8 carries none; so(face 20)^A5 = R W and the A5-stable u(1)+su(3) in so(face 20) are exactly R W + g_3 and R W + g_3'; with typing 1;3;3'+5 there are exactly 7 A5-stable u(1)+su(2)+su(3) in so(face 20), all containing R W + g_3'.\nPASS: 1025 checks in 15.7 s (sandbox or CI, exact over Q and Q(sqrt5))",
-   "run_id": "47716285765",
-   "carried": true
+   "run_id": "47748308577",
+   "carried": false
   },
   {
    "id": "s4.face_circulation_lie_algebras",
