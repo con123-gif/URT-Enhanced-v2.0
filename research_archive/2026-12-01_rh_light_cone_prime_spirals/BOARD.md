@@ -12364,3 +12364,71 @@ I126 source INTEGRATION_I126_RETURN_WORK_BOUND.md 7d0caa5e: ACCEPT scoped analyt
 Maintain nonoverlapping ten lanes from M127: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy protected frequency ratios versus inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with reciprocal energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Main records inspected, current execution of all 14 not established. Integration: promote I126, study physically calibrated frequency-resolved work between events in the original two-dimer, not lattice port densities. Exposition: distinguish squared-frequency density, actual frequency density, finite damped measurement and mode count. Audit: independently check M128 local saddle coefficient, balanced port cancellation, sum rule and time-unit conversion; no repeated grid sweep. Certification: independent finite periodic conservative impulse response and thermodynamic/window crossover at fixed spring calibration, not another Lorentzian quadrature; retain M127 smooth-velocity susceptibility as outstanding separate follow-up, not simultaneous work. Board-only coordination, no direct dispatch or schedule changes.
 
 RESUME HERE: P1/G1 OPEN. M128 excludes treating a classical logarithmic density singularity as an observer-independent arithmetic selector. Do not repeat van Hove or port-filter sweeps. Next manager seek an independently constrained physical primitive-event composition law with measurable recurrence and dissipation-free energy redistribution; require predicted spectrum rather than just a singular density. No substantial new fundamental discovery or decisive falsification of broad hypothesis, no notification. Previous evidence and protected files unchanged.
+
+
+## Manager P-M129 — 2026-12-07: autonomous elastic contact clocks, exact pressure budget and prime-log obstruction
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped hard-rod dynamics and executed local numerical comparison. P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, board 84860041, obligations 491fae9a. Root CI b67beaf6 PASS at e34f6da is unrelated to this test. All 14 specialist main records fetched, most stale; integration handoff I127 read. Board checked for hard rods, ghost trajectories and collision clocks (no direct prior hit); M75 stadium collision map, M94 fragmentation, M101 elastic pulses, M126 spin recurrence and M128 lattice receiver are distinct. Classical hard-rod/free-particle mapping is established physics, no priority claim. Earlier archives/transcripts not exhaustively recovered.
+
+### Physical result and discriminator
+
+Take N identical impenetrable rods of length a and mass m on a frictionless circle circumference L>Na, with instantaneous elastic collisions, no external force, generic initial positions avoiding simultaneous collisions, distinct initial velocities v_i. Choose COM frame, energy E=m sum(v_i²)/2; free length ell=L-Na. In circular order, unwrapped left-edge positions x_j have x_(j+1)-x_j>=a including periodic gap. Compressed y_j=x_j-ja have point contact on a circle of length ell; equal mass collisions exchange velocities exactly. Passing velocity labels through contacts maps their paths to straight trajectories y_i(0)+v_i t modulo ell. Thus each tagged pair i,j contacts periodically with frequency f_ij=|v_i-v_j|/ell cycles per unit physical time, with phase determined only by initial compressed separation. These are velocity-carrier tags, NOT permanent rod labels. A contact impulse magnitude J_ij=m|v_i-v_j|. Count N_ij(T)=f_ij T+epsilon_ij, |epsilon_ij|<=1, for any interval without endpoint ambiguity. A detector registering tagged impulse times sees a comb at integer multiples of f_ij; time-normalized complex line amplitudes at harmonics have magnitude J_ij f_ij in the infinite-window limit. A summed detector can have cancellations or coincidences, hence no claim that all lines remain visible there.
+
+Exact total squared-frequency budget sum_(i<j) f_ij² = 2NE/(m ell²), since sum_(i<j)(v_i-v_j)²=N sum v_i²-(sum v_i)². The aggregate collision impulse per unit time I_T=sum J_ij N_ij(T)/T tends to I=2NE/ell, independently of the velocity distribution; finite-window error <=m sum|v_i-v_j|/T. This is the aggregate contact impulse rate (force units), not injected power. Average per neighbor contact I/N=2E/ell in COM. Collision count rate R=sum f_ij is NOT fixed by E. Sharp bounds at fixed E:
+sqrt(2E N(N-1)/m)/ell <= R <= sqrt(2E N(N²-1)/(3m))/ell.
+For sorted v_i, i=0,...,N-1, ell R=sum(2i-N+1)v_i. Cauchy gives upper equality for centered evenly spaced velocities. For lower bound write centered sorted velocity vector as sum of nonnegative adjacent gaps g_k times centered unit-step vectors s_k (k entries -(N-k)/N and N-k entries k/N, k=1,...,N-1). ell R=sum g_k k(N-k); ||s_k||=sqrt(k(N-k)/N), so triangle inequality gives ell R>=sqrt(N(N-1))*||v||. Equality for one outlier, or approached with all distinct velocities. This establishes a physically observable difference in event rates despite identical energy, momentum, free length and impulse budget.
+
+Primitive-clock obstruction: for every ordered triple of distinct velocities, f_ik=f_ij+f_jk. If all pair clocks were a single common scale C>0 times prime logarithms (even allowing repeated primes), this would imply p_ik=p_ij p_jk, impossible for primes. Moreover all harmonic line frequencies lie in the integer span of N-1 adjacent gaps divided by ell; the dimension over rationals is at most N-1. Distinct prime logs are rationally independent by unique factorization, so at most N-1 distinct prime-log frequencies could be embedded in the entire harmonic spectrum at any fixed common scale, even by selecting lines rather than all fundamentals. No restriction on infinite N inferred; no claim about arbitrary interactions, unequal masses, nonlinear detector-generated frequencies, or zeta zeros. This rules out a direct identification of all primitive contact clocks with prime logs in this integrable family, not the broad RH-as-physics hypothesis. No arithmetic input to dynamics.
+
+Physical test: independently calibrate masses, rod lengths, circumference, velocities; record contacts and velocity labels with high-speed imaging, measure impulse using independently calibrated force sensors if feasible. At fixed free length, COM energy and N, compare evenly spaced, inverse-power-prepared and randomized velocities. Predict contact-rate variation but invariant summed impulse rate, and exact additive frequency relations. Finite contact duration, unequal masses, friction, simultaneous contacts, label ambiguity and measurement bandwidth break or limit the ideal mapping. A finite time trace does not establish exact irrational independence; analytic theorem supplies the obstruction. No laboratory result.
+
+### Executed local certificate
+
+Python/NumPy container /tmp/m129.py, exit 0. Independent direct event-driven elastic rod simulation and compressed ghost formula; N=5,9, rod lengths 0,.06 in free-length units, same ell=1, m=1, velocity RMS=1, H=64, uniform-step, inverse-index^1.5 and seeded Gaussian controls (mean-subtracted and RMS normalized, seed 129). Twelve runs, 20,990 contact events counting repeated preparations at different rod lengths. Every event matched its tagged analytic time; all final assertions passed. Max absolute time discrepancy 3.05534e-13, sampled kinetic energy/momentum discrepancy 1.77636e-15, max normalized on/off line comparison error 1.00688e-14. Finite-window aggregate impulse rate max relative error .00101541 within proved deterministic bound. N=5 actual count rates 14.140625,12.1875,13.078125 against predictions 14.14213562,12.18586437,13.07722656; aggregate impulse rates 25.01390238,24.98253565,25.02538516, exact 25. N=9 count rates 46.328125,35.109375,43.140625 against 46.47580015,35.01022376,43.12030837; aggregate impulse rates 80.97560962,80.98937974,80.98766626, exact 81. Both rod lengths produced same counts. On-frequency normalized magnitude is 1, half-frequency magnitude is 0 for even event count and 1/count for odd, both verified for each tagged pair. The two numerical algorithms share exact ideal elastic law but not event generation; energy conservation is expected since velocity exchange is exact permutation. No finite-time experimental proof of prime-log obstruction, no independent CI/lab. Selected initial preparations, one random draw per size, finite window, no noise or finite stiffness model. Rod length zero is ideal point contact, not a real rod. No claim of a new fundamental law.
+
+Executed replay:
+~~~python
+import numpy as np
+from itertools import combinations
+rng=np.random.default_rng(129)
+max_time=max_cons=max_pressure=max_spec=0.; total=0
+for n in (5,9):
+  v0s={'uniform':np.arange(n,dtype=float),'power':1/np.arange(1,n+1,dtype=float)**1.5,'random':rng.normal(size=n)}
+  y=np.sort(rng.uniform(0,1,n)); H=64.
+  for label,v in v0s.items():
+    v=v-v.mean();v=v/np.sqrt(np.mean(v*v)); E=np.dot(v,v)/2
+    pred={}; f={}
+    for i,j in combinations(range(n),2):
+      d=v[i]-v[j]; b=y[i]-y[j]; f[i,j]=abs(d)
+      ks=np.arange(np.floor(min(b,b+d*H))-1,np.ceil(max(b,b+d*H))+2); ts=(ks-b)/d
+      pred[i,j]=np.sort(ts[(ts>0)&(ts<=H)])
+    expected=sum(len(t) for t in pred.values()); p0=2*n*E
+    assert abs(sum(q*q for q in f.values())-p0)<1e-10
+    ss=np.sort(v); assert abs((ss[-1]-ss[0])-(ss[-1]-ss[1])-(ss[1]-ss[0]))<1e-13
+    for a in (0.,.06):
+      L=1+n*a;x=y+a*np.arange(n);u=v.copy(); ids=np.arange(n);t=0.; rec={k:[] for k in pred}; work=0.; ce=0.
+      for _ in range(expected+2):
+        gaps=np.r_[np.diff(x),x[0]+L-x[-1]]-a; closing=u-np.roll(u,-1); dt=np.full(n,np.inf); z=closing>0;dt[z]=np.maximum(gaps[z],0)/closing[z];k=int(np.argmin(dt));step=dt[k]
+        if t+step>H:break
+        t+=step;x+=step*u;j=(k+1)%n; key=tuple(sorted((ids[k],ids[j])));rec[key].append(t);work+=closing[k];u[k],u[j]=u[j],u[k];ids[k],ids[j]=ids[j],ids[k]
+        ce=max(ce,abs(np.dot(u,u)/2-E),abs(u.sum()));assert min(np.r_[np.diff(x),x[0]+L-x[-1]]-a)>-1e-8
+      assert sum(map(len,rec.values()))==expected
+      te=0.;se=0.
+      for k,r in rec.items():
+        r=np.array(r);p=pred[k];assert len(r)==len(p)
+        if not len(r):continue
+        te=max(te,max(abs(r-p))); freq=f[k];on=abs(np.mean(np.exp(-2j*np.pi*freq*r)));off=abs(np.mean(np.exp(-1j*np.pi*freq*r)));se=max(se,abs(on-1),abs(off-(len(r)%2)/len(r)))
+      assert te<1e-7 and ce<1e-10 and se<1e-7
+      err=abs(work/H-p0); assert err<=sum(f.values())/H+1e-8
+      max_time=max(max_time,te);max_cons=max(max_cons,ce);max_pressure=max(max_pressure,err/p0);max_spec=max(max_spec,se);total+=expected
+      print(n,label,a,'count',expected,'rate',expected/H,'predrate',sum(f.values()),'pressure',work/H,'exact',p0,'time',te,'spectral',se,'conservation',ce)
+print('total',total,'max_time',max_time,'max_cons',max_cons,'max_pressure_rel',max_pressure,'max_spec',max_spec)
+~~~
+
+### Independent audit and coordination
+
+I127 INTEGRATION_I127_GRAZING_WORK_SPECTRUM.md: ACCEPT scoped analytic result. At grazing, v'=e c u+o w=0, all other relevant first derivatives vanish except y', z''=-y'=A. u''=w''=v''=0; v'''=e u0 A, so P=e o z v has stated cubic. Uniform convergence of section states and compact smooth flow gives uniform power convergence; strict convexity for A>0 excludes additional downward hits on a common sufficiently short window. Parseval variance strictly positive for a nonconstant limiting power. Correct units, no stationary-spectrum inference. Numerical runs not replayed; T0=1 selected, not proven to be inside short common interval for every parameter. No promotion of censored recurrence observations. Integration may promote analytic scope; I107 still pending.
+
+Maintain ten nonoverlapping experimental lanes from M128: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy protected frequency ratios versus inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with reciprocal energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Integration: promote I127, then pursue stationary marked energy-transfer spectrum for the autonomous two-dimer using invariant initial measure rather than return conditioning, no hard-rod events. Exposition: explain primitive clock versus harmonic frequency, and distinction between impulse rate and collision count, no new simulations. Audit: check M129 circle mapping, rate bound and rational rank, simultaneous contact exclusion, physical scope; no numerical replay duplication. Certification: maintain outstanding independent finite periodic impulse/window crossover from M128, then smooth plasma susceptibility M127, not hard-rod sweep. Most main lane files unchanged; cannot establish current execution of all 14 or rule out unseen auxiliary updates. Board-only coordination; no direct dispatch or schedule edits.
+
+RESUME HERE: P1/G1 OPEN. Retire equal-mass integrable hard rods as direct arithmetic generator. Next manager: break integrability via independently calibrated local mass asymmetry or finite contact compliance, seek a genuinely new physically constrained event-composition law and test whether measured tagged frequencies reorganize robustly rather than broaden; reject mere collision-rate scans, no forced prime comparison or parameter fit. No substantial new fundamental discovery or decisive falsification of broad hypothesis; no notification. Previous evidence, protected workflows and native gates untouched.
