@@ -1,0 +1,60 @@
+Part 0: provenance and the five frames
+  ok the 15 two-fold axes (axis pairs P, normal to the mirror plane of P) fall into exactly 5 frames of 3 mutually perpendicular axes, exact in Q(√5)
+  ok each frame is a perfect matching of the 6 five-fold axes (a syntheme); the 5 frames form a synthematic total (the A5-invariant total T of Q45)
+  ok D0 = (0,2,4,6,10,9) is in the Q64 selection (the bridge orbit, 8 classes)
+Part 1: the Walsh-shift lemma on history characters
+  ok Q psi_T = psi_{T-1} if 0 ∉ T, and 0 if 0 ∈ T (Q = Q2/2 is the partial time shift on Walsh characters)
+  ok Qᵀ psi_T = psi_{T+1} if 5 ∉ T, and 0 if 5 ∈ T
+  ok QᵀQ = the projector onto span{psi_T : 0 ∉ T}; so M = (I-Q)ᵀ(I-Q) has off-diagonal entries only between psi_T and psi_{T+1} (5 ∉ T), each equal to -64 in the unnormalised Walsh pairing
+  ok through D: chi_m(idx h) = (-1)^{eps(T)} psi_T(h), T = pi⁻¹(m) (code characters are signed history characters; checked on 65 classes × 64 characters × 64 histories)
+Part 2: the closed formula for the 90° coefficient, all 768 classes
+  ok x_F(W2; D) = -(1/15) Σ_{E2(D)} tau(T)tau(T+1) and x_F(W4; D) = -(1/15) Σ_{E4(D)} tau(a,5)tau(0,a+1), equal to the direct twirl on all 768 classes
+  ok reproduces s2.gate_a_soft_lines_hecke Theorem 8: FR(W2) on 192 classes, FR(W4) on 256, FR(W2) ⊂ FR(W4)
+  ok only the 6 disjoint shift steps can stay in one frame (T ∩ (T+1) = ∅ ⟺ k ≥ j+2), and they lie in 5 synthemes; a total holds at most 5 of them on W2 and at most 3 on W4
+Part 3: classification by the pulled-back total T_D
+  ok the pulled-back totals T_D are all 6 synthematic totals on the digits, each on 128 classes (two order classes, Q45)
+     total {03|15|24 04|13|25 02|14|35 05|12|34 01|23|45}: n2 = 0, n4 = 0; FR(W2) 128/128, FR(W4) 128/128; 15·x_F(W2) = -Σ tau values {Fraction(0, 1): 128}
+     total {05|14|23 04|13|25 02|15|34 03|12|45 01|24|35}: n2 = 1, n4 = 1; FR(W2) 0/128, FR(W4) 0/128; 15·x_F(W2) = -Σ tau values {Fraction(-1, 1): 64, Fraction(1, 1): 64}
+     total {05|14|23 03|15|24 04|12|35 02|13|45 01|25|34}: n2 = 1, n4 = 1; FR(W2) 0/128, FR(W4) 0/128; 15·x_F(W2) = -Σ tau values {Fraction(-1, 1): 64, Fraction(1, 1): 64}
+     total {05|13|24 04|15|23 02|14|35 03|12|45 01|25|34}: n2 = 2, n4 = 0; FR(W2) 64/128, FR(W4) 128/128; 15·x_F(W2) = -Σ tau values {Fraction(-2, 1): 32, Fraction(0, 1): 64, Fraction(2, 1): 32}
+     total {03|14|25 05|13|24 02|15|34 04|12|35 01|23|45}: n2 = 3, n4 = 3; FR(W2) 0/128, FR(W4) 0/128; 15·x_F(W2) = -Σ tau values {Fraction(-3, 1): 16, Fraction(-1, 1): 48, Fraction(1, 1): 48, Fraction(3, 1): 16}
+     total {03|14|25 04|15|23 05|12|34 02|13|45 01|24|35}: n2 = 5, n4 = 1; FR(W2) 0/128, FR(W4) 0/128; 15·x_F(W2) = -Σ tau values {Fraction(-3, 1): 24, Fraction(-1, 1): 48, Fraction(1, 1): 32, Fraction(3, 1): 16, Fraction(5, 1): 8}
+  ok the per-total FR counts add up to 192 (W2) and 256 (W4)
+  ok a total with an odd number n2 of in-frame steps never satisfies FR(W2) (a sum of an odd number of ±1 is odd)
+  ok a total with no in-frame step satisfies FR on that block for every sign choice
+Part 4: the recorded base B = {1, 3, 5, X} (archived Q65 executed unmodified)
+     archived Q65 certificate executed unmodified (20.2 s)
+  ok Q65's orbit 1 is the bridge orbit; four base orbits of 8 classes
+     orbit 1: (n2, step signs W2, n4, step signs W4) = [(0, (), 0, ())]; x_F = [(Fraction(0, 1), Fraction(0, 1))]
+     orbit 3: (n2, step signs W2, n4, step signs W4) = [(3, (-1, -1, -1), 3, (1, 1, 1))]; x_F = [(Fraction(1, 5), Fraction(-1, 5))]
+     orbit 5: (n2, step signs W2, n4, step signs W4) = [(5, (-1, -1, -1, -1, -1), 1, (1,))]; x_F = [(Fraction(1, 3), Fraction(-1, 15))]
+     orbit X: (n2, step signs W2, n4, step signs W4) = [(3, (-1, 1, 1), 3, (1, 1, 1))]; x_F = [(Fraction(-1, 15), Fraction(-1, 5))]
+  ok each base orbit has one (n2, signs, n4, signs) pattern on its 8 classes
+  ok the base values of Hecke Theorem 8 follow from the step signs
+Part 5: FR at the lift average, sigma_0 and sigma_1
+  ok Abar^avg - Abar^Q = K/6 exactly on all 768 classes (K = Walsh weight; lift_criterion Lemma 1 re-derived: E_sigma[P_sigma] = Q, E_sigma[(I-P)ᵀ(I-P)] = 2I - Q - Qᵀ, twirl(I - QᵀQ) = K/6)
+  ok so x_F(avg) = x_F(Q) on every class: FR at the lift average is FR for Q, class by class
+  ok sigma_0 is the cyclic digit rotation, sigma_1 the rotation with the wrapped digit complemented
+  ok for sigma_0 and sigma_1 on all 768 classes: x_F^sigma = -(1/15) Σ over the in-frame steps T -> rot T of the cyclic rotation of tau(T)tau(rot T), with wrap sign (-1)^{b[0∈T]} on W2 and (-1)^{b[0∉T]} on W4
+  ok x_F(W4) = x_F(W2) at sigma_0 and x_F(W4) = -x_F(W2) at sigma_1: for both lifts FR(W2) ⟺ FR(W4)
+     sigma0: FR on 480 classes; base values (W2, W4): {'1': [(Fraction(0, 1), Fraction(0, 1))], '3': [(Fraction(0, 1), Fraction(0, 1))], '5': [(Fraction(4, 15), Fraction(4, 15))], 'X': [(Fraction(-4, 15), Fraction(-4, 15))]}
+     sigma1: FR on 320 classes; base values (W2, W4): {'1': [(Fraction(0, 1), Fraction(0, 1))], '3': [(Fraction(2, 5), Fraction(-2, 5))], '5': [(Fraction(2, 5), Fraction(-2, 5))], 'X': [(Fraction(2, 15), Fraction(-2, 15))]}
+     in-frame rotation steps per class: {0: 128, 2: 384, 6: 256}
+  ok FR at sigma_0 and at sigma_1 is a union of whole Q24 orbits
+     base orbits with FR: sigma0 ['1', '3'], sigma1 ['1'], Q/avg ['1']
+  ok FR holds on 480 classes at sigma_0 and on 320 at sigma_1; inside B it holds on orbits 1 and 3 at sigma_0 and on orbit 1 alone at sigma_1 (and at Q and at the lift average)
+Part 6: structure: the digit rotation rho (i -> i+1 mod 6) acting on the six totals
+  ok exactly one total on the digits is invariant under the digit rotation rho, and it is the pulled-back total T0 of the bridge orbit (all 8 classes)
+  ok rho permutes the 5 synthemes (frames) of T0 as a 2-cycle and a 3-cycle (no fixed frame), and the 6 totals with cycle type (3, 2, 1) (the outer automorphism of S6 sends the 6-cycle to that type)
+  ok no cyclic rotation step d -> rho(d) stays inside a frame of T0 (it would force rho to fix that frame), and every other total has one: E_R(D) = ∅ ⟺ T_D = T0; since the shift steps of E2, E4 are rotation steps, E2 = E4 = ∅ on T0
+  ok on the 128 classes with T_D = T0, FR holds on W2 and W4 at Q, at the lift average, at sigma_0 and at sigma_1, for every sign choice: the unconditional, lift-independent part of FR is 'rho is a symmetry of the five frames'
+  ok the other base orbits sit in the 2-cycle of rho: orbits 3 and X in T3 (n2 = n4 = 3), orbit 5 in T5 (n2 = 5, n4 = 1)
+  ok the rho²-invariant totals are exactly T0, T3, T5, each holding two of P1 = 01|23|45, P3 = 03|14|25, P5 = 05|12|34: the three exceptional totals of Q45/Q46; FR's unconditional part T0 is the rho-invariant one
+  ok the sign-dependent part lives on one total T2, in the 3-cycle of rho
+  ok on T2 the in-frame steps are exactly {0,4} -> {1,5} and {1,3} -> {2,4} (W2) and none on W4; T0 and T2 are invariant under digit reversal R
+  ok DESCRIPTION of the 192: FR(W2) ⟺ T_D = T0 (128 classes, any signs) or [T_D = T2 and tau(0,4)tau(1,5)tau(1,3)tau(2,4) = -1] (64 classes)
+  ok in Q24 orbits: 16 (T0) + 8 (T2, sign condition) = 24
+  ok the orders with T_D = T0 are exactly the 120 orders read off the 20 six-cycles of the normaliser N_S6(A5) ≅ PGL(2,5) (none of them in A5): this executes §3 of the archived Hopf note (2026-11-12, WIP, never on CI)
+  ok the Hopf note's mod-5 reduction of the URT map, x -> 2x + 4 on P^1(F_5), has cycle type (4,1,1): it is not a six-cycle, so it does not supply rho by itself
+  ok FR(W4) ⟺ T_D ∈ {T0, T2} (256 classes, any signs)
+PASS-local: 37 checks in 29.1 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; classification by the pulled-back total recorded.

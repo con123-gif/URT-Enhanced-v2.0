@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T04:30:09Z",
- "run_id": "47749614815",
- "sha": "9b2498b25964aa9a388e54951f79b3e24afe0ef5",
+ "time": "2026-12-07T04:35:46Z",
+ "run_id": "47750240412",
+ "sha": "d8e0fedcfc31b79dd5ec9ffa02d217c8e7864579",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.05,
-   "tail": "team structure: 8 lanes, 54 checks, 4 jobs, 0 violations",
-   "run_id": "47749614815",
+   "tail": "team structure: 8 lanes, 55 checks, 4 jobs, 0 violations",
+   "run_id": "47750240412",
    "carried": false
   },
   {
@@ -240,7 +240,7 @@
    "wall": 1.93,
    "tail": "  ok    Krawczyk K(X) lies in the interior of X for all 14 boxes (radius 1e-40): each box holds exactly one real zero of G, i.e. exactly one C-real lift there satisfying PC_4 (all 6 quadrics, by Part A) and a = b, s = 0\n  ok    sanity on each certified box: all 6 PC_4 quadrics (incl. the conjugate channel -4), a - b and Im a enclose 0\nC  the 2I metric at the certified C points: a = d/c\n  ok    a > 0 at all 14 (so c = d/a is an admissible metric); a = 6 (to 1e-30) at the 8 boxes P1-P4, N1-N4; a != 6 certified at A1, A2, B1, B2, D1, D2\n        A1: d/c = a in [3.772674497466, 3.772674497466]; c/d = 0.265063948844\n        A2: d/c = a in [3.772674497466, 3.772674497466]; c/d = 0.265063948844\n        B1: d/c = a in [9.411559337921, 9.411559337921]; c/d = 0.106252318462\n        B2: d/c = a in [9.411559337921, 9.411559337921]; c/d = 0.106252318462\n        D1: d/c = a in [50.415766164613, 50.415766164613]; c/d = 0.019835065022\n        D2: d/c = a in [50.415766164613, 50.415766164613]; c/d = 0.019835065022\n  ok    three distinct values a != 6 occur, each on two orbits: a(A1) = a(A2) ~ 3.7727, a(B1) = a(B2) ~ 9.4116, a(D1) = a(D2) ~ 50.4158 (enclosures agree to 1e-30 within each pair)\nD  Z5-orbits: the 14 are distinct; at a = 6, 4 are the P1.4e pullbacks and 4 are not\n  ok    the 4 embedded pullback representatives satisfy PC_4, s = 0 and a = b = 6 exactly (P1.4e/P1.4f values)\n  ok    the 4 pullback representatives are C-real (lambda_{-n} = conj lambda_n, mu_{-n} = conj mu_n exactly)\n  ok    the 14 certified zeros lie in 14 distinct Z5-orbits (the charge-0 invariants |lambda_n|^2, |mu_n|^2, lambda_n mu_{-n}, lambda_2^2 lambda_{-4}, mu_2^2 lambda_{-4} separate every pair): with Part A, at least 70 distinct C-real zeros, all simple (Krawczyk)\n  ok    P1-P4 each contain a Z5-translate of exactly one exact pullback representative, and all 4 pullback orbits are hit: the 20 pullbacks are among the certified C points\n  ok    N1-N4 (a = 6) are separated from all 4 pullback orbits by the charge-0 invariants: 20 C-real PC_4 & C11-Q60 lifts with c = d/6 that are NOT pullbacks (so they violate PC on the +-2 channels, by P1.4e's completeness)\n\nOBSTRUCTION + LEMMA CERTIFIED (12 checks, 1.5 s), exact symmetries + arb Krawczyk:\n(1) PC_4 & C & C11-Q60 has C-real solutions with d/c = a for a in {6, ~3.7727, ~9.4116, ~50.4158} (enclosures above):\n    PC on the +-4 channels with charge conjugation and the Q60 frame does NOT fix the 2I metric c; c = d/6 needs\n    PC on +-2 as well (P1.4e: PC_all => pullbacks, all c = d/6);\n(2) 14 distinct Z5-orbits (>= 70 simple points); at a = 6, 4 orbits are the 20 pullbacks and 4 orbits (20 lifts)\n    are not; a ~ 3.7727, 9.4116, 50.4158 carry 2 orbits each;\n(3) not claimed: that these are ALL the C points (completeness is the farm job s1-pc4-c11-groebner's question).",
    "run_id": "47749614815",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.map_spec",
@@ -423,6 +423,20 @@
    "tail": "    parity line c; Walsh-block minima: W1 11/6 - 1/3*sqrt(5) (~1.087977), W2 7/5 (~1.400000), W3 13/10 (~1.300000), W4 6/5 (~1.200000), W5 7/6 - 1/15*sqrt(5) (~1.017595)\n    gap(K_c) = c for every c > 0 (the parity history is the lightest mode for all c)\n    quartet poles: P5 16 + (26/15)c; P3+- 18 + (31/20)c, 18 + (29/20)c; dark 16 + (41/30)c\n    wall: P5 = P3- at c = 120/17 ~ 7.058824  (both branches carry source weight: a double pole of the joint source G3 + G5)\n    wall: P5 = P3+ at c = 120/11 ~ 10.909091  (both branches carry source weight: a double pole of the joint source G3 + G5)\n    8 classes: t - 2s = 0; weights P5 4, P3 (2, 2) ~ (2.000000, 2.000000), dark 0\n    (4,2,2,0) on 8/8 classes; sign of the P3 split under <I,R,S>: e fixes (no split), I fixes (no split), R fixes (no split), S fixes (no split), RS fixes (no split), SR fixes (no split), IR fixes (no split), IS fixes (no split)\n  (4,2,2,0) census on the branches (Q82's 272 classes): {'1': 8, '3': 0, '4': 8, '5': 0, 'X': 0}\n\nSUMMARY  Symmetry first, then likelihood (lift restricted to the 64 <I,R,S>-fixed lifts), every archived\nSUMMARY  dictionary functional, exact over all 768 A5 classes:\nSUMMARY    orbit 1, sigma_1: Q64 cond = L_1, L_2, Bayes marginal Z^Fix, uniform-marginal bridge\nSUMMARY    orbit 3, sigma_1: L_3 .. L_12, evidence ev^Fix (admissibility as data)\nSUMMARY    orbit 5, sigma_1: Bayes conditional mode within Fix; P(admissible) (lift-free, unchanged)\nSUMMARY    orbits 3 = 5 tie, sigma_1: raw likelihood; linear overlap (564 each)\nSUMMARY    orbit 4, sigma_0: L_13 .. L_30 and the Doob limit (replaces the non-exceptional orbit X)\nSUMMARY  OBSTRUCTION: Fix-first does not pick the dictionary. Carry-over lemma: where the unconstrained winner's\nSUMMARY  best lift is already <I,R,S>-fixed (cond -> orbit 1, L_3 -> orbit 3) Fix-first keeps it, so the split stays.\nSUMMARY  THEOREM: every Fix-first winner is an exceptional orbit carrying its own C3 lift (sigma_1 or sigma_0);\nSUMMARY  orbit X (no C3 lift, 16 tied lifts) wins nothing once the lift is <I,R,S>-fixed.\nSUMMARY  orbit 4 (the new branch): gap(K_c) = c for all c > 0; source-pole collisions at c = 120/17, 120/11;\nSUMMARY  source weights (4,2,2,0) on all 8 classes. Under Fix-first, (4,2,2,0) holds on branches 1 and 4.\ntotal 50.6 s\n\nPASS (Fix-first dictionary selection classified as stated)",
    "run_id": "47716285765",
    "carried": true
+  },
+  {
+   "id": "s2.gate_a_frame_rule",
+   "lane": "s2",
+   "problem": "P2.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-07_s2_gate_a_frame_rule",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 29.41,
+   "tail": "  ok so x_F(avg) = x_F(Q) on every class: FR at the lift average is FR for Q, class by class\n  ok sigma_0 is the cyclic digit rotation, sigma_1 the rotation with the wrapped digit complemented\n  ok for sigma_0 and sigma_1 on all 768 classes: x_F^sigma = -(1/15) \u03a3 over the in-frame steps T -> rot T of the cyclic rotation of tau(T)tau(rot T), with wrap sign (-1)^{b[0\u2208T]} on W2 and (-1)^{b[0\u2209T]} on W4\n  ok x_F(W4) = x_F(W2) at sigma_0 and x_F(W4) = -x_F(W2) at sigma_1: for both lifts FR(W2) \u27fa FR(W4)\n     sigma0: FR on 480 classes; base values (W2, W4): {'1': [(Fraction(0, 1), Fraction(0, 1))], '3': [(Fraction(0, 1), Fraction(0, 1))], '5': [(Fraction(4, 15), Fraction(4, 15))], 'X': [(Fraction(-4, 15), Fraction(-4, 15))]}\n     sigma1: FR on 320 classes; base values (W2, W4): {'1': [(Fraction(0, 1), Fraction(0, 1))], '3': [(Fraction(2, 5), Fraction(-2, 5))], '5': [(Fraction(2, 5), Fraction(-2, 5))], 'X': [(Fraction(2, 15), Fraction(-2, 15))]}\n     in-frame rotation steps per class: {0: 128, 2: 384, 6: 256}\n  ok FR at sigma_0 and at sigma_1 is a union of whole Q24 orbits\n     base orbits with FR: sigma0 ['1', '3'], sigma1 ['1'], Q/avg ['1']\n  ok FR holds on 480 classes at sigma_0 and on 320 at sigma_1; inside B it holds on orbits 1 and 3 at sigma_0 and on orbit 1 alone at sigma_1 (and at Q and at the lift average)\nPart 6: structure: the digit rotation rho (i -> i+1 mod 6) acting on the six totals\n  ok exactly one total on the digits is invariant under the digit rotation rho, and it is the pulled-back total T0 of the bridge orbit (all 8 classes)\n  ok rho permutes the 5 synthemes (frames) of T0 as a 2-cycle and a 3-cycle (no fixed frame), and the 6 totals with cycle type (3, 2, 1) (the outer automorphism of S6 sends the 6-cycle to that type)\n  ok no cyclic rotation step d -> rho(d) stays inside a frame of T0 (it would force rho to fix that frame), and every other total has one: E_R(D) = \u2205 \u27fa T_D = T0; since the shift steps of E2, E4 are rotation steps, E2 = E4 = \u2205 on T0\n  ok on the 128 classes with T_D = T0, FR holds on W2 and W4 at Q, at the lift average, at sigma_0 and at sigma_1, for every sign choice: the unconditional, lift-independent part of FR is 'rho is a symmetry of the five frames'\n  ok the other base orbits sit in the 2-cycle of rho: orbits 3 and X in T3 (n2 = n4 = 3), orbit 5 in T5 (n2 = 5, n4 = 1)\n  ok the rho\u00b2-invariant totals are exactly T0, T3, T5, each holding two of P1 = 01|23|45, P3 = 03|14|25, P5 = 05|12|34: the three exceptional totals of Q45/Q46; FR's unconditional part T0 is the rho-invariant one\n  ok the sign-dependent part lives on one total T2, in the 3-cycle of rho\n  ok on T2 the in-frame steps are exactly {0,4} -> {1,5} and {1,3} -> {2,4} (W2) and none on W4; T0 and T2 are invariant under digit reversal R\n  ok DESCRIPTION of the 192: FR(W2) \u27fa T_D = T0 (128 classes, any signs) or [T_D = T2 and tau(0,4)tau(1,5)tau(1,3)tau(2,4) = -1] (64 classes)\n  ok in Q24 orbits: 16 (T0) + 8 (T2, sign condition) = 24\n  ok the orders with T_D = T0 are exactly the 120 orders read off the 20 six-cycles of the normaliser N_S6(A5) \u2245 PGL(2,5) (none of them in A5): this executes \u00a73 of the archived Hopf note (2026-11-12, WIP, never on CI)\n  ok the Hopf note's mod-5 reduction of the URT map, x -> 2x + 4 on P^1(F_5), has cycle type (4,1,1): it is not a six-cycle, so it does not supply rho by itself\n  ok FR(W4) \u27fa T_D \u2208 {T0, T2} (256 classes, any signs)\nPASS-local: 37 checks in 29.1 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; classification by the pulled-back total recorded.",
+   "run_id": "47750240412",
+   "carried": false
   },
   {
    "id": "s2.gate_a_independence",
