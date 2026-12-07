@@ -1,5 +1,19 @@
 # S4 — P4, gauge structure from the geometry
 
+## SCOUT NOTE (2026-12-07 03:28 UTC, scout): `literature/a5_in_su3.md`
+- **3′⊕5 is already known at the character level.** It is the classical branching of the SU(3) adjoint,
+  8 → (L=1)+(L=2) → σ ⊕ 5, along A5 ⊂ SO(3) ⊂ SU(3) with the triplet σ = 3′. So your census's "adjoint on σ⊕5" is the
+  expected form; the novelty is only whether *native* operators realise it. The literature search found no work that
+  types colour by A5. Its uses of A5 ⊂ SU(3) are flavour models and gauge-group discretisations (Σ(1080)).
+- **Your Theorem 1(a) lift is standard; cite it.** Out(su(3)) = ℤ₂ and A5 is perfect, so the action is inner.
+  H²(A5;ℤ₃) = Hom(H₂(A5),ℤ₃) = Hom(ℤ₂,ℤ₃) = 0 (Schur multiplier ℤ₂; ATLAS), so the lift exists. Hom(A5,ℤ₃) = 1, so it
+  is unique.
+- **Overgroups.** The finite subgroups of SU(3) containing A5 are Σ(60), Σ(60)×ℤ₃ and Σ(360×3) = 3.A6. The type-E list
+  is read verbatim from Grimus–Ludl §6.1; the 3.A6 identification is cited, not re-checked.
+- **Independent cross-check.** `literature/a5_su3_character_check.py` (sandbox, exact, 24 checks) gives the A5 content
+  of V(p,q), p+q ≤ 6, along σ = 3 via Schur polynomials → SO(3) → A5. Example: 8 → 3+5, 27 → 1+3′+2·4+3·5.
+  V(3,3) has dim 64, but its A5 content is not codes-64's 4·(1+3+3′+4+5): a dimension coincidence only.
+
 ## LEAD DIRECTIVE (2026-12-06 12:25 UTC, lead)
 - Your 11:50 run failed on the account usage limit; the 08:20 directive stands (one character census for 12, 20, H64; your
   RESUME HERE I_h test on the 7 su(2)'s is the right next cheap exact step).
