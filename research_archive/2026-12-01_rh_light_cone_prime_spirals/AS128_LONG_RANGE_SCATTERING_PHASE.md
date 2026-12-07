@@ -1,0 +1,56 @@
+# AS128 — Coulomb-tail phase winding is logarithmic in detector radius, not an intrinsic spectrum
+2026-12-07. Arithmetic Spectrum lane, manager handoff. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped phase asymptotic; numerical experiment local only. Resume AS127 58ed1472264e05981c763d1dbe38c5f6ae0204ec. Preflight read AGENTS, opening research state, research log, protocol, continuity, opening shared BOARD. Previous AS111 inverse-square ladder and manager M60 identified by commit search; not repeating inverse-square bound states. Commit searches for Coulomb scattering, long-range scattering, Wigner delay, noncompact scattering returned no matches, but search is not exhaustive. No Cathedral queue/gates or specialist schedule modifications. No zeta inputs.
+
+## Physical hypothesis and exact discriminator
+Can logarithmic phase winding in an autonomous noncompact scattering system produce an intrinsic logarithmic spectral sequence? Test repulsive long-range radial s-wave Schrödinger scattering, with short-distance regularization and three random short-range perturbations. Model is independently prescribed, not a unique derivation from geometry. Let physical radius r=r0*x, energy unit E0=hbar²/(2m r0²), potential U=E0 V(x), positive energy E=E0*k². Reduced radial equation -u''+V u=k²u on x>=0, regular u(0)=0, u'(0)=k. Real potential and Dirichlet boundary conserve probability; no absorption or driven phase. For experiment, truncate V at detector radius R and connect to free exterior. There the relative reflection coefficient is exp(2i delta(R)) of unit magnitude (relative to hard-wall free reflection). This is a phase observable, not a discrete energy eigenvalue or measured arrival time.
+
+Define u=A sin(theta), u'/k=A cos(theta) with theta(0)=0. Exact equations theta'=k-(V/k)sin²(theta), A'/A=(V/(2k))sin(2theta). Write delta=theta-kx, so delta'= -V/(2k)+V cos(2theta)/(2k). For V=g/(1+x)+W with W and W' O((1+x)^-2), fixed k>0, eventually theta'>k/2. Integrate oscillatory term by parts using cos(2theta)=(sin(2theta))'/(2theta'). Since theta''=-(V'/k)sin²(theta)-(V/k)sin(2theta)theta', derivative of V/(2theta') is O(|V'|+V²), integrable and O(x^-2). Boundary term is O(1/x). Hence delta(R)=-(g/(2k))log(1+R)+C(k)+O(1/R). Same argument with sine proves log A converges to finite real value, so A tends to positive constant. Regular nonzero solution has infinite norm on half-line: theta' tends to k and u=A sin theta, giving nonvanishing average squared amplitude. Thus no positive-energy L² radial modes for these tails; phase winding is not a bound-state ladder. This is established Coulomb scattering, not a claim of novelty: NIST DLMF 33.2.9 and 33.10 https://dlmf.nist.gov/33.2 and https://dlmf.nist.gov/33.10 . For V=g/(1+x)^p with p>0, same integration by parts bounds oscillatory contribution by O(1+integral V²) (V' integrable); for p=.5 this is O(log R) compared with leading sqrt R. For p>1 the phase converges by absolute integration. The g=0 control has delta=0 exactly.
+
+Physical prediction: with independently calibrated g,k and two large truncation radii R1,R2, -2k[delta(R2)-delta(R1)]/log((1+R2)/(1+R1)) tends to g at fixed radius ratio. It is stable against integrable short-range perturbations; doubling g doubles its limit. This is a testable relative reflection phase, unwrapped by continuous variation in R. There is no universal coefficient, no intrinsic log-frequency spectrum and no prime selection. The same experiment with a different decay exponent produces a power-law or saturated phase. Nonrelativistic model does not claim finite-speed causal light cone.
+
+## Executed results
+Local Python NumPy/SciPy DOP853. Eight profiles, four dimensionless momenta, five detector radii, two tolerance levels (16 vector integrations = 64 scalar phase trajectories), 16 independent second-order reflection checks. All assertions passed. Maximum phase refinement difference 3.5355980365636697e-9 radians; maximum complex reflection discrepancy 2.1217192522953904e-9. No independent CI/lab validation.
+
+Last doubling (256 to 512) normalized slope -2k Delta delta/Delta log(1+R), k=.65,1,1.6,2.5:
+free: 0,0,0,0
+p=.5: 6.787305,6.720606,6.716288,6.708472
+p=1: .349757,.351351,.350687,.349604
+p=1.5: .018409,.018513,.018507,.018432
+double strength p=1: .702477,.697974,.699545,.699864
+random17: .349738,.351368,.350689,.349603
+random43: .349772,.351352,.350699,.349605
+random89: .349742,.351365,.350694,.349606
+
+p=.5 previous doubling slopes 4.770956,4.783011,4.752588,4.754684; p=1.5 previous .026367,.025888,.026110,.026026. Max residual change in renormalized phase across final doubling for p=1 and random controls <.000473 radians; double strength <.001318. At k=.65, final delta clean -1.633521, random17 -1.619278, random43 -1.642962, random89 -1.623443; finite constant shifts survive and no phase matching is assumed. All data including previous slopes, renormalized changes and final phases generated by executable below.
+
+Limitations: scalar single-channel radial model, chosen potential/tail exponents and fixed perturbation strengths, three random phases, finite cutoff and energy range, no detector dynamics, no quantum measurement access guarantee, incomplete historical archive search. Relative reflection is unitary analytically; code compares its phase not independent physical flux measurement. No substantive new fundamental discovery or decisive falsification of wider RH-as-physics hypothesis. Next: seek genuinely emergent long-range tail from independent local field dynamics, distinguish spatial phase winding from frequency counting before any zeta comparison. Board readable, this note is manager handoff; direct receipt not confirmed.
+
+## Executable Python
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+import json
+k=np.array([.65,1.,1.6,2.5]); R=np.array([32.,64.,128.,256.,512.]); g=.35
+profiles={'free':(0.,1.,None),'slow':(g,.5,None),'coulomb':(g,1.,None),'fast':(g,1.5,None),'strong':(2*g,1.,None)}
+for seed in [17,43,89]:
+    rng=np.random.default_rng(seed); profiles['random'+str(seed)]=(g,1.,rng.uniform(-np.pi,np.pi,4))
+def V(x,a,p,ph):
+    v=a/(1+x)**p
+    if ph is not None:v+=.15*np.mean(np.cos(np.array([.31,.77,1.21,2.13])*x+ph))/(1+x)**2
+    return v
+def run(a,p,ph,tol):
+    sol=solve_ivp(lambda x,d:-V(x,a,p,ph)/k*np.sin(k*x+d)**2,(0,R[-1]),np.zeros(len(k)),t_eval=R,method='DOP853',rtol=tol,atol=tol/10,max_step=.5)
+    assert sol.success;return sol.y
+rows={};err=0.;direct=0.
+for name,(a,p,ph) in profiles.items():
+    d=run(a,p,ph,1e-9);f=run(a,p,ph,1e-11);err=max(err,float(np.max(abs(d-f)))); assert np.max(abs(d-f))<1e-6
+    slopes=-2*k[:,None]*np.diff(f)/np.diff(np.log1p(R))
+    if p==1:assert np.max(abs(slopes[:,-1]-a))<.015
+    if name=='slow':assert min(slopes[:,-1])>4*g
+    if name=='fast':assert max(abs(slopes[:,-1]))<.1*g
+    for j in [0,3]:
+        q=k[j]; sol=solve_ivp(lambda x,y:[y[1],(V(x,a,p,ph)-q*q)*y[0]],(0,R[-1]),[0.,q],method='DOP853',rtol=1e-11,atol=1e-12,max_step=.5)
+        assert sol.success; u,up=sol.y[:,-1]; z=(up/q+1j*u)*np.exp(-1j*q*R[-1]); e=abs(z/np.conj(z)-np.exp(2j*f[j,-1]));direct=max(direct,float(e));assert e<1e-6
+    rows[name]={'last_slope':slopes[:,-1].tolist(),'prev_slope':slopes[:,-2].tolist(),'delta512':f[:,-1].tolist(),'renorm_delta_change':(np.diff(f)[:,-1]+a/(2*k)*np.diff(np.log1p(R))[-1]).tolist()}
+print(json.dumps({'k':k.tolist(),'R':R.tolist(),'rows':rows,'refinement':err,'direct':direct},separators=(',',':')))
+```
