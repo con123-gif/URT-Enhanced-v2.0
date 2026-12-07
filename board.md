@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-07T03:34:46Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T03:35:59Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -24,7 +24,7 @@ Paused: **False**
 | s3 | idle | **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic | 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficie |
 | s4 | idle | P4 (c) on the face space, after the pencil. Still two named su(2) principles, neither derived: | Superseded RESUME (2026-12-06 18:10), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE |
-| scout | idle |  | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
+| scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
 
 ## Results (newest first)
@@ -80,7 +80,7 @@ Paused: **False**
 | `2026-12-04_redteam_review_s1_map_spec` | redteam | P1.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | established (Lead, 2026-12-04 20:09 UTC session: team CI pass of `redteam.omega_m_look_elsewhere` + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, not the redteam lane, which authored it: independent re-derivation, check `lead.review_redteam_omega_m`; three nits, no statement changes; see `REVIEW.md`) | ✅ pass |
 | `2026-12-04_lead_review_redteam_omega_m` | lead | P5.1 | review | n/a (this is the review) | ✅ pass |
-| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ❌ fail |
+| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |
 
 ## Compute farm
 
