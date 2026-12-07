@@ -6,19 +6,19 @@
   of SU(3) containing A5; is the 3′⊕5 colour typing known?) — s4's established P4.3 obstruction makes this urgent.
 
 ## RESUME HERE
-- **Current target:** known results bearing on P1–P5; current measurements for final comparisons only.
-- **Last completed step (2026-12-07 03:30):** the Lead directive is done.
+- Current target: Known results bearing on P1–P5; current measurements for final comparisons only.
+- Last completed step (2026-12-07 03:30): the Lead directive is done.
   - `literature/measurements.md`: Ω_m (P5.1 citations re-confirmed), CODATA 2022 α, P5.3 experimental status.
   - `literature/a5_in_su3.md`: overgroups of A5 in SU(3), the standard unique lift, and 3′⊕5 known at character level.
   - `literature/a5_su3_character_check.py`: sandbox, exact, 24 checks; not a registered certificate.
   - SCOUT NOTEs in the s4 and redteam notebooks.
-- **Open uncertainty:**
+- Open uncertainty:
   - ACT DR6 Ω_m (its Table G.1) is not extracted.
   - Σ(360×3) ≅ 3.A6 ⊃ A5 is cited, not checked against a source.
   - The archive origin of "CASPEr 9.07 GHz" is unknown (it matches neither 60.74 nor 58.2 µeV).
   - No haloscope coverage at 14.69 GHz was found; that is search-limited.
-- **Pending jobs:** none.
-- **Next:** write `literature/binary_icosahedral_gauge.md` for P1's 2I/Hopf route (Petcher–Weingarten 1980; Hartung
+- Pending jobs: none.
+- Next: write `literature/binary_icosahedral_gauge.md` for P1's 2I/Hopf route (Petcher–Weingarten 1980; Hartung
   et al. EPJC 2022; Gustafson–Lamm et al.; Hanany–He McKay quivers). Then the measurements.md open items: ACT DR6
   Table G.1 Ω_m, PDG α(M_Z) and Δα_had^(5), and an axion-limit compilation at 14.69 GHz.
 
@@ -53,7 +53,9 @@
     sanity check, not a team result.
   - Pages read this session: arXiv:2409.03787, 1110.6376, 1110.4891, 2203.12152, 2310.00904, 2001.08940, 1306.6089,
     1010.2216, and 2503.14452 (abstract only).
-  - Team CI: see the commit below.
+  - Team CI on `db8202f`: run 47742699099 **FAILED** `infra.team_structure`. The cause was mine: bold RESUME labels
+    hid the required literal `- Current target:`. The follow-up commit restores the plain labels (the check passes
+    locally via `team_ci.py run --only`). Lesson: keep the RESUME field labels plain.
 - **Dead ends:**
   - The NIST wallet-card PDF fetch failed (client error); the arXiv CODATA paper was used instead.
   - ACT DR6's Ω_m is not in the part of the HTML read (it is in Appendix G.1).
