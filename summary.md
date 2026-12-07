@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-07T04:28:36Z · [run 47749445494](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47749445494) · `88f37ab` · push · checkpoint #93
+2026-12-07T04:30:09Z · [run 47749614815](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47749614815) · `9b2498b` · push · checkpoint #94
 
 54 checks · 2 run now · 54 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 88 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 89 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 8 | 0.73s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 3 | 1.95s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 1 | 7.45s |
@@ -22,7 +22,7 @@
 | s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass ↻ | 3 | 1.93s |
 | s1 | `s1.hopf_fibre_star_c3` | P1.4f | classification | yes | ✅ pass ↻ | 2 | 147.0s |
 | s1 | `s1.hopf_general_lift_pc` | P1.4e | classification | yes | ✅ pass ↻ | 1 | 125.15s |
-| s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass | 1 | 1.8s |
+| s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass | 2 | 1.93s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 12 | 38.88s |
 | s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 9 | 1.52s |
 | s1 | `s1.v61_c11_source_scale` | P1.3 | obstruction | yes | ✅ pass ↻ | 3 | 8.79s |
