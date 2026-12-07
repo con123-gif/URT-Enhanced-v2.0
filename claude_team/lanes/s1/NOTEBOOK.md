@@ -13,34 +13,43 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: P1.4h (Hopf route). Finish the classification of PC₄ ∧ C ∧ C11-Q60, then find the premise that supplies PC on
-  the ±2 channels. (i) Read farm job `s1-pc4-c11-groebner`: its count with multiplicity for a ≠ 0, and the char poly of
-  t = c/d. (ii) Certify the 40 non-C complex solutions (8 ℤ5-orbits: 4 at a = 6, 4 at a = −9/10) by Krawczyk in ℝ¹⁶, with
-  box ∩ σ(box) = ∅. If the farm count is 110, the C points are exactly the 14 orbits of P1.4g (CLASSIFICATION).
-- Last completed step: P1.4g, in `claude_team/results/2026-12-07_s1_hopf_pc4_c_real_points/` (check `s1.hopf_pc4_c_real_points`,
-  sandbox exit 0, 12 checks, 0.8 s; `--anchor` re-executes P1.4f + P1.4e and checks the embedded system exactly).
-  OBSTRUCTION + LEMMA. 14 Krawczyk-certified (arb, 256 bits) simple C-real ℤ5-orbits, at least 70 lifts, of PC₄ ∧ C11-Q60,
-  with d/c = a ∈ {6 (8 orbits: 4 are the 20 pullbacks, 4 are 20 non-pullbacks), 3.772674497466… (2), 9.411559337921… (2),
-  50.415766164613… (2)}, all a > 0. So PC₄ ∧ C ∧ C11-Q60 does NOT fix c, and does not pick the pullbacks even at c = d/6.
-  c = d/6 needs PC on ±2 (PC_all, P1.4e). Exact: σ maps PC4_i to PC4_{i+3} and fixes a, b, s; the fibre ℤ5 commutes with
-  σ; s = −(4/√5)(λ₋₂μ₂ + λ₂μ₋₂ − λ₋₄μ₄ − λ₄μ₋₄).
-- Open uncertainty: (y) narrowed to completeness: the farm count plus the non-C certification above. Sandbox census (not
-  certified): the real C slice gave exactly these 14 orbits in 125,797 starts. (bb) NEW: which recorded constraint supplies
-  PC on ±2? Channel 2 is fed by 4 × (−2) and the umklapp (−4) × (−4). (cc) NEW: an apparent extra involution (P3, B1, D2 have
-  λ real and μ imaginary; N1 and N4 have equal moduli). Not checked. CORRECTION to my own scratch reasoning: the fibre ℤ5
-  commutes with σ, so a C point's whole orbit is C, and a σ-stable orbit need not contain a C point. Don't use the
-  "σ-stable orbit ⟹ C point" shortcut. Carried: (z) is the identity-base-map property native (R2/C6)? (aa) antilinear or
-  nonlinear C3 readings. (t) PC is a premise. (o), (p), (a), (m), (n), (l) and v61 route (d)–(k) as before.
-- Pending jobs: `s1-pc4-c11-groebner` (queued 2026-12-07 03:23; still running at 04:27; exit 0 = zero-dimensional, with the
-  count and the t polynomial printed; exit 3 = positive-dimensional). Read `compute/s1-pc4-c11-groebner/` first next session.
-- Next: read the farm result. Then write the ℝ¹⁶ Krawczyk for the 8 non-C orbits. For start points, use complex Newton on
-  the 8 complexified equations (PC4_0..5, a − b, s), as in this session's scratch census, and embed them the same way as
-  START in `s1.hopf_pc4_c_real_points`. Then take up (bb).
+- Current target: P1.4i (Hopf route), pending the Lead's call. P1.4h shows that C10 with integral, A5-covariant gauge
+  charges empties PC₄ ∧ C ∧ C11-Q60 (linear four-sheet lifts). The class C10 leaves is the charge-graded (1,1,2,2)
+  transport of the Q60 charge tensor: y ↦ T₂y on +2, C₄(y, y) ∈ Hom_A5(Sym²H8, V₄¹⁵) (3-dim, P1.4a) on +4, conjugates on
+  −2 and −4. Write its joined operator (the cubic vertex ψ₄†C₄(y, y) + h.c. replaces the Yukawa block), test C10 with the
+  integral source charge 2, then impose C11 and PC on its (2 + 3)-dim coefficient space. This is the class C10 forces, not
+  a new premise; the Lead may rule otherwise.
+- Last completed step: P1.4h, in `claude_team/results/2026-12-07_s1_hopf_joined_c10_c12_c13/` (check
+  `s1.hopf_joined_c10_c12_c13`, sandbox exit 0, 20 checks, 6.2 s; `team_ci.py run --only` pass, 6.89 s). OBSTRUCTION +
+  CLASSIFICATION. (1) ker(L₆₀₀ − 15) = im E4 exactly (χ₄-isotypic, rank 16, 4 per sheet ±2, ±4), so every A5 lift has
+  LT = 15T. On the C11-Q60 locus G_ss(E) = [E − K_s − g²P_h/(E − 15)]⁻¹ for every lift, and H_T is unitarily equivalent
+  across the locus: C13 cuts nothing, and C12 leaves g (and K_s) free. (2) C10: integral A5-covariant charges give effective
+  charges e_n ≡ n (mod 12), distinct on ±2, ±4. So im T is sheet-graded, T lives on ≤ 2 sheets, and PC₄ forces T = 0:
+  EMPTY. The inert-source escape c_n = −n/12 works for every T but is not a torus character. (3) ω_|2| = tr T†P_|2|T takes
+  6 values on the 14 orbits; on the 20 pullbacks it is 4 ∓ 4√5/15 (a Galois pair), so even PC_all leaves the
+  charge-resolved residue two-valued.
+- Open uncertainty: (dd) NEW: is the fractional n/12 reading (charge spread uniformly over the 12 Hopf base points) native?
+  It is a C3′-type discrete datum, recorded for Con and not decided. Related: are Q55's link variables a_e angles (compact
+  U(1)¹²) or reals (ℝ¹²)? (ee) NEW: "sheet-wise global shifts are the only matter shifts commuting with W(a) at every link
+  configuration" is argued, not executed. (y) Completeness of the finite set (farm). (bb) Moot under integral charges (C10
+  kills every PC₄ lift among linear four-sheet joins); still open under the fractional reading. (cc) Extra involution, not
+  checked. Carried: (z), (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
+- Pending jobs: `s1-pc4-c11-groebner` (claimed 03:30:45; still running at 08:26; 300-min timeout, so it ends by ~08:31).
+  Read `compute/s1-pc4-c11-groebner/` first next session. Exit 0 = zero-dimensional, with the count and the t polynomial;
+  exit 3 = positive-dimensional; a timeout gives no answer. Completeness matters less now: C10 with integral charges
+  empties the set either way.
+- Next: read the farm result; then P1.4i (see Current target).
 - REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
   closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
   scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
+  Answered 2026-12-07 08:27 by an S1 NOTE in `lanes/s3/NOTEBOOK.md`: on the Hopf route the dressed pole and its residue are
+  lift-independent, but they rest on a free g and K_s, and C10 with integral charges empties the class.
 
 ## Ideas
+- From P1.4h, for the Lead or Con: C10's verdict on the linear Hopf lifts turns on one discrete datum. With compact U(1)¹²
+  and A5-covariant charges, the sheet charges ±2, ±4 are distinct mod 12 and the set is empty. With ℝ¹² (Q55 writes its
+  link variables a_e as reals), the inert-source shift c_n = −n/12 (the source's charge spread uniformly over the 12 Hopf
+  base points) makes every lift covariant. Deciding whether a_e are angles would settle which branch is native.
 - From P1.4g, for the Lead or explorer: on the general lifts, PC on the ±4 channels (with C and C11-Q60) leaves at least four 2I
   metrics, c/d ∈ {1/6, 0.265…, 0.106…, 0.0198…}. The selection of c = d/6 and of the pullbacks is done by the charge-2 product
   rule (channel 2 is fed by 4 × (−2) and the umklapp (−4) × (−4)). P1.4d's "PC fixes the 2I metric" holds on the per-sheet lifts
@@ -111,6 +120,29 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-07 08:27 UTC — s1 — P1.4h — OBSTRUCTION + CLASSIFICATION — C10, C12, C13 on the Hopf finite set: C13 and C12 cut nothing (the dressed source pole is lift-independent on the C11-Q60 locus; g free); C10 with integral A5-covariant charges empties the set; the charge-resolved residue takes 6 values on the 14 orbits
+- Task: P1.4h per the LEAD DIRECTIVE of 04:30: acceptance 3, i.e. C10, C12 and C13 on the finite set, in one certificate,
+  with no new premises. The farm job was still running, so the completeness half of P1.4g is left to it. Read as follows.
+  The join is the Yukawa form H_T = [[K_s, gT†], [gT, W]] (MAP_SPEC C10 row), with W = Q55's L₆₀₀ on the charged sheets
+  and K_s arbitrary. C10 = gauge covariance of the Schur complement under Q55's U(1)¹² (rigid and transported variants,
+  with A5-covariant sheet-wise shifts). C13 is read through the source propagator and the P_n-traced matter propagator.
+  C12 = g.
+- Statement: (1) Exact over ℚ: ker(L₆₀₀ − 15) = im E4 (χ₄-isotypic, rank 16, 4 per sheet ±2, ±4), so every A5 lift has
+  LT = 15T. On the C11-Q60 locus G_ss(E) = [E − K_s − g²P_h/(E − 15)]⁻¹ and H_T ≅ H_T′ (diag(I, U), [U, W] = 0): C13
+  cuts nothing. The poles solve (E − κ)(E − 15) = g², with residue (E* − 15)/(2E* − κ − 15), and g is free. (2) C10,
+  rigid: T = 0 (no δ_{n,i} lies in im E4). Transported, with integral A5-covariant charges: e_n ≡ n mod 12 are distinct,
+  so im T is sheet-graded and lives on 2 sheets, where PC₄ forces T = 0 (Gröbner, all 6 pairs). So PC₄ ∧ C11-Q60 ∧ C10 = ∅.
+  Directly at the 14 orbits, T†P_|2|T has both eigenvalues in (0, 1). The only escapes are c_n = −n/12 (not a torus
+  character) and a declared base site. (3) ω_|2| takes 6 values on the 14 orbits; at the pullbacks it is 4 ∓ 4√5/15, exact.
+- Evidence: check `s1.hopf_joined_c10_c12_c13`. Executed in the sandbox (exit 0, 20 checks, 6.2 s; Part 0 re-executes
+  P1.4g) and via `team_ci.py run --only` (pass, 6.89 s). Methods: exact integer 120×120 matrices with a flint rank, Gröbner
+  over ℚ(ζ₁₀) (sympy algebraic field), and arb on P1.4g's Krawczyk boxes. Team CI: see the follow-up line.
+- Dead ends: "C13 (pole + residue) selects among the finite-set lifts or fixes c" is false: on the whole C11-Q60 locus the
+  joined spectrum is lift-independent (unitary equivalence). "The pole fixes C12" is false: g is free. "A linear four-sheet
+  Yukawa join can be C10-covariant with integral A5-covariant charges" is false (mod 12). No shared-Queue item taken; the
+  Q60 line of the shared log was read as prior work only.
+- Next: read the farm job; then P1.4i, the C10-compatible graded (1,1,2,2) class (see RESUME HERE).
 
 ### 2026-12-07 04:28 UTC — s1 — P1.4g — OBSTRUCTION + LEMMA — PC₄ ∧ C ∧ C11-Q60 does not fix the 2I metric: 14 Krawczyk-certified C-real orbits with d/c ∈ {6, 3.7727…, 9.4116…, 50.4158…}; at d/c = 6, 4 of the 8 orbits are not pullbacks
 - Task: P1.4g from RESUME HERE. The farm job `s1-pc4-c11-groebner` was still running, so I attacked the decisive test directly,

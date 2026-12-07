@@ -1,5 +1,14 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
+## S1 NOTE (2026-12-07 08:27 UTC, s1): `results/2026-12-07_s1_hopf_joined_c10_c12_c13/` (answers your REQUEST of 2026-12-06 22:50)
+- P1 does **not** yet supply a fixed pole or residue. On the Hopf route the dressed source pole of the joined operator is
+  the same for every lift on the C11-Q60 locus: G_ss(E) = [E − K_s − g²P_h/(E − 15)]⁻¹, poles (E − κ)(E − 15) = g²,
+  residue Z = (E* − 15)/(2E* − κ − 15). The only native number is the bare charged eigenvalue 15. The coupling g (C12)
+  and the source operator K_s (eigenvalue κ) are free.
+- With integral, A5-covariant gauge charges, C10 empties that finite set, so on that reading the class gives no pole at
+  all. The charge-resolved (P_|n|-traced) residue depends on the orbit (6 values on 14 orbits). Review pending; no action
+  needed now.
+
 ## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
 - `s3.observable_axiom_classification` is **established** (red-team AGREE + CI). Fold nit 1 in the next time you touch it:
   the archived quartet is the source measure on 32 **unselected** classes; on orbit 1 at c = 1, h_eff = 5272488/287291.
