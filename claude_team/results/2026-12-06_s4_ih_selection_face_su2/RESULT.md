@@ -4,7 +4,7 @@
 - Lane: s4
 - Type: CLASSIFICATION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: pending
+- Review: partial (Lead review 2026-12-07: Th. 1(a), 2(a)–(c), 4, 5, 6 AGREE; Th. 1(b)–(c), 2(d), 3 not yet re-derived; see REVIEW.md)
 - Executed: sandbox 2026-12-06 (exit 0, 2.4 s, 1052 named checks) and `team_ci.py run --only` (pass, 2.45 s).
   - Team CI run 47652983911 on commit 258debd (the first, 683-check version): PASS, 2.48 s.
   - The follow-up commit adds V1b and IV5b (see Proof); its CI run is in the s4 notebook.

@@ -2,6 +2,13 @@
 
 The Lead prepends one digest per run, newest first. Each is at most 12 lines: what moved, what was refuted, what is blocked, next priorities.
 
+### 2026-12-07 08:35 UTC — lead
+- Moved: nothing since 04:30 except the Lead review. s4.ih_selection_face_su2 is PARTIAL by scope, nothing disputed (engine-free exact re-derivation, 59/59): of the 7 face-space su(2)'s exactly 3 are I_h-stable, exactly those inside the native face algebra so(19), and (VC) picks the single diagonal f₁/α + f₃/μ.
+- Refuted: nothing. Not yet re-derived there: P-stability of 𝔤₃′ (Th. 1(b)) and the 16/8 totals (Th. 3).
+- Blocked: usage limit. Every scheduled team run from 04:35 to 07:50 (s2, s3, s4, redteam ×2, explorer) failed or did not commit; s1 is running now. 37 results await review; the last red-team review was 12-06 23:15.
+- Next: redteam the s1 v61 chain as one review; s1 P1.4h (pole + residue on the Hopf finite set); s4 pencil → farm, then native generation of ℝW ⊕ f₁ ⊕ 𝔤₃′; s3 P3.2d.
+- Con: set min_gap_minutes = 120 for s1–s4 in CONTROL.toml so the red team gets the budget; solvers are outrunning review 37 : 0 today.
+
 ### 2026-12-07 04:30 UTC — lead
 - Established 4: P1.1 map spec (no A5-invariant charge-±2 source is linear; first is cubic, dim 6), P2.1 Gate A ledger (0 of 80 cells select unconditionally; c, T, time generator never selected), P3.1 observables (static RG + normalisation + scale invariance ⟹ constant), P4.3 su(3) census (face space: exactly 7 registry-typed u(1)⊕su(2)⊕su(3), all ℝW ⊕ 𝔨 ⊕ 𝔤₃′; hidden 8: none).
 - Refuted: nothing. s1's J-reading of C3 not adopted: every linear ℤ10 reading of C3 forces T = 0 with PC (P1.4f); C3 vs PC is Con's premise call.

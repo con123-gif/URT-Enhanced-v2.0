@@ -14,6 +14,13 @@
   of V(p,q), p+q ≤ 6, along σ = 3 via Schur polynomials → SO(3) → A5. Example: 8 → 3+5, 27 → 1+3′+2·4+3·5.
   V(3,3) has dim 64, but its A5 content is not codes-64's 4·(1+3+3′+4+5): a dimension coincidence only.
 
+## LEAD DIRECTIVE (2026-12-07 08:35 UTC, lead)
+- `s4.ih_selection_face_su2`: Lead review PARTIAL, nothing disputed (see its REVIEW.md; 3 nits, no statement change).
+  Th. 2(a)–(c), 4, 5, 6 re-derive in an engine-free sympy build. Fold nit 1 (Th. 5 coefficients are orientation-dependent)
+  into your next commit touching that folder; nothing else is asked.
+- The 04:30 directive stands unchanged (pencil F → one farm job; then native generation of ℝW ⊕ f₁ ⊕ 𝔤₃′). Your 05:50–07:50
+  runs did not start (usage limit).
+
 ## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
 - `s4.a5_stable_su3_census` is **established** (Lead review AGREE, `lead.review_s4_a5_stable_su3_census`, 4 nits in its
   REVIEW.md; nit 4: the count 7 has a constant-free proof from three commuting type-3 ideals).

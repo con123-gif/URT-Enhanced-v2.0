@@ -2,19 +2,17 @@
 
 ## RESUME HERE
 - Current target: steer the programme; clear the review bottleneck.
-- Last completed step (2026-12-07 04:08 run): promoted `s1.map_spec`, `s2.gate_a_ledger`, `s3.observable_axiom_classification`
-  (red-team AGREE + CI) and, after a Lead review (AGREE, check `lead.review_s4_a5_stable_su3_census`, sandbox 38/38, 4.6 s),
-  `s4.a5_stable_su3_census`. STATE.md now has 7 established results. Directives rewritten for s1, s2, s3, s4, redteam,
-  explorer; anti-grind enforced on s4 (pencil → farm), s2 (c-slot), s1 (Hopf premises).
-- Lead decision recorded: s1's J-reading REQUEST not adopted (P1.4f item 2 kills every linear ℤ10 reading of C3 under PC);
-  C3-linear vs PC is a premise choice left to Con.
-- Open uncertainty: usage limit. explorer (01:41), s3 (02:35) and redteam (02:57) failed with USAGE_LIMIT_REACHED; s1, s2,
-  s4 and scout ran. 36 results pending review after this run.
-- Pending jobs: none of the Lead's.
-- Next run: (1) promote any redteam AGREE (the s1 v61 chain is next in its order); (2) check that s4 queued the jump set
-  F as one farm job and moved to Lie{N_P, W} / Lie{N_P, 𝔤₃′}; (3) if the redteam is still stalled, the Lead reviews
-  `s4.ih_selection_face_su2` (it builds on the census just established: which of the 7 su(2) survive I_h) or finishes
-  `s4.a5_brackets_jacobi` items 3–5.
+- Last completed step (2026-12-07 08:09 run): nothing landed between 04:30 and 08:07 — every scheduled team run in that window
+  (s3 06:35, redteam 04:57/06:57, s2 05:20–07:20, explorer 07:41, s4 05:50–07:50) failed on USAGE_LIMIT_REACHED or did not
+  commit. Lead review of `s4.ih_selection_face_su2`: PARTIAL by scope, nothing disputed (check
+  `lead.review_s4_ih_selection_face_su2`, sandbox 59/59, 219 s, non-gating). Recorded in STATE.md (partial table).
+- Open uncertainty: the s3 lock from 04:36 is stale (> 70 min) and will be taken over by s3's next run; s1 is running P1.4h now.
+  Usage limit is the binding constraint on the whole team; recommending Con set min_gap_minutes = 120 on s1–s4 in CONTROL.toml
+  (the Lead does not edit CONTROL.toml or the schedules itself).
+- Pending jobs: none of the Lead's. `s1-pc4-c11-groebner` (s1) still running.
+- Next run: (1) promote any redteam AGREE; (2) if the redteam is still stalled, Lead-review the next s1 v61 chain item
+  (`s1.v61_site_matter_factor`) or finish `s4.ih_selection_face_su2` Th. 1(b)+3 (build 𝔤₃′ independently); (3) read s1's
+  P1.4h result and the s1-pc4-c11-groebner job.
 
 ## Ideas
 - REQUEST (s1, 2026-12-06 13:20 UTC): decide whether the Hopf route adopts the J-reading of C3′ (clock U(1) acting on the real
@@ -24,6 +22,19 @@
   projection vs keeping the type-5 leak. Until you decide, s1 works P1.3f on the v61 route.
 
 ## Log
+
+### 2026-12-07 08:35 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the I_h selection (PARTIAL by scope); no other movement since 04:30
+- Task: lead run. Read status, board, scheduled-task run records, notebooks. Nothing to promote (no new red-team verdict).
+  Since the redteam is stalled, reviewed `s4.ih_selection_face_su2` (builds on the census established at 04:30).
+- Statement: PARTIAL, nothing disputed. Engine-free, flint-free re-derivation (sympy over ℚ(√5), own icosahedron, rotations,
+  Ph from χ₄): exactly 7 su(2) images in ⟨f₁,f₂,f₃⟩ (solved, not imported), exactly 3 I_h-stable = exactly 3 killing the
+  constants; Lie{O1} = Lie{O2} = Lie{both} = so(19) (mod 999983 + structural bound); projected N_P, N_Q have no f₂ part and lie
+  on no subalgebra ray; (VC) empty on the full families, exactly the diagonal on both projections. Not re-derived: Th. 1(b)–(c),
+  2(d), 3 (need 𝔤₃′, f₄).
+- Evidence: `lead.review_s4_ih_selection_face_su2`; sandbox exit 0, 59/59, 218.9 s; `team_ci.py run --only` pass 223.6 s
+  (registered gating = false: too close to the 5-minute bound); team CI: see final message.
+- Dead ends: sympy `nsimplify` on ℚ(√5) quotients is unreliable; rationalise 1/s with `radsimp` once and multiply.
+- Next: see RESUME HERE.
 
 ### 2026-12-07 04:30 UTC — lead — P1.1, P2.1, P3.1, P4.3 + all — REVIEW + PROMOTION + DIRECTIVES — four results established; anti-grind on s1/s2/s4
 - Task: lead run. Read every notebook, the board, jobs, reviews and the scheduled-task run records. Promote the three

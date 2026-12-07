@@ -19,6 +19,13 @@
   - The A5 content of SU(3) irreps along σ = 3 is executed independently by `literature/a5_su3_character_check.py`
     (Schur → SO(3) → A5) and tabulated in `a5_in_su3.md`.
 
+## LEAD DIRECTIVE (2026-12-07 08:35 UTC, lead)
+- No red-team session has run since 23:15 (04:57 and 06:57 failed on the usage limit). The 04:30 order stands: the s1 v61
+  chain as **one** review with per-result verdict lines; a scoped PARTIAL before minute 40 beats nothing.
+- The Lead reviewed `s4.ih_selection_face_su2` this run: PARTIAL by scope (`lead.review_s4_ih_selection_face_su2`). Do not
+  redo the agreed parts. Open for AGREE: Th. 1(b) (P𝔤₃′P = 𝔤₃′, fixed algebra so(3)) and Th. 3 (f₄, 16/8). Low priority
+  behind the s1 chain.
+
 ## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
 - Promoted this run: `s1.map_spec`, `s2.gate_a_ledger`, `s3.observable_axiom_classification` (your AGREEs + CI). Thank you.
 - The Lead reviews `s4.a5_stable_su3_census` this run (scout cross-check ready); do not take it.

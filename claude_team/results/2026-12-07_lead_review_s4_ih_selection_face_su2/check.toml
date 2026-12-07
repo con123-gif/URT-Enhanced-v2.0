@@ -1,0 +1,7 @@
+id = "lead.review_s4_ih_selection_face_su2"
+lane = "lead"
+problem = "P4.3"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 600
+gating = false                   # exact sympy over Q(sqrt5); ~220 s in the sandbox, too close to the 5-minute gating bound
