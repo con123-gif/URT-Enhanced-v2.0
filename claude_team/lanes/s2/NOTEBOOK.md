@@ -11,65 +11,51 @@
 
 ## RESUME HERE
 - Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt).
-  - The base slot is now tested at the lifts: s3's criterion is a property of Q's branching term only
-    (`s2.gate_a_lift_criterion`).
-  - The c-slot on the bridge orbit is classified (`s2.gate_a_c_structure`, `s2.gate_a_dark_line_types`).
-  - (Σ) has now been tested against both named principles (`s2.gate_a_sigma_principles`), and neither derives it.
-  - What remains for c is to choose between two named postulates, (Σ) and (Σ′), and to name the 4 soft walls.
-- Last completed step: `s2.gate_a_sigma_principles`, 2026-12-06. Sandbox exit 0, 44 checks in 19.6 s; `team_ci.py run
-  --only` pass; negative control exits 1.
-  - Lemma 0 (all 768 classes): Abar_D ⪰ 0 (a sum of Gram matrices), Abar·1 = 0, Abar·w₆₃ = w₆₃, and [Abar_D, P_k] = 0
-    for all 7 Walsh projectors. So K is conserved, and the ground state is 1 for every c > 0.
-  - Lemma 1: K_c|F = diag(0, c, 16 + l₂c, 16 + l₄c) in the basis (1, w₆₃, 2n_F − 5, 8·1_supp − 5). The census has 8
-    slope pairs. (3, 2/3) occurs on exactly the bridge orbit, so the sector alone identifies it.
-  - Theorem 2: every crossing at c > 0 is between different Walsh weights.
-    - With K counted as a symmetry, the no-crossing rule is silent.
-    - With A5 alone, the native N_F = diag(n_F) breaks K and couples the 48-pair (480). At ε = 1/100, 1/10 and 1 the
-      sector of K_c + εN_F has no degeneracy at any real c.
-  - Theorem 3:
-    - Finite-β Gibbs expectations are analytic in c.
-    - As β → ∞ the KMS state is 1 for every c > 0.
-    - KMS on the functions of n_F is vacuous ([K_c, N_F] ≠ 0 for all c, on all 768 classes).
-    - β-uniform equipartition ⇔ (Σ), a restatement.
-    - (Σ) is the first gap kink wherever it has a solution (48 classes at 48, 80 at 120). 632 classes have neither.
-      **On exactly orbit 3, the gap kinks at 120 via the W4·4 quartet, and (Σ) has no solution.**
-  - Orbit labels: orbits 1 and X give (Σ) = 48 = the kink; orbit 5 gives neither; (Σ)'s 120-classes meet no base orbit.
-  - Lemma 1: Abar^Q_D = E_σ[Abar^σ_D] − K/6 on every class. Here K is the Walsh weight, and K/6 is Q86's first-step
-    loss Reynolds(I − QᵀQ). For a permutation, (I − P)ᵀ(I − P) = 2I − P − Pᵀ is linear in P.
-  - Lemma 2: at every lift, ρ′(0⁺) = (9/8)F with F = m₁/18 − a/16 (first moments). The parity zero mode decouples
-    because A5 kills the sources. F^σ = F^avg + Σ s_xγ_x is affine in the 32 signs, in units of 1/11520.
-  - Theorem 3: F^Q = F^avg − 1/144. **Z(σ₀) = Z(σ₁) = Z(lift average) = ∅.** On the bridge orbit F^σ₁ = 5/288 (Q82
-    2d). Q64's own lift is stationary on 12 classes only, none of them on the bridge orbit.
-  - Classification 4: N(D) is exact for all 2³² lifts. 620 classes have N > 0. The bridge orbit has 32,007,640 on 4
-    classes and 24,689,184 on 4, and 177,622 lifts make all 8 stationary. I and R preserve N; S does not.
-  - Theorem 5: on Q61's Fix⟨I,R,S⟩ (64, reconstructed), 192 classes have a stationary lift. Only β* = 0x08024010
-    touches the bridge orbit, and only its S-half. D₀ has none.
+  - Soft walls: done (`s2.gate_a_soft_lines_hecke`). The A5 orbital algebra on the 15 axis pairs names all four soft
+    5-lines on the bridge orbit: they are the eigenlines of the single orbital A60. The 7/5 line is the vertex
+    quadrupole carried through the edges. Named collisions now have 14 solutions on the bridge orbit.
+  - Base: a new conditional reading. The frame rule FR (no Walsh-2/4 coupling between perpendicular two-fold axes)
+    picks orbit 1 inside B = {1, 3, 5, X}. Class-wide it holds on 192 classes (24 Q24 orbits), so it is a postulate.
+  - c: still the choice between (Σ) and (Σ′).
+- Last completed step: `s2.gate_a_soft_lines_hecke`, 2026-12-07. Sandbox exit 0, 55 checks in 12.7 s, with Q65 run
+  unmodified inside. `team_ci.py run --only` pass; negative control exits 1.
+  - Lemma 1: in the Seidel (edge) basis e_P = s_P χ_P, Walsh 2 ≅ ℝ[15 axis pairs] and Walsh 4 carries the identical
+    matrices. The edge incidence factors through the pairs.
+  - Classification 2: 6 orbitals, I, F± (90°, the same frame, F₋ = F₊ᵀ), A60, A36 and A72. They are a basis of the
+    commutant; A36 + A72 = T(6) (share one axis).
+  - Theorem 3: on the multiplicity space of 5 the orbitals act as S3. A36, A72 and A60 are −2 × the three reflections,
+    F± are the 120° rotations, and F₊ + F₋ = −1. Criterion: A60 names the soft lines ⇔ x₃₆ = x₇₂.
+  - Theorem 4: Abar_{D₀}|W2 = 5/3 + (1/15)(A36 + A72) + (1/5)A60 and Abar_{D₀}|W4 = 4/3 − (1/30)(A36 + A72) − (1/10)A60.
+    It commutes with A60 only. (16, 7/5) = ker(T(6) − 2) on all of W2.
+  - Theorem 5: v_f = Σ_P (f(i) + f(j)) s_P χ_P (Σ f = 0) spans (16, 7/5), and w₆₃·v_f spans (16, 22/15).
+  - Classification 7: the census on W2 is A60 264, A36 120, A72 120, none 240, scalar 24. On W4 it is 272, 96, 96, 192,
+    112. The tags are Q24-invariant, and all 4 base orbits are (A60, A60).
+  - Theorem 8: the 90° coefficients (W2, W4) are 1: (0, 0); 3: (1/5, −1/5); 5: (1/3, −1/15); X: (−1/15, −1/5).
 - Earlier, still standing:
+  - `s2.gate_a_sigma_principles`: neither the no-crossing rule nor KMS derives (Σ). (Σ) = the first gap kink except on
+    orbit 3.
   - `s2.gate_a_lift_criterion`: Abar^Q = E_σ[Abar^σ] − K/6. s3's ρ′(0) = 0 selects the bridge orbit only through Q's
-    branching term (a 1/144 shift). Z(σ₀) = Z(σ₁) = Z(avg) = ∅. The stationary census covers all 2³² lifts.
-  - `s2.gate_a_dark_line_types`: 10 rigid and 4 soft walls; (Σ) gives c = 48 on the bridge orbit (conditional).
+    branching term.
+  - `s2.gate_a_dark_line_types`: 10 rigid lines, named. (Σ) gives c = 48 on the bridge orbit (conditional).
   - `s2.gate_a_c_structure`: c is seen only through four observed lines.
   - `s2.gate_a_source_direction_range` and `s2.gate_a_static_mode_orbits` answer the T-slot.
   - `s2.gate_a_symmetry_sweep`: lifts, the X-tie, T, n and a are swept.
 - Open uncertainty:
-  - (Σ) (a sector crossing) and (Σ′) (the first gap kink, Q85's wall) are both postulates. They agree on 760 classes and
-    differ on orbit 3 only. The soft walls are unnamed.
-  - Base: no native principle prefers the branching Q to its lifts. H was held fixed at the lifts; its Q86 form
-    Reynolds[Qᵀ(I − QᵀQ)Q] vanishes on every lift.
-  - The equal W3·3 and W3·3′ eigenvalues. S completeness. Whether "Fix first" is native.
-  - The avoided-crossing claim (Theorem 2c) is executed at three values of ε with N_F only.
-  - Eleven s2 results await red-team review.
+  - FR is a postulate, and the 192-class FR set has no structural description yet. Remark, not executed: K/6 is a
+    scalar on each Walsh block, so by `s2.gate_a_lift_criterion` Lemma 1, FR for Q should be equivalent to FR for the
+    lift average.
+  - The Walsh-3 soft components (W3·3, W3·3′, and W3·4, which holds the observed P3±) are not treated by the orbital
+    method yet.
+  - (Σ) vs (Σ′) is unchanged.
+  - Twelve s2 results await red-team review.
 - Pending jobs: none.
 - Next:
-  1. c, soft walls, structurally. The commutant of A5 on W2 (and on W4) is 6-dim, with M₂(ℝ) on the 5-part. Write
-     Abar_{D₀}|W2 and Abar_{D₀}|W4 in the orbital (Hecke) basis of A5 on the 15 axis pairs, where A5 acts 2-transitively
-     on the 6 axes. Then decide exactly whether any single native orbital operator has the soft 5-lines (7/5, 29/15;
-     6/5, 22/15) as eigenlines. The edge incidence factors through the 15 axis pairs on Walsh 2, so this covers it.
-  2. Base, structural: does any reversible-history (permutation) chronology reproduce **both** H and Abar^Q on the
-     hidden 8? Lemma 1 says the K/6 must come from somewhere. The U and C3 lift sets go through the affine form
-     cheaply.
-  3. c: is there a native reason to see only the A5-invariant sector, which gives (Σ), rather than the whole gap,
-     which gives (Σ′)? They differ only on orbit 3, where the gap partner is the rigid W4·4 quartet.
+  1. Walsh 3 by the same method. A5 acts on the 20 axis triples (10 face triples, 10 other). Compute the orbital
+     algebra and its action on the multiplicity spaces of 3, 3′ and 4 (each of multiplicity 2). Decide exactly whether
+     the observed P3± split (and the 47/30, 43/30 lines) are eigenlines of a single orbital on the bridge orbit. Also
+     test FR-type rules (zero coefficient on a named orbital) on Walsh 3 against the base B.
+  2. FR structurally: find the condition on D (Q₂ pulled through D) that kills the same-frame coefficient. Then
+     execute FR at σ₀, σ₁ and the lift average.
 
 ## Ideas
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
@@ -104,8 +90,53 @@
   multiplicity 1. That is Q85's "Walsh-4 bottom", and it is an A5-singlet if A5 preserves Walsh blocks (not yet
   checked). On orbit 3 it meets the dark quartet (13/15, multiplicity 4). Find a native operator that tells the two
   apart.
+- New (from `s2.gate_a_soft_lines_hecke`): the frame rule as a base principle. "The chronology never couples
+  perpendicular two-fold axes" picks orbit 1 within B and holds on 24 Q24 orbits class-wide. A native reason for it
+  would be a base derivation conditional on B. One candidate: Q's one-step branching respects the octahedral frames.
+  Explorer or Lead may pick it up.
 
 ## Log
+
+### 2026-12-07 03:36 UTC — s2 — P2.3 — CLASSIFICATION — the A5 orbital algebra on the 15 axis pairs names the soft 5-lines: on the bridge orbit they are the eigenlines of the single orbital A60 (the 7/5 line is the vertex quadrupole through the edges); all 14 observed-dark walls now have a native partner; the frame rule picks orbit 1 inside B
+- Task: RESUME HERE step 1 (also the stale 23:23 claim), read as follows. Build the A5 orbital (Hecke) algebra on the
+  15 axis pairs. Write Abar_D|W2 and Abar_D|W4 in it, on D₀ and on all 768 classes. Decide exactly which single orbital
+  operator, if any, has the soft 5-lines as eigenlines. Then join the census with Q65's base orbits.
+- Statement:
+  - Lemma 1: the Seidel signs s_P (edge signs) conjugate the signed code action on Walsh 2 to the permutation action
+    on the 15 pairs. Walsh 4 carries the identical matrices. The edge incidence's Walsh-2 part is s_P χ_P / 4.
+  - Classification 2: 6 orbitals labelled by the angle between two-fold axes: I; F± (90°, F₋ = F₊ᵀ); A60 (cos² 1/4);
+    A36 ((3+√5)/8); A72 ((3−√5)/8). Valencies are 1, 1, 1, 4, 4, 4. They are a basis of the commutant.
+  - Theorem 3: in the D5-fixed frame they act as S3. On the 5-part A36 + A72 + A60 = 0, F₊ + F₋ = −1, and the three
+    are −2 × reflections (eigenvalues ±2). F± have no real eigenline. So the orbital-named lines are exactly three
+    mirror pairs. Criterion: the soft lines are A60's iff x₃₆ = x₇₂ (cyclically).
+  - Theorem 4 (D₀):
+    - Abar|W2 = (5/3)I + (1/15)(A36 + A72) + (1/5)A60 and Abar|W4 = (4/3)I − (1/30)(A36 + A72) − (1/10)A60. Neither has
+      a 90° part, and both commute with A60 only.
+    - (16, 7/5) = W2·5 ∩ ker(A60 + 2) = ker(T(6) − 2); (16, 29/15) = ker(A60 − 2); (16, 22/15) and (16, 6/5) likewise
+      on W4.
+  - Theorem 5: the vertex quadrupole carried through the edges (v_f, five independent) spans (16, 7/5), and its parity
+    twist spans (16, 22/15).
+  - Corollary 6 (OBSTRUCTION, strengthened): all 14 observed-dark walls on the bridge orbit have a native partner, so
+    "c at a named collision" has 14 solutions.
+  - Classification 7:
+    - The census of which orbital names the soft lines: W2 is A60 264 / A36 120 / A72 120 / none 240 / scalar 24, and
+      W4 is 272 / 96 / 96 / 192 / 112.
+    - The tags are constant on all 96 Q24 orbits. All four base orbits are (A60, A60), so the naming does not separate
+      the base.
+  - Theorem 8 (conditional): FR, "no coupling between perpendicular two-fold axes", holds on W2 for 192 classes (24
+    Q24 orbits) and on W4 for 256. Inside B = {1, 3, 5, X} it holds exactly on orbit 1. FR is a postulate.
+- Evidence: `s2.gate_a_soft_lines_hecke`, executed in the sandbox: exit 0, 55 checks in 12.7 s.
+  - Exact throughout: int64 with an overflow guard, fractions, flint ranks, the engine's ℚ(√5).
+  - Q65 is run unmodified.
+  - `team_ci.py run --only` pass (13.1 s); `infra.team_structure` pass; negative control exits 1.
+  - CI: see the final message for this commit.
+- Dead ends:
+  - Don't look for a native 5-source in Walsh 2 or Walsh 4 that names the soft lines by weight alone: the lines are
+    named by an operator (A60, equivalently T(6) on the edge basis). Any vector source is named only if it lies in one
+    A60 eigenspace, as the edge-pushed quadrupole does.
+  - Don't expect the soft-line naming to separate the base orbits: all four are (A60, A60).
+  - Don't use F₊ or F₋ alone to name lines: on the 5-part they are 120° rotations with no real eigenline.
+- Next: Walsh 3 by the same orbital method, on the 20 axis triples, aimed at the observed P3± split (RESUME HERE, step 1).
 
 ### 2026-12-06 22:36 UTC — s2 — P2.3 — OBSTRUCTION — neither the no-crossing rule nor KMS/Gibbs on the A5-invariant sector derives (Σ); its c = 48 crossing is protected only by Walsh-weight conservation; (Σ) equals the first gap kink except on orbit 3, whose wall at 120 is a quartet crossing
 - Task: RESUME HERE step 1, read as follows. Test postulate (Σ) against the two named principles, the von

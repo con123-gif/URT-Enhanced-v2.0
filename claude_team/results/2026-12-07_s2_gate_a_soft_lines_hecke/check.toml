@@ -1,0 +1,7 @@
+id = "s2.gate_a_soft_lines_hecke"
+lane = "s2"
+problem = "P2.3"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
