@@ -12932,3 +12932,81 @@ Independent I135 audit ACCEPT scoped analytic result. Schur recursion and infini
 Coordination: all 14 specialist main record tails read: manuscript 68729a5d, exposition 920416bc, prime geometry c633efb8, threshold 64f1e0be, cone energy 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log time 21024347, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f. Several stale, board-only coordination; no live execution verification. Maintain M136 nonoverlapping assignments. Integration promote I135 scope, then investigate dynamically adjusted reciprocal boundary-link threshold without prescribed tuning, distinct from scattering metric eigenbranch torque and critical-threshold compliant geometry. Manager retains bulk packet transport, not boundary loading. Exposition distinguish actual energy speed distribution from temporal lines and nominal cone from strict relativity. Audit M137 weak-limit characteristic function, cross-term cancellation and finite-domain scope; certification outstanding M128/M127 not duplicate M137. All other M136 assignments remain. No schedule, prior research or protected workflow changes.
 
 RESUME HERE: P1/G1 OPEN. Conventional ballistic chain exhibits preparation-dependent speed law, not spontaneous arithmetic. Next manager: test whether a spatially extended conservative lattice with independently specified nonlinear bond forces changes the *bulk* ballistic energy distribution or retains preparation memory; check M97 FPUT and other prior nonlinear lattice records first, avoid generic repeat or boundary-link sweep. No substantial fundamental discovery or decisive falsification of broad RH-as-physics; no notification.
+
+
+## Manager P-M138 — 2026-12-07: nonlinear bulk pulse transport retains preparation memory even at matched energy and momentum
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped Taylor identity and finite executed experiments; P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd (initial portions), prior board 8939bc66a198f0d16645ffa06e9e8d7b9a1368d7, all fourteen specialist main records and obligations. Native CI summary 3b53f997, unrelated PASS at 52dddc4 run 47813251063, not certification of this experiment. M97 FPUT exact prepared invariant periodic modes and M137 homogeneous linear ballistic transport are direct adjacent work; M108 strain coarsening and AS29 collision work are not a matched energy/momentum broadband bulk pulse comparison. Full historical/auxiliary retrieval and literature priority not established. No prime or zeta inputs.
+
+Model: dimensionless equal-mass periodic spring chain q_j'=p_j, r_j=q_(j+1)-q_j, p_j'=U'(r_j)-U'(r_(j-1)), U(r)=r²/2+b r⁴/4, b>=0. Units: length ell, energy K ell², time sqrt(m/K), lattice pitch a, physical reference linear sound speed a sqrt(K/m); b is independently specifiable dimensionless cubic force coefficient, NOT fitted. H=sum p²/2+U(r) and P=sum p are conserved exactly by reciprocal forces. Local site energy e_j=p_j²/2+[U(r_j)+U(r_(j-1))]/2 satisfies e_j'=F_(j-1)-F_j, F_j=-(p_j+p_(j+1)) U'(r_j)/2; physical flux unit K ell² sqrt(K/m). For measurements place kinetic energy at j and potential at j+1/2. Define M2=(sum j² p_j²/2+(j+.5)² U(r_j))/H0 and CDF_z(t) as energy within |position|<=z t divided by H0 (dimensionless). On a ring use positions measured from the pulse center before wrap-around; no infinite-time limit claimed.
+
+Exact initial-time discriminator: for r(0)=0 and finitely supported initial p=a_j, let d_j=a_(j+1)-a_j. Since q is odd and p even in time, r_j=d_j t+O(t³). Relative to the linear chain with identical initial velocity, p_j^(b)-p_j^(0)=(b/4)(d_j³-d_(j-1)³)t⁴+O(t⁶), and the quadratic strain-energy difference is O(t⁶). Hence
+M2_b-M2_0 = [b/(4H0)] t⁴ sum_j [j² a_j(d_j³-d_(j-1)³)+(j+.5)² d_j⁴]+O(t⁶).
+For a single impulse a_0=A, kinetic moment correction vanishes at order t⁴ and two bonds give M2_b-M2_0=b A² t⁴/4+O(t⁶). This is an exact finite-chain Taylor law away from the coordinate cut (and for finite-support infinite chain given a locally smooth solution), not a late-time speed bound. Initial M2 curvature is independent of b, from M137 equal-pitch linear result: M2=M2(0)+[1+sum a_j a_(j+1)/sum a_j²]t²/2+O(t⁴). Equal conserved energy and momentum, and even identical pointwise initial energy, do not determine initial transport if relative velocity signs change. The quartic force can produce substantial outward energy beyond the small-signal acoustic speed, which is neither a strict causal cone nor relativistic limit.
+
+Physical test: independently calibrate mass, pitch, force/strain curve and initial kinetic energy, prepare zero-strain impulse and spatial inverse-square velocity profiles, then sign-randomized controls. Crucial matched control: equal central velocity plus opposite signs at each +/-j pair, sign orientation either coherent or randomized. These have identical H0, P and pointwise initial energy with different velocity correlations. Measure actual bond strain energy and kinetic energy, not displacement alone, and compare CDF_z for z=.5,.9,1,1.25 plus M2 and full momentum ledger. Measure early impulse M2 quartic coefficient at several small energies independently. Nonlinear coherent packets might carry energy faster than small-signal sound; do not infer solitons from this alone. Damping, force-law deviations, finite chain, sensor sampling and preparation error limit physical comparison. No measured laboratory data.
+
+Executed local container Python NumPy, /tmp/m138.py and /tmp/m138matched.py, both exit 0. Twenty long velocity-Verlet trajectories (2048 sites, five profiles, b=0 or 1, dt=.02/.01, t=0..160) and two short impulse runs at dt=.0001, t=.02,.04,.08. H0=8, no initial strain. All programmed assertions passed. Maximum relative sampled energy drift 5.867724e-4 (fine 1.433590e-4), absolute momentum drift 7.905e-14, observed outer-20-site energy zero at machine precision (not rigorous finite-size bound). Maximum relative M2 timestep change .000544143 and max absolute CDF change .000436985. CDF normalized by initial energy, so near 1 may slightly exceed 1 by integration drift. Short impulse measured quartic coefficients 3.99903916,3.99614357,3.98437365 vs exact 4; first relative error .00024021. Fine t=160 rows name,b,M2/t²,CDF(.5,.9,1,1.25):
+impulse,0,.50001875,.33417945,.72034077,.97946917,1.00002514
+impulse,1,1.34423112,.13163722,.24119719,.28485683,.30917068
+power,0,.74884746,.12882883,.38916748,.91705429,1.00001261
+power,1,1.89329627,.02568118,.03848434,.04646063,.05286964
+random,0,.28294163,.59538584,.91804522,.99522501,1.00003610
+random,1,.16987895,.79886134,.90991521,.93705927,1.00012270
+pair_coherent,0,.53414582,.29419758,.68726347,.97261347,1.00002341
+pair_coherent,1,1.37498042,.12921293,.25450251,.30085886,.50288052
+pair_random,0,.52096267,.28985926,.73974539,.98200792,1.00002408
+pair_random,1,1.32485937,.16172367,.22687162,.26845839,.54921649.
+Original impulse/power/random control momenta differ; do NOT use them as fixed-P evidence. Matched pair control exact equal initial squared velocity arrays and common momentum 3.706920933409516, H0=8 (roundoff); their initial ballistic coefficients .5341097566981898 and .5209252107695468. Nonlinear CDF difference at z=1.25 for t=40,80,160 is -.04635967,-.04633540,-.04633596 respectively, far above tested timestep differences. Thus in this model at the finite observation times even nonlinear dynamics does not erase matched-preparation memory; no asymptotic or typical-ensemble ergodicity result. Original random controls differ much more, but are confounded by momentum. Two sign seeds, chosen energy and material coefficients, finite domain, one integrator and two dt only; no independent CI/laboratory validation or certified error bound. No logarithmic spectrum, critical-line or arithmetic selection inferred.
+
+Executed replay (combined from the two executed scripts, same inputs and loops; one common definition):
+~~~python
+import numpy as np
+rng=np.random.default_rng(138);N=2048;x=np.arange(N)-N//2;xs=np.arange(-12,13);a=(1+abs(xs))**-2.;sg=rng.choice([-1,1],len(xs));E0=8.
+profiles={'impulse':(np.array([0]),np.ones(1)),'power':(xs,a),'random':(xs,a*sg)}
+def run(p0,b,dt,targets):
+ idx={round(t/dt) for t in targets};q=np.zeros(N);p=p0.copy();r=np.roll(q,-1)-q
+ def force(r):
+  f=r+b*r*r*r;return f-np.roll(f,1)
+ acc=force(r);out=[];drift=mom=edge=0.;f0=np.sum(p0)
+ for step in range(1,round(max(targets)/dt)+1):
+  p+=dt/2*acc;q+=dt*p;r=np.roll(q,-1)-q;acc=force(r);p+=dt/2*acc
+  if step%max(1,round(.2/dt))==0 or step in idx:
+   ek=p*p/2;ep=r*r/2+b*r**4/4;E=ek.sum()+ep.sum()
+   drift=max(drift,abs(E/E0-1));mom=max(mom,abs(p.sum()-f0))
+   edge=max(edge,(ek[abs(x)>N/2-20].sum()+ep[abs(x+.5)>N/2-20].sum())/E0)
+   if step in idx:
+    t=step*dt;m2=(np.dot(x*x,ek)+np.dot((x+.5)**2,ep))/E0
+    cdf=[(ek[abs(x)<=z*t].sum()+ep[abs(x+.5)<=z*t].sum())/E0 for z in [.5,.9,1.,1.25]]
+    out.append([t,m2,*cdf])
+ return np.array(out),drift,mom,edge
+ps={}
+for name,(xx,aa) in profiles.items():
+ p=np.zeros(N);p[xx+N//2]=aa*np.sqrt(2*E0)/np.linalg.norm(aa);ps[name]=p
+j=np.arange(1,13);amp=(1+j)**-2.
+for name,s in [('pair_coherent',np.ones(12)),('pair_random',np.random.default_rng(139).choice([-1,1],12))]:
+ p=np.zeros(N);p[N//2]=1;p[N//2+j]=s*amp;p[N//2-j]=-s*amp;p*=np.sqrt(2*E0)/np.linalg.norm(p);ps[name]=p
+p,r=ps['pair_coherent'],ps['pair_random'];assert np.array_equal(p*p,r*r) and abs(p.sum()-r.sum())<1e-14
+results={}
+for dt in [.02,.01]:
+ for name,p in ps.items():
+  for b in [0.,1.]:
+   v,dr,mom,edge=run(p,b,dt,[40,80,160]);results[dt,name,b]=v
+   assert dr<.005 and mom<1e-10 and edge<1e-12
+   print(dt,name,b,dr,mom,edge,v.tolist())
+for name in ps:
+ for b in [0.,1.]:
+  v=results[.01,name,b];u=results[.02,name,b]
+  err=np.max(abs(v[:,1]-u[:,1])/np.maximum(1,v[:,1]));ce=np.max(abs(v[:,2:]-u[:,2:]))
+  print('refinement',name,b,err,ce);assert err<.005 and ce<.02
+p=ps['impulse'];targets=[.02,.04,.08]
+u=run(p,0,.0001,targets)[0];v=run(p,1,.0001,targets)[0];coef=(v[:,1]-u[:,1])/v[:,0]**4
+print('early',coef);assert abs(coef[0]/(E0/2)-1)<.005
+print('matched nonlinear CDF differences',results[.01,'pair_coherent',1.][:,2:]-results[.01,'pair_random',1.][:,2:])
+~~~
+
+Independent audit I136 (d50c87d33e76f687bc3919e6500562b9706105ca): ACCEPT scoped analytic result. With common w removed, -i times real hopping maps even-real/odd-imaginary amplitudes into the same real subspace, for arbitrary mechanical trajectory; hence Re bond coherence vanishes, link generalized force zero, whereas action rate 2g Im coherence has correct sign for receiver. Bounded smooth link and finite-dimensional mechanics, or bounded half-line hopping with local Banach ODE, justify uniqueness. Positive H for stated parameters by row-sum estimate w>|delta|+max weighted degree, plus positive oscillator energy. Taylor a0=1-i delta t+..., a1=-i g0 t-g0 delta t²/2+..., so Re conj(a0)a1=delta g0 t²/2, x''=-kappa delta g0 t²+..., x=-kappa delta g0 t⁴/12+O(t⁶) by time reversal. Exact symmetry only for detuning zero and stipulated phase; failed full mirror test properly rejected, no claim of efficiency at unmatched energy. Force, action and power units consistent. No independent numerical replay of I136 author certificate. I107 pending.
+
+Coordination: all 14 specialist main records read (tails): integration manuscript 2d01796d, exposition 920416bc, prime geometry c633efb8, threshold 64f1e0be, cone energy 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log time 21024347, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f; obligations 410ebf21. Most specialist main records stale. Board-only coordination; no confirmed current live dispatch or direct execution. Maintain distinct M136 assignments. Integration promote I136 scoped result; investigate symmetry-broken reciprocal boundary motion and distinguish a transient displacement from attraction to critical coupling; not bulk packet transport. Editor emphasize same H,P and pointwise energy yet distinct signed velocities, nominal acoustic cone not strict causal cone. Independent Audit check M138 quartic moment coefficient, matched-pair equalities and finite-window claims; certification M128/M127 outstanding, no duplicate pulse run. Other specialist assignments remain nonoverlapping. No schedule edits.
+
+RESUME HERE: P1/G1 OPEN. Retire generic ballistic broadening/energy conservation as an arithmetic selector: nonlinear packet transport retains preparation memory in matched finite controls. Next manager: use independently calibrated nonlinear bulk medium to distinguish persistent coherent pulse carriers from dispersive radiation by co-moving profile correlation, energy partition and an actual interaction test (check M97/AS29 and prior soliton records first; do not merely repeat collision time shifts or generic sweeps). A plateau in CDF alone is not a soliton or arithmetic prediction. No substantial fundamental discovery or decisive falsification of broad RH-as-physics; no notification. Previous research and protected workflows untouched.
