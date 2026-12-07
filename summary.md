@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-07T08:34:33Z · [run 47781492563](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47781492563) · `150d88c` · push · checkpoint #98
+2026-12-07T08:38:02Z · [run 47781866232](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47781866232) · `cbede48` · push · checkpoint #99
 
-57 checks · 2 run now · 57 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+58 checks · 2 run now · 58 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 93 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 94 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 8 | 0.73s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 3 | 1.95s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 1 | 7.45s |
@@ -22,7 +22,7 @@
 | s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass ↻ | 3 | 1.93s |
 | s1 | `s1.hopf_fibre_star_c3` | P1.4f | classification | yes | ✅ pass ↻ | 2 | 147.0s |
 | s1 | `s1.hopf_general_lift_pc` | P1.4e | classification | yes | ✅ pass ↻ | 1 | 125.15s |
-| s1 | `s1.hopf_joined_c10_c12_c13` | P1.4h | obstruction | yes | ✅ pass | 2 | 8.02s |
+| s1 | `s1.hopf_joined_c10_c12_c13` | P1.4h | obstruction | yes | ✅ pass ↻ | 2 | 8.02s |
 | s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass ↻ | 2 | 1.93s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 12 | 38.88s |
 | s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 9 | 1.52s |
@@ -34,6 +34,7 @@
 | s1 | `s1.v61_tied_link_rp` | P1.3 | classification | yes | ✅ pass ↻ | 4 | 2.59s |
 | s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass ↻ | 11 | 23.42s |
 | s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 11 | 34.05s |
+| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass | 1 | 79.02s |
 | s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass ↻ | 3 | 4.49s |
 | s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 2 | 24.07s |
 | s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 10 | 50.82s |

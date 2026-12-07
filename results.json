@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T08:34:33Z",
- "run_id": "47781492563",
- "sha": "150d88c47ec9cb2666ae97854da031316db8b06c",
+ "time": "2026-12-07T08:38:02Z",
+ "run_id": "47781866232",
+ "sha": "cbede48e0d37839cd81d2cc1824099c5b117951a",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.04,
-   "tail": "team structure: 8 lanes, 57 checks, 4 jobs, 0 violations",
-   "run_id": "47781492563",
+   "tail": "team structure: 8 lanes, 58 checks, 4 jobs, 0 violations",
+   "run_id": "47781866232",
    "carried": false
   },
   {
@@ -240,7 +240,7 @@
    "wall": 8.02,
    "tail": "        P1: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000\n        P2: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000\n        N1: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        N2: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        P3: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000\n        N3: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        P4: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000\n        N4: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        B1: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939\n        B2: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939\n        D1: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065\n        D2: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065\nC  C13 / C12: the charge-resolved residue weight omega_|2| = tr T^dag P_|2| T on the certified orbits\n  ok    exact, at the 4 pullback representatives (P1.4e, c = d/6): (a2, b2, s2) = (3 + 3 sqrt5/5, 3 - sqrt5, 0) on two orbits and the Galois conjugate (3 - 3 sqrt5/5, 3 + sqrt5, 0) on the other two; so omega_|2| = 4(a2 + b2)/6 = 4 - 4 sqrt5/15 resp. 4 + 4 sqrt5/15, and T^dag P_|2| T has eigenvalues {(5 + sqrt5)/10, (3 - sqrt5)/6} resp. {(5 - sqrt5)/10, (3 + sqrt5)/6}\n  ok    omega_|2| takes exactly 6 distinct values on the 14 certified orbits (classes {A1,A2}, {P1,P3}, {P2,P4}, {N1..N4}, {B1,B2}, {D1,D2}; equal to 1e-30 within a class, separated by > 1e-3 between classes)\n  ok    the certified boxes P1 (and P3) carry omega_|2| = 4 - 4 sqrt5/15 and P2 (and P4) carry 4 + 4 sqrt5/15, matching the exact pullback values: even PC_all (the 20 pullbacks) leaves the charge-resolved residue two-valued\n  ok    0 < omega_|2| < 8 at every certified orbit (omega_|4| = 8 - omega_|2| > 0): the charge-resolved residues on both channels are non-zero, so C13 (a non-zero residue) holds on every channel and cuts nothing\n\nOBSTRUCTION + CLASSIFICATION CERTIFIED (20 checks, 7.6 s), exact over Q and Q(zeta_10) + arb:\n(1) every A5 lift lands in ker(L - 15) = im E4 (16-dim, 4 per charged sheet); with C11-Q60 (T^dag T = P_h) the\n    dressed source propagator [E - K_s - g^2 P_h/(E - 15)]^-1 and the whole joined spectrum are T-independent\n    (proof in RESULT.md): C13 cannot cut PC_4 & C & C11-Q60, and C12 leaves g free;\n(2) C10 with integral, A5-covariant gauge charges empties the set (B1 + B2, and directly at all 14 orbits by B3);\n    it survives only with the fractional inert-source charge n/12 per site (not a torus character);\n(3) the charge-resolved residue weight omega_|2| takes 6 distinct values on the 14 orbits, 2 on the 20 pullbacks.",
    "run_id": "47781492563",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.hopf_pc4_c_real_points",
@@ -395,6 +395,20 @@
    "tail": "    gap(K_c) = c for every c > 0 (the parity history is the lightest mode for all c)\n    quartet poles: P5 16 + (73/30)c; P3+- 18 + (3/2 + 1/20*sqrt(37))c, 18 + (3/2 - 1/20*sqrt(37))c; dark 16 + (6/5)c\n    wall: P5 = P3- at c = 6720/2803 - 360/2803*sqrt(37) ~ 1.616199  (both branches carry source weight: a double pole of the joint source G3 + G5)\n    wall: P5 = P3+ at c = 6720/2803 + 360/2803*sqrt(37) ~ 3.178664  (both branches carry source weight: a double pole of the joint source G3 + G5)\n    wall: P3- = dark at c = 240 + 40*sqrt(37) ~ 483.310501  (dark branch: no source weight, invisible to G3 and G5)\n    4 classes: t - 2s = -6/5; weights P5 4, P3 (2 - 12/37*sqrt(37), 2 + 12/37*sqrt(37)) ~ (0.027212, 3.972788), dark 0\n    4 classes: t - 2s = 6/5; weights P5 4, P3 (2 + 12/37*sqrt(37), 2 - 12/37*sqrt(37)) ~ (3.972788, 0.027212), dark 0\n    (4,2,2,0) on 0/8 classes; sign of the P3 split under <I,R,S>: e keeps, I keeps, R keeps, S flips, RS flips, SR flips, IR keeps, IS flips\n  orbit X:\n    parity line c; Walsh-block minima: W1 11/6 - 1/15*sqrt(5) (~1.684262), W2 7/5 (~1.400000), W3 3/2 - 1/20*sqrt(29) (~1.230742), W4 2/3 (~0.666667), W5 7/6 - 1/15*sqrt(5) (~1.017595)\n    gap(K_c) = c for 0 < c <= 48, = 16 + (2/3)c for c >= 48\n    quartet poles: P5 16 + (47/30)c; P3+- 18 + (3/2 + 1/20*sqrt(29))c, 18 + (3/2 - 1/20*sqrt(29))c; dark 16 + (1)c\n    wall: P5 = P3- at c = -96/49 + 72/49*sqrt(29) ~ 5.953712  (both branches carry source weight: a double pole of the joint source G3 + G5)\n    4 classes: t - 2s = -2/5; weights P5 4, P3 (2 - 4/29*sqrt(29), 2 + 4/29*sqrt(29)) ~ (1.257219, 2.742781), dark 0\n    4 classes: t - 2s = 2/5; weights P5 4, P3 (2 + 4/29*sqrt(29), 2 - 4/29*sqrt(29)) ~ (2.742781, 1.257219), dark 0\n    (4,2,2,0) on 0/8 classes; sign of the P3 split under <I,R,S>: e keeps, I keeps, R keeps, S flips, RS flips, SR flips, IR keeps, IS flips\n\nSUMMARY  base: four recorded dictionary branches, orbits 1, 3, 5, X (8 classes each)\nSUMMARY  every class: K_c w63 = c w63 (Q86 Part 3, re-derived); c is the parity-history mass in every dictionary\nSUMMARY  gap(K_c) = c up to 48 (orbits 1, X), up to 120 (orbit 3), for all c (orbit 5)\nSUMMARY  collisions of source-carrying poles: orbit 1 none; orbit 3 40/(12+-sqrt37); orbit 5 120/(56+-3 sqrt37); orbit X 120/(4+3 sqrt29). Dark-branch collisions (no source weight): orbit 1 40/3; orbit 5 240+40 sqrt37\nSUMMARY  weights c-blind: (4,2,2,0) on orbit 1 only; on orbits 3, 5, X the 4 + 4 sign split of the P3 weights is the S-character: S swaps the two P3 weights, I and R (forward/reverse) keep them\ntotal 33.8 s\n\nPASS (base, parity theorem, block spectra and coefficient fibre as stated)",
    "run_id": "47716285765",
    "carried": true
+  },
+  {
+   "id": "s2.gate_a_c_obstruction",
+   "lane": "s2",
+   "problem": "P2.3",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-07_s2_gate_a_c_obstruction",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 79.02,
+   "tail": "        c = (405 + 225*sqrt(5))/22 ~ 41.278: (16, 73/30) ['P5'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]\n        c = (-124800 + 211680*sqrt(37) + 1253760*sqrt(5) + 230400*sqrt(185))/106391 ~ 66.7356: (18, 3/2-1/20*sqrt(37)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]\n        c = 240 + 40*sqrt(37) ~ 483.311: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 6/5) x10 W[4]\n     orbit X: observed-line crossings (c, observed line, partner):\n        c = (240 - 40*sqrt(29))/7 ~ 3.51334: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]\n        c = (-1200 + 360*sqrt(29))/161 ~ 4.58795: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 5/3) x5 W[2]\n        c = (-16 + 8*sqrt(29))/5 ~ 5.41626: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 8/5) x5 W[4]\n        c = (-96 + 72*sqrt(29))/49 ~ 5.95371: (16, 47/30) ['P5'] with (18, 3/2-1/20*sqrt(29)) x4 W[3] (observed)\n        c = (240 + 360*sqrt(29))/257 ~ 8.47727: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 22/15) x5 W[4]\n        c = (-230400*sqrt(145) - 566400 + 315360*sqrt(29) + 1115520*sqrt(5))/80039 ~ 10.6431: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = (16 + 8*sqrt(29))/5 ~ 11.8163: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 7/5) x1 W[2]\n        c = (360 - 90*sqrt(5))/11 ~ 14.4322: (16, 47/30) ['P5'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = 15 ~ 15: (16, 47/30) ['P5'] with (18, 43/30) x6 W[3]\n        c = (-1115520*sqrt(5) - 566400 + 315360*sqrt(29) + 230400*sqrt(145))/80039 ~ 17.6398: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]\n        c = (-315360*sqrt(29) - 566400 + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 37.5329: (18, 3/2+1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = 48 ~ 48: (0, 1) ['parity'] with (16, 2/3) x1 W[4]\n        c = (90*sqrt(5) + 360)/11 ~ 51.0224: (16, 47/30) ['P5'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]\n        c = (40*sqrt(29) + 240)/7 ~ 65.0581: (18, 3/2+1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]\n        c = (566400 + 315360*sqrt(29) + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 94.122: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]\nPart D: the four constituent certificates, executed unmodified\n  ok s2.gate_a_c_structure: exit 0, 58 checks passed (recorded 58), 5.3 s\n  ok s2.gate_a_dark_line_types: exit 0, 44 checks passed (recorded 44), 15.5 s\n  ok s2.gate_a_sigma_principles: exit 0, 44 checks passed (recorded 44), 24.3 s\n  ok s2.gate_a_soft_lines_hecke: exit 0, 55 checks passed (recorded 55), 16.2 s\nALL 37 CHECKS PASSED in 78.5 s: the consolidated c obstruction (Parts B-D) holds exactly.",
+   "run_id": "47781866232",
+   "carried": false
   },
   {
    "id": "s2.gate_a_c_structure",

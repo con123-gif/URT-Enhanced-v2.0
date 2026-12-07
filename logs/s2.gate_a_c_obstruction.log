@@ -1,0 +1,114 @@
+Part B: the commuting-pencil reduction, exact, on all 768 classes
+  ok 768 proper-A5 classes; the bridge orbit is 8 classes, D0 in it
+  ok this twirl equals s3's hidden8.abar240 on D0
+  ok H = 2k(6-k) on Walsh block k (so H >= 0)
+  ok every Abar_D is symmetric, commutes with H and with all seven Walsh projectors
+     Abar_D = (1/240) sum_rot P Y P^T with Y = 4(I-Q)^T(I-Q) a Gram matrix, so Abar_D >= 0 by construction;
+     with [H, Abar_D] = 0 every K_c is sum_l (h_l + c lam_l) E_l with c-blind joint projectors E_l.
+     archived Q65 certificate executed unmodified (13.0 s)
+  ok Q65's base B = orbits 1, 3, 5, X: four disjoint orbits of 8 classes; orbit 1 = bridge
+Part C: the exact line and crossing census on the base B = {1, 3, 5, X}
+  ok orbit 1: the seven Walsh-block characteristic polynomials of Abar_D are constant on the orbit
+  ok orbit 1: every slope lam >= 0; the only zero-slope line is the constant history (0, 0) [(M1): every other line strictly increases]
+  ok orbit 1: first gap kink min_(lam<1) h/(1-lam) = 48 (reproduces s2.gate_a_sigma_principles)
+  ok orbit 1: the record's c = 40/3 (Q85 dark-quartet wall) is a crossing value of K_c
+  ok orbit 1: the record's c = 48 (gap wall = (Sigma) value) is a crossing value of K_c
+     orbit 1 (D = (0, 2, 4, 6, 10, 9), 0.1 s): 18 distinct lines, 4 observed; 38 crossing pairs at c > 0 (obs-obs 0, obs-dark 14, dark-dark 24), 36 distinct crossing values; proportional pairs 2
+       observed lines: (0, 1) x1 ['parity'], (16, 4/3) x4 ['P5'], (18, 27/20) x4 ['P3'], (18, 33/20) x4 ['P3']
+       parity-line crossings: c = 48 with (16, 2/3)
+       proportional pairs: (16, 6/5) ~ (18, 27/20); (16, 22/15) ~ (18, 33/20)
+       coincident crossings at c = (540 - 72*sqrt(5))/41: (10, 7/6+1/15*sqrt(5)) x (16, 2/3) (type 0); (10, 11/6+1/15*sqrt(5)) x (16, 4/3) (type 1)
+       coincident crossings at c = (72*sqrt(5) + 540)/41: (10, 7/6-1/15*sqrt(5)) x (16, 2/3) (type 0); (10, 11/6-1/15*sqrt(5)) x (16, 4/3) (type 1)
+  ok orbit 3: the seven Walsh-block characteristic polynomials of Abar_D are constant on the orbit
+  ok orbit 3: every slope lam >= 0; the only zero-slope line is the constant history (0, 0) [(M1): every other line strictly increases]
+  ok orbit 3: first gap kink min_(lam<1) h/(1-lam) = 120 (reproduces s2.gate_a_sigma_principles)
+  ok orbit 3: the record's c = 120 (first gap kink (quartet crossing)) is a crossing value of K_c
+     orbit 3 (D = (0, 2, 5, 7, 8, 11), 0.1 s): 18 distinct lines, 4 observed; 36 crossing pairs at c > 0 (obs-obs 2, obs-dark 13, dark-dark 21), 36 distinct crossing values; proportional pairs 0
+       observed lines: (0, 1) x1 ['parity'], (16, 21/10) x4 ['P5'], (18, 3/2-1/20*sqrt(37)) x4 ['P3'], (18, 3/2+1/20*sqrt(37)) x4 ['P3']
+       parity-line crossings: c = 120 with (16, 13/15)
+  ok orbit 5: the seven Walsh-block characteristic polynomials of Abar_D are constant on the orbit
+  ok orbit 5: every slope lam >= 0; the only zero-slope line is the constant history (0, 0) [(M1): every other line strictly increases]
+  ok orbit 5: first gap kink min_(lam<1) h/(1-lam) = None (reproduces s2.gate_a_sigma_principles)
+     orbit 5 (D = (0, 2, 5, 10, 7, 8), 0.1 s): 16 distinct lines, 4 observed; 27 crossing pairs at c > 0 (obs-obs 2, obs-dark 11, dark-dark 14), 27 distinct crossing values; proportional pairs 0
+       observed lines: (0, 1) x1 ['parity'], (16, 73/30) x4 ['P5'], (18, 3/2-1/20*sqrt(37)) x4 ['P3'], (18, 3/2+1/20*sqrt(37)) x4 ['P3']
+       parity-line crossings: none
+  ok orbit X: the seven Walsh-block characteristic polynomials of Abar_D are constant on the orbit
+  ok orbit X: every slope lam >= 0; the only zero-slope line is the constant history (0, 0) [(M1): every other line strictly increases]
+  ok orbit X: first gap kink min_(lam<1) h/(1-lam) = 48 (reproduces s2.gate_a_sigma_principles)
+  ok orbit X: the record's c = 48 (gap wall = (Sigma) value) is a crossing value of K_c
+     orbit X (D = (0, 2, 4, 7, 9, 10), 0.1 s): 18 distinct lines, 4 observed; 43 crossing pairs at c > 0 (obs-obs 1, obs-dark 14, dark-dark 28), 39 distinct crossing values; proportional pairs 0
+       observed lines: (0, 1) x1 ['parity'], (16, 47/30) x4 ['P5'], (18, 3/2-1/20*sqrt(29)) x4 ['P3'], (18, 3/2+1/20*sqrt(29)) x4 ['P3']
+       parity-line crossings: c = 48 with (16, 2/3)
+       coincident crossings at c = 60/7: (16, 5/3) x (18, 43/30) (type 0); (16, 9/5) x (18, 47/30) (type 0)
+       coincident crossings at c = 180 - 72*sqrt(5): (10, 7/6+1/15*sqrt(5)) x (16, 1) (type 0); (10, 11/6+1/15*sqrt(5)) x (16, 5/3) (type 0)
+       coincident crossings at c = 60: (16, 22/15) x (18, 43/30) (type 0); (16, 8/5) x (18, 47/30) (type 0)
+       coincident crossings at c = 72*sqrt(5) + 180: (10, 7/6-1/15*sqrt(5)) x (16, 1) (type 0); (10, 11/6-1/15*sqrt(5)) x (16, 5/3) (type 0)
+  ok bridge orbit: 18 lines and 38 crossing pairs at c > 0: obs-obs 0, obs-dark 14 (at 14 distinct values), dark-dark 24 (reproduces s2.gate_a_c_structure Classification 4 independently)
+  ok bridge orbit: the 38 pairs fall on 36 distinct values. Exactly two observed-dark walls, P5 x (10, 11/6 +- sqrt5/15) at c = 6/(1/2 +- sqrt5/15), coincide with a dark-dark crossing (10, 7/6 +- sqrt5/15) x (16, 2/3): same intercepts 10, 16, and each line of one pair is its partner in the other shifted in slope by 2/3, so the slope difference 1/2 +- sqrt5/15 is shared (nit on c_structure's '38 values': 38 pairs, 36 values)
+  ok bridge orbit: exactly two proportional pairs, P3- = (9/8)(16 + 6c/5) and P3+ = (9/8)(16 + 22c/15): each P3 line is 9/8 times a dark Walsh-4 line (slope/intercept 3/40 and 11/120; P5's is 1/12, their mean: s3's 4p = 9a)
+  ok orbit 3: 18 lines, 36 crossing pairs (obs-obs 2, obs-dark 13, dark-dark 21) at 36 distinct values, no proportional pair
+  ok orbit 5: 16 lines, 27 crossing pairs (obs-obs 2, obs-dark 11, dark-dark 14) at 27 distinct values, no proportional pair
+  ok orbit X: 18 lines, 43 crossing pairs (obs-obs 1, obs-dark 14, dark-dark 28) at 39 distinct values, no proportional pair
+  ok orbit 3: the observed-observed crossings are exactly P5 = P3+- at [40/(sqrt(37) + 12), 40/(12 - sqrt(37))] (s2.gate_a_c_fibre's source-carrying collisions, reproduced)
+  ok orbit 5: the observed-observed crossings are exactly P5 = P3+- at [120/(3*sqrt(37) + 56), 120/(56 - 3*sqrt(37))] (s2.gate_a_c_fibre's source-carrying collisions, reproduced)
+  ok orbit X: the observed-observed crossings are exactly P5 = P3+- at [120/(4 + 3*sqrt(29))] (s2.gate_a_c_fibre's source-carrying collisions, reproduced)
+  ok bridge orbit: the observed lines are parity (0, 1), P5 (16, 4/3), P3+ (18, 33/20), P3- (18, 27/20), i.e. s3's tuple a = 4/3, mu+- = roots of mu^2 - 3mu + 891/400
+  ok bridge orbit: the parity line meets exactly one line, the Walsh-4 bottom (16, 2/3), at c = 48
+  ok (M2) on B the only proportional pairs of non-zero lines are the two bridge-orbit pairs (constant ratio 9/8). Every other ratio of two poles is a Moebius function of c with derivative sign sign(lam h' - lam' h) != 0, strictly monotone: an extremal or stationary single-ratio principle selects no isolated c in (0, oo) on any base orbit
+     census table (lines / observed / crossing values / obs-obs, obs-dark, dark-dark):
+       orbit 1: 18 / 4 / 36 / 0, 14, 24
+       orbit 3: 18 / 4 / 36 / 2, 13, 21
+       orbit 5: 16 / 4 / 27 / 2, 11, 14
+       orbit X: 18 / 4 / 39 / 1, 14, 28
+     orbit 3: observed-line crossings (c, observed line, partner):
+        c = (480 - 40*sqrt(37))/107 ~ 2.21205: (16, 21/10) ['P5'] with (18, 3/2-1/20*sqrt(37)) x4 W[3] (observed)
+        c = (135 - 15*sqrt(13))/34 ~ 2.3799: (16, 21/10) ['P5'] with (18, 3/2-1/15*sqrt(13)) x6 W[3]
+        c = (3120 - 360*sqrt(37))/343 ~ 2.71197: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 29/15) x1 W[2]
+        c = -240 + 40*sqrt(37) ~ 3.3105: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 9/5) x5 W[2]
+        c = (-80 + 40*sqrt(37))/33 ~ 4.9488: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 8/5) x5 W[4]
+        c = (15*sqrt(13) + 135)/34 ~ 5.56127: (16, 21/10) ['P5'] with (18, 3/2+1/15*sqrt(13)) x6 W[3]
+        c = (-18556800 - 2976480*sqrt(37) + 1152000*sqrt(185) + 12163200*sqrt(5))/1072489 ~ 5.78525: (18, 3/2-1/20*sqrt(37)) ['P3'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]
+        c = (40*sqrt(37) + 480)/107 ~ 6.75991: (16, 21/10) ['P5'] with (18, 3/2+1/20*sqrt(37)) x4 W[3] (observed)
+        c = (240 + 360*sqrt(37))/329 ~ 7.38539: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 22/15) x5 W[4]
+        c = (-18556800 - 1152000*sqrt(185) + 2976480*sqrt(37) + 12163200*sqrt(5))/1072489 ~ 10.3286: (18, 3/2+1/20*sqrt(37)) ['P3'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]
+        c = (360 + 450*sqrt(5))/109 ~ 12.5342: (16, 21/10) ['P5'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]
+        c = (360*sqrt(37) + 3120)/343 ~ 15.4805: (18, 3/2+1/20*sqrt(37)) ['P3'] with (16, 29/15) x1 W[2]
+        c = (-124800 + 211680*sqrt(37) + 1253760*sqrt(5) + 230400*sqrt(185))/106391 ~ 66.7356: (18, 3/2-1/20*sqrt(37)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]
+        c = 120 ~ 120: (0, 1) ['parity'] with (16, 13/15) x4 W[4]
+        c = 240 + 40*sqrt(37) ~ 483.311: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 6/5) x1 W[4]
+     orbit 5: observed-line crossings (c, observed line, partner):
+        c = (6720 - 360*sqrt(37))/2803 ~ 1.6162: (16, 73/30) ['P5'] with (18, 3/2-1/20*sqrt(37)) x4 W[3] (observed)
+        c = (140 - 10*sqrt(13))/61 ~ 1.70401: (16, 73/30) ['P5'] with (18, 3/2-1/15*sqrt(13)) x6 W[3]
+        c = (3120 - 360*sqrt(37))/343 ~ 2.71197: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 29/15) x1 W[2]
+        c = (10*sqrt(13) + 140)/61 ~ 2.88616: (16, 73/30) ['P5'] with (18, 3/2+1/15*sqrt(13)) x6 W[3]
+        c = (360*sqrt(37) + 6720)/2803 ~ 3.17866: (16, 73/30) ['P5'] with (18, 3/2+1/20*sqrt(37)) x4 W[3] (observed)
+        c = (-80 + 40*sqrt(37))/33 ~ 4.9488: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 8/5) x5 W[4]
+        c = (-18556800 - 2976480*sqrt(37) + 1152000*sqrt(185) + 12163200*sqrt(5))/1072489 ~ 5.78525: (18, 3/2-1/20*sqrt(37)) ['P3'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]
+        c = (-240 + 360*sqrt(37))/329 ~ 5.92643: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 23/15) x5 W[2]
+        c = (-18556800 - 1152000*sqrt(185) + 2976480*sqrt(37) + 12163200*sqrt(5))/1072489 ~ 10.3286: (18, 3/2+1/20*sqrt(37)) ['P3'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]
+        c = (360*sqrt(37) + 3120)/343 ~ 15.4805: (18, 3/2+1/20*sqrt(37)) ['P3'] with (16, 29/15) x1 W[2]
+        c = (405 + 225*sqrt(5))/22 ~ 41.278: (16, 73/30) ['P5'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]
+        c = (-124800 + 211680*sqrt(37) + 1253760*sqrt(5) + 230400*sqrt(185))/106391 ~ 66.7356: (18, 3/2-1/20*sqrt(37)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]
+        c = 240 + 40*sqrt(37) ~ 483.311: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 6/5) x10 W[4]
+     orbit X: observed-line crossings (c, observed line, partner):
+        c = (240 - 40*sqrt(29))/7 ~ 3.51334: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]
+        c = (-1200 + 360*sqrt(29))/161 ~ 4.58795: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 5/3) x5 W[2]
+        c = (-16 + 8*sqrt(29))/5 ~ 5.41626: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 8/5) x5 W[4]
+        c = (-96 + 72*sqrt(29))/49 ~ 5.95371: (16, 47/30) ['P5'] with (18, 3/2-1/20*sqrt(29)) x4 W[3] (observed)
+        c = (240 + 360*sqrt(29))/257 ~ 8.47727: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 22/15) x5 W[4]
+        c = (-230400*sqrt(145) - 566400 + 315360*sqrt(29) + 1115520*sqrt(5))/80039 ~ 10.6431: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]
+        c = (16 + 8*sqrt(29))/5 ~ 11.8163: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 7/5) x1 W[2]
+        c = (360 - 90*sqrt(5))/11 ~ 14.4322: (16, 47/30) ['P5'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]
+        c = 15 ~ 15: (16, 47/30) ['P5'] with (18, 43/30) x6 W[3]
+        c = (-1115520*sqrt(5) - 566400 + 315360*sqrt(29) + 230400*sqrt(145))/80039 ~ 17.6398: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]
+        c = (-315360*sqrt(29) - 566400 + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 37.5329: (18, 3/2+1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]
+        c = 48 ~ 48: (0, 1) ['parity'] with (16, 2/3) x1 W[4]
+        c = (90*sqrt(5) + 360)/11 ~ 51.0224: (16, 47/30) ['P5'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]
+        c = (40*sqrt(29) + 240)/7 ~ 65.0581: (18, 3/2+1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]
+        c = (566400 + 315360*sqrt(29) + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 94.122: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]
+Part D: the four constituent certificates, executed unmodified
+  ok s2.gate_a_c_structure: exit 0, 58 checks passed (recorded 58), 5.3 s
+  ok s2.gate_a_dark_line_types: exit 0, 44 checks passed (recorded 44), 15.5 s
+  ok s2.gate_a_sigma_principles: exit 0, 44 checks passed (recorded 44), 24.3 s
+  ok s2.gate_a_soft_lines_hecke: exit 0, 55 checks passed (recorded 55), 16.2 s
+ALL 37 CHECKS PASSED in 78.5 s: the consolidated c obstruction (Parts B-D) holds exactly.
