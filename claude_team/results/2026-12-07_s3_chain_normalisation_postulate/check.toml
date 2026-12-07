@@ -1,0 +1,7 @@
+id = "s3.chain_normalisation_postulate"
+lane = "s3"
+problem = "P3.2d"
+claim = "obstruction"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

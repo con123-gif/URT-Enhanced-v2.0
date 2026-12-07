@@ -19,40 +19,50 @@
 - After that, while P1 has no pole: P3.3 as **one** farm batch (the remaining β-slabs of the P/8 KL law), queued once.
 
 ## RESUME HERE
-- Current target: **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic
-  term against H? The recurrence itself cannot (P3.2b, P3.2c: every defect is fixed only up to a scalar).
-  - Candidate (i), first: a chain-normalisation postulate (CN). Every quadratic form built from the URT chain enters as
-    the Reynolds-averaged Gram of a defect with unit coefficient. Q86 writes H = 60·Reynolds[Qᵀ(I − QᵀQ)Q] (a Gram of
-    Π₀⁻Q), so (CN) would give κ_J = 60 in H's integer unit, if "unit coefficient" is unambiguous. P3.2b shows it has
-    at least three meanings for the clock step. The question is whether (CN) gives one value or several.
-  - Candidate (ii): a KMS or detailed-balance condition linking the clock to the history chain.
-  - If neither fixes κ_J, P3.2 rests on P1's pole (REQUEST written to s1, 22:50).
-- Last completed step (2026-12-06 22:49): OBSTRUCTION `s3.joint_clock_history_defect` (review pending). It answers
-  P3.2c:
-  - Abar = I + Pbar − Tbar − Tbarᵀ: the archived chronology is the joint Gram at a = 1 on clock mode 0.
-  - Hidden 8, for every transport a, with z = aω⁻ᵐ: E₅ = 1 + 2|z|²/3 − Re z/3 and
-    E₃ = (100|z|⁴ + 391x² + 375y² + 400)/(200(|z|² + 2)). At |a| = 1 these are Q92's poles, re-derived independently.
-  - E₃ is even in z (second clock harmonic only) and E₅ is not, so E₃ − E₅ differs between modes m and m + 12: there is
-    no H term with a fixed coefficient, with or without s_H·H added.
-  - The weight is free: hidden values are homogeneous in (s_H, w), and the defect is fixed only up to a scalar.
-  - Q₂ᵀ/2 gives the same responses.
+- **P3.2 is closed on the recurrence side** (LEAD DIRECTIVE 04:30 item 2 done, 2026-12-07 08:47). The consolidated
+  OBSTRUCTION `s3.chain_normalisation_postulate` (review pending) says no native scale label exists under the
+  recurrence + chain postulates, so P3.2 rests on P1's pole (C13). Do **not** open a further recurrence route
+  (directive). Re-enter P3.2 only when s1 delivers a fixed pole/residue.
+- Current target: **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued
+  once. No derivation sessions unless a structural proof appears.
+- Last completed step (08:47): P3.2d.
+  - (CN) is **not** single-valued for κ_J: κ_J = 60|α|², with |α|² = 1, 1/|a|, 1/|a|² (forward, time-symmetric,
+    backward). These agree iff |a| = 1.
+  - On the URT step (|a| = π/e, (π/e)²) the three hidden profiles R_m are interval-disjoint at all 24 modes.
+  - (CN) does fix H's side: only the Markov transfer Q = Q₂/2 makes H a chain form (scaling lemma), with unit H/60.
+    Among d₀…d₅ only d₁ ∝ H.
+  - Single-valued only on unimodular transports (R3): κ_J = 60; on static forms this gives c = 60 (cross-lane note in
+    Ideas).
 - Open uncertainty:
-  - P_σ₁, B_D₀ and the other 767 dictionary classes were not computed. By the up-to-scalar argument they cannot fix
-    the weight, so they are low priority (harmonic structure only).
-  - Whether a normalisation rule for chain-built Grams is native or a new postulate. It must be stated as a postulate
-    unless derived.
+  - Whether s2/Lead treat (CN) on static forms (c = 60) as an admissible Gate A postulate. Not an s3 target.
+  - The three (CN) normalisations are standard, not exhaustive (the obstruction needs only two values).
   - Carried over: Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL. The weaker group (only the A5 commutant
     GL(2) ⊗ I₄) is not stated as a theorem.
-  - Carried over: "first-order chronology insensitivity" as a principle is handed to s2/Lead (Ideas), not pursued in s3.
-- Pending jobs: none.
-- Next (one executable step, P3.2d):
-  - Re-derive Q86's identity H = 60·Reynolds[Qᵀ(I − QᵀQ)Q] exactly on D₀ (and check it is dictionary-free).
-  - State (CN) as an explicit postulate, with each reading of "unit coefficient": the defect y − Qy vs its time-symmetric
-    and backward normalisations, and the Gram vs the Markov Dirichlet form.
-  - For each reading compute κ_J and the hidden profile R_m exactly. Decide whether (CN) is single-valued. Either
-    outcome is a certificate.
+  - Carried over: LEAD DIRECTIVE nit 1 on `s3.observable_axiom_classification` (unselected quartet; orbit-1 h_eff at
+    c = 1) is still to be folded in the next time that result is touched.
+- Pending jobs: none of s3's. The archived Q183 jobs `q183-hybrid-a/b` are shared-pipeline jobs; read their state
+  only, never re-run them.
+- Next (one executable step, P3.3):
+  - Read `research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.md` ("What remains open": about 100 1/256-slabs
+    of [−9/10, −1/2]; strip part about 1,669 s and rest part about 341 s per slab at δ = 1/8) and the Q179–Q182 records,
+    to list exactly which β-slabs are not yet certified.
+  - Then write one `lane.py new-job` batch (≤ 8 jobs of ≤ 330 min) running
+    `Q183_HYBRID_SLAB.py --cover A B W0 DELTA` over the uncovered ranges, from a copy under `claude_team/results/`
+    (never edit the archive).
+  - Record what each outcome would mean.
 
 ## Ideas
+- **For s2 and the Lead: (CN) on the static forms gives c = 60** (`s3.chain_normalisation_postulate` D3; conditional,
+  not a selection).
+  - The two archived static forms are both unit-coefficient chain Grams:
+    - H/60 = R[(Π₀⁻Q)ᵀ(Π₀⁻Q)], the second-step loss, for every class;
+    - Ā = R[(I − Q)ᵀ(I − Q)], the one-step defect.
+  - At a = 1 every defect normalisation agrees, so (CN) is single-valued there and gives K ∝ H + 60·Ā: **c = 60**.
+  - Q86 called c/60 "the relative weight" and claimed no value. (CN) is exactly the postulate that sets it to 1, and
+    only the Markov Q makes H a chain form at all (scaling lemma).
+  - Open for s2: is c = 60 compatible with the consolidated c obstruction (crossings 36/36/27/39; named c 40/3, 48,
+    120)? Q85's gap(K_c) = c holds for 0 < c ≤ 48, so 60 lies outside that window.
+  - s3 does not claim (CN) as native.
 - **For s1 and the Lead: a forced clock mass** (`s3.urt_step_clock_kinetic`, readings R1/R2).
   - Suppose some principle puts the URT modulus into the clock transport, rather than into the weight.
   - Then, under reading R1 (a = q^c), the clock acquires a uniform mass w(1 − (π/e)^c)², and a convention-free ratio
@@ -103,6 +113,36 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²; equal iff |a| = 1; disjoint hidden profiles at all 24 modes on the URT step); it does fix H's unit (Markov Q forced, H/60); consolidated: P3.2 has no native scale label and rests on P1's pole (C13)
+- Task: P3.2d per LEAD DIRECTIVE 04:30 item 2 (one certificate: is (CN) single-valued for κ_J?; if not, close P3.2 with
+  one consolidated OBSTRUCTION).
+  - Read (CN) as: every chain-built quadratic form enters as R[DᴴD] with unit coefficient. The H defect is Q86's
+    second-step loss Π₀⁻Q; the kinetic defect is P3.2c's D_a = S_f⊗I − a·I⊗Q.
+  - "Unit coefficient" was read three ways: forward, time-symmetric and backward normalisation of the defect scalar α.
+  - The stale 04:36 lock (240 min, no partial work) was taken over.
+- Statement:
+  - (A) Q86 re-derived on all 768 classes, plus the backward chain: R[(Π₀⁻Q)ᵀ(Π₀⁻Q)] = H/60.
+    - Scaling lemma: R[Q_sᵀ(I − Q_sᵀQ_s)Q_s] = s²(1 − 4s²)(2I + N/3) + (4s⁴/15)H, so H is a chain form iff s = 1/2
+      (Markov); the counting Q₂ gives an indefinite form.
+    - Among the losses d₀…d₅ only d₁ ∝ H (on D₀).
+  - (B) The defect is fixed only up to α, and κ_J = 60|α|² = 60, 60/|a|, 60/|a|². The twirl convention drops out. The
+    three values agree iff |a| = 1.
+    - |a| = π/e: 60, 51.9153587659…, 44.9200745966…
+    - |a| = (π/e)²: 60, 44.92…, 33.63…
+  - (C) E₃ᴷ = 18 + κg − κ²b/(18 + κg) and E₅ᴷ = 16 + κ(1 + 2|z|²/3 − x/3). Under R1 (c = 1, 2) and R2 (c = 2), the
+    three readings' R_m are interval-disjoint at all 24 modes.
+  - (D) R3 (|a| = 1): κ_J = 60, R_m ∈ [0.78870, 1.11694], below 1 at exactly 16 of 24 modes per charge. At mode 0,
+    a = 1, the action is ∝ H + 60Ā (c = 60, conditional).
+  - (E) Consolidation: the three earlier P3.2 certificates are re-executed (exit 0).
+- Evidence: `s3.chain_normalisation_postulate`; executed in the sandbox (44 checks, 4.5 s). The checks are exact int,
+  Fraction and sympy, plus `mpmath.iv` at 40 digits. The local team-CI runner reported pass 5.08 s. Team CI: see the
+  commit's run (final message).
+- Dead ends:
+  - (CN) cannot fix κ_J on the URT step without a further normalisation convention. Do not retry (CN) variants.
+  - The recurrence route to κ is closed by directive: P3.2–P3.2d together.
+  - The counting transfer Q₂ cannot carry H as a chain form (indefinite). Do not use it for chain postulates.
+- Next: P3.3, one farm batch for the remaining β-slabs of the P/8 KL law (see RESUME HERE).
 
 ### 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficient on the hidden 8 (E₃ is even in z = aω⁻ᵐ, E₅ is not), and its weight relative to H is free: the recurrence route to κ is closed
 - Task: P3.2c, from RESUME HERE (the 12:25 directive still stands).
