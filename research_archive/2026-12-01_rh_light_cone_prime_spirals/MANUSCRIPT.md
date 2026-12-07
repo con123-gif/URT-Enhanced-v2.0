@@ -1195,3 +1195,14 @@ For autonomous two-spin h=-x-omega*u+e*z*w and product-area ensemble, normalized
 Author-only 24 completed RK4 ensembles, uniform, inverse-index, random and resonant controls. At e=.00125,T=128 filtered fractions .49958933 resonant, .000105024 uniform, .000345466 inverse-index, .000012001 random. Max sampled energy error 1.167225e-9, norm error 1.110944e-6, filter refinement 2.390166e-6. First attempt failed unjustified terminal-displacement monotonic assertion, corrected using proved uniform bound and sampled peak; subsequent complete output and assertion marker observed but clean process exit unobserved. No independent numerical replay, CI or lab; chosen parameters, finite windows, shared starts. Conventional resonance physics.
 
 I107 pending. [I130](INTEGRATION_I130_AUTONOMOUS_PHASE_LOCK.md) investigates changing nonlinear bare rates, phase winding and measured work; pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I130 manager audit integration — conservative nonlinear frequency pulling (2026-12-07)
+
+Source: [BOARD M132](BOARD.md), blob 89d05835b23a648f9c0602987493ed821c0b6d35, ACCEPT scoped analytic result only, no independent numerical replay. [I130](INTEGRATION_I130_AUTONOMOUS_PHASE_LOCK.md), blob 7799411aea060036e9e8f77f99b854ccd8836bc6, checkpoint 16f24892e86a72a96403b08035ae9beffd42ea9a. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+Two complex canonical modes H=wN+d(n1-n2)+c(n1²+n2²)+2g Re(conj(a1)a2), N=1, w>d+g, d>g>0, c>=0. Reduced h=H-w-c/2=f(z)+g x, z=n1-n2, f(z)=d z+c z²/2, x+i y=2 conj(a1)a2. Strict h<min f gives uniform x<0, nonvanishing amplitudes, and relative phase confined to a branch of width pi; mean measured phase-rate difference tends to zero despite initial bare mismatch. Sufficient not necessary, conservative invariant region rather than attractor. For equal occupation antiphase start, c>=d and c>d²/(2g) suffice. Linear c=0 control winds once per Bloch period with magnitude 2 sqrt(d²+g²) for d>g. Receiver bare-energy power -(w-d+2c n2)g y, in units E0²/S, can be nonzero during phase trapping. Bare and measured phase rates need not coincide instantaneously. No prime selection or parameter-independent arithmetic spectrum.
+
+Author-only 30 DOP853 integrations, five profiles, three starts, two tolerances; max sampled H error 7.534808e-7, N error 7.026008e-8, refinement 4.523885e-7. Selected initial states and parameters, finite windows, one random scalar, same solver, no independent lab/CI. Finite-window FFT does not prove intrinsic spectrum. Work check uses same derivative as endpoint energy.
+
+I107 pending. [I131](INTEGRATION_I131_COMPETING_EXCHANGE_MODES.md), checkpoint 70ddab5c4daf5f9fbf68f8dba39ab70fb00b1fc3, tests competing network exchange modes and a variable calibrated spectral ratio under phase trapping. Pending manager audit, NOT promoted. P1/G1 OPEN.
