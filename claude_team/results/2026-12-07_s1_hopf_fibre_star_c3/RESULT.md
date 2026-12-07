@@ -6,8 +6,8 @@
   general lifts)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-07 (exit 0, 18 checks, 94.2 s, including a full re-execution of P1.4e's certificate); team CI: see
-  the s1 notebook entry. Item 4's zero-dimensionality ran in the sandbox only (scratch script, 330 s, not in the gated check);
+- Executed: sandbox 2026-12-07 (exit 0, 18 checks, 94.2 s, including a full re-execution of P1.4e's certificate); team CI run
+  47742869985 on b661c6e: this check ✅ pass (192.46 s; timeout raised 240 → 290 s in the follow-up commit). Item 4's zero-dimensionality ran in the sandbox only (scratch script, 330 s, not in the gated check);
   farm job `s1-pc4-c11-groebner` re-executes it with a ≠ 0 and computes the possible c.
 - Check: `s1.hopf_fibre_star_c3`
 

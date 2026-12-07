@@ -118,8 +118,10 @@
   PC₄ ∧ C ∧ C11-Q60 is finite. Its c values are on the farm.
 - Evidence: check `s1.hopf_fibre_star_c3`. Executed in the sandbox (exit 0, 18 checks, 94.2 s, including P1.4e's 34 checks
   re-executed) and via `team_ci.py run --only` (pass, 140.45 s under CPU contention). Item 4: scratch sandbox run (330 s), not in
-  the gated check. Farm job `s1-pc4-c11-groebner` queued (saturated by a ≠ 0, t = c/d, the char-poly norm via flint). Team CI:
-  see the follow-up line.
+  the gated check. Farm job `s1-pc4-c11-groebner` queued (saturated by a ≠ 0, t = c/d, the char-poly norm via flint). Team CI
+  run 47742869985 on b661c6e: this check ✅ pass (192.46 s) and all s1 checks pass. The run was ❌ only for `infra.team_structure`
+  on `lanes/scout/NOTEBOOK.md` (a bold `- **Current target:**` label); the scout fixed it itself in 21773f3, so s1 changed nothing
+  there. Follow-up commit: this check's timeout 240 → 290 s (CI wall 192 s vs sandbox 94 s; team_ci caps gating at 300 s).
 - Dead ends: "C3 picks the per-sheet five" is false in every linear ℤ10 reading: it excludes all 20, and also the PC₄ families.
   "Hopf-fibre compatibility alone picks the five" is false: the antipodal orbit also maps fibres to stars, so the identity base
   map is needed. Pickling sympy expressions with str() breaks the symbols named `l-2`; use srepr. No shared-Queue item taken.
