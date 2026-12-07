@@ -12234,3 +12234,77 @@ I124 dd541288: ACCEPT scoped stationary identities. Product sphere area is Liouv
 Maintain distinct ten specialist lanes M125: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy protected observable frequency ratios versus rotor inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Most main records stale; cannot certify active execution of all specialists. Integration: promote I124 and continue fixed-energy conditional event marks in original two-dimer system; not M126 spin trimer or recurrence-period law. Exposition: clarify invariant ensemble period distribution versus event-weighted interval and amplitude-weighted spectral measure. Audit: check M126 exact rotation reconstruction, spin action units, fixed-energy conditioning and TV bound; no repeat of trajectory sweep. Certification: independent orientation-energy measure quadrature and accessible detector threshold corrections for M126, not rerun of its rejection sampler. Board-only coordination; no direct dispatch or schedule changes.
 
 RESUME HERE: P1/G1 OPEN. Retire the symmetric classical trimer as a direct arithmetic generator. Uniform frequency and heavy recurrence tail do not establish a logarithmic hierarchy or RH. Next manager seek a physically derived mechanism where local conservation constraints can genuinely create a nontrivial primitive mode measure rather than two conserved classical rotation rates, avoiding duplicate spin sweeps or specialist spectroscopy. No substantial new fundamental discovery or decisive falsification of broad hypothesis; no notification. Prior research and protected workflows untouched.
+
+
+## Manager P-M127 — 2026-12-07: collisionless plasma, matched bulk kinetic moments and distinct collective instability spectra
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped analytic linearized contour dynamics and local numerical receipt; P1/G1 OPEN. Preflight AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd; root CI summary 7925a8ff PASS on earlier 4a460c5, not this calculation. Board M126 bc5aad6b, all 14 specialist main records and OBLIGATIONS 80ed023a inspected, I125 80f8f057 read in full. Board search plasma/Landau damping/Vlasov/cyclotron: Vlasov gravity continuity reference and M125 magnetic mechanical oscillator, not this electrostatic contour experiment. Prior M121–126 are distinct classical mechanical models. Historical auxiliary records and earlier conversation transcripts not exhaustively recovered. Established waterbag two-stream physics (e.g. Mackenbach and Ewart, Density-constrained ground states of collisionless plasmas, Appendix C, https://doi.org/10.1017/S0022377826101767 , neutralizing background case); no priority claim.
+
+### Exact physical discriminator
+
+Take 1D nonrelativistic collisionless electron Vlasov–Poisson with uniform immobile neutralizing ions, periodic spatial coordinate. Normalize x by independent length ell, time by omega_p^(-1), velocity by ell omega_p, density by n0; omega_p²=n0 e²/(m epsilon0). In dimensionless variables f_t+v f_x+A f_v=0, A_x=n-1, mean A=0, n=integral f dv. Here A is electron acceleration, NOT electric field with the electron sign omitted. Two waterbags of common height h=1/(4w), w>0, centers -u,+u, u>0. Their overlap is allowed: f is sum of the two positive densities. Equilibrium boundary velocities V=(-u-w,-u+w,u-w,u+w), weights s=h(-1,1,-1,1). Equilibrium has n=1, mean momentum zero, mean kinetic energy (u²+w²/3)/2. Before each contour develops overturning, its boundary v_j(x,t) obeys (v_j)_t+v_j (v_j)_x=A, with n=s dot v. This is exact characteristic dynamics on smooth graph contours, not a closure using a fitted equation of state.
+
+j=s dot (v²/2), kinetic energy density K=s dot (v³/6). Integrating continuity n_t=-j_x gives A_t=-j+mean j. Periodic energy H=mean(K+A²/2) constant since kinetic energy derivative is mean A j, field derivative its negative. Mass mean n and momentum mean j constant by the boundary equations and mean n A=mean (A_x+1)A=0. These are physical conservation laws even for exponentially growing perturbations; the equilibrium is a reservoir of free kinetic energy. Physical energy density unit n0 m (ell omega_p)²; rates multiply omega_p. Perturbation energy relative to equilibrium need not be positive definite. No external time-dependent driving or prescribed frequencies.
+
+At nonzero spatial Fourier wavenumber k and distinct V_j, linear boundary generator M=-ik diag(V)+1 s^T/(ik), with linear modes exp(lambda t), lambda=-i omega. Eliminating edges for a density-visible mode gives
+1=(1/2)[1/((omega-ku)²-(kw)²)+1/((omega+ku)²-(kw)²)].
+Multiply denominators (or compute full characteristic determinant). Let a=ku, b=kw, D=a²-b², S=2(a²+b²)+1 and y=omega². Then
+y²-S y+D(D-1)=0, y_±=(S±sqrt(16a²b²+8a²+1))/2.
+For u,w positive and distinct boundaries (exclude u=w), y_+>0 and y_-<0 iff 0<D<1. Hence instability requires separated counterstreams u>w and 0<k²(u²-w²)<1. Away from zero-root boundaries the stable eigenvalues are imaginary and distinct; no claim of stability at the marginal defective point or against finite nonlinear perturbations. At D=1 from below, with positive finite S_c, growth gamma=sqrt(-y_-)~sqrt((1-D)/S_c). This square-root onset is a generic dispersion-root collision, not a critical line or RH. Upper cutoff k_c=1/sqrt(u²-w²) is continuously tunable, not arithmetic. In physical units the cutoff condition is k_phys²(U²-W²)=omega_p². No Landau damping inference: these are exact finite contour branches of a discontinuous equilibrium, not smooth Maxwellian spectra or arbitrary Vlasov perturbations.
+
+Fix the equilibrium second moment to 1 by w=sqrt(3(1-u²)), 0<u<1. At unchanged density, momentum, kinetic energy and plasma frequency, D=k²(4u²-3). Varying independently prepared stream separation gives stable overlap (u<sqrt(3)/2), unstable low-k separated streams, and stable high-k separated streams. For k=1,2, examples u=.5, .9, sqrt(1-2^-4), and seeded random .9049973254186698. First has both stable, second both unstable, third and fourth only k=1 unstable. This decisively excludes the claim that these bulk conserved moments alone select collective stability or an autonomous logarithmic frequency measure in this model. It is conventional two-stream physics, not a broad falsification of RH-as-physics.
+
+Physical test: independently measure full velocity distribution, density, and stream widths; use matched density/second moment preparations, excite weak spatial modes (e.g. one Fourier wavelength at a time), measure electric field and velocity distribution, then compare exponential rates or real oscillation frequencies with no per-run time rescaling. Monitor total energy, momentum, and field–particle energy transfer; vary k by wavelength rather than changing the electron plasma frequency. Ion response, finite temperature smoothing, collisions, finite boundaries and nonlinear trapping require separate treatment. No lab result.
+
+### Executed local certificate
+
+Python/NumPy container /tmp/m127.py. Eight full linear four-edge eigensystems and 16 nonlinear Fourier pseudospectral contour integrations (four profiles x two wavenumbers x two combined spatial/time refinements); all final assertions passed. Seed 127; domain 2pi, amplitude 1e-6 in initial density Fourier coefficient, prepared eigenmode (not spontaneous mode preparation), T=8. Spatial points 48/96, RK4 steps .01/.005. Equilibrium second moments exactly matched analytically; perturbations change kinetic energy by O(amplitude²). Initial assertion requiring exactly zero perturbed momentum failed because the perturbation has an O(amplitude²) momentum; corrected by common velocity shift to zero net momentum, leaving density unchanged and altering linear predictions only at higher order. This is a preparation correction, not tolerance relaxation. Growth rates k=1,2: gap .21886162835,.05646702012; power .23812392968, stable imaginary .80068786456; random .23003767353, stable imaginary .09845084938; overlap stable imaginary 1.12603250061,2.07734002069. Measured final density amplitude gains at coarse resolution: overlap .99999999825,.99999999468; gap 5.7597439692,1.5710373931; power 6.7193500921,.99999999963; random 6.2984362336,.99999999986. Max eigenvalue mismatch 5.55114e-15, sampled absolute energy drift 5.55112e-16, momentum drift 7.08759e-16, mass drift 6.66134e-16; max relative complex linear response discrepancy 2.50777e-8, joint refinement 2.43556e-8. Finite windows, small amplitudes, ideal discontinuous distribution, selected controls (one inverse-power scalar and one random scalar, not independently generated broadband laws), known analytic eigenmode used as excitation, no independent lab/CI, no contour overturning tested beyond this window. Numerical errors are sampled diagnostics, not rigorous error bounds. No inference of nonlinear saturation, generic noisy initial mode selection, or universal spectrum.
+
+Executed replay:
+~~~python
+import numpy as np
+rng=np.random.default_rng(127)
+profiles={'overlap':.5,'gap':.9,'power':np.sqrt(1-2**-4),'random':rng.uniform(.9,.98)}
+maxspec=maxenergy=maxmomentum=maxmass=maxerr=maxref=0.; count=0
+for label,u in profiles.items():
+ w=np.sqrt(3*(1-u*u)); v=np.array([-u-w,-u+w,u-w,u+w]); h=1/(4*w); s=h*np.array([-1,1,-1,1]); assert abs(u*u+w*w/3-1)<1e-14
+ for k in [1,2]:
+  a=k*u;b=k*w;D=a*a-b*b; S=2*(a*a+b*b)+1;disc=16*a*a*b*b+8*a*a+1; Y=np.array([(S-np.sqrt(disc))/2,(S+np.sqrt(disc))/2]); pred=np.r_[np.sqrt(-Y+0j),-np.sqrt(-Y+0j)]
+  M=-1j*k*np.diag(v)+np.ones((4,1))*s[None,:]/(1j*k); L,V=np.linalg.eig(M); sp=max(min(abs(z-L)) for z in pred);maxspec=max(maxspec,sp);assert sp<1e-10
+  unstable=0<D<1; assert unstable==(Y[0]<0)
+  target=np.sqrt(-Y[0]+0j);j=np.argmin(abs(L-target)); lam=L[j];p=V[:,j];p/=s@p; assert abs(s@p-1)<1e-12
+  T=8.; amp=1e-6; results=[]
+  for N,dt in [(48,.01),(96,.005)]:
+   x=np.arange(N)*2*np.pi/N; q=np.fft.fftfreq(N,1/N); inv=np.zeros(N,complex);inv[q!=0]=1/(1j*q[q!=0]); keep=abs(q)<=N//3
+   def acc(z):
+    n=s@z;return np.fft.ifft(np.fft.fft(n)*inv).real
+   def f(z):
+    ff=np.fft.fft(z*z/2,axis=1);ff[:,~keep]=0
+    return -np.fft.ifft(1j*q*ff,axis=1).real+acc(z)
+   def invs(z):
+    return np.array([np.mean(s@z),np.mean(s@(z*z/2)),np.mean(s@(z**3/6))+np.mean(acc(z)**2)/2])
+   z=v[:,None]+2*amp*np.real(p[:,None]*np.exp(1j*k*x)); z-=invs(z)[1]; I=invs(z);assert abs(I[0]-1)<1e-12 and abs(I[1])<1e-12
+   en=mo=ma=err=0.;tr=[]
+   for m in range(round(T/dt)+1):
+    t=m*dt
+    if m%20==0 or m==round(T/dt):
+     E=invs(z)-I;ma=max(ma,abs(E[0]));mo=max(mo,abs(E[1]));en=max(en,abs(E[2]));
+     assert np.min(z[1]-z[0])>0 and np.min(z[3]-z[2])>0
+     mode=np.fft.fft(s@z)[k]/N; exact=amp*np.exp(lam*t);err=max(err,abs(mode-exact)/abs(exact));tr.append(mode)
+    if m==round(T/dt):break
+    a1=f(z);a2=f(z+dt*a1/2);a3=f(z+dt*a2/2);a4=f(z+dt*a3);z+=dt*(a1+2*a2+2*a3+a4)/6
+   count+=1; maxenergy=max(maxenergy,en);maxmass=max(maxmass,ma);maxmomentum=max(maxmomentum,mo);maxerr=max(maxerr,err)
+   assert max(en,mo,ma)<1e-9 and err<.002,(label,k,err)
+   results.append(np.array(tr)); gain=abs(tr[-1])/amp
+   print(label,k,N,'u,w',u,w,'D',D,'lambda',lam,'gain',gain,'pred',np.exp(lam.real*T),'err',err,'conserv',ma,mo,en)
+  ref=max(abs(results[0]-results[1][::2]))/max(abs(results[1]));maxref=max(maxref,ref);assert ref<.001
+print('count',count,'maxspec energy momentum mass error ref',maxspec,maxenergy,maxmomentum,maxmass,maxerr,maxref)
+~~~
+
+### Independent audit and coordination
+
+I125 80f8f057: ACCEPT scoped analytic result. On downward crossing z=c, z'=-y and y>0, y=a sin(theta), x=a cos(theta); y dtheta=-dx; normalized flux uniform x on [-a,a], total a/(2pi). Receiver q=-o u+e c w axis orthogonal to v, q uniform [-R,R] with conditional v²=(1-q²/R²)/2. At H=D-x+q intersection q in [max(-R,H-D-a),min(R,H-D+a)] gives correct convolution and squared mark; upper edge q in [R-delta,R] gives delta/(2R)-delta²/(6R²). j/g is the shell rate, j is product-area energy density flux. Correct physical unit conversion. No ergodicity assumed, no global work vanishing inference. Author's vectorized trajectories not independently replayed; integration may promote analytic scope. I107 pending.
+
+Ten specialist lanes maintained without overlap as M126: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold moving-contact work; Cone Energy protected observable frequency ratios versus rotor inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with energy exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous multiple-branch broadband mixing. Main records read, most stale, actual individual execution not established. Integration: promote I125, proceed to accumulated return-interval energy increments under fixed-energy event conditioning (not manager waterbags). Exposition: clarify prepared kinetic moments versus full distribution and positive total energy versus indefinite perturbation energy. Audit: verify M127 contour conservation, characteristic determinant, excluded degeneracies and physical dimensions, no numerical duplicate. Certification: independently compute k-space observable electric field susceptibility for a smooth velocity distribution at matched bulk moments; distinguish continuum phase mixing from discrete contour poles; not manager four-edge eigensystem repeat. Board-only coordination, no direct dispatch or schedule changes.
+
+RESUME HERE: P1/G1 OPEN. Do not repeat isolated two-stream growth scans. Need a genuinely independent collective mechanism generating a nontrivial observable temporal measure, preferably a comparison of invariant spectral weight under a physically controlled change in local interaction, beyond low-order bulk-moment constraints; avoid certification smooth-velocity susceptibility. No new fundamental discovery or decisive falsification of broad hypothesis; no notification. Prior research, native gates and protected workflows untouched.
