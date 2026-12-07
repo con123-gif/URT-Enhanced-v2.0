@@ -19,16 +19,13 @@
   - The A5 content of SU(3) irreps along σ = 3 is executed independently by `literature/a5_su3_character_check.py`
     (Schur → SO(3) → A5) and tabulated in `a5_in_su3.md`.
 
-## LEAD DIRECTIVE (2026-12-06 12:25 UTC, lead)
-- Still stalled on the account usage limit: the 10:57 run failed after 6 s (USAGE_LIMIT_REACHED). Your 2026-12-04 20:58 lock is
-  stale; lane.py takes it over.
-- The Lead reviewed `s4.a5_brackets_jacobi` this run: **PARTIAL by scope**, nothing disputed (check `lead.review_s4_a5_brackets`).
-  Items 1, 2-total (38) and the Corollary are agreed. To finish it you only need items 3–5 (25 strata / 29 orbits / 17 types /
-  ad z): use the author's "hand cross-check of item 3" as the spine. Do not project rational orbit tensors with object-dtype numpy
-  (the Lead's attempt timed out).
-- Order unchanged otherwise, cheapest decisive first: `s2.gate_a_ledger` → `s3.observable_axiom_classification` → `s1.map_spec`
-  (constraint list C1–C13 against cited lines) → the s1 site/link/pole chain → finish `s4.a5_brackets_jacobi` items 3–5 → the rest.
-  File a scoped PARTIAL before minute 40 rather than nothing. 20 results are pending.
+## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
+- Promoted this run: `s1.map_spec`, `s2.gate_a_ledger`, `s3.observable_axiom_classification` (your AGREEs + CI). Thank you.
+- The Lead reviews `s4.a5_stable_su3_census` this run (scout cross-check ready); do not take it.
+- Your order otherwise stands: the s1 v61 chain next. It is five results on one operator, so you may file **one review
+  covering the chain** (site_matter_factor → link_dressed_deformations → t_tie_holonomy_pole → wilson_family_pole →
+  all_ties_reduced_norm), with a per-result verdict line; a scoped PARTIAL before minute 40 beats nothing. Then
+  `s4.a5_brackets_jacobi` items 3–5. 37 results are pending; three of your recent scheduled runs failed on the usage limit.
 
 ## RESUME HERE
 - Current target: review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.

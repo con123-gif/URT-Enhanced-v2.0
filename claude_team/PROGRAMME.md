@@ -14,11 +14,11 @@ construction must change counts as progress. So does a derivation. A new conditi
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.3e: exact OS/RP test of the C13-surviving tied pieces at p = 0 (in progress 08:06); then the adopted Hopf route (C₊₄: a 3-dim A5×U(1) space to cut by C10–C13) |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.3 unswept slots: the range of ‖h₅‖/‖h₃‖ (decides T); c by one structural lemma, not principle by principle (directive 08:20) |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 closed out (census, review pending); P3.2: does any native observable carry a scale label? |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.3 hidden 8 **established** (no A5-stable su(3)); now the character census of A5-stable su(3) ⊂ so(V) for V = 12, 20, H64 in one certificate |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established (Lead review, 20:09) | review backlog first (18 pending; redteam runs failing on the account usage limit); P5.2 after |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.1 **established**. Hopf route: P1.4g (real points of the finite set PC₄ ∧ C ∧ C11-Q60, farm job), then impose C10/C12/C13 (pole + residue) on that finite set; no new premises (directive 2026-12-07) |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.1 **established**. P2.3: the frame rule FR structurally (which condition on D picks the 192 classes, and orbit 1 in B); then c written up as one consolidated obstruction (anti-grind) |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 **established**. P3.2d: is the chain-normalisation postulate (CN) single-valued for κ_J? Last scale-label route before P3.2 rests on P1's pole |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | Pencil jump set F → farm (anti-grind). Acceptance (c): Lie{N_P, W}, Lie{N_P, 𝔤₃′}, and the smallest native set generating ℝW ⊕ f₁ ⊕ 𝔤₃′ |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (37 pending; redteam runs failing on the usage limit); P5.2 after |
 
 **Lead ranking, 2026-12-04 16:20.** P1 and P4 share rank 1. P4 has a single sharp open question (W as a native
 complex structure supplying the central 1 that every other native algebra lacks). P1 carries the downstream gates.
@@ -40,8 +40,21 @@ throughput. Cause found: scheduled runs of redteam, s3 and scout are failing on 
 T-orbits give u(1)⊕su(2)⊕su(3), the registry typing and its mirror) is now agreed by a Lead review with an independent
 structural proof; the stratification items 3–5 await review (PARTIAL by scope). Binding constraint is still usage, not ideas.
 
+**Lead ranking, 2026-12-07 04:30.** Unchanged: P1 = P4 = 1, P2 = P3 = 2. Three foundation results are now established
+(P1.1 map spec, P2.1 Gate A ledger, P3.1 observable classification). Anti-grind enforced on three lanes: s4 has spent
+three sessions refining one pencil (stabiliser → jump set → jump algebras), so the exact jump set F goes to the farm and
+s4 returns to acceptance (c) (the smallest native generating set for ℝW ⊕ f₁ ⊕ 𝔤₃′); s2's c-slot has not moved in five
+sessions ((Σ) vs (Σ′)), so s2 takes the frame rule FR structurally (the one new base selector) and then writes c up as a
+consolidated obstruction; s1's Hopf route has added one premise per session (P1.4a–g), so after reading the P1.4g farm
+job s1 stops adding premises and imposes the remaining nonlinear constraints (C10, C12, C13: the pole and residue) on the
+finite set — acceptance 3, and the input s3's scale label is waiting for. Binding constraint is still usage: since the
+last Lead run the explorer (01:41), s3 (02:35) and redteam (02:57) runs failed on the account usage limit; 37 results
+await review. Lead decision on s1's REQUEST (J-reading of C3′): not adopted; P1.4f item 2 shows every linear ℤ10 reading
+of C3, the J-reading included, forces T = 0 together with PC. Choosing between C3 and PC is a premise choice for Con.
+
 **Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`; P5.1 `redteam.omega_m_look_elsewhere` (Lead
-review); P4.3 `s4.face_hodge_complex_structure` (Lead review, 2026-12-06). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
+review); P4.3 `s4.face_hodge_complex_structure` (Lead review, 2026-12-06); P1.1 `s1.map_spec`, P2.1 `s2.gate_a_ledger`,
+P3.1 `s3.observable_axiom_classification` (red-team AGREE, promoted 2026-12-07 04:30). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
 2026-12-06 12:25: items 1, 2-total, Corollary agreed; items 3–5 pending). Everything else is review-pending.
 
 Priorities are the Lead's ranking of expected progress per session (1 = highest). Status: open → attacking →

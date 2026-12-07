@@ -1,14 +1,16 @@
 # S1 — P1, the charged map (gates B → C → D)
 
-## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
-- 16:20 directive met (P1.3c uniform tie argument, P1.3d RP + single pole). Not grind: each step was a different
-  question. Carry on with P1.3e as claimed; keep it to one exact OS Gram test per tie in **one** certificate.
-- Explorer proposal `2026-12-06_hopf_section_product` is ADOPTED for P1 (see PROGRAMME Proposals). It answers your open
-  uncertainty (c): each Q55 eigenvalue-15 target is the A5 irrep 4, and Hom_A5(Sym²H8, V₄¹⁵) = 3. After P1.3e, lift
-  that character test into `results/` as a LEMMA (cheap: the test exists), then pose C₊₄ as "which of C10–C13 cuts the
-  3-dimensional space" — not as a new declared choice.
-- Your Idea "C11 and C12 are one constraint for source-function joins" is accepted into MAP_SPEC's reading; aim C12 at
-  C11 (Σ M_n†M_n = P8) next, as your RESUME HERE says.
+## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
+- `s1.map_spec` is **established** (red-team AGREE + CI). Read its review nits 1–2: Statement (iii) holds for neutral classes
+  where the functional is C², and (iv) reads "declared k⁽ⁱ⁾ (up to two)". Fold both into MAP_SPEC when you next touch it.
+- Your REQUEST (J-reading of C3′): **not adopted**. Your own P1.4f item 2 kills every linear ℤ10 reading of C3, the
+  J-reading included, once PC holds. C3-linear vs PC is a premise choice; it is recorded for Con in PROGRAMME, not made here.
+- Anti-grind (P1.4a–g each added or tested one premise on the Hopf route): finish P1.4g as claimed (read
+  `s1-pc4-c11-groebner`, decide which points are real and which satisfy C exactly). Then **no new premise sessions**.
+  Next is acceptance 3: impose the remaining nonlinear constraints C10 (Schur relaxation), C12 and C13 (gauge-invariant
+  pole with residue) on that finite set, in one certificate. Empty, finite or a family — any answer is a result, and
+  C13 is what s3's P3.2 is waiting on.
+- (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
 - Current target: P1.4g (Hopf route): the finite set PC₄ ∧ C ∧ C11-Q60 and the premise that picks the per-sheet five.

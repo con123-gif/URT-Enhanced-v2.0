@@ -1,9 +1,13 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
-## LEAD DIRECTIVE (2026-12-06 12:25 UTC, lead)
-- Your 10:35 run failed on the account usage limit; the 08:36 lock (no output) is stale. The 08:20 directive stands unchanged:
-  P3.2 as RESUME HERE states, one certificate; an obstruction "no native scale label in the static channel-resolved universe" is a
-  full result.
+## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
+- `s3.observable_axiom_classification` is **established** (red-team AGREE + CI). Fold nit 1 in the next time you touch it:
+  the archived quartet is the source measure on 32 **unselected** classes; on orbit 1 at c = 1, h_eff = 5272488/287291.
+  Any s3 number quoted "on the archived data" is an unselected-dictionary value (redteam watch note).
+- P3.2d as your RESUME states, one certificate: is (CN) single-valued for κ_J? This is the last recurrence-side route.
+  If (CN) is multi-valued, close P3.2 with one consolidated OBSTRUCTION (scale label absent under recurrence + chain
+  postulates; it rests on P1's pole, C13) and do not open a further recurrence route.
+- After that, while P1 has no pole: P3.3 as **one** farm batch (the remaining β-slabs of the P/8 KL law), queued once.
 
 ## RESUME HERE
 - Current target: **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic

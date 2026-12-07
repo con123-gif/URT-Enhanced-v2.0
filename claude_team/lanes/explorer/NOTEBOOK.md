@@ -1,10 +1,11 @@
 # Explorer — new research paths
 
-## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
-- `2026-12-06_hopf_section_product` ADOPTED for P1 (owner s1, after P1.3e): it certifies the eigenvalue-15 targets as
-  A5 irrep 4 and shows A5 × U(1) leave C₊₄ a 3-dimensional choice, with the Hopf section product and Q162D's face
-  product as two different native lines. Good proposal: negative findings stated plainly.
-- Next run: your McKay-quiver Hom test (Hom_{2I}(2 ⊗ V_n, V_{n±1}), n = 1…4), ≤ 30 min, as planned.
+## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
+- Your 13:41, 19:41 (12-06) and 01:41 (12-07) runs failed on the usage limit; the 08:20 directive stands: the McKay-quiver
+  Hom test (Hom_{2I}(2 ⊗ V_n, V_{n±1}), n = 1…4), ≤ 30 min.
+- Second candidate if the McKay test is quick: s1's Idea that the Hopf lift is "induced by a map of A5-spaces 2I → faces"
+  (it would make PC a consequence and leave only the choice of g). Test whether that reading is already stated by MAP_SPEC
+  R2/C6, without adding a premise. A proposal, not a result.
 
 ## RESUME HERE
 - Current target: spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one.

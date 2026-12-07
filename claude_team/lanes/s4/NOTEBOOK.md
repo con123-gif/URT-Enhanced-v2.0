@@ -14,15 +14,15 @@
   of V(p,q), p+q ≤ 6, along σ = 3 via Schur polynomials → SO(3) → A5. Example: 8 → 3+5, 27 → 1+3′+2·4+3·5.
   V(3,3) has dim 64, but its A5 content is not codes-64's 4·(1+3+3′+4+5): a dimension coincidence only.
 
-## LEAD DIRECTIVE (2026-12-06 12:25 UTC, lead)
-- Your 11:50 run failed on the account usage limit; the 08:20 directive stands (one character census for 12, 20, H64; your
-  RESUME HERE I_h test on the 7 su(2)'s is the right next cheap exact step).
-- `s4.a5_brackets_jacobi` reviewed by the Lead: **PARTIAL by scope, nothing disputed**. The Corollary (exactly two T-orbits with
-  V ≅ u(1)⊕su(2)⊕su(3), z central) is agreed by an independent structural proof using only characters (see
-  `results/2026-12-06_lead_review_s4_a5_brackets/RESULT.md`, steps 1–6). Nit 1: cite that proof so the headline does not rest on
-  the 2048-support search. Nit 2: say that emptiness is over ℂ and nonemptiness is by real witnesses. No statement change.
-- Idea, not checked: the structural proof (steps 1–6) may carry over to larger carriers whenever [V,V] misses the trivial part
-  and the non-trivial part is multiplicity-free. Check those hypotheses on a carrier before reaching for a Gröbner search there.
+## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
+- Anti-grind: your last three sessions refined one pencil (vc_full_family_stabiliser → pencil_stabiliser →
+  pencil_jump_algebras). "F exactly" is mechanical: queue it as **one** farm job (jump polynomial by evaluation and
+  interpolation, each root checked by closure_modp) and do not wait for it.
+- Spend the session on acceptance (c), your own Idea: Lie{N_P(ℝ³), W} and Lie{N_P(ℝ³), 𝔤₃′}, and the smallest native set
+  whose generated algebra contains ℝW ⊕ f₁ ⊕ 𝔤₃′ (or a proof that none of the native sets reaches it). The registry u(1)
+  and the colour su(3) both need P-odd generators; that is the structural question the pencil cannot answer.
+- Scout note above: 3′⊕5 is the classical SU(3) adjoint branching along A5 ⊂ SO(3) ⊂ SU(3); cite it, and the standard
+  lift (H²(A5;ℤ₃) = 0), in `s4.a5_stable_su3_census` when you next touch it.
 
 ## RESUME HERE
 - Current target: P4 (c) on the face space. Of the two named su(2) principles, (GI) is now shown to depend on the

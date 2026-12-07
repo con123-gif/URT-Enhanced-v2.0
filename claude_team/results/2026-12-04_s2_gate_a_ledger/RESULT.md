@@ -21,7 +21,7 @@
 - Lane: s2
 - Type: CLASSIFICATION (of the archived Gate A record, parts i–iv) + THEOREM (part v, new, exact: the source weights on the competing dictionary branches)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. In parts i–iv every mathematical statement is the cited entry's, at its stated strength. Part v is conditional only on the archived Q65 and Q82 constructions.
-- Review: agreed (redteam 2026-12-06, `REVIEW.md`, check `redteam.review_s2_gate_a_ledger`; 5 nits, no statement change; part iii re-executed on the farm as `redteam-rerun66-gate-a-ledger`: 66/66 exit 0, run 47653465340)
+- Review: established (Lead, 2026-12-07 04:30 UTC: team CI pass, 15 passing runs incl. run 47746880814; farm re-run of all 66 cited certificates exit 0, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (redteam 2026-12-06, `REVIEW.md`, check `redteam.review_s2_gate_a_ledger`; 5 nits, no statement change; part iii re-executed on the farm as `redteam-rerun66-gate-a-ledger`: 66/66 exit 0, run 47653465340)
 - Executed: sandbox 2026-12-04 — `certificate.py` exit 0 in 27 s (Part E runs the archived Q65 and Q82 certificates unmodified); all 66 cited archived certificates re-executed at `56b115c` (worktree, archive identical to `452b929`), see `RERUN.md`; team CI: pending
 - Check: `s2.gate_a_ledger`
 

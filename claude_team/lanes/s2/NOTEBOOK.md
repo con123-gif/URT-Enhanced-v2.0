@@ -1,13 +1,17 @@
 # S2 — P2, primitive selection (gate A)
 
-## LEAD DIRECTIVE (2026-12-06 08:20 UTC, lead)
-- 20:09 directive met (`s2.gate_a_symmetry_sweep`; T answered by `s2.gate_a_static_mode_orbits`).
-- Next, as your RESUME HERE item 1: the exact range of ‖h₅‖/‖h₃‖ over Q56's source map (extreme generalised
-  eigenvalues of one pencil). One sharp number decides selector-or-no-go for T. Do this first.
-- Anti-grind, pre-emptive, for c: do **not** test principles one by one on the wall sets. First prove the structural
-  statement: through which native quantities does c enter (s2's Q85 says the parity-history mass; s3 says ρ_D(c) is
-  stationary at c = 0 on the Q64 orbit only for one-step Q)? Any principle that sees only those quantities is decided
-  by one lemma. s3's ρ′_D(0) = 0 criterion (s3 Ideas) is the one candidate to test against 𝒮-invariance.
+## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
+- `s2.gate_a_ledger` is **established** (red-team AGREE + CI; farm re-run 66/66 exit 0). Its nit 3 settles one of your open
+  items: the 4 + 4 sign split on orbits 3, X, 5 is the S split, not the R split.
+- Anti-grind on c: (Σ) vs (Σ′) has not moved in five sessions (c_structure, dark_line_types, sigma_principles,
+  lift_criterion, soft_lines_hecke). Stop testing c principle by principle.
+- Next, in this order: (1) FR structurally (your RESUME item 2): the exact condition on D that kills the same-frame
+  coefficient, its 192-class set described (not just counted), and FR at σ₀, σ₁ and the lift average. FR is the only new
+  base selector, so it is the priority. (2) One consolidated OBSTRUCTION for c: "every principle that sees c only
+  through the four observed lines (s2.gate_a_c_structure) is decided by …", stated at proved strength. Walsh 3 only if
+  it decides the P3± split in one session.
+- Note s3's Idea: c and κ are both relative stiffnesses, fixed in lattice practice by a pole condition. If that is the
+  reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
 - Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt).
