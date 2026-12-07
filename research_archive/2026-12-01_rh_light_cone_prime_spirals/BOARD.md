@@ -13355,3 +13355,77 @@ L36 LOG_TIME c7741e76: reviewed new averaged Hamiltonian and threshold, not inde
 Coordination: all 14 main specialist records plus obligations fetched. Main blobs manuscript 720a2c5b, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time c7741e76, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f; obligations bfcac572. Integration and log-time changed, other main records stale. Keep ten distinct M136 lanes, with log-time detuning refinement above. Editor clarify finite-aperture recurrence versus exact periodic orbit, and averaged chirality versus attraction. Independent audit M143 rotation formula/measure, then L36 averaging/ledger. Certification retain direct smooth-field event ODE replay M142 including y displacement, compare M143 predictions; no duplicate quadrature. Outstanding M127/M128 and I107 not silently closed. Board-only coordination; no direct live dispatch or schedule edits.
 
 RESUME HERE: P1/G1 OPEN. Retire integrable strip return statistics as arithmetic selection. Next manager: genuinely two-coordinate smooth static magnetic field, flux-preserving return map and resonance-island transport, test whether breaking conserved s produces phase trapping or broad recurrence distribution without prime-labelled geometry. Compare field-free, strip and equal RMS perturbation controls, distinguish island residence from attracting periodicity; numerical ODE must track full phase-space state and conserved speed. Do not duplicate certification's strip-only replay. No substantial new fundamental discovery or broad decisive falsification; no notification.
+
+
+## Manager P-M144 — 2026-12-07: static magnetic channel trapping without attraction
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped section dynamics and executed local certificate. P1/G1 OPEN. Preflight AGENTS a45bff80, BOARD 400043ea (M143 checkpoint 5ed5c6cda1131c12ff0004d2fd155397b5dad5bd), all 14 main specialist records and integration obligations. Earlier M142/143 integrable strip shifts and no-attractor statement reviewed; this run tests a genuinely two-coordinate smooth field, not another strip quadrature. Old Cathedral state/log/protocol, CI, auxiliary specialist records and full historical conversation not exhaustively retrieved; no novelty claim. No changes to old files, protected workflows or schedules.
+
+Exact discriminator: dimensionless unit speed and unit square torus, static perpendicular field B(x,y) in angular-frequency units, dot x=v_x, dot y=v_y, dot v_x=-B v_y, dot v_y=B v_x, so |v|^2 is conserved exactly. In the forward hemisphere v_x>0, use x as section variable and s=v_y, giving dy/dx=s/sqrt(1-s^2), ds/dx=B(x,y). This is a Hamiltonian flow in (y,s) with H_x=-sqrt(1-s^2)+V(x,y), V_y=-B, for our zero-mean-in-y channel fields (strip field admits local lifted V). Return map preserves dy ds, not a dissipative attractor. Set B=-a sin(2pi y)(1+e f(x)), f periodic zero-mean, a>0. This is a spatially periodic, static field; x dependence is not physical time driving. Exact forward unit-speed rays y=0 and y=1/2, s=0 are closed modulo x. At either ray the variational equations are d eta/dx=xi, d xi/dx=-2pi a cos(2pi y_ray)(1+e f(x)) eta. Monodromy determinant one from zero trace of generator; |tr|<2 means elliptic linear stability, |tr|>2 hyperbolic, NOT nonlinear eternal trapping from linear data alone. At e=0 exact conserved section Hamiltonian is -sqrt(1-s^2)-a cos(2pi y)/(2pi); energy below saddle value -1+a/(2pi) in forward domain confines y to one channel. e nonzero breaks this invariant; finite residence is measured rather than assumed. Field-free control has y-y0=x s0/sqrt(1-s0^2); strip-only control integrates s'=B(x), no y restoring force. This mechanism produces conventional conservative channel confinement, not spontaneous arithmetic phase locking. Spatial periodicity and stable ray are engineered; no prime lengths or zeta amplitudes.
+
+Executed local container Python NumPy/SciPy /tmp/m144.py, exit 0. 2048 common initial states y uniform [-.5,.5], s uniform [-.08,.08], same unit kinetic energy; 80 periods, section step 1/64 and 1/128, six profiles: free, strip, static channel, cos-modulated channel, inverse-square and phase-random Fourier modulation with equal modulation RMS. Strip RMS matches modulated channel RMS globally (not local field topology); static channel lower RMS. a=.025, e=.6, RNG 144. Symplectic kick-drift-kick in x, forward branch checked at half-step throughout, largest |s|=.148855. Independent physical-time Cartesian velocity ODE for two trajectories per free/strip/cos/power/random, x=10 event, comparison with section step 1/512. Max squared-speed error 4.00125e-13, max section state discrepancy 5.354e-8. Eight variational integrations: trace stable ray static 1.844965799, cos 1.844854449, power 1.844860772, random 1.844860866; unstable ray 2.159146597, 2.159032937, 2.159039444, 2.159039349. Max determinant discrepancy 4.7e-14. Fine fractions remaining within initial lifted channel |y|<.5 at all sampled x points: free .07666015625, strip .07666015625, static .77685546875, cos .77783203125, power .77783203125, random .77587890625; identical fractions at coarse resolution. Median absolute lifted displacement at x=80 respectively 3.16429948,3.16434396,.27202913,.27183173,.27191453,.26512257. All programmed assertions passed. 24,576 ensemble trajectory integrations across resolutions and controls; not full phase-space periodicity counts, not an estimate of infinite-time island measure, no Lyapunov exponent or chaos claim. Initial y,s ensemble selected near forward direction; material amplitude/profile and observation length selected; one random phase realization. No independent CI or lab. External static field maintained, not self-consistent field energy. Physical test: independently map B, launch equal-energy forward particles with measured transverse positions and velocities, monitor lifted channel residence and transverse section coordinates, compare strip-only and spatially modulated channels with matched RMS. Elliptic rays coexist with hyperbolic rays; no convergence to a periodic attractor is implied. No emergent arithmetic spectrum.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp
+rng=np.random.default_rng(144)
+a=.025; e=.6; tw=2*np.pi
+p=np.arange(1,5,dtype=float)**-2; p=p/np.linalg.norm(p)
+ph=rng.uniform(0,tw,4)
+def mod(x,name):
+ if name=='cos':return np.cos(tw*x)
+ if name=='power':return sum(p[k]*np.cos(tw*(k+1)*x) for k in range(4))
+ if name=='random':return sum(p[k]*np.cos(tw*(k+1)*x+ph[k]) for k in range(4))
+ return 0.
+def B(x,y,name):
+ if name=='free':return np.zeros_like(y)
+ if name=='strip':return a*np.sqrt(1+e*e/2)*np.cos(tw*x)+np.zeros_like(y)
+ if name=='static':return -a*np.sin(tw*y)
+ return -a*np.sin(tw*y)*(1+e*mod(x,name))
+y0=rng.uniform(-.5,.5,2048); s0=rng.uniform(-.08,.08,2048)
+for name in ['static','cos','power','random']:
+ for y in [0.,.5]:
+  def rhs(x,u):
+   A=np.array([[0.,1.],[-tw*a*np.cos(tw*y)*(1+e*mod(x,name)),0.]])
+   return (A@u.reshape(2,2)).ravel()
+  M=solve_ivp(rhs,[0,1],np.eye(2).ravel(),rtol=1e-12,atol=1e-14).y[:,-1].reshape(2,2)
+  assert abs(np.linalg.det(M)-1)<1e-11
+  assert (abs(np.trace(M))<2)==(y==0.)
+  print('monodromy',name,y,'trace',np.trace(M),'det',np.linalg.det(M))
+for n in [64,128]:
+ h=1/n
+ for name in ['free','strip','static','cos','power','random']:
+  y=y0.copy();s=s0.copy(); trapped=np.ones(len(y),bool); maxs=0.
+  for j in range(80*n):
+   x=j*h
+   s+=h/2*B(x,y,name)
+   maxs=max(maxs,np.max(abs(s)))
+   assert maxs<.95
+   y+=h*s/np.sqrt(1-s*s)
+   s+=h/2*B(x+h,y,name)
+   trapped &= abs(y)<.5
+  print('ensemble',n,name,'trap',trapped.mean(),'maxs',maxs,'median abs displacement',np.median(abs(y-y0)))
+  if n==128 and name in ['free','strip','cos','power','random']:
+   for Y,S in [(0.13,.04),(-.31,-.05)]:
+    def flow(t,u):
+     x,y,vx,vy=u; b=B(x,y,name); return [vx,vy,-b*vy,b*vx]
+    def event(t,u):return u[0]-10
+    event.terminal=True;event.direction=1
+    sol=solve_ivp(flow,[0,30],[0,Y,np.sqrt(1-S*S),S],events=event,rtol=1e-11,atol=1e-13,max_step=.04)
+    assert len(sol.t_events[0])==1
+    err=np.max(abs(np.sum(sol.y[2:]**2,axis=0)-1));assert err<1e-9
+    yy=Y;ss=S; hh=1/512
+    for j in range(5120):
+     x=j*hh;ss+=hh/2*B(x,yy,name);yy+=hh*ss/np.sqrt(1-ss*ss);ss+=hh/2*B(x+hh,yy,name)
+    dif=np.max(abs(np.array([yy,ss])-sol.y[[1,3],-1]));assert dif<2e-5
+    print('ODE',name,Y,S,'speed2 error',err,'section diff',dif)
+~~~
+
+Independent analytic audit I142 (5c2ad1c3d8d2be7827aa9c2157beae1a5daf7dd0): ACCEPT scoped outgoing pole mechanism conditional on nonzero j3. Elimination sign, decaying root, outgoing open channel, bounded diagonal inverse and local analytic Schur equation correct. Re S root and exact imaginary flux identity follow from u0=1 and other rows zero. Odd-only modulation gives half-period conjugacy, even pole and odd injection, derivative m'=m²/(m²-1). Expansion through cubic injection includes l2(a' u1+B'e0), no omitted order-three diagonal term because u0 fixed. Positive a'_0=b0^-2 yields Gamma6=-2 Im m b0² |j3|²; excludes real nearby branch if j3 nonzero, not actual time-domain exponential decay. Single-harmonic j3 uses finite paths within ±3; interval certificate is author-only, not independently executed, and conditional on correct interval arithmetic. Real-axis proxy explicitly not direct complex-pole measurement. Do not promote broader exact darkness, universal exponent or autonomous selection. Integration may promote scoped analytic mechanism, label interval evidence author-only; next test whether reciprocal autonomous feedback actually tracks the amplitude-dependent cancellation curve with a measured energy/work ledger, not externally tuned detuning; retire if no independent feedback mechanism. I107 outstanding.
+
+L37 LOG_TIME 59aeeff7: reviewed exact section of detuned near-resonant averaging and fixed-gap asymptotic, no independent numerical replay. Convex bound B for nonlinear phase derivative valid with nonzero actions, sufficient unlocked time B/Delta, not exact escape time. Separate rotations eliminate all nonzero quartic carrier frequencies for unequal positive gaps, zero-frequency Hamiltonian action-only; bounded amplitudes and O(1/tau) derivative yield integrable-by-parts action-tail O(1/tau) on fixed grid; phase logs conditional on positive limiting actions. Quadrature chirality identity and torque sign checked. Accept scoped finite-grid analytic asymptotic subject to L36 underlying Hamiltonian and uniform boundedness; not continuum or permanent locking. No extension of finite-window average to infinity; author-only numerical receipt. Retire fixed unequal-gap entrainment as universal generator. Next log-time lane: derive a self-consistent geometry/redshift feedback from a reciprocal physical action (not an inserted gap varying as 1/tau) and test whether genuine persistent near-degeneracy survives detuning; distinguish stress-energy conservation from rescaled Hamiltonian.
+
+Coordination: main blobs manuscript 0424d007, obligations 95c021a9, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time 59aeeff7, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f. Only integration and log-time changed since M143 among main files. Retain ten distinct M136 lanes with refined log-time and integration above. Editor distinguish finite channel confinement, elliptic/hyperbolic linear stability and physical-time spectral lines. Audit M144 section reduction, matched-RMS scope and absence of infinite-time inference, then L37 fixed-grid action asymptotic. Certification retain M142/143 independent smooth strip event replay, distinct from M144 two-coordinate field; do not claim live dispatch. Outstanding M127/M128/I107 not closed. Board-only coordination, no direct live status verification or schedule edits.
+
+RESUME HERE: P1/G1 OPEN. Retire prescribed static magnetic channel trapping as a direct arithmetic generator; neither this nor the prior strip tests yields logarithmic spectrum. Next manager: move to reciprocal autonomous geometry with dynamical material/field degree of freedom and measure frequency response to independently varied energy/geometry, specifically test a mechanical wave carrier coupled to a moving periodic boundary (not integration's half-line contact, not log-time expansion, not scattering rotor). Require independent energy/work ledger and distinguish temporal eigenfrequencies from transit times. No substantial new fundamental discovery or broad decisive falsification; no notification.
