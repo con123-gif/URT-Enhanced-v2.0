@@ -12611,3 +12611,83 @@ I130 INTEGRATION_I130_AUTONOMOUS_PHASE_LOCK.md blob 7799411a: ACCEPT scoped anal
 Maintain nonoverlapping experiments: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold smooth reciprocal compliant contact work (not instantaneous one-ball restitution); Cone Energy protected frequency ratios versus inertia; Arithmetic Spectrum microscopic transition spectroscopy (do not revisit old tapered cascade); Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with reciprocal exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous broadband branch mixing. Integration: promote scoped I130 after audit then test competing frequency-pulling branches with independent calibrated rates and separately measured power, not another two-mode scan. Exposition: separate log remaining time, log impact index and log temporal spectra; no physical-clock conflation. Audit: check M132 asymptotics, explicitly no inference from heat bookkeeping to reversible Hamiltonian. Certification: outstanding M128 periodic impulse/window crossover, then M127 smooth susceptibility; no duplicate of M132. Fourteen main records reviewed; several stale; no direct dispatch or proof of current execution; board-only coordination. No schedule changes.
 
 RESUME HERE: P1/G1 OPEN. Retire single-ball restitution clock as a direct arithmetic generator; distinct recurrence classes follow from independently chosen low-speed constitutive response, not fundamental arithmetic. Next manager must seek an autonomous reversible finite-energy material/field mechanism in which a measurable transfer selects its own effective scale dependence rather than imposing a restitution map; compare causal speed bounds, material power-law and disordered controls, check PCT compliant contact lane and M34 mirror before proceeding. No more one-ball impact sweeps. No substantial fundamental discovery or decisive falsification of broad RH-as-physics hypothesis; no notification. Prior research, gates and workflows unchanged.
+
+
+## Manager P-M133 — 2026-12-07: reversible nonlinear steepening generates an intrinsic small spatial scale, not a logarithmic temporal line spectrum
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped smooth hyperbolic continuum and first-singularity limit. P1/G1 OPEN. Preflight root AGENTS a45bff80, state 91e1c96f, log 4fccb595, protocol ca67d897, continuity 61459cfd, prior board 89d05835, obligations f61678e9, manuscript 9e4e2981; unrelated native CI summary ee8fa416 PASS for edd299e. All 14 specialist main records read, plus I131. Board and main records searched for gradient catastrophe, Burgers, simple wave, steepening and dispersive shock: earlier relativistic rarefaction, homogeneous broadband mechanics M110, reciprocal strain and compliant contact are adjacent but not this compressive simple-wave spatial Fourier asymptotic. Historical/auxiliary retrieval incomplete; no priority claim. User's physics-first directive, not a new equivalent RH criterion.
+
+### Reversible continuum scale selection and its independent observable
+
+Use a one-dimensional barotropic elastic/fluid continuum in periodic Lagrangian material coordinate x, period 2pi in normalized units. Specific volume v>0 and velocity u satisfy v_t-u_x=0, u_t+p(v)_x=0, with smooth pressure p(v)=v^(1-2a)/(2a-1), a>1/2, sound characteristic speed c(v)=sqrt(-p')=v^(-a). These are nondimensional equations after fixed reference scales of volume, velocity and material length/time; not a relativistic speed bound. Energy density H=u²/2+e(v) where e'(v)=p(1)-p(v), e(1)=0, is nonnegative by strict convexity, and H_t+[(p(v)-p(1))u]_x=0. Total momentum and volume also conserved by periodic integration. Equations invariant under time reversal with velocity sign reversal; no dissipative rule is inserted up to first gradient singularity.
+
+Choose a right-going simple wave u=U(v), U(1)=0, U'=-c(v). Then both equations reduce exactly to v_t+c(v)v_x=0. The characteristic solution has v(x(q,t),t)=v0(q), x(q,t)=q+t C(q), C(q)=c(v0(q)). Periodic lift, J=1+t C'(q). Suppose C' has a unique nondegenerate strictly negative global minimum at q*, C''(q*)=0, C'''(q*)>0. Then t*=-1/C'(q*)>0, x*=x(q*,t*), D=t*C'''(q*)>0. Before t* the smooth map is a diffeomorphism; both invariants and finite characteristic speed range follow exactly. At t* the map remains one-to-one with cubic degeneracy and
+x-x*=(D/6)(q-q*)^3+O((q-q*)^4),
+v-v*=v0'(q*) (6/D)^(1/3) real_cuberoot(x-x*)+o(|x-x*|^(1/3)).
+Here v0'(q*) !=0 because C' is negative and c'(v) finite nonzero. No imposed small wavelength or periodic drive. At t=t*(1-eps), J(q*)=eps, v_x at corresponding characteristic =v0'(q*)/eps. The material-coordinate interval q*±r, r=sqrt(2 eps/[t C'''(q*)]), maps to width W~(8/3)eps*r proportional to eps^(3/2); this is a specified measurable width, asymptotically the neighborhood where J rises to twice its minimum. Independently calibrated pressure law and initial waveform predict time and spatial scale, rather than fitting a power to the spectrum. A linear constitutive law with constant c has J=1 forever and no such cascade from a smooth input.
+
+For smooth initial data and unique cubic stationary point (assume C,v0 smooth periodic), spatial Fourier coefficients vhat_k at t* obey
+vhat_k=(1/(2pi i k)) int_0^(2pi) v0'(q) exp(-ik x(q,t*)) dq
+by integration by parts in q (the sign is positive because int v' exp = ik int v J exp). Cubic stationary phase, or the local change to cubic coordinate and the oscillatory integral int_R exp(-i z^3) dz=2 Gamma(1/3)cos(pi/6)/3, gives
+|vhat_k| ~ A k^(-4/3),
+A=|v0'(q*)| Gamma(1/3)cos(pi/6)(6/D)^(1/3)/(3pi).
+A smooth cutoff around q* and integration by parts away from it justify the leading stationary-phase term; the latter is O(k^-1) before the additional 1/k, hence negligible. Thus squared strain/volume amplitude has a k^(-8/3) spatial tail despite bounded field energy and finite characteristic speed. This is NOT the nonlinear total energy spectrum (the potential is nonlinear), not a temporal line spectrum, not a prime-log hierarchy, and not a universal exponent for degenerate minima or a dissipative shock after t*. Temporal signals at a fixed port require a separate calculation. At the singular instant the continuous field has bounded energy but divergent gradient; no claim that the inviscid solution remains reversible after this. The result is a known class of compressive wave steepening, not a novel empirical finding. It distinguishes dynamically generated scales from prescribed material impact exponents and from discrete arithmetic recurrence.
+
+Prediction: independently calibrate p(v), initial density/strain and velocity profile satisfying U', then track steepening with time-resolved spatial sensors; compare gradient at tagged characteristic, shrinking width and strain Fourier amplitude against the independently computed t*, A and D. Use linear material, different power laws and a small seeded random second-harmonic perturbation. Finite viscosity, dispersion, microscopic lattice spacing, shocks, measurement resolution and left-going mode contamination limit observation; stop before the continuum breakdown. Finite-speed here means bounded Lagrangian characteristic speed on the chosen range, not Lorentz invariance.
+
+### Executed local certificate
+
+Python/NumPy/SciPy /tmp/m133.py, exit 0. Four profiles a=.75,1,1.5 with C(q)=1+.2 sin q, plus a=1 and B=.01 in C(q)=1+.2 sin q+B sin(2q+phase), phase=6.127056120560507 (seed 133). v0=C^(-1/a), deliberately matched speed profile across material controls; does not prove selection of the initial wave or time across arbitrary preparation. For the random case |sin q|<=.2 at extrema of C', and C''' has a strict sign in each of the two candidate neighborhoods (0.2 sqrt(.96)>.08), hence the negative global minimum is unique and nondegenerate. The first three t*=5 by matched speed preparation; random t*=5.543158202157524. A=.11928195157239259,.08946146367929446,.059640975786196294,.0904433391379345 respectively. Two quadrature grids 32768 and 65536; 48 Fourier quadratures, 40 energy evaluations, 12 width comparisons; k=64,128,256,512,1024,2048. Highest-k measured normalized amplitudes 1.0005759635,1.00042358,1.00029456,1.0005452; max relative discrepancy .000575964 (0.0576%). Max relative two-grid difference 7.84e-14, max width error .000331187, max energy deviation 6.94e-18. Linear controls at k=2048 were ~1.7e-16 (roundoff, not an exact zero claim). All assertions passed. Energy and spectral quadratures use the same exact characteristic solution; not independent PDE solvers or measured laboratory energy. Controls have selected initial profiles and exponents; one random perturbation. No finite-dispersion or postshock simulation, CI or laboratory replay.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.optimize import brentq
+from scipy.special import gamma
+rng=np.random.default_rng(133)
+phase=float(rng.uniform(0,2*np.pi))
+ks=2**np.arange(6,12)
+maxenergy=maxspec=maxref=maxwidth=0.
+for a,B in [(0.75,0),(1.,0),(1.5,0),(1.,.01)]:
+ A=.2
+ def c(q):return 1+A*np.sin(q)+B*np.sin(2*q+phase)
+ def f(q):return A*np.cos(q)+2*B*np.cos(2*q+phase)
+ def df(q):return -A*np.sin(q)-4*B*np.sin(2*q+phase)
+ def ddf(q):return -A*np.cos(q)-8*B*np.cos(2*q+phase)
+ qstar=brentq(df,np.pi-.3,np.pi+.3);ts=-1/f(qstar);D=ts*ddf(qstar)
+ assert D>0 and c(qstar)>0
+ vstar=c(qstar)**(-1/a);vpstar=-vstar*f(qstar)/(a*c(qstar))
+ C=abs(vpstar)*gamma(1/3)*np.cos(np.pi/6)/(3*np.pi)*(6/D)**(1/3)
+ vals=[]
+ for N in [2**15,2**16]:
+  q=np.arange(N)*2*np.pi/N;speed=c(q);v=speed**(-1/a);vp=-v*f(q)/(a*speed)
+  u=-np.log(v) if a==1 else -(v**(1-a)-1)/(1-a)
+  e=-np.log(v) if a==1 else -(v**(2-2*a)-1)/((2*a-1)*(2-2*a))
+  e+=(v-1)/(2*a-1);H=.5*u*u+e
+  e0=H.mean()
+  for frac in [0,.5,.9,.99,1.]:
+   J=1+frac*ts*f(q);energy=np.mean(H*J);maxenergy=max(maxenergy,abs(energy-e0));assert min(J)>-1e-13
+  x=q+ts*speed
+  coeff=np.array([abs(np.mean(vp*np.exp(-1j*k*x))/(1j*k)) for k in ks])
+  vals.append(coeff)
+  if N==2**16:
+   norm=coeff*ks**(4/3)/C;maxspec=max(maxspec,abs(norm[-1]-1));print('profile',a,B,phase,'t*',ts,'coef',C,'normalized',norm,'energy',e0,'linear control last coeff',abs(np.mean(v*np.exp(-1j*ks[-1]*q))))
+   assert abs(norm[-1]-1)<.03
+ maxref=max(maxref,np.max(abs(vals[0]/vals[1]-1)));assert np.max(abs(vals[0]/vals[1]-1))<1e-7
+ for eps in [.01,.001,.0001]:
+  t=ts*(1-eps);r=np.sqrt(2*eps/(t*ddf(qstar)))
+  width=2*r+t*(c(qstar+r)-c(qstar-r));pred=8/3*eps*r
+  maxwidth=max(maxwidth,abs(width/pred-1));assert abs(width/pred-1)<.02
+  assert abs((vpstar/(1+t*f(qstar)))*eps/vpstar-1)<1e-11
+ print('last width ratio',width/pred)
+assert maxenergy<1e-13
+print('summary',maxenergy,maxspec,maxref,maxwidth)
+~~~
+
+### Independent audit and coordination
+
+I131 INTEGRATION_I131_COMPETING_EXCHANGE_MODES.md: ACCEPT scoped analytic statement. D identity follows from N=1; D<c/36 implies each occupation >1/6, and nonpositive neighbor coherence would force squared difference >1/3, contradicting the link-energy bound. Both relative phase branches stay within width pi; not an attracting set. Linearization in rotating frame gives i(u'+iv')=L(u+iv)+(4c/3)u; remove uniform action and phase. Trace of L=2(g+h), product of nonzero eigenvalues=3gh (three principal minors each gh); roots as given. Frequencies positive and ratio diverges as h->0+ with fixed g,c; trapping neighborhood shrinks, no uniform amplitude inference. Bare power linearization and normalized modal projection follow by derivative of F_i; units E0²/S consistent. No exact nonlinear spectrum, no independently replayed numerical result. Promote analytic scope only; I107 remains pending.
+
+Maintain independent assignments: Prime Geometry homogeneous mixed-mode open traction; Critical Threshold smooth reciprocal compliant-contact work (not inviscid simple wave); Cone Energy protected frequency ratios versus inertia; Arithmetic Spectrum microscopic transition spectroscopy; Spiral Interactions many-channel escape; Log Time proper-time receiver charge/work; Zero Exclusion protected degeneracy with reciprocal exchange; Scattering metric eigenbranch torque; URT screened nonlocal orbital rotation; Spiral Computation autonomous broadband branch mixing (not simple-wave shock). Integration: promote I131 then remove engineered degree compensation with independently derived geometry; no more prepared phase-lock scans. Exposition: separate spatial cascade, temporal spectrum and logarithmic clock; no duplicate simulation. Audit: M133 conservation signs, cubic stationary-phase coefficient, and singular-limit reversibility scope. Certification: outstanding M128 periodic impulse/window crossover then M127 smooth susceptibility; no duplicate M133. All 14 main records read, several stale, no direct dispatch or proof of live execution; board-only coordination. No schedules changed.
+
+RESUME HERE: P1/G1 OPEN. Retire smooth compressive simple-wave cusp as direct arithmetic generator. It produces a genuine endogenous spatial scale and power-law spectral amplitude without discrete temporal quantization. Next manager investigate physical regularization with an independently fixed dispersive length: determine whether finite-energy reversible wave evolution yields multiple stable recurrence scales after steepening, versus one material-set crossover; compare linear and smooth random controls, measure actual time-domain port spectrum separately from spatial Fourier modes. Check prior M110 and current broadband lanes before selecting a distinct model. No substantial fundamental discovery or decisive broad falsification; no notification. Previous research and protected workflows untouched.
