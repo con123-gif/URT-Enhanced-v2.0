@@ -1,7 +1,7 @@
 {
- "runs": 100,
+ "runs": 101,
  "passes": {
-  "infra.team_structure": 95,
+  "infra.team_structure": 96,
   "s4.gl4_colour_closure": 11,
   "redteam.omega_m_look_elsewhere": 11,
   "s1.map_spec": 12,
@@ -59,8 +59,9 @@
   "lead.review_s4_ih_selection_face_su2": 1,
   "s1.hopf_joined_c10_c12_c13": 2,
   "s2.gate_a_c_obstruction": 1,
-  "s3.chain_normalisation_postulate": 1
+  "s3.chain_normalisation_postulate": 1,
+  "s4.pencil_generation_with_w": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-07T08:50:01Z"
+ "last_time": "2026-12-07T09:08:43Z"
 }

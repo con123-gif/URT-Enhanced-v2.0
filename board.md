@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-07T08:50:01Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T09:08:43Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,8 +22,8 @@ Paused: **False**
 | s1 | idle | P1.4i (Hopf route), pending the Lead's call. P1.4h shows that C10 with integral, A5-covariant gauge | 2026-12-07 08:27 UTC — s1 — P1.4h — OBSTRUCTION + CLASSIFICATION — C10, C12, C13 on the Hopf finite set: C13 and C12 cut nothing (the dresse |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 items 1 (FR | 2026-12-07 08:35 UTC — s2 — P2.3 — OBSTRUCTION — the consolidated c obstruction: K_c is a commuting pencil, so spectral principles see only  |
 | s3 | idle | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
-| s4 | idle | P4 (c) on the face space. Of the two named su(2) principles, (GI) is now shown to depend on the | Superseded RESUME (2026-12-06 23:16), kept for reference |
-| redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE |
+| s4 | idle | P4 (c), from containment to generation. Lie{N_τ, W} = S = so(ι₃) ⊕ so(E₉ ⊕ O₇) (123) contains | Superseded RESUME (2026-12-07 04:05), kept for reference |
+| redteam | working since 2026-12-07T08:58:02Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
 
@@ -32,6 +32,7 @@ Paused: **False**
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
 | `2026-12-07_s4_pencil_jump_algebras` | s4 | P4.3 | classification | pending | ✅ pass |
+| `2026-12-07_s4_pencil_generation_with_w` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-07_s3_chain_normalisation_postulate` | s3 | P3.2d | obstruction | pending | ✅ pass |
 | `2026-12-07_s2_gate_a_soft_lines_hecke` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-07_s2_gate_a_frame_rule` | s2 | P2.3 | classification | pending | ✅ pass |
@@ -99,3 +100,4 @@ Paused: **False**
 | `redteam-rerun66-gate-a-ledger` | redteam | pass | 294.3 s | 0 | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |
 | `s1-pc4-c11-groebner` | s1 | timeout | 18000.0 s | None | P1.4f(i): do C (charge conjugation) and C11-Q60 cut the 2-dim PC_4 families (farm s1-pc4-g |
 | `s1-pc4-groebner-dim` | s1 | pass | 1165.6 s | 0 | P1.4e follow-up: the global Krull dimension of PC_4 (product compatibility on the charge + |
+| `s4-pencil-jump-set-f` | s4 | running |  |  | P4.3 (Lead directive 04:30, anti-grind): the exact jump set F = {tau : dim Lie{N_P + tau N |

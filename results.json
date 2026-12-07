@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T08:50:01Z",
- "run_id": "47783877802",
- "sha": "3cee50eae0e694068f36588ec09404c371e9df3d",
+ "time": "2026-12-07T09:08:43Z",
+ "run_id": "47786798090",
+ "sha": "da30b87ceac1e0fa2d6b69bc15db65d3af11508b",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 59 checks, 4 jobs, 0 violations",
-   "run_id": "47783877802",
+   "wall": 0.05,
+   "tail": "team structure: 8 lanes, 60 checks, 5 jobs, 0 violations",
+   "run_id": "47786798090",
    "carried": false
   },
   {
@@ -604,7 +604,7 @@
    "wall": 7.85,
    "tail": "  ok E3^K = 18 + kappa g - kappa^2 b/(18 + kappa g), g = 1 + |z|^2/2, b = 9x^2/400 + y^2/16 (real)\n  ok E5^K = 16 + kappa (1 + 2|z|^2/3 - x/3)\n  ok kappa -> oo: E3^K/kappa -> E3(z) of P3.2c (cross-check)\n  ok interval evaluator encloses the exact closed form at kappa = 7, z = 1/3 - 2i/5 (R = 1634739573/1481017264)\n  ok R1 c=1 (a = q): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7681040648, 1.1017145921), 'S': (0.7739782931, 1.1024436449), 'B': (0.7805287469, 1.1032349761)} (labelled float print only)\n  ok R1 c=2 (a = q^2): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.749582915, 1.079973763), 'S': (0.761099074, 1.0822791868), 'B': (0.7754126926, 1.0850212249)} (labelled float print only)\n  ok R2 c=2 (a = lam e^{2i theta}): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7683772293, 1.1009396942), 'S': (0.7742509777, 1.1016880208), 'B': (0.7808007183, 1.1025004783)} (labelled float print only)\n  ok R3 (|a| = 1, archive transport): the readings coincide, kappa_J = 60; Schur pivot and E5^K > 0 at all 24 modes (charges 1, 2), and R_m is mode-dependent\n  ok R3, kappa_J = 60: R_m < 1 at exactly 16 of the 24 modes and R_m > 1 at the other 8, for each charge (intervals decide every mode)\n      R3 profile: R_m in [0.7886952500, 1.1169380580] over charges 1, 2 (labelled float print of interval ends)\n  ok D0: Abar = I + Pbar - Tbar - Tbar^T, the joint Gram at a = 1 on clock mode 0 (P3.2c Part A, re-checked)\n  ok mode 0, a = 1 under (CN), Markov Q: 60(R[(Pi0- Q)^T(Pi0- Q)] + Abar) = H + 60 Abar, i.e. c = 60 (exact, D0)\nPart D  consolidation: the earlier P3.2 certificates re-executed\n  ok 2026-12-06_s3_no_native_scale_label: exit 0 (PASS s3.no_native_scale_label: 48 checks, 0.6 s)\n  ok 2026-12-06_s3_urt_step_clock_kinetic: exit 0 (PASS s3.urt_step_clock_kinetic: 46 checks, 0.4 s)\n  ok 2026-12-06_s3_joint_clock_history_defect: exit 0 (ALL 41 CHECKS PASSED in 1.5 s)\nALL 44 CHECKS PASSED in 7.4 s\nPROVED (P3.2d, D0 and all 768 classes for Part A): (CN) is not single-valued for kappa_J.\n  The Markov normalisation Q = Q2/2 is the only one making H a chain form (H/60 = R[(Pi0- Q)^T(Pi0- Q)]).\n  The joint defect's unit coefficient has three readings, kappa_J = 60, 60/|a|, 60/|a|^2: equal iff |a| = 1.\n  Under the URT step (|a| = pi/e or (pi/e)^2) they are distinct and give distinct hidden profiles at all 24 modes.\n  Only with the unimodular archive transport (R3) is kappa_J single-valued: 60 (and c = 60 at mode 0, a = 1).",
    "run_id": "47783877802",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.channel_resolved_susceptibility",
@@ -773,6 +773,20 @@
    "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 1052 checks in 2.6 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "47779968515",
    "carried": true
+  },
+  {
+   "id": "s4.pencil_generation_with_w",
+   "lane": "s4",
+   "problem": "P4.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-07_s4_pencil_generation_with_w",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 16.73,
+   "tail": "    tau = inf: dim Lie{N_tau(R^3), W} >= 123 (mod p); dim S(generic) = 123\n    tau = 1: dim Lie{N_tau(R^3), W} >= 123 (mod p); dim S(generic) = 123\n    tau = 2: dim Lie{N_tau(R^3), W} >= 123 (mod p); dim S(generic) = 123\n    tau = phi: dim Lie{N_tau(R^3), W} >= 123 (mod p); dim S(generic) = 123\n    tau = -1: dim Lie{N_tau(R^3), W} >= 123 (mod p); dim S(generic) = 123\n    tau = -phi: dim Lie{N_tau(R^3), W} >= 120 (mod p); dim S(-phi) = 120\n    tau = -1/phi: dim Lie{N_tau(R^3), W} >= 58 (mod p); dim S(-1/phi) = 58\n    tau = 1/phi: dim Lie{N_tau(R^3), W} >= 81 (mod p); dim S(1/phi) = 81\n[15.4s] Part G done\n    S(generic) contains: W, f1, f3, g3'\n    S(-phi) contains: W, f3, g3'\n    S(-1/phi) contains: W, f3\n    S(1/phi) contains: W, f1, f3\n    roots of q (float64 print, not a check): -2.1716898041, -0.3004461509\n    q(tau) = ((5/2 + 3/2*sqrt5)) tau^2 + ((10 + 2*sqrt5)) tau + ((15 + -5*sqrt5)); kappa = -2, lambda = (-3/2 + -1/2*sqrt5), muB = (3 + 1*sqrt5), r = (3 + -1*sqrt5)\n    p = 1000081, root 574141 of q mod p: dim L_O >= 3 (exact: 3); dim Lie{N_tau, W} >= 123 (S(generic) = 123)\n    p = 1000081, root 59212 of q mod p: dim L_O >= 3 (exact: 3); dim Lie{N_tau, W} >= 123 (S(generic) = 123)\n    p = 1000099, root 84920 of q mod p: dim L_O >= 3 (exact: 3); dim Lie{N_tau, W} >= 123 (S(generic) = 123)\n    p = 1000099, root 497 of q mod p: dim L_O >= 3 (exact: 3); dim Lie{N_tau, W} >= 123 (S(generic) = 123)\nPASS s4.pencil_generation_with_w: 80 named checks (78 distinct), 16.6 s\n  exact: every pencil member is P-even; W is P-odd; P fixes only so(3) in g3 and g3' (no P-even set generates them);\n  exact: controls 0, oo, 1, 2, phi, -1: Lie{N_tau, W} = Lie{N_tau, g3'} = so(iota3) + so(E9 + O7) (123),\n         containing W, f1, f3, g3' and not g3, not f2: the mirror colour algebra is excluded;\n  exact: -phi: so(E9+O7) (120, no f1); 1/phi: so(iota3)+so(E9+O7:4) (81, no g3'); -1/phi: so(V1)+d (58, no f1, no g3');\n  exact: d (the -1/phi jump algebra on 3 + 5) is the rotation so(3) of g3.",
+   "run_id": "47786798090",
+   "carried": false
   },
   {
    "id": "s4.pencil_jump_algebras",
