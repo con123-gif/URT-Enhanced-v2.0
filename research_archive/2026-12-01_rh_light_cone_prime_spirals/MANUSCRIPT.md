@@ -1217,3 +1217,14 @@ Three canonical modes H=wN+c sum n_i²+g|b1-b2|²+h|b2-b3|², N=1, positive coef
 Author-only eight DOP853 integrations, four link profiles, two phase amplitudes. Ratios 2.04939627,2.55892256,2.15400203,2.48717949. Max sampled H error 3.086920497e-9, N error 7.717243511e-10, relative peak error .000432361. Chosen near-equilibrium states and compensation, one randomized link, fixed nonlinearity, finite window, shared solver/tolerance, no independent lab/CI. Numerical receipts not independently replayed.
 
 I107 pending. [I132](INTEGRATION_I132_UNCOMPENSATED_NETWORK.md), checkpoint 149fd4fbe4bcf20f1425991d3f0acfa31d87fdc6, removes onsite degree compensation and tests fixed geometry with changing nonlinearity; pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I132 manager audit integration — uncompensated nonlinear ground-state network (2026-12-07)
+
+Source: [BOARD M134](BOARD.md), blob ec422494336a80094c2d81bf7ecaf66ae0b14d54, ACCEPT scoped analytic result only, no independent numerical replay. [I132](INTEGRATION_I132_UNCOMPENSATED_NETWORK.md), blob 8b773833fac275dcdbdcbcdae1a523eb562a1676, checkpoint 149fd4fbe4bcf20f1425991d3f0acfa31d87fdc6. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+Identical bare onsite rates, H=wN+c sum n_i²+b*Ab, A negative nearest-neighbor hoppings -g,-h, zero diagonal, c>=0, N=1. Positive ground occupation minimizes strictly convex simplex objective for c>0, and the ground vector is simple at c=0; positivity follows from the square-root gain at boundary occupations. No claim of autonomous relaxation. Ground-state r obeys A r+2c r³=mu r. B=A+diag(2c r²-mu) has weighted edge quadratic form and kernel span(r); C=B+diag(4c r²). Removing action/global phase, small-signal frequencies are positive square roots of eigenvalues of B^(1/2) C B^(1/2) on r-perp, multiplied by E0/S. For equal links g=h=1 the ratio is 2 at c=0; as c tends to infinity ground occupations tend to uniform, B tends to the path Laplacian and C/c tends to 4I/3, giving ratio sqrt(3). Thus fixed equal-link geometry and coherent minimum do not select a material-independent exchange ratio in this model. Bare onsite work projected as in I132 isolates linear channels; no exact nonlinear spectrum or arithmetic inference.
+
+Author-only 12 DOP853 integrations, six profiles and two perturbation amplitudes; maximum H drift 1.7926993223227328e-11, N drift 1.6140422332000526e-12, relative peak error .0002717765830211327. Selected parameters, prepared ground states, one random link, finite analytically chosen windows, shared solver, no independently replayed numerical or lab evidence.
+
+I107 pending. [I133](INTEGRATION_I133_DEGENERATE_RECEIVER.md), checkpoint 577cea144bfa30b83a1da2a8d28fa051dc3c0a67, concerns phase-sensitive bare receiver work in three symmetry-preserving coupled resonator copies, pending manager audit, NOT promoted. P1/G1 OPEN.
