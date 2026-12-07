@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T04:05:35Z",
- "run_id": "47746662102",
- "sha": "6850262e8a721406492b07fa4e2305383561e328",
+ "time": "2026-12-07T04:07:14Z",
+ "run_id": "47746880814",
+ "sha": "01e50056c413ad25ff3a0daad79d52b1199612a5",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
+   "wall": 0.05,
    "tail": "team structure: 8 lanes, 52 checks, 4 jobs, 0 violations",
-   "run_id": "47746662102",
+   "run_id": "47746880814",
    "carried": false
   },
   {
@@ -699,9 +699,9 @@
    "folder": "claude_team/results/2026-12-07_s4_pencil_jump_algebras",
    "status": "pass",
    "returncode": 0,
-   "wall": 6.79,
-   "tail": "    tau = 2: mu(E9:4) = (10/3 + 10/3*sqrt5), mu(E9:5) = (2/3 + -4/3*sqrt5), mu(iota3) = (0 + -2*sqrt5), mu(O7:4) = (10 + 2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = sqrt5-3: mu(E9:4) = (20/3 + -20/3*sqrt5), mu(E9:5) = (-8/3 + 2/3*sqrt5), mu(iota3) = (-10 + 4*sqrt5), mu(O7:4) = None; E9 off-diag zero: False; O7 off-diag zero: False\n    tau = (7-sqrt5)/11: mu(E9:4) = None, mu(E9:5) = (4/11 + -10/11*sqrt5), mu(iota3) = (-10/11 + -8/11*sqrt5), mu(O7:4) = (60/11 + 4/11*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -(5+sqrt5)/2: mu(E9:4) = (-10 + -8*sqrt5), mu(E9:5) = None, mu(iota3) = (-2 + 2*sqrt5), mu(O7:4) = (-6 + -4*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -3/(2phi): mu(E9:4) = (-15/2 + -5/6*sqrt5), mu(E9:5) = (3/2 + -7/6*sqrt5), mu(iota3) = (5/2 + -3/2*sqrt5), mu(O7:4) = (5/2 + -3/2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -phi: Lie of blocks E9 36, iota3 0, O7 14; Lie{N_tau} 50 (mod-p lower bounds)\n    tau = -1/phi: Lie of blocks E9 6, iota3 3, O7 14; Lie{N_tau} 20 (mod-p lower bounds)\n    tau = 1/phi: Lie of blocks E9 36, iota3 3, O7 3; Lie{N_tau} 42 (mod-p lower bounds)\n    tau = 0: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = inf: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = phi: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = 1: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -1: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = 2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = sqrt5-3: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = (7-sqrt5)/11: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -(5+sqrt5)/2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -3/(2phi): Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\nPASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 6.7 s\n  exact: generic members (controls incl. 0, oo, phi, +-1, 2 and four special tau): Lie{N_tau} = so(9) + f1 + g2 (53);\n         only su(2) ideal f1, so (GI) selects f1 there;\n  exact: tau = -phi: Lie = so(9) + g2 (50), no su(2) ideal: (GI) selects nothing;\n  exact: tau = -1/phi: Lie = su(2)_A (spin 1/2 on E9:4) + d (spin 1 on iota3 + spin 2 on E9:5, one mu) + g2 (20);\n         f1 is not in it; two su(2) ideals, neither f1;\n  exact: tau = 1/phi: Lie = so(9) + f1 + su(2)_O (spin 1/2 on O7:4) (42); two su(2) ideals, f1 and su(2)_O.",
-   "run_id": "47746662102",
+   "wall": 7.99,
+   "tail": "    tau = 2: mu(E9:4) = (10/3 + 10/3*sqrt5), mu(E9:5) = (2/3 + -4/3*sqrt5), mu(iota3) = (0 + -2*sqrt5), mu(O7:4) = (10 + 2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = sqrt5-3: mu(E9:4) = (20/3 + -20/3*sqrt5), mu(E9:5) = (-8/3 + 2/3*sqrt5), mu(iota3) = (-10 + 4*sqrt5), mu(O7:4) = None; E9 off-diag zero: False; O7 off-diag zero: False\n    tau = (7-sqrt5)/11: mu(E9:4) = None, mu(E9:5) = (4/11 + -10/11*sqrt5), mu(iota3) = (-10/11 + -8/11*sqrt5), mu(O7:4) = (60/11 + 4/11*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -(5+sqrt5)/2: mu(E9:4) = (-10 + -8*sqrt5), mu(E9:5) = None, mu(iota3) = (-2 + 2*sqrt5), mu(O7:4) = (-6 + -4*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -3/(2phi): mu(E9:4) = (-15/2 + -5/6*sqrt5), mu(E9:5) = (3/2 + -7/6*sqrt5), mu(iota3) = (5/2 + -3/2*sqrt5), mu(O7:4) = (5/2 + -3/2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -phi: Lie of blocks E9 36, iota3 0, O7 14; Lie{N_tau} 50 (mod-p lower bounds)\n    tau = -1/phi: Lie of blocks E9 6, iota3 3, O7 14; Lie{N_tau} 20 (mod-p lower bounds)\n    tau = 1/phi: Lie of blocks E9 36, iota3 3, O7 3; Lie{N_tau} 42 (mod-p lower bounds)\n    tau = 0: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = inf: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = phi: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = 1: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -1: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = 2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = sqrt5-3: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = (7-sqrt5)/11: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -(5+sqrt5)/2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -3/(2phi): Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\nPASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 7.8 s\n  exact: generic members (controls incl. 0, oo, phi, +-1, 2 and four special tau): Lie{N_tau} = so(9) + f1 + g2 (53);\n         only su(2) ideal f1, so (GI) selects f1 there;\n  exact: tau = -phi: Lie = so(9) + g2 (50), no su(2) ideal: (GI) selects nothing;\n  exact: tau = -1/phi: Lie = su(2)_A (spin 1/2 on E9:4) + d (spin 1 on iota3 + spin 2 on E9:5, one mu) + g2 (20);\n         f1 is not in it; two su(2) ideals, neither f1;\n  exact: tau = 1/phi: Lie = so(9) + f1 + su(2)_O (spin 1/2 on O7:4) (42); two su(2) ideals, f1 and su(2)_O.",
+   "run_id": "47746880814",
    "carried": false
   },
   {
