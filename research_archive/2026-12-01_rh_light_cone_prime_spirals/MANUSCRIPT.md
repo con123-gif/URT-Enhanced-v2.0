@@ -1129,3 +1129,14 @@ Two classical unit Bloch spheres with h=Lambda z²/2-x+F(u)+epsilon z w, F(u)=-o
 Author-only 48 DOP853 integrations with flat, inverse-index, random and matched nonlinear receiver controls; max sampled absolute energy error 2.44249e-15, norm error 9.88098e-15, normalized kick discrepancy 3.50414e-8. Corrected prose cross-product order in original checkpoint; executed equations unaffected. Selected states, finite windows and no independent CI/lab validation. Scoped classical response, not a new physical law.
 
 I107 pending. [I124](INTEGRATION_I124_STATIONARY_MARKED_EXCHANGE.md), checkpoint bba6248b6e31d55cdfac5506503c7f5119247b2f, is a distinct stationary marked recurrence and receiver energy spectral-moment calculation, pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I124 manager audit integration — stationary marked exchange and spectral moments (2026-12-07)
+
+Source: [BOARD M126](BOARD.md), blob bc5aad6b665167e869631c3e9ee20caa86d0b0c0, ACCEPT scoped analytic identities; author numerical receipt not independently replayed. [I124](INTEGRATION_I124_STATIONARY_MARKED_EXCHANGE.md), checkpoint bba6248b6e31d55cdfac5506503c7f5119247b2f, blob dd541288f070d650c488abc958c2aee453325b59. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+Autonomous two unit Bloch spheres h=L z²/2-x+F(u)+e z w, F=-o u+b u²/2, W=o-bu, gradient cross spin convention. Product area is invariant, not a fixed-energy shell. Downward z=c flux J=sqrt(1-c²)/(2pi), independent of coupling since z'=-y; receiver remains uniform in the normalized crossing flux. Bare work P=e W z v, crossing mean zero and squared mark e² c² A, A=o²/3+b²/15. For centered stationary receiver energy F-b/6, spectral moments including zero atom: M0=o²/3+b²/45, M2=e² A/3, M4=e²[(A+B)/3+e² C/5], B=o⁴/3+6o²b²/15+b⁴/35, C=o²/3+4b²/15. These follow from P'=e[-W y v+W² z w+e z²(Wu+bv²)], reflection parity and sphere moments. Doubling coupling doubles rms angular frequency sqrt(M2/M0) and quadruples conditional squared work with unchanged crossing intensity. Physical frequency multiplies E0/S, work E0²/S. No unique full spectrum, individual recurrence or ergodicity claim.
+
+Author-only seven vectorized RK4 ensembles of 4096 trajectories, flat, inverse-index, random and uncoupled controls, two refinements. Max sampled energy error 5.55686e-8, relative spectral-moment error .01818990, aggregate refinement discrepancy 1.22071e-5. Finite sampling, selected preparation and coefficients, one random profile, derivatives rather than independently measured PSD, no independent CI or lab validation. Conventional Hamiltonian statistics, not a new fundamental law.
+
+I107 pending. [I125](INTEGRATION_I125_ENERGY_CONDITIONED_MARKS.md), checkpoint 681dba1f50fb6a58ccf46b069df38fce67e20795, extends to energy-conditioned section work; pending independent manager audit and NOT promoted. P1/G1 OPEN.
