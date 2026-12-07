@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T08:29:39Z",
- "run_id": "47780314037",
- "sha": "0c4d4133dd365096696075ba97514b129742b83e",
+ "time": "2026-12-07T08:34:33Z",
+ "run_id": "47781492563",
+ "sha": "150d88c47ec9cb2666ae97854da031316db8b06c",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
+   "wall": 0.04,
    "tail": "team structure: 8 lanes, 57 checks, 4 jobs, 0 violations",
-   "run_id": "47780314037",
+   "run_id": "47781492563",
    "carried": false
   },
   {
@@ -237,9 +237,9 @@
    "folder": "claude_team/results/2026-12-07_s1_hopf_joined_c10_c12_c13",
    "status": "pass",
    "returncode": 0,
-   "wall": 10.24,
-   "tail": "        P1: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000\n        P2: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000\n        N1: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        N2: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        P3: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000\n        N3: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        P4: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000\n        N4: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        B1: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939\n        B2: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939\n        D1: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065\n        D2: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065\nC  C13 / C12: the charge-resolved residue weight omega_|2| = tr T^dag P_|2| T on the certified orbits\n  ok    exact, at the 4 pullback representatives (P1.4e, c = d/6): (a2, b2, s2) = (3 + 3 sqrt5/5, 3 - sqrt5, 0) on two orbits and the Galois conjugate (3 - 3 sqrt5/5, 3 + sqrt5, 0) on the other two; so omega_|2| = 4(a2 + b2)/6 = 4 - 4 sqrt5/15 resp. 4 + 4 sqrt5/15, and T^dag P_|2| T has eigenvalues {(5 + sqrt5)/10, (3 - sqrt5)/6} resp. {(5 - sqrt5)/10, (3 + sqrt5)/6}\n  ok    omega_|2| takes exactly 6 distinct values on the 14 certified orbits (classes {A1,A2}, {P1,P3}, {P2,P4}, {N1..N4}, {B1,B2}, {D1,D2}; equal to 1e-30 within a class, separated by > 1e-3 between classes)\n  ok    the certified boxes P1 (and P3) carry omega_|2| = 4 - 4 sqrt5/15 and P2 (and P4) carry 4 + 4 sqrt5/15, matching the exact pullback values: even PC_all (the 20 pullbacks) leaves the charge-resolved residue two-valued\n  ok    0 < omega_|2| < 8 at every certified orbit (omega_|4| = 8 - omega_|2| > 0): the charge-resolved residues on both channels are non-zero, so C13 (a non-zero residue) holds on every channel and cuts nothing\n\nOBSTRUCTION + CLASSIFICATION CERTIFIED (20 checks, 9.7 s), exact over Q and Q(zeta_10) + arb:\n(1) every A5 lift lands in ker(L - 15) = im E4 (16-dim, 4 per charged sheet); with C11-Q60 (T^dag T = P_h) the\n    dressed source propagator [E - K_s - g^2 P_h/(E - 15)]^-1 and the whole joined spectrum are T-independent\n    (proof in RESULT.md): C13 cannot cut PC_4 & C & C11-Q60, and C12 leaves g free;\n(2) C10 with integral, A5-covariant gauge charges empties the set (B1 + B2, and directly at all 14 orbits by B3);\n    it survives only with the fractional inert-source charge n/12 per site (not a torus character);\n(3) the charge-resolved residue weight omega_|2| takes 6 distinct values on the 14 orbits, 2 on the 20 pullbacks.",
-   "run_id": "47780314037",
+   "wall": 8.02,
+   "tail": "        P1: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000\n        P2: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000\n        N1: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        N2: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        P3: a = 6.0000000000  nu_+ = 0.7236067977  nu_- = 0.1273220038  omega_|2| = 3.403715206000\n        N3: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        P4: a = 6.0000000000  nu_+ = 0.8726779962  nu_- = 0.2763932023  omega_|2| = 4.596284794000\n        N4: a = 6.0000000000  nu_+ = 0.8902277714  nu_- = 0.4739848152  omega_|2| = 5.456850346387\n        B1: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939\n        B2: a = 9.4115593379  nu_+ = 0.8617437383  nu_- = 0.1089604342  omega_|2| = 3.882816689939\n        D1: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065\n        D2: a = 50.4157661646  nu_+ = 0.3717043885  nu_- = 0.0090343313  omega_|2| = 1.522954879065\nC  C13 / C12: the charge-resolved residue weight omega_|2| = tr T^dag P_|2| T on the certified orbits\n  ok    exact, at the 4 pullback representatives (P1.4e, c = d/6): (a2, b2, s2) = (3 + 3 sqrt5/5, 3 - sqrt5, 0) on two orbits and the Galois conjugate (3 - 3 sqrt5/5, 3 + sqrt5, 0) on the other two; so omega_|2| = 4(a2 + b2)/6 = 4 - 4 sqrt5/15 resp. 4 + 4 sqrt5/15, and T^dag P_|2| T has eigenvalues {(5 + sqrt5)/10, (3 - sqrt5)/6} resp. {(5 - sqrt5)/10, (3 + sqrt5)/6}\n  ok    omega_|2| takes exactly 6 distinct values on the 14 certified orbits (classes {A1,A2}, {P1,P3}, {P2,P4}, {N1..N4}, {B1,B2}, {D1,D2}; equal to 1e-30 within a class, separated by > 1e-3 between classes)\n  ok    the certified boxes P1 (and P3) carry omega_|2| = 4 - 4 sqrt5/15 and P2 (and P4) carry 4 + 4 sqrt5/15, matching the exact pullback values: even PC_all (the 20 pullbacks) leaves the charge-resolved residue two-valued\n  ok    0 < omega_|2| < 8 at every certified orbit (omega_|4| = 8 - omega_|2| > 0): the charge-resolved residues on both channels are non-zero, so C13 (a non-zero residue) holds on every channel and cuts nothing\n\nOBSTRUCTION + CLASSIFICATION CERTIFIED (20 checks, 7.6 s), exact over Q and Q(zeta_10) + arb:\n(1) every A5 lift lands in ker(L - 15) = im E4 (16-dim, 4 per charged sheet); with C11-Q60 (T^dag T = P_h) the\n    dressed source propagator [E - K_s - g^2 P_h/(E - 15)]^-1 and the whole joined spectrum are T-independent\n    (proof in RESULT.md): C13 cannot cut PC_4 & C & C11-Q60, and C12 leaves g free;\n(2) C10 with integral, A5-covariant gauge charges empties the set (B1 + B2, and directly at all 14 orbits by B3);\n    it survives only with the fractional inert-source charge n/12 per site (not a torus character);\n(3) the charge-resolved residue weight omega_|2| takes 6 distinct values on the 14 orbits, 2 on the 20 pullbacks.",
+   "run_id": "47781492563",
    "carried": false
   },
   {
