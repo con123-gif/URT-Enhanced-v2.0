@@ -14,28 +14,37 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt).
-  - Soft walls: done (`s2.gate_a_soft_lines_hecke`). The A5 orbital algebra on the 15 axis pairs names all four soft
-    5-lines on the bridge orbit: they are the eigenlines of the single orbital A60. The 7/5 line is the vertex
-    quadrupole carried through the edges. Named collisions now have 14 solutions on the bridge orbit.
-  - Base: a new conditional reading. The frame rule FR (no Walsh-2/4 coupling between perpendicular two-fold axes)
-    picks orbit 1 inside B = {1, 3, 5, X}. Class-wide it holds on 192 classes (24 Q24 orbits), so it is a postulate.
-  - c: still the choice between (Σ) and (Σ′).
-- Last completed step: `s2.gate_a_soft_lines_hecke`, 2026-12-07. Sandbox exit 0, 55 checks in 12.7 s, with Q65 run
-  unmodified inside. `team_ci.py run --only` pass; negative control exits 1.
-  - Lemma 1: in the Seidel (edge) basis e_P = s_P χ_P, Walsh 2 ≅ ℝ[15 axis pairs] and Walsh 4 carries the identical
-    matrices. The edge incidence factors through the pairs.
-  - Classification 2: 6 orbitals, I, F± (90°, the same frame, F₋ = F₊ᵀ), A60, A36 and A72. They are a basis of the
-    commutant; A36 + A72 = T(6) (share one axis).
-  - Theorem 3: on the multiplicity space of 5 the orbitals act as S3. A36, A72 and A60 are −2 × the three reflections,
-    F± are the 120° rotations, and F₊ + F₋ = −1. Criterion: A60 names the soft lines ⇔ x₃₆ = x₇₂.
-  - Theorem 4: Abar_{D₀}|W2 = 5/3 + (1/15)(A36 + A72) + (1/5)A60 and Abar_{D₀}|W4 = 4/3 − (1/30)(A36 + A72) − (1/10)A60.
-    It commutes with A60 only. (16, 7/5) = ker(T(6) − 2) on all of W2.
-  - Theorem 5: v_f = Σ_P (f(i) + f(j)) s_P χ_P (Σ f = 0) spans (16, 7/5), and w₆₃·v_f spans (16, 22/15).
-  - Classification 7: the census on W2 is A60 264, A36 120, A72 120, none 240, scalar 24. On W4 it is 272, 96, 96, 192,
-    112. The tags are Q24-invariant, and all 4 base orbits are (A60, A60).
-  - Theorem 8: the 90° coefficients (W2, W4) are 1: (0, 0); 3: (1/5, −1/5); 5: (1/3, −1/15); X: (−1/15, −1/5).
+- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 item 1 (FR
+  structurally) is **done**. Item 2 (one consolidated c OBSTRUCTION) is next.
+  - Base: FR is now explained (`s2.gate_a_frame_rule`). Its sign-free, lift-free part is the order condition FT: "the
+    time shift, carried through D's order, permutes the five octahedral frames". Equivalently, T_D = T₀, the unique
+    ρ-invariant total; equivalently, the order is read off a six-cycle of N_S6(A5) ≅ PGL(2,5) (the Hopf note §3
+    selection, now executed).
+    - FT holds on 128 classes (2 of 12 order classes, 16 Q24 orbits). Inside B it holds on orbit 1 only.
+    - FT is a postulate. No native object has been shown to supply the six-cycle.
+  - c: still the choice between (Σ) and (Σ′). Write the consolidated obstruction (directive item 2).
+- Last completed step: `s2.gate_a_frame_rule`, 2026-12-07. Sandbox exit 0, 37 checks in 14.5 s, with Q65 run
+  unmodified inside. `team_ci.py run --only` pass (14.5 s); `infra.team_structure` pass; negative control exits 1.
+  - Lemma 1: Q ψ_T = [0 ∉ T] ψ_{T−1}, Qᵀ ψ_T = [5 ∉ T] ψ_{T+1}, QᵀQ = proj{0 ∉ T}. Q is the partial time shift on
+    Walsh characters.
+  - Theorem 2 (all 768 classes):
+    - x_F(W2) = −(1/15) Σ_{E2} τ(T)τ(T+1) over the steps {j,k} → {j+1,k+1} that stay in one frame of T_D;
+    - x_F(W4) = −(1/15) Σ_{E4} τ over the steps {a,5} → {0,a+1};
+    - τ = ±1 is icosahedron adjacency of the two vertices D picks.
+  - Classification 3: the six totals have (n2, n4) = (0,0), (2,0), (1,1), (1,1), (3,3), (5,1). FR(W2) holds on
+    128 + 64 = 192 classes, FR(W4) on 256.
+  - Corollary 4: FR(W2) ⟺ T_D = T₀, or T_D = T₂ with τ(0,4)τ(1,5)τ(1,3)τ(2,4) = −1. FR(W4) ⟺ T_D ∈ {T₀, T₂}.
+  - Theorem 5: ρ acts on the totals with cycle type (3,2,1), fixing T₀. On T₀'s frames it acts as (3,2), so no
+    in-frame rotation step exists there. The ρ²-fixed totals T₀, T₃, T₅ are Q45's exceptional totals; orbit 1 is in
+    T₀, orbits 3 and X in T₃, orbit 5 in T₅.
+  - Theorem 6:
+    - FR(avg) = FR(Q) on every class (Abar^avg − Abar^Q = K/6).
+    - σ₀: FR on 480 classes, inside B on orbits {1, 3}. So σ₀-FR does not select.
+    - σ₁: FR on 320 classes, inside B on orbit {1} only.
 - Earlier, still standing:
+  - `s2.gate_a_soft_lines_hecke`: the soft 5-lines on the bridge orbit are the eigenlines of the single orbital A60.
+    The census of which orbital names the soft lines is recorded on all 768 classes. Its Theorem 8 is reproduced and
+    explained by `s2.gate_a_frame_rule`.
   - `s2.gate_a_sigma_principles`: neither the no-crossing rule nor KMS derives (Σ). (Σ) = the first gap kink except on
     orbit 3.
   - `s2.gate_a_lift_criterion`: Abar^Q = E_σ[Abar^σ] − K/6. s3's ρ′(0) = 0 selects the bridge orbit only through Q's
@@ -45,21 +54,23 @@
   - `s2.gate_a_source_direction_range` and `s2.gate_a_static_mode_orbits` answer the T-slot.
   - `s2.gate_a_symmetry_sweep`: lifts, the X-tie, T, n and a are swept.
 - Open uncertainty:
-  - FR is a postulate, and the 192-class FR set has no structural description yet. Remark, not executed: K/6 is a
-    scalar on each Walsh block, so by `s2.gate_a_lift_criterion` Lemma 1, FR for Q should be equivalent to FR for the
-    lift average.
+  - FT ("the time shift permutes the five frames", T_D = T₀) is a postulate. It fixes no sign: all 64 hold on T₀, and
+    orbit 1 is 8 of T₀'s 128 classes. It also does not choose between T₀'s two order classes.
+  - The archived Hopf note's mod-5 remark is no help: the URT map reduces to x ↦ 2x + 4 on P¹(F₅), which has cycle
+    type (4,1,1), not a six-cycle (certificate Part 6). So it does not supply ρ by itself.
   - The Walsh-3 soft components (W3·3, W3·3′, and W3·4, which holds the observed P3±) are not treated by the orbital
-    method yet.
+    method yet. By the Lead directive, Walsh 3 only if it decides the P3± split in one session.
   - (Σ) vs (Σ′) is unchanged.
-  - Twelve s2 results await red-team review.
+  - Thirteen s2 results await red-team review.
 - Pending jobs: none.
 - Next:
-  1. Walsh 3 by the same method. A5 acts on the 20 axis triples (10 face triples, 10 other). Compute the orbital
-     algebra and its action on the multiplicity spaces of 3, 3′ and 4 (each of multiplicity 2). Decide exactly whether
-     the observed P3± split (and the 47/30, 43/30 lines) are eigenlines of a single orbital on the bridge orbit. Also
-     test FR-type rules (zero coefficient on a named orbital) on Walsh 3 against the base B.
-  2. FR structurally: find the condition on D (Q₂ pulled through D) that kills the same-frame coefficient. Then
-     execute FR at σ₀, σ₁ and the lift average.
+  1. LEAD DIRECTIVE item 2: one consolidated OBSTRUCTION for c, stated at proved strength: "every principle that sees c
+     only through the four observed lines (s2.gate_a_c_structure Lemma 1) is decided by Theorem 3 (a)–(d) there, and
+     every named-collision principle has 14 solutions". Fold in c_structure, dark_line_types, sigma_principles and
+     soft_lines_hecke as one certificate that imports nothing new. State the scope (and s3's pole-condition reading:
+     c may wait on P1's pole).
+  2. Then, for FT: test whether the 24-clock (μ₂₄ action on digits) or the Hopf carrier supplies a PGL(2,5) six-cycle
+     as the digit order. That is one finite check per object against the 20 six-cycles.
 
 ## Ideas
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
@@ -94,12 +105,51 @@
   multiplicity 1. That is Q85's "Walsh-4 bottom", and it is an A5-singlet if A5 preserves Walsh blocks (not yet
   checked). On orbit 3 it meets the dark quartet (13/15, multiplicity 4). Find a native operator that tells the two
   apart.
-- New (from `s2.gate_a_soft_lines_hecke`): the frame rule as a base principle. "The chronology never couples
-  perpendicular two-fold axes" picks orbit 1 within B and holds on 24 Q24 orbits class-wide. A native reason for it
-  would be a base derivation conditional on B. One candidate: Q's one-step branching respects the octahedral frames.
-  Explorer or Lead may pick it up.
+- (DONE in `s2.gate_a_frame_rule`.) The frame rule as a base principle. The candidate "Q's one-step branching respects
+  the octahedral frames" is now exact. Its sign-free part FT is "the digit rotation permutes the five frames"
+  (T_D = T₀, a PGL(2,5) six-cycle order), and FR = FT plus 64 sign-cancellation classes on T₂.
+- New (from `s2.gate_a_frame_rule`): a native six-cycle. FT needs a PGL(2,5) \ PSL(2,5) six-cycle as the time order.
+  Candidates are the 24-clock's action on the axes, the Hopf 2I carrier's fibre order, and an odd element of the
+  normaliser supplied by a reflection-type native operator (not I_h: I_h acts on axes through A5). Explorer or Lead
+  may pick it up.
 
 ## Log
+
+### 2026-12-07 04:35 UTC — s2 — P2.3 — CLASSIFICATION — the frame rule is the signed count of in-frame time shifts; its sign-free part is "the time shift permutes the five octahedral frames" (T_D = T₀, the orders read off the six-cycles of PGL(2,5)); FR picks orbit 1 inside B at Q, at the lift average and at σ₁, but not at σ₀ (orbits 1 and 3)
+- Task: LEAD DIRECTIVE 2026-12-07 04:30, item 1, read as follows. Find the exact condition on D that kills the
+  same-frame (90°) coefficient of Abar_D|W2, |W4. Describe the 192-class set structurally, not by count. Execute FR at
+  σ₀, σ₁ and the lift average on all 768 classes.
+- Statement:
+  - Lemma 1: Q is the partial time shift on Walsh characters, ψ_T ↦ [0 ∉ T] ψ_{T−1}, and QᵀQ = proj{0 ∉ T}.
+  - Theorem 2 (all 768 classes): x_F(W2; D) = −(1/15) Σ_{E2(D)} τ(T)τ(T+1), where E2(D) is the set of steps
+    {j,k} → {j+1,k+1} with both pairs in one frame of the pulled-back total T_D, and τ = ±1 is icosahedron adjacency
+    of the vertices D picks. W4 is the same over E4 = {a,5} → {0,a+1}.
+  - Classification 3: the six totals have (n2, n4) = (0,0) T₀, (2,0) T₂, (1,1), (1,1), (3,3) T₃, (5,1) T₅, each on
+    128 classes.
+  - Corollary 4: FR(W2) ⟺ T_D = T₀ (128, any signs), or T_D = T₂ with τ(0,4)τ(1,5)τ(1,3)τ(2,4) = −1 (64). In Q24
+    orbits that is 16 + 8 = 24. FR(W4) ⟺ T_D ∈ {T₀, T₂} (256).
+  - Theorem 5:
+    - T₀ is the unique total that ρ: j ↦ j+1 preserves. ρ acts on T₀'s frames as (3,2), with no fixed frame, so no
+      in-frame rotation step exists and FR holds at Q, avg, σ₀ and σ₁ for every sign.
+    - The T₀ orders are exactly the 120 orders read off the 20 six-cycles of N_S6(A5) ≅ PGL(2,5). This executes
+      Hopf note §3 (WIP).
+    - The ρ²-fixed totals are T₀, T₃ and T₅ (Q45's exceptional totals). Orbit 1 is in T₀, orbits 3 and X in T₃,
+      orbit 5 in T₅.
+  - Theorem 6:
+    - Abar^avg − Abar^Q = K/6, so FR(avg) = FR(Q) class by class.
+    - σ₀: 480 classes; inside B, orbits {1, 3} (orbit 3's six rotation steps cancel).
+    - σ₁: 320 classes; inside B, {1}.
+    - x_F(W4) = ±x_F(W2) at σ₀ / σ₁.
+- Evidence: `s2.gate_a_frame_rule`, executed in the sandbox: exit 0, 37 checks in 14.5 s.
+  - Exact throughout: int64 twirls, fractions, the engine's ℚ(√5) for the frames.
+  - Q65 is run unmodified.
+  - `team_ci.py run --only` pass (14.5 s); `infra.team_structure` pass; negative control (no τ signs) exits 1.
+  - CI: see the final message for this commit.
+- Dead ends:
+  - Don't pose FR at σ₀ as a base selector: it admits orbit 3.
+  - Don't count the T₂ classes as structural: they satisfy FR(W2) by sign cancellation only.
+  - The URT map mod 5 (x ↦ 2x + 4 on P¹(F₅)) has cycle type (4,1,1), so it is not the needed six-cycle (Part 6).
+- Next: LEAD DIRECTIVE item 2, the consolidated c OBSTRUCTION (RESUME HERE, step 1).
 
 ### 2026-12-07 03:36 UTC — s2 — P2.3 — CLASSIFICATION — the A5 orbital algebra on the 15 axis pairs names the soft 5-lines: on the bridge orbit they are the eigenlines of the single orbital A60 (the 7/5 line is the vertex quadrupole through the edges); all 14 observed-dark walls now have a native partner; the frame rule picks orbit 1 inside B
 - Task: RESUME HERE step 1 (also the stale 23:23 claim), read as follows. Build the A5 orbital (Hecke) algebra on the
