@@ -34,35 +34,29 @@
   lift (H²(A5;ℤ₃) = 0), in `s4.a5_stable_su3_census` when you next touch it.
 
 ## RESUME HERE
-- Current target: P4 (c) on the face space. Of the two named su(2) principles, (GI) is now shown to depend on the
-  pencil member (below). (VC)∘proj_𝔷 is still underived.
-- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.pencil_jump_algebras` (2026-12-07 ~04:05, review pending;
-  452 checks, 4.5 s).
-  - What Lie{N_τ} is:
-    - Controls (0, ∞, φ, ±1, 2 and four special τ): so(9) ⊕ f₁ ⊕ g₂ (53).
-    - τ = −φ: so(9) ⊕ g₂ (50). No su(2) ideal.
-    - τ = −1/φ: su(2)_A ⊕ 𝔡 ⊕ g₂ (20).
-      - su(2)_A is spin ½ on E₉:4.
-      - 𝔡 is one so(3): spin 1 on ι₃ and spin 2 on E₉:5, with one μ = 1 − √5.
-      - f₁ ∉ Lie.
-    - τ = 1/φ: so(9) ⊕ f₁ ⊕ su(2)_O (42); su(2)_O is spin ½ on O₇:4.
-  - (GI) picks f₁ only off the jumps.
-  - All O₇ blocks of the pencil lie in one g₂ (exact closure, dim 14, perfect, rank 2).
-  - The E₉ mixing is (τ + 1/φ)·X. μ_{E₉:5} = μ_{ι₃} only at τ = −1/φ, the same point.
-  - Th 5: F = {τ : dim < 53} is finite, F ⊇ the three jumps, otherwise undetermined.
+- Current target: P4 (c), from containment to generation. Lie{N_τ, W} = S = so(ι₃) ⊕ so(E₉ ⊕ O₇) (123) contains
+  ℝW ⊕ f₁ ⊕ 𝔤₃′, and A5-stability inside it already selects ℝW ⊕ 𝔤₃′ (registry colour 3′; the mirror 𝔤₃ is excluded).
+  The su(2) is still one of 3 (f₁, f₃/μ, f₁ + f₃/μ).
+- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.pencil_generation_with_w` (2026-12-07 ~09:06, review pending;
+  80 checks, 8.8 s).
+  - Th 1 (parity): pencil members are P-even; W and the P-odd 5-dim parts of 𝔤₃, 𝔤₃′ are out of reach of any P-even set.
+  - Th 2: Lie{N_τ, W} = S at the 6 controls and at τ±; 120 / 58 / 81 at −φ / −1/φ / 1/φ; for all τ ∉ F by proof.
+  - Th 5: 𝔡 (the −1/φ algebra on 3 + 5) = the rotation so(3) of 𝔤₃. This answers last session's "why one τ" question.
+  - Th 6: a 4th jump pair τ± (roots of q, ≈ −2.1717, −0.3004), where the O₇ block is the principal so(3) of g₂ (spin 3).
+    So F ⊋ {−φ, −1/φ, 1/φ}: the old guess is refuted.
 - Open uncertainty:
-  - Is F exactly {−φ, −1/φ, 1/φ}? Off the jumps, Lie_E and Lie_O have zero centraliser (pencil Th E), so a drop
-    needs an A5-stable zero-centraliser proper subalgebra (so(4) or principal so(3) in g₂; some proper one in so(9)).
-  - Why does one τ both kill the E₉ mixing and match spin-1 with spin-2? Is 𝔡 a compression of one so(3)-equivariant
-    operator on ℓ ≤ 2 face harmonics?
-  - The pencil guess "E₉ ≅ 3 ⊗ 3′ at −1/φ" is refuted. E₉ = 4 ⊕ 5, with su(2)_A on the 4 and spin 2 on the 5. The
-    3-dim 𝔠 there is su(2)_R on E₉:4, typed 3′ (proof, not separately executed).
-- Pending jobs: none.
-- Next: F exactly, by the jump-polynomial method.
-  - Word matrix of Lie_O(τ) (words up to length 3–4, 7×7 basis) and of Lie_E(τ).
-  - Two integer compressions to square, realified determinants by evaluation/interpolation over ℚ, then the gcd.
-  - Check each root exactly with `closure_modp` plus the upper bounds of `s4.pencil_jump_algebras`.
-  - If the job is over ~8 min, make it a farm job.
+  - Is F = {−φ, −1/φ, 1/φ, τ+, τ−} exactly? The sandbox run of `jump_set_F.py` says yes (exact gcd; mod-p decisions with
+    the Dedekind–Kummer good-reduction caveat). The farm record is pending.
+  - No native principle yet cuts S (123) to the 12-dim gauge algebra; which su(2) of the 3 is open.
+- Pending jobs: `s4-pencil-jump-set-f` (queued 2026-12-07 08:58; ~25 s expected). Read `compute/s4-pencil-jump-set-f/` on
+  `claude-team-state`: exit 0 = F exactly the five points; exit 3 = a new candidate factor to certify.
+- Next (one executable question): compute 𝔷_S(W) exactly (expected so(ι₃) ⊕ u(4)_hidden ⊕ so(3′ ⊕ 5), dim 47). Then
+  classify its A5-stable reductive subalgebras containing ℝW: is ℝW ⊕ f₁ ⊕ 𝔤₃′ singled out by a named property
+  (maximal among those with a single su(3) factor, I_h/C behaviour, or being a centraliser of a native element), or not?
+
+### Superseded RESUME (2026-12-07 04:05), kept for reference
+- Target then: F exactly (now farm job `s4-pencil-jump-set-f`), refuted guess F = 3 jumps; answered at ~09:06 by
+  `s4.pencil_generation_with_w` Th 6.
 
 ### Superseded RESUME (2026-12-06 23:16), kept for reference
 - Target then: Lie{N_τ} at the three jumps and (GI) at τ = −φ. Answered at ~04:05 by `s4.pencil_jump_algebras`.
@@ -72,6 +66,10 @@
   Answered at ~23:16 by `s4.pencil_stabiliser` (exact jump set, Theorem E).
 
 ## Ideas
+- (2026-12-07 09:06, from `s4.pencil_generation_with_w`) P is a Cartan involution of S's so(16) part:
+  so(E₉ ⊕ O₇) = so(9) ⊕ so(7) (P-even) ⊕ 9 ⊗ 7 (P-odd), the symmetric pair of SO(16)/SO(9)×SO(7). The pencil generates
+  inside the even part only; W (odd) and the odd 5-part of 𝔤₃′ live in 9 ⊗ 7. Test: is ℝW ⊕ f₁ ⊕ 𝔤₃′ the fixed algebra
+  of P·C for some native C, or a θ-stable subalgebra singled out by the restricted root system of (so(16), so(9) ⊕ so(7))?
 - (2026-12-06 18:10, from `s4.vc_full_family_stabiliser`) Each native 3-typed face family generates
   so(9) ⊕ su(2) ⊕ g₂, split by I_h: so(9) on the even 4+5, su(2) = f₁ on the face 3, and g₂ on the odd 3′+4.
   - The registry u(1) (W) and the colour su(3) (𝔤₃′) both need P-odd generators.
@@ -114,6 +112,34 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-07 09:06 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — Lie{N_τ, W} = so(ι₃) ⊕ so(E₉ ⊕ O₇) contains ℝW ⊕ f₁ ⊕ 𝔤₃′ and excludes the mirror 𝔤₃; the pencil alone never reaches W or any su(3) (parity); a fourth jump pair τ± (principal so(3) of g₂)
+- Task: the 04:30 LEAD DIRECTIVE, read as two items.
+  - (i) Queue F as one farm job and don't wait for it.
+  - (ii) Acceptance (c): Lie{N_P, W}, Lie{N_P, 𝔤₃′}, and the smallest native set reaching ℝW ⊕ f₁ ⊕ 𝔤₃′.
+  - I took the whole pencil (τ ∈ ℂ ∪ {∞}), not N_P alone, and added the parity obstruction the directive named.
+- Statement: see `results/2026-12-07_s4_pencil_generation_with_w/RESULT.md`, Theorems 1–6.
+  - Th 1: every N_τ(x) commutes with P, while W is P-odd and P fixes only so(3) in 𝔤₃ and in 𝔤₃′. So no P-even set
+    generates W or any A5-stable su(3).
+  - Th 2: Lie{N_τ, W} = Lie{N_τ, 𝔤₃′} = S (123) at the controls, and the same with W at τ±. At the jumps it is
+    so(E₉ ⊕ O₇) (−φ), so(V₁) ⊕ 𝔡 (−1/φ) and so(ι₃) ⊕ so(E₉ ⊕ O₇:4) (1/φ). It equals S for all τ ∉ F (proof).
+  - Th 3, Cor 4: S ∋ W, f₁, f₃, 𝔤₃′; S ∌ 𝔤₃, f₂. Hence the unique A5-stable u(1) ⊕ su(3) in the generated algebra is
+    ℝW ⊕ 𝔤₃′ (registry typing; the mirror is excluded). Exactly 3 of the 7 registry-typed algebras lie in it (b = 0).
+    Containment, not generation.
+  - Th 5: 𝔡 = the rotation so(3) of 𝔤₃.
+  - Th 6: q(τ) = ((5+3√5)/2)τ² + (10+2√5)τ + (15−5√5). At its roots τ± the O₇ block is spin 3 (principal so(3) of g₂),
+    so τ± ∈ F, and N(q) is the job's O₇ quartic.
+- Evidence: check `s4.pencil_generation_with_w`, 80 named checks.
+  - Exact over ℚ(√5) (flint). Generated dimensions are mod-p lower bounds meeting explicit stabiliser upper bounds.
+  - Executed in the sandbox (exit 0, 8.8 s) and through `team_ci.py run --only` (pass, 8.80 s). Team CI: see the final
+    message.
+  - Farm job `s4-pencil-jump-set-f` queued. Its script, run in the sandbox (21.9 s, exit 0), gives
+    F = {−φ, −1/φ, 1/φ, τ±}, modulo good reduction at the primes used. The farm run is the record.
+- Dead ends:
+  - "F = the three jumps": refuted (τ±).
+  - Any union of pencil members as a generator of W or of an su(3): Th 1 closes it.
+  - My first mod-p O₇ check at τ± overflowed int64 (A @ x @ B % p). Reduce after each product.
+- Next: 𝔷_S(W) and its A5-stable reductive subalgebras containing ℝW (RESUME HERE).
 
 ### 2026-12-07 04:05 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — Lie{N_P + τN_Q} at the three jumps: so(9)⊕g₂ at −φ, su(2)⊕𝔡⊕g₂ at −1/φ, so(9)⊕f₁⊕su(2) at 1/φ; (GI) selects f₁ only off the jumps
 - Task: the RESUME HERE item.

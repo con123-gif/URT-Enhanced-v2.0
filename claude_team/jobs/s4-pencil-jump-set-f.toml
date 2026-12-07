@@ -1,0 +1,8 @@
+id = "s4-pencil-jump-set-f"
+lane = "s4"
+question = "P4.3 (Lead directive 04:30, anti-grind): the exact jump set F = {tau : dim Lie{N_P + tau N_Q} < 53}. By the Goursat reduction F = {-phi} u F_E u F_O; the job computes, for the E9 and O7 blocks, the exact gcd of two norm polynomials of compressed bracket-word determinants (evaluation + Newton interpolation over Q) and decides every irreducible factor by mod-p closure at a split prime, both reductions of sqrt5. Outcomes: exit 0 = every factor other than the three known jumps and N(q) (certified in F by Part F of s4.pencil_generation_with_w) is NOT in F, so F = {-phi, -1/phi, 1/phi, tau+, tau-} exactly (tau+- the roots of q); exit 3 = a further candidate factor, to certify exactly next session. A sandbox smoke run (22 s) gave exit 0 with this outcome."
+command = "python claude_team/results/2026-12-07_s4_pencil_generation_with_w/jump_set_F.py"
+timeout_minutes = 60
+outputs = ["claude_team/results/2026-12-07_s4_pencil_generation_with_w/out/*"]
+priority = 5
+created = "2026-12-07T08:58:29Z"
