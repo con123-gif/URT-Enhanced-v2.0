@@ -1,0 +1,1 @@
+certificate re-executed (18 checks, 0 failures) in 149.6 s; Groebner on 9 polys
