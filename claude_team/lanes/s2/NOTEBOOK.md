@@ -14,17 +14,29 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 item 1 (FR
-  structurally) is **done**. Item 2 (one consolidated c OBSTRUCTION) is next.
+- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 items 1 (FR
+  structurally) and 2 (one consolidated c OBSTRUCTION) are both **done**. The c-slot work stops here, per the
+  directive. Next is the FT six-cycle test (Next, step 1).
+  - c: closed out as `s2.gate_a_c_obstruction` (2026-12-07 08:35).
+    - K_c is a commuting pencil, so spectral principles see only affine lines.
+    - On all of B: (M1) monotone and (M2) single-ratio principles never select an isolated c. (O) order-type principles
+      select only crossing values: 36 / 36 / 27 / 39 distinct values on orbits 1 / 3 / 5 / X.
+    - Every named c in the record (40/3, 48, 120) is a crossing.
+    - c needs route 1 (postulate a crossing, e.g. (Σ)) or route 2 (a number from outside, e.g. P1's pole; s3's
+      relative-stiffness reading).
   - Base: FR is now explained (`s2.gate_a_frame_rule`). Its sign-free, lift-free part is the order condition FT: "the
     time shift, carried through D's order, permutes the five octahedral frames". Equivalently, T_D = T₀, the unique
     ρ-invariant total; equivalently, the order is read off a six-cycle of N_S6(A5) ≅ PGL(2,5) (the Hopf note §3
     selection, now executed).
     - FT holds on 128 classes (2 of 12 order classes, 16 Q24 orbits). Inside B it holds on orbit 1 only.
     - FT is a postulate. No native object has been shown to supply the six-cycle.
-  - c: still the choice between (Σ) and (Σ′). Write the consolidated obstruction (directive item 2).
-- Last completed step: `s2.gate_a_frame_rule`, 2026-12-07. Sandbox exit 0, 37 checks in 14.5 s, with Q65 run
-  unmodified inside. `team_ci.py run --only` pass (14.5 s); `infra.team_structure` pass; negative control exits 1.
+- Last completed step: `s2.gate_a_c_obstruction`, 2026-12-07 08:35.
+  - Sandbox exit 0, 37 checks in 64.5 s. Part D re-runs the four constituents unmodified (58 + 44 + 44 + 55), and Q65 is
+    run unmodified for the orbits.
+  - `team_ci.py run --only` pass (64.95 s); `infra.team_structure` pass; negative control exits 1.
+  - Nit raised on `s2.gate_a_c_structure`: its "38 values" are 38 crossing pairs at 36 distinct values.
+- Previous step: `s2.gate_a_frame_rule`, 2026-12-07. Sandbox exit 0, 37 checks in 14.5 s, with Q65 run unmodified
+  inside. `team_ci.py run --only` pass (14.5 s); `infra.team_structure` pass; negative control exits 1.
   - Lemma 1: Q ψ_T = [0 ∉ T] ψ_{T−1}, Qᵀ ψ_T = [5 ∉ T] ψ_{T+1}, QᵀQ = proj{0 ∉ T}. Q is the partial time shift on
     Walsh characters.
   - Theorem 2 (all 768 classes):
@@ -60,17 +72,19 @@
     type (4,1,1), not a six-cycle (certificate Part 6). So it does not supply ρ by itself.
   - The Walsh-3 soft components (W3·3, W3·3′, and W3·4, which holds the observed P3±) are not treated by the orbital
     method yet. By the Lead directive, Walsh 3 only if it decides the P3± split in one session.
-  - (Σ) vs (Σ′) is unchanged.
-  - Thirteen s2 results await red-team review.
+  - c: the consolidated obstruction does not cover non-monotone multi-line principles, e.g. integer relations such as
+    equal gaps ℓ₁ − ℓ₂ = ℓ₃ − ℓ₄. A census of those would be grind; do it only if someone names such a principle with
+    a native reason.
+  - c: on the bridge orbit each P3 line is exactly 9/8 times a dark Walsh-4 line. It is unclear whether this is the
+    content of s3's 4p = 9a or a coincidence of the orbit; it holds on no other base orbit.
+  - Fourteen s2 results await red-team review.
 - Pending jobs: none.
 - Next:
-  1. LEAD DIRECTIVE item 2: one consolidated OBSTRUCTION for c, stated at proved strength: "every principle that sees c
-     only through the four observed lines (s2.gate_a_c_structure Lemma 1) is decided by Theorem 3 (a)–(d) there, and
-     every named-collision principle has 14 solutions". Fold in c_structure, dark_line_types, sigma_principles and
-     soft_lines_hecke as one certificate that imports nothing new. State the scope (and s3's pole-condition reading:
-     c may wait on P1's pole).
-  2. Then, for FT: test whether the 24-clock (μ₂₄ action on digits) or the Hopf carrier supplies a PGL(2,5) six-cycle
-     as the digit order. That is one finite check per object against the 20 six-cycles.
+  1. FT: test whether the 24-clock (μ₂₄ action on digits) or the Hopf 2I carrier supplies a PGL(2,5) \ PSL(2,5)
+     six-cycle as the digit order. That is one finite check per object against the 20 six-cycles of N_S6(A5)
+     (`s2.gate_a_frame_rule` Theorem 5).
+  2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
+     line table of `s2.gate_a_c_obstruction`. No more principle-by-principle c tests.
 
 ## Ideas
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
@@ -114,6 +128,42 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-07 08:35 UTC — s2 — P2.3 — OBSTRUCTION — the consolidated c obstruction: K_c is a commuting pencil, so spectral principles see only affine lines; on all of B monotone and single-ratio principles select no isolated c, and order-type principles select only crossing values (36/36/27/39 on orbits 1/3/5/X); every named c (40/3, 48, 120) is a crossing; c needs a postulated crossing or a number from outside (P1's pole)
+- Task: LEAD DIRECTIVE 04:30, item 2, read as follows. Write one consolidated OBSTRUCTION for c at proved strength. It
+  imports nothing new: the four constituents are re-executed unmodified inside it. It adds the structural step that
+  makes principle-by-principle testing unnecessary: the reduction to lines, and a three-type decision. The census is
+  extended from the bridge orbit to all of B, and s3's pole-condition reading is stated in the scope.
+- Statement:
+  - Lemma 1 (all 768 classes): Abar_D is symmetric and commutes with H and with the seven Walsh projectors; H, Abar_D ⪰ 0.
+    So K_c = Σ (h + λc)E_ℓ with c-blind projectors.
+  - Theorem 2 (B):
+    - (M1) every slope is ≥ 0, and 0 only on the constant history, so monotone principles select no c;
+    - (M2) each ratio of two poles is a strictly monotone Möbius function, except two bridge pairs with constant ratio
+      9/8, so no isolated c;
+    - (O) order-type principles are constant between crossings, so their isolated selections are crossing values.
+  - Classification 3: the line and crossing table on orbits 1/3/5/X.
+    - Lines 18/18/16/18. Crossing pairs 38/36/27/43, split obs-obs/obs-dark/dark-dark as 0/14/24, 2/13/21, 2/11/14 and
+      1/14/28. Distinct values 36/36/27/39.
+    - It reproduces c_structure's bridge census, c_fibre's P5 = P3± collisions and sigma_principles' gap kinks
+      (48/120/none/48).
+    - Every named c (40/3, 48, 120) is in its orbit's crossing set.
+  - Corollary 4: with the constituents, observed-only principles select nothing on the bridge orbit, named collisions
+    have 14 solutions, and (Σ) is the unique sector crossing but is not derived. So c needs route 1 (postulate a
+    crossing) or route 2 (a number from outside: a target ratio, or P1's pole).
+  - Observation 5: P3± = (9/8)·(dark Walsh-4 lines (16, 22/15), (16, 6/5)). The relative stiffnesses λ/h are 11/120
+    and 3/40, with mean 1/12 = P5's (κ = 1 + c/12).
+- Evidence: `s2.gate_a_c_obstruction`, executed in the sandbox: exit 0, 37 checks in 64.5 s.
+  - Exact throughout: int64, fractions, flint charpolys, sympy factorisation over ℚ, ℚ(√d) roots; arb at 256 bits for
+    separation only, with every coincidence confirmed by a minimal polynomial.
+  - Part D re-runs c_structure (58), dark_line_types (44), sigma_principles (44) and soft_lines_hecke (55) unmodified.
+  - `team_ci.py run --only` pass (64.95 s); `infra.team_structure` pass; negative control exits 1.
+  - CI: see the final message for this commit.
+- Dead ends:
+  - c_structure's "38 values" are 38 pairs at 36 distinct values: two bridge walls (≈ 9.244, ≈ 17.10) coincide with
+    dark-dark crossings. Quote 36 values.
+  - Don't test any further monotone, single-ratio or order-type c-principle: Theorem 2 decides all three types on B.
+- Next: the FT six-cycle test (RESUME HERE, Next step 1).
 
 ### 2026-12-07 04:35 UTC — s2 — P2.3 — CLASSIFICATION — the frame rule is the signed count of in-frame time shifts; its sign-free part is "the time shift permutes the five octahedral frames" (T_D = T₀, the orders read off the six-cycles of PGL(2,5)); FR picks orbit 1 inside B at Q, at the lift average and at σ₁, but not at σ₀ (orbits 1 and 3)
 - Task: LEAD DIRECTIVE 2026-12-07 04:30, item 1, read as follows. Find the exact condition on D that kills the
