@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-07T03:35:59Z · [run 47742952928](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47742952928) · `21773f3` · push · checkpoint #85
+2026-12-07T03:39:55Z · [run 47743569828](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47743569828) · `fc4b6f7` · push · checkpoint #86
 
-50 checks · 1 run now · 50 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+50 checks · 2 run now · 50 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 80 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 81 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 8 | 0.73s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 3 | 1.95s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 3 | 4.52s |
@@ -19,7 +19,7 @@
 | s1 | `s1.hopf_c4_native_lines_j_weights` | P1.4b | lemma | yes | ✅ pass ↻ | 3 | 6.22s |
 | s1 | `s1.hopf_c_product_compatibility` | P1.4d | obstruction | yes | ✅ pass ↻ | 3 | 13.41s |
 | s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass ↻ | 3 | 1.93s |
-| s1 | `s1.hopf_fibre_star_c3` | P1.4f | classification | yes | ✅ pass ↻ | 1 | 192.46s |
+| s1 | `s1.hopf_fibre_star_c3` | P1.4f | classification | yes | ✅ pass | 2 | 147.0s |
 | s1 | `s1.hopf_general_lift_pc` | P1.4e | classification | yes | ✅ pass ↻ | 1 | 125.15s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 11 | 39.15s |
 | s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 9 | 1.52s |

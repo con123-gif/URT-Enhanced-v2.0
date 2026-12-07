@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T03:35:59Z",
- "run_id": "47742952928",
- "sha": "21773f3939710d83c5b0e98fd5e4d9b06579a27f",
+ "time": "2026-12-07T03:39:55Z",
+ "run_id": "47743569828",
+ "sha": "fc4b6f747cc1cdd6fcd50c4e66fe6c14d0da1d61",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
+   "wall": 0.04,
    "tail": "team structure: 8 lanes, 50 checks, 4 jobs, 0 violations",
-   "run_id": "47742952928",
+   "run_id": "47743569828",
    "carried": false
   },
   {
@@ -195,10 +195,10 @@
    "folder": "claude_team/results/2026-12-07_s1_hopf_fibre_star_c3",
    "status": "pass",
    "returncode": 0,
-   "wall": 192.46,
-   "tail": "  ok    every one of the 20 pullbacks has (lambda_n, mu_n) != 0 on ALL four charged sheets n = +-2, +-4\n        Lemma (proof in RESULT.md): if T sigma(t) = R_{z^{kt}} T for an A5-commuting Z10 action sigma on H8 and\n        k != 0, 5, then sigma(1) x C = 1_4 (x) s with s in GL_2(C) of finite order (<= 2 eigenvalues), so T lands in\n        at most 2 of the 4 charged sheets.  With the line above and P1.4e item 4: C3 (any such reading) & PC_all => T = 0.\n        sheets {2, -2}: PC_4 Groebner basis of 6; powers in the ideal {'l2': 2, 'l-2': 2, 'm2': 2, 'm-2': 2}\n        sheets {2, 4}: PC_4 Groebner basis of 10; powers in the ideal {'l2': 3, 'l4': 2, 'm2': 3, 'm4': 2}\n        sheets {2, -4}: PC_4 Groebner basis of 5; powers in the ideal {'l2': 2, 'l-4': 1, 'm2': 2, 'm-4': 1}\n        sheets {-2, 4}: PC_4 Groebner basis of 5; powers in the ideal {'l-2': 2, 'l4': 1, 'm-2': 2, 'm4': 1}\n        sheets {-2, -4}: PC_4 Groebner basis of 10; powers in the ideal {'l-2': 3, 'l-4': 2, 'm-2': 3, 'm-4': 2}\n        sheets {4, -4}: PC_4 Groebner basis of 4; powers in the ideal {'l4': 1, 'l-4': 1, 'm4': 1, 'm-4': 1}\n  ok    on each of the 6 two-sheet subspaces (and so on every one-sheet subspace) a power of every coordinate lies in the PC_4 ideal: PC_4 there has ONLY T = 0.  So C3 (any reading above) & PC_4 => T = 0, and a fortiori & PC_all\nJ  C11-Q60 on the general lifts: the Gram as an A5-invariant form (exact; conj(lambda_n) written lambda_{-n} under C)\n  ok    Gram_count(T)|_H8 = a P3 + b P5 + s S exactly, with a, b, s bilinear in (lambda, mu) and (conj lambda, conj mu), and NO X part (identically): C11-Q60 (c Gram_count(T) = d Gram_count(faces)) <=> a = b = d/c and s = 0\n        a = 18*l-2*l2/5 - 6*l-2*m2 + 12*l-4*l4/5 + 6*l2*m-2 + 30*m-2*m2 + 60*m-4*m4 + z**3*(-6*l-2*l2/5 + 6*l-2*m2 + 6*l-4*l4/5 - 6*l-4*m4 - 6*l2*m-2 + 6*l4*m-4 + 30*m-2*m2 - 30*m-4*m4) + z**2*(6*l-2*l2/5 - 6*l-2*m2 - 6*l-4*l4/5 - 6*l-4*m4 + 6*l2*m-2 + 6*l4*m-4 - 30*m-2*m2 + 30*m-4*m4) + z*(12*l-2*m2 - 12*l2*m-2)\n        b = 2*l-2*l2 - 6*l-2*m2 + 4*l-4*l4 + 6*l2*m-2 + 54*m-2*m2 + 36*m-4*m4 + z**3*(2*l-2*l2 + 6*l-2*m2 - 2*l-4*l4 - 6*l-4*m4 - 6*l2*m-2 + 6*l4*m-4 - 18*m-2*m2 + 18*m-4*m4) + z**2*(-2*l-2*l2 - 6*l-2*m2 + 2*l-4*l4 - 6*l-4*m4 + 6*l2*m-2 + 6*l4*m-4 + 18*m-2*m2 - 18*m-4*m4) + z*(12*l-2*m2 - 12*l2*m-2)\n        s = -4*l-2*m2/5 + 4*l-4*m4/5 - 4*l2*m-2/5 + 4*l4*m-4/5 + z**3*(8*l-2*m2/5 - 8*l-4*m4/5 + 8*l2*m-2/5 - 8*l4*m-4/5) + z**2*(-8*l-2*m2/5 + 8*l-4*m4/5 - 8*l2*m-2/5 + 8*l4*m-4/5)\n  ok    at all 20 pullbacks (where C holds) a = b = 6, s = 0: the decomposition reproduces P1.4e's c = d/6\n\nCLASSIFICATION + OBSTRUCTION CERTIFIED (18 checks, 192.1 s), exact on the archived 2I/Q55 data:\n(1) of the 20 PC_all pullbacks q -> fof(qg): 5 keep every Hopf fibre on its own vertex star (g in <z><w>) and\n    these are exactly the per-sheet lifts; 5 more send fibres to the antipodal star (g in (N(<z>) \\ <z>)<w>);\n    10 send fibres to non-star bands. The four Z5-orbits of pullbacks are the four <z>-orbits of faces;\n(2) C3 as an A5-commuting Z10 on H8 intertwined with the fibre (k != 0, 5) confines T to <= 2 charged sheets;\n    all 20 occupy all 4; on every 2-sheet subspace PC_4 has only T = 0: C3 & PC_4 => T = 0 (so C3 & PC_all too);\n(3) the C11-Q60 Gram on general lifts is a P3 + b P5 + s S (no X part): C11-Q60 <=> a = b = d/c, s = 0.",
-   "run_id": "47742869985",
-   "carried": true
+   "wall": 147.0,
+   "tail": "  ok    every one of the 20 pullbacks has (lambda_n, mu_n) != 0 on ALL four charged sheets n = +-2, +-4\n        Lemma (proof in RESULT.md): if T sigma(t) = R_{z^{kt}} T for an A5-commuting Z10 action sigma on H8 and\n        k != 0, 5, then sigma(1) x C = 1_4 (x) s with s in GL_2(C) of finite order (<= 2 eigenvalues), so T lands in\n        at most 2 of the 4 charged sheets.  With the line above and P1.4e item 4: C3 (any such reading) & PC_all => T = 0.\n        sheets {2, -2}: PC_4 Groebner basis of 6; powers in the ideal {'l2': 2, 'l-2': 2, 'm2': 2, 'm-2': 2}\n        sheets {2, 4}: PC_4 Groebner basis of 10; powers in the ideal {'l2': 3, 'l4': 2, 'm2': 3, 'm4': 2}\n        sheets {2, -4}: PC_4 Groebner basis of 5; powers in the ideal {'l2': 2, 'l-4': 1, 'm2': 2, 'm-4': 1}\n        sheets {-2, 4}: PC_4 Groebner basis of 5; powers in the ideal {'l-2': 2, 'l4': 1, 'm-2': 2, 'm4': 1}\n        sheets {-2, -4}: PC_4 Groebner basis of 10; powers in the ideal {'l-2': 3, 'l-4': 2, 'm-2': 3, 'm-4': 2}\n        sheets {4, -4}: PC_4 Groebner basis of 4; powers in the ideal {'l4': 1, 'l-4': 1, 'm4': 1, 'm-4': 1}\n  ok    on each of the 6 two-sheet subspaces (and so on every one-sheet subspace) a power of every coordinate lies in the PC_4 ideal: PC_4 there has ONLY T = 0.  So C3 (any reading above) & PC_4 => T = 0, and a fortiori & PC_all\nJ  C11-Q60 on the general lifts: the Gram as an A5-invariant form (exact; conj(lambda_n) written lambda_{-n} under C)\n  ok    Gram_count(T)|_H8 = a P3 + b P5 + s S exactly, with a, b, s bilinear in (lambda, mu) and (conj lambda, conj mu), and NO X part (identically): C11-Q60 (c Gram_count(T) = d Gram_count(faces)) <=> a = b = d/c and s = 0\n        a = 18*l-2*l2/5 - 6*l-2*m2 + 12*l-4*l4/5 + 6*l2*m-2 + 30*m-2*m2 + 60*m-4*m4 + z**3*(-6*l-2*l2/5 + 6*l-2*m2 + 6*l-4*l4/5 - 6*l-4*m4 - 6*l2*m-2 + 6*l4*m-4 + 30*m-2*m2 - 30*m-4*m4) + z**2*(6*l-2*l2/5 - 6*l-2*m2 - 6*l-4*l4/5 - 6*l-4*m4 + 6*l2*m-2 + 6*l4*m-4 - 30*m-2*m2 + 30*m-4*m4) + z*(12*l-2*m2 - 12*l2*m-2)\n        b = 2*l-2*l2 - 6*l-2*m2 + 4*l-4*l4 + 6*l2*m-2 + 54*m-2*m2 + 36*m-4*m4 + z**3*(2*l-2*l2 + 6*l-2*m2 - 2*l-4*l4 - 6*l-4*m4 - 6*l2*m-2 + 6*l4*m-4 - 18*m-2*m2 + 18*m-4*m4) + z**2*(-2*l-2*l2 - 6*l-2*m2 + 2*l-4*l4 - 6*l-4*m4 + 6*l2*m-2 + 6*l4*m-4 + 18*m-2*m2 - 18*m-4*m4) + z*(12*l-2*m2 - 12*l2*m-2)\n        s = -4*l-2*m2/5 + 4*l-4*m4/5 - 4*l2*m-2/5 + 4*l4*m-4/5 + z**3*(8*l-2*m2/5 - 8*l-4*m4/5 + 8*l2*m-2/5 - 8*l4*m-4/5) + z**2*(-8*l-2*m2/5 + 8*l-4*m4/5 - 8*l2*m-2/5 + 8*l4*m-4/5)\n  ok    at all 20 pullbacks (where C holds) a = b = 6, s = 0: the decomposition reproduces P1.4e's c = d/6\n\nCLASSIFICATION + OBSTRUCTION CERTIFIED (18 checks, 146.7 s), exact on the archived 2I/Q55 data:\n(1) of the 20 PC_all pullbacks q -> fof(qg): 5 keep every Hopf fibre on its own vertex star (g in <z><w>) and\n    these are exactly the per-sheet lifts; 5 more send fibres to the antipodal star (g in (N(<z>) \\ <z>)<w>);\n    10 send fibres to non-star bands. The four Z5-orbits of pullbacks are the four <z>-orbits of faces;\n(2) C3 as an A5-commuting Z10 on H8 intertwined with the fibre (k != 0, 5) confines T to <= 2 charged sheets;\n    all 20 occupy all 4; on every 2-sheet subspace PC_4 has only T = 0: C3 & PC_4 => T = 0 (so C3 & PC_all too);\n(3) the C11-Q60 Gram on general lifts is a P3 + b P5 + s S (no X part): C11-Q60 <=> a = b = d/c, s = 0.",
+   "run_id": "47743569828",
+   "carried": false
   },
   {
    "id": "s1.hopf_general_lift_pc",
