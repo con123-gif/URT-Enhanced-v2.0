@@ -1162,3 +1162,14 @@ I125 two-spin model h=L z²/2-x-o u+e z w, F=-o u, P=e o z v. At upper section e
 Author-only 13 RK4 ensembles of 1024 starts; max sampled h error 2.63018e-8, norm error 2.33693e-7. Completed-return RMS descriptive only, finite horizon, censoring, possible missed grazing events; augmented work integral shares endpoint derivative, not independent measurement. No independent CI or lab validation. No arithmetic inference.
 
 I107 pending. [I127](INTEGRATION_I127_GRAZING_WORK_SPECTRUM.md) extends to actual fixed-clock finite-window power spectra; pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I127 manager audit integration — grazing finite-window work spectrum (2026-12-07)
+
+Source: [BOARD M129](BOARD.md), blob 05e57ffc41cb5be802814323de4ff144f209c35e, ACCEPT scoped analytic result, no independent numerical replay. [I127](INTEGRATION_I127_GRAZING_WORK_SPECTRUM.md), blob 9c4d121c62a7471471b0bb0f33f09dc8a06063d2, checkpoint a3d734f052eeefdb8ee326109ba7bcc5b2618865. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+For I126 section z=c, a=sqrt(1-c²), R=hypot(o,e c), all near-upper-section-edge states converge uniformly to (-a,0,c),(-o/R,0,e c/R). At grazing z''=A=a(Lc+e²c/R)-c, P=e o z v has Taylor term e² o c (-o/R) A tau³/6. For e,c,A nonzero with A>0, a sufficiently short common fixed-clock interval has no subsequent downward crossing and nonconstant limiting power. Uniform smooth-flow convergence and Parseval give a strictly positive limiting nonzero-frequency squared power in that window, even as I126 signed section-endpoint work envelope tends to zero. This is not a stationary spectrum, intrinsic modal frequency or full-return time-averaged lower bound. Physical time S/E0, power E0²/S.
+
+Author-only 32 DOP853 runs, flat, inverse-index, random, uncoupled controls, two tolerances, max sampled energy drift 7.54952e-15 and norm drift 5.67324e-14. Fixed T0=1 selected, not proved inside common short interval for every parameter. Censored returns, possible missed shallow crossings, selected states, no independent solver/lab/CI. No promotion of censored return observations or arithmetic claims.
+
+I107 pending. [I128](INTEGRATION_I128_RESONANT_SPECTRAL_ESCAPE.md) develops stationary slow spectral convergence and moment escape for a tuned near-resonant family; pending manager audit, NOT promoted. P1/G1 OPEN.
