@@ -1206,3 +1206,14 @@ Two complex canonical modes H=wN+d(n1-n2)+c(n1²+n2²)+2g Re(conj(a1)a2), N=1, w
 Author-only 30 DOP853 integrations, five profiles, three starts, two tolerances; max sampled H error 7.534808e-7, N error 7.026008e-8, refinement 4.523885e-7. Selected initial states and parameters, finite windows, one random scalar, same solver, no independent lab/CI. Finite-window FFT does not prove intrinsic spectrum. Work check uses same derivative as endpoint energy.
 
 I107 pending. [I131](INTEGRATION_I131_COMPETING_EXCHANGE_MODES.md), checkpoint 70ddab5c4daf5f9fbf68f8dba39ab70fb00b1fc3, tests competing network exchange modes and a variable calibrated spectral ratio under phase trapping. Pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I131 manager audit integration — competing conservative work modes (2026-12-07)
+
+Source: [BOARD M133](BOARD.md), blob 525ad66efeddb4e5372fbbc76f2826df9362c4d8, ACCEPT scoped analytic result only, no independent numerical replay. [I131](INTEGRATION_I131_COMPETING_EXCHANGE_MODES.md), blob bf422c1b4d0e8af9acce31fbcf1c56cc93c0ba99, checkpoint 70ddab5c4daf5f9fbf68f8dba39ab70fb00b1fc3. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+Three canonical modes H=wN+c sum n_i²+g|b1-b2|²+h|b2-b3|², N=1, positive coefficients. D=H-w-c/3 is sum of nonnegative occupation and link deviations. D<min(c/36,min(g,h)/3) traps both neighbor phases in branches of width pi, all n_i>1/6, so mean relative phase winding tends to zero. Engineered onsite degree compensation, not an attracting state. Linearization around uniform rotating state gives u'=Lv, v'=-(L+4c/3 I)u, action and global phase removed. Nonzero eigenvalues lambda_±=g+h±sqrt(g²-gh+h²). Physical small-signal exchange frequencies (E0/S)sqrt(lambda_±(lambda_±+4c/3)). Ratio varies with calibrated links and diverges as h->0+ at fixed g,c; phase-trapped neighborhood shrinks. Bare onsite powers divided by equilibrium bare rates and projected on Laplacian eigenvectors isolate the respective linear exchange channels. No protected nontrivial ratio from phase locking alone, no exact nonlinear spectral assertion, no arithmetic selection.
+
+Author-only eight DOP853 integrations, four link profiles, two phase amplitudes. Ratios 2.04939627,2.55892256,2.15400203,2.48717949. Max sampled H error 3.086920497e-9, N error 7.717243511e-10, relative peak error .000432361. Chosen near-equilibrium states and compensation, one randomized link, fixed nonlinearity, finite window, shared solver/tolerance, no independent lab/CI. Numerical receipts not independently replayed.
+
+I107 pending. [I132](INTEGRATION_I132_UNCOMPENSATED_NETWORK.md), checkpoint 149fd4fbe4bcf20f1425991d3f0acfa31d87fdc6, removes onsite degree compensation and tests fixed geometry with changing nonlinearity; pending manager audit, NOT promoted. P1/G1 OPEN.
