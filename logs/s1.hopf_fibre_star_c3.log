@@ -1,0 +1,46 @@
+0  re-execute P1.4e's certificate (s1.hopf_general_lift_pc, Parts A-G) and build on its namespace
+  ok    P1.4e certificate re-executed in this run: 34 checks, 0 failures (anchor, the 8-dim lift space, PC coordinates, the 20 pullbacks, Groebner completeness of PC_all)
+H  fibre geometry of the maps q -> fof(qg): Hopf fibres q<z>, vertex stars, base maps
+  ok    fof maps the 12 Hopf fibres q<z> onto 12 distinct 5-face sets, one per fibre (the vertex stars of the 12 Hopf base points); every face lies in exactly 3 of them (a triangle has 3 vertices)
+  ok    the normaliser N(<z>) in 2I has order 20 (binary dihedral) and contains <z>; N(<z>)/<z> = Z2
+  ok    q -> fof(qg) sends EVERY Hopf fibre onto the star of its OWN base point (fof(q<z>g) = fof(q<z>) for all q) iff g in <z><w> (30 elements, 5 cosets)
+  ok    q -> fof(qg) sends every Hopf fibre onto SOME vertex star iff g in N(<z>)<w> (60 elements, 10 cosets)
+  ok    for g in N(<z>) \ <z> the induced base map q<z> -> qg<z> is a fixed-point-free involution of the 12 base points that moves every star off itself (the antipodal map: the one non-identity A5-map of A5/C5, N(C5)/C5 = Z2)
+  ok    the 5 fibre-adapted pullbacks (g in <z><w>) are exactly P1.4e's per-sheet lifts (mu = 0, lambda_n = zeta^{na}); the 5 antipodal ones (g in (N(<z>) \ <z>)<w>) and the 10 others all have mu != 0
+  ok    the left <z>-action on faces has 4 orbits of 5, and they are exactly P1.4e's 4 free Z5-orbits of pullbacks (T_{zg} = R_z T_g, a fibre translate)
+  ok    orbit types: star(v0) = fof(<z>) [per-sheet], the antipodal star [antipodal], and two 5-face bands that are not stars
+        band                         faces [0, 3, 10, 15, 18]; rep 0: lambda_2 = 1 + 1/2 z^2 + -1/2 z^3, mu_2 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3
+        band                         faces [1, 4, 9, 16, 19]; rep 19: lambda_2 = -1/2 + 1/2 z^2 + -1/2 z^3, mu_2 = 1/10 + -1/5 z^1 + 3/10 z^2 + 1/10 z^3
+        antipodal (base map = -1)    faces [2, 6, 8, 12, 14]; rep 2: lambda_2 = -1/2 + -3/2 z^2 + 3/2 z^3, mu_2 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3
+        per-sheet (base map = id)    faces [5, 7, 11, 13, 17]; rep 17: lambda_2 = 1, mu_2 = 0
+I  C3 (charge matching under the fibre) on the general lifts
+  ok    S = XP3 - P3X is symmetric, S^2 = 15 P_h; P3, P5, X, S all commute with the A5 action on faces
+  ok    <chi_H8, chi_H8> = 4 exactly (H8 = 4 + 4): dim End_A5(H8) = 4, so End_A5(H8) = span{P3, P5, X, S} = M_2(R) and End_A5(H8 x C) = M_2(C) acting on the multiplicity space
+  ok    P3, P5, X, S are linearly independent (exact rank 4)
+  ok    R_{z^k} acts on the charge-n lifts by zeta^{-nk} (all k, all 8 basis lifts, n = +-2, +-4)
+  ok    on the four charged sheets n = +-2, +-4 the eigenvalues zeta^{-nk} of R_{z^k} are pairwise distinct iff k != 0, 5 (mod 10); for k = 0, 5 all equal 1 (R_{z^5} = R_{-1} is trivial on even sheets: no charge is seen)
+  ok    every one of the 20 pullbacks has (lambda_n, mu_n) != 0 on ALL four charged sheets n = +-2, +-4
+        Lemma (proof in RESULT.md): if T sigma(t) = R_{z^{kt}} T for an A5-commuting Z10 action sigma on H8 and
+        k != 0, 5, then sigma(1) x C = 1_4 (x) s with s in GL_2(C) of finite order (<= 2 eigenvalues), so T lands in
+        at most 2 of the 4 charged sheets.  With the line above and P1.4e item 4: C3 (any such reading) & PC_all => T = 0.
+        sheets {2, -2}: PC_4 Groebner basis of 6; powers in the ideal {'l2': 2, 'l-2': 2, 'm2': 2, 'm-2': 2}
+        sheets {2, 4}: PC_4 Groebner basis of 10; powers in the ideal {'l2': 3, 'l4': 2, 'm2': 3, 'm4': 2}
+        sheets {2, -4}: PC_4 Groebner basis of 5; powers in the ideal {'l2': 2, 'l-4': 1, 'm2': 2, 'm-4': 1}
+        sheets {-2, 4}: PC_4 Groebner basis of 5; powers in the ideal {'l-2': 2, 'l4': 1, 'm-2': 2, 'm4': 1}
+        sheets {-2, -4}: PC_4 Groebner basis of 10; powers in the ideal {'l-2': 3, 'l-4': 2, 'm-2': 3, 'm-4': 2}
+        sheets {4, -4}: PC_4 Groebner basis of 4; powers in the ideal {'l4': 1, 'l-4': 1, 'm4': 1, 'm-4': 1}
+  ok    on each of the 6 two-sheet subspaces (and so on every one-sheet subspace) a power of every coordinate lies in the PC_4 ideal: PC_4 there has ONLY T = 0.  So C3 (any reading above) & PC_4 => T = 0, and a fortiori & PC_all
+J  C11-Q60 on the general lifts: the Gram as an A5-invariant form (exact; conj(lambda_n) written lambda_{-n} under C)
+  ok    Gram_count(T)|_H8 = a P3 + b P5 + s S exactly, with a, b, s bilinear in (lambda, mu) and (conj lambda, conj mu), and NO X part (identically): C11-Q60 (c Gram_count(T) = d Gram_count(faces)) <=> a = b = d/c and s = 0
+        a = 18*l-2*l2/5 - 6*l-2*m2 + 12*l-4*l4/5 + 6*l2*m-2 + 30*m-2*m2 + 60*m-4*m4 + z**3*(-6*l-2*l2/5 + 6*l-2*m2 + 6*l-4*l4/5 - 6*l-4*m4 - 6*l2*m-2 + 6*l4*m-4 + 30*m-2*m2 - 30*m-4*m4) + z**2*(6*l-2*l2/5 - 6*l-2*m2 - 6*l-4*l4/5 - 6*l-4*m4 + 6*l2*m-2 + 6*l4*m-4 - 30*m-2*m2 + 30*m-4*m4) + z*(12*l-2*m2 - 12*l2*m-2)
+        b = 2*l-2*l2 - 6*l-2*m2 + 4*l-4*l4 + 6*l2*m-2 + 54*m-2*m2 + 36*m-4*m4 + z**3*(2*l-2*l2 + 6*l-2*m2 - 2*l-4*l4 - 6*l-4*m4 - 6*l2*m-2 + 6*l4*m-4 - 18*m-2*m2 + 18*m-4*m4) + z**2*(-2*l-2*l2 - 6*l-2*m2 + 2*l-4*l4 - 6*l-4*m4 + 6*l2*m-2 + 6*l4*m-4 + 18*m-2*m2 - 18*m-4*m4) + z*(12*l-2*m2 - 12*l2*m-2)
+        s = -4*l-2*m2/5 + 4*l-4*m4/5 - 4*l2*m-2/5 + 4*l4*m-4/5 + z**3*(8*l-2*m2/5 - 8*l-4*m4/5 + 8*l2*m-2/5 - 8*l4*m-4/5) + z**2*(-8*l-2*m2/5 + 8*l-4*m4/5 - 8*l2*m-2/5 + 8*l4*m-4/5)
+  ok    at all 20 pullbacks (where C holds) a = b = 6, s = 0: the decomposition reproduces P1.4e's c = d/6
+
+CLASSIFICATION + OBSTRUCTION CERTIFIED (18 checks, 192.1 s), exact on the archived 2I/Q55 data:
+(1) of the 20 PC_all pullbacks q -> fof(qg): 5 keep every Hopf fibre on its own vertex star (g in <z><w>) and
+    these are exactly the per-sheet lifts; 5 more send fibres to the antipodal star (g in (N(<z>) \ <z>)<w>);
+    10 send fibres to non-star bands. The four Z5-orbits of pullbacks are the four <z>-orbits of faces;
+(2) C3 as an A5-commuting Z10 on H8 intertwined with the fibre (k != 0, 5) confines T to <= 2 charged sheets;
+    all 20 occupy all 4; on every 2-sheet subspace PC_4 has only T = 0: C3 & PC_4 => T = 0 (so C3 & PC_all too);
+(3) the C11-Q60 Gram on general lifts is a P3 + b P5 + s S (no X part): C11-Q60 <=> a = b = d/c, s = 0.
