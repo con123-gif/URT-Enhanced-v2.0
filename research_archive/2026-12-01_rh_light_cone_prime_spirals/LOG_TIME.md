@@ -3945,3 +3945,124 @@ if __name__=='__main__':
     assert l[0]>.95 and p[0]>.9
     assert np.max(abs(f-c))<.015
 ```
+
+
+## L36 — 2026-12-07: non-diagonal quartic interaction produces a log-time phase-trapping threshold and separates charge from receiver work
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for averaged finite-dimensional theorem, exact balance identities and executed finite-grid demonstration. P1/G1 OPEN; no user notification. Prior evidence: LOG_TIME blob 21024347c249d5983c742789e5448b143b87581d, L28–L35 (especially L35 autonomous decoupled normal modes, commit a0d1f8fc97fa41345a7262a48ffc874061ba0b0a). Read root AGENTS a45bff80, continuity 61459cfd, protocol ca67d897, state 91e1c96f and old queue 4fccb595 (relevant portions); board e7e2607e94f9bea373814dbd0c9244e7a9faa49b, M136–M142 (latest handoff proper-time receiver charge/work, no conflicting specialist queue). Searched board/log for phase trapping, quartic cross interaction, phase locking, non-diagonal and chirality protection. Adjacent M136 scalar harmonic onset and M135 signed current, neither this two-polarization averaged phase-space separatrix. CI summary 126cc3b2 at 1364183 reports unrelated PASS, physical gates open; NOT validation of this test. Recovered chat summaries include Dec 7 modular waveguide/pole/arithmetic tests, not full transcripts or PDFs this run; no inference from these unretrieved records. No novelty priority claim.
+
+Physical model. Two real scalar polarizations c,f on the expanding Milne circle with positive potential (c²+f²)/2+g(c⁴+f⁴)/4+κc²f²/2, g>0, 0<κ<g. Units: dimensionless proper time τ=ω0 t_proper, η rapidity (dimensionless), field in reference amplitude units; masses/gap equal and quartic coefficients scaled by gap and reference amplitude. Physical energies restored by common reference scale, power by additional ω0. No prime labels, fitted zeta data, golden ratio or externally scheduled pulses. Rescale C=√τ c,F=√τ f (L28–35). Equations:
+ C''+C+(g C³+κ CF²)/τ+(C/4−C_ηη)/τ²=0,
+ F''+F+(g F³+κ FC²)/τ+(F/4−F_ηη)/τ²=0.
+The finite periodic centered lattice is the actual numerical model. Define q=(CF'−FC')/2, equivalently angular moment of complex physical channel (C+iF)/√2, whose conjugate has the opposite q. In unscaled field this equals τ(c f'−f c')/2. Exact angular-moment balance:
+ q'=∂η[(CF_η−FC_η)/(2τ²)]+(g−κ)CF(C²−F²)/(2τ).
+On grid replace spatial term by discrete divergence, mean sums vanish. This is a torque, not necessarily positive energy transport. Rescaled Hamiltonian H = mean [(C'²+F'²+C²+F²)/2+P+G], P=(g(C⁴+F⁴)/4+κ C² F²/2)/τ, G=(C_η²+F_η²+(C²+F²)/4)/(2τ²). H'=-mean(P+2G)/τ. H is not globally conserved in proper time because expansion is explicit; no negative-energy reservoir needed. Physical stress-energy conservation is covariant for the underlying action, not constancy of this rescaled H. Receiver self-energy E_C excludes shared interaction potential, uses only C terms in H. Exact mean ledger E_C'=mean[-κ CF² C'/τ−g C⁴/(4τ²)−(C_η²+C²/4)/τ³]. The first term is signed interaction work W_C; analogous W_F, their sum plus time derivative of shared potential balances its explicit expansion loss. Thus q and E_C are independently measurable, not identified by normalization.
+
+Non-diagonal log dynamics. Write X_j=√(2I_j) cos θ_j, P_j=−√(2I_j) sin θ_j (one common carrier rotation), δ=θ_C−θ_F, N=I_C+I_F, z=(I_C−I_F)/N. Average the quartic over the common rapid angle: cos⁴ average=3/8, cos²θ_C cos²θ_F average=1/4+cos(2δ)/8. In T=log(τ/τ0), leading autonomous Hamiltonian
+ K=3g(I_C²+I_F²)/8 + κ I_C I_F (1+cos(2δ)/2)/2.
+ N constant by common-angle symmetry. Instantaneous q=√(I_C I_F)sinδ, hence
+ K/N² = 3g(1+z²)/16+κ(1−z²)(1+cos2δ/2)/8
+       = (3g+3κ)/16 + 3(g−κ)z²/16 − κ q²/(2N²).
+ Canonical equations z_T=κ N(1−z²) sin2δ/4, δ_T=N z(3g−2κ−κ cos2δ)/4.
+For fixed bounded finite grid and compact T-window, the usual leading averaging can be justified directly: express harmonic rotating amplitudes in Cartesian variables to avoid angle singularities. Their vector field is τ^-1 times a finite Fourier polynomial of τ plus O(τ^-2) spatial and geometric terms. Positive H bounds amplitudes and gives slow derivatives O(τ^-1) on a fixed grid. Each nonzero integer harmonic in the equation integrates by parts in τ with endpoint and total derivative O(τ0^-1) uniformly up to τ0 exp(Tmax); same for spatial term integral. Gronwall in T yields O_grid,T(τ0^-1) comparison to averaged field. No uniform continuum or unbounded log-window claim.
+
+Threshold theorem in averaged system. K_s=N²(3g+3κ)/16 is the minimum K on q=0 since g>κ. K<K_s implies signed q cannot reverse, and q²≥2(K_s−K)/κ. For δ0=π/2, protection iff z0²<2κ/(3g−κ); at equality separatrix, no claim of crossing in finite time. For K>K_s and z0>0, z≥sqrt(16(K−K_s)/(3(g−κ)N²))>0 and δ_T≥3N(g−κ)z/4>0, so the unwrapped angle crosses π at finite T and q reverses. Below threshold, angle stays within (0,π); near (z,δ)=(0,π/2) the small-libration frequency in log time is N sqrt[κ(3g−κ)/8]. Thus autonomous nonlinear phase entrainment (bounded relative phase, equal mean winding) exists without externally prescribed frequencies, but its threshold and modulation rate depend on material coefficients and action. Liouville Hamiltonian evolution does not attract generic initial points; this is not universal synchronization, zeta spectrum, critical-line stability or a proof of RH. Different N across rays gives different modulation rates even inside the same trapping island. No inference about W(T) growth from this model.
+
+Experiment. Run local Python NumPy/SciPy coupled_log_chirality.py (exact code below), OPENBLAS_NUM_THREADS=1, τ0=128, ending T≈2, g=1 κ=.5 for quartic coupled tests. N=4(1+mod), mean N=4 (same *leading* action, not identical total H), sinusoidal amplitude profile and inverse-square Fourier amplitude profile with deterministic phases or independently seeded random phases. z0=.3 below, .8 above sqrt(.4), δ0=π/2, exact positive q initially. Free and uncoupled quintic controls use same high-imbalance sinusoidal prep. Split kick-exact carrier rotation-kick, Ngrid=48 and dt=1/16, refinement 96 and dt=1/32 for above-threshold cosine. Predictions from independent solve_ivp of averaged equations, not fitted to trajectory. First executed version without separate receiver self-energy ledger exit 0, second with ledger also exit 0. All programmed assertions passed. Raw rows: initial H, final mean q/initial mean q, minimum over all nodes/steps of q/q0, fraction nodes crossing q<0, max sampled mean absolute prediction error/initial mean q, max relative H ledger error, max relative mean q ledger error, cumulative signed work/H0, max receiver self-energy ledger discrepancy/H0:
+coupled cos .3: 4.0545038214 .983038209 .916249577 0 .005497794 2.09154874e-5 8.227114e-13 -.287775512 2.80333350e-5
+coupled cos .8: 4.1044707359 -.841420577 -1.00504772 1 .0158266113 5.03361045e-5 1.88922951e-13 -.0207645133 5.36409570e-5
+coupled power .3: 4.0537314473 .987115906 .915098873 0 .005455706 2.06022409e-5 8.35047998e-13 -.293296970 2.76229726e-5
+coupled random .8: 4.1038257622 -.851306232 -1.00585389 1 .0162541738 5.00124999e-5 1.87442654e-13 -.0202585305 5.32984936e-5
+free cos .8: 4.0000566734 1 .999999217 0 9.62315095e-7 1.62056664e-8 8.66344034e-13 0 1.82313453e-8
+quintic cos .8: 4.0042095055 .992682900 .986179918 0 .00732304912 3.07901339e-6 8.70784926e-13 0 3.07867793e-6
+refined coupled cos .8: 4.1044707378 -.841435568 -1.00505419 1 .0158598966 1.25819113e-5 4.11892742e-13 -.0207649341 1.34027310e-5.
+Maximum change in compared metrics under refinement ~4.03e-5. Slight finite-τ overshoot of averaged bound: protected cosine min margin −.00659838 of own q0, power −.00774908, consistent with approximation; do not claim exact physical invariant barrier. Controls not exactly matched physical energy (H spread 2.61% relative to free), total initial mean harmonic action matched. Work sign refers to C subsystem, not shared term, no assertion of net physical power without dimensional calibration.
+
+Discriminator: in two degenerate-polarization expanding gapped medium, independently calibrate g,κ and N,z via displacement/velocity quadratures, prepare δ≈π/2 with measured unequal actions and monitor local q zero crossings, relative phase and receiver component work. Leading threshold z²=2κ/(3g−κ) shifts under independent change of κ/g; local sign persists below, unwrapped angle winds above. At constant material and similar amplitude, protected prep can transfer much more C energy than reversing prep over same T; signed torque reversal is not an energy-transfer proxy. Compare matched phase-random and power-law spatial profiles and uncoupled free/quintic controls. Detector loss, detuning, true expansion profile, component energy convention and imperfect preparation can invalidate model; finite-grid test only, one seed, fixed gap, combined refinement and no lab/CI replay. This does not yield arithmetic modes or demonstrate a fundamental physical law.
+
+RESUME HERE: manager M136 proper-time receiver charge/work: L36 supplies separatrix-discriminated log-time entrainment and independent work identity. Next test genuinely unequal linear gaps (independently calibrated, no fit) and the near-resonant scaling of entrainment under expansion; can weak finite detuning destroy locking at a specific proper time without destroying total energy? Avoid generic nonlinear parameter sweeps. Existing prior work unchanged, no protected files/workflows altered.
+
+### Exact executed script
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+# Proper-time two-polarization Klein-Gordon carrier, quartic cross interaction.
+# No fitted frequencies. Equal total leading action for paired preparations.
+def experiment(label, z0, profile='cos', kappa=.5, power=3, n=48, dt=1/16, tau0=128.):
+    eta=2*np.pi*np.arange(n)/n
+    rng=np.random.default_rng(361207)
+    if profile=='cos': mod=.25*np.cos(eta)
+    elif profile=='power': mod=sum(np.cos(j*eta)/j**2 for j in range(1,5)); mod*=.25/max(abs(mod))
+    elif profile=='random':
+        mod=sum(np.cos(j*eta+rng.uniform(0,2*np.pi))/j**2 for j in range(1,5)); mod*=.25/max(abs(mod))
+    else: mod=np.zeros(n)
+    N=4*(1+mod)
+    # theta_C=0, theta_F=-pi/2, positive initial angular moment.
+    x=np.vstack([np.sqrt(N*(1+z0)),np.zeros(n)])
+    p=np.vstack([np.zeros(n),np.sqrt(N*(1-z0))])
+    g=0. if label=='free' else 1.
+    h=2*np.pi/n; T=2.; steps=round(tau0*np.expm1(T)/dt)
+    c,s=np.cos(dt),np.sin(dt)
+    a=(power-1)/2
+    def lap(x):return (np.roll(x,1,axis=1)+np.roll(x,-1,axis=1)-2*x)/h**2
+    def acc(x,t):
+        force=g*x**power
+        if power==3:force+=kappa*x*x[::-1]**2
+        return -force/t**a+(lap(x)-x/4)/t**2
+    def observ(x,p,t):
+        q=(x[0]*p[1]-x[1]*p[0])/2
+        grad=((np.roll(x,-1,axis=1)-x)/h)**2
+        pot=g*np.sum(x**(power+1),axis=0)/((power+1)*t**a)
+        cross=kappa*x[0]**2*x[1]**2/(2*t) if power==3 else 0.
+        geom=np.sum(grad+x*x/4,axis=0)/(2*t*t)
+        H=np.mean(np.sum((x*x+p*p)/2,axis=0)+pot+cross+geom)
+        loss=np.mean((a*pot+cross+2*geom)/t)
+        torque=(g-kappa)*x[0]*x[1]*(x[0]**2-x[1]**2)/(2*t) if power==3 else g*(x[1]*x[0]**power-x[0]*x[1]**power)/(2*t**a)
+        work=-kappa*np.mean(x[0]*x[1]**2*p[0])/t if power==3 else 0.
+        E1=np.mean((x[0]**2+p[0]**2)/2+g*x[0]**(power+1)/((power+1)*t**a)+(grad[0]+x[0]**2/4)/(2*t*t))
+        L1=np.mean(a*g*x[0]**(power+1)/((power+1)*t**(a+1))+(grad[0]+x[0]**2/4)/t**3)
+        return q,H,loss,np.mean(torque),work,E1,L1
+    def rhs(T,y):
+        z,d=y.reshape(2,n)
+        return np.r_[kappa*N/4*(1-z*z)*np.sin(2*d),N*z/4*(3*g-2*kappa-kappa*np.cos(2*d))]
+    times=np.arange(0,steps+1,16);times=np.unique(np.r_[times,steps]); ts=np.log1p(times*dt/tau0)
+    sol=solve_ivp(rhs,(0,ts[-1]),np.r_[np.full(n,z0),np.full(n,np.pi/2)],t_eval=ts,rtol=1e-10,atol=1e-12)
+    assert sol.success
+    z,d=sol.y.reshape(2,n,-1);pred=N[:,None]/2*np.sqrt(np.maximum(0,1-z*z))*np.sin(d)
+    q,H0,loss,torque,work,E1,L1=observ(x,p,tau0);q0=q.copy(); Hledger=H0; Qledger=q.mean(); workint=0.; Eledger=E1
+    errH=errQ=errpred=errW=0.; minimum=q.copy();j=0
+    for i in range(1,steps+1):
+        t=tau0+(i-1)*dt
+        p+=dt/2*acc(x,t);x,p=c*x+s*p,c*p-s*x;t+=dt;p+=dt/2*acc(x,t)
+        q,H,L,D,W,E1,newL1=observ(x,p,t)
+        Hledger-=dt*(L+loss)/2; Qledger+=dt*(D+torque)/2;workint+=dt*(W+work)/2
+        Eledger+=dt*(W+work-newL1-L1)/2
+        errW=max(errW,abs(E1-Eledger)/H0)
+        loss,torque,work,L1=L,D,W,newL1
+        errH=max(errH,abs(H-Hledger)/H0);errQ=max(errQ,abs(q.mean()-Qledger)/q0.mean())
+        minimum=np.minimum(minimum,q)
+        if i==times[j+1]:
+            j+=1
+            model=pred[:,j] if power==3 else q0
+            errpred=max(errpred,np.mean(abs(q-model))/q0.mean())
+    barrier=N/2*np.sqrt(max(0,1-(3*g-kappa)*z0*z0/(2*kappa))) if kappa>0 and power==3 else np.zeros(n)
+    # Correct barrier factor: q^2>= N^2*(2k-(3g-k)z^2)/(8k).
+    vals=np.array([q.mean()/q0.mean(),min(minimum/q0),np.mean(minimum<0),errpred,errH,errQ,workint/H0,errW])
+    print(label,profile,'z',z0,'n',n,'dt',dt,'H0',H0,'results',vals,'min barrier margin',np.min((minimum-barrier)/q0),flush=True)
+    assert errH<.002 and errQ<.003 and errpred<.15 and errW<.002
+    if kappa==.5 and z0<.6 and power==3: assert min(minimum/q0)>.3
+    if kappa==.5 and z0>.7 and power==3: assert np.mean(minimum<0)>.9
+    return vals
+
+if __name__=='__main__':
+    low=experiment('coupled',.3)
+    high=experiment('coupled',.8)
+    experiment('coupled',.3,'power')
+    experiment('coupled',.8,'random')
+    experiment('free',.8,kappa=0.)
+    experiment('quintic',.8,kappa=0.,power=5)
+    fine=experiment('coupled',.8,n=96,dt=1/32)
+    assert max(abs(fine-high))<.025
+```
