@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T03:42:32Z",
- "run_id": "47744061230",
- "sha": "a278e79ea90aa0e8b9c1e4bf10cfe3786c87f26a",
+ "time": "2026-12-07T04:05:35Z",
+ "run_id": "47746662102",
+ "sha": "6850262e8a721406492b07fa4e2305383561e328",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
-   "tail": "team structure: 8 lanes, 51 checks, 4 jobs, 0 violations",
-   "run_id": "47744061230",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 52 checks, 4 jobs, 0 violations",
+   "run_id": "47746662102",
    "carried": false
   },
   {
@@ -689,6 +689,20 @@
    "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 1052 checks in 4.5 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "47716285765",
    "carried": true
+  },
+  {
+   "id": "s4.pencil_jump_algebras",
+   "lane": "s4",
+   "problem": "P4.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-07_s4_pencil_jump_algebras",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 6.79,
+   "tail": "    tau = 2: mu(E9:4) = (10/3 + 10/3*sqrt5), mu(E9:5) = (2/3 + -4/3*sqrt5), mu(iota3) = (0 + -2*sqrt5), mu(O7:4) = (10 + 2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = sqrt5-3: mu(E9:4) = (20/3 + -20/3*sqrt5), mu(E9:5) = (-8/3 + 2/3*sqrt5), mu(iota3) = (-10 + 4*sqrt5), mu(O7:4) = None; E9 off-diag zero: False; O7 off-diag zero: False\n    tau = (7-sqrt5)/11: mu(E9:4) = None, mu(E9:5) = (4/11 + -10/11*sqrt5), mu(iota3) = (-10/11 + -8/11*sqrt5), mu(O7:4) = (60/11 + 4/11*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -(5+sqrt5)/2: mu(E9:4) = (-10 + -8*sqrt5), mu(E9:5) = None, mu(iota3) = (-2 + 2*sqrt5), mu(O7:4) = (-6 + -4*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -3/(2phi): mu(E9:4) = (-15/2 + -5/6*sqrt5), mu(E9:5) = (3/2 + -7/6*sqrt5), mu(iota3) = (5/2 + -3/2*sqrt5), mu(O7:4) = (5/2 + -3/2*sqrt5); E9 off-diag zero: False; O7 off-diag zero: False\n    tau = -phi: Lie of blocks E9 36, iota3 0, O7 14; Lie{N_tau} 50 (mod-p lower bounds)\n    tau = -1/phi: Lie of blocks E9 6, iota3 3, O7 14; Lie{N_tau} 20 (mod-p lower bounds)\n    tau = 1/phi: Lie of blocks E9 36, iota3 3, O7 3; Lie{N_tau} 42 (mod-p lower bounds)\n    tau = 0: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = inf: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = phi: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = 1: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -1: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = 2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = sqrt5-3: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = (7-sqrt5)/11: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -(5+sqrt5)/2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\n    tau = -3/(2phi): Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)\nPASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 6.7 s\n  exact: generic members (controls incl. 0, oo, phi, +-1, 2 and four special tau): Lie{N_tau} = so(9) + f1 + g2 (53);\n         only su(2) ideal f1, so (GI) selects f1 there;\n  exact: tau = -phi: Lie = so(9) + g2 (50), no su(2) ideal: (GI) selects nothing;\n  exact: tau = -1/phi: Lie = su(2)_A (spin 1/2 on E9:4) + d (spin 1 on iota3 + spin 2 on E9:5, one mu) + g2 (20);\n         f1 is not in it; two su(2) ideals, neither f1;\n  exact: tau = 1/phi: Lie = so(9) + f1 + su(2)_O (spin 1/2 on O7:4) (42); two su(2) ideals, f1 and su(2)_O.",
+   "run_id": "47746662102",
+   "carried": false
   },
   {
    "id": "s4.pencil_stabiliser",

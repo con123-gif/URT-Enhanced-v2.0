@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-07T03:42:32Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T04:05:35Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,7 +22,7 @@ Paused: **False**
 | s1 | idle | P1.4g (Hopf route): the finite set PC₄ ∧ C ∧ C11-Q60 and the premise that picks the per-sheet five. | 2026-12-07 03:30 UTC — s1 — P1.4f — CLASSIFICATION + OBSTRUCTION — of the 20 PC pullbacks exactly the per-sheet five keep every Hopf fibre o |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-07 03:36 UTC — s2 — P2.3 — CLASSIFICATION — the A5 orbital algebra on the 15 axis pairs names the soft 5-lines: on the bridge orbit  |
 | s3 | idle | **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic | 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficie |
-| s4 | idle | P4 (c) on the face space, after the pencil. Still two named su(2) principles, neither derived: | Superseded RESUME (2026-12-06 18:10), kept for reference |
+| s4 | idle | P4 (c) on the face space. Of the two named su(2) principles, (GI) is now shown to depend on the | Superseded RESUME (2026-12-06 23:16), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue- |
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-07_s4_pencil_jump_algebras` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-07_s2_gate_a_soft_lines_hecke` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-07_s1_hopf_fibre_star_c3` | s1 | P1.4f | classification | pending | ✅ pass |
 | `2026-12-06_s4_vc_full_family_stabiliser` | s4 | P4.3 | obstruction | pending | ✅ pass |
