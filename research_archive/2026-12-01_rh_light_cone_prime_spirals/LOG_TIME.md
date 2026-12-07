@@ -4066,3 +4066,175 @@ if __name__=='__main__':
     fine=experiment('coupled',.8,n=96,dt=1/32)
     assert max(abs(fine-high))<.025
 ```
+
+
+## L37 — 2026-12-07: fixed physical gap detuning destroys log-time phase trapping; quantitative proper-time crossover and action freeze
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the scoped finite-grid analytic results and executed experiment. P1/G1 OPEN; no user notification. Continuity: L36 commit b879e14461c5bf580e3605780e81bd60946faa08, LOG_TIME blob c7741e766d84a88e71c28a4865cfe3e00f6861f6. Manager M143 BOARD blob 400043ea264efc11fe8670a5c1008d25c254986d accepts L36 scoped barrier/ledger, explicitly assigns this lane physical unequal-gap detuning. Read root AGENTS a45bff80, relevant prior state 91e1c96f, queue 4fccb595, protocol ca67d897, continuity 61459cfd (unchanged from L36); searched board/log for near-resonance, unequal gaps, detuning, nonresonant and phase trapping. Recoil detunings in earlier lane concern triads, not this expanding two-polarization normal form. CI summary 8407fc36 at 18444c5, unrelated PASS, gates open; no verification of this test there. Earlier conversation context partial, Dec 7 modular-wave PDFs not opened here, no claims dependent on them. No literature priority claim.
+
+Physical model: retain the L36 real scalar polarizations on expanding Milne circle, g>κ>0 quartic local positive potential, but use independently measurable constant frequencies u=1+Δ/2 and v=1−Δ/2, 0<Δ<2. Units: τ=ω0 t_proper, frequencies in units ω0, η dimensionless rapidity; reference field unit fixed as in L36. Replace C,F restoring terms C,F by u²C,v²F. No imposed time-dependent frequencies or zeta input; only geometric expansion dilutes the interaction. On a fixed finite periodic lattice, replace mass terms in H by (u²C²+v²F²)/2. H' remains exactly −mean(P+2G)/τ because gaps constant. The q=(CF'−FC')/2 ledger gains the exact torque (u²−v²)CF/2; all other terms identical. E_C and E_F self-energy ledgers use their calibrated gap terms; work −κ CF² C'/τ unchanged. Positive energy and monotonic rescaled H do not preclude phase slips. Conservation of the covariant underlying stress-energy is distinct from rescaled H, which explicitly varies with τ.
+
+Near-resonant limit. Define exact instantaneous canonical quadratures X_j=√(2I_j/w_j)cos θ_j, P_j=−√(2I_j w_j)sin θ_j, w=(u,v). Let δ=θ_C−θ_F, N=I_C+I_F, z=(I_C−I_F)/N. Fix ε=Δτ0 and T=log(τ/τ0). In common unit carrier rotating coordinates, linear term Δ(I_C−I_F)/2. The leading log-time Hamiltonian for bounded T is
+ K_T = ε exp(T)(I_C−I_F)/2 + 3g(I_C²/u²+I_F²/v²)/8
+       + κ I_C I_F(1+cos(2δ)/2)/(2uv).
+ Here K_T denotes a time-dependent Hamiltonian, not its derivative. N conserved in averaged dynamics. The exact reduced averaged equations with retained measured gap factors are
+ z_T=κN(1−z²)sin(2δ)/(4uv),
+ δ_T=ε exp(T)+3g/4(I_C/u²−I_F/v²)−b(δ)(I_C−I_F),
+ b(δ)=κ(1+cos(2δ)/2)/(2uv).
+ In the simultaneous τ0→∞, Δ=ε/τ0 limit, u,v→1; keeping the small known corrections does not invalidate error order. Proof: common-rotation Hamiltonian has the slow linear detuning and τ^-1 times quartic polynomial containing finite harmonics of the common fast carrier, exactly the average above. Integrate nonzero harmonics by parts; rotating amplitudes bounded by positivity and derivatives O(τ0^-1)+O(τ^-1) on the fixed log window. Spatial/geometry terms O_grid(τ^-2). Gronwall in T gives O_grid,ε,T(τ0^-1) comparison in Cartesian amplitudes, away from zero actions also in angles. This is not uniform in grid cutoff or arbitrary long T.
+
+Falsifiable unlocking bound (averaged system): define b_-=κ/(4uv), b_+=3κ/(4uv),
+ B=N max_{w=u,v; b=b_-,b_+}|3g/(4w²)−b|.
+ Because I_C,I_F are nonnegative and sum to N, the nonlinear term in δ_T lies in [−B,B], by convex combination of its two endpoint values and affine dependence on b. Thus for τ>B/Δ the unwrapped relative phase increases strictly for every interior state, not just a frozen equilibrium. Beyond τ_a≥max(τ0,B/Δ), 
+ δ(T_b)−δ(T_a) ≥ Δ(τ_b−τ_a)−B log(τ_b/τ_a).
+ If this exceeds π, a relative phase half-cycle is traversed; if it exceeds 2π, a complete cycle is guaranteed regardless of starting phase. This is a sufficient bound, not an exact dynamic escape time or separatrix-crossing formula. For degenerate leading factors u=v=1, B=N(3g−κ)/4. At δ=π/2 the frozen center z_* = −4 Δτ/[N(3g−κ)] reaches the action boundary at that same instantaneous number, but actual time-dependent trajectories need not track it. Thus calibrated gap and action, not any universal half-line threshold, set the duration of possible entrainment. Unequal-frequency q differs from sinδ:
+ q=√(I_C I_F)[(r+r^-1)sinδ/2+(r−r^-1)sin(θ_C+θ_F)/2], r=√(u/v).
+ At δ=±π/2 the sign is unambiguous, provided nonzero actions. No equation assumes arithmetic mode frequencies.
+
+Additional rigorous obstruction at FIXED nonzero Δ for entire late proper-time ray on the fixed finite grid (not obtained by extending finite-window averaging). Use separate physical rotations at u,v and canonical Cartesian amplitudes. Potential quartic contains finite carriers at frequencies ±2u,±4u,±2v,±4v,±2(u+v),±2(u−v) and zero; all listed nonzero for positive unequal gaps. Spatial/geometry terms are integrable O_grid(τ^-2). H bounds amplitudes, their derivatives in separate rotating frame are O(τ^-1). In the action derivative the zero-frequency quartic Hamiltonian
+ K_off=3g(I_C²/u²+I_F²/v²)/8 + κ I_C I_F/(2uv)
+ contributes zero, since solely a function of actions. Every nonzero harmonic in I'_j is τ^-1 times a bounded polynomial in rotating amplitudes with derivative O(τ^-1); integration by parts from τ to R bounds the tail by C/(τ * min nonzero frequency), uniformly in R, and taking R→∞ yields I_j(τ)=I_j∞+O_{grid,u,v}(τ^-1) at each node. Constants need not be uniform as Δ→0. If both limiting actions on a particular node are positive, the separate phase derivative after subtracting the carrier is the mean ∂_{I_j}K_off/τ plus similarly integrable oscillatory pieces (use compact positive-action neighborhood for late times). Since replacing I_j(τ) by I_j∞ introduces O(τ^-2), integration gives
+ θ_C=uτ + [3g I_C∞/(4u²)+κ I_F∞/(2uv)] log τ + γ_C + O_{grid,u,v}(τ^-1),
+ θ_F=vτ + [3g I_F∞/(4v²)+κ I_C∞/(2uv)] log τ + γ_F + O_{grid,u,v}(τ^-1).
+ Phase lifts continuous eventually; error estimate for fixed positive limiting actions. Thus δ=Δτ+O(logτ) winds without bound and q changes sign infinitely often, by the explicit quadrature formula at δ=±π/2 mod 2π. For fixed unequal gaps and sufficiently late starting time with uniformly nonzero initial actions, action-tail estimate also ensures positive limits (constants depend on bounded amplitude/grid/gaps). No unconditional assertion when a limiting action vanishes; no uniform continuum theorem or conclusion about RH zero modes. Fixed-gap asymptotic and joint near-resonant limit differ: the latter permits long-lived transient locking, not permanent chirality. The mechanism generates material-dependent logarithmic *corrections* to actual linear proper-time phases, not a fundamental logarithmic spectrum.
+
+Executed numerical experiment on actual detuned finite-lattice carrier, split exact unequal-frequency harmonic rotation and nonlinear kicks, independently solved averaged equations by solve_ivp. Python NumPy SciPy local container, OPENBLAS_NUM_THREADS=1 python detuned_log_lock.py, exit 0, eight trajectories. τ0=128 or 256; ε=.75 except degenerate control, g=1 κ=.5, N=4(1+mod), 25% mod sinusoidal/inverse-square Fourier profile/seeded random phases; z0=−4*.75/[N(3−.5)], δ0=π/2, same action prep for controls. This selects initial leading frozen-center phase, not a fit. T_end=2.75; fixed Δ=.75/τ0 in each run. Coarse grid 32 dt=.125, simultaneous refined grid 64 dt=.0625. Measured first q<0 at each node (not identical to sinδ<0 for unequal gaps), median log-time, angle error vs averaged lifted angle, action difference error, exact rescaled H/q/receiver E_C mean ledgers integrated numerically. Controls free and quintic/no cross coupling at same detuning; degenerate quartic same prep. Initial H not exactly identical (range 3.9965–4.0164 at τ0=128). For free, leading analytic first quarter beat T=log(1+π/(2ε))≈1.1309. For detuned quartic, all nodes crossed later. All programmed assertions passed including sufficient averaged monotonicity and integrated phase advance >π beyond bound at T_end. Rows (case, τ0, crossing fraction, median T of first native q<0, median sampled average prediction, min/max phase over nodes and steps, maximum mean absolute angle error, max mean action-difference error relative N, max H/Q/E_C ledger residuals in respective normalization, cumulative receiver work/H0):
+detuned cos 128: 1,1.59329265,1.61099919,[1.55337702,10.37741754],.06065987,.02173388,4.50126e-5/7.66681e-5/3.36225e-5,−.13065452.
+refined cos 128: 1,1.59329265,1.61021886,[1.55330662,10.37756283],.06087028,.02313434,1.13736e-5/1.91530e-5/8.38658e-6,−.13066541.
+scaled cos 256: 1,1.59705690,1.60630802,[1.56161566,10.37147163],.03026944,.01144419,2.31509e-5/3.81829e-5/1.66925e-5,−.13046231.
+degenerate cos 128: 0,no crossing,no crossing,[.89847997,1.97989750],.02744810,.02144989,4.53174e-5/1.35003e-12/3.35883e-5,+.21532011.
+power 128: 1,1.58432040,1.60159473,[1.55337851,10.21565505],.06231204,.02175196,4.50981e-5/7.93276e-5/3.26608e-5,−.12707215.
+random 128: 1,1.60797195,1.62647938,[1.55409031,10.37719315],.06140444,.02174085,4.50389e-5/7.82284e-5/3.33518e-5,−.12982163.
+linear 128: 1,1.13096099,1.13190602,[1.57079633,12.55290841],.00021333,.00001368,2.24531e-8/3.06488e-5/2.93443e-8,0.
+quintic 128: 1,1.14255441,1.14442182,[1.57079633,12.51884287],.00050912,.00039555,2.33348e-6/3.11118e-5/8.00962e-7,0.
+Coarse cosine sufficient monotonicity threshold T range .92332648–1.43415210; doubled τ0 .91980748–1.43063310; first crossing later, not a calibrated exact equality with threshold. Halving Δ and doubling τ0 at fixed ε preserved first-crossing median within .003765 in T, approximately halving angle error, as finite-window singular scaling predicts. Native finite-time trajectory agreement with the average not independent proof of infinite-time theorem. Work sign reversal between detuned and degenerate even though same sign of initial q demonstrates distinct physical observables. A sign of q is not the direction of positive-energy transport. Native q ledger residual from quadrature of detuning torque, not exact discrete integrator preservation. One random seed, chosen parameters, no exact energy match, combined refinement, no lab or independent CI replay.
+
+Bench discriminator: calibrate distinct polarization mass gaps, quartic cross and self coefficients, initial action and phase independently. Use a known expanding guide, measure the q crossing events, actual lifted phase and work across the cross interaction; test whether the transient crossover follows the predicted gap*proper-time versus N scaling. At fixed nonzero gap difference and positive limiting actions, persistent finite relative phase over unbounded proper time is incompatible with the finite-mode model, even without irreversible loss. Compare gap-degenerate, uncoupled, quintic and phase-profile controls. Real material calibration, changing inertial measures, detuning from extra modes, finite boundaries/detector bandwidth and continuum stability limit identification. No new fundamental physical law or broad falsification claimed.
+
+RESUME HERE: report to RH Light Cone Manager through LOG_TIME: exact fixed-gap action freeze and phase-winding obstruction, and distinct finite-window near-resonant crossover verified numerically. Next distinct physical step: investigate a continuum of locally calibrated gap differences with spatial propagation, including gaps approaching zero, where the fixed-grid action-freeze estimates are singular. Derive receiver coherence or work and compare against a generic smooth detuning distribution and randomized profile. Do not just sweep constant Δ; need a new dynamical mechanism or measured coherence observable. Previous notes and protected paths unchanged.
+
+### Exact executed script
+
+```python
+import numpy as np
+from scipy.integrate import solve_ivp
+
+# Continuation of L36: unequal *constant physical gaps*, no external chirp.
+def run(label, tau0=128., eps=.75, profile='cos', k=.5, g=1.,
+        power=3, n=32, dt=1/8):
+    h=2*np.pi/n
+    eta=h*np.arange(n)
+    rng=np.random.default_rng(371207)
+    if profile=='cos':
+        mod=np.cos(eta)
+    else:
+        mod=sum(np.cos(j*eta+(rng.uniform(0,2*np.pi) if profile=='random' else 0))/j**2 for j in range(1,5))
+    mod=.25*mod/max(abs(mod))
+    N=4*(1+mod)
+    # Identical leading initial action/phase for paired controls.
+    z0=-4*.75/(N*(3-.5))
+    Delta=eps/tau0
+    w=np.array([1+Delta/2,1-Delta/2])[:,None]
+    x=np.vstack([np.sqrt(N*(1+z0)/w[0]),np.zeros(n)])
+    p=np.vstack([np.zeros(n),np.sqrt(N*(1-z0)*w[1])])
+    a=(power-1)/2
+    steps=round(tau0*np.expm1(2.75)/dt)
+    c,s=np.cos(w*dt),np.sin(w*dt)
+    def acc(x,t):
+        force=g*x**power
+        if power==3:force+=k*x*x[::-1]**2
+        lap=(np.roll(x,1,axis=1)+np.roll(x,-1,axis=1)-2*x)/h**2
+        return -force/t**a+(lap-x/4)/t**2
+    def obs(x,p,t):
+        I=(p*p/w+w*x*x)/2
+        phase=x-1j*p/w
+        delta=np.angle(phase[0]*phase[1].conj())
+        q=(x[0]*p[1]-x[1]*p[0])/2
+        grad=((np.roll(x,-1,axis=1)-x)/h)**2
+        P=g*np.sum(x**(power+1),axis=0)/((power+1)*t**a)
+        cross=k*x[0]**2*x[1]**2/(2*t) if power==3 else 0.
+        G=np.sum(grad+x*x/4,axis=0)/(2*t*t)
+        H=np.mean(np.sum((p*p+w*w*x*x)/2,axis=0)+P+cross+G)
+        loss=np.mean((a*P+cross+2*G)/t)
+        torque=(w[0,0]**2-w[1,0]**2)*x[0]*x[1]/2
+        torque+=g*(x[1]*x[0]**power-x[0]*x[1]**power)/(2*t**a)
+        if power==3:torque+=k*x[0]*x[1]*(x[1]**2-x[0]**2)/(2*t)
+        W=-k*np.mean(x[0]*x[1]**2*p[0])/t if power==3 else 0.
+        E1=np.mean((p[0]**2+w[0,0]**2*x[0]**2)/2+g*x[0]**(power+1)/((power+1)*t**a)+(grad[0]+x[0]**2/4)/(2*t*t))
+        L1=np.mean(a*g*x[0]**(power+1)/((power+1)*t**(a+1))+(grad[0]+x[0]**2/4)/t**3)
+        return I,delta,q,H,loss,np.mean(torque),W,E1,L1
+    # Average at common carrier; retained physical gap factors.
+    u,v=w[:,0]
+    def rhs(T,y):
+        z,d=y.reshape(2,n); A=N*(1+z)/2;B=N*(1-z)/2
+        cross=k/(2*u*v)*(1+.5*np.cos(2*d)) if power==3 else 0.
+        if power==3:
+            return np.r_[k*N/(4*u*v)*(1-z*z)*np.sin(2*d),
+                         eps*np.exp(T)+3*g/4*(A/u**2-B/v**2)-cross*(A-B)]
+        # Quintic average self potential C^6 coefficient 5 I^3/(12 w^3 tau^2).
+        return np.r_[np.zeros(n),eps*np.exp(T)+5*g*(A*A/u**3-B*B/v**3)/(4*tau0*np.exp(T))]
+    times=np.unique(np.r_[np.arange(0,steps+1,8),steps])
+    T=np.log1p(times*dt/tau0)
+    sol=solve_ivp(rhs,(0,T[-1]),np.r_[z0,np.full(n,np.pi/2)],
+                  t_eval=T,rtol=2e-10,atol=2e-12)
+    assert sol.success
+    zref,dref=sol.y.reshape(2,n,-1)
+    I,d,q,H0,L,D,W,E1,L1=obs(x,p,tau0)
+    phase=d.copy(); prev=d.copy(); q0=q.copy(); Qled=q.mean(); Hled=H0; Eled=E1; Wi=0.
+    errH=errQ=errE=errD=errI=0.;first=np.full(n,np.nan); firstref=np.full(n,np.nan)
+    maxphase=phase.copy();minphase=phase.copy();j=0
+    # Bound on absolute nonlinear correction to relative phase speed.
+    b_min=k/(4*u*v); b_max=3*k/(4*u*v)
+    B=N*max(abs(3*g/(4*u*u)-b_min),abs(3*g/(4*u*u)-b_max),
+            abs(3*g/(4*v*v)-b_min),abs(3*g/(4*v*v)-b_max))
+    for i in range(1,steps+1):
+        t=tau0+(i-1)*dt
+        p+=dt/2*acc(x,t)
+        x,p=c*x+s*p/w,c*p-s*w*x
+        t+=dt;p+=dt/2*acc(x,t)
+        I,d,q,H,l,dtor,work,E1,l1=obs(x,p,t)
+        phase+=np.angle(np.exp(1j*(d-prev)));prev=d
+        maxphase=np.maximum(maxphase,phase);minphase=np.minimum(minphase,phase)
+        Tnow=np.log(t/tau0)
+        hit=np.isnan(first)&(q<0);first[hit]=Tnow
+        Hled-=dt*(L+l)/2; Qled+=dt*(D+dtor)/2
+        Wi+=dt*(W+work)/2; Eled+=dt*(W+work-L1-l1)/2
+        L,D,W,L1=l,dtor,work,l1
+        errH=max(errH,abs(H-Hled)/H0)
+        errQ=max(errQ,abs(q.mean()-Qled)/q0.mean())
+        errE=max(errE,abs(E1-Eled)/H0)
+        if i==times[j+1]:
+            j+=1
+            errD=max(errD,np.mean(abs(phase-dref[:,j])))
+            errI=max(errI,np.mean(abs((I[0]-I[1])/N-zref[:,j])))
+            hit=np.isnan(firstref)&(np.sin(dref[:,j])<0);firstref[hit]=T[j]
+    hit=np.isfinite(first)
+    med=np.nanmedian(first) if hit.any() else np.nan
+    tcrit=np.log(B/eps) if eps>0 and np.all(B>0) and power==3 else np.full(n,np.nan)
+    # Once Delta*tau>B, averaged d is necessarily strictly increasing.
+    if eps>0 and np.all(B>0) and power==3:
+        late=T>=max(tcrit)
+        assert all(np.diff(dref[:,late],axis=1).ravel()>0)
+        assert min(eps*np.exp(T[-1])-B-B*np.log(eps*np.exp(T[-1])/B))>np.pi
+    print(label,tau0,profile,n,dt,'H0',H0,'crossed',hit.mean(),
+          'median T',med,'prediction median',np.nanmedian(firstref) if np.isfinite(firstref).any() else np.nan,
+          'Tcrit range',np.min(tcrit),np.max(tcrit),
+          'phase range',min(minphase),max(maxphase),'phase error',errD,'action error',errI,
+          'H,Q,E ledgers',errH,errQ,errE,'work/H0',Wi/H0,flush=True)
+    assert errH<.002 and errQ<.003 and errE<.002
+    assert errD<.2 and errI<.08
+    if eps>0:assert hit.mean()==1.
+    else:assert not hit.any()
+    return np.array([med,errD,errI,errH,errQ,errE,Wi/H0])
+
+if __name__=='__main__':
+    coarse=run('detuned')
+    fine=run('refined',n=64,dt=1/16)
+    assert abs(coarse[0]-fine[0])<.03
+    run('scaled',tau0=256.)
+    run('degenerate',eps=0.)
+    run('power-profile',profile='power')
+    run('random-profile',profile='random')
+    run('linear',g=0.,k=0.)
+    run('quintic',power=5,k=0.)
+```
