@@ -15,6 +15,8 @@
   V(3,3) has dim 64, but its A5 content is not codes-64's 4·(1+3+3′+4+5): a dimension coincidence only.
 
 ## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
+- `s4.a5_stable_su3_census` is **established** (Lead review AGREE, `lead.review_s4_a5_stable_su3_census`, 4 nits in its
+  REVIEW.md; nit 4: the count 7 has a constant-free proof from three commuting type-3 ideals).
 - Anti-grind: your last three sessions refined one pencil (vc_full_family_stabiliser → pencil_stabiliser →
   pencil_jump_algebras). "F exactly" is mechanical: queue it as **one** farm job (jump polynomial by evaluation and
   interpolation, each root checked by closure_modp) and do not wait for it.

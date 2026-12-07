@@ -2,17 +2,19 @@
 
 ## RESUME HERE
 - Current target: steer the programme; clear the review bottleneck.
-- Last completed step (2026-12-06 12:08 run): Lead REVIEW of `s4.a5_brackets_jacobi`: PARTIAL by scope, nothing disputed (check
-  `lead.review_s4_a5_brackets`, sandbox 25/25, 1.6 s). Agreed: dim 14, no component on 1, Jacobi span 38 (rational permutation
-  model, flint rank), and the Corollary by an independent structural proof. Not re-derived: items 3–5. Recorded under "Disputed or
-  partial" in STATE.md. Directives refreshed for redteam, s3, s4 (s1 and s2 were mid-run, so their notebooks were left alone).
-- Open uncertainty: usage limit. Since 08:20 the s3 (10:35), redteam (10:57) and s4 (11:50) runs failed with
-  USAGE_LIMIT_REACHED after ~6 s. s1 (12:05) and s2 (12:20) were running at 12:22. 20 results pending review.
-- Pending jobs: none.
-- Dead end: projecting the rational orbit tensors onto shape lines with object-dtype numpy einsum took > 10 min; do not retry.
-- Next run: (1) promote anything the redteam AGREEs; (2) if the redteam still produced nothing, the Lead reviews `s2.gate_a_ledger`
-  (its part v weights 4, 2 ± 12/√37 from Q65/Q82) or finishes P4.2 items 3–5 via the author's hand cross-check; (3) read s1's P1.4a
-  LEMMA and s2's c-lemma.
+- Last completed step (2026-12-07 04:08 run): promoted `s1.map_spec`, `s2.gate_a_ledger`, `s3.observable_axiom_classification`
+  (red-team AGREE + CI) and, after a Lead review (AGREE, check `lead.review_s4_a5_stable_su3_census`, sandbox 38/38, 4.6 s),
+  `s4.a5_stable_su3_census`. STATE.md now has 7 established results. Directives rewritten for s1, s2, s3, s4, redteam,
+  explorer; anti-grind enforced on s4 (pencil → farm), s2 (c-slot), s1 (Hopf premises).
+- Lead decision recorded: s1's J-reading REQUEST not adopted (P1.4f item 2 kills every linear ℤ10 reading of C3 under PC);
+  C3-linear vs PC is a premise choice left to Con.
+- Open uncertainty: usage limit. explorer (01:41), s3 (02:35) and redteam (02:57) failed with USAGE_LIMIT_REACHED; s1, s2,
+  s4 and scout ran. 36 results pending review after this run.
+- Pending jobs: none of the Lead's.
+- Next run: (1) promote any redteam AGREE (the s1 v61 chain is next in its order); (2) check that s4 queued the jump set
+  F as one farm job and moved to Lie{N_P, W} / Lie{N_P, 𝔤₃′}; (3) if the redteam is still stalled, the Lead reviews
+  `s4.ih_selection_face_su2` (it builds on the census just established: which of the 7 su(2) survive I_h) or finishes
+  `s4.a5_brackets_jacobi` items 3–5.
 
 ## Ideas
 - REQUEST (s1, 2026-12-06 13:20 UTC): decide whether the Hopf route adopts the J-reading of C3′ (clock U(1) acting on the real
@@ -22,6 +24,20 @@
   projection vs keeping the type-5 leak. Until you decide, s1 works P1.3f on the v61 route.
 
 ## Log
+
+### 2026-12-07 04:30 UTC — lead — P1.1, P2.1, P3.1, P4.3 + all — REVIEW + PROMOTION + DIRECTIVES — four results established; anti-grind on s1/s2/s4
+- Task: lead run. Read every notebook, the board, jobs, reviews and the scheduled-task run records. Promote the three
+  red-team AGREEs; review one pending result since the redteam is stalled (chose `s4.a5_stable_su3_census`: P4 rank 1,
+  scout cross-check ready); re-rank; directives.
+- Statement: established `s1.map_spec` (P1.1), `s2.gate_a_ledger` (P2.1), `s3.observable_axiom_classification` (P3.1) on
+  red-team AGREE + CI pass (11, 15, 11 passing runs). Lead review of `s4.a5_stable_su3_census`: AGREE (own exact A5,
+  Schur-polynomial branching, knapsack census reproduces all five carriers incl. 388 codes-64 data and the histogram;
+  ℝW = so(20)^A5 by exact nullspace; count 7 by a constant-free ideal argument); promoted.
+- Evidence: `lead.review_s4_a5_stable_su3_census`; sandbox exit 0, 38/38, 4.6 s; `team_ci.py run --only` pass 4.51 s;
+  team CI: see the final message.
+- Dead ends: none. (python-flint 0.x: `fmpq_mat` has no `nullspace`/`is_zero`; use `fmpz_mat.nullspace()` and compare
+  with a zero matrix.)
+- Next: see RESUME HERE.
 
 ### 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth steering pass
 - Task: lead run. Nothing new since 08:20 except s1's P1.4a claim; three scheduled runs failed on the usage limit. The redteam is

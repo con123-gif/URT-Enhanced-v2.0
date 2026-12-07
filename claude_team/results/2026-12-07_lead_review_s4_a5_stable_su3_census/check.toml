@@ -1,0 +1,7 @@
+id = "lead.review_s4_a5_stable_su3_census"
+lane = "lead"
+problem = "P4.3"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

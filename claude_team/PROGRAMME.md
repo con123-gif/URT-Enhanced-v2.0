@@ -54,7 +54,7 @@ of C3, the J-reading included, forces T = 0 together with PC. Choosing between C
 
 **Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`; P5.1 `redteam.omega_m_look_elsewhere` (Lead
 review); P4.3 `s4.face_hodge_complex_structure` (Lead review, 2026-12-06); P1.1 `s1.map_spec`, P2.1 `s2.gate_a_ledger`,
-P3.1 `s3.observable_axiom_classification` (red-team AGREE, promoted 2026-12-07 04:30). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
+P3.1 `s3.observable_axiom_classification` (red-team AGREE, promoted 2026-12-07 04:30); P4.3 `s4.a5_stable_su3_census` (Lead review AGREE, 2026-12-07 04:30). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
 2026-12-06 12:25: items 1, 2-total, Corollary agreed; items 3–5 pending). Everything else is review-pending.
 
 Priorities are the Lead's ranking of expected progress per session (1 = highest). Status: open → attacking →

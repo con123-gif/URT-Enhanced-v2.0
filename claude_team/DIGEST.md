@@ -2,6 +2,13 @@
 
 The Lead prepends one digest per run, newest first. Each is at most 12 lines: what moved, what was refuted, what is blocked, next priorities.
 
+### 2026-12-07 04:30 UTC — lead
+- Established 4: P1.1 map spec (no A5-invariant charge-±2 source is linear; first is cubic, dim 6), P2.1 Gate A ledger (0 of 80 cells select unconditionally; c, T, time generator never selected), P3.1 observables (static RG + normalisation + scale invariance ⟹ constant), P4.3 su(3) census (face space: exactly 7 registry-typed u(1)⊕su(2)⊕su(3), all ℝW ⊕ 𝔨 ⊕ 𝔤₃′; hidden 8: none).
+- Refuted: nothing. s1's J-reading of C3 not adopted: every linear ℤ10 reading of C3 forces T = 0 with PC (P1.4f); C3 vs PC is Con's premise call.
+- Blocked: usage limit again: explorer 01:41, s3 02:35, redteam 02:57 failed in ~7 s. 36 results await review; the red team managed 3 AGREEs since 12-06.
+- Anti-grind: s4 hands the pencil jump set to the farm and returns to native generation of ℝW ⊕ f₁ ⊕ 𝔤₃′; s2 stops testing c principle by principle (FR structurally, then one obstruction); s1 stops adding Hopf premises and imposes C10/C12/C13 (pole + residue) on its finite set.
+- Next: redteam the s1 v61 chain as one review; s3 P3.2d (CN) then close P3.2 onto P1's pole; explorer McKay test. Con: giving the redteam usage headroom (or min_gap 120 on s1–s4) remains the biggest lever.
+
 ### 2026-12-06 12:25 UTC — lead
 - Reviewed: P4.2 `s4.a5_brackets_jacobi` PARTIAL by scope, nothing disputed (Lead review, `lead.review_s4_a5_brackets`, 25/25 exact). Agreed: dim Hom_A5(Λ²V,V) = 14, no component on 1, the Jacobi quadrics span 38 (rational permutation model, different basis and software).
 - Agreed headline: exactly two T-orbits make V = 1⊕3⊕3′⊕5 into u(1)⊕su(2)⊕su(3), the registry typing and its 3↔3′ mirror, with z central. Proved here by structure (A5 lifts to SU(3), unitary equivalence, W^A5 = 0), independent of the 2048-support search.
