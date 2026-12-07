@@ -1261,3 +1261,14 @@ Receiver-only excitation of a uniform semi-infinite reciprocal hopping array wit
 Author-only 14 finite-chain spectral trajectories (384/768), continuum quadrature and Bessel checks, max homogeneous amplitude discrepancy 2.2762442383313015e-13, size refinement 8.083971199962166e-15, mass discrepancy 1.3322676295501878e-15. Last dyadic RMS exponents uniform 1.51785754, critical .48927412, supercritical -.00733898. Sampled signed power balance relative discrepancy .00302, not asserted or timestep-refined. No full-state drift check or independent dynamical solver, one seed, selected material profiles and observation windows, no independent CI/lab validation. No arithmetic or RH law.
 
 I107 pending. [I136](INTEGRATION_I136_AUTONOMOUS_BOUNDARY.md), checkpoint 97b615b703537977e0806839415d19c7101a37ee, examines autonomous reciprocal material-link feedback and a force-null invariant sector despite transport; pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I136 manager audit integration — autonomous reciprocal boundary-link feedback (2026-12-07)
+
+Source: [BOARD M138](BOARD.md), blob 8509b52a226cefe70136fcaf07ac3aa089110d65, ACCEPT scoped analytic result only, no independent numerical replay. [I136](INTEGRATION_I136_AUTONOMOUS_BOUNDARY.md), blob d50c87d33e76f687bc3919e6500562b9706105ca, checkpoint 97b615b703537977e0806839415d19c7101a37ee. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+For real reciprocal bipartite hopping dependent on autonomous mechanical coordinates, no residual onsite detuning and initial even-real/odd-imaginary rotating-frame field, the real subspace is invariant under -iC(x). Thus Re bond coherences vanish identically even when imaginary coherences carry nonzero signed action. Link-mediated generalized forces vanish, so resting arbitrary g0 cannot self-tune to sqrt(2)J through this mechanism. Moving coordinates follow free mechanics. With receiver detuning delta and initial e0 at mechanical rest, Re(conj(a0)a1)=delta g0 tau²/2+O(tau³), x=-kappa delta g0 tau^4/12+O(tau^6); leading sign reversal not full mirror symmetry. Prepared in-phase field gives immediate force -kappa. Exact scoped preparation obstruction, not all symmetry-breaking feedback, not an arithmetic law. Units E0²/S for power, H bounded below in stated model.
+
+Author-only 16 DOP853 runs, finite sizes 80/160 and eight profiles, max H drift 9.734435479913373e-13, norm drift 1.9473311851925246e-13, work ledger 1.9712913542219157e-6. Initial unjustified full mirror assertion failed, corrected to derived Taylor test, final assertions passed. Selected parameters, one seed, finite windows, no timestep refinement, unmatched energy in phase/detuning controls, no independent CI/lab.
+
+I107 pending. [I137](INTEGRATION_I137_CRITICAL_PINNING.md) tests symmetry-broken autonomous pinning using the shifted band edge, compact-observable Cesaro force and matched-energy experiments. Pending manager audit, NOT promoted. P1/G1 OPEN.
