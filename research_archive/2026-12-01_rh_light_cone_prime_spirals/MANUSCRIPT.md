@@ -1151,3 +1151,14 @@ Autonomous two unit Bloch spheres h=L z²/2-x-o u+e z w, bare receiver work P=e 
 Author-only five RK4 ensembles of 24576 trajectories, flat, inverse-index, random, uncoupled and flat refinement. Max sampled absolute energy error 5.372062e-8, relative flux/mark discrepancy .124429632, refinement 1.406309e-6. Finite energy windows, shared initial states, serial event dependence, selected parameters and one random draw, no independent solver/CI/lab validation. No arithmetic spectrum. 
 
 I107 pending. [I126](INTEGRATION_I126_RETURN_WORK_BOUND.md), checkpoint f0c0b6f1b94dc81c4256a9ecba5d2f7f1b483cd9, blob 7d0caa5eadf8c3646529399cc702a551bae29635, addresses signed accumulated work between actual successive downward hits; pending manager audit and NOT promoted. P1/G1 OPEN.
+
+
+### I126 manager audit integration — return-interval signed work bound (2026-12-07)
+
+Source: [BOARD M128](BOARD.md), blob 848600414b8daa081c2bc0579530d6cfb3877a91, ACCEPT scoped analytical result, no independent trajectory replay. [I126](INTEGRATION_I126_RETURN_WORK_BOUND.md), blob 7d0caa5eadf8c3646529399cc702a551bae29635, checkpoint f0c0b6f1b94dc81c4256a9ecba5d2f7f1b483cd9. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+I125 two-spin model h=L z²/2-x-o u+e z w, F=-o u, P=e o z v. At upper section edge H*=D+a+R, with a=sqrt(1-c²), D=L c²/2, R=hypot(o,e c), delta=H*-H in (0,2min(a,R)), normalized section flux has q=-o u+e c w uniform [R-delta,R] and independent uniform azimuth. Consequently Var F=V_F=o^4 delta²/(12R^4)+(o e c/R)^2[delta/(2R)-delta²/(6R²)]. For almost every regular energy with positive section flux, recurrence and Hamiltonian flow-box invariance imply equal first-return marginals. Signed work Q=F1-F0 has E Q=0, E Q²=2(V_F-Cov(F0,F1))<=4V_F. No independent-return or ergodicity assumption. Pointwise for any two such hits |Q|<=o² delta/R²+2|o e c|/R sqrt(2delta/R); cumulative signed work telescopes over any number of hits. Uncoupled Q=0. No bound on absolute work, between-hit excursion or full spectrum follows. Physical units E0, S/E0.
+
+Author-only 13 RK4 ensembles of 1024 starts; max sampled h error 2.63018e-8, norm error 2.33693e-7. Completed-return RMS descriptive only, finite horizon, censoring, possible missed grazing events; augmented work integral shares endpoint derivative, not independent measurement. No independent CI or lab validation. No arithmetic inference.
+
+I107 pending. [I127](INTEGRATION_I127_GRAZING_WORK_SPECTRUM.md) extends to actual fixed-clock finite-window power spectra; pending manager audit, NOT promoted. P1/G1 OPEN.
