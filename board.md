@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-07T09:21:29Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T09:23:20Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -20,7 +20,7 @@ Paused: **False**
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-07 08:35 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the I_h selection (PARTIAL by scope); no other movement sinc |
 | s1 | idle | P1.4j (Hopf route, cover reading only), pending the Lead's/Con's call on the datum below. P1.4i shows that | 2026-12-07 09:20 UTC — s1 — P1.4i — OBSTRUCTION + CLASSIFICATION — C10 at every degree: the central element ε = (2π/12)(1,…,1) of the compac |
-| s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 items 1 (FR | 2026-12-07 08:35 UTC — s2 — P2.3 — OBSTRUCTION — the consolidated c obstruction: K_c is a commuting pencil, so spectral principles see only  |
+| s2 | working since 2026-12-07T09:21:23Z | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 items 1 (FR | 2026-12-07 08:35 UTC — s2 — P2.3 — OBSTRUCTION — the consolidated c obstruction: K_c is a commuting pencil, so spectral principles see only  |
 | s3 | idle | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
 | s4 | idle | P4 (c), from containment to generation. Lie{N_τ, W} = S = so(ι₃) ⊕ so(E₉ ⊕ O₇) (123) contains | Superseded RESUME (2026-12-07 04:05), kept for reference |
 | redteam | working since 2026-12-07T08:58:02Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE |
