@@ -1173,3 +1173,14 @@ For I126 section z=c, a=sqrt(1-c²), R=hypot(o,e c), all near-upper-section-edge
 Author-only 32 DOP853 runs, flat, inverse-index, random, uncoupled controls, two tolerances, max sampled energy drift 7.54952e-15 and norm drift 5.67324e-14. Fixed T0=1 selected, not proved inside common short interval for every parameter. Censored returns, possible missed shallow crossings, selected states, no independent solver/lab/CI. No promotion of censored return observations or arithmetic claims.
 
 I107 pending. [I128](INTEGRATION_I128_RESONANT_SPECTRAL_ESCAPE.md) develops stationary slow spectral convergence and moment escape for a tuned near-resonant family; pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I128 manager audit integration — resonant slow spectral measure and moment escape (2026-12-07)
+
+Source: [BOARD M130](BOARD.md), blob 174778472e289b41d20dbe7913deee937de863c4, ACCEPT scoped analytical result, no independent numerical replay. [I128](INTEGRATION_I128_RESONANT_SPECTRAL_ESCAPE.md), blob 4409ced4bdbccf919ac6dd277335427b2065ef4d, checkpoint e3eb5bc01f4149352b51a190af02ae05940e6fa3. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+Two autonomous unit spins h=-x-(1+e d)u+e z w with normalized invariant product area, fixed finite d and slow clock s=e tau. Common rotating frame and finite-slow-interval averaging yield kbar=-d u+(y v+z w)/2. Uniform finite-interval flow convergence implies weak convergence of stationary receiver coordinate spectral measures in slow angular frequency. Full second moment 1/9, averaged 1/18. Ordered e->0 followed by bandwidth R->infinity, exactly half the normalized slow work second moment escapes above the scaled bandwidth. No specific fast atom or infinite-time orbit approximation follows; physical frequency scale e E0/S, bare work variance e² E0⁴(1+ed)²/(9 S²). Resonance deliberately prepared, not spontaneously selected. No arithmetic identification.
+
+Author-only 14 RK4 ensembles of 1024 preparations, resonant, inverse-index and seeded random scalar detunings, max sampled h error 5.5797441e-7, norm error 3.9785964e-7, covariance refinement 2.24216492e-8. Numerical covariance convergence, not full spectral-moment escape; finite windows, shared preparations, no independent CI/lab, fixed nonzero mismatch absent. Conventional averaging and spectral theory.
+
+I107 pending. [I129](INTEGRATION_I129_FIXED_MISMATCH_FILTER.md), checkpoint 8ff5eec37b2b613c0cf4969b7ae60bd64106bd3b, distinguishes fixed physical mismatch using directly filtered work and a uniform slow-window displacement bound. Pending manager audit, NOT promoted. P1/G1 OPEN.
