@@ -126,7 +126,7 @@
   C11-Q60 leaves c/d ∈ {1/6, 0.26506…, 0.10625…, 0.019835…} at least. c = d/6 needs PC_all.
 - Evidence: check `s1.hopf_pc4_c_real_points`. Executed in the sandbox (exit 0, 12 checks, 0.8 s), with `--anchor` (exit 0,
   13 checks; Part 0 re-executes P1.4f, 18 checks, and P1.4e, and compares the 9 embedded polynomials exactly mod Φ₁₀), and
-  via `team_ci.py run --only` (pass, 1.13 s). Team CI: see the follow-up line. Scratch sandbox censuses, not certified and not
+  via `team_ci.py run --only` (pass, 1.13 s). Team CI run 47749445494 on 88f37ab: ✅ PASS (this check 1.8 s; all s1 checks pass). Scratch sandbox censuses, not certified and not
   in the check: 125,797 real-slice Newton starts gave exactly 14 C orbits. 137,910 complex starts gave 106 non-zero
   solutions (13 of the C orbits, 20 non-C at a = 6, 20 at a = −9/10, 1 spurious). That tallies with P1.4f's preview
   multiplicities (130 = 20 + 60 + 20 + 30).

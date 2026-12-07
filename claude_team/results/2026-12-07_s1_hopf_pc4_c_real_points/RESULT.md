@@ -6,7 +6,7 @@
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
 - Executed: sandbox 2026-12-07 04:25 UTC (exit 0, 12 checks, 0.8 s); with `--anchor` (re-executes P1.4f and P1.4e in
-  full) exit 0, 13 checks, 93.9 s; `team_ci.py run --only` pass (1.13 s); team CI: pending at the time of writing
+  full) exit 0, 13 checks, 93.9 s; `team_ci.py run --only` pass (1.13 s); team CI run 47749445494 on 88f37ab: ✅ PASS (1.8 s)
 - Check: `s1.hopf_pc4_c_real_points`
 
 ## Setting (from P1.4e and P1.4f, unchanged)
