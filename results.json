@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-07T04:19:22Z",
- "run_id": "47748308577",
- "sha": "c6e6700e31872bd350f9c2e94796b98255628d7a",
+ "time": "2026-12-07T04:28:36Z",
+ "run_id": "47749445494",
+ "sha": "88f37ab7b25b4f3f4b950eb225b3d8f1d9cb17e7",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.05,
-   "tail": "team structure: 8 lanes, 53 checks, 4 jobs, 0 violations",
-   "run_id": "47748308577",
+   "tail": "team structure: 8 lanes, 54 checks, 4 jobs, 0 violations",
+   "run_id": "47749445494",
    "carried": false
   },
   {
@@ -58,7 +58,7 @@
    "wall": 7.45,
    "tail": "  codes64   sigma=3 : 194 data \n  codes64   sigma=3': 194 data \nok   vertex12: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3' / 1+3, orbit dim 0\nok   face20: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3'+2*4 / 1+3+2*4, orbit dim 0\nok   End4: sigma=1 none; exactly one datum per sigma, adjoint on sigma+5, rest 1+3'+4 / 1+3+4, orbit dim 0\nok   hidden 8: no A5-stable su(3) for any sigma\nok   codes 64: sigma=1 none; 194 + 194 = 388 data\n  codes64 orbit-dimension histogram: {2: 2, 4: 2, 6: 4, 8: 6, 9: 10, 10: 4, 11: 4, 12: 4, 13: 8, 14: 26, 15: 14, 16: 10, 17: 8, 18: 12, 19: 44, 20: 36, 21: 56, 22: 30, 23: 22, 24: 22, 25: 38, 26: 22, 27: 2, 28: 2}\nok   codes 64: orbit-dimension histogram equals the author's printed one\nok   codes 64: su(3) irreps used are exactly V(1,0),V(1,1),V(2,0),V(2,1),V(2,2),V(3,0),V(3,1),V(4,0),V(5,0)\nok   codes 64: 'adjoint once + trivial' has d = 6\nok   vertex 12: second moment isotropic; t independent of S; t = (5 - sqrt5)/8\nok   face 20 (centroids c_f = sum of the 3 vertices): t = 35/24 - 5 sqrt5/8\nok   dim so(12)^A5 = 0, so(20)^A5 = 1, so(64)^A5 = 30 (character count)\nok   so(20)^A5 has dim 1 by exact nullspace (python-flint)\nok   nullspace basis has exactly one vector\nok   the invariant line kills im C (vertex part), so it lives on the hidden 8\nok   W^2 = lambda * Ph with lambda < 0: the invariant line is a complex structure on the hidden 8 (up to scale)\nok   squares: 2->1, 3->3, 5A->5B, 5B->5A\nok   so(1+3) = Lambda^2(1+3) = 2*3\nok   z = so(1+3) + u(4) = 1+3*3+3'+4+5, dim 22, Hom_A5(3, z) = 3\nok   nonzero A5-equivariant Lie homomorphisms (R^3,x) -> z: 2^3 - 1 = 7\n\n38/38 checks passed\nREVIEW CERTIFICATE PASSED: Theorem 2 (all five carriers, each A5 content rebuilt here), the Theorem 1(d) orbit dimensions, Theorem 4's u(1) = the unique A5-invariant line (a complex structure on the hidden 8), and Theorem 5's dim z = 22 and count 7, re-derived independently.",
    "run_id": "47748308577",
-   "carried": false
+   "carried": true
   },
   {
    "id": "lead.review_s4_face_hodge",
@@ -227,6 +227,20 @@
    "tail": "  ok    the 20 pullback lifts R_gF'P_h are pairwise distinct\n  ok    all 20 pullbacks R_gF'P_h satisfy PC on ALL four charged channels k = +-2, +-4 (12 equations, exact substitution over Q(zeta_10))\n  ok    exactly 5 of the 20 have mu = 0: they are P1.4d's per-sheet solutions lambda_n = zeta^{na} (g in <z><w>); the other 15 have mu != 0 on every sheet pair they occupy (non-per-sheet lifts)\n  ok    under the fibre Z5 the 20 pullbacks form exactly 4 free orbits of 5\n  ok    charge conjugation C (lambda_-n = conj lambda_n, mu_-n = conj mu_n) holds on all 20 (R_gF' is real)\n        representative (face 0): lambda_2 = 1 + 1/2 z^2 + -1/2 z^3, mu_2 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3; lambda_4 = 1/2 + -1/2 z^2 + 1/2 z^3, mu_4 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3\n        representative (face 2): lambda_2 = -1/2 + -3/2 z^2 + 3/2 z^3, mu_2 = -1/10 + 1/5 z^1 + -3/10 z^2 + -1/10 z^3; lambda_4 = 1 + 3/2 z^2 + -3/2 z^3, mu_4 = 1/5 + -2/5 z^1 + 1/10 z^2 + -3/10 z^3\n        representative (face 19): lambda_2 = -1/2 + 1/2 z^2 + -1/2 z^3, mu_2 = 1/10 + -1/5 z^1 + 3/10 z^2 + 1/10 z^3; lambda_4 = -1 + -1/2 z^2 + 1/2 z^3, mu_4 = -1/5 + 2/5 z^1 + -1/10 z^2 + 3/10 z^3\nF  Jacobian ranks over Q(zeta_10) (realification: Q-rank = 4 x K-rank); C11-Q60 on the 20 pullbacks\n        ranks (PC_all, PC_4) at the 4 orbit representatives [5, 0, 1, 2]: [(8, 6), (8, 6), (8, 6), (8, 6)]; at T = 0: (8, 4)\n  ok    PC_all (12 equations, 8 unknowns): Jacobian rank 8 at every one of the 20 pullbacks (fibre covariance carries the rank along each orbit) and at T = 0: all 21 are ISOLATED, simple (multiplicity-1) solutions\n  ok    PC_4 (6 equations, 8 unknowns): Jacobian rank 6 at all 20 pullbacks: through each passes a smooth 2-dimensional family of PC_4 solutions (and by Krull every component of the PC_4 zero set has dimension >= 2)\n  ok    <T y, T y'>_count(2I) = 6 <y, y'>_count(faces) for all 20 pullbacks (R_g permutes 2I): in metrics (c, d), C11-Q60 (sum_n T_n^dag T_n = P_h) holds iff c = d/6, on every PC_all solution found\nG  Groebner bases over K = Q(zeta_10) (sympy algebraic field, zeta = e^{i pi/5}), grevlex\n        PC_all: reduced Groebner basis of 36 elements (14.7 s); pure powers [2, 2, 2, 2, 2, 2, 2, 3]; standard monomials 21\n  ok    PC_all is zero-dimensional with dim_K K[l, m]/I = 21: exactly 21 complex solutions counted with multiplicity. The 21 certified points (T = 0 and the 20 pullbacks) are distinct and simple, so they are ALL the solutions: PC_all <=> T = 0 or T = R_gF'P_h for one of the 20 cosets g<w> (complete classification)\n\nCLASSIFICATION CERTIFIED (34 checks, 124.9 s), exact over Q(zeta_10) on the archived 2I/Q55 data:\n(1) Hom_A5(H8, C(2I)) has the basis {P_nF'P_h, P_nF'XP_h}, n = +-2, +-4 (dim 8): the general lift;\n(2) PC_k on it is 3 quadratic equations per channel; all coordinates exact (4 channels x 3 sheet pairs);\n(3) the 20 pullbacks R_gF'P_h along q -> fof(qg) (g in 2I/<w>) solve PC on all channels +-2, +-4; 5 are\n    P1.4d's per-sheet T_a, 15 are not (mu != 0); 4 free Z5-orbits; all satisfy C and give c = d/6 under C11-Q60;\n(4) PC_all: these 20 and T = 0 are isolated simple solutions (Jacobian rank 8), and they are ALL of them\n    (Groebner basis over Q(zeta_10): zero-dimensional, 21 standard monomials);\n(5) PC_4 (channels +-4 only, P1.4d's premise): smooth 2-dim families through all 20 (rank 6; Krull dim >= 2).",
    "run_id": "47716895696",
    "carried": true
+  },
+  {
+   "id": "s1.hopf_pc4_c_real_points",
+   "lane": "s1",
+   "problem": "P1.4g",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-07_s1_hopf_pc4_c_real_points",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 1.8,
+   "tail": "  ok    Krawczyk K(X) lies in the interior of X for all 14 boxes (radius 1e-40): each box holds exactly one real zero of G, i.e. exactly one C-real lift there satisfying PC_4 (all 6 quadrics, by Part A) and a = b, s = 0\n  ok    sanity on each certified box: all 6 PC_4 quadrics (incl. the conjugate channel -4), a - b and Im a enclose 0\nC  the 2I metric at the certified C points: a = d/c\n  ok    a > 0 at all 14 (so c = d/a is an admissible metric); a = 6 (to 1e-30) at the 8 boxes P1-P4, N1-N4; a != 6 certified at A1, A2, B1, B2, D1, D2\n        A1: d/c = a in [3.772674497466, 3.772674497466]; c/d = 0.265063948844\n        A2: d/c = a in [3.772674497466, 3.772674497466]; c/d = 0.265063948844\n        B1: d/c = a in [9.411559337921, 9.411559337921]; c/d = 0.106252318462\n        B2: d/c = a in [9.411559337921, 9.411559337921]; c/d = 0.106252318462\n        D1: d/c = a in [50.415766164613, 50.415766164613]; c/d = 0.019835065022\n        D2: d/c = a in [50.415766164613, 50.415766164613]; c/d = 0.019835065022\n  ok    three distinct values a != 6 occur, each on two orbits: a(A1) = a(A2) ~ 3.7727, a(B1) = a(B2) ~ 9.4116, a(D1) = a(D2) ~ 50.4158 (enclosures agree to 1e-30 within each pair)\nD  Z5-orbits: the 14 are distinct; at a = 6, 4 are the P1.4e pullbacks and 4 are not\n  ok    the 4 embedded pullback representatives satisfy PC_4, s = 0 and a = b = 6 exactly (P1.4e/P1.4f values)\n  ok    the 4 pullback representatives are C-real (lambda_{-n} = conj lambda_n, mu_{-n} = conj mu_n exactly)\n  ok    the 14 certified zeros lie in 14 distinct Z5-orbits (the charge-0 invariants |lambda_n|^2, |mu_n|^2, lambda_n mu_{-n}, lambda_2^2 lambda_{-4}, mu_2^2 lambda_{-4} separate every pair): with Part A, at least 70 distinct C-real zeros, all simple (Krawczyk)\n  ok    P1-P4 each contain a Z5-translate of exactly one exact pullback representative, and all 4 pullback orbits are hit: the 20 pullbacks are among the certified C points\n  ok    N1-N4 (a = 6) are separated from all 4 pullback orbits by the charge-0 invariants: 20 C-real PC_4 & C11-Q60 lifts with c = d/6 that are NOT pullbacks (so they violate PC on the +-2 channels, by P1.4e's completeness)\n\nOBSTRUCTION + LEMMA CERTIFIED (12 checks, 1.4 s), exact symmetries + arb Krawczyk:\n(1) PC_4 & C & C11-Q60 has C-real solutions with d/c = a for a in {6, ~3.7727, ~9.4116, ~50.4158} (enclosures above):\n    PC on the +-4 channels with charge conjugation and the Q60 frame does NOT fix the 2I metric c; c = d/6 needs\n    PC on +-2 as well (P1.4e: PC_all => pullbacks, all c = d/6);\n(2) 14 distinct Z5-orbits (>= 70 simple points); at a = 6, 4 orbits are the 20 pullbacks and 4 orbits (20 lifts)\n    are not; a ~ 3.7727, 9.4116, 50.4158 carry 2 orbits each;\n(3) not claimed: that these are ALL the C points (completeness is the farm job s1-pc4-c11-groebner's question).",
+   "run_id": "47749445494",
+   "carried": false
   },
   {
    "id": "s1.map_spec",
@@ -646,7 +660,7 @@
    "wall": 16.44,
    "tail": "A5-STABLE su(3) CENSUS (exact):\n  vertex12  = 1+3+3'+5               data: sigma=3: V(1,1)x[1] + 1x[1+3'] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3] (d=0)\n  face20    = 1+3+3'+2*4+5           data: sigma=3: V(1,1)x[1] + 1x[1+3'+2*4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+2*4] (d=0)\n  hidden8   = 2*4                    data: none\n  End4      = 1+3+3'+4+5             data: sigma=3: V(1,1)x[1] + 1x[1+3'+4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+4] (d=0)\n  codes64   = 4*1+4*3+4*3'+4*4+4*5: 388 data (194 with sigma=3, 194 with sigma=3'); su(3) irreps used: V(1,0)_R, V(1,1), V(2,0)_R, V(2,1)_R, V(2,2), V(3,0)_R, V(3,1)_R, V(4,0)_R, V(5,0)_R; orbit dims d: {2: 2, 4: 2, 6: 4, 8: 6, 9: 10, 10: 4, 11: 4, 12: 4, 13: 8, 14: 26, 15: 14, 16: 10, 17: 8, 18: 12, 19: 44, 20: 36, 21: 56, 22: 30, 23: 22, 24: 22, 25: 38, 26: 22, 27: 2, 28: 2}; sha256[:16] a7b4d0f731c69ceb\n  explicit g_3, g_3' on vertex12: t = lambda^2 = (5/8 + -1/8*sqrt5)\n  explicit g_3, g_3' on face20: t = lambda^2 = (35/24 + -5/8*sqrt5)\n  su(2) factor on face20: dim z(RW + g_3') = 22; kappa = (1400 + 600*sqrt5); mu = (2 + -2/3*sqrt5); A5-stable su(2) typed 3: 7\nTHEOREM (exact): vertex 12, face 20 and End(4) each carry exactly two A5-stable su(3) (the adjoint on sigma+5, sigma = 3, 3'), each unique; the hidden 8 carries none; so(face 20)^A5 = R W and the A5-stable u(1)+su(3) in so(face 20) are exactly R W + g_3 and R W + g_3'; with typing 1;3;3'+5 there are exactly 7 A5-stable u(1)+su(2)+su(3) in so(face 20), all containing R W + g_3'.\nPASS: 1025 checks in 15.7 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "47748308577",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.face_circulation_lie_algebras",

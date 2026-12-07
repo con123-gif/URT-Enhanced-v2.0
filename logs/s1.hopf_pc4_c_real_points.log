@@ -1,0 +1,44 @@
+A  exact symmetries of the complexified system over Q(zeta_10)
+  ok    sigma (lambda_n <-> lambda_{-n}, mu_n <-> mu_{-n}, z -> z^9 = conj z) maps PC4_i to PC4_{i+3} (i = 0, 1, 2) and fixes a, b, s: on the C slice PC4_{i+3} = conj PC4_i and a, b, s are real
+  ok    fibre Z5 (lambda_n, mu_n -> zeta^n lambda_n, zeta^n mu_n): PC4_0..2 pick up zeta^4, PC4_3..5 zeta^6, a, b, s invariant; it preserves C (conj(zeta^n x) = zeta^{-n} conj x), so the C zero set is Z5-stable, freely (charges 2, 4 have no Z5-fixed non-zero vector)
+  ok    s = -(4/5) r (lambda_{-2} mu_2 + lambda_2 mu_{-2} - lambda_{-4} mu_4 - lambda_4 mu_{-4}) with r = 1 + 2(z^2 - z^3), r^2 = 5 (r = sqrt 5): on C, s = 0 <=> Re(conj lambda_2 mu_2) = Re(conj lambda_4 mu_4)
+B  Krawczyk interval Newton (python-flint arb, 256 bits) on the real C system G(x) = 0
+        A1: Krawczyk K(X) in int(X): True; a = d/c in 3.77267449747 (+- 1.3e-38)
+        A2: Krawczyk K(X) in int(X): True; a = d/c in 3.77267449747 (+- 3.9e-38)
+        P1: Krawczyk K(X) in int(X): True; a = d/c in 6.00000000000 (+- 1.4e-38)
+        P2: Krawczyk K(X) in int(X): True; a = d/c in 6.00000000000 (+- 3.8e-38)
+        N1: Krawczyk K(X) in int(X): True; a = d/c in 6.00000000000 (+- 2.0e-38)
+        N2: Krawczyk K(X) in int(X): True; a = d/c in 6.00000000000 (+- 4.6e-38)
+        P3: Krawczyk K(X) in int(X): True; a = d/c in 6.00000000000 (+- 4.1e-38)
+        N3: Krawczyk K(X) in int(X): True; a = d/c in 6.00000000000 (+- 4.6e-38)
+        P4: Krawczyk K(X) in int(X): True; a = d/c in 6.00000000000 (+- 3.3e-38)
+        N4: Krawczyk K(X) in int(X): True; a = d/c in 6.00000000000 (+- 2.1e-38)
+        B1: Krawczyk K(X) in int(X): True; a = d/c in 9.41155933792 (+- 3.8e-38)
+        B2: Krawczyk K(X) in int(X): True; a = d/c in 9.41155933792 (+- 4.3e-38)
+        D1: Krawczyk K(X) in int(X): True; a = d/c in 50.4157661646 (+- 5.0e-38)
+        D2: Krawczyk K(X) in int(X): True; a = d/c in 50.4157661646 (+- 1.1e-37)
+  ok    Krawczyk K(X) lies in the interior of X for all 14 boxes (radius 1e-40): each box holds exactly one real zero of G, i.e. exactly one C-real lift there satisfying PC_4 (all 6 quadrics, by Part A) and a = b, s = 0
+  ok    sanity on each certified box: all 6 PC_4 quadrics (incl. the conjugate channel -4), a - b and Im a enclose 0
+C  the 2I metric at the certified C points: a = d/c
+  ok    a > 0 at all 14 (so c = d/a is an admissible metric); a = 6 (to 1e-30) at the 8 boxes P1-P4, N1-N4; a != 6 certified at A1, A2, B1, B2, D1, D2
+        A1: d/c = a in [3.772674497466, 3.772674497466]; c/d = 0.265063948844
+        A2: d/c = a in [3.772674497466, 3.772674497466]; c/d = 0.265063948844
+        B1: d/c = a in [9.411559337921, 9.411559337921]; c/d = 0.106252318462
+        B2: d/c = a in [9.411559337921, 9.411559337921]; c/d = 0.106252318462
+        D1: d/c = a in [50.415766164613, 50.415766164613]; c/d = 0.019835065022
+        D2: d/c = a in [50.415766164613, 50.415766164613]; c/d = 0.019835065022
+  ok    three distinct values a != 6 occur, each on two orbits: a(A1) = a(A2) ~ 3.7727, a(B1) = a(B2) ~ 9.4116, a(D1) = a(D2) ~ 50.4158 (enclosures agree to 1e-30 within each pair)
+D  Z5-orbits: the 14 are distinct; at a = 6, 4 are the P1.4e pullbacks and 4 are not
+  ok    the 4 embedded pullback representatives satisfy PC_4, s = 0 and a = b = 6 exactly (P1.4e/P1.4f values)
+  ok    the 4 pullback representatives are C-real (lambda_{-n} = conj lambda_n, mu_{-n} = conj mu_n exactly)
+  ok    the 14 certified zeros lie in 14 distinct Z5-orbits (the charge-0 invariants |lambda_n|^2, |mu_n|^2, lambda_n mu_{-n}, lambda_2^2 lambda_{-4}, mu_2^2 lambda_{-4} separate every pair): with Part A, at least 70 distinct C-real zeros, all simple (Krawczyk)
+  ok    P1-P4 each contain a Z5-translate of exactly one exact pullback representative, and all 4 pullback orbits are hit: the 20 pullbacks are among the certified C points
+  ok    N1-N4 (a = 6) are separated from all 4 pullback orbits by the charge-0 invariants: 20 C-real PC_4 & C11-Q60 lifts with c = d/6 that are NOT pullbacks (so they violate PC on the +-2 channels, by P1.4e's completeness)
+
+OBSTRUCTION + LEMMA CERTIFIED (12 checks, 1.4 s), exact symmetries + arb Krawczyk:
+(1) PC_4 & C & C11-Q60 has C-real solutions with d/c = a for a in {6, ~3.7727, ~9.4116, ~50.4158} (enclosures above):
+    PC on the +-4 channels with charge conjugation and the Q60 frame does NOT fix the 2I metric c; c = d/6 needs
+    PC on +-2 as well (P1.4e: PC_all => pullbacks, all c = d/6);
+(2) 14 distinct Z5-orbits (>= 70 simple points); at a = 6, 4 orbits are the 20 pullbacks and 4 orbits (20 lifts)
+    are not; a ~ 3.7727, 9.4116, 50.4158 carry 2 orbits each;
+(3) not claimed: that these are ALL the C points (completeness is the farm job s1-pc4-c11-groebner's question).
