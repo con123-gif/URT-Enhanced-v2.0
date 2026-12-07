@@ -13,33 +13,33 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: P1.4i (Hopf route), pending the Lead's call. P1.4h shows that C10 with integral, A5-covariant gauge
-  charges empties PC₄ ∧ C ∧ C11-Q60 (linear four-sheet lifts). The class C10 leaves is the charge-graded (1,1,2,2)
-  transport of the Q60 charge tensor: y ↦ T₂y on +2, C₄(y, y) ∈ Hom_A5(Sym²H8, V₄¹⁵) (3-dim, P1.4a) on +4, conjugates on
-  −2 and −4. Write its joined operator (the cubic vertex ψ₄†C₄(y, y) + h.c. replaces the Yukawa block), test C10 with the
-  integral source charge 2, then impose C11 and PC on its (2 + 3)-dim coefficient space. This is the class C10 forces, not
-  a new premise; the Lead may rule otherwise.
-- Last completed step: P1.4h, in `claude_team/results/2026-12-07_s1_hopf_joined_c10_c12_c13/` (check
-  `s1.hopf_joined_c10_c12_c13`, sandbox exit 0, 20 checks, 6.2 s; `team_ci.py run --only` pass, 6.89 s). OBSTRUCTION +
-  CLASSIFICATION. (1) ker(L₆₀₀ − 15) = im E4 exactly (χ₄-isotypic, rank 16, 4 per sheet ±2, ±4), so every A5 lift has
-  LT = 15T. On the C11-Q60 locus G_ss(E) = [E − K_s − g²P_h/(E − 15)]⁻¹ for every lift, and H_T is unitarily equivalent
-  across the locus: C13 cuts nothing, and C12 leaves g (and K_s) free. (2) C10: integral A5-covariant charges give effective
-  charges e_n ≡ n (mod 12), distinct on ±2, ±4. So im T is sheet-graded, T lives on ≤ 2 sheets, and PC₄ forces T = 0:
-  EMPTY. The inert-source escape c_n = −n/12 works for every T but is not a torus character. (3) ω_|2| = tr T†P_|2|T takes
-  6 values on the 14 orbits; on the 20 pullbacks it is 4 ∓ 4√5/15 (a Galois pair), so even PC_all leaves the
-  charge-resolved residue two-valued.
-- Open uncertainty: (dd) NEW: is the fractional n/12 reading (charge spread uniformly over the 12 Hopf base points) native?
-  It is a C3′-type discrete datum, recorded for Con and not decided. Related: are Q55's link variables a_e angles (compact
-  U(1)¹²) or reals (ℝ¹²)? (ee) NEW: "sheet-wise global shifts are the only matter shifts commuting with W(a) at every link
-  configuration" is argued, not executed. (y) Completeness of the finite set (farm). (bb) Moot under integral charges (C10
-  kills every PC₄ lift among linear four-sheet joins); still open under the fractional reading. (cc) Extra involution, not
-  checked. Carried: (z), (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
-- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935, 03:31–08:31 UTC, status `timeout`; its only
-  output is the P1.4f re-execution). The saturated Gröbner basis (PC₄ + {a − b, s} + ta − 1 over ℚ(ζ₁₀), sympy) is too
-  slow. If completeness is still wanted, use P1.4f's unsaturated zero-dimensional basis (112 elements, 130 standard
-  monomials, ~330 s in the sandbox). Build the 130 × 130 multiplication matrix of a on the quotient and factor its
-  characteristic polynomial exactly: the count of a ≠ 0 solutions is 130 minus the multiplicity of 0. That is one farm job.
-- Next: P1.4i (see Current target). Completeness of P1.4g, if wanted, by the multiplication-matrix route above.
+- Current target: P1.4j (Hopf route, cover reading only), pending the Lead's/Con's call on the datum below. P1.4i shows that
+  under Q55's compact torus U(1)¹² the Hopf route is EMPTY at every degree, so the only live branch is the 6-fold cover
+  ℝ¹²/Λ₆ (source charge 1/6 per base point), where the minimal class with integral matter is Q60's (1,1,2,2). There the
+  constant gauge direction passes. The non-constant directions need a gauge-covariant transport of T₂ and C₄. Build T₂(a)
+  as Q55's parallel transport from each base point, averaged over the 12 base points with the per-site weight w = 1/6, and
+  test full local covariance. Then impose C11 and PC on the 2 + 3 coefficients. Do not start it if the Lead or Con rules for
+  the compact torus: then the Hopf route is closed and P1 returns to the v61 route or to sources outside 2χ₄.
+- Last completed step: P1.4i, in `claude_team/results/2026-12-07_s1_hopf_central_element_c10/` (check
+  `s1.hopf_central_element_c10`, sandbox exit 0, 29 checks, 1.2 s; `team_ci.py run --only` pass, 1.33 s). OBSTRUCTION +
+  CLASSIFICATION. (1) Every A5-covariant unitary representation of the compact U(1)¹² on H8 ⊗ ℂ (2χ₄) has constant weights:
+  A5's subgroup indices are {1, 5, 6, 10, 12, 15, 20, 30, 60} (59 subgroups, enumerated), and an orbit must fill 4 or 8
+  dimensions. So the diagonal charges are in 12ℤ, and "+2" is impossible. (2) ε = (2π/12)(1,…,1) is trivial on links and
+  source and is e^{2πin/12} on sheet n. So no coupling of any degree feeds ±2, ±4, and P1.4i's class is empty for all 2 + 3
+  coefficients. This supersedes P1.4h 2(b)'s PC₄ mechanism. (3) ℝ¹² reading: matter and source are never both integral; the
+  minimal integral-matter patterns are exactly ±(1, 2) (w = ±1/6); the linear pattern needs fractional matter. (4) (ee)
+  executed: the commutant of Q55's {W(a)} on the charged sheets is span{P_n}. (5) Both escapes live on exactly the 6-fold
+  cover ℝ¹²/Λ₆.
+- Open uncertainty: (dd) SHARPENED: compact U(1)¹² vs the 6-fold cover ℝ¹²/Λ₆ for the group acting on the source. It
+  decides the whole Hopf route; REQUEST filed with the Lead for Con. (ee) CLOSED by P1.4i item 4. (ff) NEW: sources outside
+  2χ₄ (full H64, site fields Ind_{C5}, Ind_{D5}) escape the weight lemma; the H64 A5-module is not checked. (y) Completeness of
+  the finite set: moot under the compact torus (the whole set is empty); still open under the cover reading. (bb) Same.
+  (cc) Extra involution, not checked. Carried: (z), (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
+- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935). If completeness is wanted in the cover
+  reading, use P1.4f's unsaturated basis (112 elements, 130 standard monomials) and the 130 × 130 multiplication matrix of a.
+  That is one farm job; not queued, since the compact reading makes it moot.
+- Next: wait for the datum. If the cover reading stands: P1.4j as in Current target. If the compact torus stands: write the
+  Hopf-route closure (P1.4a–i) as one consolidated OBSTRUCTION for Con, then test the weight lemma on the full H64 source (ff).
 - REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
   closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
   scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
@@ -121,6 +121,31 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-07 09:20 UTC — s1 — P1.4i — OBSTRUCTION + CLASSIFICATION — C10 at every degree: the central element ε = (2π/12)(1,…,1) of the compact U(1)¹² is trivial on every A5-covariant source and e^{2πin/12} on sheet n, so no source map of any degree (the (1,1,2,2) class included) feeds ±2, ±4; both escapes need the 6-fold cover ℝ¹²/Λ₆
+- Task: P1.4i from RESUME HERE: test C10 on the (1,1,2,2) class with source charge 2. There was no new Lead directive after
+  04:30, and that directive's "no new premises" holds: this session adds none. It asks whether C10 (P1.4h's reading) admits
+  the class C10 itself left open. Anti-grind: rather than testing the class case by case, I looked for the structural reason
+  behind P1.4h's mod-12 effect. It is one group element, and it settles every degree at once.
+- Statement: (1) An A5-covariant unitary U(1)¹²-representation on H8 ⊗ ℂ (2χ₄) has only constant weights (orbit sizes are
+  subgroup indices {1, 5, 6, 10, 12, 15, 20, 30, 60}, and an orbit must fill 4 or 8 dims), so diagonal charges are in 12ℤ.
+  (2) ε fixes the links, acts by 1 on the source and by e^{2πin/12} on sheet n (phases 1/6, 5/6, 1/3, 2/3 of a turn). So
+  under the compact torus every coupling ψ_n†F_n(a, y, ȳ) into ±2, ±4 and every cross-sheet matter block vanishes: the
+  (1,1,2,2) class is empty, P1.4h 2(b) holds with no PC₄, C11 or finite set, and only Q53's neutral class survives.
+  (3) ℝ¹² reading, 625 patterns: source and matter are never both integral; the minimal integral-matter patterns are exactly
+  ±(1, 2) with w = ±1/6; the linear pattern needs fractional matter for every w; with c_n = 0, m₄ = 2m₂ and w = 1/(6m₂).
+  (4) (ee) executed: the algebra of Q55's gauged {W(a)} on the charged sheets is ⊕M₁₂ (Fourier in a_e plus 2-path products;
+  commutant rank 143/144 and cross-block rank 144/144, exact), so only A5-covariant integral sheet-wise shifts remain.
+  (5) Both escapes are characters of exactly ℝ¹²/Λ₆, Λ₆ = {2πk : Σk ≡ 0 mod 6}.
+- Evidence: check `s1.hopf_central_element_c10`. Executed in the sandbox (exit 0, 29 checks, 1.2 s) and via `team_ci.py run
+  --only` (pass, 1.33 s). Methods: exact icosian table, permutation-group closure (59 subgroups), flint integer ranks, Fraction
+  enumeration. Team CI: see the commit's run (recorded in the final message).
+- Dead ends: "the (1,1,2,2) class with integral source charge 2 is C10-covariant": false under the compact torus, because
+  no A5-covariant torus representation on 2χ₄ has diagonal charge 2. "P1.4h's emptiness needs PC₄": false, since ε alone
+  suffices. "Fourier in a_e separates the sheets in the span of {W(a)}": false (sheet f's (i,j) and sheet −f's (j,i) entries
+  share frequency f); the algebra separates them through products. No shared-Queue item was taken.
+- Next: the datum (compact vs 6-fold cover) is with the Lead/Con (REQUEST in `lanes/lead/NOTEBOOK.md`). Cover reading:
+  P1.4j, the gauge transport of T₂, C₄. Compact reading: one consolidated Hopf-route OBSTRUCTION, then the H64 weight test (ff).
 
 ### 2026-12-07 08:27 UTC — s1 — P1.4h — OBSTRUCTION + CLASSIFICATION — C10, C12, C13 on the Hopf finite set: C13 and C12 cut nothing (the dressed source pole is lift-independent on the C11-Q60 locus; g free); C10 with integral A5-covariant charges empties the set; the charge-resolved residue takes 6 values on the 14 orbits
 - Task: P1.4h per the LEAD DIRECTIVE of 04:30: acceptance 3, i.e. C10, C12 and C13 on the finite set, in one certificate,

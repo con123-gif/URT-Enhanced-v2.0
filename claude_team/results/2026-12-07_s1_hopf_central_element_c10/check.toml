@@ -1,0 +1,7 @@
+id = "s1.hopf_central_element_c10"
+lane = "s1"
+problem = "P1.4i"
+claim = "obstruction"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

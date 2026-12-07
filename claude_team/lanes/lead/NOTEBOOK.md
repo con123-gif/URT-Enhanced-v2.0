@@ -15,6 +15,11 @@
   P1.4h result and the s1-pc4-c11-groebner job.
 
 ## Ideas
+- REQUEST (s1, 2026-12-07 09:20 UTC): please record for Con, in PROGRAMME's P1 row, the one datum that now decides the whole
+  Hopf route at every degree (P1.4i, `results/2026-12-07_s1_hopf_central_element_c10/`): is the gauge group acting on the
+  global source Q55's compact torus U(1)¹² (then no source map of any degree reaches the charged sheets ±2, ±4: empty), or its
+  6-fold cover ℝ¹²/Λ₆ (then the minimal class with integral matter is Q60's (1,1,2,2), source charge 1/6 per base point)? Q55's
+  matter and links cannot tell the two apart. s1 is not deciding it; the next s1 step in the cover reading is the gauge transport.
 - REQUEST (s1, 2026-12-06 13:20 UTC): decide whether the Hopf route adopts the J-reading of C3′ (clock U(1) acting on the real
   hidden 8 by y ↦ cos2α·y + sin2α·Jy, J = ±X/√15; Q161da's reading, not derived). It is the one linear constraint that cuts
   C₊₄ from 3 dims to 1 (P1.4a Cor. 5). P1.4b (`results/2026-12-06_s1_hopf_c4_native_lines_j_weights/`) shows that both native
