@@ -1,11 +1,11 @@
 {
- "runs": 90,
+ "runs": 91,
  "passes": {
-  "infra.team_structure": 85,
+  "infra.team_structure": 86,
   "s4.gl4_colour_closure": 11,
   "redteam.omega_m_look_elsewhere": 11,
-  "s1.map_spec": 11,
-  "s2.gate_a_ledger": 15,
+  "s1.map_spec": 12,
+  "s2.gate_a_ledger": 16,
   "s1.v61_site_matter_factor": 11,
   "s2.gate_a_c_fibre": 11,
   "s4.a5_brackets_jacobi": 12,
@@ -14,7 +14,7 @@
   "s2.gate_a_lift_fibre": 11,
   "s1.v61_wilson_family_pole": 11,
   "s2.gate_a_fix_first_dictionary": 10,
-  "s3.observable_axiom_classification": 11,
+  "s3.observable_axiom_classification": 12,
   "s4.face_circulation_lie_algebras": 11,
   "s1.v61_t_tie_holonomy_pole": 10,
   "s2.gate_a_independence": 9,
@@ -55,5 +55,5 @@
   "s4.pencil_jump_algebras": 2
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-07T04:07:14Z"
+ "last_time": "2026-12-07T04:13:38Z"
 }

@@ -88,3 +88,4 @@
 {"time": "2026-12-07T03:42:32Z", "run_id": "47744061230", "sha": "a278e79ea90aa0e8b9c1e4bf10cfe3786c87f26a", "verdict": "PASS", "ran": ["infra.team_structure"], "failing": []}
 {"time": "2026-12-07T04:05:35Z", "run_id": "47746662102", "sha": "6850262e8a721406492b07fa4e2305383561e328", "verdict": "PASS", "ran": ["infra.team_structure", "s4.pencil_jump_algebras"], "failing": []}
 {"time": "2026-12-07T04:07:14Z", "run_id": "47746880814", "sha": "01e50056c413ad25ff3a0daad79d52b1199612a5", "verdict": "PASS", "ran": ["infra.team_structure", "s4.pencil_jump_algebras"], "failing": []}
+{"time": "2026-12-07T04:13:38Z", "run_id": "47747468177", "sha": "843269018b7528cf7d49c9625c9118e46d513dfa", "verdict": "PASS", "ran": ["infra.team_structure", "s1.map_spec", "s2.gate_a_ledger", "s3.observable_axiom_classification"], "failing": []}

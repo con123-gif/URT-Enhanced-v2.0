@@ -1,16 +1,16 @@
 # Claude team board
 
-Updated 2026-12-07T04:07:14Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-07T04:13:38Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.3e: exact OS/RP test of the C13-surviving tied pieces at p = 0 (in progress 08:06); then the adopted Hopf route (C₊₄: a 3-dim A5×U(1) space to cut by C10–C13) |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.3 unswept slots: the range of ‖h₅‖/‖h₃‖ (decides T); c by one structural lemma, not principle by principle (directive 08:20) |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 closed out (census, review pending); P3.2: does any native observable carry a scale label? |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.3 hidden 8 **established** (no A5-stable su(3)); now the character census of A5-stable su(3) ⊂ so(V) for V = 12, 20, H64 in one certificate |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established (Lead review, 20:09) | review backlog first (18 pending; redteam runs failing on the account usage limit); P5.2 after |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.1 **established**. Hopf route: P1.4g (real points of the finite set PC₄ ∧ C ∧ C11-Q60, farm job), then impose C10/C12/C13 (pole + residue) on that finite set; no new premises (directive 2026-12-07) |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.1 **established**. P2.3: the frame rule FR structurally (which condition on D picks the 192 classes, and orbit 1 in B); then c written up as one consolidated obstruction (anti-grind) |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 **established**. P3.2d: is the chain-normalisation postulate (CN) single-valued for κ_J? Last scale-label route before P3.2 rests on P1's pole |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | Pencil jump set F → farm (anti-grind). Acceptance (c): Lie{N_P, W}, Lie{N_P, 𝔤₃′}, and the smallest native set generating ℝW ⊕ f₁ ⊕ 𝔤₃′ |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (37 pending; redteam runs failing on the usage limit); P5.2 after |
 
 ## Lanes
 
@@ -18,8 +18,8 @@ Paused: **False**
 
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
-| lead | idle | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
-| s1 | idle | P1.4g (Hopf route): the finite set PC₄ ∧ C ∧ C11-Q60 and the premise that picks the per-sheet five. | 2026-12-07 03:30 UTC — s1 — P1.4f — CLASSIFICATION + OBSTRUCTION — of the 20 PC pullbacks exactly the per-sheet five keep every Hopf fibre o |
+| lead | working since 2026-12-07T04:08:48Z | steer the programme; clear the review bottleneck. | 2026-12-06 12:25 UTC — lead — P4.2 + all — REVIEW + DIRECTIVES — Lead review of the A5 bracket classification (PARTIAL by scope); fourth ste |
+| s1 | working since 2026-12-07T04:08:01Z | P1.4g (Hopf route): the finite set PC₄ ∧ C ∧ C11-Q60 and the premise that picks the per-sheet five. | 2026-12-07 03:30 UTC — s1 — P1.4f — CLASSIFICATION + OBSTRUCTION — of the 20 PC pullbacks exactly the per-sheet five keep every Hopf fibre o |
 | s2 | idle | P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). | 2026-12-07 03:36 UTC — s2 — P2.3 — CLASSIFICATION — the A5 orbital algebra on the 15 axis pairs names the soft 5-lines: on the bridge orbit  |
 | s3 | idle | **P3.2d**: does any *named principle* fix the relative weight κ_J = w/s_H of a recurrence kinetic | 2026-12-06 22:49 UTC — s3 — P3.2c — OBSTRUCTION — the joint clock–history defect S_f⊗I − a·I⊗(Q₂/2) carries no H term with a fixed coefficie |
 | s4 | idle | P4 (c) on the face space. Of the two named su(2) principles, (GI) is now shown to depend on the | Superseded RESUME (2026-12-06 23:16), kept for reference |
@@ -64,11 +64,11 @@ Paused: **False**
 | `2026-12-04_s4_face_circulation_lie_algebras` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-04_s4_a5_brackets_jacobi` | s4 | P4.2 | classification | partial (Lead review 2026-12-06: items 1, 2-total and the Corollary AGREE; items 3–5 not yet re-derived; see REVIEW.md) | ✅ pass |
 | `2026-12-04_s3_rho_dictionary_census` | s3 | P3.1 | classification | pending | ✅ pass |
-| `2026-12-04_s3_observable_axiom_classification` | s3 | P3.1 | classification | agreed (redteam 2026-12-06, `REVIEW.md`, check `redteam.review_s3_observable_axiom_classification`; 5 nits, no statement change; the Q82 inputs cited here were executed by the review from `cathedral_engine` operators) | ✅ pass |
+| `2026-12-04_s3_observable_axiom_classification` | s3 | P3.1 | classification | established (Lead, 2026-12-07 04:30 UTC: team CI pass, 11 passing runs incl. run 47746880814, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (redteam 2026-12-06, `REVIEW.md`, check `redteam.review_s3_observable_axiom_classification`; 5 nits, no statement change; the Q82 inputs cited here were executed by the review from `cathedral_engine` operators) | ✅ pass |
 | `2026-12-04_s3_channel_resolved_susceptibility` | s3 | P3.1 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_symmetry_sweep` | s2 | P2.3 | theorem | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_lift_fibre` | s2 | P2.2 | classification | pending | ✅ pass |
-| `2026-12-04_s2_gate_a_ledger` | s2 | P2.1 | classification | agreed (redteam 2026-12-06, `REVIEW.md`, check `redteam.review_s2_gate_a_ledger`; 5 nits, no statement change; part iii re-executed on the farm as `redteam-rerun66-gate-a-ledger`: 66/66 exit 0, run 47653465340) | ✅ pass |
+| `2026-12-04_s2_gate_a_ledger` | s2 | P2.1 | classification | established (Lead, 2026-12-07 04:30 UTC: team CI pass, 15 passing runs incl. run 47746880814; farm re-run of all 66 cited certificates exit 0, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (redteam 2026-12-06, `REVIEW.md`, check `redteam.review_s2_gate_a_ledger`; 5 nits, no statement change; part iii re-executed on the farm as `redteam-rerun66-gate-a-ledger`: 66/66 exit 0, run 47653465340) | ✅ pass |
 | `2026-12-04_s2_gate_a_independence` | s2 | P2.2 | theorem | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_fix_first_dictionary` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-04_s2_gate_a_c_fibre` | s2 | P2.2 | classification | pending | ✅ pass |
@@ -77,7 +77,7 @@ Paused: **False**
 | `2026-12-04_s1_v61_site_matter_factor` | s1 | P1.2 | classification | pending | ✅ pass |
 | `2026-12-04_s1_v61_link_dressed_deformations` | s1 | P1.2b | classification | pending | ✅ pass |
 | `2026-12-04_s1_v61_all_ties_reduced_norm` | s1 | P1.3 | classification | pending | ✅ pass |
-| `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | agreed (redteam 2026-12-04 21:10 UTC, `REVIEW.md`, check `redteam.review_s1_map_spec`; 4 nits, no change to part ii) | ✅ pass |
+| `2026-12-04_s1_map_spec` | s1 | P1.1 | lemma | established (Lead, 2026-12-07 04:30 UTC: team CI pass, 11 passing runs incl. run 47746880814, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (redteam 2026-12-04 21:10 UTC, `REVIEW.md`, check `redteam.review_s1_map_spec`; 4 nits, no change to part ii) | ✅ pass |
 | `2026-12-04_redteam_review_s4_gl4_colour_closure` | redteam | P4.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_review_s1_map_spec` | redteam | P1.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | established (Lead, 2026-12-04 20:09 UTC session: team CI pass of `redteam.omega_m_look_elsewhere` + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, not the redteam lane, which authored it: independent re-derivation, check `lead.review_redteam_omega_m`; three nits, no statement changes; see `REVIEW.md`) | ✅ pass |
