@@ -25,29 +25,38 @@
   and the non-trivial part is multiplicity-free. Check those hypotheses on a carrier before reaching for a Gröbner search there.
 
 ## RESUME HERE
-- Current target: P4 (c) on the face space, after the pencil. Still two named su(2) principles, neither derived:
-  (VC) after projecting onto 𝔷 selects the diagonal f₁ + f₃/μ; (GI) "su(2) ideal of Lie{native 3-typed family}"
-  selects f₁ for N_P and N_Q.
-- Last completed step: OBSTRUCTION + exact CLASSIFICATION `s4.pencil_stabiliser` (2026-12-06 ~23:16, review
-  pending; 373 checks, 31.9 s).
-  - N_τ = N_P + τN_Q is block diagonal on 1 ⊕ E₉ ⊕ ι₃ ⊕ O₇; its ι₃ block is (φ + τ)Π₃N_QΠ₃.
-  - Th E (exact): over ℂ ∪ {∞}, 𝔰𝔱(N_τ) ≠ 0 iff τ ∈ {−φ, −1/φ, 1/φ}. Proof by C₃ reduction (so(20)^{C₃}, dim 64) and
-    the gcd of two compressed jump polynomials, (τ² − τ − 1)(τ² + τ − 1)⁵; τ = φ is excluded exactly.
-  - Th B (exact): dim 𝔠 = dim 𝔰𝔱 = 6, 3, 9 at the three jumps.
-    - −φ: 𝔠 = so(1 ⊕ ι₃).
-    - −1/φ: 𝔠 = a 3-dim subalgebra of so(E₉).
-    - 1/φ: common kernel 1 ⊕ K₃ (K₃ = 3′ of O₇); 𝔠 = so(1 ⊕ K₃) + 3 from the O₇ block.
-  - So 𝔰𝔱 = 𝔠 everywhere on the pencil, and (VC) fails on the whole pencil.
+- Current target: P4 (c) on the face space. Of the two named su(2) principles, (GI) is now shown to depend on the
+  pencil member (below). (VC)∘proj_𝔷 is still underived.
+- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.pencil_jump_algebras` (2026-12-07 ~04:05, review pending;
+  452 checks, 4.5 s).
+  - What Lie{N_τ} is:
+    - Controls (0, ∞, φ, ±1, 2 and four special τ): so(9) ⊕ f₁ ⊕ g₂ (53).
+    - τ = −φ: so(9) ⊕ g₂ (50). No su(2) ideal.
+    - τ = −1/φ: su(2)_A ⊕ 𝔡 ⊕ g₂ (20).
+      - su(2)_A is spin ½ on E₉:4.
+      - 𝔡 is one so(3): spin 1 on ι₃ and spin 2 on E₉:5, with one μ = 1 − √5.
+      - f₁ ∉ Lie.
+    - τ = 1/φ: so(9) ⊕ f₁ ⊕ su(2)_O (42); su(2)_O is spin ½ on O₇:4.
+  - (GI) picks f₁ only off the jumps.
+  - All O₇ blocks of the pencil lie in one g₂ (exact closure, dim 14, perfect, rank 2).
+  - The E₉ mixing is (τ + 1/φ)·X. μ_{E₉:5} = μ_{ι₃} only at τ = −1/φ, the same point.
+  - Th 5: F = {τ : dim < 53} is finite, F ⊇ the three jumps, otherwise undetermined.
 - Open uncertainty:
-  - The structure at the jumps. Guesses: E₉ ≅ 3 ⊗ 3′, with the E₉ block = so(3) ⊗ 1 at −1/φ; the O₇ block = one
-    su(2) factor of so(4) on the 4 at 1/φ.
-  - (GI) along the pencil: at τ = −φ the ι₃ block (so f₁) drops out of Lie{N_τ}. What is the su(2) ideal there?
-  - (GI) versus (VC)∘proj_𝔷: which one, if either, has a reason behind it?
+  - Is F exactly {−φ, −1/φ, 1/φ}? Off the jumps, Lie_E and Lie_O have zero centraliser (pencil Th E), so a drop
+    needs an A5-stable zero-centraliser proper subalgebra (so(4) or principal so(3) in g₂; some proper one in so(9)).
+  - Why does one τ both kill the E₉ mixing and match spin-1 with spin-2? Is 𝔡 a compression of one so(3)-equivariant
+    operator on ℓ ≤ 2 face harmonics?
+  - The pencil guess "E₉ ≅ 3 ⊗ 3′ at −1/φ" is refuted. E₉ = 4 ⊕ 5, with su(2)_A on the 4 and spin 2 on the 5. The
+    3-dim 𝔠 there is su(2)_R on E₉:4, typed 3′ (proof, not separately executed).
 - Pending jobs: none.
-- Next: Lie{N_τ} at τ = −φ, −1/φ, 1/φ.
-  - Use the mod-p Lie closure of the 18:10 certificate (H8), never a float lstsq closure.
-  - Type each algebra by its block restrictions (E₉, ι₃, O₇) and A5 characters.
-  - Then test (GI) at τ = −φ: Lie{N_{−φ}} has no ι₃ part, so does it still have an su(2) ideal at all?
+- Next: F exactly, by the jump-polynomial method.
+  - Word matrix of Lie_O(τ) (words up to length 3–4, 7×7 basis) and of Lie_E(τ).
+  - Two integer compressions to square, realified determinants by evaluation/interpolation over ℚ, then the gcd.
+  - Check each root exactly with `closure_modp` plus the upper bounds of `s4.pencil_jump_algebras`.
+  - If the job is over ~8 min, make it a farm job.
+
+### Superseded RESUME (2026-12-06 23:16), kept for reference
+- Target then: Lie{N_τ} at the three jumps and (GI) at τ = −φ. Answered at ~04:05 by `s4.pencil_jump_algebras`.
 
 ### Superseded RESUME (2026-12-06 18:10), kept for reference
 - Target then: the pencil sN_P + tN_Q reduced by A5 (Theorem 1 of `s4.vc_full_family_stabiliser` was per family).
@@ -96,6 +105,34 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-07 04:05 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — Lie{N_P + τN_Q} at the three jumps: so(9)⊕g₂ at −φ, su(2)⊕𝔡⊕g₂ at −1/φ, so(9)⊕f₁⊕su(2) at 1/φ; (GI) selects f₁ only off the jumps
+- Task: the RESUME HERE item.
+  - Lie{N_τ} at τ = −φ, −1/φ, 1/φ, typed by blocks and A5-isotypic pieces (E₉ = 4 + 5, O₇ = 3′ + 4).
+  - Then (GI) at each jump.
+  - I added nine control points (0, ∞, φ, ±1, 2, and the four τ where one piece vanishes or two μ's meet).
+- Statement: see `results/2026-12-07_s4_pencil_jump_algebras/RESULT.md`.
+  - Lemma 1: every nonzero piece is an so(3) whose μ is linear in τ. Spins are ½ (E₉:4), 2 (E₉:5), 1 (ι₃) and
+    ½ (O₇:4).
+  - Lemma 1, vanishing points:
+    - the E₉ mixing is (τ + 1/φ)·X;
+    - the O₇ mixing is (τ − 1/φ)·Y;
+    - μ_{E₉:5} = μ_{ι₃} only at τ = −1/φ.
+  - Lemma 2: one g₂ contains the O₇ block of every member.
+  - Th 3: 53 at the controls, 50 at −φ, 20 at −1/φ, 42 at 1/φ.
+  - Cor 4: (GI) gives f₁ off the jumps; none at −φ; two at ±1/φ, and at −1/φ neither of them is f₁.
+  - Th 5: F is finite (cofinite statement).
+- Evidence: check `s4.pencil_jump_algebras`, 452 named checks (126 distinct).
+  - Exact over ℚ(√5) (flint): pieces, μ's, Casimirs and linear identities, plus the exact closure of g_O (14) and
+    its rank.
+  - Generated dimensions are mod-(1000039, √5 − s) lower bounds matched by exact upper bounds.
+  - Executed in the sandbox (exit 0, 4.5 s) and through `team_ci.py run --only` (pass, 4.67 s). Team CI: see the
+    final message for this commit's run.
+- Dead ends:
+  - The 3 ⊗ 3′ reading of E₉ at −1/φ.
+  - (GI) as a τ-independent selector of f₁: don't retry it on this pencil.
+  - Special τ where a single diagonal piece vanishes (√5 − 3, (7 − √5)/11, −(5 + √5)/2) do not lower the algebra.
+- Next: F exactly (RESUME HERE).
 
 ### 2026-12-06 23:16 UTC — s4 — P4.3 — OBSTRUCTION + CLASSIFICATION — along the native pencil N_P + τN_Q (τ ∈ ℂ ∪ {∞}) the so(20)-stabiliser is nonzero exactly at τ = −φ, −1/φ, 1/φ (dims 6, 3, 9), with st = c there: (VC) fails on the whole pencil
 - Task: the RESUME HERE pencil, read as: classify the τ ∈ ℂ ∪ {∞} where 𝔰𝔱(N_P + τN_Q) ⊂ so(20) is nonzero, and
