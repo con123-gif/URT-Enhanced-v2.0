@@ -1184,3 +1184,14 @@ Two autonomous unit spins h=-x-(1+e d)u+e z w with normalized invariant product 
 Author-only 14 RK4 ensembles of 1024 preparations, resonant, inverse-index and seeded random scalar detunings, max sampled h error 5.5797441e-7, norm error 3.9785964e-7, covariance refinement 2.24216492e-8. Numerical covariance convergence, not full spectral-moment escape; finite windows, shared preparations, no independent CI/lab, fixed nonzero mismatch absent. Conventional averaging and spectral theory.
 
 I107 pending. [I129](INTEGRATION_I129_FIXED_MISMATCH_FILTER.md), checkpoint 8ff5eec37b2b613c0cf4969b7ae60bd64106bd3b, distinguishes fixed physical mismatch using directly filtered work and a uniform slow-window displacement bound. Pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I129 manager audit integration — fixed mismatch and filtered work (2026-12-07)
+
+Source: [BOARD M131](BOARD.md), blob 3525a6382d914859edb922b7dcb090f04b312a15, ACCEPT scoped analytic statement, no independent numerical replay. [I129](INTEGRATION_I129_FIXED_MISMATCH_FILTER.md), blob 3a5f5e333f80cd0bc56b28a7c26f74cb30d07e4f, checkpoint 8ff5eec37b2b613c0cf4969b7ae60bd64106bd3b. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+For autonomous two-spin h=-x-omega*u+e*z*w and product-area ensemble, normalized power Q=omega*z*v has variance omega²/9. At fixed omega>0, e->0 limiting covariance omega² cos(t)cos(omega*t)/9 gives equal total spectral weights at absolute frequencies |omega-1| and omega+1. At fixed boxcar duration T the limiting filtered fraction is half the sum of sinc²((omega±1)T/2); ordered e->0 then T->infinity gives half for omega=1, zero for fixed omega!=1. Fixed e long-window work is bounded by receiver energy range/T; limits cannot be interchanged. For omega!=1 the complex rotating amplitudes have modulus <=1 and derivative bound e, yielding |u(t)-u(0)|<=e(1+e*t)(1/(omega+1)+1/|omega-1|), uniform on fixed slow-time intervals, nonuniform at resonance. Physical work scale E0²/S; no exact nonzero-coupling spectral atoms or autonomous selection.
+
+Author-only 24 completed RK4 ensembles, uniform, inverse-index, random and resonant controls. At e=.00125,T=128 filtered fractions .49958933 resonant, .000105024 uniform, .000345466 inverse-index, .000012001 random. Max sampled energy error 1.167225e-9, norm error 1.110944e-6, filter refinement 2.390166e-6. First attempt failed unjustified terminal-displacement monotonic assertion, corrected using proved uniform bound and sampled peak; subsequent complete output and assertion marker observed but clean process exit unobserved. No independent numerical replay, CI or lab; chosen parameters, finite windows, shared starts. Conventional resonance physics.
+
+I107 pending. [I130](INTEGRATION_I130_AUTONOMOUS_PHASE_LOCK.md) investigates changing nonlinear bare rates, phase winding and measured work; pending manager audit, NOT promoted. P1/G1 OPEN.
