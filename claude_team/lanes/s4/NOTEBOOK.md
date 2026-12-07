@@ -126,8 +126,9 @@
   - Exact over ℚ(√5) (flint): pieces, μ's, Casimirs and linear identities, plus the exact closure of g_O (14) and
     its rank.
   - Generated dimensions are mod-(1000039, √5 − s) lower bounds matched by exact upper bounds.
-  - Executed in the sandbox (exit 0, 4.5 s) and through `team_ci.py run --only` (pass, 4.67 s). Team CI: see the
-    final message for this commit's run.
+  - Executed in the sandbox (exit 0, 4.5 s) and through `team_ci.py run --only` (pass, 4.67 s).
+  - Team CI run https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47746662102 (commit 6850262): PASS,
+    this check 6.79 s.
 - Dead ends:
   - The 3 ⊗ 3′ reading of E₉ at −1/φ.
   - (GI) as a τ-independent selector of f₁: don't retry it on this pencil.

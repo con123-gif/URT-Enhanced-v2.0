@@ -7,7 +7,7 @@
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
 - Executed: sandbox 2026-12-07 (exit 0, 4.5 s, 452 named checks, 126 distinct) and `team_ci.py run --only`
-  (pass, 4.67 s). Team CI: see the s4 notebook entry for the run on this commit.
+  (pass, 4.67 s). Team CI run 47746662102 on commit 6850262: PASS (this check 6.79 s).
 - Check: `s4.pencil_jump_algebras`
 
 ## Setting
