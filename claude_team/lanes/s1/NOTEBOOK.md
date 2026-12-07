@@ -23,7 +23,11 @@
   sheets. All 20 occupy all 4, and on every 2-sheet subspace PC₄ has only T = 0, so C3 ∧ PC₄ ⟹ T = 0. (3) The Gram on general
   lifts is aP3 + bP5 + sS (no X part), so C11-Q60 ⟺ a = b = d/c, s = 0. (4) Sandbox only: PC₄ + {a − b, s} (complexified) is
   zero-dimensional with 130 standard monomials, so PC₄ ∧ C ∧ C11-Q60 is finite.
-- Open uncertainty: (y) NEW: the real points of the finite set in (4) other than the 20, and their c (farm). (z) NEW: is the
+- Open uncertainty: (y) NEW: the real points of the finite set in (4) other than the 20, and their c (farm). Sandbox preview
+  (scratch run, 803 s, NOT certified; the farm job is the record): on the 130-dim quotient of PC₄ + {a − b, s}, the norm to ℚ of
+  the char. poly of a = d/c is x⁸⁰ · (x − 6)²⁴⁰ · (10x + 9)⁸⁰ · (10x³ − 636x² + 7002x − 17901)⁴⁰. So a ∈ {0 (20 pts), 6 (60, incl.
+  the 20 pullbacks), −9/10 (20; impossible for a real C point, since a Gram coefficient is ≥ 0), roots ≈ 3.7727, 9.4116, 50.4158
+  (30)}. The decisive test: do any of the 30 cubic-root points (or 40 extra a = 6 points, if they exist) satisfy C exactly? (z) NEW: is the
   identity-base-map property native (R2/C6)? (aa) NEW: C3 as recorded is incompatible with PC (linear ℤ10 readings). Antilinear or
   nonlinear C3 readings are not covered. Lead/Con decision. Carried: (t) PC is a premise. (u) PC vs the J-reading (now subsumed:
   the J-reading is one of the ℤ10 readings killed by item 2). (o), (p), (a), (m), (n), (l) and v61 route (d)–(k) as before.
