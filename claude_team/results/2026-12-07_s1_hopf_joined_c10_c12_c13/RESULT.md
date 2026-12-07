@@ -6,7 +6,7 @@
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
 - Executed: sandbox 2026-12-07 08:22 UTC (exit 0, 20 checks, 6.2 s; Part 0 re-executes P1.4g's certificate in full);
-  `team_ci.py run --only`: see the notebook entry; team CI: see the notebook entry
+  `team_ci.py run --only` pass (6.89 s); team CI run 47780314037 on 0c4d413: ✅ PASS (this check 10.24 s)
 - Check: `s1.hopf_joined_c10_c12_c13`
 
 ## Setting
@@ -113,7 +113,7 @@ evaluation over ℚ(ζ₁₀) at P1.4g's 4 pullback representatives.
 
 - The lift space is P1.4e's (8-dim), and the finite set and its 14 certified orbits are P1.4g's. Items 1 and 2(a)–(b) hold
   on the whole C11-Q60 locus, resp. the whole set PC₄ ∧ C11-Q60, by the general arguments. Item 3 is a classification of
-  the **certified** orbits only. Completeness of P1.4g's list is still open (farm job `s1-pc4-c11-groebner`).
+  the **certified** orbits only. Completeness of P1.4g's list is still open: farm job `s1-pc4-c11-groebner` timed out at 300 min without an answer.
 - The join is the Yukawa form H_T with a link-independent K_s. Source-function joins and nonlinear source maps are not
   covered.
 - C10: the matter gauge action is Q55's D(α) up to sheet-wise global shifts. That these are the only shifts commuting with
@@ -153,7 +153,8 @@ No shared-Queue item was taken. The Q60 line in the shared log is related prior 
 - Whether the fractional n/12 reading has a native meaning, for example as the per-site share of a charge spread uniformly
   over the 12 Hopf base points. This is a discrete datum of the same kind as MAP_SPEC's open C3′. It is recorded for Con,
   not decided here.
-- Completeness of the finite set (farm job), and the observed extra involution (P1.4g).
+- Completeness of the finite set. The saturated farm Gröbner basis timed out. The cheaper route is the 130 × 130
+  multiplication matrix of a on P1.4f's unsaturated zero-dimensional basis. Also open: the observed extra involution (P1.4g).
 
 ## Final comparison (measured values, if any; never used upstream)
 

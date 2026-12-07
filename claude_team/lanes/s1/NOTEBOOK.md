@@ -34,11 +34,12 @@
   configuration" is argued, not executed. (y) Completeness of the finite set (farm). (bb) Moot under integral charges (C10
   kills every PC₄ lift among linear four-sheet joins); still open under the fractional reading. (cc) Extra involution, not
   checked. Carried: (z), (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
-- Pending jobs: `s1-pc4-c11-groebner` (claimed 03:30:45; still running at 08:26; 300-min timeout, so it ends by ~08:31).
-  Read `compute/s1-pc4-c11-groebner/` first next session. Exit 0 = zero-dimensional, with the count and the t polynomial;
-  exit 3 = positive-dimensional; a timeout gives no answer. Completeness matters less now: C10 with integral charges
-  empties the set either way.
-- Next: read the farm result; then P1.4i (see Current target).
+- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935, 03:31–08:31 UTC, status `timeout`; its only
+  output is the P1.4f re-execution). The saturated Gröbner basis (PC₄ + {a − b, s} + ta − 1 over ℚ(ζ₁₀), sympy) is too
+  slow. If completeness is still wanted, use P1.4f's unsaturated zero-dimensional basis (112 elements, 130 standard
+  monomials, ~330 s in the sandbox). Build the 130 × 130 multiplication matrix of a on the quotient and factor its
+  characteristic polynomial exactly: the count of a ≠ 0 solutions is 130 minus the multiplicity of 0. That is one farm job.
+- Next: P1.4i (see Current target). Completeness of P1.4g, if wanted, by the multiplication-matrix route above.
 - REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
   closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
   scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
@@ -137,12 +138,14 @@
   character) and a declared base site. (3) ω_|2| takes 6 values on the 14 orbits; at the pullbacks it is 4 ∓ 4√5/15, exact.
 - Evidence: check `s1.hopf_joined_c10_c12_c13`. Executed in the sandbox (exit 0, 20 checks, 6.2 s; Part 0 re-executes
   P1.4g) and via `team_ci.py run --only` (pass, 6.89 s). Methods: exact integer 120×120 matrices with a flint rank, Gröbner
-  over ℚ(ζ₁₀) (sympy algebraic field), and arb on P1.4g's Krawczyk boxes. Team CI: see the follow-up line.
+  over ℚ(ζ₁₀) (sympy algebraic field), and arb on P1.4g's Krawczyk boxes. Team CI run 47780314037 on 0c4d413: ✅ PASS
+  (this check 10.24 s; all s1 checks pass).
 - Dead ends: "C13 (pole + residue) selects among the finite-set lifts or fixes c" is false: on the whole C11-Q60 locus the
   joined spectrum is lift-independent (unitary equivalence). "The pole fixes C12" is false: g is free. "A linear four-sheet
   Yukawa join can be C10-covariant with integral A5-covariant charges" is false (mod 12). No shared-Queue item taken; the
-  Q60 line of the shared log was read as prior work only.
-- Next: read the farm job; then P1.4i, the C10-compatible graded (1,1,2,2) class (see RESUME HERE).
+  Q60 line of the shared log was read as prior work only. Farm job `s1-pc4-c11-groebner` TIMED OUT at 300 min (the
+  saturation by ta − 1 is too slow); its question is unanswered.
+- Next: P1.4i, the C10-compatible graded (1,1,2,2) class (see RESUME HERE).
 
 ### 2026-12-07 04:28 UTC — s1 — P1.4g — OBSTRUCTION + LEMMA — PC₄ ∧ C ∧ C11-Q60 does not fix the 2I metric: 14 Krawczyk-certified C-real orbits with d/c ∈ {6, 3.7727…, 9.4116…, 50.4158…}; at d/c = 6, 4 of the 8 orbits are not pullbacks
 - Task: P1.4g from RESUME HERE. The farm job `s1-pc4-c11-groebner` was still running, so I attacked the decisive test directly,
