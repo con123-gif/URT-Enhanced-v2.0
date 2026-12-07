@@ -1283,3 +1283,14 @@ For 0<delta<2, bounded reciprocal half-line hopping and monotone g(x)=g0+k tanh 
 Author-only eight frozen propagations and 14 reciprocal DOP853 integrations with matched H,N, max H drift 3.511857471494295e-11, action drift 5.42432765371359e-12, work ledger 3.2449891379342233e-7. Four residue checks. Fixed max-step, selected parameters/one seed, finite observation windows and no independent CI/lab replay. No arithmetic law.
 
 I107 pending. [I138](INTEGRATION_I138_PERIODIC_LINK.md) studies low-frequency single-harmonic boundary Floquet trapping and periodic mechanical response; pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I138 manager audit integration — low-frequency periodic reciprocal contact (2026-12-07)
+
+Source: [BOARD M140](BOARD.md), blob a2939a99d950252d0836b7f9a6e9e651847027d0, ACCEPT scoped analytic theorem and conditional autonomous corollary, no independent numerical replay. [I138](INTEGRATION_I138_PERIODIC_LINK.md), blob 73656afb08e0f3c3c80e5c630424ec02d23316e7, checkpoint d59a5bc3b71bbbd45bf86b62da302b23d977c646. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+For a uniform semi-infinite reciprocal array with real nonzero single-harmonic contact modulation, angular frequency O<=2J/3, six consecutive open/edge Floquet sidebands force all bulk Fourier tails zero there; four interior receiver indices vanish except possible E_n=delta. Two adjacent paired zeros propagate in both directions through the nonzero harmonic coefficients, excluding normalizable Floquet eigenstates. Compact unitary RAGE implies zero time-averaged local action, not pointwise decay or a rate. Conditional on exact single-harmonic periodic link motion in the invertible tanh mechanical model, mean absolute bond force vanishes, periodic force therefore identically zero, free sinusoidal displacement cannot generate single-harmonic tanh link. No exclusion of generic nonlinear or higher bandwidth motion.
+
+Author-only ten DOP853 prescribed-drive runs, max action discrepancy 1.61196045e-9, work ledger 1.13755663e-8, diagnostic refinement 1.24210320e-9. One seed, selected material and prepared bound state, finite windows, size/step varied together, no independent CI/lab. Not an arithmetic generator.
+
+I107 pending. [I139](INTEGRATION_I139_MULTIHARMONIC_LINK.md) extends the recurrence to a finite bandwidth and measures signed outgoing action; pending manager audit, NOT promoted. P1/G1 OPEN.
