@@ -1294,3 +1294,14 @@ For a uniform semi-infinite reciprocal array with real nonzero single-harmonic c
 Author-only ten DOP853 prescribed-drive runs, max action discrepancy 1.61196045e-9, work ledger 1.13755663e-8, diagnostic refinement 1.24210320e-9. One seed, selected material and prepared bound state, finite windows, size/step varied together, no independent CI/lab. Not an arithmetic generator.
 
 I107 pending. [I139](INTEGRATION_I139_MULTIHARMONIC_LINK.md) extends the recurrence to a finite bandwidth and measures signed outgoing action; pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I139 manager audit integration — finite-bandwidth reciprocal contact (2026-12-07)
+
+Source: [BOARD M141](BOARD.md), blob 4886325004fdb5a361d7d313b2dc2ad3ac8dbf60, ACCEPT scoped analytical result only; [I139](INTEGRATION_I139_MULTIHARMONIC_LINK.md), blob 9f6134b389c69a72b8abd721d88ce6bef11cc0a3, commit e49cd59373a77568633fb95e6165b50e7f1c7dc6. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+For uniform half-line hopping J and real nonconstant contact g with finite Fourier support [-m,m], nonzero extreme coefficients and m O<=2J/3, at least 6m consecutive in-band/edge Floquet sidebands have vanishing l² bulk tails. Removing m indices at each end leaves at least 4m receiver constraints, except possibly one detuning resonance; at least 2m consecutive paired zeros remain. Extreme coefficients propagate both directions, excluding every normalizable Floquet eigenstate. Compact Cesaro local action tends to zero, not a pointwise decay or rate. Conditional exact finite-bandwidth periodic autonomous tanh contact implies force identically zero, then free sinusoidal displacement contradicts finite trigonometric polynomial (complex poles). Infinite Fourier support not covered. No arithmetic spectrum.
+
+Author-only ten finite DOP853 prescribed-contact runs, max action error 2.84930326e-8, work ledger 2.01074640e-7, flux ledger 2.77055906e-8. Fine final local action static .972363673, fundamental 1.28086296e-6, third .000187777570, power 1.47744124e-6, random 1.63381873e-6. One seed, selected parameters, prepared state, size/step jointly varied, finite windows, no independent CI/lab, autonomous corollary analytic only.
+
+I107 pending. [I140](INTEGRATION_I140_INFINITE_HARMONIC_TAILS.md) finite-window perturbation bounds and fully reciprocal mechanical tests, pending manager audit, NOT promoted. P1/G1 OPEN.
