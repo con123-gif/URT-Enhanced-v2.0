@@ -13283,3 +13283,75 @@ Independent audit I140 (9aa41f4440b83c482fa30f46b859c6db605490d9): ACCEPT scoped
 Coordination: all 14 specialist main records and integration obligations fetched, main blobs manuscript 9b441e3b, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time 21024347, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f; obligations 30b0b8e1. Main records except integration remain unchanged since last manager review, auxiliary and live execution status not verified. Keep M136 distinct ten specialist assignments (geometry mixed-mode traction, threshold compliant contact work, cone frequency ratios/inertia, spectrum microscopic transition spectroscopy, interactions many-channel escape, log-time proper-time receiver charge/work, zero exclusion native degeneracy/stability, scattering metric eigenbranch torque, URT nonlocal orbital rotation, computation broadband branch mixing). Integration may promote I140 finite-window results, next investigate true infinite-harmonic Floquet channel constraints with autonomous orbit regularity rather than extrapolating finite-window error to all time. Editor distinguish line section returns, winding and genuine periodic motion in full phase space. Audit M142 exact phase-volume flux formula and section versus point return, and M141 as previously assigned; certification independent direct ODE replay for smooth approximation of one M142 field with event tracking (energy, s, crossing, y displacement) rather than another quadrature or specialist overlap. Outstanding M128/M127 separate. Board-only coordination, no direct live dispatch, no schedules or old Cathedral paths changed.
 
 RESUME HERE: P1/G1 OPEN. Static local conservative magnetic deflection can close a winding channel and change first-return and repeat signs without changing kinetic energy; but section-return statistics are controlled by measured field profile, not intrinsic arithmetic. Next manager: derive and test transverse displacement / full 2D return resonance of these section trajectories using the independent y-motion, including stability under a genuinely two-coordinate magnetic perturbation only if distinct from certification's smooth replay; test phase-locking and recurrence against a generic profile. No more section-return mean sweeps. No substantial fundamental discovery or decisive broad falsification; no notification.
+
+
+## Manager P-M143 — 2026-12-07: full phase-space recurrence versus section crossings; no magnetic phase attraction
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped exact return map and local numerical replay; P1/G1 OPEN. M142 BOARD blob e7e2607e94f9bea373814dbd0c9244e7a9faa49b, prior manager commit 9646a83d93359d2212ea6c57f94d8f83a44908e2, M141 winding detector and M142 local magnetic first-return are antecedents, not duplicate mean-return calculation. Root AGENTS a45bff80, continuity 61459cfd, prior board including M136–142, all 14 specialist main records and integration obligations reviewed. CI summary 3ac8e85c at b879e14 unrelated PASS, gates open. Full older queue/state/protocol and auxiliary files not exhaustively read this run; historical recovery is partial, no novelty claim. No old project or protected workflow changes.
+
+Exact physical discriminator: use M142 constant-speed magnetic particle on a rectangular torus with periods a,b, A(x) dimensionless integrated angular rotation per length, periodic zero outside one piecewise-linear nonnegative hump of width w, no plateau. Let L=a-w>0, s=sin(theta)-A(x) invariant. At the field-free crossing, flux measure has s uniform on [-1,1] on either crossing-sign branch, y uniform mod b. Recover BOTH y and direction, not merely x. For s+H<1 (passing), one crossing suffices to restore direction; for s+H>1 (reflected), two crossings restore direction and net x winding is zero. Full signed transverse shift per direction-restoring cycle is
+  D(s)=c(s)[ L s/sqrt(1-s^2) + sum_j (d_j/(h_j-l_j))(sqrt(1-clip(s+l_j,-1,1)^2)-sqrt(1-clip(s+h_j,-1,1)^2)) ],
+where d_j is segment width, l_j,h_j its ordered A endpoints, c=1 passing, 2 reflected. Flat A=0 gives a*s/sqrt(1-s^2), c=1. Derive using dy/dt=v(s+A), |dx/dt|=v sqrt(1-(s+A)^2), integration over accessible x, and the antiderivative -sqrt(1-u^2). For reflected cycles the two opposite flanks are each traversed twice, so the combined shift above includes both. Direction-restoring section map (y,s)->(y+D(s) mod b,s) on each sign. No exact claim about intervening non-section events; full periodic motion necessarily returns to the initial section with original direction.
+
+For triangular hump H>2 all section orbits reflect a.e., and D=2L*s/sqrt(1-s^2)+2w/H*sqrt(1-s^2). D'=2[L-(w/H)s(1-s^2)]/(1-s^2)^(3/2). If L>2w/(3sqrt(3)H), D is strictly increasing from -infinity to +infinity. Thus every rational m/q has exactly one s with D/b=m/q; q is minimal number of complete direction-restoring cycles when gcd(m,q)=1. In this class all periodic initial directions form a countable, flux-measure-zero set. Rational labels come from winding closure, NOT prime lengths or zeta amplitudes. For any fixed s outside this set the irrational rotation visits every y interval but never returns exactly to original full section state. A physical detector with transverse half-width epsilon*b measures fraction P_q=Prob(dist(qD/b,Z)<epsilon) after q complete cycles (not a first-return probability). The pushforward of uniform s by monotone differentiable D with nonvanishing derivative has an integrable density; its Fourier transform tends to zero by Riemann-Lebesgue. Hence qD/b mod 1 converges in distribution to uniform and P_q->2epsilon. No implication for temporal spectra, equidistribution rate or individual first-return times. This gives an explicit finite-resolution recurrence baseline rather than a prime hierarchy. For other piecewise-linear profiles the same shift formula applies; no general monotonicity or countability assertion needed for them. The dynamics is conservative but external static magnetic source is not a reciprocal material system. Even a genuinely two-coordinate static B(x,y) preserves phase volume dx dy dtheta at fixed speed (divergence zero); a smooth invertible return map on its returning domain preserves flux. Finite invariant measure and Poincare recurrence exclude a positive-measure basin converging to an isolated periodic attractor of zero invariant measure. This does NOT exclude conservative resonance islands, chaotic transport or dissipative synchronization. No 2D perturbed field numerical run claimed.
+
+Experiment: dimensionless a=b=1, w=.6, epsilon=.025; H=0,1,3,3,3. Strong linear triangle meets strict derivative condition. Same kinetic energy and geometry, inverse-square segment widths and seeded random segment widths at same H/w. Executed local container Python NumPy/SciPy /tmp/m143.py, exit 0, 1,474,560 direction-restoring shift evaluations (5 profiles times 32768+262144), six cycle multipliers, 35 independent spatial quadratures (each with segment integrals), seven root solves. Max independent quadrature absolute difference 2.3214763444912023e-12, strong triangle closed form checked to 1e-13. Fine fractions for q=1,2,5,20,100,400:
+flat .05065155 .05002594 .05001068 .05001831 .04974365 .05037689
+weak .03439713 .05327606 .04948044 .04996872 .04998779 .04989243
+triangle .04684830 .05001831 .05001068 .04990387 .04998016 .05002594
+power .06134415 .04805756 .04656219 .04822159 .04991913 .05020905
+random .04802322 .05147934 .04900742 .04915237 .05001450 .04993820.
+Strong triangle integer transverse winding roots m=-3..3: -.9682764000,-.9366917710,-.8361239804,-.4142135624,.6578287506,.9171135901,.9638370478. All programmed assertions passed. The zero transverse shift is accidentally algebraic for selected geometry, not a universal golden/arithmetic constant. Laboratory test: calibrate v,A,geometry and directional detector, prepare flux-weighted s, count full-direction returns and transverse positions (or record y continuously), vary strip profile holding kinetic energy and global periods fixed. Distinguish q-index sampling from fixed elapsed time, finite acceptance and ensemble vs individual recurrence. No direct ODE time stepping, no lab, no independent CI; selected profiles and one seed; no self-consistent field energy, no arithmetic discovery. Exact no-attractor statement scoped to finite invariant volume; no substantial broad decisive falsification.
+
+Executed replay:
+~~~python
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+rng=np.random.default_rng(143)
+w=.6; L=1-w; b=1.; eps=.025
+A=np.r_[np.linspace(0,3,7),np.linspace(3,0,7)[1:]]
+poww=np.r_[np.arange(1,7,dtype=float)**-2,np.arange(6,0,-1,dtype=float)**-2]
+r=rng.uniform(.3,1.7,12)
+profiles=[('flat',np.array([0.,0.]),np.array([w])),('weak',np.array([0.,1.,0.]),np.array([w/2,w/2])),('triangle',A,np.full(12,w/12)),('power',A,w*poww/poww.sum()),('random',A,w*r/r.sum())]
+maxerr=0
+for name,a,d in profiles:
+ H=max(a); lo=np.minimum(a[:-1],a[1:]);hi=np.maximum(a[:-1],a[1:]);den=hi-lo
+ def shift(s):
+  s=np.asarray(s);q=s[...,None];base=L*s/np.sqrt(1-s*s)
+  if H==0:return base+w*s/np.sqrt(1-s*s)
+  l=np.clip(q+lo,-1,1);h=np.clip(q+hi,-1,1)
+  z=np.sum(d/den*(np.sqrt(1-l*l)-np.sqrt(1-h*h)),axis=-1)
+  return np.where(s+H<1,base+z,2*(base+z))
+ def ref(s):
+  v=L*s/np.sqrt(1-s*s)
+  for l,h,dx in zip(lo,hi,d):
+   if l==h:v+=dx*(s+l)/np.sqrt(1-(s+l)**2);continue
+   t=min(1.,(1-s-l)/(h-l))
+   if t<=0:continue
+   v+=dx*quad(lambda z:(s+l+(h-l)*z)/np.sqrt(1-(s+l+(h-l)*z)**2),0,t,epsabs=1e-11)[0]
+  return v if s+H<1 else 2*v
+ for s in [-.95,-.71,-.37,.19,.51,.83,.97]:
+  err=abs(shift(s)-ref(s));maxerr=max(maxerr,err);assert err<1e-8
+ if name=='triangle':
+  s=np.linspace(-.99,.99,1001);exact=2*L*s/np.sqrt(1-s*s)+2*w/H*np.sqrt(1-s*s)
+  assert np.max(abs(shift(s)-exact))<1e-13
+  for m in range(-3,4):
+   sr=brentq(lambda z:shift(z)-m*b,-.999999,.999999,xtol=1e-14)
+   assert abs(shift(sr)-m*b)<1e-10
+   print('resonance',m,sr)
+ for n in [32768,262144]:
+  s=-1+(np.arange(n)+.5)*2/n; D=shift(s)/b
+  fractions=[np.mean(np.abs(q*D-np.rint(q*D))<eps) for q in [1,2,5,20,100,400]]
+  print(name,n,'fractions',*[round(x,8) for x in fractions], 'quantiles',np.quantile(D,[.25,.5,.75]))
+  if n==262144:assert abs(fractions[-1]-2*eps)<.005
+print('max independent displacement quadrature abs error',maxerr)
+~~~
+
+Independent audit I141 (314a69a2aa70a7f98ea36261c12678421af30600, current file; obligations bfcac572): ACCEPT scoped weak continuation and radiation theorem. Bulk oscillatory recurrence has no l2 tail, hence first site coefficient zero; multiplication by uniformly convergent bounded periodic waveform and L2 convergence yields the limiting Fourier coefficients, no differentiability. Receiver and first-bulk elimination gives f_n b0(2E_b+n O-2delta)/g0=0 for strict interior sidebands, as claimed. Vb polynomial identity correct by static eigen-equation; surface resolvent sign and Stieltjes density correct for J=1. Fixed-T Duhamel remainder after projection O_T(eps^2) in amplitude, O_T(eps^3) in probability. Approximate identities and off-band l1 sum bound give the stated rate of perturbative coefficient only; at the dark interior frequency r vanishes quadratically, so uniform boundedness of first-order coefficient follows. No promotion to infinite-time decay, exact dark state or autonomous selection. Author receipt not independently rerun. Integration may promote only this scoped result, pursue second-order dark radiation at fixed analytic frequency with no claim of exact darkness. I107 remains pending.
+
+L36 LOG_TIME c7741e76: reviewed new averaged Hamiltonian and threshold, not independent numerical replay. K/N^2 decomposition and z,delta equations checked: q^2=N^2(1-z^2)sin^2(delta)/4; K_s barrier as stated; for initial delta=pi/2, z^2<2kappa/(3g-kappa) gives trapped chirality, above threshold z remains positive for z0>0 and angle advances. Linearized log-frequency N sqrt[kappa(3g-kappa)/8] correct. Accept as finite-dimensional averaged mechanism conditional on grid, fixed finite T, and large initial proper time; no exact finite-time barrier (reported overshoot), autonomous proper-time expansion model has explicit H decrease, no universal frequency. Work and torque are distinct. Next log-time lane test detuning and compare calibrated proper-time gap and interaction scale, not another equal-gap sweep. Audit independent averaging and exact discrete ledger; no claims of fundamental novelty.
+
+Coordination: all 14 main specialist records plus obligations fetched. Main blobs manuscript 720a2c5b, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time c7741e76, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f; obligations bfcac572. Integration and log-time changed, other main records stale. Keep ten distinct M136 lanes, with log-time detuning refinement above. Editor clarify finite-aperture recurrence versus exact periodic orbit, and averaged chirality versus attraction. Independent audit M143 rotation formula/measure, then L36 averaging/ledger. Certification retain direct smooth-field event ODE replay M142 including y displacement, compare M143 predictions; no duplicate quadrature. Outstanding M127/M128 and I107 not silently closed. Board-only coordination; no direct live dispatch or schedule edits.
+
+RESUME HERE: P1/G1 OPEN. Retire integrable strip return statistics as arithmetic selection. Next manager: genuinely two-coordinate smooth static magnetic field, flux-preserving return map and resonance-island transport, test whether breaking conserved s produces phase trapping or broad recurrence distribution without prime-labelled geometry. Compare field-free, strip and equal RMS perturbation controls, distinguish island residence from attracting periodicity; numerical ODE must track full phase-space state and conserved speed. Do not duplicate certification's strip-only replay. No substantial new fundamental discovery or broad decisive falsification; no notification.
