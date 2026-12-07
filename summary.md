@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-07T04:35:46Z · [run 47750240412](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47750240412) · `d8e0fed` · push · checkpoint #95
+2026-12-07T08:28:15Z · [run 47779968515](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/47779968515) · `6142ca4` · push · checkpoint #96
 
-55 checks · 2 run now · 55 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+56 checks · 3 run now · 56 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 90 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 91 | 0.03s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 8 | 0.73s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 3 | 1.95s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 1 | 7.45s |
@@ -36,7 +36,7 @@
 | s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass ↻ | 3 | 4.49s |
 | s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 2 | 24.07s |
 | s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 10 | 50.82s |
-| s2 | `s2.gate_a_frame_rule` | P2.3 | classification | yes | ✅ pass | 1 | 29.41s |
+| s2 | `s2.gate_a_frame_rule` | P2.3 | classification | yes | ✅ pass ↻ | 1 | 29.41s |
 | s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass ↻ | 9 | 35.9s |
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 16 | 46.73s |
 | s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass ↻ | 2 | 15.61s |
@@ -57,7 +57,8 @@
 | s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 11 | 0.66s |
 | s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 9 | 1.36s |
 | s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 11 | 2.07s |
-| s4 | `s4.ih_selection_face_su2` | P4.3 | classification | yes | ✅ pass ↻ | 4 | 4.57s |
+| s4 | `s4.ih_selection_face_su2` | P4.3 | classification | yes | ✅ pass | 5 | 2.7s |
 | s4 | `s4.pencil_jump_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 2 | 7.99s |
 | s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 3 | 36.66s |
 | s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 3 | 22.53s |
+| lead | `lead.review_s4_ih_selection_face_su2` | P4.3 | review | no | ✅ pass | 1 | 218.13s |

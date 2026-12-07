@@ -1,0 +1,61 @@
+ok  12 icosahedron vertices (0, ±1, ±phi) cyclic
+ok  each vertex has 5 neighbours at distance 2
+ok  20 triangular faces
+ok  60 proper rotations, as distinct vertex permutations
+ok  P (inversion on faces) is a fixed-point-free involution
+ok  P commutes with all 60 rotations
+ok  c_{Pf} = -c_f
+ok  Ph (chi_4 isotypic projector, rational) is a rank-8 orthogonal projector
+ok  P Ph P = Ph
+ok  O1_k, O2_k antisymmetric and kill constants
+ok  P O_k P = -O_{k'} (k' antipode), pentagons and pentagrams
+ok  W = sum O2_k commutes with A5
+ok  P W P = -W (W is I_h-odd)
+ok  W lives on the hidden 8 and W^2 = -15 Ph, so J = W/sqrt15
+ok  C^T C = s I (C spans an A5 3-summand)
+ok  s = 30*sqrt(5) + 70, 1/s = 7/40 - 3*sqrt(5)/40 in Q(sqrt5)
+ok  g C = C M_g for all 60 rotations (span C is A5-stable)
+ok  f3 = J-linear part of Ph N_P Ph is non-zero
+ok  f1 is equivariant under the rotation of order 2
+ok  f2 is equivariant under the rotation of order 2
+ok  f3 is equivariant under the rotation of order 2
+ok  f1 is equivariant under the rotation of order 5
+ok  f2 is equivariant under the rotation of order 5
+ok  f3 is equivariant under the rotation of order 5
+ok  rotations of orders 2 and 5 with product of order 3 generate A5 (presentation <2,3,5>), so f1, f2, f3 are A5-equivariant
+ok  f1, f2, f3 commute with W
+ok  P f1 P = f1, P f2 P = -f2, P f3 P = f3
+ok  f1, f3 kill constants; f2 moves them
+ok  [f1,f1]=al f1, [f1,f2]=be f2, [f2,f2]=ga f1, [f3,f3]=mu f3 (e1,e2 -> e3)
+ok  f3 commutes with f1, f2 (disjoint supports)
+   al, be, ga, mu = 1 1 600*sqrt(5) + 1400 -2 + 2*sqrt(5)/3
+ok  exactly 7 non-zero A5-equivariant Lie-hom images in <f1,f2,f3> (all real)
+ok  Lie hom check on all 9 pairs for (a,b,c) = (0, 0, -9/8 - 3*sqrt(5)/8)
+ok  Lie hom check on all 9 pairs for (a,b,c) = (1/2, -sqrt(7/3200 - 3*sqrt(5)/3200), 0)
+ok  Lie hom check on all 9 pairs for (a,b,c) = (1/2, -sqrt(7/3200 - 3*sqrt(5)/3200), -9/8 - 3*sqrt(5)/8)
+ok  Lie hom check on all 9 pairs for (a,b,c) = (1/2, sqrt(7/3200 - 3*sqrt(5)/3200), 0)
+ok  Lie hom check on all 9 pairs for (a,b,c) = (1/2, sqrt(7/3200 - 3*sqrt(5)/3200), -9/8 - 3*sqrt(5)/8)
+ok  Lie hom check on all 9 pairs for (a,b,c) = (1, 0, 0)
+ok  Lie hom check on all 9 pairs for (a,b,c) = (1, 0, -9/8 - 3*sqrt(5)/8)
+ok  exactly 3 of the 7 are I_h-stable (b = 0, since P f2 P = -f2 and images are distinct)
+ok  the other 4 form 2 P-swapped pairs b <-> -b
+ok  an su(2) of the 7 kills constants iff b = 0 (iff I_h-stable)
+ok  proj_z fixes f1, f2, f3
+ok  proj_z N_P(e1) lies in <f1,f2,f3>(e1)
+ok  proj_z N_P = (2) f1 + (0) f2 + (1) f3 on all of R^3
+ok  proj_z N_P has no f2 part and both f1, f3 parts non-zero
+ok  proj_z N_P is not a subalgebra direction
+ok  proj_z N_Q(e1) lies in <f1,f2,f3>(e1)
+ok  proj_z N_Q = (-1 + sqrt(5)) f1 + (0) f2 + (23/4 + 11*sqrt(5)/4) f3 on all of R^3
+ok  proj_z N_Q has no f2 part and both f1, f3 parts non-zero
+ok  proj_z N_Q is not a subalgebra direction
+ok  (VC) on the full N_P: no su(2) of the 7
+ok  (VC) on proj_z N_P: exactly one su(2), the diagonal (a,b,c) = (1, 0, -9/8 - 3*sqrt(5)/8)
+ok    it is a = 1/al, c = 1/mu: the diagonal f1/al + f3/mu (N_P)
+ok  (VC) on the full N_Q: no su(2) of the 7
+ok  (VC) on proj_z N_Q: exactly one su(2), the diagonal (a,b,c) = (1, 0, -9/8 - 3*sqrt(5)/8)
+ok    it is a = 1/al, c = 1/mu: the diagonal f1/al + f3/mu (N_Q)
+ok  Lie{pentagons} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)
+ok  Lie{pentagrams} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)
+ok  Lie{both} has dimension >= 171 mod 999983; all kill 1 and are antisymmetric, so = so(1^perp) = so(19)
+PASS 59 checks, 217.8 s

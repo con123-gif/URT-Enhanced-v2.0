@@ -1,7 +1,7 @@
 {
- "runs": 95,
+ "runs": 96,
  "passes": {
-  "infra.team_structure": 90,
+  "infra.team_structure": 91,
   "s4.gl4_colour_closure": 11,
   "redteam.omega_m_look_elsewhere": 11,
   "s1.map_spec": 12,
@@ -35,7 +35,7 @@
   "lead.review_s4_a5_brackets": 3,
   "s2.gate_a_c_structure": 3,
   "s3.no_native_scale_label": 3,
-  "s4.ih_selection_face_su2": 4,
+  "s4.ih_selection_face_su2": 5,
   "redteam.review_s2_gate_a_ledger": 4,
   "s1.hopf_c4_native_lines_j_weights": 3,
   "s1.v61_c11_source_scale": 3,
@@ -55,8 +55,9 @@
   "s4.pencil_jump_algebras": 2,
   "lead.review_s4_a5_stable_su3_census": 1,
   "s1.hopf_pc4_c_real_points": 2,
-  "s2.gate_a_frame_rule": 1
+  "s2.gate_a_frame_rule": 1,
+  "lead.review_s4_ih_selection_face_su2": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-07T04:35:46Z"
+ "last_time": "2026-12-07T08:28:15Z"
 }
