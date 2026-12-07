@@ -1,0 +1,7 @@
+id = "redteam.review_s1_v61_chain"
+lane = "redteam"
+problem = "P1.2"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

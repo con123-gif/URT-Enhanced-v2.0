@@ -4,7 +4,7 @@
 - Lane: s1
 - Type: CLASSIFICATION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact, for the archived operator and under Hypothesis L)
-- Review: pending
+- Review: agreed (redteam 2026-12-07, `REVIEW.md`, check `redteam.review_s1_v61_chain`, one review for the s1 v61 chain; nits, no statement change)
 - Executed: sandbox 2026-12-04 (exit 0; 100 reported checks plus 40,473 inner assertions; 33.2 s; stdlib + numpy);
   `team_ci.py run --only s1.v61_link_dressed_deformations` pass; team CI: see the lane notebook
 - Check: `s1.v61_link_dressed_deformations`

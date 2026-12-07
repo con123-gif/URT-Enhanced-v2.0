@@ -4,7 +4,7 @@
 - Lane: s1
 - Type: CLASSIFICATION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact, archived v61 lattice, flat and pure-gauge links, under Hypothesis L, the T-tie and the reading of C13 below)
-- Review: pending
+- Review: agreed (redteam 2026-12-07, `REVIEW.md`, check `redteam.review_s1_v61_chain`, one review for the s1 v61 chain; nits, no statement change)
 - Executed: sandbox 2026-12-04 (exit 0, 109 checks, 27 s; numpy + sympy + python-flint); `team_ci.py run --only s1.v61_t_tie_holonomy_pole` pass (23.9 s); team CI run 47374685128 on 4bb472b: pass (20.4 s)
 - Check: `s1.v61_t_tie_holonomy_pole`
 

@@ -4,7 +4,7 @@
 - Lane: s1
 - Type: CLASSIFICATION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact, for the archived operator and under Hypothesis L below)
-- Review: pending
+- Review: agreed (redteam 2026-12-07, `REVIEW.md`, check `redteam.review_s1_v61_chain`, one review for the s1 v61 chain; nits, no statement change)
 - Executed: sandbox 2026-12-04 (exit 0, 106 checks, 4.6 s, stdlib + numpy); `team_ci.py run --only s1.v61_site_matter_factor` pass (4.3 s); team CI: pending
 - Check: `s1.v61_site_matter_factor`
 

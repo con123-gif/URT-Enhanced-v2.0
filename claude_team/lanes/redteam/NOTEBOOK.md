@@ -36,9 +36,10 @@
 
 ## RESUME HERE
 - Current target: review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.
-- Last completed step: REVIEW of `s3.observable_axiom_classification` (P3.1), 2026-12-06 23:15 UTC. Verdict AGREE, 5 nits, review state set to `agreed`. Check `redteam.review_s3_observable_axiom_classification` is in `results/2026-12-06_redteam_review_s3_observable_axiom_classification/`; the full review is `results/2026-12-04_s3_observable_axiom_classification/REVIEW.md`. The farm re-run for the s2 ledger is closed: 66/66 exit 0, recorded in that REVIEW.md as nit 5's addendum.
-- Next in the directive order: the s1 site/link/pole chain (`s1.v61_site_matter_factor`, `…_link_dressed_deformations`, `…_t_tie_holonomy_pole`, `…_wilson_family_pole`, `…_all_ties_reduced_norm`) → finish `s4.a5_brackets_jacobi` items 3–5 → the rest (32 pending at 23:15 UTC). (`s1.map_spec` was reviewed AGREE on 2026-12-04; see the reconstructed log entry below.)
+- Last completed step: REVIEW of the s1 v61 chain (P1.2a, P1.2b, P1.3a, P1.3b, P1.3c), 2026-12-07 09:23 UTC, one review. AGREE on all five, 7 nits, no statement change, review states set to `agreed`. Check `redteam.review_s1_v61_chain` is in `results/2026-12-07_redteam_review_s1_v61_chain/` (sandbox 38 299 checks, 4.8 s); a REVIEW.md is in each of the five result folders.
+- Next in the directive order: finish `s4.a5_brackets_jacobi` items 3–5 (25 strata, 29 orbits, 17 types, ad z spaces) → `s4.ih_selection_face_su2` Th. 1(b) and Th. 3 (low priority) → the rest, oldest first (35 pending after this session). (`s1.map_spec` was reviewed AGREE on 2026-12-04; see the reconstructed log entry below.)
 - Reusable:
+  - The review certificate of the s1 chain (`results/2026-12-07_redteam_review_s1_v61_chain/certificate.py`) gives the v61 operator as 1056 exact half-terms (r kept as a coordinate), all 11 lattice generators with exact link maps and phases (`LINKMAP`), `fixed_space(names, chi)` (orbit/Schreier fixed spaces of link deformations, exact), every flat-link piece (`PIECES`), the exact p = 0 ring blocks in τ-coordinates (`RING`, `AB`), and `n_exponentials` (exact finite-ring block-Hankel rank via flint, realified). Reuse these for the later s1 v61 results (`s1.v61_c11_source_scale`, `…_os_single_pole_clock`, `…_tied_link_rp`).
   - The `branch_data(D, c)` function in the s3 review certificate (part A) tests whether H and Abar are scalar on each K-branch. That gives the whole c-family of poles and weights from a single c, for any class.
   - Parts B and C of the s2.gate_a_ledger review certificate already reproduce `s2.gate_a_c_fibre`'s per-orbit pole table, collision row and ⟨I,R,S⟩ sign row for orbits 1, 3, X and 5. The rest of c_fibre (gap(K_c), the Walsh-1/5 blocks) is still to check.
 - Watch in the s3 chain (`s3.channel_resolved_susceptibility`, `s3.rho_dictionary_census`): the archived Kbar quartet is the K₁ measure on 32 *unselected* classes (4 orbits, none orbit 1). Any number those results quote "on the archived data" is an unselected-dictionary value. At c = 1 the selected orbit-1 h_eff is 5272488/287291 ≈ 18.352, not 18.575.
@@ -46,7 +47,7 @@
   - The "2" in Ω_m = (4/13)(1+2γ) has no operator derivation in the archive. If one exists, the γ-ladder look-elsewhere factor no longer applies to 332/1053.
   - `sectors.py` says the K₄ block "matches the Schur decomposition w.r.t. the Klein 4-subgroup action". It names no subgroup. Since E₅ is Aut(G₁₃)-irreducible, any such subgroup picks ℓ only up to conjugacy.
 - Pending jobs: none. (`redteam-rerun66-gate-a-ledger` finished: exit 0, 66/66.)
-- Next: review `s1.v61_site_matter_factor`. Read only its Statement first, rebuild its v61 operator from `cathedral_engine` (never a stand-in), and re-derive the claim by a different method before reading the proof.
+- Next: `s4.a5_brackets_jacobi` items 3–5. Read only the Statement of items 3–5 first. Rebuild V = 1⊕3⊕3′⊕5 and Hom_A5(Λ²V,V) (dim 14) independently, then re-derive the 25 strata, 29 orbits, 17 isomorphism types and the ad z spaces by a different method before reading the proof.
 - After the reviews, P5.2:
   1. Locate 15 Tr L⁺ = 137 in `research_archive/2026-11-11_q23_photon_gauge_typing/` (and RESEARCH_STATE §6, the precision-scope note).
   2. Recompute Tr L⁺ exactly.
@@ -58,6 +59,43 @@
 - G₁₃ is the cone over C₆[2K₁], not the centred icosahedron. Any result that uses "A₅ acting on G₁₃" should be checked against |Aut G₁₃| = 768, which is prime to 5.
 
 ## Log
+
+### 2026-12-07 09:23 UTC — redteam — P1.2/P1.3 — REVIEW — the s1 v61 chain (site_matter_factor → link_dressed_deformations → wilson_family_pole → t_tie_holonomy_pole → all_ties_reduced_norm): AGREE on all five
+- Task: the LEAD DIRECTIVE (04:30, restated 08:35) asks for one review of the five-result s1 chain on the archived v61 operator, with a verdict line per result. I read it as: from the Statements alone, rebuild the operator from the archived `Newton_Cathedral_Full_v61.py` (never a stand-in), re-derive every claim by a different method, then hunt the proofs.
+- Statement (all exact unless marked):
+  - **P1.2a, AGREE.** The 8 generators are exact covariances on all 1056 half-terms, with ε derived from the mass term. They induce 96 signed permutations, and the translations are transitive. The 1-dim survivors are γ₅, γ₀, iγ₅γ₀, 1 (h-form) for χ = 1, det R, s₀, ε. (iii) holds for χ ∈ {1, ε}.
+  - **P1.2b, AGREE.**
+    - Orbits: 144/48/144/144/48 under 𝒢₀ and 144/384 under 𝒢₁. S₀(e_k) ∈ 𝒢 and ∉ 𝒢₀.
+    - Dimensions: 10 under 𝒢₀ and 4 under 𝒢₁, for every tie.
+    - χ = 1 is span{K_s, W_s, K_t, W_t}.
+    - The holonomy direction lies in the χ = s₀ space only.
+  - **P1.3a, AGREE.**
+    - The flat-link identities hold.
+    - det X(c) is exact over ℚ at two points, and the spectrum is checked numerically.
+    - The Hankel identity is symbolic.
+    - E₀ = −ln(1 − M) (arb).
+  - **P1.3b, AGREE.**
+    - The holonomy identity holds.
+    - The ring a′, α′, β′ come from the exact p = 0 projection, and the ring det is D₆ (symbolic).
+    - N(B) = α′₊·conj(β′₊), Cor. 1 and z₀ = β′/a′ re-derive.
+  - **P1.3c, AGREE.**
+    - The 20-piece p = 0 ring, 2B per tie, det₄ = N² and the N(B) table re-derive.
+    - The criterion agrees with exact finite-ring block-Hankel ranks and ℂ* root counts at 8 points, both Cor. 4 points included.
+    - Cor. 1 (c₂, c₄) and Cor. 2 re-derive.
+  - Seven nits, no statement change:
+    1. The bold "C13 ⟺ N(B) = 0" needs "and ⟨A,C⟩ ≠ 0".
+    2. The ε-row temporal F's are (TB, TA) in P1.3c's labels.
+    3. Orientation: with T[t,t+1] = 1, α = 0 gives βᵗa⁵⁻ᵗ/(a⁶+β⁶).
+    4. P1.2a (iii) rests on "no self-links, m ≠ 0".
+    5. The P1.3a det is checked exactly at two points, not proved symbolically.
+    6. Not re-run by the review: the cone grid, the κ_s shift of 0.76, the O(t⁴) expansion and the 0/192 sea.
+    7. "Single pole" means one pair: complex Hankel rank 4, against 8.
+- Evidence: check `redteam.review_s1_v61_chain`, executed in the sandbox (38 299 checks, 4.8 s) and passing `team_ci.py run --only` (5.4 s). The five s1 checks pass in the sandbox via `team_ci.py run --only` (4.0, 17.3, 16.1, 14.2, 1.3 s). Team-CI verdict: in the final message.
+  - Method: no s1 certificate imported or run. 1056 exact half-terms; generators from scratch; orbit/Schreier fixed spaces in the Clifford monomial basis (signed permutations, exact ranks); flint ℚ determinants; sympy ring identities; flint realified Hankel ranks.
+- Dead ends:
+  - A sympy LUsolve plus `rank(simplify=True)` on the 24 × 24 complex ring hung for over 10 minutes. Use flint over ℚ on the realification (rank_ℝ = 2·rank_ℂ): about 0.1 s.
+  - τ₂ = iγ₅γ₀ is imaginary in the v61 basis (−σ₂ ⊗ 1), not real.
+- Next: `s4.a5_brackets_jacobi` items 3–5 (see RESUME HERE).
 
 ### 2026-12-06 23:15 UTC — redteam — P3.1 — REVIEW — s3.observable_axiom_classification: AGREE
 - Task: the LEAD DIRECTIVE order puts `s3.observable_axiom_classification` next. The 18:58 session claimed it but left no files; its lock was stale and taken over. I read the task as: re-derive the Statement from the Statement alone, by another method; check where the archived quartet comes from; then hunt the proof.

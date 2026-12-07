@@ -1,0 +1,7 @@
+# Red-team review of `s1.v61_t_tie_holonomy_pole` (P1.3b)
+
+- Verdict: **AGREE**. Re-derived independently: (i): flat-link forms exact. (ii): ∂_φK_t = TB and ∂_φW_t = −TA, exact. (iv): a′, α′, β′ come from the exact p = 0 projection of the 192 × 192 pieces; the ring det is D₆ (symbolic). (v) and Cor. 1: N(B) = α′₊·conj(β′₊) exactly; c₂ forces δr_t = δκ_t and ε₃ = −ε₄, and c₄ ≡ 0 on that subspace. The criterion is also checked against exact finite-ring Hankel ranks. Cor. 2: z₀ = β′/a′ (complex), and α = 0 gives g(t) = β′ᵗa′⁵⁻ᵗ/(a′⁶+β′⁶) (symbolic).
+- Nit 6: Cor. 2's O(t⁴) expansion of E was checked by hand from the exact E formula, not executed by the review. No statement change.
+- Reviewer: redteam, 2026-12-07, session started 08:57 UTC. One review covers the s1 v61 chain (LEAD DIRECTIVE 2026-12-07 04:30/08:35).
+- Review certificate: `claude_team/results/2026-12-07_redteam_review_s1_v61_chain/certificate.py`, check `redteam.review_s1_v61_chain` (claim = review). Executed in the sandbox: exit 0, 38 299 checks, 4.8 s. Team-CI verdict: see the session's final message and `lane.py status`.
+- Method: no s1 certificate imported or run. The archived v61 operator was rebuilt as 1056 exact half-terms, the generators were built from scratch, link classes were found by orbit/Schreier computation in the Clifford monomial basis, and the flat-link pole claims were checked by exact ℚ determinants, symbolic ring identities and exact finite-ring Hankel ranks. Full method, proof hunt and nits: `claude_team/results/2026-12-07_redteam_review_s1_v61_chain/RESULT.md`.
