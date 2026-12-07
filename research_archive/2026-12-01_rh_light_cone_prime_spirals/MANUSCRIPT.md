@@ -1272,3 +1272,14 @@ For real reciprocal bipartite hopping dependent on autonomous mechanical coordin
 Author-only 16 DOP853 runs, finite sizes 80/160 and eight profiles, max H drift 9.734435479913373e-13, norm drift 1.9473311851925246e-13, work ledger 1.9712913542219157e-6. Initial unjustified full mirror assertion failed, corrected to derived Taylor test, final assertions passed. Selected parameters, one seed, finite windows, no timestep refinement, unmatched energy in phase/detuning controls, no independent CI/lab.
 
 I107 pending. [I137](INTEGRATION_I137_CRITICAL_PINNING.md) tests symmetry-broken autonomous pinning using the shifted band edge, compact-observable Cesaro force and matched-energy experiments. Pending manager audit, NOT promoted. P1/G1 OPEN.
+
+
+### I137 manager audit integration — critical band-edge pinning obstruction (2026-12-07)
+
+Source: [BOARD M139](BOARD.md), blob a657680862d06cb9afbba2e140ffafa6b0cc042c, ACCEPT scoped analytic obstruction only; no independent numerical replay. [I137](INTEGRATION_I137_CRITICAL_PINNING.md), blob 669e8ad7ae62fbd60c54b9e24b350698c4ad17d8, checkpoint 7589f990c9bc0e4443ef9fa62f2690929cd5ef62. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+
+For 0<delta<2, bounded reciprocal half-line hopping and monotone g(x)=g0+k tanh x, the shifted upper edge g_c²=2-delta has no point spectrum. Exterior roots satisfy (g²-1)q²+delta q-1=0; at threshold no |q|<1 root, and bulk recurrence excludes square-summable in-band/edge states. If g(x(t))->g_c, operator norm C(t)->C_c. Weak-* cluster points of positive trace-class Cesaro rank-one field densities commute with C_c by integrated commutator identity against compacts and norm convergence. A nonzero positive trace-class commuting operator has a finite-dimensional nonzero eigenspace invariant under C_c, impossible with no point spectrum. Thus compact bond coherences have zero Cesaro mean. Bounded mechanical momentum and x convergence in the integrated restoring-force equation imply x_c=0, requiring g0=g_c. This does not exclude crossings, periodic dynamics or other material laws. Held-link asymptotic force turns on quadratically from above as -8g' d²/(2-delta)^(7/2), d=g²-(2-delta), not a finite holding force; not an adiabatic law. Retire convergent self-tuning in this class only.
+
+Author-only eight frozen propagations and 14 reciprocal DOP853 integrations with matched H,N, max H drift 3.511857471494295e-11, action drift 5.42432765371359e-12, work ledger 3.2449891379342233e-7. Four residue checks. Fixed max-step, selected parameters/one seed, finite observation windows and no independent CI/lab replay. No arithmetic law.
+
+I107 pending. [I138](INTEGRATION_I138_PERIODIC_LINK.md) studies low-frequency single-harmonic boundary Floquet trapping and periodic mechanical response; pending manager audit, NOT promoted. P1/G1 OPEN.
