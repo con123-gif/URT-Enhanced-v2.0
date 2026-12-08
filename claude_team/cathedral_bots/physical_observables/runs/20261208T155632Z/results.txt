@@ -1,0 +1,23 @@
+native blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 clock modes 9 18 lowest vertex squared frequency 2.002558406375281 history shifted stiffness [9.9999951 7.9999951]
+local vertex charpoly 4 lambda*(lambda - 4)**3
+local vertex charpoly 8 lambda*(lambda - 6)*(lambda - 4)**3*(lambda - 2)**3
+local vertex charpoly 6 lambda*(lambda - 6)**2*(lambda - 4)**3
+local vertex charpoly 20 lambda*(lambda - 5)**4*(lambda - 3)**4*(lambda - 2)**5*(lambda**2 - 6*lambda + 4)**3
+local vertex charpoly 12 lambda*(lambda - 6)**5*(lambda**2 - 10*lambda + 20)**3
+dipole bound sum 0.9248865754764405
+dark eigen residual 2.9909660369790715e-15 hidden 4.867957878418562e-16 face incidence residual 7.511160900073576e-16 source singulars [0.14272774 0.14272774 0.14272774]
+dark eigen residual 2.9909660369790715e-15 hidden 4.867957878418562e-16 face incidence residual 7.511160900073576e-16 source singulars [0.14272774 0.14272774 0.14272774]
+192 random energy-charge controls min excess 5.59716769891954
+exact branch Q 0.1 energy residual 0.0 source singulars [0.01008593 0.01008593 0.01008593]
+exact branch Q 1.0 energy residual -2.220446049250313e-16 source singulars [0.10085927 0.10085927 0.10085927]
+exact branch Q 10.0 energy residual 0.0 source singulars [1.00859266 1.00859266 1.00859266]
+real Hess min [0.00033295 0.00033298 0.00034953] imag Schur first three [-1.60595874e-09  3.23388533e-04  3.33257790e-04] omega squared 2.0025622724737935
+nonuniform min 0.06069025726305254 sector 1 imag full min [-1.60595782e-09  3.23384066e-04]
+real branch Q 0.01 excess 6.872349429115632e-09 gradient 5.177366485314712e-10 imag Schur min -1.6059587421277022e-09 source singulars [6.33498492e-06 4.05356819e-06 2.53110191e-06] residue completeness 2.220446049250313e-16
+real Hess min [0.00332085 0.00332224 0.00349279] imag Schur first three [-9.42508051e-10  3.23574341e-03  3.32725062e-03] omega squared 2.00259114342045
+nonuniform min 0.060713638376796546 sector 1 imag full min [-9.42558001e-10  3.23529796e-03]
+real branch Q 0.1 excess 6.144762019766326e-07 gradient 6.497210564947752e-10 imag Schur min -9.425080508574632e-10 source singulars [5.71149808e-05 3.55399881e-05 2.33450667e-05] residue completeness 1.3322676295501878e-15
+real Hess min [0.032578   0.03262623 0.03453185] imag Schur first three [1.84873670e-10 3.21283986e-02 3.27256269e-02] omega squared 2.0026789868938617
+nonuniform min 0.06071859739243641 sector 1 imag full min [1.84790177e-10  3.20856001e-02]
+real branch Q 1.0 excess 2.9831749727593504e-05 gradient 6.5674358282985975e-09 imag Schur min 1.848736704614369e-10 source singulars [0.00028699 0.00015896 0.00012998] residue completeness 6.661338147750939e-16
+PASS
