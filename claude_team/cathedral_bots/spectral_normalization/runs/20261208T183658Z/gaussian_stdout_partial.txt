@@ -1,0 +1,53 @@
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+source hashes 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943 e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75
+static k [3.14159265 3.14159265 3.14159265 0.        ] Wilson row [0.    0.    0.    0.    0.    0.125 0.125 0.125 0.125 0.    0.   ] integer source direction [0 0 0 0 0 1 1 1 1 0 0] history sum squares 108799.20496127623
+CASE 6 2 0.0 base action/V -100070.33755529998 base min 240.6012397943234 base pot 0.00023954893318900048 base inverse 2657.5771550829572 real True base Wilson losses [0.00033741 0.00032424 0.00032672 0.00032672 0.00032672 0.00032672
+ 0.00032424 0.00033741]
+axis 0 period error 0.0 minima [(np.float64(-2.3562012177919818), np.float64(1.829886102117598)), (np.float64(-4.0918415308890653e-07), np.float64(9.313225746154785e-10)), (np.float64(1.570802150546887), np.float64(9.313225746154785e-10))] energy range 0.0 2.1437938902527094
+quad 3 nodes 150 H nodes 150 omitted 0.0 unstable mass 0.0 logZ/2pi -0.7452397341411743 relative winding W (0.11502336413262684-0.11502336643306839j) connected winding variance 0.9735392508780172 min H 240.59610168532095 bare mixture pot 0.00023956481036087264 Gaussian joint pot 0.0002395648113395024 inverse 2657.4010131454047 individual Wilson losses [0.00033741 0.00032424 0.00032673 0.00032673 0.00032673 0.00032673
+ 0.00032424 0.00033741]
+quad 6 nodes 300 H nodes 300 omitted 0.0 unstable mass 0.0 logZ/2pi -0.7452397388367564 relative winding W (0.11502335088330747-0.11502335086476961j) connected winding variance 0.9735392575074157 min H 240.59609962982196 bare mixture pot 0.00023956481036143686 Gaussian joint pot 0.00023956481134006636 inverse 2657.4010131391483 individual Wilson losses [0.00033741 0.00032424 0.00032673 0.00032673 0.00032673 0.00032673
+ 0.00032424 0.00033741]
+axis 1 period error 1.862645149230957e-09 minima [(np.float64(-1.451987283276505e-07), np.float64(1.0244548320770264e-08)), (np.float64(2.010990513907052), np.float64(90932.8686214108)), (-3.141592653589793, np.float64(31190.45749913901))] energy range 0.0 758825.190218484
+quad 3 nodes 162 H nodes 23 omitted 1.0938875698870182e-12 unstable mass 0.0 logZ/2pi -7.768593848423538 relative winding W (0.9999949281980873+3.175606570800982e-06j) connected winding variance 1.0143568017650928e-05 min H 240.47475824038335 bare mixture pot 0.00023954896334914228 Gaussian joint pot 0.00023954897624711892 inverse 2657.5766773924506 individual Wilson losses [0.00033741 0.00032424 0.00032672 0.00032672 0.00032672 0.00032672
+ 0.00032424 0.00033741]
+quad 6 nodes 324 H nodes 46 omitted 4.2107285099604256e-11 unstable mass 0.0 logZ/2pi -7.768651316666809 relative winding W (0.999994946068794+3.1755380534734145e-06j) connected winding variance 1.0107826785676899e-05 min H 240.46812416159088 bare mixture pot 0.000239548963109662 Gaussian joint pot 0.00023954897596218438 inverse 2657.5766805535386 individual Wilson losses [0.00033741 0.00032424 0.00032672 0.00032672 0.00032672 0.00032672
+ 0.00032424 0.00033741]
+CASE 6 2 0.005 base action/V -100133.26551411672 base min 240.22046632350177 base pot 0.00024001856471463654 base inverse 2652.37721558944 real True base Wilson losses [0.00033797 0.00032485 0.00032731 0.00032731 0.00032731 0.00032731
+ 0.00032485 0.00033797]
+axis 0 period error 0.0 minima [(np.float64(-2.3561831009513607), np.float64(1.8137384736910462)), (np.float64(-2.0773893208625037e-05), np.float64(9.313225746154785e-10)), (np.float64(1.570804699094252), np.float64(0.0))] energy range 0.0 2.124876576475799
+quad 3 nodes 150 H nodes 150 omitted 0.0 unstable mass 0.0 logZ/2pi -0.7410414572039867 relative winding W (0.11427000778769272-0.11427000924061137j) connected winding variance 0.9738847303083512 min H 240.21535460056154 bare mixture pot 0.0002400344528462704 Gaussian joint pot 0.00024003445382089617 inverse 2652.201641196896 individual Wilson losses [0.00033797 0.00032484 0.00032732 0.00032732 0.00032732 0.00032732
+ 0.00032484 0.00033797]
+quad 6 nodes 300 H nodes 300 omitted 0.0 unstable mass 0.0 logZ/2pi -0.7410414616958039 relative winding W (0.11426999405981504-0.11426999405898731j) connected winding variance 0.9738847369153288 min H 240.2153524010403 bare mixture pot 0.00024003445284683238 Gaussian joint pot 0.00024003445382145733 inverse 2652.2016411906957 individual Wilson losses [0.00033797 0.00032484 0.00032732 0.00032732 0.00032732 0.00032732
+ 0.00032484 0.00033797]
+axis 1 period error 9.313225746154785e-10 minima [(np.float64(-1.453801241778581e-07), np.float64(9.313225746154785e-09)), (np.float64(2.01162220979672), np.float64(90898.58667100407)), (-3.141592653589793, np.float64(31126.842875376344))] energy range 0.0 757955.0847954731
+quad 3 nodes 162 H nodes 23 omitted 1.0939108993805827e-12 unstable mass 0.0 logZ/2pi -7.767992781290974 relative winding W (0.9999949220974139+3.1808073497967374e-06j) connected winding variance 1.015576926943762e-05 min H 240.0945163958942 bare mixture pot 0.00024001859545029518 Gaussian joint pot 0.00024001860822356422 inverse 2652.3767347846833 individual Wilson losses [0.00033797 0.00032485 0.00032731 0.00032731 0.00032731 0.00032731
+ 0.00032485 0.00033797]
+quad 6 nodes 324 H nodes 46 omitted 4.2107837394381734e-11 unstable mass 0.0 logZ/2pi -7.768050249213238 relative winding W (0.9999949399896138+3.1807385814471614e-06j) connected winding variance 1.0119985051626479e-05 min H 240.0879093212691 bare mixture pot 0.00024001859520897132 Gaussian joint pot 0.0002400186079372254 inverse 2652.3767379489313 individual Wilson losses [0.00033797 0.00032485 0.00032731 0.00032731 0.00032731 0.00032731
+ 0.00032485 0.00033797]
+CASE 8 4 0.0 base action/V -87486.5688769877 base min 129.2991565610231 base pot 0.0008251541534896374 base inverse 6172.129362013337 real False base Wilson losses [4.07523233e-05 4.04116708e-05 4.04116708e-05 4.02985913e-05
+ 4.02985913e-05 4.04116708e-05 4.04116708e-05 4.07523233e-05]
+axis 0 period error 7.450580596923828e-09 minima [(np.float64(-1.1908632904764824), np.float64(-1.0250255167484283)), (np.float64(1.1908751269808378), np.float64(-1.0250255167484283)), (-3.141592653589793, np.float64(-4.368637919425964))] energy range -4.368637919425964 0.0
+quad 3 nodes 144 H nodes 144 omitted 0.0 unstable mass 0.0 logZ/2pi 2.570833130348542 relative winding W (-0.45673961461726953+3.490811863529619e-08j) connected winding variance 0.7913889244392669 min H 129.29622420993488 bare mixture pot 0.0008250974661052538 Gaussian joint pot 0.0008250974669203003 inverse 6172.55340505439 individual Wilson losses [4.07512019e-05 4.04103563e-05 4.04103563e-05 4.02973337e-05
+ 4.02973337e-05 4.04103563e-05 4.04103563e-05 4.07512019e-05]
