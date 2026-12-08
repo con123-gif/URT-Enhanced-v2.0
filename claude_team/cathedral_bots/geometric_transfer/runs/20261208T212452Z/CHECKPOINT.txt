@@ -1,0 +1,251 @@
+===== FILE REPORT.md =====
+# Self-consistent rotating sources and conserved-charge selection on the native clock
+Run 20261208T212452Z. Conditional constructive work for manager replay, NOT a physical gate closure. No RH work or target inputs.
+
+## Provenance and continuity
+Read AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d, claude_team/STATE.md dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading docs/RESEARCH_STATE.md 3e308e61b16e9b270f3ad036d564d14143ebaafd. Private Library title search empty; simpler search returned prior geometric_transfer 192801Z and 182417Z payloads, materialized and inspected latest. All seven named source packages materialized; report openings inspected. GitHub latest own 7a2f437ac5e5fdcd32963c582b1d49f4fd01d955 and sibling integration b4bea939b3c270b3e5dd609ead277380a21dc86a reports read; sibling native computation 713a68b0c5ffd9983476bfd5f27c1445cb036833 commit path inspected, not its encoded certificate. Historical full queue/CI not replayed. Actual NOV7 source recovered from original_action_selective_transfer package, git hash-object 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, source path research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py. Geometry prefix only, explicitly exclude Delta and eta. Rebuild original H64, all-five vertex K, actual portal R=C Plinear and F hidden 8; verify K-invariant bright span of rank 28 (numerical rank), signed pair-flip C2 U=U J/2 and original hidden stiffness M=diag(18 I4,16 I4). All 22 omitted vertex modes have zero portal and evolve linearly in this construction. Other cochains not simulated. No original files, protected workflow or RH archive modified.
+
+## Hypothesis (not native time or complete physical action)
+Continue prior explicit extension: canonical unit second-order kinetic terms, unsuppressed unit source gain, real neutral mediator, two opposite-charge complex copies, fixed golden clock. Unit spatial link stiffness only for spatial test. This does not derive kinetic normalization, gauge dynamics, physical time or absolute charge. Work in exact invariant conjugate-copy subspace z-=conj z+, y-=conj y+, real neutral v; opposite charges and conjugated covariant clock stiffness make it invariant. This is a **charged** excitation, NOT gauge-neutral: phase velocities of the two copies have opposite signs, so their charges add. No local Gauss projection. Use z=z+, y=y+, x=Rz, h=F^T x^2 and u=F^T |x|^2, pointwise in site/clock. Native hidden quadratic source, neutral source h0=2u. With covariant/real positive operators Kc,Yc,Z, potential
+V=<z,Kc z>+<y,Yc y>+<v,Zv>/2+||h||^2/2+||u||^2-2 Re<y,h>-2<v,u>.
+Kinetic ||zdot||^2+||ydot||^2+||vdot||^2/2. Exact conservation of E and Q=2 Im(<z,zdot>+2<y,ydot>) follows by phase invariance. Equations are zdotdot=-Kc z-2 R^T[conj(x) F(h/2-y)+x F(u-v)], ydotdot=-Yc y+h, vdotdot=-Zv+2u. Use complex Euclidean inner product, real derivative for complex coordinates. All units internal dimensionless.
+
+## 1. Self-consistent localized rotating branch (not imposed Gaussian drive)
+Ansatz z(t)=exp(i omega t) z0, y(t)=exp(2i omega t) y0, v(t)=v0. All temporal harmonics close exactly because product sources have definite charges. At fixed omega above both linear bands A=omega^2 I-Kc>0 and B=Yc-4omega^2 I<0; eliminate y=B^-1 h, v=2Z^-1 u. Reduced rotating action -<z,A z>+P(z),
+P=||h||^2/2-<h,B^-1 h>+||u||^2-2<u,Z^-1 u>.
+Because B<0, Z>=16I, P>=||h||^2/2+7||u||^2/8. P is nonnegative homogeneous quartic and not identically zero (native source witness). On compact ellipsoid <z,A z>=1 a positive maximum exists. Real gradient at a maximizer is 4P A z; multiplying by (2P)^(-1/2) solves -A z+grad P/2=0. Thus a nonzero exact relative equilibrium exists on every finite ring/clock satisfying the band inequalities; theorem does not require numerical optimization or arbitrary source phase. It does not prove localization of the global maximum or stability; computed stationary points are numerical local candidates. No target ratio used. Optimization in w=A^(1/2)z, analytic quartic gradient verified with central difference, complex and real seeds. Frequency margin 1 or 4 is a selected preparation control, not a theory constant.
+
+Fixed clock winding m=argmin charge-one band=9, actual c(m,q)=2r^2(1-cos(2pi m/N-q theta)), hidden winding 2m, neutral zero. Spatial rings 8,16, unit links, zero-link control. At L=16, margin 1, vertex peak norm share .853714, IPR .737180, hidden P5 share .08433561, J current essentially zero. At margin 4 peak .973770, P5 share .07207322. 20 nonlinear optimizations (3 complex and 2 real starts per case) relative residual <=9.22e-8. The spatial ring solution is self-consistent rather than driven by an externally prescribed envelope. Perturbation at 1e-4 initial relative norm grows to .328 max in 60 periods; unperturbed replay 20 periods error 4.83e-6. This high-frequency state is NOT established stable or an attractor.
+
+## 2. All 24 native clock modes, no chosen winding
+Replace spatial ring by actual charge-one and charge-two covariant clock (Fourier spectrum 2r^2[1-cos(2pi k/24-q theta)], neutral ordinary clock). All 24 sites/modes retained; direct link operator checked against FFT for q=0,1,2. Three complex starts each for native golden holonomy, reversed holonomy and zero phase. Exact conjugation symmetry maps a native extremizer to reversed holonomy with reversed J; numerical test of this relation passed. Max stationary force residual 1.33e-6. Native solution peak share .813658, P5 norm share .08341551, J negligible; phase-zero control .814121 and .08338885. No significant chirality emerges on this high-frequency branch. At small perturbation, native clock peak falls from .81366 to .08168 in 60 periods, so localization is not stable in that test. No proof all orbits unstable. Unperturbed replay error 9.63e-6, charge/energy errors <2.51e-8. These are internal clock concentrations, not localization in physical spacetime.
+
+## 3. Distinct constructive repair: conserved-charge energy minimum
+Instead of imposing high omega and maximizing quartic on a norm sphere, minimize the actual Hamiltonian at conserved nonzero Q in conjugate-copy subspace, with all 24 clock indices and no winding ansatz. For fixed z,y, I=||z||^2+4||y||^2; Cauchy-Schwarz gives minimum kinetic Q^2/(4I), achieved at zdot=i omega z, ydot=2i omega y, vdot=0, omega=Q/(2I). Eliminate neutral v=2Z^-1 u exactly. Minimize E_Q=V(z,y,2Z^-1u)+Q^2/(4I). This gives the full relative equilibrium equations, but no arbitrarily prescribed omega or source profile. E_Q is coercive on finite bright space: completing the y and v squares leaves (1/2-1/16)||h||^2+(1-2/16)||u||^2 plus positive Kc and Yc square; lower bound controls z and h, hence y. At nonzero Q it diverges as I goes to 0. Thus a finite-dimensional global minimum exists. If an exact strict local minimum modulo phase is found, conserved E and Q give orbital Lyapunov stability at fixed Q in this invariant subspace: kinetic difference is a sum of squares, and the energy has a strict isolated minimum modulo compact phase orbit. This is conditional mathematical theorem, not proof of numerical minima or full-copy/Gauss stability. Charge Q=1 and 4 are independent preparations in dimensionless units, not selected universal charges; no measured values or frozen targets.
+
+Executed full real-coordinate optimization (1728 real variables), with analytic gradient and directional FD check, from complex random seed, no prepared source phase. Initial matrix-free ARPACK failed to converge (attempt log), subsequent run builds entire dense finite-difference Hessian, projects global phase direction out and assigns eigenvalue 1 to it; eigenvalues are numerical, not rigorous interval enclosure. Q=1 E=1.4151220976932959 omega=1.4151260363249458, gradient residual 1.81e-7, smallest estimated projected eigenvalue .00135458. Q=4 E=5.660526304801921 omega=1.4151417134796505, gradient residual 6.79e-7, smallest .00544683. Hessian relative asymmetry <9.88e-12. Vertex norm distribution uniform across clock (IPR 1/24); hidden P5 fractions .0029883014 and .0033319148 respectively; J values 2.07e-6 and 7.34e-5 small, not certified exact nonzero and may reflect optimization residual relative to small hidden source. Unperturbed Q=4 replay 20 periods distance <9.95e-7; 1e-4 perturbation over 60 periods stays <=1e-4 in phase-adjusted vertex norm, energy/charge drift <=7.65e-8, P5 fraction drifts to .0035312 and J sign reverses. No stability assertion for hidden current itself, no claim global minimizer recovered. Positive numerical Hessian and bounded finite-time perturbation are a useful conditional candidate for a stable charge-selected coherent source; this branch lacks localization and robust chiral selection. Need full independent replay and validated stationary root. One seed per charge after eigensolver timeout; additional charges/seeds were not run.
+
+## Manager handoff
+Strongest next step: constrained minimum on full two-copy space at fixed conserved charge (not conjugate restriction), with original Gauss-law temporal gauge degrees and neutral-pair or local compensating charges, plus dynamic holonomy and derived temporal generator. Compute projected Hessian with interval error bounds and verify global phase/other symmetry modes. For source selection investigate nonzero signed current as a constrained stationary branch, not impose it as an input; compare energy at equal Q and show stability in all symmetry-breaking directions. For return map use physically specified scattering/inverse production, not raw coherent norm fractions. No quantum reverse probabilities or target hidden transfer derived; no physical coupling normalization. No user-facing notification, manager independent validation required.
+
+## Reproduce
+Python 3, NumPy, SciPy, mpmath. From repository root obtain exact native source: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/nov7.py. Put solve.py, clock.py, fixedq.py together. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u solve.py /tmp/nov7.py; then same environment for clock.py and fixedq.py. Code and exact local stdout attached. Eigenspace signs/optimization paths can vary; compare invariant quantities, not byte-identical floating output. No independent manager reproduction or CI claimed. Original files unchanged.
+===== END REPORT.md =====
+
+===== FILE solve.py =====
+import numpy as np, sys, hashlib
+from pathlib import Path
+from scipy.linalg import eigh
+from scipy.optimize import minimize
+from scipy.integrate import solve_ivp
+raw=Path(sys.argv[1]).read_bytes();assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(l for l in raw.decode().split('# All 4096 codewords')[0].splitlines() if not l.startswith(('Delta=','eta='))),ns)
+D=ns['D'];idx=[i for g in ns['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];K0=(D@D+ns['Cbridge'])[np.ix_(idx,idx)];R0=ns['C']@ns['Plinear'];P3,P5,U,H=map(ns.get,['P3','P5','Uh','Hbits']);N=ns['N'];r=ns['r'];theta=ns['theta'];c=lambda j,q:2*r*r*(1-np.cos(2*np.pi*j/N-q*theta));m=int(np.argmin(c(np.arange(N),1)))
+w,V=eigh(K0);Vs=[]
+for a in np.unique(w.round(8)):
+ E=V[:,abs(w-a)<1e-7];_,s,vt=np.linalg.svd(R0@E,full_matrices=False);Vs.append(E@vt[s>1e-10].T)
+V=np.column_stack(Vs);K=np.diag(V.T@K0@V)+c(m,1);R=R0@V;F=np.column_stack([eigh(P)[1][:,-4:] for P in (P3,P5)]);M=np.repeat([18.,16.],4);Y=M+c(2*m,2);nv=len(K);nh=8
+assert np.linalg.norm((np.eye(50)-V@V.T)@R0.T)<1e-10 and np.linalg.norm(K0@V-V@np.diag(K-c(m,1)))<1e-10
+pts,faces=ns['points'],ns['faces'];W=np.zeros((20,20));cen=np.array([pts[f].sum(axis=0) for f in faces]);
+for i in range(20):
+ for j in range(i+1,20):
+  cc=set(faces[i])&set(faces[j]);
+  if len(cc)==1:W[i,j]=np.sign(pts[next(iter(cc))]@np.cross(cen[i],cen[j]));W[j,i]=-W[i,j]
+J=W/np.sqrt(15);assert np.linalg.norm((15*np.eye(64)-H)*(U@J@U.T)@U-U@J/2)<1e-12;J=F.T@J@F
+print('native bright',nv,'K range',K.min(),K.max(),'m',m,flush=True)
+class Model:
+ def __init__(self,L,g,margin):
+  self.L=L;self.g=g;self.om2=K.max()+4*g+margin;self.om=np.sqrt(self.om2);self.lap=4*g*np.sin(np.pi*np.arange(L)/L)**2;self.a=self.om2-K[None,:]-self.lap[:,None];self.b=Y[None,:]+self.lap[:,None]-4*self.om2;self.d=M[None,:]+self.lap[:,None];assert self.a.min()>0 and self.b.max()<0
+ def op(self,z,d):return np.fft.ifft(np.fft.fft(z,axis=0)*d,axis=0)
+ def quart(self,z):
+  x=z@R.T;h=x**2@F;u=abs(x)**2@F;y=self.op(h,1/self.b);v=2*self.op(u,1/self.d).real
+  Q=.5*np.vdot(h,h).real-np.vdot(h,y).real+np.vdot(u,u).real-np.vdot(u,v).real
+  grad=4*((x.conj()*((h/2-y)@F.T)+x*((u-v)@F.T))@R)
+  return Q,grad,y,v
+ def solve(self,seed,complex_mode):
+  rng=np.random.default_rng(seed);a=np.zeros((self.L,nv),complex);a[0]=rng.normal(size=nv)+(1j*rng.normal(size=nv) if complex_mode else 0);n=a.size
+  pack=lambda z:np.r_[z.real.ravel(),z.imag.ravel()] if complex_mode else z.real.ravel()
+  unpack=lambda z:(z[:n]+1j*z[n:] if complex_mode else z.astype(complex)).reshape(self.L,nv)
+  def fun(t):
+   w=unpack(t);norm=np.linalg.norm(w);w=w/norm;z=self.op(w,1/np.sqrt(self.a));q,d,*_=self.quart(z);d=self.op(d,1/np.sqrt(self.a));d=(d-w*np.vdot(w,d).real)/norm;return -q,-pack(d)
+  t=pack(a);q0,d0=fun(t);u=rng.normal(size=t.size);u/=np.linalg.norm(u);eps=1e-5;assert abs((fun(t+eps*u)[0]-fun(t-eps*u)[0])/(2*eps)-d0@u)<1e-8
+  rr=minimize(fun,t,jac=True,method='L-BFGS-B',options={'maxiter':1200,'ftol':1e-15,'gtol':1e-10,'maxls':50});w=unpack(rr.x);w/=np.linalg.norm(w);z=self.op(w,1/np.sqrt(self.a));q,*_=self.quart(z);z/=np.sqrt(2*q);q,d,y,v=self.quart(z);res=np.linalg.norm(-self.op(z,self.a)+d/2)/np.linalg.norm(self.op(z,self.a));assert res<2e-5,res
+  return z,y,v,res,rr.nit
+ def obs(self,z,y,v):
+  zn=np.sum(abs(z)**2,axis=1);yn=np.sum(abs(y)**2,axis=1);p5=np.sum(abs(y[:,4:])**2)/sum(yn);j=np.sum((y.conj()@(1j*J/2))*y,axis=1).real/sum(yn);return [np.sum(zn**2)/sum(zn)**2,zn.max()/sum(zn),p5,j.sum(),np.linalg.norm(j),np.linalg.norm(z),np.linalg.norm(y)]
+ def lapop(self,z):return self.g*(2*z-np.roll(z,1,axis=0)-np.roll(z,-1,axis=0))
+ def force(self,z,y,v):
+  x=z@R.T;h=x**2@F;u=abs(x)**2@F
+  return -K*z-self.lapop(z)-2*((x.conj()*((h/2-y)@F.T)+x*((u-v)@F.T))@R),-Y*y-self.lapop(y)+h,-M*v-self.lapop(v)+2*u
+ def energy(self,z,y,v,p,q,s):
+  x=z@R.T;h=x**2@F;u=abs(x)**2@F
+  return np.sum(abs(p)**2+abs(z)**2*K)+np.sum(abs(q)**2+abs(y)**2*Y)+.5*np.sum(s*s+v*v*M)+self.g*(np.sum(abs(z-np.roll(z,1,axis=0))**2)+np.sum(abs(y-np.roll(y,1,axis=0))**2)+.5*np.sum((v-np.roll(v,1,axis=0))**2))+.5*np.sum(abs(h)**2)+np.sum(u*u)-2*np.vdot(y,h).real-2*np.sum(v*u)
+ def evolve(self,z,y,v,noise,periods):
+  L=self.L;sh=[(L,nv),(L,nh),(L,nh)];lens=[L*nv,L*nh,L*nh];nsum=sum(lens);om=self.om;pack=lambda x:np.concatenate([a.ravel() for a in x]);unpack=lambda x:[a.reshape(s) for a,s in zip(np.split(x,np.cumsum(lens)[:-1]),sh)]
+  def rhs(t,s):
+   a,b,c=unpack(s[:nsum]);f=self.force(a,b,c.real);return np.r_[s[nsum:],pack(f)]
+  rng=np.random.default_rng(904);dz=rng.normal(size=z.shape)+1j*rng.normal(size=z.shape);dz*=noise*np.linalg.norm(z)/np.linalg.norm(dz);zz=z+dz;start=np.r_[pack([zz,y,v]),pack([1j*om*zz,2j*om*y,0*v])];T=2*np.pi/om;sol=solve_ivp(rhs,[0,periods*T],start,t_eval=np.arange(periods+1)*T,rtol=1e-9,atol=1e-10,method='DOP853');assert sol.success
+  ee=[];qq=[];oo=[];dist=[]
+  for a in sol.y.T:
+   zz,yy,vv=unpack(a[:nsum]);p,q,s=unpack(a[nsum:]);ee.append(self.energy(zz,yy,vv.real,p,q,s.real));qq.append(2*np.imag(np.vdot(zz,p)+2*np.vdot(yy,q)));oo.append(self.obs(zz,yy,vv));phase=np.angle(np.vdot(z,zz));dist.append(np.linalg.norm(zz-z*np.exp(1j*phase))/np.linalg.norm(z))
+  er=np.ptp(ee)/abs(ee[0]);qr=np.ptp(qq)/abs(qq[0]);assert max(er,qr)<2e-7
+  print('evolve',L,noise,periods,'energy drift',er,'charge drift',qr,'distance first,last,max',dist[0],dist[-1],max(dist),'local first,last',oo[0][:4],oo[-1][:4],flush=True)
+  if noise==0:assert max(dist)<2e-3
+if __name__=='__main__':
+ for L,g,margin in [(8,0,1),(8,1,1),(16,1,1),(16,1,4)]:
+  a=Model(L,g,margin);best=None
+  for seed,cm in [(1,False),(2,False),(1,True),(2,True),(3,True)]:
+   z,y,v,err,n=a.solve(seed,cm);o=a.obs(z,y,v);print('orbit',L,g,margin,seed,cm,'omega',a.om,'res',err,'iterations',n,'ipr,peak,p5,j,jl2,zn,yn',o,flush=True)
+   if best is None or o[0]>best[0]:best=(o[0],z,y,v)
+  if L==8 and g==1:
+   _,z,y,v=best;a.evolve(z,y,v,0,20);a.evolve(z,y,v,1e-4,60)
+===== END solve.py =====
+
+===== FILE clock.py =====
+"""Full native clock control: remove prepared winding, optimize over all modes."""
+import solve as s
+import numpy as np
+class Clock(s.Model):
+ def __init__(self,theta,margin):
+  self.L=s.N;self.theta=theta;self.g=s.r**2
+  k=2*np.pi*np.arange(self.L)/self.L;self.c1=2*self.g*(1-np.cos(k-theta));self.c2=2*self.g*(1-np.cos(k-2*theta));self.c0=2*self.g*(1-np.cos(k));self.K=s.K-s.c(s.m,1);self.Y=s.M
+  self.om2=self.K.max()+self.c1.max()+margin;self.om=np.sqrt(self.om2);self.a=self.om2-self.K[None,:]-self.c1[:,None];self.b=self.Y[None,:]+self.c2[:,None]-4*self.om2;self.d=s.M[None,:]+self.c0[:,None];assert self.a.min()>0 and self.b.max()<0
+  L=s.ns['D'] # geometry already checked; clock sign verified directly below
+  for q,cs in [(1,self.c1),(2,self.c2),(0,self.c0)]:
+   rng=np.random.default_rng(19);z=rng.normal(size=(self.L,1))+1j*rng.normal(size=(self.L,1));mat=self.g*s.ns['N']*0 # no clock construction imported after frozen prefix
+   direct=self.g*(2*z-np.exp(1j*q*theta)*np.roll(z,1,axis=0)-np.exp(-1j*q*theta)*np.roll(z,-1,axis=0));assert np.linalg.norm(self.op(z,cs[:,None])-direct)<1e-12
+ def force(self,z,y,v):
+  x=z@s.R.T;h=x**2@s.F;u=abs(x)**2@s.F
+  return -self.K*z-self.op(z,self.c1[:,None])-2*((x.conj()*((h/2-y)@s.F.T)+x*((u-v)@s.F.T))@s.R),-self.Y*y-self.op(y,self.c2[:,None])+h,-s.M*v-self.op(v,self.c0[:,None]).real+2*u
+ def energy(self,z,y,v,p,q,t):
+  x=z@s.R.T;h=x**2@s.F;u=abs(x)**2@s.F
+  return np.sum(abs(p)**2+abs(z)**2*self.K)+np.sum(abs(q)**2+abs(y)**2*self.Y)+.5*np.sum(t*t+v*v*s.M)+np.vdot(z,self.op(z,self.c1[:,None])).real+np.vdot(y,self.op(y,self.c2[:,None])).real+.5*np.vdot(v,self.op(v,self.c0[:,None])).real+.5*np.sum(abs(h)**2)+np.sum(u*u)-2*np.vdot(y,h).real-2*np.sum(v*u)
+if __name__=='__main__':
+ for th in [0,s.theta,-s.theta]:
+  a=Clock(th,1);best=None
+  for seed in [1,2,3]:
+   z,y,v,err,n=a.solve(seed,True);o=a.obs(z,y,v);f=a.force(z,y,v);res=max(np.linalg.norm(f[0]+a.om2*z),np.linalg.norm(f[1]+4*a.om2*y),np.linalg.norm(f[2]));assert res<2e-5
+   print('clock',th,seed,'omega',a.om,'stationary force error',res,'obs',o,flush=True)
+   if best is None or o[0]>best[0]:best=(o[0],z,y,v)
+  _,z,y,v=best
+  if th==s.theta:
+   mirror=Clock(-th,1);q1=a.quart(z)[0];q2=mirror.quart(z.conj())[0];assert abs(q1-q2)<1e-10 and abs(mirror.obs(z.conj(),y.conj(),v)[3]+a.obs(z,y,v)[3])<1e-12
+   a.evolve(z,y,v,0,20);a.evolve(z,y,v,1e-4,60)
+===== END clock.py =====
+
+===== FILE fixedq.py =====
+"""Fixed-charge minimization in conjugate-copy invariant subspace of clock.py."""
+import clock as c, solve as s, numpy as np
+from scipy.optimize import minimize
+from scipy.sparse.linalg import eigsh, LinearOperator
+
+def run(Q,seed):
+ a=c.Clock(s.theta,1);L=a.L;nv=s.nv;nh=s.nh;n=L*nv;k=L*nh
+ def pack(z,y):return np.r_[z.real.ravel(),z.imag.ravel(),y.real.ravel(),y.imag.ravel()]
+ def unpack(w):return (w[:n]+1j*w[n:2*n]).reshape(L,nv),(w[2*n:2*n+k]+1j*w[2*n+k:]).reshape(L,nh)
+ def data(w):
+  z,y=unpack(w);x=z@s.R.T;h=x**2@s.F;u=abs(x)**2@s.F;v=2*a.op(u,1/a.d).real;I=np.vdot(z,z).real+4*np.vdot(y,y).real;omega=Q/(2*I);return z,y,v,I,omega,h,u
+ def fun(w):
+  z,y,v,I,om,h,u=data(w);p,q,t=a.force(z,y,v);V=a.energy(z,y,v,0*z,0*y,0*v);return V+Q*Q/(4*I),pack(-2*(p+om*om*z),-2*(q+4*om*om*y))
+ rng=np.random.default_rng(seed);z=rng.normal(size=(L,nv))+1j*rng.normal(size=(L,nv));z*=np.sqrt(Q/3)/np.linalg.norm(z);y=np.zeros((L,nh),complex);w=pack(z,y);d=rng.normal(size=w.shape);d/=np.linalg.norm(d);e=1e-5;assert abs((fun(w+e*d)[0]-fun(w-e*d)[0])/(2*e)-fun(w)[1]@d)<1e-7
+ rr=minimize(fun,w,jac=True,method='L-BFGS-B',options={'maxiter':2500,'ftol':1e-15,'gtol':1e-9,'maxls':50});z,y,v,I,om,h,u=data(rr.x);res=np.linalg.norm(fun(rr.x)[1]);assert res<2e-4
+ a.om=om;a.om2=om**2
+ # Exact global phase zero mode; project out and estimate smallest other Hessian eigenvalue.
+ phase=pack(1j*z,2j*y);phase/=np.linalg.norm(phase)
+ def H(d):
+  t=d-phase*(phase@d);e=1e-5/max(np.linalg.norm(t),1e-20);w=(fun(rr.x+e*t)[1]-fun(rr.x-e*t)[1])/(2*e);return w-phase*(phase@w)+phase*(phase@d)
+ # Directional finite difference, no rigorous positive certificate; low nearly-flat modes can be unresolved.
+ Hmat=np.column_stack([H(d) for d in np.eye(len(rr.x))]); asym=np.linalg.norm(Hmat-Hmat.T)/np.linalg.norm(Hmat);assert asym<1e-6
+ ev=np.linalg.eigvalsh((Hmat+Hmat.T)/2)[:4]
+ print('fixedQ',Q,seed,'iter',rr.nit,'res',res,'E',rr.fun,'omega',om,'hessian low',ev,'asym',asym,'obs',a.obs(z,y,v),flush=True)
+ if Q==4 and seed==1:a.evolve(z,y,v,0,20);a.evolve(z,y,v,1e-4,60)
+if __name__=='__main__':
+ for Q in [1,4]:
+  for seed in [1]:run(Q,seed)
+===== END fixedq.py =====
+
+===== FILE output.txt =====
+native bright 28 K range 2.0025584063752793 9.002558406375279 m 9
+orbit 8 0 1 1 False omega 3.1626821538648615 res 1.0705026436930283e-08 iterations 26 ipr,peak,p5,j,jl2,zn,yn [np.float64(1.0), np.float64(1.0), np.float64(0.09794853555427488), np.float64(0.0), np.float64(0.0), np.float64(1.3975597523267085), np.float64(0.05967721209766247)]
+orbit 8 0 1 2 False omega 3.1626821538648615 res 1.9336772861501395e-08 iterations 25 ipr,peak,p5,j,jl2,zn,yn [np.float64(1.0), np.float64(1.0), np.float64(0.09794853579440059), np.float64(0.0), np.float64(0.0), np.float64(1.397559752044345), np.float64(0.05967721209642672)]
+orbit 8 0 1 1 True omega 3.1626821538648615 res 1.7886875540374747e-08 iterations 27 ipr,peak,p5,j,jl2,zn,yn [np.float64(1.0), np.float64(1.0), np.float64(0.09794853750899571), np.float64(3.0531023834777774e-18), np.float64(3.0531023834777774e-18), np.float64(1.3975597568795817), np.float64(0.05967721208760393)]
+orbit 8 0 1 2 True omega 3.1626821538648615 res 2.2544371913514455e-08 iterations 26 ipr,peak,p5,j,jl2,zn,yn [np.float64(1.0), np.float64(1.0), np.float64(0.0979485353610557), np.float64(4.1275462324435377e-16), np.float64(4.1275462324435377e-16), np.float64(1.3975597522966043), np.float64(0.0596772120986567)]
+orbit 8 0 1 3 True omega 3.1626821538648615 res 4.09353270157267e-09 iterations 22 ipr,peak,p5,j,jl2,zn,yn [np.float64(1.0), np.float64(1.0), np.float64(0.09794853549054332), np.float64(-7.353672229453392e-18), np.float64(7.353672229453392e-18), np.float64(1.3975597526444081), np.float64(0.05967721209799038)]
+orbit 8 1 1 1 False omega 3.741999252588819 res 4.649470856098038e-09 iterations 32 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7342070821295271), np.float64(0.8519391490611393), np.float64(0.08435111426220009), np.float64(0.0), np.float64(0.0), np.float64(1.5398592664151023), np.float64(0.05365754114458492)]
+orbit 8 1 1 2 False omega 3.741999252588819 res 1.7025696765646828e-08 iterations 28 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7342070843730326), np.float64(0.8519391504747703), np.float64(0.0843511136634659), np.float64(0.0), np.float64(0.0), np.float64(1.5398592631872625), np.float64(0.0536575411502641)]
+orbit 8 1 1 1 True omega 3.741999252588819 res 3.946681854876443e-08 iterations 35 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7342070834910931), np.float64(0.8519391499187828), np.float64(0.08435111658753486), np.float64(-6.862050417664431e-16), np.float64(6.862181422682222e-16), np.float64(1.5398592696895752), np.float64(0.053657541141348755)]
+orbit 8 1 1 2 True omega 3.741999252588819 res 2.306733886342578e-08 iterations 29 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7342070840160343), np.float64(0.8519391502497913), np.float64(0.08435111599473537), np.float64(-2.746775070229468e-16), np.float64(2.7480264785406884e-16), np.float64(1.5398592672617435), np.float64(0.053657541143698306)]
+orbit 8 1 1 3 True omega 3.741999252588819 res 2.3382086411029975e-08 iterations 24 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7342070849808038), np.float64(0.8519391508549238), np.float64(0.08435111358665907), np.float64(1.7809716628708558e-16), np.float64(1.7815813673634787e-16), np.float64(1.5398592638211923), np.float64(0.053657541150736274)]
+evolve 8 0 20 energy drift 4.639760966415625e-09 charge drift 4.265560952251385e-09 distance first,last,max 0.0 4.825563447992708e-06 4.825563447992708e-06 local first,last [np.float64(0.7342070849808038), np.float64(0.8519391508549238), np.float64(0.08435111358665907), np.float64(1.7809716628708558e-16)] [np.float64(0.7342044062011798), np.float64(0.8519374686097929), np.float64(0.08435126747187076), np.float64(-1.8444358309980498e-16)]
+evolve 8 0.0001 60 energy drift 1.2034977198871892e-08 charge drift 1.0850856125528825e-08 distance first,last,max 9.992378688098428e-05 0.08526507827476439 0.3281823267139861 local first,last [np.float64(0.7342082021896367), np.float64(0.8519397613825994), np.float64(0.08435111358665907), np.float64(1.7809716628708558e-16)] [np.float64(0.7785467956491796), np.float64(0.8792626660860821), np.float64(0.0816089897270836), np.float64(9.507910560867802e-09)]
+orbit 16 1 1 1 False omega 3.741999252588819 res 1.9993870143137095e-08 iterations 32 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7371801400428759), np.float64(0.8537136605507583), np.float64(0.08433560955099213), np.float64(-2.2889939474979214e-21), np.float64(5.16043593170184e-21), np.float64(1.5380820174149694), np.float64(0.053665946902941755)]
+orbit 16 1 1 2 False omega 3.741999252588819 res 4.08206562464021e-08 iterations 29 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7371801424087053), np.float64(0.8537136620383061), np.float64(0.08433560688924882), np.float64(1.5775403751977128e-21), np.float64(7.402114381346889e-21), np.float64(1.5380820111273263), np.float64(0.05366594691407977)]
+orbit 16 1 1 1 True omega 3.741999252588819 res 5.4736136561265126e-08 iterations 35 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.737180140233362), np.float64(0.8537136606705366), np.float64(0.0843356113977413), np.float64(3.9655171656476925e-16), np.float64(3.9642953548234136e-16), np.float64(1.5380820227361944), np.float64(0.053665946898925475)]
+orbit 16 1 1 2 True omega 3.741999252588819 res 2.3834614508527477e-08 iterations 29 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7371801402260514), np.float64(0.8537136606687614), np.float64(0.08433561379331883), np.float64(-2.8139550347933977e-16), np.float64(2.812818348421885e-16), np.float64(1.5380820225150866), np.float64(0.053665946893377676)]
+orbit 16 1 1 3 True omega 3.741999252588819 res 2.4178102205500148e-08 iterations 24 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.7371801411794027), np.float64(0.8537136612657444), np.float64(0.08433561141588487), np.float64(1.85303734124512e-16), np.float64(1.8535486028985995e-16), np.float64(1.5380820191262967), np.float64(0.053665946900335104)]
+orbit 16 1 4 1 False omega 4.123415866290384 res 1.7736233673666147e-08 iterations 40 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.9485581741558093), np.float64(0.9737695203501651), np.float64(0.07207322348799738), np.float64(-2.885619261221414e-22), np.float64(3.1034773491527068e-21), np.float64(1.60499149981393), np.float64(0.061697622064923394)]
+orbit 16 1 4 2 False omega 4.123415866290384 res 3.4118061868925862e-09 iterations 30 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.9485581739112008), np.float64(0.9737695202229213), np.float64(0.07207322466838632), np.float64(4.036067804799682e-21), np.float64(7.801801387613014e-21), np.float64(1.6049915008712154), np.float64(0.06169762206197428)]
+orbit 16 1 4 1 True omega 4.123415866290384 res 5.387275846997395e-08 iterations 38 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.9485581742204886), np.float64(0.9737695203838003), np.float64(0.07207322200165174), np.float64(2.86485284156259e-16), np.float64(2.863870668906153e-16), np.float64(1.6049914990478706), np.float64(0.0616976220683244)]
+orbit 16 1 4 2 True omega 4.123415866290384 res 9.21815097017501e-08 iterations 35 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.9485581737161399), np.float64(0.9737695201214565), np.float64(0.07207322445462831), np.float64(1.8634019839751456e-14), np.float64(1.8630228286855673e-14), np.float64(1.6049915004031579), np.float64(0.06169762206223394)]
+orbit 16 1 4 3 True omega 4.123415866290384 res 7.106676112385928e-08 iterations 25 ipr,peak,p5,j,jl2,zn,yn [np.float64(0.9485581737527785), np.float64(0.973769520140484), np.float64(0.07207322121775561), np.float64(1.8347687660646474e-16), np.float64(1.834278033445389e-16), np.float64(1.604991497294235), np.float64(0.061697622069541574)]
+===== END output.txt =====
+
+===== FILE clock_output.txt =====
+native bright 28 K range 2.0025584063752793 9.002558406375279 m 9
+clock 0 1 omega 3.9169915532483586 stationary force error 1.3269864512893086e-06 obs [np.float64(0.6754388193742593), np.float64(0.8141209878124432), np.float64(0.08338885076886354), np.float64(-1.022811727692335e-14), np.float64(1.0226097795652998e-14), np.float64(1.608894295926903), np.float64(0.050961606680899364)]
+clock 0 2 omega 3.9169915532483586 stationary force error 1.0081855299302762e-06 obs [np.float64(0.6754388228601804), np.float64(0.8141209901607604), np.float64(0.08338885069252018), np.float64(1.1616851675837497e-14), np.float64(1.1616223223521682e-14), np.float64(1.6088942862137523), np.float64(0.05096160668906367)]
+clock 0 3 omega 3.9169915532483586 stationary force error 7.398307793061203e-07 obs [np.float64(0.6754388276308486), np.float64(0.8141209933479533), np.float64(0.08338885329626879), np.float64(-1.4314997556509141e-15), np.float64(1.4320283522186902e-15), np.float64(1.608894290254194), np.float64(0.050961606688926686)]
+clock 2.399963229728653 1 omega 3.9166649616534355 stationary force error 7.895952375230711e-07 obs [np.float64(0.6747379820856311), np.float64(0.8136576385247911), np.float64(0.08341551895985035), np.float64(2.5547592157492178e-15), np.float64(2.5540826953506354e-15), np.float64(1.6093398166515338), np.float64(0.05094645891497575)]
+clock 2.399963229728653 2 omega 3.9166649616534355 stationary force error 6.532480376001292e-07 obs [np.float64(0.674737987713371), np.float64(0.8136576422861086), np.float64(0.08341550672386713), np.float64(9.562998219881985e-16), np.float64(9.560692252921757e-16), np.float64(1.6093397974035306), np.float64(0.05094645894627754)]
+clock 2.399963229728653 3 omega 3.9166649616534355 stationary force error 1.3329483513371462e-07 obs [np.float64(0.6747379853165054), np.float64(0.8136576406827577), np.float64(0.08341550937222084), np.float64(5.7024866885598e-17), np.float64(5.703994994493557e-17), np.float64(1.6093398025078762), np.float64(0.05094645893814461)]
+evolve 24 0 20 energy drift 6.949491660957718e-09 charge drift 6.408946871388588e-09 distance first,last,max 0.0 9.626028257055715e-06 9.626028257055715e-06 local first,last [np.float64(0.674737987713371), np.float64(0.8136576422861086), np.float64(0.08341550672386713), np.float64(9.562998219881985e-16)] [np.float64(0.6747324150391626), np.float64(0.8136539145466614), np.float64(0.0834157981993962), np.float64(-9.32028065546858e-16)]
+evolve 24 0.0001 60 energy drift 2.501301995240449e-08 charge drift 2.3923514001997142e-08 distance first,last,max 9.999986735298398e-05 1.3349855462250602 1.3494329367814273 local first,last [np.float64(0.6747345497138767), np.float64(0.8136554438173927), np.float64(0.08341550672386713), np.float64(9.562998219881985e-16)] [np.float64(0.05357994285589648), np.float64(0.08168367087417745), np.float64(0.009331925186768234), np.float64(-9.823380019265367e-10)]
+clock -2.399963229728653 1 omega 3.9166649616534355 stationary force error 7.895952321820243e-07 obs [np.float64(0.6747379820856312), np.float64(0.8136576385247912), np.float64(0.0834155189598504), np.float64(2.5697502187581373e-15), np.float64(2.5691453794635095e-15), np.float64(1.6093398166515331), np.float64(0.05094645891497567)]
+clock -2.399963229728653 2 omega 3.9166649616534355 stationary force error 6.532480369390323e-07 obs [np.float64(0.6747379877133711), np.float64(0.8136576422861087), np.float64(0.08341550672386724), np.float64(9.57239059209062e-16), np.float64(9.570144483349603e-16), np.float64(1.609339797403531), np.float64(0.05094645894627759)]
+clock -2.399963229728653 3 omega 3.9166649616534355 stationary force error 1.3329483588166512e-07 obs [np.float64(0.6747379853165054), np.float64(0.8136576406827576), np.float64(0.08341550937222089), np.float64(6.105656836275395e-17), np.float64(6.107679582942658e-17), np.float64(1.6093398025078762), np.float64(0.05094645893814463)]
+===== END clock_output.txt =====
+
+===== FILE fixedq_output.txt =====
+native bright 28 K range 2.0025584063752793 9.002558406375279 m 9
+fixedQ 1 1 iter 772 res 1.8059889289327755e-07 E 1.4151220976932959 omega 1.4151260363249458 hessian low [0.00135458 0.00135842 0.00142445 0.00146594] asym 5.2808112710611355e-12 obs [np.float64(0.04166666666668141), np.float64(0.041666703339889255), np.float64(0.0029883014112392953), np.float64(2.067159969856725e-06), np.float64(1.0537378133475808e-06), np.float64(0.594411723321098), np.float64(0.0001749104518041357)]
+fixedQ 4 1 iter 483 res 6.787674348218978e-07 E 5.660526304801921 omega 1.4151417134796505 hessian low [0.00544683 0.00545681 0.00573592 0.00591078] asym 9.878285126853983e-12 obs [np.float64(0.04166666666666933), np.float64(0.04166668064171181), np.float64(0.003331914838893974), np.float64(7.338567302536895e-05), np.float64(1.5006637316845805e-05), np.float64(1.1888165375401636), np.float64(0.0005612676292864945)]
+evolve 24 0 20 energy drift 3.3808135471458705e-08 charge drift 3.380789326268289e-08 distance first,last,max 0.0 9.940231193203824e-07 9.940231193203824e-07 local first,last [np.float64(0.04166666666666933), np.float64(0.04166668064171181), np.float64(0.003331914838893974), np.float64(7.338567302536895e-05)] [np.float64(0.0416666666666687), np.float64(0.04166667815832274), np.float64(0.0033328009139078412), np.float64(7.055890553535533e-05)]
+evolve 24 0.0001 60 energy drift 7.645125696467283e-08 charge drift 7.644484745984796e-08 distance first,last,max 9.99980728693708e-05 8.217735266079257e-05 9.99980728693708e-05 local first,last [np.float64(0.04166666670393742), np.float64(0.041668679760131146), np.float64(0.003331914838893974), np.float64(7.338567302536895e-05)] [np.float64(0.04166666668532704), np.float64(0.04166836661184831), np.float64(0.003531199250382503), np.float64(-0.00024977016305880156)]
+===== END fixedq_output.txt =====
+
+===== FILE fixedq_attempt.py =====
+"""Fixed-charge minimization in conjugate-copy invariant subspace of clock.py."""
+import clock as c, solve as s, numpy as np
+from scipy.optimize import minimize
+from scipy.sparse.linalg import eigsh, LinearOperator
+
+def run(Q,seed):
+ a=c.Clock(s.theta,1);L=a.L;nv=s.nv;nh=s.nh;n=L*nv;k=L*nh
+ def pack(z,y):return np.r_[z.real.ravel(),z.imag.ravel(),y.real.ravel(),y.imag.ravel()]
+ def unpack(w):return (w[:n]+1j*w[n:2*n]).reshape(L,nv),(w[2*n:2*n+k]+1j*w[2*n+k:]).reshape(L,nh)
+ def data(w):
+  z,y=unpack(w);x=z@s.R.T;h=x**2@s.F;u=abs(x)**2@s.F;v=2*a.op(u,1/a.d).real;I=np.vdot(z,z).real+4*np.vdot(y,y).real;omega=Q/(2*I);return z,y,v,I,omega,h,u
+ def fun(w):
+  z,y,v,I,om,h,u=data(w);p,q,t=a.force(z,y,v);V=a.energy(z,y,v,0*z,0*y,0*v);return V+Q*Q/(4*I),pack(-2*(p+om*om*z),-2*(q+4*om*om*y))
+ rng=np.random.default_rng(seed);z=rng.normal(size=(L,nv))+1j*rng.normal(size=(L,nv));z*=np.sqrt(Q/3)/np.linalg.norm(z);y=np.zeros((L,nh),complex);w=pack(z,y);d=rng.normal(size=w.shape);d/=np.linalg.norm(d);e=1e-5;assert abs((fun(w+e*d)[0]-fun(w-e*d)[0])/(2*e)-fun(w)[1]@d)<1e-7
+ rr=minimize(fun,w,jac=True,method='L-BFGS-B',options={'maxiter':2500,'ftol':1e-15,'gtol':1e-9,'maxls':50});z,y,v,I,om,h,u=data(rr.x);res=np.linalg.norm(fun(rr.x)[1]);assert res<2e-4
+ a.om=om;a.om2=om**2
+ # Exact global phase zero mode; project out and estimate smallest other Hessian eigenvalue.
+ phase=pack(1j*z,2j*y);phase/=np.linalg.norm(phase)
+ def H(d):
+  t=d-phase*(phase@d);e=1e-5/max(np.linalg.norm(t),1e-20);w=(fun(rr.x+e*t)[1]-fun(rr.x-e*t)[1])/(2*e);return w-phase*(phase@w)+phase*(phase@d)
+ # Directional finite difference, no rigorous positive certificate; low nearly-flat modes can be unresolved.
+ try:
+  ev=eigsh(LinearOperator((len(rr.x),len(rr.x)),matvec=H,dtype=float),k=3,which='SA',tol=1e-5,maxiter=2500,return_eigenvectors=False)
+ except Exception as exc:ev=str(exc)
+ print('fixedQ',Q,seed,'iter',rr.nit,'res',res,'E',rr.fun,'omega',om,'hessian low',ev,'obs',a.obs(z,y,v),flush=True)
+ if Q==4 and seed==1:a.evolve(z,y,v,0,20);a.evolve(z,y,v,1e-4,60)
+if __name__=='__main__':
+ for Q in [1,4,16]:
+  for seed in [1,2]:run(Q,seed)
+===== END fixedq_attempt.py =====
+
+===== FILE fixedq_attempt.txt =====
+native bright 28 K range 2.0025584063752793 9.002558406375279 m 9
+fixedQ 1 1 iter 772 res 1.8059889289327755e-07 E 1.4151220976932959 omega 1.4151260363249458 hessian low ARPACK error -1: No convergence (2501 iterations, 0/3 eigenvectors converged) obs [np.float64(0.04166666666668141), np.float64(0.041666703339889255), np.float64(0.0029883014112392953), np.float64(2.067159969856725e-06), np.float64(1.0537378133475808e-06), np.float64(0.594411723321098), np.float64(0.0001749104518041357)]
+===== END fixedq_attempt.txt =====
