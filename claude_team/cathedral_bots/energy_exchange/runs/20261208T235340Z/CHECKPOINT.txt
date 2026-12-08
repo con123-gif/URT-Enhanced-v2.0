@@ -1,0 +1,142 @@
+===== REPORT.md =====
+# NOV7 Brillouin-corner charged hidden bound quartet
+20261208T235340Z. Conditional constructive candidate; manager reproduction requested, no gate promotion. No RH work.
+
+Provenance: AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, relevant RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. All seven Dec8 packages materialized and principal reports inspected. Private title search returned other lanes; prior 135100Z checkpoint contains NOV7 source verified by git hash-object 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Read 211944Z signed collision graph and 224852Z contact-resummed zero-momentum checkpoint (ca3b96d914760a61b64b2106bbe2dda982d92444), sibling hidden_selector 233954Z bundle header (f421cbcaab40e770720b6da6c51a578b44889543; compressed payload not decoded), manager latest run directory. Full historical reconciliation and CI outstanding. This extends the same contact-resummed Hamiltonian to moving total spatial momentum; no frozen rails or measured values used.
+
+Assumptions: canonical Lorentzian continuation, internal 24-clock, stripped common unit cubic gain and contact as 224852Z, charge-two RWA sector. Explicit spatial hypothesis, NOT full native v61: unit cubic nearest-neighbor dispersion L(p)=2 sum(1-cos p_j) for x and h. Momentum modulo reciprocal lattice, energy and charge conserved. No imposed flux, temperature or dissipation.
+
+Let A_i(m)=lambda_i+2r²(1-cos(theta-2pi m/N)), M_s(k,P)=sqrt(mu_s+2r²(1-cos(2theta-2pi k/N))+L(P)), mu=(18,16). Native tensor T(a,i,j)=sum_f Q(f,a)(C Plinear U)(f,i)(C Plinear U)(f,j) and G_ij=sum over branch polarizations T T^T. At P=(pi,pi,pi), L(P-p)=12-L(p). E_ijm(L)=sqrt(A_i(m)+L)+sqrt(A_j(k-m)+12-L) is strictly concave: minimum on [0,12] at endpoint. All active branch pairs have numerically positive Gram trace in each sector, so lowest branch pair and minimization over winding/endpoints gives pair threshold. Dark branches excluded in this projection. Actual lowest branch 2. G positivity and threshold signs not interval-certified. All P3 masses above threshold; P5 below for k=4..8, giving open momentum pockets by continuity. Coarse exploratory 36³ controls found open pair witnesses at axis, face diagonal and P=(3pi/4)^3. Those controls not a rigorous global threshold search.
+
+H=[[M,dB],[B*d,E+B*B]], d=M^(-1/2), B raw pair measure G_ij/(2N vu) per ordered branch/winding, v=sqrt(A+L),u=sqrt(B+12-L). Exact square completion h*(M-d²)h+x*E x+||Bx+dh||² gives positivity. B finite rank; essential spectrum of E unchanged by bounded finite rank perturbation. For M5 below lowest pair energy, Rayleigh quotient on bare P5 subspace is M5, so min-max gives at least four isolated eigenvalues below threshold, robust by continuity. This does not need weak coupling within H. Additional rank count numerical. Stable dressed charge-two modes can arise even with rest decay allowed.
+
+Q(z)=B(z-E)^-1 B*. Sigma=d(I-Q)^-1 Qd. Below threshold Q<=0; F=zI-M-Sigma has F'=I+d(I-Q)^-1 R(I-Q)^-1 d>0, R=B(z-E)^-2 B*. Root eigenspace V yields hidden residue V[V*F'V]^-1 V*. Quadrature exact 1d arcsine bin masses convolved three times; midpoint approximate L. All 24 k at 128/512 bins per axis. Four roots each k=4..8, no others detected below threshold. Three-plus-one split (portal not assumed A5 invariant). Max root change 2.9476731366884223e-06. k=6 threshold 5.812874555361898, poles 5.76726134 (3), 5.76730618 (1). Sum P5 residue 3.973561404318797, P3 residue ~3.66e-6. No upper-band or embedded-pole exclusion. No linewidth.
+
+Moving inverse collision spectral density at corner: E(L) roots L_±=((E±sqrt(2C-E²))/2)^2-A, C=A+B+12. For E²<=2C, E>0, both v,u>0 and L in [0,12], |dE/dL|=|u-v|/(2vu), so S(E)=sum G_ij rho(L_±)/(N sqrt(2C-E²)) over valid roots, branches and winding. Formula a.e.; use limiting density at critical points. Prior optical identity yields contact-dressed reciprocal on-shell emission and inverse creation coefficients. Below-continuum pole has zero on-shell pair rate, with off-shell dressing retained. This new spectral formula was not independently integrated on-shell this run; direct subthreshold integral was executed.
+
+Same-energy coherent test: bin actual pair measure into 256/512 E bins and factor positive matrices. Three pure starts at E0=M3(k=6): bare P3, P5+i high bright pair, low+i high bright pair. Relative imaginary phases cancel real energy cross terms, energy fractions determined by equality. i h'=Mh+dBx, i x'=Ex+B*(Bx+dh); signed current p_s'=2 Im[(d h_s)* (Bx)_s]. Energy includes field, reservoir, contact and interference. E0=5.94412265; max energy error 2.651212582804874e-12, norm error 4.583000645652646e-13. Fine t=100: initial P3 p3 .871175986; P5-rich p5 .893352427; pair-only p5 .000200543724. Grid discrepancy .0010258786263971365. Retains correlations and inverse production. Not a common finite-time attractor; isolated bound projections conserve preparation memory. No full continuum relaxation claim. Stable P5 modes store, rather than suppress, P5. No derived hidden stationary bias; this supplies autonomous reservoir quasiparticles for further multipair scattering.
+
+Next: momentum-changing neutral coupled kinetic equations including bound quasiparticles; derive actual native v61 spatial dispersion rather than cubic hypothesis. Test real annihilation/recreation and momentum transfer without inserted populations. Independent reproduction, full action gain and physical time/length identification unresolved. Neither physical gate closed. No source or RH edits.
+
+Reproduce: split sections into indicated files, git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py from repository checkout; OPENBLAS_NUM_THREADS=1 python -u certificate_corner.py; OPENBLAS_NUM_THREADS=1 python -u evolve_corner.py. Python NumPy SciPy git. Both executed locally, final assertions passed. Private ZIP retains complete raw stdout and initial exploratory grid script. Selected exact stdout below. 
+===== certificate_corner.py =====
+import numpy as np
+from scipy.linalg import eigh
+from pathlib import Path
+import subprocess
+p=Path('nov7.py');assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(z for z in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not z.startswith(('Delta=','eta='))),ns)
+D=ns['D'];idx=[i for g in ns['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];w,U=eigh((D@D+ns['Cbridge'])[np.ix_(idx,idx)]);X=ns['C']@ns['Plinear']@U
+blocks=[]
+for i,v in enumerate(w):
+ if not blocks or abs(v-w[blocks[-1][0]])>1e-8:blocks.append([i])
+ else:blocks[-1].append(i)
+blocks=[b for b in blocks if np.linalg.norm(X[:,b])>1e-8];lam=np.array([w[b[0]] for b in blocks]);N=ns['N'];r=ns['r'];theta=ns['theta'];n=np.arange(N)
+Q=np.column_stack([eigh(ns['P'+str(s)])[1][:,-4:] for s in [3,5]]);T=np.einsum('fa,fi,fj->aij',Q,X,X)
+G=np.array([[np.einsum('aij,bij->ab',T[:,i][:,:,j],T[:,i][:,:,j]) for j in blocks] for i in blocks]);a=lam[:,None]+2*r*r*(1-np.cos(theta-2*np.pi*n/N));m2=np.array([18,16])[:,None]+2*r*r*(1-np.cos(2*theta-2*np.pi*n/N))
+from scipy.signal import fftconvolve
+from scipy.optimize import brentq
+from scipy.sparse.linalg import LinearOperator,expm_multiply
+M=np.sqrt(m2+12); I=np.eye(8)
+assert min(np.trace(G[i,j,s:s+4,s:s+4]) for i in range(8) for j in range(8) for s in [0,4])>1e-8
+th=np.array([min(np.min(np.sqrt(a[0])+np.sqrt(a[0,(k-n)%N]+12)),np.min(np.sqrt(a[0]+12)+np.sqrt(a[0,(k-n)%N]))) for k in n]);gap=M-th
+print('exact endpoint formula gaps',gap); print('bare protected windings',n[gap[1]<0]);assert np.count_nonzero(gap[1]<0)==5 and np.all(gap[0]>0)
+def density(bins):
+ edge=np.linspace(0,4,bins+1);p=np.diff(np.arccos(1-edge/2))/np.pi;mass=fftconvolve(fftconvolve(p,p),p);L=(np.arange(len(mass))+1.5)*4/bins;mass=np.maximum(mass,0);assert abs(mass.sum()-1)<1e-12;return L,mass
+def data(k,bins):
+ L,p=density(bins);A=a[:,:,None,None];B=a[:,(k-n)%N][None,:,:]
+ v=np.sqrt(a[:,None,:,None]+L);u=np.sqrt(a[None,:,(k-n)%N,None]+12-L);E=v+u;W=p/(2*N*v*u)
+ return E,W
+def calc(k,bins):
+ E,W=data(k,bins);mass=np.repeat(M[:,k],4);d=1/np.sqrt(mass)
+ def q(z,der=False):
+  b=np.sum(W/(z-E),axis=(2,3));Q0=np.einsum('ij,ijab->ab',b,G);F=np.linalg.inv(I-Q0);S=(d[:,None]*(F@Q0))*d
+  if der:
+   b2=np.sum(W/(z-E)**2,axis=(2,3));R=np.einsum('ij,ijab->ab',b2,G);return S,(d[:,None]*(F@R@F))*d
+  return S
+ def f(z):return np.diag(z-mass)-q(z)
+ hi=th[k]-1e-7; vals=eigh(f(hi),eigvals_only=True);roots=[];weights=[]
+ for j in np.where(vals>0)[0]:
+  z=brentq(lambda z:eigh(f(z),eigvals_only=True)[j],0,hi,xtol=1e-11);roots.append(z)
+ for z in sorted(set(np.round(roots,8))):
+  vals,V=eigh(f(z));H=V[:,abs(vals)<1e-6];_,der=q(z,True);J=H.T@(I+der)@H;R=H@np.linalg.inv(J)@H.T
+  weights.append((z,H.shape[1],np.trace(R[:4,:4]),np.trace(R[4:,4:])));assert np.linalg.eigvalsh(R).min()>-1e-10
+ return np.array(roots),weights,vals if len(roots)==0 else None
+if __name__=='__main__':
+ allr=[]
+ for bins in [128,512]:
+  rr=[]
+  for k in n:
+   roots,weights,_=calc(k,bins);rr.append(roots);print('bins',bins,'k',k,'threshold',th[k],'roots/residues',weights,flush=True)
+   if gap[1,k]<0:assert len(roots)>=4
+  allr.append(rr)
+ assert all(len(x)==len(y) for x,y in zip(*allr));err=max([np.max(abs(x-y)) for x,y in zip(*allr) if len(x)]);print('root convergence max abs',err);assert err<.002
+ print('ALL ASSERTIONS PASSED')
+===== evolve_corner.py =====
+from certificate_corner import *
+def run(ne):
+ k=6; E,W=data(k,256); low=th[k];high=E.max()+.001; edges=np.linspace(low,high,ne+1);e=(edges[:-1]+edges[1:])/2
+ S=np.zeros((ne,8,8))
+ for i in range(8):
+  for j in range(8):
+   b=np.clip(np.searchsorted(edges,E[i,j].ravel())-1,0,ne-1);v=np.bincount(b,weights=W[i,j].ravel(),minlength=ne);S+=v[:,None,None]*G[i,j]
+ val,V=eigh(S[0]);val,V=np.linalg.eigh(S);assert val.min()>-1e-12
+ B=(V*np.sqrt(np.maximum(val,0))[:,None,:]).transpose(1,0,2).reshape(8,-1);Es=np.repeat(e,8);active=np.linalg.norm(B,axis=0)>1e-13;B=B[:,active];Es=Es[active];mass=np.repeat(M[:,k],4);d=1/np.sqrt(mass);dim=8+len(Es)
+ def H(X):
+  h=X[:8];x=X[8:];u=B@x;return np.vstack((mass[:,None]*h+d[:,None]*u,Es[:,None]*x+B.T@(u+d[:,None]*h)))
+ def mv(x):return H(x.reshape(dim,-1)).reshape(x.shape)
+ op=LinearOperator((dim,dim),matvec=lambda x:-1j*mv(x),rmatvec=lambda x:1j*mv(x),matmat=lambda x:-1j*H(x),rmatmat=lambda x:1j*H(x),dtype=complex)
+ l=Es<(low+mass[0])/2;h=Es>=(mass[0]+high)/2;assert l.any() and h.any()
+ lo=B[4]*l;hi=B[4]*h;lo/=np.linalg.norm(lo);hi/=np.linalg.norm(hi)
+ el=lo@(Es*lo)+np.linalg.norm(B@lo)**2;eh=hi@(Es*hi)+np.linalg.norm(B@hi)**2;E0=mass[0];assert el<E0<eh and mass[4]<E0
+ f=(E0-mass[4])/(eh-mass[4]);g=(E0-el)/(eh-el);X=np.zeros((dim,3),complex);X[0,0]=1;X[4,1]=np.sqrt(1-f);X[8:,1]=1j*np.sqrt(f)*hi;X[8:,2]=np.sqrt(1-g)*lo+1j*np.sqrt(g)*hi
+ init=np.sum(X.conj()*H(X),axis=0).real;assert np.max(abs(init-E0))<1e-12
+ trace=-1j*(mass.sum()+Es.sum()+np.linalg.norm(B)**2)
+ Y=expm_multiply(op,X,start=0,stop=100,num=6,traceA=trace);err=0;norm=0
+ print('ne',ne,'dim',dim,'equal energy',init,'mix f,g',f,g,flush=True)
+ for t,Z in zip(np.linspace(0,100,6),Y):
+  hh=Z[:8];xx=Z[8:];u=B@xx;p3=np.sum(abs(hh[:4])**2,axis=0);p5=np.sum(abs(hh[4:])**2,axis=0);pair=np.sum(abs(xx)**2,axis=0);ledger=np.sum(abs(hh)**2*mass[:,None],axis=0)+np.sum(abs(xx)**2*Es[:,None],axis=0)+np.sum(abs(u)**2,axis=0)+2*np.sum((d[:,None]*hh).conj()*u,axis=0).real;err=max(err,np.max(abs(ledger-init)));norm=max(norm,np.max(abs(p3+p5+pair-1)));J=2*np.sum((d[:,None]*hh).conj()*u,axis=0).imag;print(t,'P3',p3,'P5',p5,'flux',J,flush=True)
+ print('energy error',err,'norm error',norm);assert err<1e-8 and norm<1e-9;return np.array([p3,p5])
+if __name__=='__main__':
+ A=run(256);B=run(512);err=np.max(abs(A-B));print('final grid abs diff',err);assert err<.03;print('ALL EVOLUTION ASSERTIONS PASSED')
+===== selected exact stdout =====
+exact endpoint formula gaps [[ 0.27558929  0.25570271  0.22790273  0.19634485  0.16941261  0.1447944
+   0.1312481   0.13560979  0.14906298  0.17967454  0.2108131   0.24066121
+   0.26729685  0.28877211  0.30325174  0.30921814  0.30889384  0.31865973
+   0.32104219  0.31570062  0.31349935  0.31578782  0.30952758  0.29563897]
+ [ 0.09721657  0.07927523  0.05327418  0.02326223 -0.0024607  -0.02626665
+  -0.03943588 -0.03514942 -0.02222037  0.0074421   0.03725202  0.06545997
+   0.09023531  0.10974404  0.12228374  0.12648084  0.12470102  0.1334516
+   0.135352    0.13010716  0.12857221  0.13203409  0.12734849  0.11530189]]
+bare protected windings [4 5 6 7 8]
+bins 128 k 4 threshold 5.734762873068347 roots/residues [(np.float64(5.72606101), 3, np.float64(9.435512681839874e-07), np.float64(2.977452082544124)), (np.float64(5.72610402), 1, np.float64(2.7868028084684695e-06), np.float64(0.99247499982065))]
+bins 128 k 5 threshold 5.786602514014991 roots/residues [(np.float64(5.75413999), 3, np.float64(9.332531068480417e-07), np.float64(2.9795358736189153)), (np.float64(5.75418436), 1, np.float64(2.755615452378755e-06), np.float64(0.9931995012261566))]
+bins 128 k 6 threshold 5.812874555361898 roots/residues [(np.float64(5.76726289), 3, np.float64(9.267607248620381e-07), np.float64(2.9801937625710346)), (np.float64(5.76730776), 1, np.float64(2.7359528020244054e-06), np.float64(0.9934264220515547))]
+bins 128 k 7 threshold 5.805969436675065 roots/residues [(np.float64(5.76464024), 3, np.float64(9.281239986036565e-07), np.float64(2.980069864764391)), (np.float64(5.76468502), 1, np.float64(2.740079370298163e-06), np.float64(0.9933837548519378))]
+bins 128 k 8 threshold 5.774857876902111 roots/residues [(np.float64(5.74642964), 3, np.float64(9.366474620112165e-07), np.float64(2.979092023298112)), (np.float64(5.74647369), 1, np.float64(2.7659044368337985e-06), np.float64(0.9930459095150558))]
+bins 512 k 4 threshold 5.734762873068347 roots/residues [(np.float64(5.72605816), 3, np.float64(9.434968890938491e-07), np.float64(2.977118218897552)), (np.float64(5.72610107), 1, np.float64(2.7865595433236564e-06), np.float64(0.992357251073561))]
+bins 512 k 5 threshold 5.786602514014991 roots/residues [(np.float64(5.75413822), 3, np.float64(9.336449107933435e-07), np.float64(2.97947006459702)), (np.float64(5.75418256), 1, np.float64(2.7567752819201624e-06), np.float64(0.993176532413536))]
+bins 512 k 6 threshold 5.812874555361898 roots/residues [(np.float64(5.76726134), 3, np.float64(9.271897033448471e-07), np.float64(2.9801501446271246)), (np.float64(5.76730618), 1, np.float64(2.737229815039464e-06), np.float64(0.9934112596916723))]
+bins 512 k 7 threshold 5.805969436675065 roots/residues [(np.float64(5.76463865), 3, np.float64(9.285478983593627e-07), np.float64(2.9800227741302687)), (np.float64(5.7646834), 1, np.float64(2.7413403248688212e-06), np.float64(0.9933673716309575))]
+bins 512 k 8 threshold 5.774857876902111 roots/residues [(np.float64(5.74642771), 3, np.float64(9.369967336574891e-07), np.float64(2.9790041316690474)), (np.float64(5.74647172), 1, np.float64(2.766930490641607e-06), np.float64(0.9930151636818595))]
+Other 19 k: no roots detected at either resolution.
+root convergence max abs 2.9476731366884223e-06
+ALL ASSERTIONS PASSED
+ne 256 dim 2043 equal energy [5.94412265 5.94412265 5.94412265] mix f,g 0.09505882381230929 0.052972159643826615
+0.0 P3 [1. 0. 0.] P5 [0.         0.90494118 0.        ] flux [0.         0.02826061 0.        ]
+20.0 P3 [8.82011749e-01 1.36130087e-06 5.52967949e-07] P5 [2.32886748e-06 8.93458754e-01 3.04212050e-04] flux [-3.18248080e-02  7.67459685e-03 -5.35666113e-05]
+40.0 P3 [8.88232541e-01 5.28776438e-07 9.19497698e-07] P5 [3.70565582e-07 8.94675730e-01 3.46148749e-04] flux [ 2.52172334e-02  3.64749195e-03 -4.19608847e-05]
+60.0 P3 [8.98354228e-01 3.09467585e-06 9.21329259e-07] P5 [1.40327975e-06 8.93223707e-01 7.13357736e-05] flux [-1.05870183e-02  2.00219013e-04 -1.02066724e-05]
+80.0 P3 [8.57731304e-01 1.59624601e-06 6.00601086e-07] P5 [1.28273027e-06 8.93597233e-01 1.18991279e-04] flux [-7.90132898e-03 -1.45908741e-04  1.25774704e-05]
+100.0 P3 [8.70150107e-01 1.99845924e-06 3.79728475e-07] P5 [5.63537551e-07 8.93197310e-01 2.15423500e-04] flux [ 1.03061624e-02 -2.00738313e-03  2.25437810e-05]
+energy error 1.0027534358414414e-12 norm error 1.73749903353837e-13
+ne 512 dim 4069 equal energy [5.94412265 5.94412265 5.94412265] mix f,g 0.09502278861691199 0.05030788028158007
+0.0 P3 [1. 0. 0.] P5 [0.         0.90497721 0.        ] flux [0.         0.02822664 0.        ]
+20.0 P3 [8.82002070e-01 1.40223136e-06 6.02871341e-07] P5 [2.32905514e-06 8.93507315e-01 3.53316756e-04] flux [-3.18345835e-02  7.76487900e-03 -6.46981276e-05]
+40.0 P3 [8.88354799e-01 5.19617001e-07 1.12737228e-06] P5 [3.70144788e-07 8.94698776e-01 3.55339857e-04] flux [ 2.52826354e-02  3.59614127e-03 -4.95378288e-05]
+60.0 P3 [8.98577496e-01 3.11503942e-06 1.22721651e-06] P5 [1.40198941e-06 8.93277569e-01 5.92393316e-05] flux [-1.07050872e-02  2.54256466e-04 -7.47245940e-06]
+80.0 P3 [8.57740182e-01 1.56123230e-06 9.59022440e-07] P5 [1.28586962e-06 8.93597951e-01 1.65247814e-04] flux [-7.83484622e-03 -1.66845330e-04  1.27018610e-05]
+100.0 P3 [8.71175986e-01 2.00505267e-06 7.91525312e-07] P5 [5.64828626e-07 8.93352427e-01 2.00543724e-04] flux [ 1.05754011e-02 -2.05030558e-03  1.96509866e-05]
+energy error 2.651212582804874e-12 norm error 4.583000645652646e-13
+final grid abs diff 0.0010258786263971365
+ALL EVOLUTION ASSERTIONS PASSED
