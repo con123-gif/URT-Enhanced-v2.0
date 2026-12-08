@@ -1,0 +1,65 @@
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+source hashes 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943 e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75
+static k [3.14159265 3.14159265 3.14159265 0.        ] Wilson row [0.    0.    0.    0.    0.    0.125 0.125 0.125 0.125 0.    0.   ] integer source direction [0 0 0 0 0 1 1 1 1 0 0] history sum squares 108799.20496127623
+kap 0.005 fold/direct 9.313225746154785e-10
+nuisance 0 eigenvalues [  6950.11285716   7866.62613402   7898.01326433   7916.69609735
+   8048.53625639   8207.50854377   8226.06214571  33716.86444981
+ 409932.51586123 561569.37570755]
+nuisance 1 eigenvalues [  6952.19732656   7865.89314216   7897.4963353    7919.13175205
+   8048.11715853   8207.75490766   8225.88135111  33715.85971548
+ 409930.19637814 561566.29079067]
+bare source curvature 49996.09664082527
+triad 7 n 127 ESS 126.99996505139103 Jmean -0.01597055096462585 Jrange -0.9989552199840546 0.828038901090622 dia 49988.58575474541 cov 0.08020760542838243 screened 49988.505547139976 FD 49988.505546982866 single-mode ctrl 4.656612873077393e-06
+triad 8 n 256 ESS 255.99993611957748 Jmean -0.003994399024937445 Jrange -1.0326760821044445 0.9608711116015911 dia 49988.32899929445 cov 0.08429905140982244 screened 49988.24470024304 FD 49988.24470012764 single-mode ctrl 4.656612873077393e-06
+joint Wilson 7 ESS 127.99986557794492 1-Re W [0.00065972 0.00066839 0.00069641 0.00070742] Gaussian [0.00067964 0.00066852 0.00066852 0.00067963] path coordinate variance 0.0002372333381192727
+joint Wilson 8 ESS 255.99933665200652 1-Re W [0.00065417 0.00065005 0.00068182 0.00071795] Gaussian [0.00067964 0.00066852 0.00066852 0.00067963] path coordinate variance 0.00024294056021668096
+cubic scale 0.25 Gaussian Wick covariance 0.08330076906037931 max entry 0.09201467037200928
+cubic scale 0.125 Gaussian Wick covariance 0.08333451706477035 max entry 0.09194016456604004
+kap 0.0 fold/direct 9.313225746154785e-10
+nuisance 0 eigenvalues [  6963.80525158   7879.71674169   7913.31922725   7931.53491915
+   8063.62368194   8220.5349664    8239.79645781  33788.15436195
+ 410417.41308714 562425.15753681]
+nuisance 1 eigenvalues [  6965.92913249   7878.94859951   7912.87596672   7933.93578868
+   8063.20458755   8220.74963225   8239.66192918  33787.17110582
+ 410415.08711526 562422.09304689]
+bare source curvature 50094.11834180355
+triad 7 n 127 ESS 126.99996603418518 Jmean -0.02127387674667491 Jrange -1.6511441208422184 0.9649060666561127 dia 50086.47825414733 cov 0.10032531021894259 screened 50086.377928837115 FD 50086.37792869308 single-mode ctrl 4.656612873077393e-06
+triad 8 n 256 ESS 255.9999405472409 Jmean -0.000979393070140386 Jrange -0.911252573132515 1.1523626744747162 dia 50086.38832299636 cov 0.08764446664995683 screened 50086.30067852971 FD 50086.30067839803 single-mode ctrl 2.3283064365386963e-06
+joint Wilson 7 ESS 127.99977127722394 1-Re W [0.00065445 0.00066313 0.00063953 0.00068148] Gaussian [0.00067833 0.00066725 0.00066725 0.00067833] path coordinate variance 0.00023667441988610224
+joint Wilson 8 ESS 255.9995257921172 1-Re W [0.00069649 0.00066744 0.00064484 0.00064617] Gaussian [0.00067833 0.00066725 0.00066725 0.00067833] path coordinate variance 0.00024242069141895296
+cubic scale 0.25 Gaussian Wick covariance 0.08347643687400819 max entry 0.0918656587600708
+cubic scale 0.125 Gaussian Wick covariance 0.08343197244187195 max entry 0.09194016456604004
+closed-loop beta 3.0 ticks 2 variance/tick [np.float64(-4.440892098500626e-10), np.float64(-8.881784197001252e-10)] derivative -1.4453491443257464e-17
+closed-loop beta 3.0 ticks 4 variance/tick [np.float64(4.476252701834937e-06), np.float64(4.476419235288631e-06)] derivative 4.476616008970952e-06
+closed-loop beta 3.0 ticks 8 variance/tick [np.float64(0.00012317449837873085), np.float64(0.0001231754698238774)] derivative 0.00012317562648304234
+closed-loop beta 3.0 ticks 24 variance/tick [np.float64(0.001915530067897464), np.float64(0.0019155426874325106)] derivative 0.0019155451604000936
+closed-loop beta 3.0 ticks 48 variance/tick [np.float64(0.0038420317344245447), np.float64(0.0038420602440266314)] derivative 0.003842067184146116
+closed-loop beta 3.0 ticks 96 variance/tick [np.float64(0.005702760606333494), np.float64(0.005702830633650772)] derivative 0.00570285129442223
+closed-loop beta 0.0 ticks 2 variance/tick [np.float64(3.3306690738754696e-10), np.float64(1.3322676295501878e-09)] derivative 2.343240884038889e-16
+closed-loop beta 0.0 ticks 4 variance/tick [np.float64(0.0005481530784834376), np.float64(0.0005481564091525115)] derivative 0.000548156621267794
+closed-loop beta 0.0 ticks 8 variance/tick [np.float64(0.015010570203477513), np.float64(0.015010651943647702)] derivative 0.015010678243223823
+closed-loop beta 0.0 ticks 24 variance/tick [np.float64(0.3029795808591936), np.float64(0.3029838758772385)] derivative 0.30298530625442543
+closed-loop beta 0.0 ticks 48 variance/tick [np.float64(1.131969957351986), np.float64(1.1320082536533012)] derivative 1.1320210179702248
+closed-loop beta 0.0 ticks 96 variance/tick [np.float64(2.851117232298417), np.float64(2.851327733116582)] derivative 2.851397902805071
+PASS
