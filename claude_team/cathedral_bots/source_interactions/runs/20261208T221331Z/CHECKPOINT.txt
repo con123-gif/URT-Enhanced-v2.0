@@ -1,0 +1,236 @@
+===== REPORT.md =====
+# Source interactions — closed arc walk, native cycle stiffness and contact-phase gapping
+20261208T221331Z. Constructive conditional candidate for manager reproduction; no physical gate closure, no RH work.
+
+Provenance: current Claude STATE, leading RESEARCH_STATE, AGENTS, CONTINUITY_PROTOCOL, COMPUTE_ACCELERATION and bot STRATEGY_RESET read; private Library metadata listing recovered previous own 211117Z, manager 211455Z, proof integration 220502Z and spectral normalization 212910Z reports. All seven named Dec8 packages materialized and principal report openings inspected. Original source files in hidden_exchange_and_native_charge package final_selection/charged_native, hashes printed below. Previous 211117Z published CHECKPOINT blob ea3e22fa4662056d25aa85d0a89490012d7eae0b supplies byte-equivalent native.py. Historical queue/CI incomplete. No measured values, fitted constants, Delta, frozen target comparison, multiplicity divisor, or deletion of states. Previous 211117Z return amplitude required resetting the coin; this run instead keeps every arc.
+
+## Closed unitary construction
+For the original Q124 probabilities p_xy=dt/(1+exp(beta(E_y-E_x))), dt=1/13, beta=0 control and archived conditional beta=3, define A|x>=sqrt(stay_x)|xx>+sum_y sqrt(p_xy)|xy>. Let S be the Hermitian unitary orientation swap with native Berry phase and W=S(2AA*-I), D=A*SA. Lift Q=exp(-i dt J) to im(A), identity elsewhere. The closed WQ_lift preserves norm and charge, without resetting or postselection. R/L each have 2508 states. Assigning all auxiliary arcs the same external electric charge as their sector is a new hypothesis.
+
+For Dv=dv, active basis x=Av, y=(SAv-dAv)/sqrt(1-d²) for d<1, W is rotation [[d,-s],[s,d]]. Positive stays exclude d=-1. R has simple d=1, g=sqrt(pi), by connected detailed balance; L lacks d=1 by prior native Berry-loop witness. Complement W=-S, +1 subspace ker(A*B) with B antisymmetric edge isometry. Dimensions +1 589/588 R/L, -1 1032 each. For original wedge J=H, +1 eigenphase equation after eliminating y is Qx=(2P_g-I)x (R), Qx=-x (L). Since dt||H||<pi (prior exact row bound 26), Q+I invertible. R eigenphase zero iff 2<g,(I+Q)^-1g>=1, then simple; holds since Q real orthogonal and g real, symmetric part of (I+Q)^-1 is I/2. L none. Eigenphase pi requires Qx=-x, impossible. Thus closed walk alone retains 1178 total zero phases including complement, despite old reset attenuation.
+
+## Repair 1: cycle curvature phase
+All native chordless four- and six-cycles: 480 squares, 400 hexagons, 444 vertices/1032 links. GF(2) binary exact ranks 480 (squares) and 589 (both), certifying full real ordinary cycle span by nonzero integer minor. In R, divide oriented edge boundary by sqrt(pi_x p_xy), normalize each face column c_f. Weighted divergence vanishes after multiplying row x by sqrt(pi_x). Spans ker(A*B) at every finite beta. In L, parallel transport from loop base, then project P_cycle into the S-odd complement; curvature necessitates projection. Gauge-frame changes conjugate the loop outer products, base phases cancel. New hypothesis F=sum_f P_cycle c_f c_f* P_cycle, apply exp(-i dt F) on the cycle complement, identity elsewhere. Unit normalized faces; no coefficient fitted. Cauchy-Schwarz gives ||F||<=max edge face count =10 (exact incidence counts 2:120,3:240,4:240,5:240,6:180,10:12); dt||F||<2pi excludes alias to zero. R positive exact, L rank588 numerical at both beta values. Squares alone leave 109/108 cycle zero modes; hexagons lift them. This is a conditional face stiffness, not derived from original action.
+
+## Repair 2: coherent native contact energy
+Use J=H+V, V=diag(E-Emin) from Q124 contact energy. Range V=[0,2sqrt(5)-2]; no fit. This is a new identification of classical contact energies with coherent Hamiltonian and choice of vacuum reference. dt||J|| <= (26+2sqrt(5)-2)/13 <pi. R zero condition becomes <g,tan(dt J/2)g>=0 via (I+exp(-i dt J))^-1=(I+i tan(dt J/2))/2. But tan is operator monotone on (-pi/2,pi/2): partial fraction series over a=(k+1/2)pi of ((a-X)^-1-(a+X)^-1). Along X(s)=dt(H+sV)/2 derivative is sum of nonnegative resolvent quadratic forms; strict since large a times resolvent tends to I and <g,Vg>>0. At s=0 expectation zero (H_R imaginary antisymmetric, g real). Hence active R zero removed, L still absent. No pi active eigenphase. Combined repaired walk is fully gapped in both numerical controls; R proof exact under stated premises, L cycle rank numerical. Minimum active phase/dt beta0 R/L .736055185/1.018616782; beta3 .108066966/.292298141. Minimum cycle phase/dt beta0 .0944674893/.1100307335; beta3 .0140194940/.0137675399. All 5016 states retained. This is a conditional quasienergy gap, not physical mass derivation or independently validated gate closure.
+
+## Separate electromagnetic test
+Additional unproved identification: principal quasiphase squared/dt² as squared mass for all 5016 arc states in original v61 Q161 flat graded current+seagull determinant. Charge-square count 16 per internal mode; native conserved eight-path temporal charge-one Wilson line, physical momentum (0,.1,0,0). Original 11-link coframe, no divisor. Midpoint off-grid quadrature 8^4,12^4,16^4. At 16^4 inverse diagnostics with contact phase before/after loop repair: beta0 12023.726027185012 / 3997.5389862139054; beta3 13038.033039686246 / 5532.8399487508705. The coarse 8^4 Hessian was negative, no inverse reported. Higher-grid positive and Ward residual decreasing; finite grid only. Prior loop-only test left one zero and gave repaired 3984.0396774177684 / 5522.4126234331525. This diagnostic is not physical alpha or proof of stable vacuum; beta, time normalization, auxiliary charge assignment, phase-to-mass and actual closed transfer coupling remain unresolved. First complete final response timed out before last grid; missing grid executed separately. No independent manager/CI reproduction. No protected files touched.
+
+## Reproduction
+Split this checkpoint at lines ===== filename =====, save named sections into one directory. Install numpy scipy sympy networkx. ROOT is native branch checkout (or final_selection/charged_native from input). OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u closed_walk.py ROOT; then python -u response.py ROOT. For control set CONTACT=0 and/or SQUARES_ONLY=1 in closed_walk.py (these are equivalent to original separate control files; implementation below combines them). The final response script may need a longer wall-clock budget or set ONLY_LAST=1 for remaining grid. Reproduction uses original archive files, not substitutes. Exact stdout below; private ZIP retains original individual scripts and arrays. Next: derive internal/spatial gauge transfer jointly, differentiate actual closed phase rather than impose external mass interpretation; compare inclusive/prepared conserved current; derive coin/face dynamics and relative vacuum phase from native action. Manager reproduction requested. No user notification.
+
+===== native.py =====
+import sys,pathlib,numpy as np,networkx as nx,hashlib,math
+from collections import Counter
+from math import lcm
+from fractions import Fraction
+from scipy.linalg import eigh
+root=pathlib.Path(sys.argv[1]).resolve(); archive=root/'research_archive'
+p=archive/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+p101=archive/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py'
+p124=archive/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py'
+for src in [p,p101,p124]:print(src.name,hashlib.sha256(src.read_bytes()).hexdigest())
+s=p101.read_text();old={};exec(s.split('# Exact enumeration:')[0],old)
+exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old)
+exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+charge={};exec(p124.read_text().split('W=words@xyz')[0],charge)
+raw=p.read_text();d={'old':old,'charge':charge,'math':math,'np':np,'sp':old['sp'],'lcm':lcm,'Counter':Counter,'Fraction':Fraction};exec(raw[raw.index('V=old["v"]'):raw.index('# Q124 U96 links')],d)
+n=len(d['masks']);assert n==444
+masks=np.array(d['masks']); assert len(d['links'])==1032
+axis=np.asarray(charge['Wcoef'],float);axis=axis[:,:,0]+float(charge['phi'])*axis[:,:,1];axis=axis[masks];axis/=np.linalg.norm(axis,axis=1)[:,None]
+sigma=np.asarray([[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]);S=np.einsum('xi,ijk->xjk',axis,sigma);u=np.linalg.eigh(S)[1][:,:,1]
+idx=np.array([(i,j) for i,j,b in d['links']]);i,j=idx.T
+J=np.array([float(a)+math.sqrt(5)*float(b) for a,b in d['jfield'].values()]);assert list(d['jfield'])==list(map(tuple,idx))
+U=np.einsum('ij,ij->i',u[i].conj(),u[j])*np.sqrt(2/(1+np.einsum('ij,ij->i',axis[i],axis[j])))
+assert np.max(abs(abs(U)-1))<1e-12
+Hs=[]
+for z in [np.ones(len(i)),U]:
+ H=np.zeros((n,n),complex);H[i,j]=1j*J*z;H[j,i]=H[i,j].conj();Hs.append(H)
+G0=nx.Graph();G0.add_nodes_from(range(n));G0.add_edges_from((int(x),int(y)) for x,y,w in zip(i,j,J) if abs(w)>1e-12)
+components=list(map(lambda c:np.array(sorted(c)),nx.connected_components(G0)))
+# Use the exact Q101 source numerator (Q125 rational denominator D**2).
+fa=np.array(d['fa'],float);fb=np.array(d['fb'],float)
+f=(fa+np.sqrt(5)*fb)/d['D']**2
+h3=f@np.array(old['P3'],float);h5=f@np.array(old['P5'],float)
+assert np.linalg.norm(f-(np.array(charge['words'])[masks]@np.array(old['Pl'],float)@np.array(old['C'],float).T)**2)<1e-10
+print('components',Counter(map(len,components)), 'nullities',[sum(abs(eigh(H,eigvals_only=True))<1e-8) for H in Hs]);print('source squared norms P3 P5',np.unique(np.round(np.sum(h3*h3,axis=1),10),return_counts=True),np.unique(np.round(np.sum(h5*h5,axis=1),10),return_counts=True))
+
+===== closed_walk.py =====
+from native import *
+from scipy.linalg import null_space,eigvals
+from scipy.special import expit
+from scipy.sparse import csr_matrix
+import os
+CONTACT=os.getenv('CONTACT','1')=='1'
+SQUARES_ONLY=os.getenv('SQUARES_ONLY','0')=='1'
+G=nx.Graph();G.add_nodes_from(range(n));G.add_edges_from(zip(i,j));assert nx.is_connected(G)
+edge={tuple(sorted((int(x),int(y)))):k for k,(x,y) in enumerate(zip(i,j))}
+cycles=set()
+for root0 in G:
+ def dfs(path):
+  for y in sorted(G[path[-1]]):
+   if y<=root0 or y in path: continue
+   touches=[x for x in path[:-1] if G.has_edge(x,y)]
+   if touches:
+    if touches==[root0] and 3<=len(path)<6:
+     c=tuple(path+[y]);cycles.add(min(c,(c[0],)+c[:0:-1]))
+   elif len(path)<6: dfs(path+[y])
+ dfs([root0])
+cycles=sorted(cycles,key=lambda x:(len(x),x))
+if SQUARES_ONLY: cycles=[c for c in cycles if len(c)==4]
+m=len(i);N=n+2*m
+print('graph',n,m,'chordless cycle census',Counter(map(len,cycles)),'cycle rank',m-n+1,flush=True)
+piv={};ranks={}
+for c in cycles:
+ v=0
+ for x,y in zip(c,c[1:]+c[:1]): v^=1<<edge[tuple(sorted((x,y)))]
+ while v:
+  k=v.bit_length()-1
+  if k not in piv: piv[k]=v;break
+  v^=piv[k]
+ ranks[len(c)]=len(piv)
+print('exact GF2 cumulative ranks',ranks,flush=True)
+cnt=Counter(edge[tuple(sorted((x,y)))] for c in cycles for x,y in zip(c,c[1:]+c[:1]))
+print('exact edge face incidence counts',Counter(cnt.get(e,0) for e in range(m)),'max',max(cnt.values()))
+assert max(cnt.values())<13*6
+spectra={}
+dt=1/13;E=np.asarray(charge['H'])[masks]
+for beta in (0.,3.):
+ p=dt*expit(-beta*(E[j]-E[i]));q=dt*expit(-beta*(E[i]-E[j]));stay=np.ones(n);np.add.at(stay,i,-p);np.add.at(stay,j,-q)
+ pi=np.exp(-beta*(E-E.min()));pi/=sum(pi);assert stay.min()>0 and np.max(abs(pi[i]*p-pi[j]*q))<1e-13
+ for name,H,z in zip(('R','L'),Hs,[np.ones(m),U]):
+  a=np.arange(n);l=np.arange(n,n+m);r=l+m
+  A=csr_matrix((np.r_[np.sqrt(stay),np.sqrt(p),np.sqrt(q)],(np.r_[a,l,r],np.r_[a,i,j])),shape=(N,n),dtype=complex)
+  S=csr_matrix((np.r_[np.ones(n),z,z.conj()],(np.r_[a,l,r],np.r_[a,r,l])),shape=(N,N),dtype=complex)
+  D=(A.conj().T@S@A).toarray();d,V=eigh(D);assert d.min()>-1 and d.max()<1+1e-11
+  keep=d<1-1e-10;dv=d[keep];s=np.sqrt(1-dv**2);X=A@V;Y=(S@X[:,keep]-X[:,keep]*dv)/s
+  assert np.linalg.norm(X.conj().T@Y)<1e-9 and np.linalg.norm(Y.conj().T@Y-np.eye(len(dv)))<1e-8
+  contact=E-E.min();J=H+np.diag(contact) if CONTACT else H
+  he,hv=eigh(J);assert max(abs(he))*dt<np.pi
+  if CONTACT and name=='R':
+   g=np.sqrt(pi);tan=(hv*np.tan(dt*he/2))@hv.conj().T
+   print('contact energy witness',beta,'E span',contact.max(),'tan expectation',np.vdot(g,tan@g).real,flush=True);assert np.vdot(g,tan@g).real>1e-8
+  Q=(hv*np.exp(-1j*dt*he))@hv.conj().T;Q=V.conj().T@Q@V
+  k=len(dv);W=np.zeros((n+k,n+k),complex);W[:n,:n]=d[:,None]*Q;W[n:,:n]=s[:,None]*Q[keep,:];W[np.where(keep)[0],n+np.arange(k)]=-s;W[n:,n:]=np.diag(dv)
+  assert np.linalg.norm(W.conj().T@W-np.eye(n+k))<1e-8
+  eig=eigvals(W);ang=np.angle(eig);assert max(abs(abs(eig)-1))<1e-10
+  zero=sum(abs(ang)<1e-8);pim=sum(abs(abs(ang)-np.pi)<1e-8)
+  B=csr_matrix((np.r_[np.ones(m),-z.conj()]/np.sqrt(2),(np.r_[l,r],np.r_[np.arange(m),np.arange(m)])),shape=(N,m))
+  div=(A.conj().T@B).toarray();Z=null_space(div,rcond=1e-10);cp=Z.shape[1];cm=N-(n+k)-cp
+  assert cp==m-n+(1 if name=='R' else 0)
+  assert np.linalg.norm(div@Z)<1e-10
+  fullang=np.r_[ang,np.zeros(cp),np.full(cm,np.pi)];assert len(fullang)==N
+  positive=abs(ang[abs(ang)>1e-8]);print('CLOSED',beta,name,'active dim',n+k,'active zero,pi',zero,pim,'min nonzero phase/dt',positive.min()/dt,'complement zero,pi',cp,cm,'inclusive zero,pi',zero+cp,pim+cm,'unitarity residual',np.linalg.norm(W.conj().T@W-np.eye(n+k)),flush=True)
+  assert zero==(0 if CONTACT else (1 if name=='R' else 0)) and pim==0
+  C=np.zeros((m,len(cycles)),complex)
+  conduct=np.sqrt(pi[i]*p)
+  for col,c in enumerate(cycles):
+   phase=1+0j
+   for x,y in zip(c,c[1:]+c[:1]):
+    e=edge[tuple(sorted((x,y)))];assert (x,y)==(i[e],j[e]) or (x,y)==(j[e],i[e])
+    if x==i[e]:C[e,col]+=phase/conduct[e];phase*=z[e].conj()
+    else:phase*=z[e];C[e,col]-=phase/conduct[e]
+   C[:,col]/=np.linalg.norm(C[:,col])
+  if name=='R':assert np.linalg.norm(div@C)<1e-10
+  R=Z.conj().T@C;face=eigh(R@R.conj().T,eigvals_only=True);rank=sum(face>1e-10)
+  assert face.min()>-1e-9
+  theta=np.angle(np.exp(-1j*dt*face));remaining=sum(abs(theta)<1e-8)
+  repaired=np.r_[ang,theta,np.full(cm,np.pi)]
+  print('FACE hypothesis',beta,name,'rank',rank,'of',cp,'positive stiffness min/max',float(face[face>1e-10].min()) if rank else None,float(face.max()),'remaining cycle zero',remaining,'inclusive zero',sum(abs(repaired)<1e-8),'min nonzero cycle quasifrequency',float(min(abs(theta[abs(theta)>1e-8]))/dt) if rank else None,'div curl norm',np.linalg.norm(div@C),flush=True)
+  spectra.setdefault(beta,[]).append((fullang,repaired))
+  R1=W[:n,:n];R2=(W@W)[:n,:n]
+  print('prepared return mean P1/P2',np.linalg.norm(R1,'fro')**2/n,np.linalg.norm(R2,'fro')**2/n,'inclusive mode count',len(repaired),flush=True)
+np.savez('phase_spectra.npz',**{str(beta):np.array(x) for beta,x in spectra.items()})
+print('All local assertions completed.')
+
+===== response.py =====
+import sys,pathlib,hashlib,numpy as np,importlib.util,os
+from scipy.linalg import eigh,null_space
+from itertools import product
+archive=pathlib.Path(sys.argv[1])/'research_archive'
+p=archive/'2026-10-17_original_oct08_source/canonical_sources/Cathedral/Newton_Cathedral_Full_v61.py';spec=importlib.util.spec_from_file_location('native_v61',p);v=importlib.util.module_from_spec(spec);sys.modules[spec.name]=v;spec.loader.exec_module(v)
+D=np.array(v.DIRECTIONS,int);gams,g5=v.gamma_matrices();I4=np.eye(4,dtype=complex);r=float(v.R_EXACT);M=float(v.M_EXACT)
+F=np.array([(gams[a+1]-r*I4)/2 if a<3 else (gams[0]-I4)/16 for a in range(11)]);B=np.array([(-gams[a+1]-r*I4)/2 if a<3 else (-gams[0]-I4)/16 for a in range(11)])
+pairs=[(1.,16)]
+src=archive/'2026-11-17_q161_thermodynamic_photon/Q161_THERMODYNAMIC_PHOTON_NATIVE_CERT.py';print('source hashes',hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(src.read_bytes()).hexdigest())
+raw=src.read_text();raw=raw[raw.index('def H_original'):raw.index('def K4_original')].replace('k=2*np.pi*np.array(mode)/np.array([nt,ns,ns,ns])','k=np.asarray(mode,float)').replace('uu=momenta[pos:pos+4096]@D.T','uu=momenta[pos:pos+4096]@D.T-(D@k)[None,:]/2').replace('assert ward<1e-10,(mode,ward)','pass # midpoint off-grid quadrature')
+ns=dict(np=np,product=product,D=D,g5=g5,I4=I4,r=r,M=M,F=F,B=B,pairs=pairs);exec(raw,ns)
+T=np.eye(4);T[0,1:]=-.5;k=np.linalg.inv(T)@np.array([0.,.1,0.,0.]);grad=1-np.exp(-1j*D@k);N=null_space(grad.conj()[None,:]);lookup={tuple(d):a for a,d in enumerate(D)};row=np.zeros(11,complex)
+for a in range(3,11):
+ b=lookup[tuple(np.r_[1,-1-D[a,1:]])];row[a]+=1/16;row[b]+=np.exp(-1j*D[a]@k)/16
+j=N.conj().T@row.conj();assert abs(np.vdot(row.conj(),grad))<1e-13
+last=os.getenv('ONLY_LAST','0')=='1'
+for beta,arr in np.load('phase_spectra.npz').items():
+ if last and beta!='3.0': continue
+ for kind in ((1,) if last else (0,1)):
+  theta=abs(arr[:,kind,:].ravel());theta[theta<1e-8]=0;theta[abs(theta-np.pi)<1e-8]=np.pi
+  mm,ww=np.unique((13*theta)**2,return_counts=True);assert ww.sum()==5016
+  ns['masses']=mm;ns['weights']=ww
+  for grid in ((16,) if last else (8,12,16)):
+   H,w=ns['H_original'](grid,grid,k,True);A=N.conj().T@H@N;ev=eigh(A,eigvals_only=True);value=4*np.pi/(.1**2*np.vdot(j,np.linalg.solve(A,j)).real) if ev[0]>0 else None
+   print('INCLUSIVE response',beta,kind,grid,'modes',ww.sum(),'massless',sum(theta==0),'ward',w,'min',ev[0],'inverse',value,flush=True)
+print('All local assertions completed.')
+
+===== results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+graph 444 1032 chordless cycle census Counter({4: 480, 6: 400}) cycle rank 589
+exact GF2 cumulative ranks {4: 480, 6: 589}
+contact energy witness 0.0 E span 2.4721359549995796 tan expectation 0.062221886936114204
+CLOSED 0.0 R active dim 887 active zero,pi 0 0 min nonzero phase/dt 0.7360551846959369 complement zero,pi 589 1032 inclusive zero,pi 589 1032 unitarity residual 4.917818290905091e-13
+FACE hypothesis 0.0 R rank 589 of 589 positive stiffness min/max 0.09446748925543846 3.0463893494789915 remaining cycle zero 0 inclusive zero 0 min nonzero cycle quasifrequency 0.09446748925543846 div curl norm 7.304281782653499e-17
+prepared return mean P1/P2 0.6829521829521833 0.34027555773649365 inclusive mode count 2508
+CLOSED 0.0 L active dim 888 active zero,pi 0 0 min nonzero phase/dt 1.018616782427167 complement zero,pi 588 1032 inclusive zero,pi 588 1032 unitarity residual 3.1389495357907856e-13
+FACE hypothesis 0.0 L rank 588 of 588 positive stiffness min/max 0.11003073349664695 3.0940977989584852 remaining cycle zero 0 inclusive zero 0 min nonzero cycle quasifrequency 0.11003073349664695 div curl norm 2.0862698501564676
+prepared return mean P1/P2 0.6829521829521839 0.33730035649359796 inclusive mode count 2508
+contact energy witness 3.0 E span 2.4721359549995796 tan expectation 0.005289267119867953
+CLOSED 3.0 R active dim 887 active zero,pi 0 0 min nonzero phase/dt 0.10806696629421449 complement zero,pi 589 1032 inclusive zero,pi 589 1032 unitarity residual 1.2169508241037236e-12
+FACE hypothesis 3.0 R rank 589 of 589 positive stiffness min/max 0.014019493954620401 3.7675602683316654 remaining cycle zero 0 inclusive zero 0 min nonzero cycle quasifrequency 0.014019493954620401 div curl norm 4.375480507162142e-16
+prepared return mean P1/P2 0.6920133636999661 0.4091226984337341 inclusive mode count 2508
+CLOSED 3.0 L active dim 888 active zero,pi 0 0 min nonzero phase/dt 0.29229814145308175 complement zero,pi 588 1032 inclusive zero,pi 588 1032 unitarity residual 5.105288158439565e-13
+FACE hypothesis 3.0 L rank 588 of 588 positive stiffness min/max 0.013767539892662784 3.793035959622797 remaining cycle zero 0 inclusive zero 0 min nonzero cycle quasifrequency 0.013767539892662784 div curl norm 2.7393681591300236
+prepared return mean P1/P2 0.6920133636999659 0.40877373533100675 inclusive mode count 2508
+All local assertions completed.
+exact edge face incidence counts Counter({3: 240, 5: 240, 4: 240, 6: 180, 2: 120, 10: 12}) max 10
+source hashes e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75 fccc08219b0780a0b2185b440224e19c3faab819a247b9047c667b039f386366
+INCLUSIVE response 0.0 0 8 modes 5016 massless 1177 ward 0.0931543479583015 min -59.049243654886105 inverse None
+INCLUSIVE response 0.0 0 12 modes 5016 massless 1177 ward 0.003447869026937443 min 1.1964921040100551 inverse 12035.971488042342
+INCLUSIVE response 0.0 0 16 modes 5016 massless 1177 ward 0.00018036921017064846 min 1.195274786634394 inverse 12023.726027185012
+INCLUSIVE response 0.0 1 8 modes 5016 massless 0 ward 0.03745521481407648 min -8.246841853937932 inverse None
+INCLUSIVE response 0.0 1 12 modes 5016 massless 0 ward 0.0009215021409527273 min 0.39749925829793625 inverse 3998.5970014829945
+INCLUSIVE response 0.0 1 16 modes 5016 massless 0 ward 3.46207002285918e-05 min 0.39739408133606846 inverse 3997.5389862139054
+INCLUSIVE response 3.0 0 8 modes 5016 massless 1177 ward 0.0908740494538698 min -62.50591660539919 inverse None
+INCLUSIVE response 3.0 0 12 modes 5016 massless 1177 ward 0.003296954390567536 min 1.2973598870911687 inverse 13050.63907937647
+INCLUSIVE response 3.0 0 16 modes 5016 massless 1177 ward 0.00017000905299134982 min 1.2961067246881286 inverse 13038.033039686246
+INCLUSIVE response 3.0 1 8 modes 5016 massless 0 ward 0.04874855764409374 min -14.944860857983214 inverse None
+INCLUSIVE response 3.0 1 12 modes 5016 massless 0 ward 0.0012987384830042633 min 0.5502156933307454 inverse 5534.830004316508
+[timeout; missing last grid rerun separately]
+source hashes e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75 fccc08219b0780a0b2185b440224e19c3faab819a247b9047c667b039f386366
+INCLUSIVE response 3.0 1 16 modes 5016 massless 0 ward 5.087558774334828e-05 min 0.5500178625389107 inverse 5532.8399487508705
+All local assertions completed.
+
+===== controls.txt =====
+Square-only, J=H: exact graph 480 squares, cycle rank589, cycle rank of F 480 at beta0/3 in each chirality. Remaining complementary zeros R109/L108; inclusive zero R110/L108. Without cycle repair R590/L588. Loop-only including hexagons, J=H:
+CLOSED 0.0 R active dim 887 active zero,pi 1 0 min nonzero phase/dt 1.1406485446672867 complement zero,pi 589 1032 inclusive zero,pi 590 1032 unitarity residual 4.3873147405315904e-13
+CLOSED 0.0 L active dim 888 active zero,pi 0 0 min nonzero phase/dt 1.1742989649315403 complement zero,pi 588 1032 inclusive zero,pi 588 1032 unitarity residual 3.1830434869565856e-13
+CLOSED 3.0 R active dim 887 active zero,pi 1 0 min nonzero phase/dt 0.15914378486307437 complement zero,pi 589 1032 inclusive zero,pi 590 1032 unitarity residual 1.1955279072250572e-12
+CLOSED 3.0 L active dim 888 active zero,pi 0 0 min nonzero phase/dt 0.3244306361129148 complement zero,pi 588 1032 inclusive zero,pi 588 1032 unitarity residual 5.138953346406754e-13
+All complementary zeros lifted (R active one persists). Loop-only response exact stdout:
+INCLUSIVE response 0.0 0 8 modes 5016 massless 1178 ward 0.09322460456531798 min -59.03089797612192 inverse None
+INCLUSIVE response 0.0 0 12 modes 5016 massless 1178 ward 0.0034530698308527486 min 1.1951508955947099 inverse 12022.479759854914
+INCLUSIVE response 0.0 0 16 modes 5016 massless 1178 ward 0.0001807074673759155 min 1.193932824633023 inverse 12010.226718387812
+INCLUSIVE response 0.0 1 8 modes 5016 massless 1 ward 0.037450928761353135 min -8.223146930006804 inverse None
+INCLUSIVE response 0.0 1 12 modes 5016 massless 1 ward 0.0009262932805122632 min 0.3961580498831242 inverse 3985.1052733001648
+INCLUSIVE response 0.0 1 16 modes 5016 massless 1 ward 3.498963662024371e-05 min 0.39605211933501927 inverse 3984.0396774177684
+INCLUSIVE response 3.0 0 8 modes 5016 massless 1178 ward 0.09094412603021963 min -62.49812057628249 inverse None
+INCLUSIVE response 3.0 0 12 modes 5016 massless 1178 ward 0.0032998087827907367 min 1.296323133606965 inverse 13040.209979732237
+INCLUSIVE response 3.0 0 16 modes 5016 massless 1178 ward 0.00017016218912874485 min 1.2950701475890283 inverse 13027.605714368348
+INCLUSIVE response 3.0 1 8 modes 5016 massless 1 ward 0.04879179099575044 min -14.931630699286263 inverse None
+INCLUSIVE response 3.0 1 12 modes 5016 massless 1 ward 0.0013002490896458303 min 0.549178939846185 inverse 5524.40090466851
+INCLUSIVE response 3.0 1 16 modes 5016 massless 1 ward 5.0933525982840265e-05 min 0.5489812854397772 inverse 5522.4126234331525
+All local assertions completed.
