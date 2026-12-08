@@ -1,0 +1,8 @@
+native blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 nulls 47,2
+194 native clock checks; max spectrum error 2.821e-15; min slack -3.228e-16
+R, rotor energy at cutoff 80, analytic lower bound, free-static minimum
+   1 0.0002349502 0.0002324378 0
+  10 0.0234267039 0.0211980995 0
+ 100 1.7397767825 1.1275007696 0
+1000 21.4245155967 19.8464406853 0
+All local assertions passed; comparison only, no physical inertia or population derived.
