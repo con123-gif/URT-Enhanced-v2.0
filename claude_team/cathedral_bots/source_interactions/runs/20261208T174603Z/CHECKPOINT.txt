@@ -1,0 +1,296 @@
+# Reproduction bundle: extract into a fresh directory (requires Python 3)
+# From this run directory execute:
+# python -c "import pathlib,re; s=pathlib.Path('CHECKPOINT.txt').read_text(); p=re.split(r'^===== (.+?) =====\\n',s,flags=re.M); [pathlib.Path(p[i]).write_text(p[i+1]) for i in range(1,len(p),2)]"
+# Then follow REPORT.md, running each case separately. All archived outputs are literal local tool outputs.
+# Coordination addendum: direct GitHub commit reports inspected after checkpoint creation:
+# 80e895c8ff7dea4fc35f9d014663b8342b28a5de (finite compact gauge vacuum and declared gain);
+# 478dc0072b019ef8368eddd9accef305259eb1bb (conditional native NOV7 phase/pump dynamics);
+# c99c30779d37b874f1534411c1b5a37aa08ab56e (native source alignment);
+# 23c1b3f555d57a731a640a992b04bd0a7a173f2b (density-dependent pair-loss control).
+# These strengthen motivation for a genuine correlated reservoir with physical current, not an external heat-bath split.
+===== REPORT.md =====
+# Native Q124/Q125 quantum trajectory current and chiral coherence
+Run 20261208T174603Z. Conditional mechanism for manager review, not a closed gate or physical coupling. No RH work.
+
+## Provenance and continuity
+Read AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d, claude_team/STATE.md dd68baf057d534da9f1b36a4f01bb2ca747f2c00, relevant beginning of docs/RESEARCH_STATE.md 91e1c96fdf5cc470174397d83fde377bc05685fd. Materialized all seven specified Dec8 archives and examined their report openings, read source worker 162006Z (coherent discriminant mass hypothesis, exact common-kernel witnesses, classical connected current), integration 165835Z (joint neutral transfer), and Nov9 native physics audit (fixed-charge unbounded spatial action). Private search recovered additional worker titles but did not read all of them. Previous source report describes sibling commits and their scope; direct sibling GitHub retrieval was incomplete this run. Original source prefixes extracted from hidden_exchange_and_native_charge archive, with SHA256 printed by native.py. Native exact Q125 signed-current counts asserted; 444 vertices and 1032 edges, 720 nonzero currents, 112 R and 84 L zero modes. No measured inputs, target comparison, Delta, frozen coupling or fitted coefficients. Q124 beta=3 is declared, not derived; beta=0 and no coherent step are controls.
+
+## 1. Constructive native quantum trajectory model
+Use actual Q124 instrument on a single R or L spin line: directed jump K_yx=sqrt(a_xy)|y><x|u_yx, no-jump K0=diag(sqrt(1-sum_y a_xy)), a_xy=dt/(1+exp(beta(E_y-E_x))), dt=1/13. Introduce a conditional sequential collision with Q125 coherent U=exp(-i dt Hch), taking same declared Q124 tick (not a derived relative scale). Phi(X)=sum K U X U* K*. Unlike preceding coherent discriminant, this is a trace-preserving instrument using original Kraus operators, not a new dissipative mass. All charged states remain. U and every Kraus intertwine the physical electric charge, hence conserved charge populations and no artificial trace reduction. The two operations are original, their ordered combination is a hypothesis, and beta is an external bath preparation; not an autonomous Hamiltonian energy-conserving vacuum. 
+
+Exact attraction theorem for each 444-state charge/spin line: every local moment (Hch²)_xx = sum J_xy² is bounded above by 5066/25 using rational |J| <= |a|+9|b|/4 for J=a+b sqrt5. Therefore Re U_xx >= 1-dt²(Hch²)_xx/2 >=1692/4225>0 via cos t>=1-t²/2. All jump rates positive at finite beta and graph connected. Every common invariant subspace of the Kraus operators K_yx U and K0 U contains a basis state: take nonzero v, one (Uv)_x nonzero, then a jump gives |y>. From |y>, positivity of U_yy propagates to every neighbor. Hence irreducible, unique faithful stationary density by finite-dimensional quantum Perron-Frobenius. Also K0U has strictly positive real trace since K0_xx>0 and Re U_xx>0; a periodic irreducible channel of period >1 would map each cyclic subspace into the next with every Kraus trace zero. Thus primitive and globally attractive per line. No attraction across conserved charge populations. Original 196 mass-zero states are still there; no-jump amplitude survival <= (max_x K0_xx²)^t, loss only transfers probability into jumps, not annihilation or a relativistic mass. 
+
+## 2. Exact conserved connected counting response of this split
+For directed x->y assign antisymmetric signed wedge increment w_xy; for coherent hopping H_yx multiply exp(i theta w_xy), U_theta=exp(-i dt H_theta). Tilt full instrument: Y=U_{theta/2} X U_{-theta/2}*, Phi_theta(X)=K0 Y K0* + sum exp(i theta w_xy) K_yx Y K_yx*. This is two-branch counting characteristic, not a CP map at nonzero theta; no claim all coherent counting quasiprobabilities are positive. At zero it is the physical CPTP map. For w=gradient f_y-f_x, exact Phi_theta=S_theta Phi_0 S_theta^-1, where S_theta(X)=G_{theta/2} X G_{theta/2}, G=diag(exp(i theta f_x)). Thus zero asymptotic current and variance for pure gauge; current including only incoherent jumps would generally miss coherent transport. This is an internal-graph Ward identity, not the 4D Wilson Ward identity. For isolated simple eigenvalue lambda(0)=1, normalized stationary rho, define B=I-Phi_0+rho_ref Tr, rho_ref=I/444. Derivatives: lambda'=Tr Phi'_0 rho, r'=B^-1(Phi'_0 rho-lambda' rho), lambda''=Tr(Phi''_0 rho+2 Phi'_0 r'), variance=-(lambda''-lambda'^2), mean=lambda'/i. Counting per tick, a charge-q line gives q and q² factors. No absolute normalization inferred from these internal units. All native 444-state degrees retained. Stationary density lies in wedge connected component block algebra (two 210 components +24 isolated nodes); cross-component coherences receive no injection and contract by no-jump factors. Solved sparse/dense matrix-free GMRES on 88224 entries, finite differences .001 and .0005, with gradient control. Positive stationary eigenvalues and residuals recorded. 
+
+R beta0 connected variance 40.483404581711895; R beta3 60.78590174631387; L beta3 41.069392199337734; classical beta3 .19898465960542894. Mean numerically zero. Gradient residual below 3e-7 in coherent rows; no coherence in classical control. Stationary TV distances from declared Gibbs beta3 .4646616374 R and .5441362630 L; coherence norms .1172048846 R and .03743935675 L. The coherent ordering strongly increases counted fluctuations relative to classical preparation, so does not provide hoped-for screening. This is a calculated physical diagnostic of a specified open system, not alpha, a ground state, or a fitted inverse coupling. Initial full run timed out at final classical gradient linear solve after all three coherent rows completed; replaced that control with classical Poisson corrector and executed control separately. Second full rerun timed out during third coherent gradient, retain complete first three rows from original run and control from corrected run. No claim full final combined script ran in one process; per-case assertions completed in original coherent rows and corrected classical row. Finite differences and linear solves not interval certified. 
+
+## 3. Genuinely different mechanism: native cross-chirality dephasing without added coherent step
+For a matched electric-charge R/L pair of spin lines, use original Q124 Kraus instrument jointly (same environmental jump label). The off-diagonal chirality block X_RL evolves as K0 X K0 plus sum K_R X K_L*. Different-contact entries decay by s_x s_y. Same-contact diagonal evolves as twisted reversible Markov operator with phase u_R conjugate(u_L), similar to Hermitian D with diagonal 1-out, edges sqrt(ab) conjugate(u_L). I-D equals sum of positive edge residuals; <=I by grouping 13 disjoint bit matchings. A connected graph and a nonidentity phase cycle excludes stationary parallel sections (exact radical square witness in source worker 162006Z; numerical independent phase check here). Therefore cross-chirality coherence decays exponentially in finite beta, whereas same-line diagonal has stationary thermal mode. This is dephasing of interference, not reduction of Hilbert dimension or generation of charged mass. Computed spectral radius .9690201971412016 (uniform, half-life 22.025772 ticks), .998918914054836 (declared beta3, half-life 640.811621 ticks); off-contact factors smaller in both. Rephasing and same-line controls executed. Exact local H moment bound and numerical coherence checks completed. Scope: particular spin lines and shared environmental label, charge pairing only where matching Q96 eigencharges exist; not a full quantum vacuum and no absolute electric response.
+
+## 4. Next repair / independent reproduction request
+Manager: reproduce primitive channel and gradient counting certificate. Build charge-neutral two-line correlated pair kinetic generator from original NOV7 action (rather than using external beta or treating coherence decay as particle mass); derive relative Hamiltonian/time scale and determine whether a shared reservoir supplies cancellation of the *full 4D* conserved current with vertex/seagull terms. Use gauge-projected pair correlator and independent charges as controls. Do not promote before deriving microscopic preparation, and do not divide by 64. No closure, independent review or CI yet.
+
+## Reproduce
+From repository root ROOT, use Python NumPy SciPy SymPy NetworkX. Keep scripts together. `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py ROOT 0` (then cases 1,2,3 separately); `OPENBLAS_NUM_THREADS=1 python -u coherence.py ROOT`. Captured output files results.txt (initial full run, first 3 complete and control partial), results_final.txt (second partial), control.txt and coherence.txt. Original protected files unchanged. No user notification.
+
+===== native.py =====
+"""Q124 coherent detailed-balance transfer + native signed current, no fitted input.
+Usage: OPENBLAS_NUM_THREADS=1 python -u certificate.py ROOT
+ROOT: checkout of newtons-cathedral, or final_selection/charged_native from the native charge archive.
+"""
+import sys, pathlib, numpy as np, networkx as nx, hashlib, math
+from collections import Counter
+from math import lcm
+from fractions import Fraction
+from scipy.linalg import eigh
+root=pathlib.Path(sys.argv[1]).resolve(); archive=root/'research_archive'
+p=archive/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+p101=archive/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py'
+p124=archive/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py'
+for src in [p,p101,p124]:print(src.name,hashlib.sha256(src.read_bytes()).hexdigest())
+s=p101.read_text();old={};exec(s.split('# Exact enumeration:')[0],old)
+exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old)
+exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+charge={};exec(p124.read_text().split('W=words@xyz')[0],charge)
+# Original Q125 exact signed wedge formula and original Q124 contact graph.
+raw=p.read_text();d={'old':old,'charge':charge,'math':math,'np':np,'sp':old['sp'],'lcm':lcm,'Counter':Counter,'Fraction':Fraction};exec(raw[raw.index('V=old["v"]'):raw.index('# Q124 U96 links')],d)
+n=len(d['masks']);assert n==444
+masks=np.array(d['masks']); assert len(d['links'])==1032
+axis=np.asarray(charge['Wcoef'],float);axis=axis[:,:,0]+float(charge['phi'])*axis[:,:,1];axis=axis[masks];axis/=np.linalg.norm(axis,axis=1)[:,None]
+sigma=np.asarray([[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]);S=np.einsum('xi,ijk->xjk',axis,sigma);u=np.linalg.eigh(S)[1][:,:,1]
+G=nx.Graph();G.add_nodes_from(range(n));G.add_edges_from((i,j) for i,j,b in d['links']);print('Full graph components',sorted(map(len,nx.connected_components(G))))
+idx=np.array([(i,j) for i,j,b in d['links']]);i,j=idx.T
+J=np.array([float(a)+math.sqrt(5)*float(b) for a,b in d['jfield'].values()]);assert list(d['jfield'])==list(map(tuple,idx))
+U=np.einsum('ij,ij->i',u[i].conj(),u[j])*np.sqrt(2/(1+np.einsum('ij,ij->i',axis[i],axis[j])))
+assert np.max(abs(abs(U)-1))<1e-12
+# A nontrivial holonomy excludes parallel sections on any connected component containing it.
+conn=dict(zip(map(tuple,idx),U));defphase=lambda a,b:conn[a,b] if a<b else conn[b,a].conjugate()
+for cc in nx.connected_components(G):
+ cycles=nx.cycle_basis(G.subgraph(cc));h=[np.prod([defphase(a,b) for a,b in zip(c,c[1:]+c[:1])]) for c in cycles];k=np.argmax(abs(np.asarray(h)-1));print('Cycle witness',len(cc),len(cycles),[int(masks[x]) for x in cycles[k]],h[k]);assert abs(h[k]-1)>1e-3
+Hs=[]
+for z in [np.ones(len(i)),U]:
+ H=np.zeros((n,n),complex);H[i,j]=1j*J*z;H[j,i]=H[i,j].conj();Hs.append(H)
+print('Original chiral nullities',*[sum(abs(eigh(H,eigvals_only=True))<1e-8) for H in Hs])
+E=np.asarray(charge['H'])[masks]
+E=np.asarray(charge['H'])[masks]
+G0=nx.Graph();G0.add_nodes_from(range(n));G0.add_edges_from((int(x),int(y)) for x,y,w in zip(i,j,J) if abs(w)>1e-12)
+components=list(map(lambda c:np.array(sorted(c)),nx.connected_components(G0)))
+print('Wedge connected component sizes',Counter(map(len,components)))
+print('max local H^2',max(np.sum(abs(Hs[0])**2,axis=1)), 'cosine lower bound',1-max(np.sum(abs(Hs[0])**2,axis=1))/(2*13**2))
+
+===== certificate.py =====
+"""Native Q124 Kraus + Q125 unitary split, connected counting statistics.
+Run OPENBLAS_NUM_THREADS=1 python -u certificate.py ROOT. Conditional ordering,
+not a derivation of physical clock or an electromagnetic coupling.
+"""
+from native import *
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import LinearOperator,gmres
+from scipy.linalg import expm
+from time import monotonic
+# Exclude cross-component coherences: jump injection diagonal, no-jump H block preserving.
+# Full stationary state belongs to this invariant block algebra if unique.
+lengths=[len(c)**2 for c in components]; offsets=np.cumsum([0]+lengths); dim=offsets[-1]
+print('block algebra dimension',dim,flush=True)
+def pack(xs):return np.concatenate([a.ravel() for a in xs])
+def unpack(x):return [x[offsets[k]:offsets[k+1]].reshape(len(c),len(c)) for k,c in enumerate(components)]
+def diag(x):
+ z=np.empty(n,complex)
+ for c,a in zip(components,unpack(x)):z[c]=a.diagonal()
+ return z
+def diagpack(v):return pack([np.diag(v[c]) for c in components])
+def tr(x):return diag(x).sum()
+ref=diagpack(np.ones(n)/n)
+dt=1/13 # literal Q124 tick; using same step for Q125 is a new hypothesis
+
+def run(beta,name,H,coherent=True):
+ t0=monotonic(); a=dt/(1+np.exp(beta*(E[j]-E[i]))); b=dt/(1+np.exp(beta*(E[i]-E[j]))); out=np.bincount(i,a,minlength=n)+np.bincount(j,b,minlength=n); s=np.sqrt(1-out)
+ assert min(s)>0
+ # Use sparse jump transfer, no-jump Kraus unchanged. J is signed x->y count.
+ def make(theta,w):
+  P=csr_matrix((np.r_[a*np.exp(1j*theta*w),b*np.exp(-1j*theta*w)],(np.r_[j,i],np.r_[i,j])),shape=(n,n))
+  def us(t):
+   if not coherent:return [np.eye(len(c),dtype=complex) for c in components]
+   h=H.copy();h[i,j]*=np.exp(-1j*t*w);h[j,i]=h[i,j].conj()
+   r=[]
+   for c in components:
+    lam,v=eigh(h[np.ix_(c,c)]);r.append((v*np.exp(-1j*dt*lam))@v.conj().T)
+   return r
+  up=us(theta/2);um=[x.conj().T for x in (up if theta==0 else us(-theta/2))]
+  def apply(x):
+   z=np.empty(n,complex);ys=[]
+   for c,u,v,X in zip(components,up,um,unpack(x)):
+    y=u@X@v;z[c]=y.diagonal();ys.append((s[c,None]*y)*s[c][None,:])
+   d=P@z
+   for c,y in zip(components,ys):y.flat[::len(c)+1]+=d[c]
+   return pack(ys)
+  return apply
+ phi=make(0,J)
+ A=LinearOperator((dim,dim),matvec=lambda x:x-phi(x)+tr(x)*ref,dtype=np.complex128)
+ def solve(rhs,x0=None):
+  count=[0]
+  x,info=gmres(A,rhs,x0=x0,rtol=2e-9,atol=1e-12,restart=50,maxiter=30,callback=lambda _:count.__setitem__(0,count[0]+1),callback_type='pr_norm')
+  res=np.linalg.norm(A@x-rhs);print('solve',name,beta,coherent,'iterations',count[0],'info',info,'res',res,'elapsed',monotonic()-t0,flush=True)
+  assert info==0 and res<2e-8
+  return x
+ pi=np.exp(-beta*(E-E.min()));pi/=pi.sum()
+ rho=solve(ref,diagpack(pi));assert abs(tr(rho)-1)<2e-8 and np.linalg.norm(phi(rho)-rho)<2e-8
+ print('stationary',name,beta,coherent,'min eigenvalue',min(eigh((r+r.conj().T)/2,eigvals_only=True)[0] for r in unpack(rho)),'population TV from Gibbs',sum(abs(diag(rho)-pi))/2,'coherence Frobenius',np.linalg.norm(rho-diagpack(diag(rho))),'E',float(np.real(diag(rho)@E)),flush=True)
+ def counts(w,eps):
+  plus=make(eps,w);minus=make(-eps,w)
+  def d1(x):return (plus(x)-minus(x))/(2*eps)
+  d=d1(rho);l1=tr(d);r1=solve(d-l1*rho)
+  l2=tr((plus(rho)+minus(rho)-2*phi(rho))/eps**2+2*d1(r1))
+  mean=(l1/1j).real;var=-(l2-l1*l1).real
+  print('count',name,beta,coherent,'eps',eps,'mean',mean,'variance',var,'imag residue',abs(l1.real)+abs(l2.imag),flush=True)
+  assert abs(l1.real)+abs(l2.imag)<1e-5 and var>-1e-5
+  return mean,var
+ m,v=counts(J,1e-3); m2,v2=counts(J,5e-4)
+ assert abs(m-m2)<1e-4 and abs(v-v2)<2e-4*max(1,abs(v))
+ # Gradient control; classical case evaluated with exact Poisson corrector.
+ f=np.cos(np.arange(n));
+ if coherent: mg,vg=counts(f[j]-f[i],1e-3)
+ else:
+  w=f[j]-f[i]; B=np.zeros((n,len(i)));B[i,np.arange(len(i))]=1;B[j,np.arange(len(i))]=-1; c=pi[i]*a; K=(B*c)@B.T; g=np.linalg.lstsq(K,-B@(c*w),rcond=1e-13)[0]; mg=0.;vg=2*np.sum(c*(w+B.T@g)**2)
+ assert abs(mg)<1e-5 and abs(vg)<1e-5
+ print('RESULT',name,beta,coherent,m2,v2,'gradient',mg,vg,flush=True)
+cases=[(0.,'R',Hs[0],True),(3.,'R',Hs[0],True),(3.,'L',Hs[1],True),(3.,'R',Hs[0],False)]
+for beta,name,H,coherent in (cases if len(sys.argv)<3 else [cases[int(sys.argv[2])]]):run(beta,name,H,coherent)
+print('PASS conditional native split current experiment')
+
+===== coherence.py =====
+"""Exact native Q124 Kraus cross-chirality coherence and local irreducibility witness."""
+from native import *
+# Bound each local H^2 moment using exact rational J coefficients, sqrt5<9/4.
+upper=[Fraction(0) for _ in range(n)]
+for (x,y),(a,b) in d['jfield'].items():
+ w=abs(a)+abs(b)*Fraction(9,4)
+ upper[x]+=w*w;upper[y]+=w*w
+print('exact maximum local moment upper',max(upper),'cosine lower',1-max(upper)/338)
+assert max(upper)<338
+for beta in [0.,3.]:
+ a=1/(13*(1+np.exp(beta*(E[j]-E[i]))));b=1/(13*(1+np.exp(beta*(E[i]-E[j]))));out=np.bincount(i,a,minlength=n)+np.bincount(j,b,minlength=n)
+ assert min(out)>0 and max(out)<1
+ # R vs L jump line: R transport=1, L transport=z, cross block phase conjugate.
+ # orientation j->i z_L, so cross diagonal magnetic phase conj(z_L).
+ D=np.diag(1-out).astype(complex);D[i,j]=np.sqrt(a*b)*U.conj();D[j,i]=D[i,j].conj()
+ l=eigh(D,eigvals_only=True); assert l[0]>-1e-12 and l[-1]<1-1e-10
+ s=np.sqrt(1-out);ss=sorted(s,reverse=True);off=ss[0]*ss[1]
+ rho=max(l[-1],off);print('beta',beta,'cross diag max',l[-1],'offdiagonal max',off,'spectral radius',rho,'decay per tick',-math.log(rho),'half-life ticks',math.log(2)/(-math.log(rho)))
+ # Same-line control: stationary thermal mode restored.
+ C=np.diag(1-out);C[i,j]=C[j,i]=np.sqrt(a*b);assert abs(eigh(C,eigvals_only=True)[-1]-1)<1e-12
+ # Rephasing connection control. All phases change by a vertex gauge transform, spectrum invariant.
+ v=np.exp(1j*np.cos(np.arange(n)));Dg=v[:,None]*D*v.conj()[None,:];assert max(abs(eigh(Dg,eigvals_only=True)-l))<1e-12
+print('PASS exact-bound and numerical cross-coherence experiment')
+
+===== results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+Full graph components [444]
+Cycle witness 444 589 [2652, 2653, 2781, 733, 732, 1756, 2012, 1500, 1502, 1486, 1998, 1994, 1995, 1483, 1515, 1514, 1530, 1522, 1458, 3506, 3507, 3491, 4003, 3747, 3763, 3761, 2737, 2801, 2805, 2804, 2676, 3700, 3708, 3196, 3452, 3388, 3390, 3386, 1338, 5434, 5178, 5182, 5180, 5244, 5212, 5724, 5708, 5964, 1868, 3916, 3932, 2908] (-0.9999053822674044-0.013755962804321287j)
+Original chiral nullities 112 84
+Wedge connected component sizes Counter({1: 24, 210: 2})
+block algebra dimension 88224
+solve R 0.0 True iterations 0 info 0 res 4.3205624532242525e-16 elapsed 0.055929082000034214
+stationary R 0.0 True min eigenvalue 0.0022522522522522522 population TV from Gibbs 0.0 coherence Frobenius 0.0 E -11.00221727905388
+solve R 0.0 True iterations 100 info 0 res 4.502538877064403e-10 elapsed 1.5314495900000225
+count R 0.0 True eps 0.001 mean 7.0556672413953256e-15 variance 40.483450064001644 imag residue 4.8767188658277255e-14
+solve R 0.0 True iterations 100 info 0 res 4.502611443016227e-10 elapsed 3.0431875000000446
+count R 0.0 True eps 0.0005 mean 5.505632130966536e-14 variance 40.483404581711895 imag residue 4.5043278879065414e-14
+solve R 0.0 True iterations 138 info 0 res 5.6185536798531836e-11 elapsed 4.957213500000023
+count R 0.0 True eps 0.001 mean 1.6955978071261923e-11 variance 2.959417513203556e-07 imag residue 3.923853658373136e-15
+RESULT R 0.0 True 5.505632130966536e-14 40.483404581711895 gradient 1.6955978071261923e-11 2.959417513203556e-07
+solve R 3.0 True iterations 208 info 0 res 9.433562944262087e-11 elapsed 2.692284003999987
+stationary R 3.0 True min eigenvalue 6.14542010323353e-05 population TV from Gibbs 0.46466163744432354 coherence Frobenius 0.11720488460896869 E -11.656378606857853
+solve R 3.0 True iterations 136 info 0 res 5.193264439551718e-10 elapsed 4.5387981540000055
+count R 3.0 True eps 0.001 mean 1.4778300094670432e-14 variance 60.78545491482361 imag residue 7.312257679870728e-14
+solve R 3.0 True iterations 136 info 0 res 5.193341203420941e-10 elapsed 6.486146255999984
+count R 3.0 True eps 0.0005 mean 4.0321399600939993e-14 variance 60.78590174631387 imag residue 3.489909601069639e-13
+solve R 3.0 True iterations 495 info 0 res 7.121436622668757e-11 elapsed 13.11047698699997
+count R 3.0 True eps 0.001 mean 7.188655703690983e-12 variance 1.9326521515517897e-07 imag residue 1.239266773456e-14
+RESULT R 3.0 True 4.0321399600939993e-14 60.78590174631387 gradient 7.188655703690983e-12 1.9326521515517897e-07
+solve L 3.0 True iterations 145 info 0 res 8.558133812748283e-11 elapsed 1.9057021760000339
+stationary L 3.0 True min eigenvalue 7.832092299224311e-05 population TV from Gibbs 0.5441362630470246 coherence Frobenius 0.03743935675143298 E -11.553404910448734
+solve L 3.0 True iterations 153 info 0 res 4.181204917996106e-10 elapsed 4.054548216000001
+count L 3.0 True eps 0.001 mean -3.889328042526376e-14 variance 41.06901982496976 imag residue 1.2796574707875153e-11
+solve L 3.0 True iterations 153 info 0 res 4.1812381777997096e-10 elapsed 6.205211833000021
+count L 3.0 True eps 0.0005 mean 8.608429886779726e-14 variance 41.069392199337734 imag residue 5.4512807003428127e-11
+solve L 3.0 True iterations 298 info 0 res 5.543665045210764e-11 elapsed 10.243776764000017
+count L 3.0 True eps 0.001 mean -8.671329496459657e-12 variance 2.0694389136317266e-07 imag residue 6.903161406158096e-12
+RESULT L 3.0 True 8.608429886779726e-14 41.069392199337734 gradient -8.671329496459657e-12 2.0694389136317266e-07
+solve R 3.0 False iterations 0 info 0 res 9.138222949918397e-18 elapsed 0.015168143999972017
+stationary R 3.0 False min eigenvalue 9.114586196989209e-06 population TV from Gibbs 0.0 coherence Frobenius 0.0 E -12.358624910236244
+solve R 3.0 False iterations 1 info 0 res 7.423024834580222e-20 elapsed 0.05687087499995869
+count R 3.0 False eps 0.001 mean 0.0 variance 0.1989845455279763 imag residue 0.0
+solve R 3.0 False iterations 1 info 0 res 2.497511791157038e-20 elapsed 0.11097471199997244
+count R 3.0 False eps 0.0005 mean -3.3881317890172014e-21 variance 0.19898465960542894 imag residue 0.0
+
+===== results_final.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+Full graph components [444]
+Cycle witness 444 589 [2652, 2653, 2781, 733, 732, 1756, 2012, 1500, 1502, 1486, 1998, 1994, 1995, 1483, 1515, 1514, 1530, 1522, 1458, 3506, 3507, 3491, 4003, 3747, 3763, 3761, 2737, 2801, 2805, 2804, 2676, 3700, 3708, 3196, 3452, 3388, 3390, 3386, 1338, 5434, 5178, 5182, 5180, 5244, 5212, 5724, 5708, 5964, 1868, 3916, 3932, 2908] (-0.9999053822674044-0.013755962804321287j)
+Original chiral nullities 112 84
+Wedge connected component sizes Counter({1: 24, 210: 2})
+max local H^2 201.06501033599199 cosine lower bound 0.4051331055148166
+block algebra dimension 88224
+solve R 0.0 True iterations 0 info 0 res 4.3205624532242525e-16 elapsed 0.05881345299997065
+stationary R 0.0 True min eigenvalue 0.0022522522522522522 population TV from Gibbs 0.0 coherence Frobenius 0.0 E -11.00221727905388
+solve R 0.0 True iterations 100 info 0 res 4.502538877064403e-10 elapsed 1.5773562559999732
+count R 0.0 True eps 0.001 mean 7.0556672413953256e-15 variance 40.483450064001644 imag residue 4.8767188658277255e-14
+solve R 0.0 True iterations 100 info 0 res 4.502611443016227e-10 elapsed 3.1130781599999864
+count R 0.0 True eps 0.0005 mean 5.505632130966536e-14 variance 40.483404581711895 imag residue 4.5043278879065414e-14
+solve R 0.0 True iterations 138 info 0 res 5.6185536798531836e-11 elapsed 5.087582397999995
+count R 0.0 True eps 0.001 mean 1.6955978071261923e-11 variance 2.959417513203556e-07 imag residue 3.923853658373136e-15
+RESULT R 0.0 True 5.505632130966536e-14 40.483404581711895 gradient 1.6955978071261923e-11 2.959417513203556e-07
+solve R 3.0 True iterations 208 info 0 res 9.433562944262087e-11 elapsed 2.7799062120000144
+stationary R 3.0 True min eigenvalue 6.14542010323353e-05 population TV from Gibbs 0.46466163744432354 coherence Frobenius 0.11720488460896869 E -11.656378606857853
+solve R 3.0 True iterations 136 info 0 res 5.193264439551718e-10 elapsed 4.687505154999997
+count R 3.0 True eps 0.001 mean 1.4778300094670432e-14 variance 60.78545491482361 imag residue 7.312257679870728e-14
+solve R 3.0 True iterations 136 info 0 res 5.193341203420941e-10 elapsed 6.662809306000042
+count R 3.0 True eps 0.0005 mean 4.0321399600939993e-14 variance 60.78590174631387 imag residue 3.489909601069639e-13
+solve R 3.0 True iterations 495 info 0 res 7.121436622668757e-11 elapsed 13.415190268999993
+count R 3.0 True eps 0.001 mean 7.188655703690983e-12 variance 1.9326521515517897e-07 imag residue 1.239266773456e-14
+RESULT R 3.0 True 4.0321399600939993e-14 60.78590174631387 gradient 7.188655703690983e-12 1.9326521515517897e-07
+solve L 3.0 True iterations 145 info 0 res 8.558133812748283e-11 elapsed 1.9831822390000298
+stationary L 3.0 True min eigenvalue 7.832092299224311e-05 population TV from Gibbs 0.5441362630470246 coherence Frobenius 0.03743935675143298 E -11.553404910448734
+solve L 3.0 True iterations 153 info 0 res 4.181204917996106e-10 elapsed 4.213761876000035
+count L 3.0 True eps 0.001 mean -3.889328042526376e-14 variance 41.06901982496976 imag residue 1.2796574707875153e-11
+solve L 3.0 True iterations 153 info 0 res 4.1812381777997096e-10 elapsed 6.471089320000033
+count L 3.0 True eps 0.0005 mean 8.608429886779726e-14 variance 41.069392199337734 imag residue 5.4512807003428127e-11
+
+===== control.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+Full graph components [444]
+Cycle witness 444 589 [2652, 2653, 2781, 733, 732, 1756, 2012, 1500, 1502, 1486, 1998, 1994, 1995, 1483, 1515, 1514, 1530, 1522, 1458, 3506, 3507, 3491, 4003, 3747, 3763, 3761, 2737, 2801, 2805, 2804, 2676, 3700, 3708, 3196, 3452, 3388, 3390, 3386, 1338, 5434, 5178, 5182, 5180, 5244, 5212, 5724, 5708, 5964, 1868, 3916, 3932, 2908] (-0.9999053822674044-0.013755962804321287j)
+Original chiral nullities 112 84
+Wedge connected component sizes Counter({1: 24, 210: 2})
+max local H^2 201.06501033599199 cosine lower bound 0.4051331055148166
+block algebra dimension 88224
+solve R 3.0 False iterations 0 info 0 res 9.138222949918397e-18 elapsed 0.01816534700003558
+stationary R 3.0 False min eigenvalue 9.114586196989209e-06 population TV from Gibbs 0.0 coherence Frobenius 0.0 E -12.358624910236244
+solve R 3.0 False iterations 1 info 0 res 7.423024834580222e-20 elapsed 0.07094213400000626
+count R 3.0 False eps 0.001 mean 0.0 variance 0.1989845455279763 imag residue 0.0
+solve R 3.0 False iterations 1 info 0 res 2.497511791157038e-20 elapsed 0.1316810030000397
+count R 3.0 False eps 0.0005 mean -3.3881317890172014e-21 variance 0.19898465960542894 imag residue 0.0
+RESULT R 3.0 False -3.3881317890172014e-21 0.19898465960542894 gradient 0.0 2.3741301843829286e-30
+PASS conditional native split current experiment
+
+===== coherence.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+Full graph components [444]
+Cycle witness 444 589 [2652, 2653, 2781, 733, 732, 1756, 2012, 1500, 1502, 1486, 1998, 1994, 1995, 1483, 1515, 1514, 1530, 1522, 1458, 3506, 3507, 3491, 4003, 3747, 3763, 3761, 2737, 2801, 2805, 2804, 2676, 3700, 3708, 3196, 3452, 3388, 3390, 3386, 1338, 5434, 5178, 5182, 5180, 5244, 5212, 5724, 5708, 5964, 1868, 3916, 3932, 2908] (-0.9999053822674044-0.013755962804321287j)
+Original chiral nullities 112 84
+Wedge connected component sizes Counter({1: 24, 210: 2})
+max local H^2 201.06501033599199 cosine lower bound 0.4051331055148166
+exact maximum local moment upper 5066/25 cosine lower 1692/4225
+beta 0.0 cross diag max 0.9690201971412016 offdiagonal max 0.8846153846153845 spectral radius 0.9690201971412016 decay per tick 0.03146982402561526 half-life ticks 22.025772371518485
+beta 3.0 cross diag max 0.998918914054836 offdiagonal max 0.9889532556179982 spectral radius 0.998918914054836 decay per tick 0.0010816707400881083 half-life ticks 640.81162119952
+PASS exact-bound and numerical cross-coherence experiment
