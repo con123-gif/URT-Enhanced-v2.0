@@ -1,0 +1,443 @@
+===== FILE REPORT.md =====
+# Native clock-sideband instability, lattice confinement and autonomous recoil
+Run 20261208T202242Z. Conditional constructive candidate for manager replay, not promoted. No RH work.
+
+## Provenance and continuity
+Read AGENTS.md, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. All seven specified Dec8 packages recovered, report openings inspected, especially native exchange; private Library search/list recovered prior geometric 192801Z and 182417Z, latest manager 201602Z package and source. Public own report f4fc7e7e4e548a6b20a7ff2c1e64fa3e19a26f21, sibling source_interactions 3b69b845fc024172b4350dfbb1746bb0d4ad07ff, manager e0342eb0613ff8368ef21fda4044e3c996d42fda, hidden_selector d2ca52a5f56b6336d1204686cc86a30296c6e63d read. Direct guessed source REPORT.md returned 404; actual CHECKPOINT.txt recovered via commit. Full historical CI/queue not replayed. Native NOV7 original source path research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py; blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 independently matched connector and local git hash-object; prior standing.py executes geometry prefix and excludes Delta/eta. No target or experimental inputs. Source, other bot files and archives unchanged.
+
+Retain prior explicit hypothesis: canonical unit Lorentzian kinetic normalization, fixed golden holonomy, two opposite-charge copies and real neutral mediator, unsuppressed equal cubic gain, local quartics. This is not original full action. Per-copy vertex/hidden fields z±,y± with charged h±=F^T(Rz±)^2, neutral h0=Re(2F^T[(Rz+)(Rz-)]). Potential quadratic + (||h+||²+||h-||²+||h0||²)/4-Re(y+*h++y-*h-)-v·h0. R=C Plinear, K=native all-five vertex block D²+Cbridge, hidden masses squared 18,16, native clock c(m,q)=2r²[1-cos(2pi m/24-q theta)]. Full native signed Hodge current compressed via J and checked prior C2 U=U J/2 (standing.py rechecks). Physical time, absolute gains, gauge dynamics and spatial metric are NOT derived. Prepared initial energy and winding m=9; no inserted population ratio.
+
+## 1. All clock and C3 sectors, spatial sidebands
+Standing periodic orbits: P5-dominant branch j=0 A=.5; P3-dominant j=1 A=.25. Reproduce shooting roots with unchanged standing.py. For C3 rotation P, use exact character projector (I+conj(omega)P+conj(omega)^2 P²)/3. C3=0 and +1 bright dimensions 8,10, hidden dimensions 4,2. C3=-1 by complex conjugation with clock l reversed. Discard only per-eigenspace portal kernel (free). Complexify real perturbations, Fourier clock l. Define x±=(Re dz+ ± Re dz-)/sqrt2 and b± analog for imag; exchange-conjugation symmetry splits (x_s,b_-s) with corresponding y, neutral only for s=+. Opposite charges mean clock block diagonal averages (c(m+l,q)+c(m-l,q))/2 and off-diagonal i times half-difference, with adjoint lower block. Sign l reversal is unitarily equivalent by flipping all imaginary coordinates in a block, hence 0..12 sufficient; conjugate C3 and clock sectors covered. For charge-two replace m by 2m. On background x=Rz, projected B=2 F_a^* diag(x)R_a, G=B*B/2, C=2 R_a^*diag(F(h/2-y))R_a, C0=2 R_a^*diag(F(h-v))R_a. Real x_s block adds (2+s)G+C+s C0, imaginary b_-s adds G-C+s C0. Vertex-hidden cross -B; neutral cross -sqrt2 B. Add k² I for declared spatial canonical gradient. The complex Hermitian Hessian makes velocity-Verlet kicks and drifts preserve M* S M=S exactly in exact arithmetic; compose Yoshida weights to fourth order (time advanced in drift). Split at 96 steps for 13 k in [0,3] on each of 104 sectors (2 orbits × 2 C3 reps × 13 clock × 2 copy signs): 1352 monodromies. Max symplectic residual 1.87e-15. Refinement with 512 steps and independent DOP853 for selected peaks. Zero-momentum neutral multipliers can produce numerical spurious growth at coarse resolution (0.0001716 vs 1.44e-7 direct), not counted as physical. The scan is finite, not a global stability proof. Local peak refinement near best sampled sectors only; other narrow resonances may be missed. At P5 branch, C3 complement l=0 sign=- rate .003677595724 at k=.03125; C3=0 real symmetric rate .002835767226 at k=.09375. At P3 branch, C3=0 l=2 sign=- rate .004549813395 at k=.25, complement same l/sign .004059498929. P3 dominance does NOT imply stability; this is constructive autonomous mode generation, not an attractor. l=0 old result .003643138711761 reproduced. The Hessian reconstruction checked in actual nonlinear dynamics below at nonzero l. No gauge perturbations, no rigorous root enclosure, no all-k continuum proof.
+
+## 2. Autonomous nonlinear helical sideband
+New constructive model: take a 24-cell spatial ring, unit nearest-neighbour stiffness, exact invariant coordinate u=j_spatial+2*j_clock mod24 in winding frames (clock shifts by 2 and spatial by 1). This retains nonlinear generated harmonics because pointwise products preserve the helical subspace. Not a claim native full metric selects that spacing. Canonical Hamiltonian energy and charge Q=sum Im(z+*zdot+-z-*zdot-+2y+*ydot+-2y-*ydot-), from phase invariance; use exact gradients of potential. Seed infinitesimal nonuniform eigenmode of P3-rich orbit at l=2, k_eff=2sin(pi/24)=.26105238444. Actual monodromy multiplier 1.012584115946024, growth .003075051145. Direct lifted nonlinear force central difference residual 4.43e-10, checking normalization and clock sign. Mirror signs and zero-seed controls, no-space control. At 60 periods fine 96 steps, early growth .003080714094 (relative 0.184% vs linear); squared sideband fluctuation 2.0757604776e-7, charged P5 norm fraction .0005528270, nonuniform hidden norm share 9.8628778e-5, spatial energy 7.07298e-9. Net charge conserved to 1e-18, energy range 2.49e-12. 48-step coarse error in growth ~2.9%, not high precision. Mirror current and norms agree up to 2.21e-18. No-seed uniform stable subspace stays uniform exactly to roundoff. The current is numerically zero (local rms <6e-16): this generated sideband does not generate handedness in that branch/subspace. No-space control is a different frequency model, not a matched stable ensemble; it has transient growth not a fitted exponential, printed fit only diagnostic. Initial long run timed out after coarse 200 periods; its completed row (P5 fraction .000558039, nonuniform hidden share .00328990, local J ~5.7e-16) in private attempt log, not a converged long-time prediction. Final shorter controls all executed. Conservative dynamics, not an irreversible reset or attractor. Norm shares are not quantum reverse probabilities. Need multi-mode symmetry breaking with C3 complement, not prepare finite chiral orientation.
+
+## 3. Distinct lattice confinement and recoil construction
+Prior 3D continuum radiation test with externally prescribed envelope predicted open fourth harmonic. Under a different declared spatial discretization, unit nearest-neighbor simple-cubic spatial gradient (not derived from full oblique v61 dynamics), hidden dispersion is mu+4 sum sin²(k_i/2), band [mu,mu+12]. At fixed original standing windings, both branches satisfy (2 Omega)^2<min(mu) and (4 Omega)^2>max(mu+12), with Omega=2pi/T. Exact inequality conditional on computed numerical periods; margins large but period roots not interval-certified. Hence every even temporal harmonic of the fixed-winding hidden drive lies outside this spatial band. No radiating plane wave at those frequencies, in contrast with unbounded continuum. For 1D slab A=mu+2-(ell Omega)^2, |A|>2, lambda=2/(A+sign(A)sqrt(A²-4)); lattice Green G_n=lambda^|n|/(A-2lambda), verified by substitution. Negative lambda gives alternating evanescent response at high harmonics. All 32 Green checks at ell=0,2,4,6, 2 hidden sectors and charged/neutral branches, max residual ~2.23e-16. This is a candidate confinement mechanism using a finite Brillouin band, not claimed exact original kinetic action. Clock-sideband mixing, non-even harmonics, broadening, or other dispersion can open channels.
+
+Then allow actual source recoil, not imposed periodic drive: evolve a localized Gaussian initial vertex standing packet in 128-site 1D periodic spatial slab with unit link gradient; y,v scaled by envelope squared initially, thereafter all fields evolve. On equal real copies coordinate mass matrix W=diag(2I_z,2I_y,I_v). Local energy e_n=site kinetic+potential plus quarter of each adjacent squared link norm in W. Exactly d e_n/dt=J_{n-1/2}-J_{n+1/2}, J_{n+1/2}=-(p_n+p_{n+1})^T W(q_{n+1}-q_n)/2, by direct substitution. Integrate signed boundary flux components at |n|<=10 simultaneously with Hamiltonian, no absorbing loss. 8 runs (two branches, widths 4 and 8, tolerance refinement, no-gradient control), t=50. All assertions passed. Tight width-4 P3-rich branch core energy 1.0724886166 -> .97034852984, outward vertex flux .10213998326, charged hidden flux 3.43276765e-8, neutral flux 6.90353071e-8. P5-rich branch core energy 3.6270967517 -> 3.11151080510, outward vertex .51555572502, charged hidden 1.00522456e-5, neutral 2.01692631e-5. Max global energy error 4.06e-8, local flux balance 3.88e-8; tight errors below 4.53e-10; no-gradient control exactly zero flux. Width affects flux, not a universal value. Packet is prepared, broadband, not self-consistent localized periodic orbit. Boundary flux finite signed net energy, not one-way transition probabilities or asymptotic radiation; finite torus can recur. Most energy leaves in vertex sector, so static hidden confinement alone does not localize composite. No identification with measured charge or hidden KMS.
+
+## Manager handoff and next executable gap
+Independent manager review required. Main repair: use two resonant spatial/clock modes including C3-breaking sector, then solve self-consistent localized multiharmonic branch via discrete Fourier Newton with Green resolvent and vertex radiation constraints. Use native v61 dispersion and Gauss projection, not simple cubic hypothesis unless independently derived; compare continuum and Brillouin band. Need genuine energy-selected source, asymptotic scattering/recycling and reverse amplitude with no fitted reset. This run does not close either physical gate. No user notification. Reproduce from repository root: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/nov7.py. Extract all Python files from checkpoint in one dir. Run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u sidebands.py /tmp/nov7.py; same for helical.py and packet.py. NumPy SciPy, local execution; standing.py imported, not run as main. Final stdout captured verbatim. Private arrays preserve sampled results. Eigenspace basis signs can vary; compare invariant outputs. No independent reproduction or CI claim.
+
+===== END REPORT.md =====
+===== FILE standing.py =====
+"""Real-neutral canonical extension: standing relative-neutral periodic orbits.
+Run OPENBLAS_NUM_THREADS=1 python -u standing.py NOV7.py.
+All couplings from prior conditional extension, no target/data.
+"""
+import sys,hashlib,numpy as np
+from pathlib import Path
+from scipy.linalg import eigh,eigvals
+from scipy.integrate import solve_ivp
+from scipy.optimize import root
+raw=Path(sys.argv[1]).read_bytes();assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(l for l in raw.decode().split('# All 4096 codewords')[0].splitlines() if not l.startswith(('Delta=','eta='))),ns)
+D=ns['D'];idx=[i for g in ns['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];K0=(D@D+ns['Cbridge'])[np.ix_(idx,idx)];R0=ns['C']@ns['Plinear'];P3,P5,U,H=map(ns.get,['P3','P5','Uh','Hbits']);N=ns['N'];r=ns['r'];theta=ns['theta'];m=int(np.argmin(2*r*r*(1-np.cos(2*np.pi*np.arange(N)/N-theta))));c=lambda j,q:2*r*r*(1-np.cos(2*np.pi*j/N-q*theta));
+# C3 coordinate-cycle permutation on all five solids and outward ico faces.
+Pv=np.zeros((50,50));pf=np.zeros((20,20));
+for name,g in ns['geom'].items():
+ pts=g['points'];o=g['v_offset']; perm=[np.argmin(np.linalg.norm(pts-x[[1,2,0]],axis=1)) for x in pts];assert max(np.linalg.norm(pts[j]-pts[i][[1,2,0]]) for i,j in enumerate(perm))<1e-12
+ Pv[o+np.array(perm),o+np.arange(len(pts))]=1
+ if name=='icosahedron':
+  fs=[set(f) for f in g['faces']];fp=[fs.index(set(perm[i] for i in f)) for f in g['faces']];pf[fp,np.arange(20)]=1
+Av=(np.eye(50)+Pv+Pv@Pv)/3;Af=(np.eye(20)+pf+pf@pf)/3
+assert np.linalg.norm(K0@Av-Av@K0)<1e-11 and np.linalg.norm(R0@Av-Af@R0)<1e-11
+w,V=eigh(K0);Vs=[];ls=[]
+for v in np.unique(w.round(8)):
+ E=V[:,abs(w-v)<1e-7];ee,uu=eigh(E.T@Av@E);E=E@uu[:,ee>.5];
+ if E.shape[1]==0:continue
+ _,s,vt=np.linalg.svd(R0@E,full_matrices=False);E=E@vt[s>1e-10].T;Vs.append(E);ls.extend([v]*E.shape[1])
+V=np.column_stack(Vs);lam=np.diag(V.T@K0@V);F=np.column_stack([eigh(P@Af)[1][:,-2:] for P in [P3,P5]]);assert np.linalg.norm(F.T@F-np.eye(4))<1e-12 and np.linalg.norm(F@F.T-(P3+P5)@Af)<1e-11
+R=R0@V;assert np.linalg.norm(V.T@V-np.eye(len(lam)))<1e-11 and np.linalg.norm((np.eye(50)-V@V.T)@K0@V)<1e-10
+assert np.linalg.norm((np.eye(50)-V@V.T)@R0.T@Af)<1e-10
+mu=np.array([18,18,16,16]);nv=len(lam);nh=len(mu);n=nv+2*nh;K=lam+c(m,1);Y=mu+c(2*m,2);Z=mu
+print('C3 active lambda',lam,'hidden',mu,'clock m',m,'dimension',n,flush=True)
+# J and signed exchange on the invariant subspace.
+pts,faces=ns['points'],ns['faces'];W=np.zeros((20,20));cen=np.array([pts[f].sum(axis=0) for f in faces]);
+for i in range(20):
+ for j in range(i+1,20):
+  cc=set(faces[i])&set(faces[j]);
+  if len(cc)==1:W[i,j]=np.sign(pts[next(iter(cc))]@np.cross(cen[i],cen[j]));W[j,i]=-W[i,j]
+J=W/np.sqrt(15);C2=(15*np.eye(64)-H)*(U@J@U.T);assert np.linalg.norm(C2@U-U@J/2)<1e-12 and np.linalg.norm((np.eye(20)-F@F.T)@J@F)<1e-12
+J4=F.T@J@F
+
+def fields(x):return x[:nv],x[nv:nv+nh],x[nv+nh:]
+def source(z):return F.T@(R@z)**2,2*F.T@((R@z)[:,None]*R)
+def accel(x):
+ z,y,v=fields(x);h,B=source(z);return np.r_[-K*z-B.T@(1.5*h-y-v),-Y*y+h,-Z*v+2*h]
+def energy(x,vel):
+ z,y,v=fields(x);a,b,d=fields(vel);h,_=source(z);return np.dot(a,a)+np.dot(b,b)+.5*np.dot(d,d)+np.dot(K*z,z)+np.dot(Y*y,y)+.5*np.dot(Z*v,v)-2*np.dot(y,h)-2*np.dot(v,h)+1.5*np.dot(h,h)
+def integrate(x,t,tol=2e-10,dense=False):
+ return solve_ivp(lambda t,y:np.r_[y[n:],accel(y[:n])],[0,t],np.r_[x,np.zeros(n)],method='DOP853',rtol=tol,atol=tol/20,dense_output=dense)
+def shoot(j,A,guess=None):
+ om=np.sqrt(K[j]);other=np.arange(n)!=j
+ if guess is None:
+  z=np.eye(nv)[j]*A;h,_=source(z);y=h/2*(1/Y+1/(Y-4*om*om));v=h*(1/Z+1/(Z-4*om*om));x=np.r_[z,y,v];guess=np.r_[x[other],np.pi/om]
+ def unpack(a):
+  x=np.zeros(n);x[j]=A;x[other]=a[:-1];return x,a[-1]
+ def fun(a):
+  x,t=unpack(a);return integrate(x,t).y[n:,-1]
+ rt=root(fun,guess,tol=1e-10);x,t=unpack(rt.x);res=np.linalg.norm(fun(rt.x));assert res<1e-8 and abs(t-np.pi/om)<.4,(rt.message,res,t)
+ sol=integrate(x,2*t,tol=2e-12,dense=True);samples=sol.sol(np.linspace(0,2*t,101));en=np.array([energy(s[:n],s[n:]) for s in samples.T]);perioderr=np.linalg.norm(samples[:,-1]-samples[:,0]);assert perioderr<2e-8 and np.ptp(en)<2e-9
+ hs=np.array([source(s[:nv])[0] for s in samples.T]);ys=samples[nv:nv+nh];vs=samples[nv+nh:n];w3=np.mean(np.sum(ys[:2]**2,axis=0));w5=np.mean(np.sum(ys[2:]**2,axis=0));print('orbit',j,A,'T',2*t,'E',en[0],'res',res,'perioderr',perioderr,'energy range',np.ptp(en),'charged coherent P5 fraction',w5/(w3+w5),'neutral norm2',np.mean(np.sum(vs**2,axis=0)),flush=True)
+ return x,2*t,sol,rt.x
+
+# Real clock Fourier pair; q charge, w winding; no time-dependent rotating frames.
+def clock(l,winding,charge):
+ n0=np.arange(N);Q=np.ones((N,1))/np.sqrt(N) if l==0 else ((-1.)**n0)[:,None]/np.sqrt(N) if l==N//2 else np.sqrt(2/N)*np.column_stack([np.cos(2*np.pi*l*n0/N),np.sin(2*np.pi*l*n0/N)])
+ phase=np.exp(1j*(charge*theta-2*np.pi*winding/N));L=2*np.eye(N)-phase*np.roll(np.eye(N),1,axis=0)-phase.conjugate()*np.roll(np.eye(N),-1,axis=0);M=r*r*(Q.T@L@Q);assert np.linalg.norm(r*r*L@Q-Q@M)<1e-11
+ return M
+real=lambda A:np.block([[A.real,-A.imag],[A.imag,A.real]])
+def hessian(l,k,sol,neutral=True,contact=True):
+ d=1 if l in (0,N//2) else 2;sizes=[2*d*nv,2*d*nv,2*d*nh,2*d*nh,d*nh];starts=np.r_[0,np.cumsum(sizes)];sl=[slice(starts[i],starts[i+1]) for i in range(5)];dim=starts[-1];base=np.zeros((dim,dim));
+ for i,(q,wt,ll) in enumerate([(1,m,lam),(-1,-m,lam),(2,2*m,mu),(-2,-2*m,mu),(0,0,mu)]):
+  M=np.kron(clock(l,wt,q),np.eye(len(ll)))+np.kron(np.eye(d),np.diag(ll+k*k));base[sl[i],sl[i]]=M.real if i==4 else real(M)
+ def Hfun(t):
+  z,y,v=fields(sol.sol(t)[:n]);h,B=source(z);B1=np.kron(np.eye(d),B);Br=real(B1.astype(complex));C=2*R.T@((F@((h/2 if contact else 0)-y))[:,None]*R);Cr=np.kron(np.diag(np.r_[np.ones(d),-np.ones(d)]),C);Hh=base.copy();
+  for i in range(2):
+   Hh[sl[i],sl[i]]+=(Br.T@Br/2 if contact else 0)+Cr;Hh[sl[i],sl[i+2]]-=Br.T;Hh[sl[i+2],sl[i]]-=Br
+  if neutral:
+   # h_R=Re(2 F^T (Rz+)(Rz-)); each real derivative B; second mixed derivative conjugate sign.
+   Bn=np.column_stack([B1,np.zeros_like(B1)]);C0=2*R.T@((F@((h if contact else 0)-v))[:,None]*R);C0r=np.kron(np.diag(np.r_[np.ones(d),-np.ones(d)]),C0)
+   for i in range(2):
+    Hh[sl[i],sl[i]]+=(Bn.T@Bn/2 if contact else 0);Hh[sl[i],sl[4]]-=Bn.T;Hh[sl[4],sl[i]]-=Bn
+   cross=(Bn.T@Bn/2 if contact else 0)+C0r;Hh[sl[0],sl[1]]+=cross;Hh[sl[1],sl[0]]+=cross.T
+  return Hh
+ return Hfun,sl,dim
+
+def floq(l,k,T,sol,tol=1e-8):
+ Hfun,sl,d=hessian(l,k,sol);D2=2*d
+ def rhs(t,x):
+  X=x.reshape(D2,D2);return np.vstack([X[d:],-Hfun(t)@X[:d]]).ravel()
+ # real second-order system, no time-dependent frame. Integrate one period.
+ s=solve_ivp(rhs,[0,T],np.eye(D2).ravel(),method='DOP853',rtol=tol,atol=tol/10);assert s.success;M=s.y[:,-1].reshape(D2,D2);ev=eigvals(M);gr=np.log(abs(ev).max())/T
+ Sm=np.block([[np.zeros((d,d)),np.eye(d)],[-np.eye(d),np.zeros((d,d))]]);err=np.linalg.norm(M.T@Sm@M-Sm)/np.linalg.norm(Sm);assert err<2e-5,err
+ return gr,err,M,sl
+
+if __name__=='__main__':
+ orbits=[]
+ # Continue independently on the two lowest bright eigenspaces. Initial amplitude is preparation, not a fitted coefficient.
+ for j in [0,1]:
+  guess=None
+  for A in ([.125,.25,.5] if j==0 else [.125,.25,.375]):
+   x,T,sol,g=shoot(j,A,guess);guess=g.copy();guess[:-1]*=1.5 if j==1 else 2;orbits.append((j,A,T,sol))
+ # Exact Hessian directional check at l=0 against real full five-field potential.
+ j,A,T,sol=orbits[-1];z,y,v=fields(sol.sol(.123*T)[:n]);Hf,sl,d=hessian(0,0.,sol)
+ def unpack(x,s):return x[s][:len(x[s])//2]+1j*x[s][len(x[s])//2:]
+ x=np.zeros(d)
+ for s,u in zip(sl,[z,z,y,y]):x[s]=np.r_[u,np.zeros(len(u))]
+ x[sl[4]]=v
+ def pot(x):
+  a,b,c0,d0=[unpack(x,s) for s in sl[:4]];v0=x[sl[4]];h1=F.T@(R@a)**2;h2=F.T@(R@b)**2;h0=(2*F.T@((R@a)*(R@b))).real
+  return .5*(np.dot(K,abs(a)**2)+np.dot(K,abs(b)**2)+np.dot(Y,abs(c0)**2)+np.dot(Y,abs(d0)**2)+np.dot(Z,v0*v0))+.25*(np.vdot(h1,h1).real+np.vdot(h2,h2).real+np.dot(h0,h0))-np.vdot(c0,h1).real-np.vdot(d0,h2).real-np.dot(v0,h0)
+ rng=np.random.default_rng(8);err=[]
+ for i in range(8):
+  u=rng.normal(size=d);u/=np.linalg.norm(u);hh=1e-4;err.append(abs((pot(x+hh*u)+pot(x-hh*u)-2*pot(x))/hh**2-u@Hf(.123*T)@u))
+ assert max(err)<2e-6;print('Hessian FD max abs',max(err),flush=True)
+ # All clock indices in C3 invariant sector, two independent momentum preparations; full complement not included.
+ rec=[]
+ for j,A,T,sol in [orbits[2],orbits[4]]:
+  for l in range(13):
+   for k in [0.,np.sqrt(K[j])/2]:
+    gr,er,_,_=floq(l,k,T,sol);rec.append((gr,er,j,A,l,k));print('floq',rec[-1],flush=True)
+ best=max(rec);print('max',best,'max symplectic error',max(x[1] for x in rec),'cases',len(rec),flush=True)
+ j,A,T,sol=next(x for x in orbits if x[:2]==best[2:4]);gr,er,M,sl=floq(best[4],best[5],T,sol,2e-11);print('refined',gr,er,flush=True)
+ assert abs(gr-best[0])<2e-5
+ # Observable of fastest mode: real initial eigenvector (or real part of complex eigenmode), charged y sector and J chirality.
+ ev,Q=np.linalg.eig(M);i=np.argmax(abs(ev));u=Q[:,i];d=len(u)//2;ys=[]
+ for s in sl[2:4]:
+  xx=u[s];dd=len(xx)//2;yy=(xx[:dd]+1j*xx[dd:]).reshape(-1,nh);ys.append(yy)
+ for yy in ys:
+  norm=np.vdot(yy,yy).real;print('mode hidden norm',norm,'P5 fraction',np.linalg.norm(yy[:,2:])**2/norm if norm else 0,'current',np.einsum('ia,ab,ib->',yy.conj(),1j*J4/2,yy).real/norm if norm else 0,flush=True)
+
+===== END standing.py =====
+===== FILE sidebands.py =====
+"""Conditional native standing model: full bright C3 and clock sector Floquet scan.
+Run OPENBLAS_NUM_THREADS=1 python -u sidebands.py nov7.py, using prior standing.py.
+"""
+import numpy as np
+from scipy.linalg import eigh,eigvals
+from scipy.integrate import solve_ivp
+import standing as s
+
+def basis(a):
+ if a==0:return s.V,s.F,s.lam,s.mu
+ root=np.exp(2j*np.pi*a/3);Pv=(np.eye(50)+root.conjugate()*s.Pv+root.conjugate()**2*s.Pv@s.Pv)/3;Pf=(np.eye(20)+root.conjugate()*s.pf+root.conjugate()**2*s.pf@s.pf)/3
+ w,V=eigh(s.K0);vs=[]
+ for v in np.unique(w.round(8)):
+  E=V[:,abs(w-v)<1e-7];e,u=eigh(E.T@Pv@E);E=E@u[:,e>.5]
+  if E.shape[1]:
+   _,d,vt=np.linalg.svd(s.R0@E,full_matrices=False);vs.append(E@vt[d>1e-10].conj().T)
+ V=np.column_stack(vs);F=np.column_stack([eigh(P@Pf)[1][:,-1:] for P in [s.P3,s.P5]])
+ assert np.linalg.norm(F@F.conj().T-(s.P3+s.P5)@Pf)<1e-10 and np.linalg.norm(s.Pv@V-root*V)<1e-10
+ assert np.linalg.norm((np.eye(50)-V@V.conj().T)@s.R0.T@Pf)<1e-10
+ return V,F,np.diag(V.conj().T@s.K0@V).real,np.array([18,16])
+
+def model(a,l,sign,orbit):
+ V,F,lam,mu=basis(a);R=s.R0@V;nv=len(lam);nh=len(mu);sizes=[nv,nv,nh,nh]+([nh] if sign==1 else []);b=np.r_[0,np.cumsum(sizes)];sl=[slice(b[i],b[i+1]) for i in range(len(sizes))];d=b[-1]
+ H0=np.zeros((d,d),complex)
+ for i,j,w,q,ener in [(0,1,s.m,1,lam),(2,3,2*s.m,2,mu)]:
+  cp,cm=s.c(w+l,q),s.c(w-l,q);av=(cp+cm)/2;df=(cp-cm)/2
+  H0[sl[i],sl[i]]=H0[sl[j],sl[j]]=np.diag(ener+av)
+  H0[sl[i],sl[j]]=1j*df*np.eye(len(ener));H0[sl[j],sl[i]]=-1j*df*np.eye(len(ener))
+ if sign==1:H0[sl[4],sl[4]]=np.diag(mu+s.c(l,0))
+ def H(t):
+  z,y,v=s.fields(orbit.sol(t)[:s.n]);x=s.R@z;h=s.F.T@x**2;B=2*F.conj().T@(x[:,None]*R);C=2*R.conj().T@((s.F@(h/2-y))[:,None]*R);C0=2*R.conj().T@((s.F@(h-v))[:,None]*R);G=B.conj().T@B/2;M=H0.copy()
+  M[sl[0],sl[0]]+=(2+sign)*G+C+sign*C0;M[sl[1],sl[1]]+=G-C+sign*C0
+  for i,j in [(0,2),(1,3)]:M[sl[j],sl[i]]=-B;M[sl[i],sl[j]]=-B.conj().T
+  if sign==1:M[sl[4],sl[0]]=-np.sqrt(2)*B;M[sl[0],sl[4]]=-np.sqrt(2)*B.conj().T
+  return M
+ assert np.linalg.norm(H(.13)-H(.13).conj().T)<1e-10
+ return H,H0,sl
+
+weights=[1/(2-2**(1/3)),-2**(1/3)/(2-2**(1/3)),1/(2-2**(1/3))]
+def scan(H,H0,T,ks,steps):
+ d=len(H0);ks=np.asarray(ks);I=np.eye(d);Q=np.broadcast_to(np.c_[I,np.zeros_like(I)],(len(ks),d,2*d)).astype(complex).copy();P=np.broadcast_to(np.c_[np.zeros_like(I),I],Q.shape).astype(complex).copy();dt=T/steps;t=0.;K2=ks[:,None,None]**2;h=H(0)
+ for _ in range(steps):
+  for w in weights:
+   hdt=w*dt;P-=hdt/2*(h@Q+K2*Q);Q+=hdt*P;t+=hdt;h=H(t%T);P-=hdt/2*(h@Q+K2*Q)
+ S=np.block([[np.zeros((d,d)),I],[-I,np.zeros((d,d))]]);M=np.concatenate((Q,P),axis=1);err=np.max(np.linalg.norm(M.conj().transpose(0,2,1)@S@M-S,axis=(1,2))/np.linalg.norm(S));assert err<1e-8,err
+ ev=np.linalg.eigvals(M);return np.log(np.max(abs(ev),axis=1))/T,err
+
+def direct(H,H0,T,k,tol=2e-11):
+ d=len(H0);I=np.eye(2*d,dtype=complex)
+ def rhs(t,X):
+  M=X.reshape(2*d,2*d);return np.vstack([M[d:],-(H(t)+k*k*np.eye(d))@M[:d]]).ravel()
+ sol=solve_ivp(rhs,[0,T],I.ravel(),method='DOP853',rtol=tol,atol=tol/10);assert sol.success;M=sol.y[:,-1].reshape(2*d,2*d);return np.log(max(abs(eigvals(M))))/T
+
+def main():
+ ks=np.linspace(0,3,13);recs=[];orbits=[]
+ for j,amps in [(0,[.125,.25,.5]),(1,[.125,.25])]:
+  g=None
+  for A in amps:
+   x,T,o,g=s.shoot(j,A,g);g=g.copy();g[:-1]*=2 if j==0 else 1.5
+  orbits.append((T,o))
+  for a in [0,1]:
+   for l in range(13):
+    for sign in [-1,1]:
+     H,H0,sl=model(a,l,sign,o);g,err=scan(H,H0,T,ks,96)
+     recs.extend((j,a,l,sign,float(k),float(v),float(err)) for k,v in zip(ks,g))
+   q=[x for x in recs if x[:2]==(j,a)];print('scan',j,a,'cases',len(q),'max',max(q,key=lambda x:x[5]),'unstable >1e-5',sum(x[5]>1e-5 for x in q),flush=True)
+ for j,(T,o) in enumerate(orbits):
+  for a,l,sign,k in [(1,0,-1,0),(1,0,1,0),(0,0,1,0),(0,6,-1,.5)]:
+   H,H0,_=model(a,l,sign,o);g,e=scan(H,H0,T,[k],512);q=direct(H,H0,T,k);print('cross',j,a,l,sign,k,g[0],q,e,flush=True)
+   if j==0 and a==1 and l==0 and sign==-1:assert abs(q-.00364313871176)<1e-7
+  for a in [0,1]:
+   subset=[x for x in recs if x[:2]==(j,a)];best=max(subset,key=lambda x:x[5]);_,_,l,sign,k,_,_=best;H,H0,_=model(a,l,sign,o);grid=np.linspace(max(0,k-.25),k+.25,17);g,e=scan(H,H0,T,grid,512);ii=np.argmax(g);kr=grid[ii];q=direct(H,H0,T,kr);print('peak',j,a,l,sign,kr,'split',g[ii],'direct',q,'symplectic',e,flush=True);assert abs(g[ii]-q)<2e-5
+ print('total',len(recs),'max symplectic',max(x[-1] for x in recs),flush=True);np.save('sidebands.npy',np.array(recs))
+if __name__=='__main__':main()
+
+===== END sidebands.py =====
+===== FILE helical.py =====
+"""Nonlinear helical clock/spatial sideband in the conditional canonical standing model.
+A 24-cell spatial ring with unit nearest-neighbour stiffness, not derived continuum metric.
+Exact invariant dependence u = spatial_index + 2*clock_index modulo 24.
+"""
+import numpy as np
+from scipy.integrate import solve_ivp
+import standing as s
+from sidebands import model
+N=s.N; nv=s.nv; nh=s.nh; J=s.J4; R=s.R; F=s.F
+ks=2*np.sin(np.pi/N); g=None
+for A in [.125,.25]:
+ x,T,o,g=s.shoot(1,A,g);g=g.copy();g[:-1]*=1.5
+H,H0,sl=model(0,2,-1,o);d=len(H0);I=np.eye(2*d,dtype=complex)
+def rhs(t,X):
+ M=X.reshape(2*d,2*d);return np.vstack([M[d:],-(H(t)+ks*ks*np.eye(d))@M[:d]]).ravel()
+sol=solve_ivp(rhs,[0,T],I.ravel(),method='DOP853',rtol=2e-11,atol=2e-12);assert sol.success;M=sol.y[:,-1].reshape(2*d,2*d);e,Q=np.linalg.eig(M);i=np.argmax(abs(e));mode=Q[:,i];mode*=np.exp(-1j*np.angle(mode[np.argmax(abs(mode))]));rate=np.log(abs(e[i]))/T;assert rate>1e-4 and np.linalg.norm(M@mode-e[i]*mode)<1e-10
+print('helical k_eff',ks,'Floquet multiplier',e[i],'rate',rate,'mode residual',np.linalg.norm(M@mode-e[i]*mode),flush=True)
+phase=np.exp(2j*np.pi*np.arange(N)/N)[:,None]
+def lift(v):
+ # sign=-, real antisymmetric and imag symmetric
+ xx,bb,yy,dd=[np.sqrt(2)*np.real(phase*v[ss][None,:]) for ss in sl]
+ return [ (xx+1j*bb)/np.sqrt(2),(-xx+1j*bb)/np.sqrt(2),(yy+1j*dd)/np.sqrt(2),(-yy+1j*dd)/np.sqrt(2),np.zeros((N,nh)) ]
+DX=lift(mode[:d]);DV=lift(mode[d:]);z,y,v=s.fields(x);zero=[np.tile(u,(N,1)).astype(complex if j<4 else float) for j,u in enumerate([z,z,y,y,v])]
+# Laplacian in helical coordinate: clock shift by 2, spatial shift by 1.
+def lap(a,w,q,space=True):
+ ph=np.exp(1j*(q*s.theta-2*np.pi*w/N));b=s.r*s.r*(2*a-ph*np.roll(a,2,axis=0)-ph.conjugate()*np.roll(a,-2,axis=0));b=b.real if q==0 else b
+ return b+(2*a-np.roll(a,1,axis=0)-np.roll(a,-1,axis=0) if space else 0)
+params=[(s.lam,s.m,1),(s.lam,-s.m,-1),(s.mu,2*s.m,2),(s.mu,-2*s.m,-2),(s.mu,0,0)]
+def force(q,space=True):
+ a,b,c,d,v=q;X=a@R.T;Y=b@R.T;h1=(X*X)@F;h2=(Y*Y)@F;h0=2*((X*Y)@F).real;G=h0/2-v
+ A1=-2*(X.conj()*((h1/2-c)@F.T)+Y.conj()*(G@F.T))@R
+ A2=-2*(Y.conj()*((h2/2-d)@F.T)+X.conj()*(G@F.T))@R
+ return [-p*lam-lap(p,w,q0,space)+f for p,(lam,w,q0),f in zip(q,params,[A1,A2,h1,h2,h0])]
+def norm(a):return np.vdot(a,a).real/N
+def energy(q,p,space=True):
+ a,b,c,d,v=q;X=a@R.T;Y=b@R.T;h1=(X*X)@F;h2=(Y*Y)@F;h0=2*((X*Y)@F).real
+ return .5*sum(norm(a0)+np.vdot(b0,b0*lam+lap(b0,w,q0,space)).real/N for a0,b0,(lam,w,q0) in zip(p,q,params))+.25*(norm(h1)+norm(h2)+norm(h0))-np.real(np.vdot(c,h1)+np.vdot(d,h2)+np.vdot(v,h0))/N
+
+def measure(q,p,space=True):
+ a,b,c,d,v=q;ch=np.imag(np.vdot(a,p[0])-np.vdot(b,p[1])+2*np.vdot(c,p[2])-2*np.vdot(d,p[3]))/N
+ fluct=sum(norm(t-t.mean(axis=0)) for t in q);hn=norm(c)+norm(d);p5=(norm(c[:,2:])+norm(d[:,2:]))/hn
+ j1=np.einsum('ia,ab,ib->i',c.conj(),1j*J/2,c).real;j2=np.einsum('ia,ab,ib->i',d.conj(),1j*J/2,d).real
+ hj=norm(c-c.mean(axis=0))+norm(d-d.mean(axis=0));spaceE=.5*sum(norm(t-np.roll(t,1,axis=0)) for t in q) if space else 0
+ return np.array([energy(q,p,space),ch,fluct,p5,np.mean(j1+j2)/hn,np.sqrt(np.mean(j1*j1+j2*j2))/hn,hj/hn,spaceE])
+# Directional linearization checks the helical reduction against computed Hessian on native orbit.
+eps=1e-6;fp=force([a+eps*b for a,b in zip(zero,DX)]);fm=force([a-eps*b for a,b in zip(zero,DX)]);pred=lift(-(H(0)+ks*ks*np.eye(d))@mode[:d]);err=max(np.linalg.norm((a-b)/(2*eps)-c) for a,b,c in zip(fp,fm,pred));assert err<1e-7,err;print('helical Hessian directional error',err,flush=True)
+# Fourth order symmetric kick-drift-kick. Hamiltonian autonomous; no inserted damping.
+weights=[1/(2-2**(1/3)),-2**(1/3)/(2-2**(1/3)),1/(2-2**(1/3))]
+def run(eps,steps,periods,space=True):
+ q=[a+eps*b for a,b in zip(zero,DX)];p=[eps*b.copy() for b in DV];a=force(q,space);rec=[measure(q,p,space)];dt=T/steps
+ for j in range(periods):
+  for _ in range(steps):
+   for w in weights:
+    h=w*dt;p=[v+h/2*f for v,f in zip(p,a)];q=[u+h*v for u,v in zip(q,p)];a=force(q,space);p=[v+h/2*f for v,f in zip(p,a)]
+  rec.append(measure(q,p,space))
+ v=np.array(rec);fit=np.polyfit(np.arange(5,51)*T,np.log(np.sqrt(v[5:51,2])),1)[0] if eps else 0
+ print('run',eps,steps,periods,space,'energy range',np.ptp(v[:,0]),'charge range',np.ptp(v[:,1]),'early growth',fit,'final',v[-1].tolist(),'max local j',v[:,5].max(),'max spatial E',v[:,7].max(),flush=True)
+ assert np.ptp(v[:,0])<1e-5 and np.max(abs(v[:,1]-v[0,1]))<1e-9
+ return v
+if __name__=='__main__':
+ a=run(.001,48,60);b=run(.001,96,60);c=run(-.001,48,60);d=run(0,48,10);e=run(.001,48,60,False)
+ print('max refinement errors',np.max(abs(a-b),axis=0).tolist(),'mirror errors',np.max(abs(a-c),axis=0).tolist(),'zero seed fluct',d[:,2].max(),'zero seed local chirality',d[:,5].max(),flush=True)
+ assert np.max(abs(a-c))<1e-8 and d[:,2].max()<1e-20 and d[:,5].max()<1e-12
+ np.savez('helical_records.npz',coarse=a,fine=b,mirror=c,zero=d,no_space=e)
+
+===== END helical.py =====
+===== FILE packet.py =====
+"""Conditional lattice radiation with recoil, standing native portal.
+Fixed clock winding, 1D spatial slab, canonical unit gradient; no external drive.
+"""
+import numpy as np
+from scipy.integrate import solve_ivp
+import standing as s
+L=128;ix=np.arange(L)-L//2;region=abs(ix)<=10;lo=np.flatnonzero(region)[0];hi=np.flatnonzero(region)[-1];mass=np.r_[np.full(s.nv+s.nh,2.),np.ones(s.nh)];stiff=np.r_[s.K,s.Y,s.Z]
+def lap(q):return 2*q-np.roll(q,1,axis=0)-np.roll(q,-1,axis=0)
+def local(q,p,space):
+ z,y,v=np.split(q,[s.nv,s.nv+s.nh],axis=1);h=((z@s.R.T)**2)@s.F
+ e=.5*np.sum(mass*(p*p+stiff*q*q),axis=1)-2*np.sum((y+v)*h,axis=1)+1.5*np.sum(h*h,axis=1)
+ if space:e+=.25*np.sum(mass*((q-np.roll(q,1,axis=0))**2+(q-np.roll(q,-1,axis=0))**2),axis=1)
+ return e
+
+def flux(q,p):
+ def edge(i):return -.5*mass*(p[i]+p[(i+1)%L])*(q[(i+1)%L]-q[i])
+ f=edge(hi)-edge(lo-1);return np.array([f[:s.nv].sum(),f[s.nv:s.nv+s.nh].sum(),f[s.nv+s.nh:].sum()])
+def rhs(t,X,space):
+ q,p=X[:-3].reshape(2,L,s.n);z,y,v=np.split(q,[s.nv,s.nv+s.nh],axis=1);a=z@s.R.T;h=(a*a)@s.F
+ acc=np.c_[-z*s.K-2*(a*((1.5*h-y-v)@s.F.T))@s.R,-y*s.Y+h,-v*s.Z+2*h]
+ if space:acc-=lap(q)
+ return np.r_[p.ravel(),acc.ravel(),flux(q,p) if space else np.zeros(3)]
+
+def run(x,width,space,tol):
+ a=np.exp(-.5*(ix/width)**2);z,y,v=s.fields(x);q=np.c_[a[:,None]*z,a[:,None]**2*y,a[:,None]**2*v];p=np.zeros_like(q);X=np.r_[q.ravel(),p.ravel(),np.zeros(3)];E0=local(q,p,space);sol=solve_ivp(lambda t,X:rhs(t,X,space),[0,50],X,t_eval=np.linspace(0,50,101),method='DOP853',rtol=tol,atol=tol/20);assert sol.success
+ rec=[]
+ for X in sol.y.T:
+  q,p=X[:-3].reshape(2,L,s.n);E=local(q,p,space);rec.append(np.r_[E.sum(),E[region].sum(),X[-3:],np.linalg.norm(q[~region,s.nv:])**2])
+ v=np.array(rec);e=np.max(abs(v[:,0]-E0.sum()));b=np.max(abs(v[:,1]+v[:,2:5].sum(axis=1)-E0[region].sum()));assert max(e,b)<1e-7,(e,b)
+ print('packet',width,space,tol,'energy error',e,'local balance error',b,'initial E',E0.sum(),'initial core',E0[region].sum(),'final',v[-1].tolist(),flush=True);return v
+
+def green_check(T):
+ omega=2*np.pi/T
+ # 3D simple cubic nearest-neighbor spatial dispersion: shift [0,12], not native time derivation.
+ for mu in np.r_[s.Y[::2],s.Z[::2]]:
+  assert (2*omega)**2<mu and (4*omega)**2>mu+12
+  for ell in [0,2,4,6]:
+   A=mu+2-(ell*omega)**2;assert abs(A)>2;root=2/(A+np.sign(A)*np.sqrt(A*A-4));G=root**abs(ix)/(A-2*root);delta=np.zeros(L);delta[L//2]=1;err=np.linalg.norm(A*G-np.roll(G,1)-np.roll(G,-1)-delta);assert err<1e-12
+   print('lattice Green',mu,ell,'frequency',ell*omega,'root',root,'residual',err,flush=True)
+if __name__=='__main__':
+ for j,amps in [(0,[.125,.25,.5]),(1,[.125,.25])]:
+  g=None
+  for A in amps:
+   x,T,o,g=s.shoot(j,A,g);g=g.copy();g[:-1]*=2 if j==0 else 1.5
+  green_check(T)
+  a=run(x,4,True,2e-9);b=run(x,4,True,2e-11);c=run(x,8,True,2e-10);d=run(x,4,False,2e-10)
+  print('refinement',j,np.max(abs(a-b),axis=0).tolist(),flush=True)
+
+===== END packet.py =====
+===== FILE sidebands.log =====
+C3 active lambda [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] hidden [18 18 16 16] clock m 9 dimension 16
+orbit 0 0.125 T 4.438267263035235 E 0.03130825865692982 res 2.769705762634344e-12 perioderr 5.266203461399749e-10 energy range 1.5760240335005449e-12 charged coherent P5 fraction 0.9841692432659469 neutral norm2 1.5869377575396608e-07
+orbit 0 0.25 T 4.433037424180559 E 0.12545260893565757 res 6.055579503874951e-15 perioderr 3.6748673050901707e-10 energy range 1.2873313526284846e-12 charged coherent P5 fraction 0.9889964348776787 neutral norm2 2.513710589269943e-06
+orbit 0 0.5 T 4.413212956101502 E 0.505243526122905 res 1.0515521003312563e-11 perioderr 1.822844602469849e-10 energy range 7.810418978237976e-13 charged coherent P5 fraction 0.9955093717796051 neutral norm2 3.9049498575974016e-05
+scan 0 0 cases 338 max (0, 0, 0, 1, 0.0, 0.00017164516704229184, 1.3304321491045614e-15) unstable >1e-5 1
+scan 0 1 cases 338 max (0, 1, 0, -1, 0.0, 0.0036428532404941187, 1.4345987987167163e-15) unstable >1e-5 1
+orbit 1 0.125 T 4.069342285510929 E 0.037250661620668535 res 1.071743277334387e-14 perioderr 2.7160752247942366e-10 energy range 1.6201623376232988e-12 charged coherent P5 fraction 0.00033880916336332653 neutral norm2 5.374830593672444e-08
+orbit 1 0.25 T 4.066792204654557 E 0.14942131932246794 res 5.0728328529042635e-15 perioderr 1.1657039001119943e-10 energy range 8.850142840799435e-13 charged coherent P5 fraction 0.0005586772999583659 neutral norm2 1.414909110855859e-06
+scan 1 0 cases 338 max (1, 0, 2, -1, 0.25, 0.004550700993638388, 1.445505008349975e-15) unstable >1e-5 4
+scan 1 1 cases 338 max (1, 1, 2, -1, 0.25, 0.004059600018561248, 1.669615595548811e-15) unstable >1e-5 4
+cross 0 1 0 -1 0 0.003643138359679773 0.003643138711761489 2.7104543935859657e-15
+cross 0 1 0 1 0 1.660348602121134e-15 -2.515679700183547e-16 3.1746494252202505e-15
+cross 0 0 0 1 0 6.028191583147772e-06 1.4420861709627745e-07 2.9494946866594873e-15
+cross 0 0 6 -1 0.5 9.559582860697455e-16 -4.352125881317576e-15 2.8529229159586116e-15
+peak 0 0 0 1 0.09375 split 0.002835767385678968 direct 0.002835767225716683 symplectic 3.149598240935501e-15
+peak 0 1 0 -1 0.03125 split 0.003677595575833079 direct 0.0036775957240178314 symplectic 3.618920693031007e-15
+cross 1 1 0 -1 0 7.09792809360073e-16 1.6379834062155549e-16 1.9291962538469983e-15
+cross 1 1 0 1 0 1.146588384350886e-15 3.8219612811696263e-16 2.3016207902488674e-15
+cross 1 0 0 1 0 2.9155073265861895e-06 9.065758393059146e-08 2.8584547024734904e-15
+cross 1 0 6 -1 0.5 8.189917031077763e-16 -5.1050482827052e-15 2.8468122351823474e-15
+peak 1 0 2 -1 0.25 split 0.004549814491564507 direct 0.004549813394957784 symplectic 3.3394672712582267e-15
+peak 1 1 2 -1 0.25 split 0.004059499054804297 direct 0.004059498929450873 symplectic 3.6462768616066765e-15
+total 1352 max symplectic 1.8653116044874783e-15
+
+===== END sidebands.log =====
+===== FILE helical.log =====
+C3 active lambda [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] hidden [18 18 16 16] clock m 9 dimension 16
+orbit 1 0.125 T 4.069342285510929 E 0.037250661620668535 res 1.071743277334387e-14 perioderr 2.7160752247942366e-10 energy range 1.6201623376232988e-12 charged coherent P5 fraction 0.00033880916336332653 neutral norm2 5.374830593672444e-08
+orbit 1 0.25 T 4.066792204654557 E 0.14942131932246794 res 5.0728328529042635e-15 perioderr 1.1657039001119943e-10 energy range 8.850142840799435e-13 charged coherent P5 fraction 0.0005586772999583659 neutral norm2 1.414909110855859e-06
+helical k_eff 0.26105238444010315 Floquet multiplier (1.012584115946024+1.2655656420275292e-16j) rate 0.00307505114499242 mode residual 2.9803320512303916e-15
+helical Hessian directional error 4.4246950164356824e-10
+run 0.001 48 60 True energy range 2.2663296239677777e-10 charge range 3.9791175035230753e-19 early growth 0.0031651598397844675 final [0.14942185260272509, 2.3989938333872684e-19, 2.1629954543728803e-07, 0.0005511415072699018, -5.907320909526462e-19, 3.389202568150723e-16, 0.00010464883339245928, 7.370228290643178e-09] max local j 3.913760283869384e-16 max spatial E 7.370228290643178e-09
+run 0.001 96 60 True energy range 2.4860669078918818e-12 charge range 8.26372643465626e-19 early growth 0.003080714093712134 final [0.1494218523785782, 8.124540893417696e-19, 2.0757604776241398e-07, 0.0005528270079798134, 2.949189117541085e-19, 2.3156423572316983e-16, 9.862877789429687e-05, 7.0729823126852515e-09] max local j 2.5683130099572083e-16 max spatial E 7.0729823126852515e-09
+run -0.001 48 60 True energy range 2.2663296239677777e-10 charge range 3.9791175035230753e-19 early growth 0.0031651598397844675 final [0.14942185260272509, 2.3989938333872684e-19, 2.1629954543728803e-07, 0.0005511415072699018, 5.907320909526462e-19, 3.389202568150723e-16, 0.00010464883339245928, 7.370228290643178e-09] max local j 3.913760283869384e-16 max spatial E 7.370228290643178e-09
+run 0 48 10 True energy range 1.2894740830660112e-11 charge range 0.0 early growth 0 final [0.1494213193353628, 0.0, 1.3963854088271371e-32, 0.0005515522260755879, 0.0, 0.0, 4.5357550955639025e-32, 0.0] max local j 0.0 max spatial E 0.0
+run 0.001 48 60 False energy range 1.8152901404278055e-10 charge range 7.51358559026375e-19 early growth -0.009228959382258371 final [0.1494218509816127, -5.299644906902696e-19, 7.400796226562127e-07, 0.0005515450849272221, -2.677574681619229e-18, 3.5202988999913974e-16, 0.00034828095083242307, 0.0] max local j 4.577645863273758e-16 max spatial E 0.0
+max refinement errors [2.241468954888859e-10, 5.787814083844906e-19, 8.723497674874051e-09, 3.631587720836875e-06, 1.1945529961728506e-18, 1.9299348326451535e-16, 6.020055498162408e-06, 2.9724597795792626e-10] mirror errors [0.0, 0.0, 0.0, 0.0, 2.2060968552708737e-18, 0.0, 0.0, 0.0] zero seed fluct 2.4708611754028124e-32 zero seed local chirality 0.0
+
+===== END helical.log =====
+===== FILE packet.log =====
+C3 active lambda [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] hidden [18 18 16 16] clock m 9 dimension 16
+orbit 0 0.125 T 4.438267263035235 E 0.03130825865692982 res 2.769705762634344e-12 perioderr 5.266203461399749e-10 energy range 1.5760240335005449e-12 charged coherent P5 fraction 0.9841692432659469 neutral norm2 1.5869377575396608e-07
+orbit 0 0.25 T 4.433037424180559 E 0.12545260893565757 res 6.055579503874951e-15 perioderr 3.6748673050901707e-10 energy range 1.2873313526284846e-12 charged coherent P5 fraction 0.9889964348776787 neutral norm2 2.513710589269943e-06
+orbit 0 0.5 T 4.413212956101502 E 0.505243526122905 res 1.0515521003312563e-11 perioderr 1.822844602469849e-10 energy range 7.810418978237976e-13 charged coherent P5 fraction 0.9955093717796051 neutral norm2 3.9049498575974016e-05
+lattice Green 18.010228725137857 0 frequency 0.0 root 0.05009987699016282 residual 1.7538603224478216e-17
+lattice Green 18.010228725137857 2 frequency 2.847442609128004 root 0.08461897524994495 residual 1.125248146949346e-16
+lattice Green 18.010228725137857 4 frequency 5.694885218256008 root -0.08103429166882231 residual 1.702812650402795e-17
+lattice Green 18.010228725137857 6 frequency 8.542327827384012 root -0.018888506771542055 residual 4.824471567581677e-18
+lattice Green 16.010228725137857 0 frequency 0.0 root 0.05569624277224535 residual 2.425265852703873e-18
+lattice Green 16.010228725137857 2 frequency 2.847442609128004 root 0.10203809652885419 residual 1.6571526814295625e-17
+lattice Green 16.010228725137857 4 frequency 5.694885218256008 root -0.0696776161945511 residual 1.1117254388471124e-16
+lattice Green 16.010228725137857 6 frequency 8.542327827384012 root -0.018200702143874224 residual 5.40170778230447e-19
+lattice Green 18.0 0 frequency 0.0 root 0.050125628933800445 residual 2.22217788307415e-16
+lattice Green 18.0 2 frequency 2.847442609128004 root 0.08469280976738627 residual 2.220607523307486e-16
+lattice Green 18.0 4 frequency 5.694885218256008 root -0.08096673693044837 residual 1.1275046128313635e-16
+lattice Green 18.0 6 frequency 8.542327827384012 root -0.018884856814319916 residual 4.4074465378227894e-18
+lattice Green 16.0 0 frequency 0.0 root 0.05572809000084121 residual 8.015611844670129e-18
+lattice Green 16.0 2 frequency 2.847442609128004 root 0.10214583103067032 residual 2.226643620054716e-16
+lattice Green 16.0 4 frequency 5.694885218256008 root -0.0696277496520676 residual 1.7683052720821442e-17
+lattice Green 16.0 6 frequency 8.542327827384012 root -0.018197313228020703 residual 4.073083663139405e-18
+packet 4 True 2e-09 energy error 3.2518072679010857e-08 local balance error 3.094244860335493e-08 initial E 3.627975904964832 initial core 3.627096751711795 final [3.627975890368136, 3.111510794282076, 0.5155557218665956, 1.0052250703087553e-05, 2.0169272791229455e-05, 3.720916212477984e-06]
+packet 4 True 2e-11 energy error 3.542663939981594e-10 local balance error 3.3010039146574854e-10 initial E 3.627975904964832 initial core 3.627096751711795 final [3.6279759048757727, 3.111510805097944, 0.5155557250198892, 1.0052245572097538e-05, 2.016926311478986e-05, 3.7209032775076617e-06]
+packet 8 True 2e-10 energy error 3.6904106437418704e-09 local balance error 3.5207543547244313e-09 initial E 7.173613356038824 initial core 6.7160847894854045 final [7.173613354401446, 6.27605099850105, 0.4399683800212151, 2.176153853285081e-05, 4.3647841080791566e-05, 3.898322600163871e-06]
+packet 4 False 2e-10 energy error 3.2609870359578963e-09 local balance error 3.260617553735301e-09 initial E 3.572975989223525 initial core 3.57230028206999 final [3.5729759879431895, 3.5723002807897264, 0.0, 0.0, 0.0, 8.439976561969321e-12]
+refinement 0 [3.258048852927686e-08, 2.999790504887301e-08, 3.1532936262124167e-09, 6.687569613785893e-12, 1.3328885141872943e-11, 3.3234195811213205e-11]
+orbit 1 0.125 T 4.069342285510929 E 0.037250661620668535 res 1.071743277334387e-14 perioderr 2.7160752247942366e-10 energy range 1.6201623376232988e-12 charged coherent P5 fraction 0.00033880916336332653 neutral norm2 5.374830593672444e-08
+orbit 1 0.25 T 4.066792204654557 E 0.14942131932246794 res 5.0728328529042635e-15 perioderr 1.1657039001119943e-10 energy range 8.850142840799435e-13 charged coherent P5 fraction 0.0005586772999583659 neutral norm2 1.414909110855859e-06
+lattice Green 18.010228725137857 0 frequency 0.0 root 0.05009987699016282 residual 1.7538603224478216e-17
+lattice Green 18.010228725137857 2 frequency 3.0899957465189916 root 0.09647217805670065 residual 1.1368916410395756e-16
+lattice Green 18.010228725137857 4 frequency 6.179991493037983 root -0.05516663234055485 residual 2.2205058312676653e-16
+lattice Green 18.010228725137857 6 frequency 9.269987239556976 root -0.015172834855445674 residual 2.220446559565268e-16
+lattice Green 16.010228725137857 0 frequency 0.0 root 0.05569624277224535 residual 2.425265852703873e-18
+lattice Green 16.010228725137857 2 frequency 3.0899957465189916 root 0.11987125214516389 residual 2.2207233388414496e-16
+lattice Green 16.010228725137857 4 frequency 6.179991493037983 root -0.04967118929470002 residual 1.870270346099717e-18
+lattice Green 16.010228725137857 6 frequency 9.269987239556976 root -0.014725868642340025 residual 2.469465085332617e-18
+lattice Green 18.0 0 frequency 0.0 root 0.050125628933800445 residual 2.22217788307415e-16
+lattice Green 18.0 2 frequency 3.0899957465189916 root 0.09656836661144487 residual 5.517659484770448e-18
+lattice Green 18.0 4 frequency 6.179991493037983 root -0.05513542536434658 residual 1.112908027527441e-17
+lattice Green 18.0 6 frequency 9.269987239556976 root -0.01517047987375388 residual 1.1104830302923111e-16
+lattice Green 16.0 0 frequency 0.0 root 0.05572809000084121 residual 8.015611844670129e-18
+lattice Green 16.0 2 frequency 3.0899957465189916 root 0.12002056107635681 residual 2.221015548594326e-16
+lattice Green 16.0 4 frequency 6.179991493037983 root -0.049645903199796816 residual 9.581949048568567e-18
+lattice Green 16.0 6 frequency 9.269987239556976 root -0.0147236503841148 residual 1.1104807564087864e-16
+packet 4 True 2e-09 energy error 4.057741609386767e-08 local balance error 3.874511400603353e-08 initial E 1.0727408934738203 initial core 1.0724886165665763 final [1.0727408746374043, 0.9703485148170023, 0.10213998027015675, 3.432650011903062e-08, 6.903281560651553e-08, 2.850531343743227e-08]
+packet 4 True 2e-11 energy error 4.527271890708562e-10 local balance error 4.1494496727523256e-10 initial E 1.0727408934738203 initial core 1.0724886165665763 final [1.0727408933699905, 0.9703485298424903, 0.10213998326194003, 3.4327676498167e-08, 6.90353071240729e-08, 2.8505115146614802e-08]
+packet 8 True 2e-10 energy error 4.161535560598395e-09 local balance error 3.868841247367527e-09 initial E 2.1248692907392313 initial core 1.9890772183756278 final [2.1248692894466434, 1.9149750984277523, 0.0741018146057594, 1.0113758925648227e-07, 2.0299391755149954e-07, 9.729002137268966e-08]
+packet 4 False 2e-10 energy error 2.4673396659125046e-09 local balance error 2.4668929121673955e-09 initial E 1.0589723007614125 initial core 1.058770975202917 final [1.0589722998119306, 1.0587709742535851, 0.0, 0.0, 0.0, 3.0663911089178816e-13]
+refinement 1 [4.06105322703354e-08, 3.790964675509656e-08, 2.991783279449045e-09, 1.7046062922445527e-12, 3.4493137729767943e-12, 2.337192247412406e-12]
+
+===== END packet.log =====
