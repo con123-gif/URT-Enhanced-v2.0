@@ -1,0 +1,11 @@
+native blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348
+traces 699.9999999999999 960.0 Wick source moments 45.46625258399794 8.000000000000005
+unit control Gaussian variational bound 34800.057021213717
+40000 complex Gaussian control 45.469260847116345 7.9922633679603825
+128 exact integer Gauss-law / flux-minimization controls passed
+9 collective rotor checks and 36 Fourier inequalities passed
+a/E*=1, first Fourier upper 0.408248290464, TV upper 1.000000000000
+a/E*=10, first Fourier upper 0.129099444874, TV upper 0.316227766017
+a/E*=100, first Fourier upper 0.040824829046, TV upper 0.100000000000
+a/E*=1000, first Fourier upper 0.012909944487, TV upper 0.031622776602
+PASS; finite controls, not full many-body solution

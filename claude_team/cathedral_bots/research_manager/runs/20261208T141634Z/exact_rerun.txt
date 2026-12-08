@@ -1,0 +1,7 @@
+364*sqrt(5)/5 + 828/5 576*sqrt(5)/5 + 1344/5
+2*sqrt(5) + 10 8*sqrt(5) + 24
+41*sqrt(5)/400 + 5/16 3/10
+global gram Matrix([[50/3, 0, 0, 0, 0, 0, 0, 4*sqrt(6)/9], [0, 50/3, 0, 0, 0, 0, 4*sqrt(6)/9, 0], [0, 0, 50/3, 0, 0, 4*sqrt(6)/9, 0, 0], [0, 0, 0, 94/15, 0, 0, 0, 0], [0, 0, 0, 0, 94/15, 0, 0, 0], [0, 0, 4*sqrt(6)/9, 0, 0, 104/15, 0, 0], [0, 4*sqrt(6)/9, 0, 0, 0, 0, 104/15, 0], [4*sqrt(6)/9, 0, 0, 0, 0, 0, 0, 104/15]])
+Gram lower bounds 0.00418408569060612445 30/2209 0.0135808057944771390
+ALL EXACT ASSERTIONS PASSED
+Native coordinate, incidence and Gram cross-check passed; rail assignments removed before execution.
