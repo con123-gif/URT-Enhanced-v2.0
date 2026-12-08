@@ -1,0 +1,38 @@
+Captured local stdout, combined private executable bc75417f849e86417b13da37d06305162ed08746. Public split is transcribed and pending rerun.
+threshold inclusive rate/g^4, all 24 k min/max [(0, 0, np.float64(2.193288274115855e-06), np.float64(4.299196500653995e-06)), (0, 1, np.float64(2.925697032369379e-07), np.float64(5.772932823933186e-07)), (1, 0, np.float64(2.925697032369378e-07), np.float64(5.772932823933182e-07)), (1, 1, np.float64(1.2474703530879054e-07), np.float64(2.533408262212065e-07))]
+threshold minimum propagator denominator 7.671773171838943 exchange symmetry residual 4.235164736271502e-22
+selected low branch k18 m9 threshold rates [[1.85520954e-08 5.34018775e-12]
+ [5.34018775e-12 1.61373176e-09]] inclusive fraction [[4.31524713e-03 9.25038956e-06]
+ [9.25038956e-06 6.36980539e-03]]
+partial pair gamma 0 0.08 3.927284887821819e-57 coarse discrepancy 0.0002266500108629721 angular discrepancy 1.5543122344752192e-15
+partial pair gamma 0 0.2 2.719601137655083e-28 coarse discrepancy 0.00022763222337873756 angular discrepancy 3.9968028886505635e-15
+partial pair gamma 0 0.5 4.858201476122855e-16 coarse discrepancy 0.00023075368658553863 angular discrepancy 1.1102230246251565e-14
+partial pair gamma 0 1.0 1.872024220022398e-11 coarse discrepancy 0.00023737837675175122 angular discrepancy 1.2507772595427014e-12
+cold partial rate 0 1.815741024742804e-08 ratio to threshold 0.9787255769261847
+partial pair gamma 1 0.08 1.2239098100974814e-55 coarse discrepancy 0.00022815643813545172 angular discrepancy 1.3322676295501878e-15
+partial pair gamma 1 0.2 2.20853165821055e-28 coarse discrepancy 0.00023130268209459182 angular discrepancy 3.552713678800501e-15
+partial pair gamma 1 0.5 9.02468268011655e-17 coarse discrepancy 0.0002394103559586469 angular discrepancy 9.769962616701378e-15
+partial pair gamma 1 1.0 2.0847150813359947e-12 coarse discrepancy 0.0002533650389133779 angular discrepancy 1.2587708653200025e-12
+cold partial rate 1 1.574136789861482e-09 ratio to threshold 0.9754637219506541
+neutral equilibrium per sign E 0.05 T 0.3118523639441539 n [2.03348026e-02 6.55358119e-06 1.28265415e-05] p5 0.6618400562960287 fast eigenvalues [-7.00468233e-03 -8.85944847e-18 -5.38397662e-04] projected slow rate 8.554592057919356e-18 pair coefficients [4.20659121e-21 1.42009020e-21]
+projected dimensionless slope -1.0000000129108941
+initial scale [0.8, 5, 0.1] fast error 6.5567551388312495e-12 Q/Qstar 0.8018206400192484 slow final relative error 6.357137039003646e-13 energy error 2.566141743542971e-13 min entropy step -5.551115123125783e-17
+initial scale [1.1, 0.1, 5] fast error 4.267697306659102e-12 Q/Qstar 1.1042672880348814 slow final relative error 1.4379608614945028e-12 energy error 2.540259669281397e-13 min entropy step -5.551115123125783e-17
+initial scale [0.6, 2, 3] fast error 6.808461128215981e-09 Q/Qstar 0.6039226043505791 slow final relative error 1.084687895058778e-12 energy error 2.564892742640268e-13 min entropy step -5.551115123125783e-17
+ALL REDUCED MODEL ASSERTIONS PASSED; full stiff integration not completed
+stimulated shell q0 1.520389933771634 two-cap solid angle fraction 0.03407417371093169
+shell width/q0 0.5 occupancy 1.0 energy per sign 0.19858661544806644 inverse rates [np.float64(2.159754519829593e-05), np.float64(1.6030319529718666e-06)] relax [np.float64(0.0075987031229587205), np.float64(0.000603200005030075)] frozen bath occupations [0.00284227 0.00265755] P5 fraction 0.4832066168916231
+shell width/q0 0.5 occupancy 10.0 energy per sign 1.9858661544806642 inverse rates [np.float64(0.002159754519829593), np.float64(0.0001603031952971866)] relax [np.float64(0.008084320626696881), np.float64(0.0006428794488011953)] frozen bath occupations [0.2671535  0.24935187] P5 fraction 0.4827672438120847
+shell width/q0 0.125 occupancy 1.0 energy per sign 0.033183218551374696 inverse rates [np.float64(2.1580433484051765e-05), np.float64(1.1923662237216435e-06)] relax [np.float64(0.00758897448995569), np.float64(0.0006016160952473774)] frozen bath occupations [0.00284366 0.00198194] P5 fraction 0.4107138685373725
+shell width/q0 0.125 occupancy 10.0 energy per sign 0.33183218551374694 inverse rates [np.float64(0.0021580433484051764), np.float64(0.00011923662237216434)] relax [np.float64(0.007987034296666555), np.float64(0.0006270403509742179)] frozen bath occupations [0.27019332 0.19015781] P5 fraction 0.4130712364950872
+shell width/q0 0.03125 occupancy 1.0 energy per sign 0.00804145039466482 inverse rates [np.float64(2.145641781956747e-05), np.float64(1.0985879112589204e-08)] relax [np.float64(0.007587739903289377), np.float64(0.0005990580817813805)] frozen bath occupations [2.82777455e-03 1.83385876e-05] P5 fraction 0.006443379687540687
+shell width/q0 0.03125 occupancy 10.0 energy per sign 0.0804145039466482 inverse rates [np.float64(0.0021456417819567465), np.float64(1.0985879112589204e-06)] relax [np.float64(0.007974688430003441), np.float64(0.0006014602163142476)] frozen bath occupations [0.2690565  0.00182653] P5 fraction 0.006742890369265006
+STIMULATED SHELL ASSERTIONS PASSED (instantaneous rest-parent only)
+neutral symmetric Gaussian covariance per inverse volume [[ 6.89417555e-04 -6.13786011e-06 -1.14394588e-05]
+ [-6.13786011e-06  3.27281577e-06 -7.40809431e-09]
+ [-1.14394588e-05 -7.40809431e-09  6.39946387e-06]]
+neutral symmetric correlation matrix [[ 1.         -0.12921563 -0.17222354]
+ [-0.12921563  1.         -0.00161873]
+ [-0.17222354 -0.00161873  1.        ]]
+Lyapunov residual 3.3060323393999464e-15 constituent variance 0.0006577381336230235 projected noise/2slow 0.0006577381336230236
+GAUSSIAN COVARIANCE PASS; molecular chaos, thermodynamic limit, not quantum correlation
