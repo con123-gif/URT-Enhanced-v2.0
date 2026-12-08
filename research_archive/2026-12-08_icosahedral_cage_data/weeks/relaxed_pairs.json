@@ -1,0 +1,1212 @@
+{
+  "all_seeds": {
+    "distinct_tag_and_departure_time_pairs": 36,
+    "distinct_tagged_particles": 9,
+    "pairs_by_original_graph_distance": [
+      24,
+      9,
+      3,
+      0
+    ]
+  },
+  "certified_seeds": {
+    "distinct_tag_and_departure_time_pairs": 18,
+    "distinct_tagged_particles": 5,
+    "pairs_by_original_graph_distance": [
+      13,
+      3,
+      2,
+      0
+    ]
+  },
+  "pairs": [
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        87,
+        93
+      ],
+      "departure_port_ids": [
+        1619,
+        2566
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        88,
+        94
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 2,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        93,
+        95
+      ],
+      "departure_port_ids": [
+        2566,
+        3195
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        94,
+        100
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        95,
+        101
+      ],
+      "departure_port_ids": [
+        3195,
+        3195
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        100,
+        102
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        101,
+        109
+      ],
+      "departure_port_ids": [
+        3195,
+        3196
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        102,
+        110
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        109,
+        208
+      ],
+      "departure_port_ids": [
+        3196,
+        3195
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        110,
+        209
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        208,
+        214
+      ],
+      "departure_port_ids": [
+        3195,
+        3195
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        209,
+        216
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        214,
+        221
+      ],
+      "departure_port_ids": [
+        3195,
+        1619
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        216,
+        224
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        221,
+        230
+      ],
+      "departure_port_ids": [
+        1619,
+        1619
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        224,
+        231
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2695,
+      "certified_seed": false,
+      "departure_frames": [
+        230,
+        233
+      ],
+      "departure_port_ids": [
+        1619,
+        1619
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        231,
+        234
+      ],
+      "seed_frame": 0,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1619,
+        1620,
+        1780,
+        2440,
+        2566,
+        2627,
+        2693,
+        2728,
+        3144,
+        3195,
+        3196,
+        3390
+      ]
+    },
+    {
+      "center": 2338,
+      "certified_seed": false,
+      "departure_frames": [
+        112,
+        116
+      ],
+      "departure_port_ids": [
+        3684,
+        3684
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        113,
+        118
+      ],
+      "seed_frame": 1,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1055,
+        2056,
+        2083,
+        2228,
+        2791,
+        2792,
+        3131,
+        3185,
+        3236,
+        3299,
+        3542,
+        3684
+      ]
+    },
+    {
+      "center": 1849,
+      "certified_seed": true,
+      "departure_frames": [
+        254,
+        263
+      ],
+      "departure_port_ids": [
+        2003,
+        2003
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        255,
+        265
+      ],
+      "seed_frame": 24,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1955,
+        1998,
+        2003,
+        2007,
+        2145,
+        2181,
+        2570,
+        2668,
+        2905,
+        2943,
+        3096,
+        3509
+      ]
+    },
+    {
+      "center": 2666,
+      "certified_seed": false,
+      "departure_frames": [
+        240,
+        243
+      ],
+      "departure_port_ids": [
+        2280,
+        2280
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        241,
+        251
+      ],
+      "seed_frame": 49,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1951,
+        2115,
+        2280,
+        2370,
+        2826,
+        3133,
+        3269,
+        3469,
+        3538,
+        3557,
+        3664,
+        3699
+      ]
+    },
+    {
+      "center": 2666,
+      "certified_seed": false,
+      "departure_frames": [
+        243,
+        252
+      ],
+      "departure_port_ids": [
+        2280,
+        2280
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        251,
+        255
+      ],
+      "seed_frame": 49,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1951,
+        2115,
+        2280,
+        2370,
+        2826,
+        3133,
+        3269,
+        3469,
+        3538,
+        3557,
+        3664,
+        3699
+      ]
+    },
+    {
+      "center": 3099,
+      "certified_seed": false,
+      "departure_frames": [
+        206,
+        209
+      ],
+      "departure_port_ids": [
+        2383,
+        2383
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        207,
+        212
+      ],
+      "seed_frame": 70,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1732,
+        2096,
+        2172,
+        2211,
+        2306,
+        2343,
+        2383,
+        2402,
+        2432,
+        2988,
+        3033,
+        3519
+      ]
+    },
+    {
+      "center": 3099,
+      "certified_seed": false,
+      "departure_frames": [
+        209,
+        214
+      ],
+      "departure_port_ids": [
+        2383,
+        2383
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        212,
+        216
+      ],
+      "seed_frame": 70,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1732,
+        2096,
+        2172,
+        2211,
+        2306,
+        2343,
+        2383,
+        2402,
+        2432,
+        2988,
+        3033,
+        3519
+      ]
+    },
+    {
+      "center": 3099,
+      "certified_seed": false,
+      "departure_frames": [
+        214,
+        217
+      ],
+      "departure_port_ids": [
+        2383,
+        2432
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        216,
+        218
+      ],
+      "seed_frame": 70,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        1732,
+        2096,
+        2172,
+        2211,
+        2306,
+        2343,
+        2383,
+        2402,
+        2432,
+        2988,
+        3033,
+        3519
+      ]
+    },
+    {
+      "center": 3099,
+      "certified_seed": false,
+      "departure_frames": [
+        217,
+        219
+      ],
+      "departure_port_ids": [
+        2432,
+        2432
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        218,
+        220
+      ],
+      "seed_frame": 70,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1732,
+        2096,
+        2172,
+        2211,
+        2306,
+        2343,
+        2383,
+        2402,
+        2432,
+        2988,
+        3033,
+        3519
+      ]
+    },
+    {
+      "center": 3099,
+      "certified_seed": false,
+      "departure_frames": [
+        219,
+        227
+      ],
+      "departure_port_ids": [
+        2432,
+        2432
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        220,
+        228
+      ],
+      "seed_frame": 70,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1732,
+        2096,
+        2172,
+        2211,
+        2306,
+        2343,
+        2383,
+        2402,
+        2432,
+        2988,
+        3033,
+        3519
+      ]
+    },
+    {
+      "center": 3288,
+      "certified_seed": true,
+      "departure_frames": [
+        205,
+        208
+      ],
+      "departure_port_ids": [
+        3044,
+        3044
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        207,
+        210
+      ],
+      "seed_frame": 76,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        2087,
+        2233,
+        2274,
+        2299,
+        2438,
+        2577,
+        2703,
+        3044,
+        3060,
+        3074,
+        3324,
+        3580
+      ]
+    },
+    {
+      "center": 3288,
+      "certified_seed": true,
+      "departure_frames": [
+        208,
+        212
+      ],
+      "departure_port_ids": [
+        3044,
+        2577
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        210,
+        223
+      ],
+      "seed_frame": 76,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        2087,
+        2233,
+        2274,
+        2299,
+        2438,
+        2577,
+        2703,
+        3044,
+        3060,
+        3074,
+        3324,
+        3580
+      ]
+    },
+    {
+      "center": 3288,
+      "certified_seed": true,
+      "departure_frames": [
+        212,
+        227
+      ],
+      "departure_port_ids": [
+        2577,
+        2577
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        223,
+        247
+      ],
+      "seed_frame": 76,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        2087,
+        2233,
+        2274,
+        2299,
+        2438,
+        2577,
+        2703,
+        3044,
+        3060,
+        3074,
+        3324,
+        3580
+      ]
+    },
+    {
+      "center": 3288,
+      "certified_seed": true,
+      "departure_frames": [
+        227,
+        248
+      ],
+      "departure_port_ids": [
+        2577,
+        2577
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        247,
+        254
+      ],
+      "seed_frame": 76,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        2087,
+        2233,
+        2274,
+        2299,
+        2438,
+        2577,
+        2703,
+        3044,
+        3060,
+        3074,
+        3324,
+        3580
+      ]
+    },
+    {
+      "center": 3288,
+      "certified_seed": true,
+      "departure_frames": [
+        248,
+        255
+      ],
+      "departure_port_ids": [
+        2577,
+        2233
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        254,
+        256
+      ],
+      "seed_frame": 76,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        2087,
+        2233,
+        2274,
+        2299,
+        2438,
+        2577,
+        2703,
+        3044,
+        3060,
+        3074,
+        3324,
+        3580
+      ]
+    },
+    {
+      "center": 3288,
+      "certified_seed": true,
+      "departure_frames": [
+        255,
+        259
+      ],
+      "departure_port_ids": [
+        2233,
+        2577
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        256,
+        260
+      ],
+      "seed_frame": 76,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        2087,
+        2233,
+        2274,
+        2299,
+        2438,
+        2577,
+        2703,
+        3044,
+        3060,
+        3074,
+        3324,
+        3580
+      ]
+    },
+    {
+      "center": 3288,
+      "certified_seed": true,
+      "departure_frames": [
+        259,
+        262
+      ],
+      "departure_port_ids": [
+        2577,
+        2577
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        260,
+        263
+      ],
+      "seed_frame": 76,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        2087,
+        2233,
+        2274,
+        2299,
+        2438,
+        2577,
+        2703,
+        3044,
+        3060,
+        3074,
+        3324,
+        3580
+      ]
+    },
+    {
+      "center": 3837,
+      "certified_seed": true,
+      "departure_frames": [
+        189,
+        199
+      ],
+      "departure_port_ids": [
+        2709,
+        2152
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        190,
+        200
+      ],
+      "seed_frame": 78,
+      "seed_graph_distance": 2,
+      "seed_shell": [
+        2015,
+        2152,
+        2192,
+        2283,
+        2309,
+        2709,
+        2773,
+        2774,
+        2889,
+        3063,
+        3264,
+        3276
+      ]
+    },
+    {
+      "center": 3837,
+      "certified_seed": true,
+      "departure_frames": [
+        199,
+        247
+      ],
+      "departure_port_ids": [
+        2152,
+        2709
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        200,
+        248
+      ],
+      "seed_frame": 78,
+      "seed_graph_distance": 2,
+      "seed_shell": [
+        2015,
+        2152,
+        2192,
+        2283,
+        2309,
+        2709,
+        2773,
+        2774,
+        2889,
+        3063,
+        3264,
+        3276
+      ]
+    },
+    {
+      "center": 3837,
+      "certified_seed": true,
+      "departure_frames": [
+        247,
+        249
+      ],
+      "departure_port_ids": [
+        2709,
+        2709
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        248,
+        250
+      ],
+      "seed_frame": 78,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        2015,
+        2152,
+        2192,
+        2283,
+        2309,
+        2709,
+        2773,
+        2774,
+        2889,
+        3063,
+        3264,
+        3276
+      ]
+    },
+    {
+      "center": 3837,
+      "certified_seed": true,
+      "departure_frames": [
+        249,
+        260
+      ],
+      "departure_port_ids": [
+        2709,
+        2709
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        250,
+        261
+      ],
+      "seed_frame": 78,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        2015,
+        2152,
+        2192,
+        2283,
+        2309,
+        2709,
+        2773,
+        2774,
+        2889,
+        3063,
+        3264,
+        3276
+      ]
+    },
+    {
+      "center": 3837,
+      "certified_seed": true,
+      "departure_frames": [
+        260,
+        263
+      ],
+      "departure_port_ids": [
+        2709,
+        2709
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        261,
+        266
+      ],
+      "seed_frame": 78,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        2015,
+        2152,
+        2192,
+        2283,
+        2309,
+        2709,
+        2773,
+        2774,
+        2889,
+        3063,
+        3264,
+        3276
+      ]
+    },
+    {
+      "center": 1879,
+      "certified_seed": false,
+      "departure_frames": [
+        252,
+        258
+      ],
+      "departure_port_ids": [
+        1968,
+        2472
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        256,
+        262
+      ],
+      "seed_frame": 125,
+      "seed_graph_distance": 1,
+      "seed_shell": [
+        1731,
+        1858,
+        1930,
+        1936,
+        1968,
+        2135,
+        2333,
+        2472,
+        2812,
+        3220,
+        3237,
+        3892
+      ]
+    },
+    {
+      "center": 2666,
+      "certified_seed": true,
+      "departure_frames": [
+        240,
+        247
+      ],
+      "departure_port_ids": [
+        2280,
+        2280
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        241,
+        251
+      ],
+      "seed_frame": 161,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1951,
+        2115,
+        2280,
+        2370,
+        2694,
+        3133,
+        3269,
+        3469,
+        3538,
+        3557,
+        3664,
+        3699
+      ]
+    },
+    {
+      "center": 3135,
+      "certified_seed": true,
+      "departure_frames": [
+        252,
+        256
+      ],
+      "departure_port_ids": [
+        2307,
+        2307
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        254,
+        258
+      ],
+      "seed_frame": 208,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1962,
+        2153,
+        2307,
+        2629,
+        2718,
+        2852,
+        2913,
+        3285,
+        3330,
+        3333,
+        3338,
+        3736
+      ]
+    },
+    {
+      "center": 3135,
+      "certified_seed": true,
+      "departure_frames": [
+        256,
+        259
+      ],
+      "departure_port_ids": [
+        2307,
+        2307
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        258,
+        261
+      ],
+      "seed_frame": 208,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1962,
+        2153,
+        2307,
+        2629,
+        2718,
+        2852,
+        2913,
+        3285,
+        3330,
+        3333,
+        3338,
+        3736
+      ]
+    },
+    {
+      "center": 3135,
+      "certified_seed": true,
+      "departure_frames": [
+        259,
+        262
+      ],
+      "departure_port_ids": [
+        2307,
+        2307
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        261,
+        264
+      ],
+      "seed_frame": 208,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1962,
+        2153,
+        2307,
+        2629,
+        2718,
+        2852,
+        2913,
+        3285,
+        3330,
+        3333,
+        3338,
+        3736
+      ]
+    },
+    {
+      "center": 3135,
+      "certified_seed": true,
+      "departure_frames": [
+        262,
+        265
+      ],
+      "departure_port_ids": [
+        2307,
+        2307
+      ],
+      "file": "t20156q.txt.gz",
+      "return_frames": [
+        264,
+        269
+      ],
+      "seed_frame": 208,
+      "seed_graph_distance": 0,
+      "seed_shell": [
+        1962,
+        2153,
+        2307,
+        2629,
+        2718,
+        2852,
+        2913,
+        3285,
+        3330,
+        3333,
+        3338,
+        3736
+      ]
+    }
+  ]
+}

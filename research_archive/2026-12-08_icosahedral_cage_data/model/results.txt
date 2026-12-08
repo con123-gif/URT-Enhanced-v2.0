@@ -1,0 +1,5 @@
+30 ground layouts; exact excursion, stationary flux and outward transition checks pass.
+Stored steering: symmetric stationary outward-pair flux. Current at test z!=1: asymmetric.
+A +5,+7,- triangle: calibrated log cycle odds = (64/21) h² + O(h³).
+Its +5 -> +7 pair flux minus the reverse = (4/567) h² + O(h³).
+Complete excursion reversal test passes deterministic control cases.

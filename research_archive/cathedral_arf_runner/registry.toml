@@ -5260,3 +5260,27 @@ claim = "conditional"
 gating = true
 run = "python research_archive/2026-12-08_empirical_spoke_tests/verify.py"
 timeout = 120
+
+[[check]]
+id = "research.icosahedral_cage_data"
+stage = "research"
+claim = "conditional"
+gating = true
+run = "python research_archive/2026-12-08_icosahedral_cage_data/verify.py"
+timeout = 120
+
+[[check]]
+id = "research.icosahedral_departure_ceiling"
+stage = "research"
+claim = "conditional"
+gating = true
+run = "python research_archive/2026-12-08_icosahedral_cage_data/model/conditional_repeat.py"
+timeout = 120
+
+[[check]]
+id = "research.icosahedral_distance_curvature"
+stage = "research"
+claim = "conditional"
+gating = true
+run = "python research_archive/2026-12-08_icosahedral_cage_data/model/sign_blind_check.py"
+timeout = 120

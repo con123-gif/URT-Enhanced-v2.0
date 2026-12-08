@@ -1,0 +1,524 @@
+{
+  "datasets": {
+    "t19508i": {
+      "first_intact_seed": {
+        "centers": 129,
+        "frames": 16576,
+        "peaks": 5423,
+        "unpaired_peaks": 70,
+        "strokes": 5353,
+        "pairs": 5237,
+        "histogram": [
+          1502,
+          2664,
+          958,
+          113
+        ],
+        "centers_with_pair": 113,
+        "first_pair_histogram": [
+          33,
+          55,
+          23,
+          2
+        ]
+      },
+      "first_intact_seed_if_certified": {
+        "centers": 71,
+        "frames": 11073,
+        "peaks": 3644,
+        "unpaired_peaks": 40,
+        "strokes": 3604,
+        "pairs": 3535,
+        "histogram": [
+          1037,
+          1752,
+          661,
+          85
+        ],
+        "centers_with_pair": 68,
+        "first_pair_histogram": [
+          23,
+          32,
+          11,
+          2
+        ]
+      },
+      "first_intact_certified_seed": {
+        "centers": 71,
+        "frames": 11073,
+        "peaks": 3644,
+        "unpaired_peaks": 40,
+        "strokes": 3604,
+        "pairs": 3535,
+        "histogram": [
+          1037,
+          1752,
+          661,
+          85
+        ],
+        "centers_with_pair": 68,
+        "first_pair_histogram": [
+          23,
+          32,
+          11,
+          2
+        ]
+      }
+    },
+    "t19603q.txt": {
+      "first_intact_seed": {
+        "centers": 141,
+        "frames": 22518,
+        "peaks": 7393,
+        "unpaired_peaks": 69,
+        "strokes": 7324,
+        "pairs": 7206,
+        "histogram": [
+          1982,
+          3676,
+          1334,
+          214
+        ],
+        "centers_with_pair": 108,
+        "first_pair_histogram": [
+          30,
+          58,
+          18,
+          2
+        ]
+      },
+      "first_intact_seed_if_certified": {
+        "centers": 64,
+        "frames": 12108,
+        "peaks": 3995,
+        "unpaired_peaks": 35,
+        "strokes": 3960,
+        "pairs": 3905,
+        "histogram": [
+          1053,
+          1917,
+          788,
+          147
+        ],
+        "centers_with_pair": 52,
+        "first_pair_histogram": [
+          18,
+          23,
+          10,
+          1
+        ]
+      },
+      "first_intact_certified_seed": {
+        "centers": 64,
+        "frames": 12108,
+        "peaks": 3995,
+        "unpaired_peaks": 35,
+        "strokes": 3960,
+        "pairs": 3905,
+        "histogram": [
+          1053,
+          1917,
+          788,
+          147
+        ],
+        "centers_with_pair": 52,
+        "first_pair_histogram": [
+          18,
+          23,
+          10,
+          1
+        ]
+      }
+    },
+    "t19607i.txt": {
+      "first_intact_seed": {
+        "centers": 129,
+        "frames": 20376,
+        "peaks": 6025,
+        "unpaired_peaks": 58,
+        "strokes": 5967,
+        "pairs": 5852,
+        "histogram": [
+          1185,
+          3296,
+          1268,
+          103
+        ],
+        "centers_with_pair": 108,
+        "first_pair_histogram": [
+          25,
+          60,
+          22,
+          1
+        ]
+      },
+      "first_intact_seed_if_certified": {
+        "centers": 74,
+        "frames": 14051,
+        "peaks": 4156,
+        "unpaired_peaks": 33,
+        "strokes": 4123,
+        "pairs": 4055,
+        "histogram": [
+          811,
+          2307,
+          871,
+          66
+        ],
+        "centers_with_pair": 65,
+        "first_pair_histogram": [
+          13,
+          36,
+          15,
+          1
+        ]
+      },
+      "first_intact_certified_seed": {
+        "centers": 74,
+        "frames": 14051,
+        "peaks": 4156,
+        "unpaired_peaks": 33,
+        "strokes": 4123,
+        "pairs": 4055,
+        "histogram": [
+          811,
+          2307,
+          871,
+          66
+        ],
+        "centers_with_pair": 65,
+        "first_pair_histogram": [
+          13,
+          36,
+          15,
+          1
+        ]
+      }
+    },
+    "t19615i.txt": {
+      "first_intact_seed": {
+        "centers": 135,
+        "frames": 17683,
+        "peaks": 5793,
+        "unpaired_peaks": 78,
+        "strokes": 5715,
+        "pairs": 5591,
+        "histogram": [
+          1589,
+          2920,
+          976,
+          106
+        ],
+        "centers_with_pair": 122,
+        "first_pair_histogram": [
+          35,
+          63,
+          23,
+          1
+        ]
+      },
+      "first_intact_seed_if_certified": {
+        "centers": 48,
+        "frames": 9140,
+        "peaks": 3017,
+        "unpaired_peaks": 27,
+        "strokes": 2990,
+        "pairs": 2943,
+        "histogram": [
+          881,
+          1481,
+          510,
+          71
+        ],
+        "centers_with_pair": 47,
+        "first_pair_histogram": [
+          17,
+          22,
+          8,
+          0
+        ]
+      },
+      "first_intact_certified_seed": {
+        "centers": 48,
+        "frames": 9140,
+        "peaks": 3017,
+        "unpaired_peaks": 27,
+        "strokes": 2990,
+        "pairs": 2943,
+        "histogram": [
+          881,
+          1481,
+          510,
+          71
+        ],
+        "centers_with_pair": 47,
+        "first_pair_histogram": [
+          17,
+          22,
+          8,
+          0
+        ]
+      }
+    },
+    "t19813q.txt": {
+      "first_intact_seed": {
+        "centers": 243,
+        "frames": 16986,
+        "peaks": 5462,
+        "unpaired_peaks": 105,
+        "strokes": 5357,
+        "pairs": 5205,
+        "histogram": [
+          1188,
+          2785,
+          1113,
+          119
+        ],
+        "centers_with_pair": 139,
+        "first_pair_histogram": [
+          25,
+          75,
+          36,
+          3
+        ]
+      },
+      "first_intact_seed_if_certified": {
+        "centers": 93,
+        "frames": 9316,
+        "peaks": 3009,
+        "unpaired_peaks": 50,
+        "strokes": 2959,
+        "pairs": 2884,
+        "histogram": [
+          650,
+          1544,
+          619,
+          71
+        ],
+        "centers_with_pair": 71,
+        "first_pair_histogram": [
+          11,
+          38,
+          21,
+          1
+        ]
+      },
+      "first_intact_certified_seed": {
+        "centers": 96,
+        "frames": 9337,
+        "peaks": 3014,
+        "unpaired_peaks": 51,
+        "strokes": 2963,
+        "pairs": 2886,
+        "histogram": [
+          650,
+          1546,
+          619,
+          71
+        ],
+        "centers_with_pair": 73,
+        "first_pair_histogram": [
+          11,
+          40,
+          21,
+          1
+        ]
+      }
+    },
+    "t19823q.txt": {
+      "first_intact_seed": {
+        "centers": 285,
+        "frames": 10834,
+        "peaks": 3424,
+        "unpaired_peaks": 131,
+        "strokes": 3293,
+        "pairs": 3122,
+        "histogram": [
+          660,
+          1792,
+          603,
+          67
+        ],
+        "centers_with_pair": 156,
+        "first_pair_histogram": [
+          37,
+          94,
+          25,
+          0
+        ]
+      },
+      "first_intact_seed_if_certified": {
+        "centers": 169,
+        "frames": 7759,
+        "peaks": 2469,
+        "unpaired_peaks": 88,
+        "strokes": 2381,
+        "pairs": 2263,
+        "histogram": [
+          475,
+          1288,
+          453,
+          47
+        ],
+        "centers_with_pair": 106,
+        "first_pair_histogram": [
+          26,
+          64,
+          16,
+          0
+        ]
+      },
+      "first_intact_certified_seed": {
+        "centers": 169,
+        "frames": 7759,
+        "peaks": 2469,
+        "unpaired_peaks": 88,
+        "strokes": 2381,
+        "pairs": 2263,
+        "histogram": [
+          475,
+          1288,
+          453,
+          47
+        ],
+        "centers_with_pair": 106,
+        "first_pair_histogram": [
+          26,
+          64,
+          16,
+          0
+        ]
+      }
+    },
+    "t20156q.txt": {
+      "first_intact_seed": {
+        "centers": 551,
+        "frames": 7625,
+        "peaks": 2124,
+        "unpaired_peaks": 253,
+        "strokes": 1871,
+        "pairs": 1574,
+        "histogram": [
+          288,
+          825,
+          415,
+          46
+        ],
+        "centers_with_pair": 230,
+        "first_pair_histogram": [
+          37,
+          125,
+          59,
+          9
+        ]
+      },
+      "first_intact_seed_if_certified": {
+        "centers": 200,
+        "frames": 3291,
+        "peaks": 950,
+        "unpaired_peaks": 106,
+        "strokes": 844,
+        "pairs": 725,
+        "histogram": [
+          124,
+          385,
+          200,
+          16
+        ],
+        "centers_with_pair": 95,
+        "first_pair_histogram": [
+          14,
+          50,
+          27,
+          4
+        ]
+      },
+      "first_intact_certified_seed": {
+        "centers": 212,
+        "frames": 3392,
+        "peaks": 977,
+        "unpaired_peaks": 113,
+        "strokes": 864,
+        "pairs": 740,
+        "histogram": [
+          126,
+          396,
+          202,
+          16
+        ],
+        "centers_with_pair": 99,
+        "first_pair_histogram": [
+          14,
+          53,
+          28,
+          4
+        ]
+      }
+    }
+  },
+  "total": {
+    "first_intact_seed": {
+      "centers": 1613,
+      "frames": 112598,
+      "peaks": 35644,
+      "unpaired_peaks": 764,
+      "strokes": 34880,
+      "pairs": 33787,
+      "histogram": [
+        8394,
+        17958,
+        6667,
+        768
+      ],
+      "centers_with_pair": 976,
+      "first_pair_histogram": [
+        222,
+        530,
+        206,
+        18
+      ]
+    },
+    "first_intact_seed_if_certified": {
+      "centers": 719,
+      "frames": 66738,
+      "peaks": 21240,
+      "unpaired_peaks": 379,
+      "strokes": 20861,
+      "pairs": 20310,
+      "histogram": [
+        5031,
+        10674,
+        4102,
+        503
+      ],
+      "centers_with_pair": 504,
+      "first_pair_histogram": [
+        122,
+        265,
+        108,
+        9
+      ]
+    },
+    "first_intact_certified_seed": {
+      "centers": 734,
+      "frames": 66860,
+      "peaks": 21272,
+      "unpaired_peaks": 387,
+      "strokes": 20885,
+      "pairs": 20327,
+      "histogram": [
+        5033,
+        10687,
+        4104,
+        503
+      ],
+      "centers_with_pair": 510,
+      "first_pair_histogram": [
+        122,
+        270,
+        109,
+        9
+      ]
+    }
+  }
+}

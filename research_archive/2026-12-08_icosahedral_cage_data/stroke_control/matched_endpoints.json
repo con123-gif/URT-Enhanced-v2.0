@@ -1,0 +1,212 @@
+{
+  "datasets": {
+    "t19508i.zip": {
+      "first_intact_seed": {
+        "pairs": 5237,
+        "endpoint_repeat": 3796,
+        "stroke_repeat": 1502,
+        "centers_with_pair": 113,
+        "first_endpoint_repeat": 73,
+        "first_stroke_repeat": 33
+      },
+      "first_intact_seed_if_certified": {
+        "pairs": 3535,
+        "endpoint_repeat": 2502,
+        "stroke_repeat": 1037,
+        "centers_with_pair": 68,
+        "first_endpoint_repeat": 43,
+        "first_stroke_repeat": 23
+      },
+      "first_intact_certified_seed": {
+        "pairs": 3535,
+        "endpoint_repeat": 2502,
+        "stroke_repeat": 1037,
+        "centers_with_pair": 68,
+        "first_endpoint_repeat": 43,
+        "first_stroke_repeat": 23
+      }
+    },
+    "t19603q.txt.gz": {
+      "first_intact_seed": {
+        "pairs": 7206,
+        "endpoint_repeat": 4685,
+        "stroke_repeat": 1982,
+        "centers_with_pair": 108,
+        "first_endpoint_repeat": 62,
+        "first_stroke_repeat": 30
+      },
+      "first_intact_seed_if_certified": {
+        "pairs": 3905,
+        "endpoint_repeat": 2413,
+        "stroke_repeat": 1053,
+        "centers_with_pair": 52,
+        "first_endpoint_repeat": 30,
+        "first_stroke_repeat": 18
+      },
+      "first_intact_certified_seed": {
+        "pairs": 3905,
+        "endpoint_repeat": 2413,
+        "stroke_repeat": 1053,
+        "centers_with_pair": 52,
+        "first_endpoint_repeat": 30,
+        "first_stroke_repeat": 18
+      }
+    },
+    "t19607i.txt.gz": {
+      "first_intact_seed": {
+        "pairs": 5852,
+        "endpoint_repeat": 4112,
+        "stroke_repeat": 1185,
+        "centers_with_pair": 108,
+        "first_endpoint_repeat": 73,
+        "first_stroke_repeat": 25
+      },
+      "first_intact_seed_if_certified": {
+        "pairs": 4055,
+        "endpoint_repeat": 2882,
+        "stroke_repeat": 811,
+        "centers_with_pair": 65,
+        "first_endpoint_repeat": 42,
+        "first_stroke_repeat": 13
+      },
+      "first_intact_certified_seed": {
+        "pairs": 4055,
+        "endpoint_repeat": 2882,
+        "stroke_repeat": 811,
+        "centers_with_pair": 65,
+        "first_endpoint_repeat": 42,
+        "first_stroke_repeat": 13
+      }
+    },
+    "t19615i.txt.gz": {
+      "first_intact_seed": {
+        "pairs": 5591,
+        "endpoint_repeat": 4226,
+        "stroke_repeat": 1589,
+        "centers_with_pair": 122,
+        "first_endpoint_repeat": 97,
+        "first_stroke_repeat": 35
+      },
+      "first_intact_seed_if_certified": {
+        "pairs": 2943,
+        "endpoint_repeat": 2011,
+        "stroke_repeat": 881,
+        "centers_with_pair": 47,
+        "first_endpoint_repeat": 34,
+        "first_stroke_repeat": 17
+      },
+      "first_intact_certified_seed": {
+        "pairs": 2943,
+        "endpoint_repeat": 2011,
+        "stroke_repeat": 881,
+        "centers_with_pair": 47,
+        "first_endpoint_repeat": 34,
+        "first_stroke_repeat": 17
+      }
+    },
+    "t19813q.txt.gz": {
+      "first_intact_seed": {
+        "pairs": 5205,
+        "endpoint_repeat": 2969,
+        "stroke_repeat": 1188,
+        "centers_with_pair": 139,
+        "first_endpoint_repeat": 76,
+        "first_stroke_repeat": 25
+      },
+      "first_intact_seed_if_certified": {
+        "pairs": 2884,
+        "endpoint_repeat": 1620,
+        "stroke_repeat": 650,
+        "centers_with_pair": 71,
+        "first_endpoint_repeat": 35,
+        "first_stroke_repeat": 11
+      },
+      "first_intact_certified_seed": {
+        "pairs": 2886,
+        "endpoint_repeat": 1622,
+        "stroke_repeat": 650,
+        "centers_with_pair": 73,
+        "first_endpoint_repeat": 37,
+        "first_stroke_repeat": 11
+      }
+    },
+    "t19823q.txt.gz": {
+      "first_intact_seed": {
+        "pairs": 3122,
+        "endpoint_repeat": 1670,
+        "stroke_repeat": 660,
+        "centers_with_pair": 156,
+        "first_endpoint_repeat": 85,
+        "first_stroke_repeat": 37
+      },
+      "first_intact_seed_if_certified": {
+        "pairs": 2263,
+        "endpoint_repeat": 1223,
+        "stroke_repeat": 475,
+        "centers_with_pair": 106,
+        "first_endpoint_repeat": 54,
+        "first_stroke_repeat": 26
+      },
+      "first_intact_certified_seed": {
+        "pairs": 2263,
+        "endpoint_repeat": 1223,
+        "stroke_repeat": 475,
+        "centers_with_pair": 106,
+        "first_endpoint_repeat": 54,
+        "first_stroke_repeat": 26
+      }
+    },
+    "t20156q.txt.gz": {
+      "first_intact_seed": {
+        "pairs": 1574,
+        "endpoint_repeat": 599,
+        "stroke_repeat": 288,
+        "centers_with_pair": 230,
+        "first_endpoint_repeat": 85,
+        "first_stroke_repeat": 37
+      },
+      "first_intact_seed_if_certified": {
+        "pairs": 725,
+        "endpoint_repeat": 269,
+        "stroke_repeat": 124,
+        "centers_with_pair": 95,
+        "first_endpoint_repeat": 36,
+        "first_stroke_repeat": 14
+      },
+      "first_intact_certified_seed": {
+        "pairs": 740,
+        "endpoint_repeat": 274,
+        "stroke_repeat": 126,
+        "centers_with_pair": 99,
+        "first_endpoint_repeat": 38,
+        "first_stroke_repeat": 14
+      }
+    }
+  },
+  "total": {
+    "first_intact_seed": {
+      "pairs": 33787,
+      "endpoint_repeat": 22057,
+      "stroke_repeat": 8394,
+      "centers_with_pair": 976,
+      "first_endpoint_repeat": 551,
+      "first_stroke_repeat": 222
+    },
+    "first_intact_seed_if_certified": {
+      "pairs": 20310,
+      "endpoint_repeat": 12920,
+      "stroke_repeat": 5031,
+      "centers_with_pair": 504,
+      "first_endpoint_repeat": 274,
+      "first_stroke_repeat": 122
+    },
+    "first_intact_certified_seed": {
+      "pairs": 20327,
+      "endpoint_repeat": 12927,
+      "stroke_repeat": 5033,
+      "centers_with_pair": 510,
+      "first_endpoint_repeat": 278,
+      "first_stroke_repeat": 122
+    }
+  }
+}

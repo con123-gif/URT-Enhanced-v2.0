@@ -1,0 +1,7 @@
+30 layouts give identical distance coefficients over all 144 ordered port pairs.
+Stored steering: R0+R3-2R2 = 5R1-R2-4R3 = 0 at every field.
+Current: reduced numerator degrees 64 64
+Monic gcd: (z - 1)**2*(z + 1)**2
+Only physical common root is z=1, or u=0.
+Curvature coefficients of E1 and E2: 128/315 -256/315
+Weak-field internal ratio E1/(R0-R3)^2 tends to 8/35

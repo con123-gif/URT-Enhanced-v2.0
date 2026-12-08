@@ -1,0 +1,26 @@
+{
+  "first_intact_seed": {
+    "pairs": 33787,
+    "observed": 8394,
+    "expected": 7981.042875462654,
+    "centers": 976,
+    "first_observed": 222,
+    "first_expected": 226.39336571342085
+  },
+  "first_intact_seed_if_certified": {
+    "pairs": 20310,
+    "observed": 5031,
+    "expected": 4759.703767292261,
+    "centers": 504,
+    "first_observed": 122,
+    "first_expected": 115.46491350641827
+  },
+  "first_intact_certified_seed": {
+    "pairs": 20327,
+    "observed": 5033,
+    "expected": 4761.860910149403,
+    "centers": 510,
+    "first_observed": 122,
+    "first_expected": 115.97443731594208
+  }
+}

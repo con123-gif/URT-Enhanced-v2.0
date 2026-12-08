@@ -1,0 +1,290 @@
+{
+  "ICO-t": {
+    "cages_per_frame": [
+      578,
+      537,
+      538,
+      525,
+      535,
+      545,
+      547,
+      538,
+      472,
+      472
+    ],
+    "raw": [
+      {
+        "matched_points": 4876,
+        "old_points": 5734,
+        "same_row_matches": 4,
+        "all12_mutually_matched": 230,
+        "both_frames_ico_same12": 44,
+        "same_center": 44
+      },
+      {
+        "matched_points": 5100,
+        "old_points": 5739,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 265,
+        "both_frames_ico_same12": 56,
+        "same_center": 56
+      },
+      {
+        "matched_points": 5709,
+        "old_points": 5740,
+        "same_row_matches": 13,
+        "all12_mutually_matched": 523,
+        "both_frames_ico_same12": 163,
+        "same_center": 163
+      },
+      {
+        "matched_points": 5705,
+        "old_points": 5742,
+        "same_row_matches": 12,
+        "all12_mutually_matched": 507,
+        "both_frames_ico_same12": 173,
+        "same_center": 173
+      },
+      {
+        "matched_points": 4790,
+        "old_points": 5752,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 169,
+        "both_frames_ico_same12": 28,
+        "same_center": 28
+      },
+      {
+        "matched_points": 5083,
+        "old_points": 5752,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 165,
+        "both_frames_ico_same12": 2,
+        "same_center": 2
+      },
+      {
+        "matched_points": 5000,
+        "old_points": 5756,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 128,
+        "both_frames_ico_same12": 1,
+        "same_center": 1
+      },
+      {
+        "matched_points": 5234,
+        "old_points": 5769,
+        "same_row_matches": 4,
+        "all12_mutually_matched": 252,
+        "both_frames_ico_same12": 5,
+        "same_center": 5
+      },
+      {
+        "matched_points": 5198,
+        "old_points": 5756,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 217,
+        "both_frames_ico_same12": 8,
+        "same_center": 8
+      }
+    ],
+    "centered": [
+      {
+        "matched_points": 5446,
+        "old_points": 5734,
+        "same_row_matches": 8,
+        "all12_mutually_matched": 442,
+        "both_frames_ico_same12": 113,
+        "same_center": 113
+      },
+      {
+        "matched_points": 5362,
+        "old_points": 5739,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 405,
+        "both_frames_ico_same12": 107,
+        "same_center": 107
+      },
+      {
+        "matched_points": 5708,
+        "old_points": 5740,
+        "same_row_matches": 13,
+        "all12_mutually_matched": 523,
+        "both_frames_ico_same12": 165,
+        "same_center": 165
+      },
+      {
+        "matched_points": 5721,
+        "old_points": 5742,
+        "same_row_matches": 12,
+        "all12_mutually_matched": 516,
+        "both_frames_ico_same12": 175,
+        "same_center": 175
+      },
+      {
+        "matched_points": 5234,
+        "old_points": 5752,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 218,
+        "both_frames_ico_same12": 25,
+        "same_center": 25
+      },
+      {
+        "matched_points": 5020,
+        "old_points": 5752,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 135
+      },
+      {
+        "matched_points": 5035,
+        "old_points": 5756,
+        "same_row_matches": 7,
+        "all12_mutually_matched": 98,
+        "both_frames_ico_same12": 1,
+        "same_center": 1
+      },
+      {
+        "matched_points": 5181,
+        "old_points": 5769,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 208,
+        "both_frames_ico_same12": 5,
+        "same_center": 5
+      },
+      {
+        "matched_points": 5205,
+        "old_points": 5756,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 215,
+        "both_frames_ico_same12": 7,
+        "same_center": 7
+      }
+    ]
+  },
+  "FCC-t": {
+    "cages_per_frame": [
+      681,
+      610,
+      697,
+      1043,
+      1107,
+      928,
+      926,
+      741,
+      680,
+      602
+    ],
+    "raw": [
+      {
+        "matched_points": 3228,
+        "old_points": 5911,
+        "same_row_matches": 1,
+        "all12_mutually_matched": 62
+      },
+      {
+        "matched_points": 4823,
+        "old_points": 5942,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 78
+      },
+      {
+        "matched_points": 5023,
+        "old_points": 5950,
+        "same_row_matches": 9,
+        "all12_mutually_matched": 129
+      },
+      {
+        "matched_points": 4972,
+        "old_points": 6074,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 143
+      },
+      {
+        "matched_points": 5104,
+        "old_points": 6136,
+        "same_row_matches": 3,
+        "all12_mutually_matched": 158
+      },
+      {
+        "matched_points": 5138,
+        "old_points": 6193,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 107
+      },
+      {
+        "matched_points": 5224,
+        "old_points": 6214,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 150
+      },
+      {
+        "matched_points": 5198,
+        "old_points": 6205,
+        "same_row_matches": 3,
+        "all12_mutually_matched": 91
+      },
+      {
+        "matched_points": 5345,
+        "old_points": 6238,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 123,
+        "both_frames_ico_same12": 1,
+        "same_center": 1
+      }
+    ],
+    "centered": [
+      {
+        "matched_points": 5171,
+        "old_points": 5911,
+        "same_row_matches": 8,
+        "all12_mutually_matched": 130
+      },
+      {
+        "matched_points": 5199,
+        "old_points": 5942,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 120
+      },
+      {
+        "matched_points": 5018,
+        "old_points": 5950,
+        "same_row_matches": 10,
+        "all12_mutually_matched": 138
+      },
+      {
+        "matched_points": 5052,
+        "old_points": 6074,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 144
+      },
+      {
+        "matched_points": 5127,
+        "old_points": 6136,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 147
+      },
+      {
+        "matched_points": 5181,
+        "old_points": 6193,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 147
+      },
+      {
+        "matched_points": 5249,
+        "old_points": 6214,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 167
+      },
+      {
+        "matched_points": 5254,
+        "old_points": 6205,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 117
+      },
+      {
+        "matched_points": 5322,
+        "old_points": 6238,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 111
+      }
+    ]
+  }
+}

@@ -1,0 +1,1615 @@
+{
+  "samples": {
+    "t19508i.zip": {
+      "all_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19508i.zip",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.48529515355846836,
+          "original_ids_only": 0.6408254710253374,
+          "same_labelled_hull": 0.36161710499883054
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 197,
+            "segments": 369,
+            "segments_start_at_hub": 369,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 18664,
+            "tracked_intervals": 18295
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 197,
+            "segments": 197,
+            "segments_start_at_hub": 197,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 22667,
+            "tracked_intervals": 22470
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 57,
+            "seeded_cages": 197,
+            "segments": 140,
+            "segments_start_at_hub": 140,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 17117,
+            "tracked_intervals": 16977
+          }
+        }
+      },
+      "certified_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19508i.zip",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.3518377417654207,
+          "original_ids_only": 0.3518377417654207,
+          "same_labelled_hull": 0.3518377417654207
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 82,
+            "segments": 204,
+            "segments_start_at_hub": 204,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 12239,
+            "tracked_intervals": 12035
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 82,
+            "segments": 82,
+            "segments_start_at_hub": 82,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 12974,
+            "tracked_intervals": 12892
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 4,
+            "seeded_cages": 82,
+            "segments": 78,
+            "segments_start_at_hub": 78,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 11485,
+            "tracked_intervals": 11407
+          }
+        }
+      },
+      "first_frame_certificate": {
+        "file": "t19508i.zip",
+        "first_cages": 197,
+        "first_cages_with_empty_circumballs_strictly_inside_sample_hull": 82,
+        "max_margin_um": 3.437727360853488,
+        "median_margin_um": -0.7106639317510168,
+        "min_margin_um": -407.20174817784414
+      },
+      "framewise_certificate": {
+        "counts": {
+          "certified_cage_frames": 6230,
+          "certified_center_changed_adjacent": 0,
+          "certified_different_center_same_12_anytime": 0,
+          "certified_different_center_same_13_anytime": 0,
+          "certified_distinct_12": 89,
+          "certified_distinct_13": 89,
+          "certified_shell_pairs_adjacent": 5101
+        },
+        "file": "t19508i.zip",
+        "radial_cv_median": 0.06305175746658995,
+        "shell_edge_cv_median": 0.10696587194982637
+      },
+      "geometry": {
+        "central_particles": 174,
+        "changed_occupants": [
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 34,
+            "new_center": 1680,
+            "new_frame": 246,
+            "new_present_at_old": false,
+            "new_track_range": [
+              237,
+              351
+            ],
+            "old_center": 1179,
+            "old_frame": 212,
+            "old_present_at_new": false,
+            "old_track_range": [
+              195,
+              230
+            ],
+            "relative_position_difference_um": 0.13962996733429778,
+            "shell": [
+              2376,
+              3545,
+              3933,
+              3954,
+              3988,
+              4571,
+              4584,
+              4909,
+              4955,
+              5924,
+              6070,
+              6202
+            ]
+          }
+        ],
+        "counts": {
+          "all13_center_change_adjacent": 0,
+          "all13_different_centers_any_lag": 0,
+          "all13_distinct_sets": 197,
+          "all13_persist_adjacent": 7609,
+          "all13_seen_at_multiple_frames": 155,
+          "frames_with_ico": 211,
+          "ico_frame_instances": 9243,
+          "particles_processed": 1062877,
+          "shell12_center_change_adjacent": 0,
+          "shell12_different_centers_any_lag": 1,
+          "shell12_distinct_sets": 196,
+          "shell12_persist_adjacent": 7609,
+          "shell12_seen_at_multiple_frames": 155
+        },
+        "file": "t19508i.zip",
+        "frames": 211,
+        "phi_time_s": [
+          0.617,
+          120
+        ],
+        "radial_cv_median": 0.06469783176625594,
+        "sha256": "5431fcccbaff76d2db79d8b7750521425d8fd6fc1a4971afb994a28f55c6c3b0",
+        "shell_edge_cv_median": 0.10937743880228318
+      }
+    },
+    "t19603q.txt.gz": {
+      "all_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19603q.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.6123023538073344,
+          "original_ids_only": 1.216290043306613,
+          "same_labelled_hull": 0.4381523877457648
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 343,
+            "segments": 1925,
+            "segments_start_at_hub": 1925,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 36361,
+            "tracked_intervals": 34436
+          },
+          "original_ids_only": {
+            "complete_region_excursions": 1,
+            "outward_region_crossings": 1,
+            "port_frames": 1,
+            "same_port_on_return": 1,
+            "seeded_cages": 343,
+            "segments": 343,
+            "segments_start_at_hub": 343,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 51563,
+            "tracked_intervals": 51220
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 107,
+            "seeded_cages": 343,
+            "segments": 236,
+            "segments_start_at_hub": 236,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 25647,
+            "tracked_intervals": 25411
+          }
+        }
+      },
+      "certified_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19603q.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.6123023538073344,
+          "original_ids_only": 0.6848144932832114,
+          "same_labelled_hull": 0.4206745500233739
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 109,
+            "segments": 824,
+            "segments_start_at_hub": 824,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 18455,
+            "tracked_intervals": 17631
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 109,
+            "segments": 109,
+            "segments_start_at_hub": 109,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 22398,
+            "tracked_intervals": 22289
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 14,
+            "seeded_cages": 109,
+            "segments": 95,
+            "segments_start_at_hub": 95,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 12820,
+            "tracked_intervals": 12725
+          }
+        }
+      },
+      "first_frame_certificate": {
+        "file": "t19603q.txt.gz",
+        "first_cages": 343,
+        "first_cages_with_empty_circumballs_strictly_inside_sample_hull": 109,
+        "max_margin_um": 1.2495124859610427,
+        "median_margin_um": -0.8296285840047586,
+        "min_margin_um": -153.53546504076317
+      },
+      "framewise_certificate": {
+        "counts": {
+          "certified_cage_frames": 4763,
+          "certified_center_changed_adjacent": 0,
+          "certified_different_center_same_12_anytime": 0,
+          "certified_different_center_same_13_anytime": 0,
+          "certified_distinct_12": 115,
+          "certified_distinct_13": 115,
+          "certified_shell_pairs_adjacent": 3361
+        },
+        "file": "t19603q.txt.gz",
+        "radial_cv_median": 0.05816042131039553,
+        "shell_edge_cv_median": 0.10405879810043603
+      },
+      "geometry": {
+        "central_particles": 188,
+        "changed_occupants": [
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 4,
+            "new_center": 1115,
+            "new_frame": 269,
+            "new_present_at_old": false,
+            "new_track_range": [
+              269,
+              294
+            ],
+            "old_center": 999,
+            "old_frame": 265,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              265
+            ],
+            "relative_position_difference_um": 0.12004449406597083,
+            "shell": [
+              1322,
+              1940,
+              2043,
+              2166,
+              2399,
+              2788,
+              2916,
+              3178,
+              3331,
+              3396,
+              3725,
+              3733
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 11,
+            "new_center": 1394,
+            "new_frame": 305,
+            "new_present_at_old": false,
+            "new_track_range": [
+              305,
+              367
+            ],
+            "old_center": 1115,
+            "old_frame": 294,
+            "old_present_at_new": false,
+            "old_track_range": [
+              269,
+              294
+            ],
+            "relative_position_difference_um": 0.21107721401841817,
+            "shell": [
+              1322,
+              1940,
+              2043,
+              2166,
+              2399,
+              2788,
+              2916,
+              3178,
+              3331,
+              3396,
+              3725,
+              3733
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 5,
+            "new_center": 1458,
+            "new_frame": 372,
+            "new_present_at_old": false,
+            "new_track_range": [
+              371,
+              393
+            ],
+            "old_center": 1394,
+            "old_frame": 367,
+            "old_present_at_new": false,
+            "old_track_range": [
+              305,
+              367
+            ],
+            "relative_position_difference_um": 0.04526166209448741,
+            "shell": [
+              1896,
+              1940,
+              2043,
+              2166,
+              2399,
+              2788,
+              2916,
+              3178,
+              3331,
+              3396,
+              3725,
+              3733
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 32,
+            "new_center": 4801,
+            "new_frame": 410,
+            "new_present_at_old": false,
+            "new_track_range": [
+              408,
+              479
+            ],
+            "old_center": 1458,
+            "old_frame": 378,
+            "old_present_at_new": false,
+            "old_track_range": [
+              371,
+              393
+            ],
+            "relative_position_difference_um": 0.10756938974964456,
+            "shell": [
+              1896,
+              1940,
+              2043,
+              2166,
+              2399,
+              2788,
+              2916,
+              3178,
+              3331,
+              3396,
+              3725,
+              3733
+            ]
+          }
+        ],
+        "counts": {
+          "all13_center_change_adjacent": 0,
+          "all13_different_centers_any_lag": 0,
+          "all13_distinct_sets": 343,
+          "all13_persist_adjacent": 7751,
+          "all13_seen_at_multiple_frames": 264,
+          "frames_with_ico": 480,
+          "ico_frame_instances": 10741,
+          "particles_processed": 1490846,
+          "shell12_center_change_adjacent": 0,
+          "shell12_different_centers_any_lag": 2,
+          "shell12_distinct_sets": 339,
+          "shell12_persist_adjacent": 7751,
+          "shell12_seen_at_multiple_frames": 261
+        },
+        "file": "t19603q.txt.gz",
+        "frames": 480,
+        "phi_time_s": [
+          0.562,
+          18
+        ],
+        "radial_cv_median": 0.06193977272798029,
+        "sha256": "30a98cf857e1b33895e89c8cb74ad50192cafb7ee079ad739f55d7720ceaadc3",
+        "shell_edge_cv_median": 0.10863719471858527
+      }
+    },
+    "t19607i.txt.gz": {
+      "all_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19607i.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.8532095548101171,
+          "original_ids_only": 0.8840648054318547,
+          "same_labelled_hull": 0.8532095548101171
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 267,
+            "segments": 814,
+            "segments_start_at_hub": 814,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 27792,
+            "tracked_intervals": 26978
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 267,
+            "segments": 267,
+            "segments_start_at_hub": 267,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 36187,
+            "tracked_intervals": 35920
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 76,
+            "seeded_cages": 267,
+            "segments": 191,
+            "segments_start_at_hub": 191,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 23070,
+            "tracked_intervals": 22879
+          }
+        }
+      },
+      "certified_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19607i.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.6353320806498985,
+          "original_ids_only": 0.6353320806498985,
+          "same_labelled_hull": 0.6353320806498985
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 124,
+            "segments": 499,
+            "segments_start_at_hub": 499,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 17687,
+            "tracked_intervals": 17188
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 124,
+            "segments": 124,
+            "segments_start_at_hub": 124,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 21006,
+            "tracked_intervals": 20882
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 22,
+            "seeded_cages": 124,
+            "segments": 102,
+            "segments_start_at_hub": 102,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 15109,
+            "tracked_intervals": 15007
+          }
+        }
+      },
+      "first_frame_certificate": {
+        "file": "t19607i.txt.gz",
+        "first_cages": 267,
+        "first_cages_with_empty_circumballs_strictly_inside_sample_hull": 124,
+        "max_margin_um": 3.4688489863863814,
+        "median_margin_um": -0.15537437422336708,
+        "min_margin_um": -152.0271660764272
+      },
+      "framewise_certificate": {
+        "counts": {
+          "certified_cage_frames": 8836,
+          "certified_center_changed_adjacent": 0,
+          "certified_different_center_same_12_anytime": 1,
+          "certified_different_center_same_13_anytime": 0,
+          "certified_distinct_12": 129,
+          "certified_distinct_13": 130,
+          "certified_shell_pairs_adjacent": 7600
+        },
+        "file": "t19607i.txt.gz",
+        "radial_cv_median": 0.06915791253401193,
+        "shell_edge_cv_median": 0.10716862580591872
+      },
+      "geometry": {
+        "central_particles": 175,
+        "changed_occupants": [
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 82,
+            "new_center": 7237,
+            "new_frame": 231,
+            "new_present_at_old": false,
+            "new_track_range": [
+              184,
+              333
+            ],
+            "old_center": 2166,
+            "old_frame": 149,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              176
+            ],
+            "relative_position_difference_um": 0.20778462741234707,
+            "shell": [
+              2382,
+              4241,
+              5099,
+              5183,
+              5562,
+              5851,
+              6085,
+              6375,
+              6413,
+              6417,
+              6758,
+              7123
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 7,
+            "new_center": 7395,
+            "new_frame": 302,
+            "new_present_at_old": false,
+            "new_track_range": [
+              302,
+              332
+            ],
+            "old_center": 2567,
+            "old_frame": 295,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              295
+            ],
+            "relative_position_difference_um": 0.057877564737983576,
+            "shell": [
+              2788,
+              3015,
+              3293,
+              3326,
+              3480,
+              3598,
+              4140,
+              4389,
+              4447,
+              4497,
+              5211,
+              5553
+            ]
+          }
+        ],
+        "counts": {
+          "all13_center_change_adjacent": 0,
+          "all13_different_centers_any_lag": 0,
+          "all13_distinct_sets": 267,
+          "all13_persist_adjacent": 11023,
+          "all13_seen_at_multiple_frames": 216,
+          "frames_with_ico": 334,
+          "ico_frame_instances": 13008,
+          "particles_processed": 1590963,
+          "shell12_center_change_adjacent": 0,
+          "shell12_different_centers_any_lag": 2,
+          "shell12_distinct_sets": 265,
+          "shell12_persist_adjacent": 11023,
+          "shell12_seen_at_multiple_frames": 214
+        },
+        "file": "t19607i.txt.gz",
+        "frames": 334,
+        "phi_time_s": [
+          0.596,
+          120
+        ],
+        "radial_cv_median": 0.07482599063766349,
+        "sha256": "16d442ddff8df8b3f8a25c6aa97f7dba2f4c778bbd888f7513426ac824c91fa4",
+        "shell_edge_cv_median": 0.11318957753892489
+      }
+    },
+    "t19615i.txt.gz": {
+      "all_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19615i.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.46825703553215603,
+          "original_ids_only": 0.4847593634778719,
+          "same_labelled_hull": 0.46825703553215603
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 203,
+            "segments": 496,
+            "segments_start_at_hub": 496,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 19914,
+            "tracked_intervals": 19418
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 203,
+            "segments": 203,
+            "segments_start_at_hub": 203,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 25508,
+            "tracked_intervals": 25305
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 53,
+            "seeded_cages": 203,
+            "segments": 150,
+            "segments_start_at_hub": 150,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 18431,
+            "tracked_intervals": 18281
+          }
+        }
+      },
+      "certified_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19615i.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.27927177369155826,
+          "original_ids_only": 0.30963066303093306,
+          "same_labelled_hull": 0.27927177369155826
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 56,
+            "segments": 201,
+            "segments_start_at_hub": 201,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 10167,
+            "tracked_intervals": 9966
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 56,
+            "segments": 56,
+            "segments_start_at_hub": 56,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 11131,
+            "tracked_intervals": 11075
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 4,
+            "seeded_cages": 56,
+            "segments": 52,
+            "segments_start_at_hub": 52,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 9373,
+            "tracked_intervals": 9321
+          }
+        }
+      },
+      "first_frame_certificate": {
+        "file": "t19615i.txt.gz",
+        "first_cages": 203,
+        "first_cages_with_empty_circumballs_strictly_inside_sample_hull": 56,
+        "max_margin_um": 3.3496231472132356,
+        "median_margin_um": -0.880625343264299,
+        "min_margin_um": -97.67703048848884
+      },
+      "framewise_certificate": {
+        "counts": {
+          "certified_cage_frames": 5202,
+          "certified_center_changed_adjacent": 0,
+          "certified_different_center_same_12_anytime": 0,
+          "certified_different_center_same_13_anytime": 0,
+          "certified_distinct_12": 74,
+          "certified_distinct_13": 74,
+          "certified_shell_pairs_adjacent": 4216
+        },
+        "file": "t19615i.txt.gz",
+        "radial_cv_median": 0.0707617237005367,
+        "shell_edge_cv_median": 0.1115195520484387
+      },
+      "geometry": {
+        "central_particles": 170,
+        "changed_occupants": [],
+        "counts": {
+          "all13_center_change_adjacent": 0,
+          "all13_different_centers_any_lag": 0,
+          "all13_distinct_sets": 203,
+          "all13_persist_adjacent": 7807,
+          "all13_seen_at_multiple_frames": 175,
+          "frames_with_ico": 276,
+          "ico_frame_instances": 9468,
+          "particles_processed": 1369693,
+          "shell12_center_change_adjacent": 0,
+          "shell12_different_centers_any_lag": 0,
+          "shell12_distinct_sets": 203,
+          "shell12_persist_adjacent": 7807,
+          "shell12_seen_at_multiple_frames": 175
+        },
+        "file": "t19615i.txt.gz",
+        "frames": 276,
+        "phi_time_s": [
+          0.611,
+          120
+        ],
+        "radial_cv_median": 0.072927657145583,
+        "sha256": "69ab15c3f2ee253097f399ac5d3254c745ddb119e9d4419bb59b44555f94dd8e",
+        "shell_edge_cv_median": 0.11477426740307703
+      }
+    },
+    "t19813q.txt.gz": {
+      "all_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19813q.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.4550963573968002,
+          "original_ids_only": 0.7611708810153374,
+          "same_labelled_hull": 0.41690528784822134
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 490,
+            "segments": 1841,
+            "segments_start_at_hub": 1841,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 30240,
+            "tracked_intervals": 28399
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 490,
+            "segments": 490,
+            "segments_start_at_hub": 490,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 40347,
+            "tracked_intervals": 39857
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 155,
+            "seeded_cages": 490,
+            "segments": 335,
+            "segments_start_at_hub": 335,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 20298,
+            "tracked_intervals": 19963
+          }
+        }
+      },
+      "certified_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19813q.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.41690528784822134,
+          "original_ids_only": 0.7611708810153374,
+          "same_labelled_hull": 0.41690528784822134
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 140,
+            "segments": 843,
+            "segments_start_at_hub": 843,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 16605,
+            "tracked_intervals": 15762
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 140,
+            "segments": 140,
+            "segments_start_at_hub": 140,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 20134,
+            "tracked_intervals": 19994
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 9,
+            "seeded_cages": 140,
+            "segments": 131,
+            "segments_start_at_hub": 131,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 10981,
+            "tracked_intervals": 10850
+          }
+        }
+      },
+      "first_frame_certificate": {
+        "file": "t19813q.txt.gz",
+        "first_cages": 490,
+        "first_cages_with_empty_circumballs_strictly_inside_sample_hull": 140,
+        "max_margin_um": 1.5093815673171087,
+        "median_margin_um": -0.9436625290477015,
+        "min_margin_um": -162.23723454850784
+      },
+      "framewise_certificate": {
+        "counts": {
+          "certified_cage_frames": 6237,
+          "certified_center_changed_adjacent": 0,
+          "certified_different_center_same_12_anytime": 1,
+          "certified_different_center_same_13_anytime": 0,
+          "certified_distinct_12": 154,
+          "certified_distinct_13": 155,
+          "certified_shell_pairs_adjacent": 4559
+        },
+        "file": "t19813q.txt.gz",
+        "radial_cv_median": 0.053160947151859206,
+        "shell_edge_cv_median": 0.09953748636697103
+      },
+      "geometry": {
+        "central_particles": 331,
+        "changed_occupants": [
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 4,
+            "new_center": 4254,
+            "new_frame": 23,
+            "new_present_at_old": false,
+            "new_track_range": [
+              22,
+              430
+            ],
+            "old_center": 210,
+            "old_frame": 19,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              21
+            ],
+            "relative_position_difference_um": 0.19777031430986378,
+            "shell": [
+              609,
+              1885,
+              1898,
+              1969,
+              2051,
+              2130,
+              2198,
+              2609,
+              2643,
+              2770,
+              3340,
+              3351
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 141,
+            "new_center": 4497,
+            "new_frame": 226,
+            "new_present_at_old": false,
+            "new_track_range": [
+              171,
+              430
+            ],
+            "old_center": 859,
+            "old_frame": 85,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              170
+            ],
+            "relative_position_difference_um": 0.25106672419896314,
+            "shell": [
+              1962,
+              1992,
+              2134,
+              2260,
+              2314,
+              2335,
+              2451,
+              2998,
+              3200,
+              3822,
+              4040,
+              4352
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 12,
+            "new_center": 4451,
+            "new_frame": 133,
+            "new_present_at_old": false,
+            "new_track_range": [
+              130,
+              430
+            ],
+            "old_center": 692,
+            "old_frame": 121,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              129
+            ],
+            "relative_position_difference_um": 0.204604191061673,
+            "shell": [
+              2429,
+              2609,
+              2643,
+              2923,
+              2950,
+              3010,
+              3106,
+              3340,
+              3434,
+              3855,
+              3906,
+              3991
+            ]
+          }
+        ],
+        "counts": {
+          "all13_center_change_adjacent": 0,
+          "all13_different_centers_any_lag": 0,
+          "all13_distinct_sets": 490,
+          "all13_persist_adjacent": 7473,
+          "all13_seen_at_multiple_frames": 353,
+          "frames_with_ico": 431,
+          "ico_frame_instances": 11084,
+          "particles_processed": 1258936,
+          "shell12_center_change_adjacent": 0,
+          "shell12_different_centers_any_lag": 3,
+          "shell12_distinct_sets": 487,
+          "shell12_persist_adjacent": 7473,
+          "shell12_seen_at_multiple_frames": 350
+        },
+        "file": "t19813q.txt.gz",
+        "frames": 431,
+        "phi_time_s": [
+          0.517,
+          18
+        ],
+        "radial_cv_median": 0.05761979978161888,
+        "sha256": "8e04943954375e696ff876dc3e35ad2494cd02cab2d8e66864cc0254cac659f0",
+        "shell_edge_cv_median": 0.10769661301910988
+      }
+    },
+    "t19823q.txt.gz": {
+      "all_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19823q.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.5856509294613201,
+          "original_ids_only": 0.5856509294613201,
+          "same_labelled_hull": 0.5856509294613201
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 466,
+            "segments": 1470,
+            "segments_start_at_hub": 1470,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 18201,
+            "tracked_intervals": 16731
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 466,
+            "segments": 466,
+            "segments_start_at_hub": 466,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 23973,
+            "tracked_intervals": 23507
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 114,
+            "seeded_cages": 466,
+            "segments": 352,
+            "segments_start_at_hub": 352,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 11583,
+            "tracked_intervals": 11231
+          }
+        }
+      },
+      "certified_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t19823q.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.5856509294613201,
+          "original_ids_only": 0.5856509294613201,
+          "same_labelled_hull": 0.5856509294613201
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 225,
+            "segments": 993,
+            "segments_start_at_hub": 993,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 13451,
+            "tracked_intervals": 12458
+          },
+          "original_ids_only": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 225,
+            "segments": 225,
+            "segments_start_at_hub": 225,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 16583,
+            "tracked_intervals": 16358
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 23,
+            "seeded_cages": 225,
+            "segments": 202,
+            "segments_start_at_hub": 202,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 8295,
+            "tracked_intervals": 8093
+          }
+        }
+      },
+      "first_frame_certificate": {
+        "file": "t19823q.txt.gz",
+        "first_cages": 466,
+        "first_cages_with_empty_circumballs_strictly_inside_sample_hull": 225,
+        "max_margin_um": 3.2383783434232045,
+        "median_margin_um": -0.12844050876753133,
+        "min_margin_um": -178.99195952320275
+      },
+      "framewise_certificate": {
+        "counts": {
+          "certified_cage_frames": 3872,
+          "certified_center_changed_adjacent": 0,
+          "certified_different_center_same_12_anytime": 0,
+          "certified_different_center_same_13_anytime": 0,
+          "certified_distinct_12": 238,
+          "certified_distinct_13": 238,
+          "certified_shell_pairs_adjacent": 2260
+        },
+        "file": "t19823q.txt.gz",
+        "radial_cv_median": 0.05884284005640304,
+        "shell_edge_cv_median": 0.1052010336085253
+      },
+      "geometry": {
+        "central_particles": 364,
+        "changed_occupants": [
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 12,
+            "new_center": 4902,
+            "new_frame": 99,
+            "new_present_at_old": false,
+            "new_track_range": [
+              92,
+              168
+            ],
+            "old_center": 558,
+            "old_frame": 87,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              98
+            ],
+            "relative_position_difference_um": 0.13267540800347352,
+            "shell": [
+              1327,
+              1421,
+              1545,
+              1585,
+              1622,
+              2373,
+              2744,
+              3352,
+              3678,
+              3915,
+              4080,
+              4172
+            ]
+          }
+        ],
+        "counts": {
+          "all13_center_change_adjacent": 0,
+          "all13_different_centers_any_lag": 0,
+          "all13_distinct_sets": 466,
+          "all13_persist_adjacent": 3617,
+          "all13_seen_at_multiple_frames": 323,
+          "frames_with_ico": 169,
+          "ico_frame_instances": 6319,
+          "particles_processed": 698352,
+          "shell12_center_change_adjacent": 0,
+          "shell12_different_centers_any_lag": 1,
+          "shell12_distinct_sets": 465,
+          "shell12_persist_adjacent": 3617,
+          "shell12_seen_at_multiple_frames": 322
+        },
+        "file": "t19823q.txt.gz",
+        "frames": 169,
+        "phi_time_s": [
+          0.528,
+          60
+        ],
+        "radial_cv_median": 0.0628029997141971,
+        "sha256": "cad67831e8194c5d3fef232580a97ced34187f24472b31d6a2deeb8179b9330e",
+        "shell_edge_cv_median": 0.1091349448390566
+      }
+    },
+    "t20156q.txt.gz": {
+      "all_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t20156q.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.7461695493784971,
+          "original_ids_only": 1.288154795754163,
+          "same_labelled_hull": 0.7028449123967512
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 1020,
+            "segments": 5635,
+            "segments_start_at_hub": 5635,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 29269,
+            "tracked_intervals": 23634
+          },
+          "original_ids_only": {
+            "complete_region_excursions": 49,
+            "outward_region_crossings": 55,
+            "port_frames": 175,
+            "same_port_on_return": 40,
+            "seeded_cages": 1020,
+            "segments": 1020,
+            "segments_start_at_hub": 1020,
+            "successive_complete_pairs": 36,
+            "tracked_frames": 72828,
+            "tracked_intervals": 71808
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 259,
+            "seeded_cages": 1020,
+            "segments": 761,
+            "segments_start_at_hub": 761,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 10204,
+            "tracked_intervals": 9443
+          }
+        }
+      },
+      "certified_seeds": {
+        "example_intact_region_excursions": [],
+        "file": "t20156q.txt.gz",
+        "max_hub_distance_over_nearest_port_distance": {
+          "all_intact_segments": 0.7461695493784971,
+          "original_ids_only": 1.2280150338081872,
+          "same_labelled_hull": 0.6044645518564081
+        },
+        "stats": {
+          "all_intact_segments": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seeded_cages": 291,
+            "segments": 2390,
+            "segments_start_at_hub": 2390,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 13337,
+            "tracked_intervals": 10947
+          },
+          "original_ids_only": {
+            "complete_region_excursions": 24,
+            "outward_region_crossings": 26,
+            "port_frames": 84,
+            "same_port_on_return": 20,
+            "seeded_cages": 291,
+            "segments": 291,
+            "segments_start_at_hub": 291,
+            "successive_complete_pairs": 18,
+            "tracked_frames": 30042,
+            "tracked_intervals": 29751
+          },
+          "same_labelled_hull": {
+            "outward_region_crossings": 0,
+            "port_frames": 0,
+            "seed_nonconvex_link": 24,
+            "seeded_cages": 291,
+            "segments": 267,
+            "segments_start_at_hub": 267,
+            "successive_complete_pairs": 0,
+            "tracked_frames": 4186,
+            "tracked_intervals": 3919
+          }
+        }
+      },
+      "first_frame_certificate": {
+        "file": "t20156q.txt.gz",
+        "first_cages": 1020,
+        "first_cages_with_empty_circumballs_strictly_inside_sample_hull": 291,
+        "max_margin_um": 1.1395836037053577,
+        "median_margin_um": -0.6946538494978929,
+        "min_margin_um": -198.3287782214369
+      },
+      "framewise_certificate": {
+        "counts": {
+          "certified_cage_frames": 2064,
+          "certified_center_changed_adjacent": 0,
+          "certified_different_center_same_12_anytime": 3,
+          "certified_different_center_same_13_anytime": 0,
+          "certified_distinct_12": 327,
+          "certified_distinct_13": 331,
+          "certified_shell_pairs_adjacent": 863
+        },
+        "file": "t20156q.txt.gz",
+        "radial_cv_median": 0.06364971795147814,
+        "shell_edge_cv_median": 0.10422704996024268
+      },
+      "geometry": {
+        "central_particles": 697,
+        "changed_occupants": [
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 12,
+            "new_center": 3793,
+            "new_frame": 43,
+            "new_present_at_old": false,
+            "new_track_range": [
+              32,
+              270
+            ],
+            "old_center": 329,
+            "old_frame": 31,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              31
+            ],
+            "relative_position_difference_um": 0.1799390907748685,
+            "shell": [
+              467,
+              655,
+              1989,
+              2094,
+              2186,
+              2967,
+              3171,
+              3349,
+              3356,
+              3564,
+              3574,
+              3785
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 12,
+            "new_center": 3817,
+            "new_frame": 54,
+            "new_present_at_old": false,
+            "new_track_range": [
+              46,
+              270
+            ],
+            "old_center": 373,
+            "old_frame": 42,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              45
+            ],
+            "relative_position_difference_um": 0.3008766935510601,
+            "shell": [
+              1499,
+              1564,
+              2041,
+              2112,
+              2287,
+              3075,
+              3097,
+              3284,
+              3402,
+              3506,
+              3600,
+              3694
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 16,
+            "new_center": 1239,
+            "new_frame": 144,
+            "new_present_at_old": false,
+            "new_track_range": [
+              134,
+              168
+            ],
+            "old_center": 957,
+            "old_frame": 128,
+            "old_present_at_new": false,
+            "old_track_range": [
+              0,
+              129
+            ],
+            "relative_position_difference_um": 0.21649084212091704,
+            "shell": [
+              1853,
+              1897,
+              2016,
+              2076,
+              2385,
+              2446,
+              2494,
+              2694,
+              2935,
+              3269,
+              3315,
+              3562
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 14,
+            "new_center": 4066,
+            "new_frame": 180,
+            "new_present_at_old": false,
+            "new_track_range": [
+              173,
+              270
+            ],
+            "old_center": 1239,
+            "old_frame": 166,
+            "old_present_at_new": false,
+            "old_track_range": [
+              134,
+              168
+            ],
+            "relative_position_difference_um": 0.1205824406785593,
+            "shell": [
+              1853,
+              1897,
+              2016,
+              2076,
+              2385,
+              2446,
+              2494,
+              2694,
+              2935,
+              3269,
+              3315,
+              3562
+            ]
+          },
+          {
+            "coobserved_frames": 0,
+            "gap_frames": 9,
+            "new_center": 4244,
+            "new_frame": 257,
+            "new_present_at_old": false,
+            "new_track_range": [
+              253,
+              270
+            ],
+            "old_center": 1703,
+            "old_frame": 248,
+            "old_present_at_new": false,
+            "old_track_range": [
+              228,
+              248
+            ],
+            "relative_position_difference_um": 0.08296091784020629,
+            "shell": [
+              1952,
+              2055,
+              2156,
+              2395,
+              2592,
+              2754,
+              2811,
+              2882,
+              3119,
+              3285,
+              3471,
+              3706
+            ]
+          }
+        ],
+        "counts": {
+          "all13_center_change_adjacent": 0,
+          "all13_different_centers_any_lag": 0,
+          "all13_distinct_sets": 1020,
+          "all13_persist_adjacent": 2339,
+          "all13_seen_at_multiple_frames": 559,
+          "frames_with_ico": 271,
+          "ico_frame_instances": 5273,
+          "particles_processed": 674212,
+          "shell12_center_change_adjacent": 0,
+          "shell12_different_centers_any_lag": 4,
+          "shell12_distinct_sets": 1015,
+          "shell12_persist_adjacent": 2339,
+          "shell12_seen_at_multiple_frames": 556
+        },
+        "file": "t20156q.txt.gz",
+        "frames": 271,
+        "phi_time_s": [
+          0.459,
+          10
+        ],
+        "radial_cv_median": 0.06771992890340495,
+        "sha256": "ba21ed31391cc3dfe289ec9bc40e4e9660de6c8de0b8f1e078e30efdbe0de759",
+        "shell_edge_cv_median": 0.11054016330070504
+      }
+    }
+  },
+  "totals": {
+    "all_seeds": {
+      "all_intact_segments": {
+        "complete_region_excursions": 0,
+        "max_hub_distance_over_nearest_port_distance": 0.8532095548101171,
+        "outward_region_crossings": 0,
+        "port_frames": 0,
+        "same_port_on_return": 0,
+        "seed_nonconvex_link": 0,
+        "seeded_cages": 2986,
+        "segments": 12550,
+        "segments_start_at_hub": 12550,
+        "successive_complete_pairs": 0,
+        "tracked_frames": 180441,
+        "tracked_intervals": 167891
+      },
+      "original_ids_only": {
+        "complete_region_excursions": 50,
+        "max_hub_distance_over_nearest_port_distance": 1.288154795754163,
+        "outward_region_crossings": 56,
+        "port_frames": 176,
+        "same_port_on_return": 41,
+        "seed_nonconvex_link": 0,
+        "seeded_cages": 2986,
+        "segments": 2986,
+        "segments_start_at_hub": 2986,
+        "successive_complete_pairs": 36,
+        "tracked_frames": 273073,
+        "tracked_intervals": 270087
+      },
+      "same_labelled_hull": {
+        "complete_region_excursions": 0,
+        "max_hub_distance_over_nearest_port_distance": 0.8532095548101171,
+        "outward_region_crossings": 0,
+        "port_frames": 0,
+        "same_port_on_return": 0,
+        "seed_nonconvex_link": 821,
+        "seeded_cages": 2986,
+        "segments": 2165,
+        "segments_start_at_hub": 2165,
+        "successive_complete_pairs": 0,
+        "tracked_frames": 126350,
+        "tracked_intervals": 124185
+      }
+    },
+    "certified_seeds": {
+      "all_intact_segments": {
+        "complete_region_excursions": 0,
+        "max_hub_distance_over_nearest_port_distance": 0.7461695493784971,
+        "outward_region_crossings": 0,
+        "port_frames": 0,
+        "same_port_on_return": 0,
+        "seed_nonconvex_link": 0,
+        "seeded_cages": 1027,
+        "segments": 5954,
+        "segments_start_at_hub": 5954,
+        "successive_complete_pairs": 0,
+        "tracked_frames": 101941,
+        "tracked_intervals": 95987
+      },
+      "original_ids_only": {
+        "complete_region_excursions": 24,
+        "max_hub_distance_over_nearest_port_distance": 1.2280150338081872,
+        "outward_region_crossings": 26,
+        "port_frames": 84,
+        "same_port_on_return": 20,
+        "seed_nonconvex_link": 0,
+        "seeded_cages": 1027,
+        "segments": 1027,
+        "segments_start_at_hub": 1027,
+        "successive_complete_pairs": 18,
+        "tracked_frames": 134268,
+        "tracked_intervals": 133241
+      },
+      "same_labelled_hull": {
+        "complete_region_excursions": 0,
+        "max_hub_distance_over_nearest_port_distance": 0.6353320806498985,
+        "outward_region_crossings": 0,
+        "port_frames": 0,
+        "same_port_on_return": 0,
+        "seed_nonconvex_link": 100,
+        "seeded_cages": 1027,
+        "segments": 927,
+        "segments_start_at_hub": 927,
+        "successive_complete_pairs": 0,
+        "tracked_frames": 72249,
+        "tracked_intervals": 71322
+      }
+    },
+    "first_frame_certified_seeds": 1027,
+    "frames": 2172,
+    "framewise_counts": {
+      "certified_cage_frames": 37204,
+      "certified_center_changed_adjacent": 0,
+      "certified_different_center_same_12_anytime": 5,
+      "certified_different_center_same_13_anytime": 0,
+      "certified_distinct_12": 1126,
+      "certified_distinct_13": 1132,
+      "certified_shell_pairs_adjacent": 27960
+    },
+    "gap_sighting_changes": 16,
+    "gap_sighting_changes_coobserved": 0,
+    "geometry_counts": {
+      "all13_center_change_adjacent": 0,
+      "all13_different_centers_any_lag": 0,
+      "all13_distinct_sets": 2986,
+      "all13_persist_adjacent": 47619,
+      "all13_seen_at_multiple_frames": 2045,
+      "frames_with_ico": 2172,
+      "ico_frame_instances": 65136,
+      "particles_processed": 8145879,
+      "shell12_center_change_adjacent": 0,
+      "shell12_different_centers_any_lag": 13,
+      "shell12_distinct_sets": 2970,
+      "shell12_persist_adjacent": 47619,
+      "shell12_seen_at_multiple_frames": 2033
+    },
+    "sequences": 7
+  }
+}

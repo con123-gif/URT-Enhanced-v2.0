@@ -423,6 +423,7 @@ is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 - Next: Resolve CI test; then native Q96/v61 and actual 3D fluid/metric interfaces without fabricated parameters.
 
 ## Queue
+- [x] [compute] (E) Test the two departure laws in labelled physical icosahedral cages. [Seven-recording result](../2026-12-08_icosahedral_cage_data/README.md) rejects the recorded stroke mapping and supplies no full departure pairs.
 - [x] [compute] (E) Test the two fixed laws on measured physical exits. The [double-dot comparison](../2026-12-08_empirical_spoke_tests/README.md) excludes their literal transfer to its observed left/right exits.
 - [x] [compute] (E) User-directed angular susceptibility on the centred icosahedron. The December 8 angular response entry supplies three calibrated source laws and the finite identification criterion.
 - [ ] [derive] (E) Identify the physical angular perturbation independently. The [return-current study](../2026-12-08_spoke_return_current/README.md) derives two distinct calibrated curvatures and tests one static material assignment. Resolve the physical routing rule and clock from measured returns, signs and dwell times.
@@ -1253,6 +1254,14 @@ commit as your result.
 - Q159 first inner job failed an absolute floating-point Hermiticity check at NS5 despite rel defect3e−13; corrected relative test Q159b passed and saved full JSON. No physical photon α claimed; proceed Q160 from primitive all-five/H64/24 positive transfer, not historical ARF fitting.
 
 ## Log
+
+### 2026-12-08 20:22 UTC — GPT — Gate E — Measured motion in labelled icosahedral cages
+
+- User-directed follow-up to the double-dot comparison. The seven Weeks laboratory recordings contained 2,986 distinct 13-particle groups having the correct adjacency. No central tracer entered a port region in 180,441 intact tracer/cage frames. Strict cage excursions and the physical signed curvature therefore remain unidentified.
+- Recorded outward strokes repeated direction in 8,394/33,787 successive pairs and 222/976 first tracer pairs. The current rule gives an exact all-history ceiling of 129/868. Both route laws assign at most 1/4 to a single target. A boundary-certified cage yielded 97/138 strokes towards one site, near the optical axis. Motion and observation anisotropy are unresolved. The archived exact tests account for searching track IDs and for serial dependence.
+- A four-bin histogram of true departures separates the specified mechanisms at every fixed nonzero field in population. With X=P(repeat), Y=P(antipode), the zero-field d²Y/dX² values are 54/7 and zero. Measured strokes are not physical port exits. Status: conditional theorem and empirical exclusions of these interpretations, physical identification pending.
+- [Analysis, original-data replay and individual-tracer counts](../2026-12-08_icosahedral_cage_data/README.md). Coordinate replay executed locally. Registered research.icosahedral_cage_data and research.icosahedral_departure_ceiling. Next physical observation needed is an independently identified port-to-hub-to-port history on a mobile carrier in a preserved twelve-port shell.
+
 
 ### 2026-12-08 19:31 UTC — GPT — Gate E — Direct test on measured successive exits
 

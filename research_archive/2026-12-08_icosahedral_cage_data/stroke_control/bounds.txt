@@ -1,0 +1,25 @@
+Current conditional repeat check: ('t19615i.txt.gz', 7146, 53, 78) upper p-bound 9.6922792e-16
+{
+  "all": {
+    "source": "t19603q.txt.gz",
+    "centre": 2297,
+    "seed": 72,
+    "site": 1922,
+    "hits": 97,
+    "strokes": 138,
+    "certified": true,
+    "seed_dominant_axis": "z",
+    "simultaneous_upper_p_bound": 2.987671395102074e-18
+  },
+  "lateral": {
+    "source": "t19508i.zip",
+    "centre": 6570,
+    "seed": 172,
+    "site": 7170,
+    "hits": 35,
+    "strokes": 60,
+    "certified": false,
+    "seed_dominant_axis": "x",
+    "simultaneous_upper_p_bound": 1.0
+  }
+}

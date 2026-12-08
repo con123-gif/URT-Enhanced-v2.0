@@ -1,0 +1,280 @@
+{
+  "ICO-t": {
+    "cages_per_frame": [
+      9,
+      15,
+      6,
+      4,
+      6,
+      8,
+      13,
+      13,
+      11,
+      11
+    ],
+    "raw": [
+      {
+        "matched_points": 4876,
+        "old_points": 5734,
+        "same_row_matches": 4,
+        "all12_mutually_matched": 5,
+        "both_frames_ico_same12": 2,
+        "same_center": 2
+      },
+      {
+        "matched_points": 5100,
+        "old_points": 5739,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 8,
+        "both_frames_ico_same12": 1,
+        "same_center": 1
+      },
+      {
+        "matched_points": 5709,
+        "old_points": 5740,
+        "same_row_matches": 13,
+        "all12_mutually_matched": 6,
+        "both_frames_ico_same12": 1,
+        "same_center": 1
+      },
+      {
+        "matched_points": 5705,
+        "old_points": 5742,
+        "same_row_matches": 12,
+        "all12_mutually_matched": 4,
+        "both_frames_ico_same12": 2,
+        "same_center": 2
+      },
+      {
+        "matched_points": 4790,
+        "old_points": 5752,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 2
+      },
+      {
+        "matched_points": 5083,
+        "old_points": 5752,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 2
+      },
+      {
+        "matched_points": 5000,
+        "old_points": 5756,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 4
+      },
+      {
+        "matched_points": 5234,
+        "old_points": 5769,
+        "same_row_matches": 4,
+        "all12_mutually_matched": 8
+      },
+      {
+        "matched_points": 5198,
+        "old_points": 5756,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 3
+      }
+    ],
+    "centered": [
+      {
+        "matched_points": 5446,
+        "old_points": 5734,
+        "same_row_matches": 8,
+        "all12_mutually_matched": 7,
+        "both_frames_ico_same12": 3,
+        "same_center": 3
+      },
+      {
+        "matched_points": 5362,
+        "old_points": 5739,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 8,
+        "both_frames_ico_same12": 1,
+        "same_center": 1
+      },
+      {
+        "matched_points": 5708,
+        "old_points": 5740,
+        "same_row_matches": 13,
+        "all12_mutually_matched": 6,
+        "both_frames_ico_same12": 1,
+        "same_center": 1
+      },
+      {
+        "matched_points": 5721,
+        "old_points": 5742,
+        "same_row_matches": 12,
+        "all12_mutually_matched": 4,
+        "both_frames_ico_same12": 2,
+        "same_center": 2
+      },
+      {
+        "matched_points": 5234,
+        "old_points": 5752,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 2
+      },
+      {
+        "matched_points": 5020,
+        "old_points": 5752,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 1
+      },
+      {
+        "matched_points": 5035,
+        "old_points": 5756,
+        "same_row_matches": 7,
+        "all12_mutually_matched": 2
+      },
+      {
+        "matched_points": 5181,
+        "old_points": 5769,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 6
+      },
+      {
+        "matched_points": 5205,
+        "old_points": 5756,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 2
+      }
+    ]
+  },
+  "FCC-t": {
+    "cages_per_frame": [
+      19,
+      15,
+      16,
+      56,
+      59,
+      38,
+      44,
+      37,
+      26,
+      18
+    ],
+    "raw": [
+      {
+        "matched_points": 3228,
+        "old_points": 5911,
+        "same_row_matches": 1,
+        "all12_mutually_matched": 2
+      },
+      {
+        "matched_points": 4823,
+        "old_points": 5942,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 1
+      },
+      {
+        "matched_points": 5023,
+        "old_points": 5950,
+        "same_row_matches": 9,
+        "all12_mutually_matched": 3
+      },
+      {
+        "matched_points": 4972,
+        "old_points": 6074,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 11
+      },
+      {
+        "matched_points": 5104,
+        "old_points": 6136,
+        "same_row_matches": 3,
+        "all12_mutually_matched": 11
+      },
+      {
+        "matched_points": 5138,
+        "old_points": 6193,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 5
+      },
+      {
+        "matched_points": 5224,
+        "old_points": 6214,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 7
+      },
+      {
+        "matched_points": 5198,
+        "old_points": 6205,
+        "same_row_matches": 3,
+        "all12_mutually_matched": 4
+      },
+      {
+        "matched_points": 5345,
+        "old_points": 6238,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 5
+      }
+    ],
+    "centered": [
+      {
+        "matched_points": 5171,
+        "old_points": 5911,
+        "same_row_matches": 8,
+        "all12_mutually_matched": 4
+      },
+      {
+        "matched_points": 5199,
+        "old_points": 5942,
+        "same_row_matches": 6,
+        "all12_mutually_matched": 4
+      },
+      {
+        "matched_points": 5018,
+        "old_points": 5950,
+        "same_row_matches": 10,
+        "all12_mutually_matched": 5
+      },
+      {
+        "matched_points": 5052,
+        "old_points": 6074,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 12
+      },
+      {
+        "matched_points": 5127,
+        "old_points": 6136,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 5
+      },
+      {
+        "matched_points": 5181,
+        "old_points": 6193,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 6
+      },
+      {
+        "matched_points": 5249,
+        "old_points": 6214,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 3
+      },
+      {
+        "matched_points": 5254,
+        "old_points": 6205,
+        "same_row_matches": 2,
+        "all12_mutually_matched": 8
+      },
+      {
+        "matched_points": 5322,
+        "old_points": 6238,
+        "same_row_matches": 5,
+        "all12_mutually_matched": 2
+      }
+    ]
+  },
+  "final_figure1": {
+    "num_stars": 7,
+    "nearest_star_center_x": [
+      6.37393,
+      30.8739,
+      20.7248
+    ],
+    "radius_of_nearest_star_center": 37.727205301942256,
+    "radius_rank_of_nearest_star_center": 8779
+  }
+}
