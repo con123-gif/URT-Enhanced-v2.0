@@ -1,0 +1,181 @@
+===== REPORT.md =====
+# NOV7 coherent two-particle reservoir with native contact
+Run 20261208T195431Z. Conditional constructive candidate for manager review, not gate closure. No RH work.
+
+Provenance: actual NOV7 research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 checked locally. Execute geometry prefix only, omitting Delta and eta assignments. Read AGENTS.md, Claude STATE and leading RESEARCH_STATE (not exhaustive history/CI reconciliation). All seven named Dec8 packages materialized and their main report openings inspected. Prior private energy_exchange 185223Z checkpoint located after title search returned no results; read corresponding public certificate and private report. Sibling source_interactions 191659Z, hidden_selector 183646Z, manager 191342Z reports read. Earlier model had irreversible kinetic closure and contact-assisted elastic redistribution; this run removes molecular chaos and imposed mixing entirely in a finite charge-two sector. Sibling one-shell coherent calculation did not include all discrete pair energies or contact, while sibling source_interactions studies a different carrier and neutral charge pair.
+
+Assumptions: canonical complex oscillator kinetic normalization, 24-clock internal, one spatial cell (no continuous spatial momentum or physical volume selected), rotating-wave/number-conserving truncation, normal-ordered interaction, vacuum/positive-particle sector with charge two. Unit common cubic gain is a stripped benchmark: the original relative gain and entropy feedback contain frozen targets and are not derived here. With z=sqrt(2)x, y=sqrt(2)h, portal magnitude sqrt(2) and contact coefficient 1 follow from the displayed half-norm and quarter-source terms. Sign of cubic is removable by history phase. No measured or fitted inputs or target insertion. This is not the full original action, nor a derivation of a physical Lorentzian time or cell volume.
+
+Native tensor T(a,i,j)=sum_f Q(f,a)(C Plinear U)(f,i)(C Plinear U)(f,j), Q the two quartet frames, U eigenvectors of actual all-five vertex stiffness (D^2+Cbridge)|vertices. All eight active branches, all 24 windings. Individual charge-one masses v=sqrt(lambda+2r^2(1-cos(theta-2pi k/24))); charge-two M_s=sqrt(mu_s+2r^2(1-cos(2theta-2pi k/24))), mu=(18,16). Fix total winding k. For normalized boson Fock pair |ij>=a_i^dagger a_j^dagger|0>/sqrt(1+delta_ij), winding conserving source annihilator matrix element B_ai,j = 2T(a,i,j)/(sqrt(1+delta_ij)*sqrt(4vuN)), from the two permutations, field mode factors and Fourier normalization. Same-label diagonal factor sqrt(2), off-diagonal 2. Verify independent ordered Gram sum. Each free pair energy e=v+u has degenerate polarization block; compress to row span of B for each branch/winding pair, preserving coupling and contact and free energy. Dark vectors decouple. Compression uses numerical thresholds, not exact rank certificates. No ad hoc linewidth or imposed bath.
+
+Define D_m=diag(1/sqrt(M_s)), E=diag(pair energies), M=diag(hidden masses). Charge-two Hamiltonian
+H = [[M,D_m B],[B^* D_m,E+B^*B]].
+Conjugate process is same Hermitian matrix element. For a hidden vector h and pair vector x,
+(h,x)^*H(h,x)=h^*(M-D_m^2)h+x^*E x+||Bx+D_m h||^2.
+Hence strict stability/positive energy (M>=4 in this model) even before compression, conserved norm and energy. Exact quantum creation/decay equations i h'=M h+D_m B x; i x'=E x+B^*D_m h+B^*B x. Populations obey p_s'=2 Im(h_s^* D_m B x), pair derivative negative sum; correlations retained through amplitudes. For mixed states take linear sum or von Neumann evolution. Finite closed unitary dynamics cannot have a universal globally attractive density matrix; its Cesaro spectral pinching is an initial-dependent stationary channel. This route is complementary to the prior continuum kinetic experiment, not an evaluation of the full collision integral with a dynamically selected physical bath energy.
+
+Constructive mechanism 1: exact finite-rank contact-resummed pair spectrum. For z<min(E,M), eliminate hidden block. Pair Schur complement E-z+B^*W(z)B, W=I-D_m^2/(M-z). Positive iff I+Q_z^(1/2) W Q_z^(1/2)>0 on its range, Q_z=B(E-z)^(-1)B^*. Nonpositive threshold crossing gives candidate bound pole. Control remove contact, W=-D_m^2/(M-z). In this finite calculation no roots below bright threshold (within numerical search margin 1e-10) for all 24 windings with native contact, versus 24 roots without contact. Not a proof of no near-threshold roots within margin, not physical continuum binding, and bright threshold can omit dark noninteracting states. Dense clock-zero diagonalization confirms ground above bright threshold, 5256 dimension, residual 1.55e-14. Three preparations: uniform P3 quartet, uniform P5 quartet, normalized P3 bright pair mixture B3^*(B3 B3^*)^-1/2. Cesaro via clustered spectral projectors, not arbitrary eigenbasis diagonal; cluster tolerance 1e-9 numerical. Time-evolution norm and energy assertions at 0,1,10,100. Conditional p5 respectively .003988125154636711, .9990612355106342, .012977373846138047. These starts have different energies; no evidence of a common physical stationary population, nor a claim about equal-energy microcanonical uniqueness. All reverse amplitudes generated by Hermitian conjugacy, no Gibbs beta. Exact phase-coherent finite cell rather than continuum kinetic collisions.
+
+Constructive mechanism 2: independent static contact-resummed Euclidean propagator. Exact pair Schur at z=0 gives K=M-D_m Q_0(I+Q_0)^(-1)D_m, H^-1 hidden block G=K^-1. Since 0<=Q_0(I+Q_0)^(-1)<I, M-D_m^2<K<=M, so G-M^-1>=0. This is integrated Euclidean return (H positive), not stationary occupation. Positive induced response is defined by subtracting bare propagator, rather than dividing by a chosen coupling. All clocks: total P5 trace share .5102949201.. .5133402753; induced-only share .1553974546.. .1598232574. Cross-block Frobenius norm 6.049017e-6..1.190267e-5. Nonzero intrinsic intersector static mixing; no interpretation as a probability or physical EM normalization. Woodbury alternative checks identity, positive response and Schur lower bound numerically. No independent manager reproduction or CI.
+
+Reproduction: split out certificate.py below, obtain native blob via git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/nov7.py; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py /tmp/nov7.py. Python NumPy SciPy git. Executed locally, exact output below. Initial version incorrectly required bright restricted ground equal threshold if no bound; corrected to inequality (dark states absent from compressed block). Second run timed out after clock 12, but dense tests completed; accelerated by factoring winding-independent polarization Gram once, final full run succeeded. Final locally executed certificate Git blob bc4d39431023bef90b29fc8bbe5a01f2f7a399cd. Private checkpoint includes failure/timeout logs. No changes to original sources or RH archives. Next constructive repair: extend H to an energy-conserving multi-cell neutral pair channel using the same tensor and contact, build charge-labeled pair and antipair basis, include spatial modes from native gauge kinetic operator rather than arbitrary continuum bandwidth. Use the present Schur calculation for each total momentum to precompute the exact contact-dressed on-shell kernel B(E-z)^-1B*, with i0 prescription only after a controlled volume limit; use coherent inverse production and test fixed-energy preparations. Match physical Lorentzian generator and cell measure independently, do not tune. Manager audit requested; no gate closed.
+
+===== certificate.py =====
+"""Finite native-clock charge-two Hamiltonian, conditional RWA benchmark.
+Usage: OPENBLAS_NUM_THREADS=1 python -u certificate.py /tmp/nov7.py
+"""
+import sys,subprocess
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.optimize import brentq
+p=Path(sys.argv[1]);assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(z for z in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not z.startswith(('Delta=','eta='))),ns)
+D=ns['D'];idx=[i for g in ns['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];w,U=eigh((D@D+ns['Cbridge'])[np.ix_(idx,idx)]);X=ns['C']@ns['Plinear']@U
+blocks=[]
+for i,v in enumerate(w):
+    if not blocks or abs(v-w[blocks[-1][0]])>1e-8:blocks.append([i])
+    else:blocks[-1].append(i)
+blocks=[b for b in blocks if np.linalg.norm(X[:,b])>1e-8];l=np.array([w[b[0]] for b in blocks]);N=ns['N'];r=ns['r'];theta=ns['theta'];n=np.arange(N)
+Q=np.column_stack([eigh(ns['P'+str(s)])[1][:,-4:] for s in [3,5]])
+T=np.einsum('fa,fi,fj->aij',Q,X,X)
+a=np.sqrt(l[:,None]+2*r*r*(1-np.cos(theta-2*np.pi*n/N)))
+m=np.sqrt(np.array([18,16])[:,None]+2*r*r*(1-np.cos(2*theta-2*np.pi*n/N)))
+print('active branches',len(l),'multiplicities',[len(b) for b in blocks], 'stiffness',l)
+# Pair polarization Gram is independent of winding; factor it once per branch pair.
+GG={}
+for i,bi in enumerate(blocks):
+    for j,bj in enumerate(blocks):
+        t=T[:,bi][:,:,bj];g=np.einsum('aij,bij->ab',t,t);z,V=eigh(g);keep=z>1e-11
+        GG[i,j]=(g,V[:,keep]*np.sqrt(z[keep]))
+def build(k):
+    E=[];Bs=[];rawG=np.zeros((8,8));directG=np.zeros((8,8));raw=0
+    for i,bi in enumerate(blocks):
+        for j,bj in enumerate(blocks):
+            for x in n:
+                y=(k-x)%N
+                if (i,x)>(j,y):continue
+                v=a[i,x];u=a[j,y];same=(i,x)==(j,y)
+                t=T[:,bi][:,:,bj];g,F=GG[i,j];scale=(.5 if same else 1)/(v*u*N)
+                if same:
+                    ii,jj=np.triu_indices(len(bi));rawF=t[:,ii,jj]*np.where(ii==jj,np.sqrt(2),2)/np.sqrt(4*v*u*N)
+                else:rawF=t.reshape(8,-1)/np.sqrt(v*u*N)
+                raw+=rawF.shape[1];rawG+=rawF@rawF.T;directG+=g*scale
+                if F.shape[1]:Bs.append(F*np.sqrt(scale));E.extend([v+u]*F.shape[1])
+    B=np.column_stack(Bs);E=np.array(E);M=np.repeat(m[:,k],4);d=1/np.sqrt(M)
+    assert np.linalg.norm(rawG-directG)<1e-11 and np.linalg.norm(B@B.T-rawG)<1e-9
+    return E,B,M,d,raw
+
+def inertia(z,E,B,M,d,contact):
+    assert z<min(E.min(),M.min())
+    S=(B/(E-z))@B.T;v,V=eigh(S);root=(V*np.sqrt(np.maximum(v,0)))@V.T
+    W=contact-d*d/(M-z)
+    return eigh(np.eye(8)+(root*W)@root,eigvals_only=True)
+
+def bound(E,B,M,d,c):
+    hi=min(E.min(),M.min())-1e-10
+    f=lambda z:inertia(z,E,B,M,d,c)[0]
+    assert f(-10)>0
+    return brentq(f,-10,hi,xtol=1e-12) if f(hi)<0 else None
+
+def static(k,E,B,M,d):
+    S=(B/E)@B.T;I=np.eye(8);R=np.linalg.solve(I+S,S);K=np.diag(M)-(d[:,None]*R)*d[None,:]
+    G=np.linalg.inv(K);bare=np.diag(1/M);diff=G-bare
+    assert eigh(diff,eigvals_only=True).min()>-1e-12
+    assert eigh(K-np.diag(M-1/M),eigvals_only=True).min()>-1e-12
+    # Direct Woodbury computation of the pair-block inverse.
+    A=B/E;R2=S-S@np.linalg.solve(I+S,S);assert np.linalg.norm(R-R2)<1e-12
+    p=np.trace(G[4:,4:])/np.trace(G);q=np.trace(diff[4:,4:])/np.trace(diff)
+    print('static',k,'total P5 fraction',p,'induced P5 fraction',q,'cross norm',np.linalg.norm(G[:4,4:]),'Schur min',eigh(K,eigvals_only=True)[0])
+
+def diagnose(k,E,B,M,d):
+    H=np.block([[np.diag(M),d[:,None]*B],[(d[:,None]*B).T,np.diag(E)+B.T@B]])
+    z,V=eigh(H);assert z.min()>0
+    b=bound(E,B,M,d,1)
+    assert (z[0]>=min(E.min(),M.min())-2e-8 if b is None else abs(z[0]-b)<2e-8)
+    # Exact time mean with degenerate spectral projectors, including coherence within clusters.
+    cuts=np.r_[0,np.where(np.diff(z)>1e-9)[0]+1,len(z)]
+    states=[]
+    states.append(np.eye(len(z))[:,:4]/2)
+    states.append(np.eye(len(z))[:,4:8]/2)
+    # Uniform mixed P3 bright pair polarization, no arbitrary phases.
+    Y=B[:4].T;g,U=eigh(Y.T@Y);assert g.min()>1e-10;Y=Y@((U/np.sqrt(g))@U.T)
+    states.append(np.vstack((np.zeros((8,4)),Y))/2)
+    for j,F in enumerate(states):
+        assert abs(np.linalg.norm(F)**2-1)<1e-11
+        A=V.T@F;energy=float(np.sum(z[:,None]*abs(A)**2));p=np.zeros(3)
+        for lo,hi in zip(cuts[:-1],cuts[1:]):
+            C=V[:8,lo:hi]@A[lo:hi];p[:2]+=[np.linalg.norm(C[:4])**2,np.linalg.norm(C[4:])**2];p[2]+=np.linalg.norm(A[lo:hi])**2
+        assert abs(p[2]-1)<1e-10
+        for t in [0.,1.,10.,100.]:
+            Yt=V@(np.exp(-1j*z*t)[:,None]*A)
+            assert abs(np.linalg.norm(Yt)**2-1)<1e-10
+            assert abs(np.vdot(Yt,H@Yt).real-energy)<1e-9
+        print('initial',k,j,'energy',energy,'Cesaro P3/P5',p[:2],'conditional p5',p[1]/sum(p[:2]))
+    print('spectrum',k,'dimension',len(z),'ground',z[0],'hidden weight',np.linalg.norm(V[:8,0])**2,'max residual',np.linalg.norm(H@V[:,0]-z[0]*V[:,0]))
+
+if __name__=='__main__':
+    out=[]
+    for k in n:
+        E,B,M,d,raw=build(k);v=bound(E,B,M,d,1);v0=bound(E,B,M,d,0)
+        out.append((k,float(E.min()),v,v0));print('clock',k,'raw/reduced',raw,len(E),'bright threshold',E.min(),'contact bound',v,'no contact bound',v0,flush=True)
+        static(k,E,B,M,d)
+        if k==0 and "--skip-dense" not in sys.argv:diagnose(k,E,B,M,d)
+    print('bound counts',sum(v is not None for k,e,v,u in out),sum(u is not None for k,e,v,u in out));print('ALL PROGRAMMED ASSERTIONS PASSED')
+===== results.txt =====
+active branches 8 multiplicities [5, 3, 3, 8, 3, 3, 3, 3] stiffness [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ]
+clock 0 raw/reduced 11563 5248 bright threshold 3.2873063604123955 contact bound None no contact bound 3.2869909241498063
+static 0 total P5 fraction 0.5117517314094222 induced P5 fraction 0.1574293204242287 cross norm 8.546295701601066e-06 Schur min 4.289770704383376
+initial 0 0 energy 4.520825293595615 Cesaro P3/P5 [0.05110114 0.00020461] conditional p5 0.003988125154636711
+initial 0 1 energy 4.2939330846222825 Cesaro P3/P5 [2.04613772e-04 2.17756094e-01] conditional p5 0.9990612355106342
+initial 0 2 energy 5.096386097495581 Cesaro P3/P5 [0.00945939 0.00012437] conditional p5 0.012977373846138047
+spectrum 0 dimension 5256 ground 3.287311700084808 hidden weight 5.31777555375196e-07 max residual 1.5460763594103794e-14
+clock 1 raw/reduced 11532 5208 bright threshold 3.4424744093802797 contact bound None no contact bound 3.441867128843542
+static 1 total P5 fraction 0.5113641666451673 induced P5 fraction 0.15687358697877177 cross norm 7.829764169240675e-06 Schur min 4.370302933779302
+clock 2 raw/reduced 11563 5248 bright threshold 3.5976424583481634 contact bound None no contact bound 3.5973300065745377
+static 2 total P5 fraction 0.5110175683510871 induced P5 fraction 0.15638590906029992 cross norm 7.2214649106136646e-06 Schur min 4.445821761707676
+clock 3 raw/reduced 11532 5208 bright threshold 3.765482682636403 contact bound None no contact bound 3.764835146245276
+static 3 total P5 fraction 0.5107284029392241 induced P5 fraction 0.15598577414771486 cross norm 6.7369655209117635e-06 Schur min 4.511554263140663
+clock 4 raw/reduced 11563 5248 bright threshold 3.9329544096922935 contact bound None no contact bound 3.9316988245820257
+static 4 total P5 fraction 0.5105075994753316 induced P5 fraction 0.15568437036176172 cross norm 6.3808544546290985e-06 Schur min 4.563530237342913
+clock 5 raw/reduced 11532 5208 bright threshold 4.061910362512982 contact bound None no contact bound 4.060908391059064
+static 5 total P5 fraction 0.5103618741095335 induced P5 fraction 0.15548741856621007 cross norm 6.152310071298245e-06 Schur min 4.5987235486137905
+clock 6 raw/reduced 11563 5248 bright threshold 4.123233185447003 contact bound None no contact bound 4.1218150517041545
+static 6 total P5 fraction 0.5102949200699076 induced P5 fraction 0.15539745455562978 cross norm 6.0490170006786825e-06 Schur min 4.6151389035891786
+clock 7 raw/reduced 11532 5208 bright threshold 4.110825568410129 contact bound None no contact bound 4.109614771475784
+static 7 total P5 fraction 0.5103082430811444 induced P5 fraction 0.15541532981776268 cross norm 6.069485447331815e-06 Schur min 4.61185992921951
+clock 8 raw/reduced 11563 5248 bright threshold 4.02641980863009 contact bound None no contact bound 4.025435930488139
+static 8 total P5 fraction 0.5104015529763005 induced P5 fraction 0.15554089026777748 cross norm 6.214032190932978e-06 Schur min 4.589068956509503
+clock 9 raw/reduced 11532 5208 bright threshold 3.877497808479194 contact bound None no contact bound 3.876720348061014
+static 9 total P5 fraction 0.5105726855019892 induced P5 fraction 0.15577284192589037 cross norm 6.484589885400392e-06 Schur min 4.548043197189389
+clock 10 raw/reduced 11563 5248 bright threshold 3.7084832511189263 contact bound None no contact bound 3.7081542029317673
+static 10 total P5 fraction 0.5108170587448077 induced P5 fraction 0.15610780043097236 cross norm 6.883309390614e-06 Schur min 4.4911263829014585
+clock 11 raw/reduced 11532 5208 bright threshold 3.547433561489666 contact bound None no contact bound 3.5468285182548343
+static 11 total P5 fraction 0.511126705599353 induced P5 fraction 0.15653852122297598 cross norm 7.4097383684896086e-06 Schur min 4.421669304214659
+clock 12 raw/reduced 11563 5248 bright threshold 3.3863838718604056 contact bound None no contact bound 3.3860742268747432
+static 12 total P5 fraction 0.5114890060174595 induced P5 fraction 0.15705139458897263 cross norm 8.056340505252468e-06 Schur min 4.343926954480521
+clock 13 raw/reduced 11532 5208 bright threshold 3.248364081194353 contact bound None no contact bound 3.2477305234418172
+static 13 total P5 fraction 0.5118854009291682 induced P5 fraction 0.1576235444996514 cross norm 8.802474533289497e-06 Schur min 4.2628948857804945
+clock 14 raw/reduced 11563 5248 bright threshold 3.110344290528301 contact bound None no contact bound 3.110009972625365
+static 14 total P5 fraction 0.5122906015416355 induced P5 fraction 0.15822034263058005 cross norm 9.607922856520486e-06 Schur min 4.184064946075595
+clock 15 raw/reduced 11532 5208 bright threshold 3.0124812903721407 contact bound None no contact bound 3.011782231922575
+static 15 total P5 fraction 0.5126730326176953 induced P5 fraction 0.15879475713634114 cross norm 1.0408660189677058e-05 Schur min 4.113084657918663
+clock 16 raw/reduced 11563 5248 bright threshold 2.9146182902159805 contact bound None no contact bound 2.9142507947229483
+static 16 total P5 fraction 0.5129972688317002 induced P5 fraction 0.15929033093683292 cross norm 1.1119053524337823e-05 Schur min 4.055319934040978
+clock 17 raw/reduced 11532 5208 bright threshold 2.8724269516439938 contact bound None no contact bound 2.8716709425920772
+static 17 total P5 fraction 0.5132287776419777 induced P5 fraction 0.1596490400442743 cross norm 1.1644289452741383e-05 Schur min 4.015350216272249
+clock 18 raw/reduced 11563 5248 bright threshold 2.8302356130720074 contact bound None no contact bound 2.8298495563180786
+static 18 total P5 fraction 0.5133402752783246 induced P5 fraction 0.1598232573688029 cross norm 1.1902669321752479e-05 Schur min 3.996463400719335
+clock 19 raw/reduced 11532 5208 bright threshold 2.8515177474731077 contact bound None no contact bound 2.850751966329999
+static 19 total P5 fraction 0.5133178196281059 induced P5 fraction 0.15978809335981037 cross norm 1.1850346521245385e-05 Schur min 4.000248607517602
+clock 20 raw/reduced 11563 5248 bright threshold 2.872799881874208 contact bound None no contact bound 2.8724235286297293
+static 20 total P5 fraction 0.5131642610807938 induced P5 fraction 0.1595486656582859 cross norm 1.14963957177976e-05 Schur min 4.026385487511489
+clock 21 raw/reduced 11532 5208 bright threshold 2.9535266394975093 contact bound None no contact bound 2.9528053560778145
+static 21 total P5 fraction 0.5128985191209046 induced P5 fraction 0.15913856030732207 cross norm 1.089959846214929e-05 Schur min 4.072687435513866
+clock 22 raw/reduced 11563 5248 bright threshold 3.034253397120811 contact bound None no contact bound 3.0339077470513263
+static 22 total P5 fraction 0.5125510155813949 induced P5 fraction 0.15861030372208948 cross norm 1.0148847745416655e-05 Schur min 4.135386606798315
+clock 23 raw/reduced 11532 5208 bright threshold 3.1607798787666033 contact bound None no contact bound 3.1601262465405022
+static 23 total P5 fraction 0.5121572315439025 induced P5 fraction 0.1580225719992791 cross norm 9.33798069804151e-06 Schur min 4.209585297110186
+bound counts 0 24
+ALL PROGRAMMED ASSERTIONS PASSED
