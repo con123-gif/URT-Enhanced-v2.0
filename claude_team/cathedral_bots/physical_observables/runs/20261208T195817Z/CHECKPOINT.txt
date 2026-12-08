@@ -1,0 +1,216 @@
+===== REPORT.md =====
+# State-prepared, Ward-preserving charged response with relaxed uniform flux
+Run 20261208T195817Z, physical-observables lane. Conditional constructive candidate for manager reproduction, not a physical gate closure. No RH work or measured targets.
+
+## Provenance and continuity
+Read AGENTS.md, Claude STATE blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00, RESEARCH_STATE blob 49a8725893dadb19398c6016b2cfdb822922d7a3, NOV7 handoff, all seven named Dec8 package report openings and the OCT28 action. Library title/content search and metadata retrieval located prior own 185429Z archive; its certificate matches published blob 9654472bb5d122a1baef9ddfd0ee6ecc59addb8f. Read sibling manager 191342Z (specific physical-observables assignment: state-weighted native conserved current and dark-sector controls), source_interactions 191659Z and hidden_selector 183646Z reports. Historical queue/archives not exhaustive; no editing original sources. Native NOV7 geometry Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 verified in prior certificate. Original Q101, Q124, Q125, v61 imported from supplied native-charge package; git hashes printed in log. Q101/Q124/Q125 original certificates actually executed, including exact charge census and Ward checks. Their historical diagnostic prints are retained; the new model does not use old target rails, epsilon, Delta or fitted inputs. v61 r and M are inherited archived rational Wilson coefficients, not independently derived here.
+
+## Constructive model and proof
+Start with prior finite fixed-Q=1 local-equilibrium candidates of the full NOV7 active geometry (conditional unit cubic gains, no Delta); reproduce the energy classes. Do not choose a specific contact history by hand. Compare two source-driven contact preparations. Let A have rows a_x=(Pl s_x)^T for original Q101 contact words, and let B have rows b_x=Ph(C Pl s_x)^2 transposed. Both have rank 8. For a real matrix L, compact SVD L=U S V^T gives its canonical partial isometry F=U V^T on nonzero singular subspaces. Then F^T F=P_range(L^T); the amplitudes Fz for actual source z define nonnegative Born probabilities p_x=|(Fz)_x|² / ||Pz||², and total unnormalized strength ||Pz||². This Parseval instrument is equivariant under permutations of contact labels and compatible orthogonal changes of source coordinates. It does not assert that the physical process implements this instrument. Use z=Plinear v for the linear route, z=Ph(Rv)^2 for hidden route. Treat numerically dark hidden source as no normalized prediction, not a large normalized response from zero strength. Keep all 444 labels and all Hch null states. Uniform distribution is a control, not assumed physical vacuum. Incoherent contact measurement followed by energy pinching is the explicitly declared stationary preparation. For Hch eigenpairs (e,U), spectral weights w_i=sum_x |U_xi|² p_x; for any function of Hch², tr rho f(Hch²)=sum_i w_i f(e_i²). Degenerate bases do not change grouped weights. Density is diagonal in Hch eigenprojectors (exact pinching; no dynamic attraction proved). Left Hopf and right scalar kernels use actual Q125 currents and Q124 transport. This avoids arbitrary Hopf eigenline phase choices in contact preparation.
+
+Construct fixed-trace weighted log determinant as a NEW response hypothesis, not proven effective action of a matter state. For each chirality c, put t_i=444*w_i (trace matching the unweighted determinant), mu_i²=k² e_i², common relative kinetic scale k=1 benchmark, k=0 decoupled control. No charge rescaling, no 64 divisor, no fitted k. Define Gamma=-2 sum_(q,c,i,p) N_q t_i log(E_q(p;A)²+mu_i²)/V, where N_q=3 for q=±1 and 9 for q=±2/3,±1/3 per chirality (Q96 includes all generations/conjugates). Neutral q=0 only contributes an A-independent constant. Off-uniform definition is the native graded trace-log on the Wilson lattice with positive history weight commuting with the Wilson operator and grading. This retains original 11-link Wilson hoppings and true charge multiplicities. Since history weights are fixed and commute with external gauge conjugation, weighted action is exactly invariant under lattice gauge transformations. Hessian Ward identity H(k)g(k)=0 follows by differentiation. Replace unweighted spectral sums in native Q161 kernel by weighted sums alpha=sum t/(dx dy), beta=sum t mu²/(dx dy), gamma=sum t/dx. Numerical independent direct uniform action finite differences check normalization and sign. Distinct preps are compared at common trace: multiplying by 444 is a control normalization of state weights, not a derived number of physical fermion determinants. There is no justification yet that a density-weighted trace-log is the genuine current covariance of the full interacting quantum model. Absolute charge remains unselected.
+
+Use original Q161 nonflat Astar as initial background, at finite 8x4^3 antiperiodic temporal box. Probe mode (1,1,0,0), exactly static in physical coframe kt=kx/2. Construct native conserved temporal two-step Wilson charge with eight complementary link paths: row_i +=1/16 and row_j += exp(-i D_i k)/16. This is a unit time-normalized source in native coframe, orthogonal to g(k). For positive transverse K=N†HN, compute conditional finite-mode inverse 4pi/[kx² b†K^-1 b], b=N†j. No continuum alpha claim. At old Astar k=1 all preps give negative physical eigenvalues in this mode. Thus proceed constructively, minimize the weighted determinant in all 11 uniform angles with analytic gradient (direct finite-difference validated) and evaluate seven nonuniform momentum sectors. Two starts: old Astar and prior exploratory uniform relaxed candidate; optimization uses no target. For three representatives (uniform, first nonzero local branch linear and hidden preps), energy is lowered, all uniform eigenvalues and all seven sampled nonuniform physical blocks positive. No claim global minimum or full 512-sector stability, and residuals are numerical. Two flux basins can differ; multistart incomplete.
+
+## Numerical findings (captured exact stdout in results.txt)
+Rank-8 frames. Dark branch linear source strength .42553191489361747, hidden strength 6.284839704996045e-20, hence no hidden preparation. First nonzero branch linear strength .40288662829455707, hidden 7.622224011976153e-5; hidden route much weaker in absolute source intensity, although normalized distribution is nonzero. Isolated contact probabilities: uniform .05405405405405406, first linear 1.174827551504731e-5, first hidden ~2.18e-33. Null mass weights R/L: uniform .25225225/.18918919; first linear .16068559/.10221137; first hidden .25786955/.18282325. The state weighting changes dark spectral contributions, not the fundamental charge. The second moment remains chirality-independent because ||Hch e_x||² depends only on edge magnitudes. All k=0 kernels coincide to relative 1e-12; native spectral compression roundoff checked; Ward residual <6e-15. Uniform directional finite difference agrees with Hessian; see log.
+
+Relaxed results k=1: uniform energy lowering 790.7434180186247, gradient 6.30e-7, minimum uniform Hessian .0031362172339554207, min of seven transverse modes 8.33439665427337, finite-mode inverse 1270.714470752236. First nonzero linear preparation: lowering 483.52388302766485, gradient 2.25e-7, min uniform .0017807252601910464, min sampled 5.209447745203666, finite-mode inverse 767.5627961210932. First hidden preparation: lowering 798.736434653285, gradient 7.88e-8, uniform min .003017506458754542, min sampled 8.613940728237267, finite-mode inverse 1272.8034887186454. These are conditional dimensionless finite-mode responses, not alpha, no frozen value compared. Alternative state preparation makes a material difference and retains gauge covariance. The dark hidden branch cannot source this response without another channel. No actual sector-dependent Yukawa coefficients selected; prior rank-one residue candidates still conditional; no exact A5-orbit selection or continuum identification. This run addresses manager's charge prerequisite rather than claiming physical CKM/PMNS. No independent CI/manager replication.
+
+## Reproduce and next repair
+Python 3 NumPy SciPy SymPy NetworkX mpmath, git. From branch checkout ROOT, set NOV7=ROOT/research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py and PRIOR=ROOT/claude_team/cathedral_bots/physical_observables/runs/20261208T185429Z/certificate.py. Run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py "$NOV7" "$PRIOR" "$ROOT". Extract exact code and stdout from CHECKPOINT.txt markers if published in a single file. Previous exploratory full 6-prep multistart timed out after 2 cases; final code compresses mass groups, limits relaxation to 3 representative preparations and wraps periodic angles. No relaxed tolerances used in Ward checks. Earlier exploratory results retained privately, not a complete run. Final execution completed every programmed assertion. Check all 512 blocks next, then bulk limit with fixed state/action. More importantly replace stipulated Parseval pinching and weighted determinant by actual gauge-invariant transition amplitudes from neutral source dynamics: define a joint Hilbert space with Q101 source instrument as a dynamical interaction, compute Kubo connected current on the joint state, compare unnormalized source weights and integrate correct charge/hidden population without imposed trace. Test vacuum stability against fluctuations of source itself and Gauss neutrality, and compute species-resolved left/right self-energies with actual Q96 Higgs vertex. Manager independently reproduce before any promotion; no notification candidate.
+
+===== certificate.py =====
+"""Conditional source-prepared contact-state response; no target or Delta used as gain.
+Usage: python certificate.py NOV7.py prior_certificate.py ROOT
+ROOT contains original research_archive (see report)."""
+import sys, pathlib, subprocess, runpy
+import numpy as np
+from scipy.linalg import eigh, null_space
+from itertools import product
+nov,prior,root=map(pathlib.Path,sys.argv[1:]); root=root.resolve(); archive=root/'research_archive'
+assert subprocess.check_output(['git','hash-object',str(prior)],text=True).strip()=='9654472bb5d122a1baef9ddfd0ee6ecc59addb8f'
+sys.argv=[sys.argv[0],str(nov)]
+d={};exec(prior.read_text().split('for key,(x,count) in sorted(classes.items()):')[0],d)
+# Recover the same source candidates; use their physical coordinate bases, not eigenvector labels.
+W,F,Q,C,P3,P5,n=(d[k] for k in ('W','F','Q','C','P3','P5','n'))
+paths=['2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py','2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py','2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py','2026-10-17_original_oct08_source/canonical_sources/Cathedral/Newton_Cathedral_Full_v61.py']
+for p in paths: print('source',p,subprocess.check_output(['git','hash-object',str(archive/p)],text=True).strip())
+# Actual Q125 native operators and Q96 Ward certificate (not a surrogate).
+a=runpy.run_path(str(archive/paths[2])); v61=a['v61']; old=a['old']; v0=np.array(old['v'],float)
+assert np.allclose(v0,d['V']) and np.allclose(C,np.array(old['C'],float)) and np.allclose(P3,np.array(old['P3'],float))
+words=np.array([s for _,s in a['states']]); raw=words@np.array(old['Pl'],float); f=(raw@C.T)**2; h=f@(P3+P5)
+# Canonical Parseval analysis frame of native contact rows: no contact selected by hand.
+def frame(A):
+    u,s,vt=np.linalg.svd(A,full_matrices=False); keep=s>1e-9; B=u[:,keep]@vt[keep]; P=vt[keep].T@vt[keep]
+    assert np.linalg.norm(B.T@B-P)<1e-10; return B,P,int(sum(keep))
+Bh,Ph,rh=frame(h); Bv,Pv,rv=frame(raw); assert rh==rv==8
+# Q125 chirality sectors, using its exact link and Hopf parallel transport.
+axis=np.array(a['axis']); S=np.array(a['S']); eigline=eigh(S[0])[1][:,1] # check transport below
+u=np.linalg.eigh(S)[1][:,:,1]; HR=np.zeros((444,444),complex);HL=HR.copy()
+for i,j,k in a['links']:
+    aa,bb=a['jfield'][i,j]; J=float(aa)+np.sqrt(5)*float(bb)
+    U=(np.eye(2)+S[i]@S[j])/np.sqrt(2*(1+axis[i]@axis[j])); z=np.vdot(u[i],U@u[j]); assert abs(abs(z)-1)<1e-10
+    HR[i,j]=1j*J;HR[j,i]=HR[i,j].conjugate();HL[i,j]=1j*J*z;HL[j,i]=HL[i,j].conjugate()
+spec=[eigh(H) for H in (HR,HL)]; assert [sum(abs(e)<1e-8) for e,U in spec]==[112,84]
+# Density is incoherent in contact labels, followed by energy pinching. Diagonal spectral
+# weights suffice for functions of H^2; no choice of eigenbasis in a degeneracy affects trace.
+def weights(p):
+    assert abs(p.sum()-1)<1e-12 and min(p)>=0
+    ww=[np.abs(U).T**2@p for e,U in spec]
+    assert all(abs(w.sum()-1)<1e-12 for w in ww);return ww
+preps={'uniform':np.ones(444)/444}; strengths={}
+for key,(x,count) in sorted(d['classes'].items()):
+    v=x[:n]; y=x[n:]/np.sqrt(2); h0=(P3+P5)@(F@v)**2; a0=d['d']['Plinear']@W@v
+    for name,B,P,z in [('linear',Bv,Pv,a0),('hidden',Bh,Ph,h0)]:
+        amp=B@z; ss=np.vdot(amp,amp).real; assert abs(ss-np.vdot(z,P@z).real)<1e-10
+        tag=f'{key:.10f}_{name}';strengths[tag]=ss
+        if ss<1e-14: print('dark source; no normalized prediction',tag,ss);continue
+        preps[tag]=abs(amp)**2/ss
+print('frame ranks',rh,rv,'raw strengths',strengths)
+for name,p in preps.items():
+    ww=weights(p); print('prep',name,'support entropy',-np.sum(p[p>0]*np.log(p[p>0])),'isolated weight',p[np.linalg.norm(HR,axis=1)<1e-9].sum(),'zero spectral weights',[float(w[abs(e)<1e-8].sum()) for (e,U),w in zip(spec,ww)],'second moments',[float(w@(e**2)) for (e,U),w in zip(spec,ww)])
+# Weighted version of original Q161 Hessian; native v61 Wilson coefficients inherited.
+# For fixed weight rho history-only, Gamma_rho=-2 sum w log(E_q^2+k^2 lambda^2).
+D=np.array(v61.DIRECTIONS);gams,g5=v61.gamma_matrices(); r=float(v61.R_EXACT); M=float(v61.M_EXACT); I=np.eye(4)
+FF=np.array([(gams[j+1]-r*I)/2 if j<3 else (gams[0]-I)/16 for j in range(11)]);BB=np.array([(-gams[j+1]-r*I)/2 if j<3 else (-gams[0]-I)/16 for j in range(11)])
+Astar=np.pi*np.array([.75]*3+[-.25,.5,.5,1.25,.5,1.25,1.25,2]); NT=6; NS=4
+ps=np.array([(np.pi*(2*t+1)/NT,*[2*np.pi*j/NS for j in b]) for t in range(NT) for b in product(range(NS),repeat=3)])
+charges=[(q,c) for q,c0 in [(1.,3),(2/3,9),(1/3,9)] for q,c in [(q,c0),(-q,c0)]]
+def wil(u):return np.einsum('ab,pbc->pac',g5,(3*r+1-M)*I+np.einsum('jab,pj->pab',FF,u)+np.einsum('jab,pj->pab',BB,u.conj()))
+def response(ww,k,mode,A=Astar,only_energy=False):
+    mom=2*np.pi*np.array(mode)/[NT,NS,NS,NS];H=np.zeros((11,11),complex); E=0.
+    # concatenate chiral spectra with separately normalized fixed-trace state weights.
+    mm=np.concatenate([(k*e)**2 for e,U in spec]); w=444*np.concatenate(ww)
+    keys,ix=np.unique(np.round(mm,9),return_inverse=True); counts=np.bincount(ix,weights=w); ok=counts>0; mm=np.bincount(ix,weights=w*mm)[ok]/counts[ok]; w=counts[ok]
+    for q,c in charges:
+        u=np.exp(1j*(ps@D.T+q*A)); v=u*np.exp(1j*D@mom); X,Y=wil(u),wil(v)
+        ex=np.einsum('pab,pba->p',X,X).real/4;ey=np.einsum('pab,pba->p',Y,Y).real/4
+        dx=ex[:,None]+mm;dy=ey[:,None]+mm;E-=2*c*np.sum(np.log(dx)@w)/len(ps)
+        if only_energy: continue
+        z=1/(dx*dy);alpha=z@w;beta=z@(w*mm);gamma=(1/dx)@w
+        J=1j*q*np.einsum('ab,pjbc->pjac',g5,FF[None]*u[:,:,None,None]-BB[None]*v.conj()[:,:,None,None]); Z=-q*q*np.einsum('ab,pjbc->pjac',g5,FF[None]*u[:,:,None,None]+BB[None]*u.conj()[:,:,None,None]); T=np.einsum('pab,pjbc,pcd->pjad',Y,J,X,optimize=True)
+        H+=c*(np.einsum('p,pjab,pkab->jk',alpha,T,J.conj(),optimize=True)-np.einsum('p,pjab,pkab->jk',beta,J,J.conj(),optimize=True));H[np.diag_indices(11)]-=c*np.einsum('p,pab,pjba->j',gamma,X,Z,optimize=True)
+    if only_energy:return E
+    H=(H+H.conj().T)/(2*len(ps)); g=1-np.exp(-1j*D@mom); ward=np.linalg.norm(H@g)/max(1,np.linalg.norm(H)*np.linalg.norm(g));assert ward<1e-10
+    return H,ward
+# exact conserved two-step Wilson source for physical static k_t=k_x/2.
+mode=(1,1,0,0) # NT=6 NS=4 is NOT static coframe; use (nt/ns)/2 integer with NT=8 below.
+NT=8;ps=np.array([(np.pi*(2*t+1)/NT,*[2*np.pi*j/NS for j in b]) for t in range(NT) for b in product(range(NS),repeat=3)])
+mom=2*np.pi*np.array(mode)/[NT,NS,NS,NS];g=1-np.exp(-1j*D@mom);N=null_space(g.conj()[None,:]); row=np.zeros(11,complex)
+for i in range(3,11):
+    j=np.flatnonzero(np.all(D==np.r_[1,-1-D[i,1:]],axis=1))[0];row[i]+=1/16;row[j]+=np.exp(-1j*D[i]@mom)/16
+j= row.conj();assert abs(np.vdot(j,g))<1e-13
+# Check actual uniform Hessian by independent finite differences at Astar.
+w0=weights(preps['uniform']);H0,_=response(w0,1,(0,0,0,0));z=np.arange(1,12,dtype=float);z/=np.linalg.norm(z);E0=response(w0,1,(0,0,0,0),only_energy=True)
+for eps in (.003,.001):
+    fd=(response(w0,1,(0,0,0,0),Astar+eps*z,True)+response(w0,1,(0,0,0,0),Astar-eps*z,True)-2*E0)/eps**2; exact=np.vdot(z,H0@z).real; print('uniform FD',eps,fd,exact);assert abs(fd-exact)<.02*max(1,abs(exact))
+for k in (0.,1.):
+    for name,p in preps.items():
+        H,w= response(weights(p),k,mode); K=N.conj().T@H@N; ev=np.linalg.eigvalsh(K); b=N.conj().T@j
+        inv=None if ev[0]<=0 else 4*np.pi/(mom[1]**2*np.vdot(b,np.linalg.solve(K,b)).real)
+        print('RESPONSE',k,name,'ward',w,'min/max',ev[0],ev[-1],'conditional inverse at finite wavevector',inv,flush=True)
+        if k==0:
+            if name=='uniform': Href=H
+            else: assert np.linalg.norm(H-Href)/np.linalg.norm(Href)<1e-12
+print('ALL ASSERTIONS PASSED; finite conditional responses, no physical coupling derived')
+# Constructive repair: allow the state-weighted background to relax, rather
+# than testing the old flux minimum of a different action. Optimize uniform
+# 11-link angle field; evaluate separate nonuniform perturbations afterward.
+from scipy.optimize import minimize
+rng=np.random.default_rng(808)
+def mass_weights(ww,k):
+    mm=np.concatenate([(k*e)**2 for e,U in spec]); w=444*np.concatenate(ww); keys,idx=np.unique(np.round(mm,9),return_inverse=True); wt=np.bincount(idx,weights=w); pos=wt>0; masses=np.bincount(idx,weights=w*mm)[pos]/wt[pos]
+    assert np.max(np.abs(mm-keys[idx]))<1e-9;return masses,wt[pos]
+def Egrad(A,mw):
+    mm,w=mw; E=0.;g=np.zeros(11)
+    for q,c in charges:
+        u=np.exp(1j*(ps@D.T+q*A)); X=wil(u); ex=np.einsum('pab,pba->p',X,X).real/4; dx=ex[:,None]+mm
+        E-=2*c*np.sum(np.log(dx)@w)/len(ps)
+        J=1j*q*np.einsum('ab,pjbc->pjac',g5,FF[None]*u[:,:,None,None]-BB[None]*u.conj()[:,:,None,None]); g-=c*np.einsum('p,pab,pjba->j',(1/dx)@w,X,J).real/len(ps)
+    return E,g
+modes=[(1,1,0,0),(0,1,0,0),(1,0,0,0),(0,2,0,0),(0,1,1,1),(2,1,1,0),(4,2,2,2)]
+for name in ("uniform","0.0000494221_linear","0.0000494221_hidden"):
+    p=preps[name]; ww=weights(p); mw=mass_weights(ww,1.); e0,g0=Egrad(Astar,mw); assert abs(e0-response(ww,1,(0,0,0,0),only_energy=True))<1e-7
+    eps=1e-5; fd=(Egrad(Astar+eps*z,mw)[0]-Egrad(Astar-eps*z,mw)[0])/(2*eps); assert abs(fd-g0@z)<1e-3
+    starts=[Astar, np.pi*np.array([-.376229668,-.376229669,1.112409202,-.865781927,-1.972826699,-.497203518,-1.597664620,-.497203516,-1.597664622,2.259264609,-1.225765761])] # previous uniform relaxed candidate, not fitted
+    sols=[minimize(lambda A:Egrad(A,mw),a,jac=True,method='BFGS',options={'gtol':1e-6,'maxiter':90}) for a in starts];sol=min(sols,key=lambda s:s.fun);A=(sol.x+3*np.pi)%(6*np.pi)-3*np.pi;grad=np.linalg.norm(Egrad(A,mw)[1])
+    H,w=response(ww,1,(0,0,0,0),A); eig0=np.linalg.eigvalsh(H);mins=[];invs=[]
+    for mode1 in modes:
+        H,w=response(ww,1,mode1,A); kvec=2*np.pi*np.array(mode1)/[NT,NS,NS,NS]; gauge=1-np.exp(-1j*D@kvec); basis=null_space(gauge.conj()[None,:]); eig=np.linalg.eigvalsh(basis.conj().T@H@basis);mins.append(float(eig[0]));
+        if mode1==modes[0] and eig[0]>0:
+            b=basis.conj().T@j; invs.append(float(4*np.pi/(kvec[1]**2*np.vdot(b,np.linalg.solve(basis.conj().T@H@basis,b)).real)))
+    print('RELAXED',name,'energies',[float(s.fun) for s in sols],'energy reduction',e0-sol.fun,'grad',grad,'uniform min',eig0[0],'nonuniform mins',mins,'static inverse',invs,'angles/pi',(A/np.pi).tolist(),flush=True)
+print('Completed alternative state-weighted uniform relaxation (not full stability proof).')
+
+===== results.txt =====
+active dimension, lowest eigenvalue, multiplicity, clock modes 28 2.0025584063752744 5 9 18
+quartic True min 0.00014943713626203696 max converged 0.00014943713626209 grad 7.224220162596663e-12 h squares 0.0006973661006649873 Y squares [7.807242395789729e-07, 3.299505028982282e-07, 1.1855103550479456e-07]
+quartic sample extrema counts (array([0.00014944]), array([40]))
+fixed Q True 0.01 energy excess 1.4647721627639165e-08 gradient 1.4104080500887537e-09 hidden charge fraction 6.836508321442523e-08 Y squares/q^2 [7.560355912759533e-07, 3.119408153231942e-07, 1.201816018337648e-07] h norm 0.00025884627613775846 max trial gap 2.42861286636753e-17
+fixed Q True 0.1 energy excess 1.2430741919561283e-06 gradient 6.131380259830641e-09 hidden charge fraction 4.923715722079099e-07 Y squares/q^2 [5.538511636572883e-07, 2.1345924756460464e-07, 9.127296737241488e-08] h norm 0.002196632713068298 max trial gap 1.6653345369377348e-16
+fixed Q True 1.0 energy excess 4.942214531311606e-05 gradient 1.7959084404995317e-08 hidden charge fraction 7.780080246184183e-07 Y squares/q^2 [9.328973582536337e-08, 2.7570100447983394e-08, 1.9768464030280962e-08] h norm 0.008730522600442945 max trial gap 1.9984014443252818e-15
+fixed Q True 10.0 energy excess 0.0007034054030281567 gradient 6.983465605258076e-08 hidden charge fraction 1.5758649273819332e-07 Y squares/q^2 [1.9562154251312718e-09, 5.006515969648139e-10, 4.777408776396225e-10] h norm 0.012424068191587855 max trial gap 2.1316282072803006e-14
+quartic False min 1.514384533710348e-20 max converged 0.00014943713626209252 grad 1.5095987982202e-11 h squares 7.266957569146023e-20 Y squares [0.02037120870962387, 0.02037120869011871, 0.02037120867540467]
+quartic sample extrema counts (array([0.        , 0.00012087, 0.00014944]), array([ 6, 22, 12]))
+fixed Q False 0.01 energy excess 3.122502256758253e-17 gradient 4.927554122937092e-12 hidden charge fraction 0.0 Y squares/q^2 [0.02037120910127991, 0.02037120872729227, 0.020371208246575033] h norm 6.963541670624477e-11 max trial gap 1.4647721618965548e-08
+fixed Q False 0.1 energy excess 3.0531133177191805e-16 gradient 1.1419204977350114e-11 hidden charge fraction 6.778797568055388e-20 Y squares/q^2 [0.020371209100308502, 0.020371208727207882, 0.0203712082476308] h norm 6.946574807438102e-10 max trial gap 1.2430741918173505e-06
+fixed Q False 1.0 energy excess 3.1086244689504383e-15 gradient 4.347732046314675e-11 hidden charge fraction 1.0910026884319802e-21 Y squares/q^2 [0.020371208709183724, 0.020371208690157953, 0.020371208675805583] h norm 2.6273427686348293e-10 max trial gap 5.2036285751233535e-05
+fixed Q False 10.0 energy excess 3.019806626980426e-14 gradient 3.361413476169661e-08 hidden charge fraction 8.647605316567557e-19 Y squares/q^2 [0.020371208757099427, 0.0203712087139531, 0.020371208604094776] h norm 1.6884956952916908e-08 max trial gap 0.0008471787183452761
+PASS gradient, invariant sector, lower bound checks
+source 2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py 3e6f695bb0c115e139845d4affeb733eff2cddeb
+source 2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py 65cda4f258096d8ebdda27735b13e4feaa62b563
+source 2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py c50e208fe38c0ba031929a1f0e7d27697b29a667
+source 2026-10-17_original_oct08_source/canonical_sources/Cathedral/Newton_Cathedral_Full_v61.py 7d34dc24a88d2d809e2bab85c1a8073bf61ff94c
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+ORIGINAL 192/528 v61 with seven real charges: gauge + Ward orders 1,2 PASS
+Q125a source-derived coherent charged Wilson join: PASS
+Physical time, relative kinetic scale and stable 4D photon residue OPEN
+dark source; no normalized prediction 0.0000000000_hidden 6.284839704996045e-20
+frame ranks 8 8 raw strengths {'0.0000000000_linear': np.float64(0.42553191489361747), '0.0000000000_hidden': np.float64(6.284839704996045e-20), '0.0000494221_linear': np.float64(0.40288662829455707), '0.0000494221_hidden': np.float64(7.622224011976153e-05), '0.0000520363_linear': np.float64(0.3975023498508009), '0.0000520363_hidden': np.float64(0.00010420648477825608)}
+prep uniform support entropy 6.095824562432227 isolated weight 0.05405405405405406 zero spectral weights [0.25225225225225223, 0.1891891891891892] second moments [122.5216272086443, 122.52162720864426]
+prep 0.0000000000_linear support entropy 5.745438355374241 isolated weight 8.570060868077081e-23 zero spectral weights [0.16066127729654459, 0.10218769731057584] second moments [154.11803420378337, 154.11803420378337]
+prep 0.0000494221_linear support entropy 5.155213518723977 isolated weight 1.174827551504731e-05 zero spectral weights [0.16068559319548115, 0.1022113662070474] second moments [154.1107824539626, 154.11078245396266]
+prep 0.0000494221_hidden support entropy 5.381953902491645 isolated weight 2.182170422422743e-33 zero spectral weights [0.25786955022886937, 0.18282325159452323] second moments [108.01510265102542, 108.01510265102539]
+prep 0.0000520363_linear support entropy 5.745686199591132 isolated weight 2.4812027662203893e-05 zero spectral weights [0.1607126317916168, 0.10223768535462828] second moments [154.1027187119973, 154.10271871199726]
+prep 0.0000520363_hidden support entropy 5.665318387796679 isolated weight 3.837933555894478e-33 zero spectral weights [0.2579912914718335, 0.18292085483190165] second moments [107.95763093412762, 107.95763093412762]
+uniform FD 0.003 -69.65180445048544 -69.65189181829179
+uniform FD 0.001 -69.65186912566423 -69.65189181829179
+RESPONSE 0.0 uniform ward 1.855050354997154e-15 min/max -10.424465518256618 610.9654604514018 conditional inverse at finite wavevector None
+RESPONSE 0.0 0.0000000000_linear ward 2.977544891670895e-15 min/max -10.424465518256625 610.9654604513992 conditional inverse at finite wavevector None
+RESPONSE 0.0 0.0000494221_linear ward 1.5711808676200034e-15 min/max -10.424465518256604 610.9654604513993 conditional inverse at finite wavevector None
+RESPONSE 0.0 0.0000494221_hidden ward 1.4969901440201396e-15 min/max -10.424465518256532 610.9654604514003 conditional inverse at finite wavevector None
+RESPONSE 0.0 0.0000520363_linear ward 3.138357875779656e-15 min/max -10.424465518256653 610.9654604513987 conditional inverse at finite wavevector None
+RESPONSE 0.0 0.0000520363_hidden ward 1.855050354997154e-15 min/max -10.424465518256618 610.9654604514018 conditional inverse at finite wavevector None
+RESPONSE 1.0 uniform ward 2.0842439425734857e-15 min/max -3.5365076723627467 148.60877863571457 conditional inverse at finite wavevector None
+RESPONSE 1.0 0.0000000000_linear ward 1.4021730184753643e-15 min/max -2.5827021507010937 93.79072291514045 conditional inverse at finite wavevector None
+RESPONSE 1.0 0.0000494221_linear ward 2.2367623708216074e-15 min/max -2.582942275910182 93.80528115016978 conditional inverse at finite wavevector None
+RESPONSE 1.0 0.0000494221_hidden ward 3.3694291020985512e-15 min/max -3.644490902728545 149.55818341291643 conditional inverse at finite wavevector None
+RESPONSE 1.0 0.0000520363_linear ward 2.1183600305679333e-15 min/max -2.583209289074229 93.8214694985041 conditional inverse at finite wavevector None
+RESPONSE 1.0 0.0000520363_hidden ward 2.376858158135473e-15 min/max -3.645761872737031 149.62648756779333 conditional inverse at finite wavevector None
+ALL ASSERTIONS PASSED; finite conditional responses, no physical coupling derived
+RELAXED uniform energies [-286877.5493691465, -287157.58859444485] energy reduction 790.7434180186247 grad 6.298310348181707e-07 uniform min 0.0031362172339554207 nonuniform mins [21.181656560473463, 23.701978814120437, 8.33439665427337, 35.66114833109744, 46.45636181324615, 35.78988495681194, 76.01065580531828] static inverse [1270.714470752236] angles/pi [-0.3762296689634482, -0.37622966892373566, 1.1124092048625005, -0.8657819270649247, -1.972826698855008, -0.4972035178195404, -1.5976646201212876, -0.4972035160831399, -1.5976646219743682, 2.2592646090293904, -1.225765761117108]
+RELAXED 0.0000494221_linear energies [-319970.65300689003, -319966.26808107976] energy reduction 483.52388302766485 grad 2.2473370068796424e-07 uniform min 0.0017807252601910464 nonuniform mins [12.881702661578188, 12.441230009902863, 5.209447745203666, 19.294210168371073, 26.092096793267487, 21.555457597474614, 46.32678491240877] static inverse [767.5627961210932] angles/pi [1.1168222249074138, 1.1168222248155695, 1.1168222246186363, 1.329408749159648, -1.9826611986322222, -1.9826612001422603, 2.9139776491967084, -1.9826611991753265, 2.913977649336827, 2.913977647882373, 1.7997589260623095]
+RELAXED 0.0000494221_hidden energies [-279477.6350051757, -279470.22089740983] energy reduction 798.736434653285 grad 7.884435971355082e-08 uniform min 0.003017506458754542 nonuniform mins [21.28182684782304, 23.742441628342718, 8.613940728237267, 35.73272643973126, 44.56012908772661, 35.55936561510058, 71.2589839864452] static inverse [1272.8034887186454] angles/pi [1.1167289598498629, 1.1167289598447243, 1.1167289598486687, 1.9489526501969299, 0.8348793891126084, 0.8348793890057825, -0.2682778389406433, 0.8348793889995582, -0.26827783898667396, -0.26827783899043744, 2.426601345296651]
+Completed alternative state-weighted uniform relaxation (not full stability proof).
