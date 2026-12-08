@@ -1,0 +1,27 @@
+# Initial combined native+zero command timed out after completing native phase; zero control rerun separately.
+spatial shells, rank sum, Gram 35 233 [ 2.          2.          2.          2.         11.36656315 11.36656315
+ 11.36656315 11.36656315]
+replay 18 0.5 uniform5 0.48247168238718513 local5 0.040684289399788395 product/purified Jvar 0.00010855344246453692 0.00010697611245266753 error 1.007148129197623e-12
+replay 18 0.0 uniform5 0.48535597205591086 local5 0.06561027062496773 product/purified Jvar 0.00010561010606917491 0.00010518908073401653 error 2.7973867576970055e-12
+replay 0 0.5 uniform5 0.4818986049203452 local5 0.04058488113771028 product/purified Jvar 2.2879111275361504e-33 2.236065052853396e-33 error 6.203057669348448e-13
+replay 6 0.5 uniform5 0.41159130113889975 local5 0.0464010009354954 product/purified Jvar 0.04431428998839914 0.04301978260790479 error 1.432475334119687e-12
+local neutral phase 2.399963229728653 all winding norm/energy error 2.0984886563454402e-13
+t 0 mean+ -1.01045190869247e-17 block-product/coherent var [0.0247793 0.0247793] P3 P5 [0. 0.] both3 both5 [0. 0.]
+t 1 mean+ -1.0408340855860843e-17 block-product/coherent var [0.02436317 0.02419109] P3 P5 [0.09961922 0.00213305] both3 both5 [0.01458328 0.00015253]
+t 6 mean+ 0.0008386874136978572 block-product/coherent var [0.02445388 0.02436882] P3 P5 [0.10640313 0.00046602] both3 both5 [1.54685219e-02 1.63060165e-05]
+t 12 mean+ 0.0005221685907050461 block-product/coherent var [0.02313636 0.0230064 ] P3 P5 [0.09197176 0.00041579] both3 both5 [1.41398972e-02 1.24492903e-05]
+tail P5 among hidden 0.0054594729532845224 tail var ratio 0.9949196501803466
+# Separate --zero execution
+spatial shells, rank sum, Gram 35 233 [ 2.          2.          2.          2.         11.36656315 11.36656315
+ 11.36656315 11.36656315]
+local neutral phase 0.0 all winding norm/energy error 2.0507731814435464e-13
+t 0 mean+ 3.4271241633521485e-18 block-product/coherent var [0.0247793 0.0247793] P3 P5 [0. 0.] both3 both5 [0. 0.]
+t 1 mean+ 2.356332721535163e-17 block-product/coherent var [0.02436317 0.02419109] P3 P5 [0.09961922 0.00213305] both3 both5 [0.01458328 0.00015253]
+t 6 mean+ 3.939267893363999e-17 block-product/coherent var [0.02428726 0.02418226] P3 P5 [0.10399638 0.0005581 ] both3 both5 [1.45366478e-02 2.40012713e-05]
+t 12 mean+ 1.568479142862363e-17 block-product/coherent var [0.02193639 0.02181287] P3 P5 [0.07556735 0.00049416] both3 both5 [1.04818713e-02 2.03573280e-05]
+tail P5 among hidden 0.006076858688513839 tail var ratio 0.9954787292041486
+PASS conditional full-winding contact; no autonomous preparation or local Gauss dynamics
+# gauss.py
+exact Gauss one-hop cases 96 annihilation norms 2.000000000000002 2.000000000000002
+initial flux sum E^2 / t^2 14.272877886869 second derivative 28.545755773738 expected 14.272877886868985
+PASS: initial gauge-invariant local contact emission in compact rotor extension
