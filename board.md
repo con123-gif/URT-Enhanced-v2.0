@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-08T20:37:27Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-08T20:46:44Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -66,7 +66,7 @@ Paused: **False**
 | `2026-12-06_s1_hopf_c4_native_lines_j_weights` | s1 | P1.4b | lemma | pending | ✅ pass |
 | `2026-12-06_s1_hopf_c11_frame_section_scale` | s1 | P1.4c | obstruction | pending | ✅ pass |
 | `2026-12-06_redteam_review_s3_observable_axiom_classification` | redteam | P3.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
-| `2026-12-06_redteam_review_s2_gate_a_ledger` | redteam | P2.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
+| `2026-12-06_redteam_review_s2_gate_a_ledger` | redteam | P2.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ❌ fail |
 | `2026-12-06_lead_review_s4_face_hodge` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-06_lead_review_s4_a5_brackets` | lead | P4.2 | review | n/a (this is the review); verdict sets `s4.a5_brackets_jacobi` to `partial` | ✅ pass |
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | established (Lead, 2026-12-04 16:20 UTC: team CI pass, run 47371964948, 2 passing runs, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`) | ✅ pass |

@@ -55,4 +55,4 @@ Part 5: Q61's symmetric lifts Fix<I,R,S> (64 lifts), every class
   ok beta* has cycle type 1^2·2·6^4·9^2·18
      beta* makes 8 classes stationary in all; symmetric lifts by number of stationary classes: {0: 30, 4: 14, 8: 9, 12: 7, 16: 2, 20: 2}
 
-ALL 44 CHECKS PASSED in 15.2 s (sandbox or CI; exact integer/rational arithmetic, one labelled float cross-check)
+ALL 44 CHECKS PASSED in 11.0 s (sandbox or CI; exact integer/rational arithmetic, one labelled float cross-check)
