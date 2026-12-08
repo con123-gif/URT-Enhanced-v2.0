@@ -1,0 +1,1 @@
+Byte-exact strip stdout is in strip_results_exact.txt (local git blob 973eab438a54ecf7c5c31ff73b6eb995a71668fe). The initial transcription strip_results.txt is retained for append-only provenance. Use the exact log for reproduction. No changes to executable scripts or physical conclusions.
