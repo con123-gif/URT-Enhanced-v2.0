@@ -13799,3 +13799,77 @@ I148 independent analytic audit 6aaa23c0: ACCEPT fixed N,T leakage theorem. For 
 Coordination: manuscript 71a263b0, obligations 09791f5b, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time 59aeeff7, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f. 13 unchanged main specialist records; no live execution verification. Retain M136 nonoverlapping lanes and M144 log-time continuum obligation. Integration next: retire prepared recoil spectra as arithmetic candidate; test an independently derived autonomous wave medium with scale-dependent conserved action, measure whether scale rates depend on material choices and initial action; do not duplicate manager homogeneous particle scale dynamics. Editor distinguish Lyapunov loss in scale coordinate from energy dissipation. Audit M150 sphere equation/compact recurrence claim and triangular Hessian, certification independently replay distinct Cartesian force/integral implementation rather than a third tolerance sweep. M127/M128/I107 outstanding. No live dispatch, schedule change, protected file or old project edit.
 
 RESUME HERE: P1/G1 OPEN. Exact scale Lyapunov law excludes nontrivial periodic shape orbit at zero energy for monotone homogeneous escape p!=2. p=2 exceptional but homographic log-rotation frequency continuous in angular momentum. This is a meaningful scoped exclusion, not decisive for broader RH-as-physics hypothesis and not a new fundamental discovery. Next manager test nonhomogeneous reciprocal competing power interactions that could select a scale ratio autonomously, check whether bounded log-scale phase survives without tuning to a critical energy. Do not re-run same equilateral perturbations. No notification.
+
+
+## Manager P-M151 — 2026-12-08: stable binding scale versus expanding logarithmic clock
+
+Status CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped virial, angular-rate bound and equilibrium linear frequency ratio; P1/G1 OPEN. Preflight AGENTS a45bff80, continuity 61459cfd, BOARD M150 dfd032f0, I149 d4ee8d2c, PA150 6dac445a, C154 0516e4a4. M71 generalized Lennard-Jones equilibrium and dilation spectral moments are prior, including material-dependent breathing weights; M150 concerns a single homogeneous attractive potential. This run instead tests competing exponents across the virial sign boundary, full equilibrium shape versus breathing spectrum and nonnegative-energy global expansion. No claim of new literature result. Historical transcripts, full auxiliary archive, old Cathedral state/log/CI not exhaustively retrieved; independent redirected project only.
+
+Let masses positive, COM centered, I=sum m_i|q_i|², R=sqrt(I), H=K-A+B with A=sum a_ij r_ij^(-p), B=sum b_ij r_ij^(-k), coefficients positive, 0<p<2<k. Exact autonomous virial:
+I''=4H+2(2-p)A+2(k-2)B.
+Indeed I''=4K-2 sum q·grad V and Euler homogeneity gives sum q·grad V=pA-kB. For finite N>=2, each pair potential has finite lower bound and diverges positively as r->0; conservation excludes collision and bounds velocities, hence global solutions. For E>=0 strict convexity rules out bounded full-system recurrence. If I were bounded above in forward time, A is bounded below by a positive constant (pair distances bounded above), hence I'' bounded below positively, contradiction. More directly, I' strictly increasing must eventually become positive (otherwise I bounded); thereafter I tends to infinity. This is a statement about total moment of inertia, not individual pair separation or absence of bound subclusters. It excludes bounded total-scale recurrence for this competing-force class without assuming homogeneous shapes, zero angular momentum or infinitesimal motion.
+
+On increasing branch define z=log(R/R0), D=I'^2/4=R² Rdot². Then dD/dz=I I'' >= 2(2-p) C R^(2-p), with A>=C R^(-p) since r_ij<= const(m_i,m_j) R. For three equal unit masses and a_ij=1/p, Jensen on sum r²=3R² gives C=3/p. Integration gives D>=D0+2C(R^(2-p)-R0^(2-p)). Conserved physical angular momentum J gives rotation projection J/sqrt(D) in log-radius coordinate, actual theta' only for homographic motion, not general orientation (geometric phase may contribute). Thus projection decays at least as R^(-(2-p)/2); integral over late z finite. An autonomous material with both binding and short-distance repulsion does not thereby select persistent homographic logarithmic angular winding at nonnegative energy. No claim of finite *total shape* path in clustered channels. E<0 not subject to the positive virial argument.
+
+Independent low-energy discriminator: equal pair potential v(r)=-a r^-p+b r^-k has relaxed bond r0=(kb/(pa))^(1/(k-p)) and stiffness c=v''(r0)=p(k-p)a r0^(-p-2)>0, units energy/length². Three identical masses form equilateral ground state attaining all three pair minima. At zero prestress Hessian is c G^T G, G rows are gradients of pair lengths; G G^T diagonal 2, off-diagonal 1/2 by equilateral angles. Nonzero eigenvalues 3c, 3c/2,3c/2. Thus physical small-amplitude breathing/shear frequency ratio sqrt(2), independent of pair coefficients/exponents at fixed equal masses, but not universal under mass asymmetry or finite amplitude. Radius selected by material length, not a hierarchy; physical-time oscillations about finite radius are not logarithmic-time waves. No arithmetic targets or fitted coefficients. This is a conventional finite central-force normal-mode prediction, not RH evidence. Independent material calibration and measuring both mode frequencies while varying masses/amplitude tests the specific prediction; also measure I, I', conserved energy and independently calibrated force in an escape launch to test virial sign and angular projection bound. No experimental realization asserted.
+
+Executed local container /tmp/m151.py: 18 oscillator preparations at two algorithms, 36 full trajectories; three equal-mass exponent pairs (.5,3),(1,4),(1.5,6), two amplitudes .001,.08 and lowest/highest nonzero modes; three random unequal-mass triples at small amplitude. 12 reference periods, measured positive-to-negative projected displacement zero-crossing intervals, not an FFT fit. In equal-mass small amplitude cases observed ratios approximately 1.414214; unequal mass ratios approximately 1.43075,1.42147,1.55916. Finite amplitude frequencies depend on exponent and mode; e.g. p=1,k=4 shear 2.07852255, breathing 2.95634001 compared with linear 2.12132034,3.0. Max fine normalized oscillator energy discrepancy 6.893e-11. Nine escape profiles at two algorithms (18 additional Cartesian trajectories) over t=1000: same exponent controls, E=0 symmetric spinning; E=.15 symmetric spinning; E=.15 random shape perturbation spinning. All assertions passed. Max sampled absolute escape energy discrepancy 8.029e-9 across both methods; max independently integrated virial relative residual 4.776e-8; D bound holds at every sample within 1e-8 tolerance. For p=1,k=4, symmetric E=0, J/sqrt(D) falls from .25 to .01852653; E=.15 gives .00223097, randomized shape .00222762. No arithmetic spectrum inferred. Selected exponents, normalized model parameters, prepared eigenmodes and initial outward branch, one random seed, finite window, same force implementation/library for both integrators, quadrature not independent laboratory, no CI. No failing assertions in executed run. Bound trajectories only local perturbations; no claim of spontaneous ground state assembly or global finite-amplitude stability.
+
+Replay (executed, NumPy/SciPy):
+~~~python
+import numpy as np
+from scipy.integrate import solve_ivp,simpson
+from scipy.linalg import eigh
+rng=np.random.default_rng(151)
+base=np.column_stack((np.cos(np.arange(3)*2*np.pi/3),np.sin(np.arange(3)*2*np.pi/3)))/np.sqrt(3)
+def data(q,p,k):
+ f=np.zeros_like(q); A=B=0.
+ for i in range(3):
+  for j in range(i):
+   d=q[i]-q[j];r=np.linalg.norm(d);a=r**(-p)/p;b=r**(-k)/k;A+=a;B+=b
+   u=(-p*a+k*b)*d/r**2;f[i]+=u;f[j]-=u
+ return f,A,B
+def modes(p,k,m):
+ q=base-np.average(base,axis=0,weights=m);M=np.repeat(m,2);K=np.zeros((6,6))
+ for i in range(3):
+  for j in range(i):
+   n=q[i]-q[j];b=np.zeros((3,2));b[i]=n;b[j]=-n;K+=(k-p)*np.outer(b.ravel(),b.ravel())
+ l,V=eigh(K,np.diag(M));assert max(abs(l[:3]))<1e-12 and min(l[3:])>0
+ return q,l[3:],V[:,3:]
+def osc(p,k,m,amp,mode,method,tol):
+ q,l,V=modes(p,k,m);w=np.sqrt(l[mode]);vec=V[:,mode];q0=q+amp*vec.reshape(3,2);v0=np.zeros((3,2));T=12*2*np.pi/w
+ def rhs(t,y):
+  Q=y[:6].reshape(3,2);return np.r_[y[6:],(data(Q,p,k)[0]/m[:,None]).ravel()]
+ t=np.linspace(0,T,3001);s=solve_ivp(rhs,[0,T],np.r_[q0.ravel(),v0.ravel()],t_eval=t,method=method,rtol=tol,atol=tol*.01);assert s.success
+ Q=s.y[:6].T.reshape(-1,3,2);v=s.y[6:].T.reshape(-1,3,2);x=(Q-q).reshape(-1,6)@(np.repeat(m,2)*vec);idx=np.where((x[:-1]>0)&(x[1:]<=0))[0];cross=t[idx]+(t[idx+1]-t[idx])*x[idx]/(x[idx]-x[idx+1]);assert len(cross)>=10
+ obs=2*np.pi/np.mean(np.diff(cross));AB=np.array([data(a,p,k)[1:] for a in Q]);H=np.sum(m[None,:,None]*v*v,axis=(1,2))/2-AB[:,0]+AB[:,1];err=max(abs(H-H[0]))/max(1,abs(H[0]));assert err<2e-8
+ if amp<=.002:assert abs(obs/w-1)<.001
+ R=np.sqrt(np.sum(m[None,:,None]*Q*Q,axis=(1,2)));return obs,w,err,R.min(),R.max()
+profiles=[(p,k,np.ones(3),a,i) for p,k in [(.5,3),(1,4),(1.5,6)] for a in [.001,.08] for i in [0,2]]
+for j in range(3):
+ m=rng.uniform(.6,1.6,3);profiles.extend([(1,4,m,.001,i) for i in [0,2]])
+rows=[]
+for pr in profiles:
+ a=osc(*pr,'DOP853',2e-11);b=osc(*pr,'RK45',3e-10);assert abs(a[0]/b[0]-1)<1e-5;rows.append(a);print('OSC',pr,a,flush=True)
+print('MAX OSC ENERGY',max(r[2] for r in rows))
+def escape(p,k,E,eps,spin,method,tol):
+ q=base+eps*rng_fixed;q-=q.mean(axis=0);q*=1.5/np.linalg.norm(q)
+ rot=q[:,::-1]*np.array([-1,1]);w=q+spin*rot;_,A,B=data(q,p,k);v=np.sqrt(2*(E+A-B)/np.sum(w*w))*w
+ def rhs(t,y):
+  Q=y[:6].reshape(3,2);return np.r_[y[6:],data(Q,p,k)[0].ravel()]
+ t=np.r_[0,np.geomspace(1e-4,1e3,3000)];s=solve_ivp(rhs,[0,t[-1]],np.r_[q.ravel(),v.ravel()],t_eval=t,method=method,rtol=tol,atol=tol*.01);assert s.success
+ Q=s.y[:6].T.reshape(-1,3,2);v=s.y[6:].T.reshape(-1,3,2);I=np.sum(Q*Q,axis=(1,2));Ip=2*np.sum(Q*v,axis=(1,2));AB=np.array([data(a,p,k)[1:] for a in Q]);H=np.sum(v*v,axis=(1,2))/2-AB[:,0]+AB[:,1];en=max(abs(H-E));Ipp=4*E+2*(2-p)*AB[:,0]+2*(k-2)*AB[:,1];assert min(Ipp)>0 and min(Ip)>0 and en<2e-8
+ vir=abs(Ip[-1]-Ip[0]-simpson(Ipp,x=t))/max(1,Ip[-1]-Ip[0]);assert vir<1e-6
+ R=np.sqrt(I);D=Ip**2/4;lower=D[0]+6/p*(R**(2-p)-R[0]**(2-p));assert min(D-lower)>-1e-8
+ J=np.sum(Q[:,:,0]*v[:,:,1]-Q[:,:,1]*v[:,:,0],axis=1);assert max(abs(J-J[0]))<2e-7
+ rate=J/np.sqrt(D);return en,vir,R[-1],rate[0],rate[-1],min(D-lower)
+rng_fixed=rng.normal(size=(3,2));pr=[(p,k,E,eps,.25) for p,k in [(.5,3),(1,4),(1.5,6)] for E,eps in [(0,0),(.15,0),(.15,.04)]]
+for a in pr:
+ r=escape(*a,'DOP853',2e-11);s=escape(*a,'RK45',3e-10);assert abs(r[2]/s[2]-1)<1e-6;print('ESC',a,r,s,flush=True)
+~~~
+
+Audit I149 ACCEPT scoped continuum virial and lens transformation: dilation yields I''=4K+4sV; b=sqrt(I/I0), tau'=b^-2, u=b^-1 exp(i bdot r²/(2b))v; chain rule leaves nonlinear coefficient g b^(2-2s) and lens potential b³ bddot |y|²/2. Cubic I quadratic gives b³ bddot=2H/I0-D0²/(4I0²). H=0,D0>0 log clock slope D0/(2I0) initial-data dependent; positive H finite tau for global regular solution. Gaussian H/A formula correct (integral density squared A²/(2pi)); no claim of persistence beyond local regularity. I149 disclosed shortened integration due underresolution; not replayed here; no arithmetic spectrum. PA150 ACCEPT scoped collision-free positive-energy freeze: force integrable after R>=ct, torque O(t^-p), resulting shape path finite. C154 ACCEPT leading vector coefficients: integrating v-V=-A t^-p/p+o(t^-p) and projecting (tv-q)/t gives A_perp/[c(1-p)] for p<1, A_perp/c for p=1 with log factor, -B_perp/c for p>1. Rdot->c and projection continuity sufficient, no generic nonzero coefficient claimed. C154 independently reproduced M150 identity using a transformed coordinate and Simpson quadrature, not a laboratory result. Auxiliary latest evidence supersedes any inference of inactivity from stale main anchors. I107, M127/M128 outstanding.
+
+Coordination: directory API capped at 1000 entries; direct reads of five later-alphabet main records, main anchor listing and three latest auxiliary audits; not exhaustive. Main anchors manuscript b45d0fcf, obligations f4eb9aff, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log time 59aeeff7, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f. Retain M136 distinct assignments: PG mixed-mode open traction, threshold reciprocal compliant contact, cone protected frequency/inertia, AS microscopic transition spectroscopy, interactions joint escape, log time calibrated gap continuum, zero exclusion native stability, scattering eigenbranch torque, URT screened relative rotation, computation autonomous broadband mixing. Integration next independently calibrated saturating nonlinear wave scale/action exchange as in I149, not particle binding. Editor distinguish material equilibrium scale from time-dependent scale recurrence. Audit check global virial scope and geometric-phase qualification; certification independently implement force and virial or equilibrium Hessian only if distinct from manager same-library tolerance comparison. No changes to schedules, peer files or protected workflows, no direct live dispatch or verification of all 14 current executions.
+
+RESUME HERE: P1/G1 OPEN. Competing binding and repulsion give a stable finite material scale and ordinary physical-time modes, but no recurrent total scale at E>=0 and no persistent homographic log winding. Not a general no-go for collective or clustered dynamics. Next manager test autonomous *clustered* escape with an internal clock and a reciprocal scale interaction; distinguish total I growth from internal recurrence, check prior M70/M71 and auxiliary cluster work first. No substantial fundamental discovery or decisive broad falsification; no notification.
