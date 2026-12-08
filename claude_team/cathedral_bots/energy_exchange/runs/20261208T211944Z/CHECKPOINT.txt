@@ -1,0 +1,194 @@
+===== REPORT.md =====
+# NOV7 full signed neutral collision graph and residence-corrected return
+Run 20261208T211944Z. Conditional constructive candidate, not promoted. Manager reproduction requested. No RH work.
+
+## Provenance
+Read AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, relevant opening RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Materialized all seven named Dec8 packages and inspected principal report openings. Library checkpoint title search returned zero, alternate energy exchange search returned unrelated records (no reliably identified prior energy ZIP). Read actual public worker checkpoints 175101Z REPORT, 195431Z CHECKPOINT and ERRATUM, earlier 135100Z certificate ec0f447856af23cbac8b2ca415e5653d34821e19. Manager 201602Z report 8f5341aeac25552b9762cc398577b756de6854db and hidden selector 204406Z report 9520a674a4fcf76e286af7491f34a08e7873222a read. Historical/CI reconciliation incomplete. Native NOV7 geometry source research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, extracted from original-action archive and git blob verified 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Execute only geometry prefix excluding Delta and eta. No frozen or measured inputs.
+
+The earlier 175101Z experiment included moving same-sector neutral annihilation only on selected branches/windings, then an energy-bin Bose collision integral. The 195431Z experiment retained coherent charge-two finite-cell dynamics, not neutral signed two-particle scattering. This run constructs the full mixed-sector signed two-particle neutral conversion graph in a common CM energy shell, across all eight source-active vertex branches and all 24 clock windings, including exact inverse rates and correlated event return. This is a distinct restricted model, not a full gas collision integral; the earlier creation/decay integral is not solved simultaneously here.
+
+## Construction
+Conditional canonical complex Lorentzian fields in 3+1 dimensions, 24-clock as internal circle, weak cubic interaction with stripped unit common gain. The NOV7 P5 gain is not derived by this choice. Use charges x=+1, h=+2, conjugates negative; the cubic h^dagger xx + h x^dagger x^dagger is charge neutral. For actual eigenvectors U of vertex K=(D^2+Cbridge)|vertices and quartet frames Q, T_s(a,i,j)=sum_f Q_s(f,a)(C Plinear U)(f,i)(C Plinear U)(f,j). Vertex masses a_i(m)^2=lambda_i+2r^2(1-cos(theta-2pi*m/24)); hidden masses M_s(k)^2=(18,16)_s+2r^2(1-cos(2theta-2pi*k/24)); r=pi/e, theta from source. Antiparticle labels are reflected clock and connection phases, so conjugate at -k has same mass as particle at k. Check charge and winding at both vertices.
+
+Neutral channel h_s(k)+anti-h_t(-k) <-> x_i(m)+anti-x_j(-m), s,t independently 3 or 5, i,j all active branches. One charged vertex exchanged in t channel at clock k-m. For branch l, polarization numerator F_l(a,b,i,j)=(4/24) sum_u T_s(a,i,u)T_t(b,j,u); the factor 4/24 is two permutations at each vertex and two Fourier factors. Set G_lj=F_l.F_j, summing rather than averaging all four external polarization indices. Both signs distinguish particles; no factor 1/2 in pair phase space. The scalar exchange amplitude is sum_l F_l/(a_l(k-m)^2-t). This is the leading tree contribution, not a resummed full action. Quartic direct vertex x^4 has no external h legs; elastic collisions and additional Fock sectors are outside the model.
+
+At fixed total CM E, p_a=sqrt[(E^2-(m1+m2)^2)(E^2-(m1-m2)^2)]/(2E), E1=(E^2+m1^2-m2^2)/(2E), E2=E-E1. Outgoing momenta similarly q. t=M_s^2+a_i^2-2E1 E3+2pq z, z=cos(scattering angle). Denominators D_l-B z, B=2pq. For all tested open channels D_l>B>0. Uniform scattering-angle integral uses F(D)=atanh(B/D)/B, not azimuthal cos averaging. Exact mean product integral for l!=j is (F(D_l)-F(D_j))/(lambda_j-lambda_l), diagonal 1/(D_l^2-B^2). Integrated polarization sum I=Tr(G product). Check against independent 32-node Gauss quadrature. No on-shell exchange pole excluded in tested shells. Potential future pole requires a sequential-process treatment, not an arbitrary width.
+
+At fixed shell, radial density of states is w_a=d_a p_a E1 E2/E (common angular and spatial-volume factor cancels). Assumption: isotropic momentum and uniform external multiplet polarization are re-prepared between events, and only this two-particle sector is retained. This is a conditional Markov approximation, not a derived microscopic coarse-graining or spatial volume. Standard two-body sigma averaged over incoming d_a polarizations = q I/(16 pi E^2 p_a d_a). Moller relative velocity = p_a E/(E1 E2) in CM. Consequently w_a sigma_ab v_rel = p_a q I/(16 pi E^2) = C_ab=C_ba, exactly for reciprocal amplitudes. Actual inverse/forward ratio at fixed shell is w_a/w_b, no Gibbs beta. Per-unit-volume rates A_ba=C_ab/w_a, diagonal negative column sum. The rate scale uses assumed unit volume, not a derived native physical time or absolute normalization. E=9,10,12 are independently chosen initial-energy controls in native units, not predicted constants. All events conserve E, total charge zero, CM momentum zero and winding zero. Reservoir is the full x+anti-x pair distribution rather than external fixed flux; pair correlations retained in joint labels, not quantum polarization coherences.
+
+## Stability, return and correlation
+Let D=diag(C 1), W=diag(w). Generator (C-D)W^-1 has stationary pi=w/sum w, positive on each connected component. Similar to symmetric negative semidefinite W^-1/2(C-D)W^-1/2; quadratic form -1/2 sum_ab C_ab(v_a/sqrt(w_a)-v_b/sqrt(w_b))^2. Connectivity implies simple zero, strict spectral gap and global relaxation from every initial probability distribution in this graph. Numerical graph connectivity verified for all three shells (not exact radical rank/positivity certification). This gives a stable, nonzero, energy-selected stationary pair ensemble within the declared model. It does not fix a universal hidden marginal independent of energy.
+
+Independent construction of a genuine repeated inverse-production kernel, with no imposed reverse factor: split symmetric bipartite C into hidden-to-vertex conductance B and transpose. Hidden degree d_h=B1, vertex degree d_v=B^T1. First-return event map R=B diag(1/d_v) B^T diag(1/d_h) is column-stochastic, reversible with stationary event law proportional to d_h, PSD after similarity by sqrt(d_h). Event return can favor P3 strongly even though elapsed-time occupation does not. The exponential mean residence in h is w_h/d_h. Multiplying event law by residence yields precisely w_h, proving why event suppression is not stationary occupation suppression. Compute exact conditional two-sign covariance E[1_{s=5}1_{t=5}]-E[1_{s=5}]E[1_{t=5}] from joint stationary law. This is a correlated classical pair observable, not quantum entanglement.
+
+## Executed results and scope
+All three shells: connected graph of 1592 or 1632 grouped states, 86016 or 147456 energetically open directed hidden->vertex candidate channels before Gram zeros; all possible exchange pole margins >2.52; mixed-sector conductance share 18.6--24.7%. Analytic angular integration vs independent Gauss max relative error 1.18e-8. Full dense symmetric diagonalization independently reproduces sparse gap at E=10. Three same-energy distinct initial distributions (pure P3-pair, pure P5-pair, lowest vertex pair) evolve to the stationary law within TV 1.73e-8 at 12 inverse gaps; norm and positivity checks passed. Vertex-only initial p5 undefined at t=0 (printed value is floating-point residue, not physical). Elapsed-time conditional P5 .58676,.52544,.50771; embedded event conditional P5 .18691,.14209,.12871. The event/time distinction is an exact identity not a fit or claimed target. Conditional opposite-sign covariance negative at all three shells. Return spectral gap .0341--.0415 per event. Full output preserved below/in results.txt. This mechanism is stable and parameter-free conditional on the input shell and kinetic choices, but does not identify the physical hidden transfer. No independent manager replication, lab validation, full quantum coherence, continuum convergence or CI.
+
+Development record: first test erroneously used azimuth mean instead of uniform z average; independent quadrature detected it (31.5% error). Corrected analytically, not by relaxing tolerance. Krylov expm_multiply then timed out due stiff rate spread; replaced by dense symmetric spectral exponentiation with independent sparse gap check. Numerical zero eigenvalue pinned to zero using exact conservation theorem. All final assertions passed locally. Last private results and code contain exact captured output, initial failure and timeout logs. No original source or RH archive changed.
+
+## Next repair / manager handoff
+Manager 201602Z conditional neutral bound pair is not yet an incoming state of this signed relativistic collision graph. Its mediator is neutral by construction, while NOV7 h carries charge two in the tested continuation. Charge-zero incoming pair cannot create a single charged h. Use actual signed charge density and pair wavefunction to calculate matrix element into h+anti-h, and determine physical energy available in one consistent kinetic unit; do not identify manager's contact energy with relativistic CM energy without derivation. Below real pair threshold use Feshbach virtual pair response, not a production rate: for a neutral low subspace P and signed charged-pair Q, effective self-energy PHQ(z-QHQ)^-1QHP, negative semidefinite below Q spectrum. Derive PHQ from the two original signed cubic vertices and native spatial dispersion, including both sectors, then use bound-state wavefunction rather than assumed uniform shell preparation. Connect this calculation to earlier 175101Z one-to-two rates in a charge-zero full Fock population closure and test coherence, rather than adding an arbitrary return filter or event-rate ratio. Physical gates remain open.
+
+## Reproduce
+From repository root: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/nov7.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u neutral_collision.py /tmp/nov7.py --evolve
+Python 3, NumPy, SciPy, git. Executed code blob 65ee890530be853c58c179843aeecc4e833211e5; captured stdout blob 2a2519b7463c0f62dde5445acbfc9ae28cb95a46. No gate closure or notification candidate.
+===== neutral_collision.py =====
+"""Signed mixed-sector NOV7 neutral binary collision graph, conditional tree benchmark.
+Usage: OPENBLAS_NUM_THREADS=1 python -u neutral_collision.py /tmp/nov7.py
+"""
+import sys,subprocess
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.sparse import coo_matrix, diags, bmat
+from scipy.sparse.linalg import eigsh, expm_multiply
+from numpy.polynomial.legendre import leggauss
+p=Path(sys.argv[1]); assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(z for z in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not z.startswith(('Delta=','eta='))),ns)
+D=ns['D'];idx=[i for g in ns['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];w,U=eigh((D@D+ns['Cbridge'])[np.ix_(idx,idx)]);X=ns['C']@ns['Plinear']@U
+blocks=[]
+for i,v in enumerate(w):
+    if not blocks or abs(v-w[blocks[-1][0]])>1e-8:blocks.append([i])
+    else:blocks[-1].append(i)
+blocks=[b for b in blocks if np.linalg.norm(X[:,b])>1e-8];lam=np.array([w[b[0]] for b in blocks]);N=ns['N'];r=ns['r'];theta=ns['theta'];n=np.arange(N);d=np.array([len(b) for b in blocks]);L=len(d)
+Q=np.column_stack([eigh(ns['P'+str(s)])[1][:,-4:] for s in [3,5]])
+T=np.einsum('fa,fi,fj->aij',Q,X,X).reshape(2,4,50,50)
+shift1=2*r*r*(1-np.cos(theta-2*np.pi*n/N));shift2=2*r*r*(1-np.cos(2*theta-2*np.pi*n/N));a=np.sqrt(lam[:,None]+shift1);M=np.sqrt(np.array([18,16])[:,None]+shift2)
+# anti-particle carries opposite clock winding and opposite connection phase;
+# same energy as positive particle at the reflected label.
+assert np.max(abs(shift1-2*r*r*(1-np.cos(-theta-2*np.pi*(-n)/N))))<1e-12
+# A_l(a,b,i,j) is the amplitude numerator from one virtual branch.
+# Sum, not average, over ALL external polarizations in this Gram.
+G={}
+for s in range(2):
+ for t in range(2):
+  for i,bi in enumerate(blocks):
+   for j,bj in enumerate(blocks):
+    F=np.stack([(4/N)*np.einsum('aiu,bju->abij',T[s][:,bi][:,:,bu],T[t][:,bj][:,:,bu]).ravel() for bu in blocks]);g=F@F.T
+    assert eigh(g,eigvals_only=True).min()>-1e-10;G[s,t,i,j]=g
+print('active masses squared',lam,'multiplicities',d,'mixed Gram trace sum',sum(np.trace(g) for (s,t,i,j),g in G.items() if s!=t))
+# CM energy shell measure (up to common overall 4pi and box factor).
+def shell(E,m1,m2,deg):
+    p2=(E*E-(m1+m2)**2)*(E*E-(m1-m2)**2)/(4*E*E)
+    ok=E>m1+m2
+    q=np.sqrt(np.maximum(p2,0))*ok
+    e1=(E*E+m1*m1-m2*m2)/(2*E);e2=E-e1
+    return q,e1,e2,deg*q*e1*e2/E
+
+def build(E):
+    hp,he,hf,hw=shell(E,M[:,None,:],M[None,:,:],16)
+    vp,ve,vf,vw=shell(E,a[:,None,:],a[None,:,:],d[:,None,None]*d[None,:,None])
+    H=4*N;V=L*L*N;hr=[];vr=[];flux=[];poles=0;channels=0;gmin=np.inf;err=0.;mix=0.;tot=0.
+    # (k,m) = incoming hidden winding, outgoing vertex winding; virtual charge-one k-m.
+    s1=shift1[(n[:,None]-n[None,:])%N]
+    nodes,weights=leggauss(32)
+    dl=lam[None,:]-lam[:,None]; off=~np.eye(L,dtype=bool)
+    for (s,t,i,j),g in G.items():
+        A=M[s,:,None]**2+a[i,None,:]**2-2*he[s,t,:,None]*ve[i,j,None,:]
+        b=2*hp[s,t,:,None]*vp[i,j,None,:]
+        den=lam[None,None,:]+s1[:,:,None]-A[:,:,None]
+        active=(hp[s,t,:,None]>0)&(vp[i,j,None,:]>0)
+        channels+=int(active.sum());margin=np.min(den-b[:,:,None],axis=-1)
+        safe=active&(margin>1e-10);poles+=int((active&~safe).sum())
+        if not safe.any():continue
+        gmin=min(gmin,float(margin[safe].min()))
+        Dn=den[safe];Bn=b[safe,None];F=np.arctanh(Bn/Dn)/Bn
+        P=np.empty((len(F),L,L)); P[:,off]=((F[:,:,None]-F[:,None,:])[:,off])/dl[off]
+        P[:,np.arange(L),np.arange(L)]=1/(Dn*Dn-Bn*Bn)
+        I=np.einsum('bij,ij->b',P,g) # average over cos in [-1,1]
+        assert I.min()>-1e-10
+        # independent Gauss control for worst and median denominator margin
+        ids=np.unique([np.argmin(margin[safe]),len(I)//2,len(I)-1]); v=1/(Dn[ids,:,None]-Bn[ids,:,None]*nodes)
+        Iq=np.einsum('bln,lm,bmn,n->b',v,g,v,weights/2)
+        err=max(err,float(np.max(abs(I[ids]-Iq)/np.maximum(abs(I[ids]),1e-12))))
+        # sigma*v_rel times shell count for one incoming group (both signs distinct).
+        # sigma = p_f/(16*pi*E^2*p_i) * angular-mean amplitude^2 / d_in
+        # v_rel = p_i*E/(e1*e2); multiply by w_in=d_in*p_i*e1*e2/E
+        # hence symmetric conductance = p_i*p_f*I/(16*pi*E^2).
+        k,m=np.where(safe);f=hp[s,t,k]*vp[i,j,m]*np.maximum(I,0)/(16*np.pi*E*E)
+        hr.extend((s*2+t)*N+k);vr.extend((i*L+j)*N+m);flux.extend(f);tot+=f.sum();mix+=(s!=t)*f.sum()
+    C=coo_matrix((flux,(hr,vr)),shape=(H,V)).tocsr()
+    print('E',E,'active channels',channels,'excluded possible exchange poles',poles,'safe margin',gmin,'max quadrature rel',err,'mixed conductance share',mix/tot)
+    # assert numerical integration independent agreement; no pole is silently regularized
+    assert err<1e-6
+    W=np.r_[hw.ravel(),vw.ravel()];C=bmat([[None,C],[C.T,None]],format='csr');degree=np.asarray(C.sum(axis=1)).ravel();active=(W>0)&(degree>0);C=C[active][:,active];W=W[active];degree=np.asarray(C.sum(axis=1)).ravel();idx=np.flatnonzero(active)
+    from scipy.sparse.csgraph import connected_components
+    nc,labels=connected_components(C,directed=False);assert nc==1,(E,nc)
+    # probability column generator: offdiagonal conductance / source count.
+    A=(C-diags(degree))@diags(1/W);pi=W/W.sum();assert np.linalg.norm(A@pi)<1e-13
+    assert np.max(abs(np.asarray(A.sum(axis=0))))<1e-12
+    mask3=idx<H; count5=np.where(mask3,((idx//N)%2)+((idx//N)//2),0); # positive/negative h labels 0=P3,1=P5
+    # restrict count5 formula to hidden indices; count5=0,1,2.
+    p5=(pi@count5)/(2*pi[mask3].sum())
+    sym=diags(1/np.sqrt(W))@(C-diags(degree))@diags(1/np.sqrt(W));
+    # Solve symmetric near-zero eigenvalues by dense for small case only, or shift-invert.
+    ev=eigsh(sym,k=3,sigma=1e-9,which='LM',return_eigenvectors=False);ev=np.sort(ev);gap=-ev[-2];assert gap>0 and abs(ev[-1])<1e-9
+    print('states',len(W),'hidden states',mask3.sum(),'components',nc,'stationary hidden pair fraction',pi[mask3].sum(),'conditional P5',p5,'gap (unit volume)',gap,'hidden mixed fraction',pi[mask3&(count5==1)].sum()/pi[mask3].sum())
+    # Exact embedded hidden return map H->V->H for the same graph.
+    nh=int(mask3.sum());B=C[:nh,nh:];dh=np.asarray(B.sum(axis=1)).ravel();dv=np.asarray(B.sum(axis=0)).ravel()
+    R=(B@diags(1/dv)@B.T@diags(1/dh)).toarray();rh=dh/dh.sum()
+    assert np.max(abs(R.sum(axis=0)-1))<1e-12 and np.linalg.norm(R@rh-rh)<1e-12
+    Rt=(R*np.sqrt(dh)[None,:])/np.sqrt(dh)[:,None];assert np.linalg.norm(Rt-Rt.T)<1e-12
+    er=eigh(Rt,eigvals_only=True);assert er[0]>-1e-12 and abs(er[-1]-1)<1e-12
+    c5=count5[:nh]; eventp5=rh@c5/2; timep5=(rh*W[:nh]/dh)@c5/(2*np.sum(rh*W[:nh]/dh));assert abs(timep5-p5)<1e-12
+    M3=np.array([c5==j for j in range(3)],float);P=M3@R@(M3.T*rh[:,None]);P/=np.array([rh[c5==j].sum() for j in range(3)])[None,:]
+    assert np.max(abs(P.sum(axis=0)-1))<1e-12
+    # Signed counts correlation, conditional on hidden pair occupancy, all mixed states included.
+    wh=pi[:nh]/pi[:nh].sum();qplus=(idx[:nh]//N)//2;qminus=(idx[:nh]//N)%2
+    cov=wh@(qplus*qminus)-(wh@qplus)*(wh@qminus)
+    print('return event P5',eventp5,'residence weighted P5',timep5,'return spectral gap',1-er[-2],'conditional sign count covariance',cov)
+    print('return columns 33,35/53,55; rows same:',P.tolist())
+    # Three same-CM-energy starts: pure P3 pair, pure P5 pair, light vertex pair.
+    # Uniform over each chosen subset by shell measure; no imposed beta or bath energy flux.
+    if '--evolve' in sys.argv and E==10:
+        z,U=eigh(sym.toarray()); assert abs(z[-1])<1e-12 and abs(z[-2]+gap)<max(1e-14,gap*1e-3)
+        print('dense gap',-z[-2],'maximum rate',-z[0]); gap=-z[-2]; z[-1]=0
+        for label,mask in [('P3 pair',mask3&(count5==0)),('P5 pair',mask3&(count5==2)),('lowest vertex pair',(idx>=H)&(idx<H+N))]:
+            y=W*mask;y/=y.sum();coeff=U.T@(y/np.sqrt(W)); out=np.array([np.sqrt(W)*(U@(np.exp(np.minimum(z,0)*t/gap)*coeff)) for t in [0,4,8,12]]);
+            assert np.max(abs(out.sum(axis=1)-1))<1e-8 and out.min()>-1e-10
+            print('evolution',label,'TV',np.sum(abs(out-pi),axis=1)/2,'hidden',out[:,mask3].sum(axis=1),'conditional P5',out@count5/(2*out[:,mask3].sum(axis=1)+1e-300))
+            assert np.sum(abs(out[-1]-pi))/2<1e-4
+    return p5
+if __name__=='__main__':
+ for E in [9.,10.,12.]:build(E)
+ print('ALL ASSERTIONS PASSED')
+===== results.txt =====
+active masses squared [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] multiplicities [5 3 3 8 3 3 3 3] mixed Gram trace sum 0.18951384800536572
+E 9.0 active channels 86016 excluded possible exchange poles 0 safe margin 3.673796342651997 max quadrature rel 4.269950564707197e-14 mixed conductance share 0.24676750227296457
+states 1592 hidden states 56 components 1 stationary hidden pair fraction 0.014919200961070224 conditional P5 0.5867574631028641 gap (unit volume) 2.7674570686117426e-12 hidden mixed fraction 0.4980119230594283
+return event P5 0.18691039720284233 residence weighted P5 0.586757463102864 return spectral gap 0.034102950782446406 conditional sign count covariance -0.006532818933758955
+return columns 33,35/53,55; rows same: [[0.9081125945362171, 0.031645967372992814, 0.874689415502887], [0.011322502639120968, 0.9660206402910768, 0.009063998089225494], [0.08056490282466215, 0.002333392335930267, 0.1162465864078875]]
+E 10.0 active channels 147456 excluded possible exchange poles 0 safe margin 3.000234468627113 max quadrature rel 3.126228998661593e-13 mixed conductance share 0.2010164682903609
+states 1632 hidden states 96 components 1 stationary hidden pair fraction 0.035555559085128245 conditional P5 0.5254440413361269 gap (unit volume) 4.788216014860605e-12 hidden mixed fraction 0.5016644395195383
+return event P5 0.14209073964662355 residence weighted P5 0.5254440413361269 return spectral gap 0.03976326746542702 conditional sign count covariance -0.0014796189992837272
+return columns 33,35/53,55; rows same: [[0.9394630811586637, 0.03799795100029117, 0.9189564236391569], [0.010084768369787125, 0.9603434098673692, 0.008018126289661035], [0.050452150471549134, 0.001658639132339598, 0.07302545007118207]]
+dense gap 4.7882160148436225e-12 maximum rate 2.3590603087045514e-06
+evolution P3 pair TV [9.92045377e-01 9.45298802e-05 1.20653393e-06 1.72546321e-08] hidden [1.         0.03555895 0.0355556  0.03555556] conditional P5 [4.04250239e-18 5.25444034e-01 5.25444041e-01 5.25444041e-01]
+evolution P5 pair TV [9.90236023e-01 9.45313109e-05 1.20654838e-06 1.72547967e-08] hidden [1.         0.03555895 0.0355556  0.03555556] conditional P5 [1.         0.52544403 0.52544404 0.52544404]
+evolution lowest vertex pair TV [9.72364857e-01 9.45381126e-05 1.20663309e-06 1.72560026e-08] hidden [1.76529908e-16 3.55589502e-02 3.55556016e-02 3.55555597e-02] conditional P5 [0.3888021  0.52544403 0.52544404 0.52544404]
+E 12.0 active channels 147456 excluded possible exchange poles 0 safe margin 2.5244966335536247 max quadrature rel 1.1785344938094663e-08 mixed conductance share 0.18635001144312263
+states 1632 hidden states 96 components 1 stationary hidden pair fraction 0.048508107133652216 conditional P5 0.5077128523802318 gap (unit volume) 3.4426620493459653e-12 hidden mixed fraction 0.5001258937599196
+return event P5 0.12871017634674534 residence weighted P5 0.5077128523802318 return spectral gap 0.04152912828412947 conditional sign count covariance -0.00012243497179909024
+return columns 33,35/53,55; rows same: [[0.9479155899154392, 0.03998046935472037, 0.9308324616522867], [0.00957488631505227, 0.9585685669598164, 0.007608999608910903], [0.04250952376950835, 0.001450963685463113, 0.061558538738802515]]
+ALL ASSERTIONS PASSED
+===== initial_failure.txt =====
+active masses squared [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] multiplicities [5 3 3 8 3 3 3 3] mixed Gram trace sum 0.18951384800536572
+E 9.0 active channels 86016 excluded possible exchange poles 0 safe margin 3.673796342651997 max quadrature rel 0.3150214153171715 mixed conductance share 0.2514284047553146
+Traceback (most recent call last):
+  File "/mnt/data/energy_run/neutral_collision.py", line 102, in <module>
+    for E in [9.,10.,12.]:build(E)
+                          ~~~~~^^^
+  File "/mnt/data/energy_run/neutral_collision.py", line 78, in build
+    assert err<1e-6
+           ^^^^^^^^
+AssertionError
+===== timeout.txt =====
+active masses squared [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] multiplicities [5 3 3 8 3 3 3 3] mixed Gram trace sum 0.18951384800536572
+E 9.0 active channels 86016 excluded possible exchange poles 0 safe margin 3.673796342651997 max quadrature rel 4.269950564707197e-14 mixed conductance share 0.24676750227296457
+states 1592 hidden states 56 components 1 stationary hidden pair fraction 0.014919200961070224 conditional P5 0.5867574631028641 gap (unit volume) 2.767457068595406e-12 hidden mixed fraction 0.4980119230594283
+E 10.0 active channels 147456 excluded possible exchange poles 0 safe margin 3.000234468627113 max quadrature rel 3.126228998661593e-13 mixed conductance share 0.2010164682903609
+states 1632 hidden states 96 components 1 stationary hidden pair fraction 0.035555559085128245 conditional P5 0.5254440413361269 gap (unit volume) 4.7882160148568824e-12 hidden mixed fraction 0.5016644395195383
