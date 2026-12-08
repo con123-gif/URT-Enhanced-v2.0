@@ -1,0 +1,13 @@
+tetrahedron spectrum polynomial x*(x - 4)**3
+cube spectrum polynomial x*(x - 6)*(x - 4)**3*(x - 2)**3
+octahedron spectrum polynomial x*(x - 6)**2*(x - 4)**3
+dodecahedron spectrum polynomial x*(x - 5)**4*(x - 3)**4*(x - 2)**5*(x**2 - 6*x + 4)**3
+icosahedron spectrum polynomial x*(x - 6)**5*(x**2 - 10*x + 20)**3
+all five exact dipole eigen-identities and harmonic centering passed
+exact unit covariance source trace factors: [24*sqrt(5)/5 + 12, 4]
+strict uniform odds lower bound 6/3025 fraction 6/3031 0.001979544704717915
+zero control norms 0.112296728904 0.019205727182 P5 fraction 0.146048429461 free history variance fraction 0.525896442291
+half turn norms 0.112296728904 0.019205727181 P5 fraction 0.146048429460 free history variance fraction 0.525896442291
+golden archived norms 0.112296728904 0.019205727182 P5 fraction 0.146048429461 free history variance fraction 0.525896442291
+nonuniform norms 0.112296728904 0.019205727182 P5 fraction 0.146048429461 free history variance fraction 0.525896442291
+four local gauge redistribution checks passed; all assertions passed
