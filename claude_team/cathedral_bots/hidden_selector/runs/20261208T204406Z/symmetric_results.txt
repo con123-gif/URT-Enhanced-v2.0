@@ -1,0 +1,19 @@
+golden symmetric channels 1081 P3 power 0.007735148749993908 P5 power 6.332693023616911e-35 incoherent odds 0.0010704606109549492 random median 0.001233442839625026
+dephasing 0.0 source odds 8.18690529205647e-33
+dephasing 0.001 source odds 1.9464224208840212e-08
+dephasing 0.01 source odds 1.963792554606421e-07
+dephasing 0.1 source odds 2.15621616591779e-06
+dephasing 1.0 source odds 0.0010704606109549492
+flat symmetric channels 1081 P3 power 0.007736465820404671 P5 power 6.52529195863833e-35 incoherent odds 0.0010705350350646784 random median 0.0012333216802602118
+dephasing 0.0 source odds 8.434461044768131e-33
+dephasing 0.001 source odds 1.946555476994334e-08
+dephasing 0.01 source odds 1.9639267985056751e-07
+dephasing 0.1 source odds 2.1563635684041184e-06
+dephasing 1.0 source odds 0.0010705350350646784
+half_flux symmetric channels 1047 P3 power 0.007561306336175155 P5 power 6.559706610595178e-35 incoherent odds 0.0010596105903965633 random median 0.0009712587807566128
+dephasing 0.0 source odds 8.675361530073082e-33
+dephasing 0.001 source odds 2.0061420429205417e-08
+dephasing 0.01 source odds 2.024031328509153e-07
+dephasing 0.1 source odds 2.2221897117932698e-06
+dephasing 1.0 source odds 0.0010596105903965633
+PASS symmetric exchange channel audit
