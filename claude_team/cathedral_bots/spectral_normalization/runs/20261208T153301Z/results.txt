@@ -1,0 +1,56 @@
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+source hashes 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943 e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75
+static k [3.14159265 3.14159265 3.14159265 0.        ] Wilson row [0.    0.    0.    0.    0.    0.125 0.125 0.125 0.125 0.    0.   ] integer source direction [0 0 0 0 0 1 1 1 1 0 0] history sum squares 108799.20496127623
+kappa 0.0 uniform candidates [(-100106.73292357853, 9.352683920458359e-07), (-100092.80992175512, 3.4369541410705394e-05), (-100070.33755529995, 5.773455962114268e-12), (-100070.33755529995, 6.785125085707576e-13), (-98582.81724571693, 7.853990292435051e-06), (-98582.81724571693, 7.365811640235047e-06), (-98579.208403471, 5.851118375671002e-05), (-38581.12264273362, 2.6634198769856243e-12)] best A/pi [ 2.24999918 -0.75000082 -0.75000082  2.22215097 -3.02784573 -3.02782357
+  2.22215096 -0.02782357 -0.77784904  0.72223412 -0.02782357]
+folded/direct error 1.862645149230957e-09
+finite extensive Hessian eigenvalues [ 11382.92737096  11475.70904881  11681.99510453  11705.96235296
+  12280.78339105  12402.89621216  12418.30459584  34393.38838831
+ 450233.83572698 578316.72516986] ward relative 5.31450820256679e-07
+candidate compact direction [ 0.  0.  0.  0.  0.  1. -1.  0.  0.  0.  0.] Haa Hbb Hab 49237.4412715435 23270.95717191696 553.1590431928635 Gaussian reduction 13.148789918933895 fraction 0.000267048603245213
+compact coarse minimum 0.0 at 0.0 local radius 0.06555304600823136 edge costs 49.96322978287935 49.96322978287935
+conditional connected response {'n': 32, 'dx': 0.0002, 'meanJ': np.float64(-2.220446049250313e-16), 'diam': np.float64(49236.85190941622), 'cov': np.float64(13.148029351549825), 'curvature': np.float64(49223.70388006467), 'fd': np.float64(49223.70387951958), 'var_b': np.float64(4.297358970797987e-05)} relative covariance vs Gaussian 0.9999421568533106
+conditional connected response {'n': 64, 'dx': 0.0001, 'meanJ': np.float64(0.0), 'diam': np.float64(49236.853026089084), 'cov': np.float64(13.148023458790455), 'curvature': np.float64(49223.7050026303), 'fd': np.float64(49223.705002354734), 'var_b': np.float64(4.297357643555825e-05)} relative covariance vs Gaussian 0.999941708693487
+charge-one path correlator Gaussian fixed/two/full 0.0002437169700557801 0.00024378207171752849 0.00024386993058568077 two/full 0.9996397306222162 finite k^2 C 0.004813799480403582
+charge-one rectangle coefficients [[4.0, 2.0], [4.0, -2.0], [4.0, -2.0], [4.0, 2.0]]
+nonlinear joint charge-one Wilson rectangle 20 1-Re W [0.00024467 0.0002524  0.0002524  0.00024467] Gaussian [0.0002446  0.00025232 0.00025232 0.0002446 ] relative difference [0.00028957 0.00029872 0.00029872 0.00028957] coordinate covariance [[2.0320977414121036e-05, -4.831829280444232e-07], [-4.831829280444231e-07, 4.2996822246546586e-05]]
+nonlinear joint charge-one Wilson rectangle 40 1-Re W [0.00024461 0.00025233 0.00025233 0.00024461] Gaussian [0.0002446  0.00025232 0.00025232 0.0002446 ] relative difference [3.99247150e-05 4.11843637e-05 4.11843637e-05 3.99247150e-05] coordinate covariance [[2.031582701691491e-05, -4.829381400836432e-07], [-4.829381400836432e-07, 4.298592053364132e-05]]
+full compact b quadrature 128 logZ -4.107199685568714 minimum sampled energy 0.02144875004887581 outside local mass 5.028584516339643e-35
+full compact b quadrature 256 logZ -4.1085323129118105 minimum sampled energy 0.005362187512218952 outside local mass 7.428317578976024e-26
+kappa 0.005 uniform candidates [(-100133.2655141167, 4.862068768047601e-12), (-100133.2655141167, 3.2456329096124383e-13), (-100012.3124098494, 8.58859005676927e-06), (-99701.46514591816, 1.0843759281665457e-05), (-98851.54473904124, 6.761158675833753e-06), (-98645.88486086877, 8.083246941531241e-06), (-98421.70874166925, 5.5096137771349446e-05), (-38749.05927728476, 2.596555152628939e-12)] best A/pi [ 0.75  0.75  0.75 -0.25  0.5   0.5   1.25  0.5   1.25  1.25  2.  ]
+folded/direct error 0.0
+finite extensive Hessian eigenvalues [ 11530.58334285  11662.25272131  11692.64918413  11950.75665372
+  12031.67275727  12467.68994829  12499.01684622  35003.89987657
+ 451918.33050922 580566.1872451 ] ward relative 1.700718281332312e-07
+candidate compact direction [ 0.  0.  0.  0.  0.  1.  0.  0. -1.  0.  0.] Haa Hbb Hab 49996.05007469654 23712.10139244795 -3.818422555923462 Gaussian reduction 0.0006148907080934105 fraction 1.2298785747568733e-08
+compact coarse minimum 0.0 at 0.0 local radius 0.06494040284092126 edge costs 49.96623684372753 49.96623684372753
+conditional connected response {'n': 32, 'dx': 0.0002, 'meanJ': np.float64(8.673617379884035e-19), 'diam': np.float64(49995.09276948416), 'cov': np.float64(0.000613654132973333), 'curvature': np.float64(49995.092155830025), 'fd': np.float64(49995.09215579678), 'var_b': np.float64(4.21741742461964e-05)} relative covariance vs Gaussian 0.9979889513635493
+conditional connected response {'n': 64, 'dx': 0.0001, 'meanJ': np.float64(5.888063474290828e-14), 'diam': np.float64(49995.1013784878), 'cov': np.float64(0.0006136321304455619), 'curvature': np.float64(49995.10076485567), 'fd': np.float64(49995.1007649102), 'var_b': np.float64(4.217416122204838e-05)} relative covariance vs Gaussian 0.9979531685366477
+charge-one path correlator Gaussian fixed/two/full 0.00024001896113935828 0.00024001896409130008 0.00024001896727862302 two/full 0.9999999867205372 finite k^2 C 0.004737784511596041
+charge-one rectangle coefficients [[4.0, 0.0], [4.0, 0.0], [4.0, 0.0], [4.0, 0.0]]
+nonlinear joint charge-one Wilson rectangle 20 1-Re W [0.00016005 0.00016005 0.00016005 0.00016005] Gaussian [0.00016 0.00016 0.00016 0.00016] relative difference [0.00029422 0.00029422 0.00029422 0.00029422] coordinate covariance [[2.0007462939344418e-05, 3.219211377645529e-09], [3.2192113776456848e-09, 4.218575186198319e-05]]
+nonlinear joint charge-one Wilson rectangle 40 1-Re W [0.00016001 0.00016001 0.00016001 0.00016001] Gaussian [0.00016 0.00016 0.00016 0.00016] relative difference [4.06608435e-05 4.06608435e-05 4.06608435e-05 4.06608435e-05] coordinate covariance [[2.000239370959937e-05, 3.217576351787821e-09], [3.217576351787926e-09, 4.2175059989242945e-05]]
+full compact b quadrature 128 logZ -4.116390136479083 minimum sampled energy 0.021855229511857033 outside local mass 1.1113545059770324e-35
+full compact b quadrature 256 logZ -4.117918742272812 minimum sampled energy 0.00546380877494812 outside local mass 1.0303287283914206e-22
+PASS conditional construction; no physical gate closure
