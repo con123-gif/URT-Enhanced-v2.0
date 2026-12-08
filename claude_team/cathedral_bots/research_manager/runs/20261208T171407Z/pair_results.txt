@@ -1,0 +1,11 @@
+convention 1.0 k 0 pair threshold 3.2873063604123955 completion margin 0.07507983673623853 shell Gram trace sectors 0.00023207169038575392 0.02003739295496523 shell rank 8
+convention 1.0 k 6 pair threshold 4.123233185447003 completion margin -0.37055146532401106 shell Gram trace sectors 0.00032490503245067865 0.028052752998172753 shell rank 8
+convention 1.0 k 12 pair threshold 3.3863838718604056 completion margin 0.04163307161915597 shell Gram trace sectors 0.00021869061782590768 0.0188820525142813 shell rank 8
+convention 1.0 k 18 pair threshold 2.8302356130720074 completion margin 0.1713622677664859 shell Gram trace sectors 0.0003130814545360886 0.027031888814288522 shell rank 8
+convention 1.0 min/max completion margin -0.37055146532401106 0.1713622677664859 nonnegative blocks 14
+convention 2.0 k 0 pair threshold 3.2873063604123955 completion margin 0.5408532804730619 shell Gram trace sectors 5.801792259643848e-05 0.005009348238741307 shell rank 8
+convention 2.0 k 6 pair threshold 4.123233185447003 completion margin 0.062468739015268615 shell Gram trace sectors 8.122625811266966e-05 0.007013188249543188 shell rank 8
+convention 2.0 k 12 pair threshold 3.3863838718604056 completion margin 0.5016164060394844 shell Gram trace sectors 5.467265445647692e-05 0.004720513128570325 shell rank 8
+convention 2.0 k 18 pair threshold 2.8302356130720074 completion margin 0.671202520526375 shell Gram trace sectors 7.827036363402215e-05 0.006757972203572131 shell rank 8
+convention 2.0 min/max completion margin 0.062468739015268615 0.671202520526375 nonnegative blocks 24
+PASS: no physical preparation selected; two-charge normal-ordered approximation only
