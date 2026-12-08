@@ -10,7 +10,8 @@ No ad hoc curvature force is inserted. As w->0, A->1, B->0, C->-kappa^2/4. This 
 Controls: straight, several logarithmic pitches, curvature powers kappa~s^(p-1) and six seeded smooth random log-curvature profiles. Nonconstant controls normalized to the same integral of (s kappa)^2 dx as golden over the chosen interval; not matched to physical bending energy int kappa^2 ds. For controls, local normal metric is modeled; global embedding/self-overlap not certified. Finite-width form projected onto just one transverse mode, so continuous trial values would be upper bounds to true eigenvalues; numerical quadrature/FEM not rigorous certified bounds. No full 2D eigenproblem or time evolution. Thin-limit count is exact in the continuum and tested against computation.
 
 ## Executed certificate
-JS local execution, 19 cases x four discretizations (two thin meshes and two finite widths). Piecewise-linear y finite elements, three-point Gauss longitudinal quadrature, 64-point transverse midpoint quadrature. Generalized tridiagonal negative inertia by LDL and bisection. All assertions in replay executed. No external measured constants or fitting. Data include the negative detuning levels and logs of adjacent physical beat-detuning ratios (width .15), plus local metric minimum and mesh comparisons. No zeta modes tested because the spectral observable is a fundamentally different geometric ladder, not candidate arithmetic frequencies. This is conventional spectral geometry and a scoped failure of golden uniqueness; not decisive falsification of the broad RH physical hypothesis. Limitations: fixed guide, scalar Dirichlet idealization, finite lengths, one transverse mode, no global nonoverlap verification, selected widths, finite numerical quadrature and no interval bounds/CI/lab. No independent physical derivation of b or w. No interacting tunnel construction. Next: require an autonomous geometry-selection mechanism with a separately measurable arithmetic observable; avoid another imposed-pitch scan.
+Same-session correction: initial archive had reversed square-root factor in the displayed beat-gap computation and a case-count typo (19 instead of 21). Corrected all beat gaps directly from stored eigenvalues using the stable detuning expression and cross-checked against the corrected ratio formula (maximum absolute log-gap discrepancy 8.881784197001252e-16). No eigenvalue, count or conclusion changed. Original commit retained in Git history; this correction required an extra commit rather than leaving erroneous numbers. Corrected replay was not independently rerun end-to-end.
+JS local execution, 21 cases x four discretizations (two thin meshes and two finite widths). Piecewise-linear y finite elements, three-point Gauss longitudinal quadrature, 64-point transverse midpoint quadrature. Generalized tridiagonal negative inertia by LDL and bisection. All assertions in replay executed. No external measured constants or fitting. Data include the negative detuning levels and logs of adjacent physical beat-detuning ratios (width .15), plus local metric minimum and mesh comparisons. No zeta modes tested because the spectral observable is a fundamentally different geometric ladder, not candidate arithmetic frequencies. This is conventional spectral geometry and a scoped failure of golden uniqueness; not decisive falsification of the broad RH physical hypothesis. Limitations: fixed guide, scalar Dirichlet idealization, finite lengths, one transverse mode, no global nonoverlap verification, selected widths, finite numerical quadrature and no interval bounds/CI/lab. No independent physical derivation of b or w. No interacting tunnel construction. Next: require an autonomous geometry-selection mechanism with a separately measurable arithmetic observable; avoid another imposed-pitch scan.
 
 ~~~json
 {
@@ -156,8 +157,8 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         4.0443283981806655
       ],
       "beatGaps": [
-        4.05376958403467,
-        4.044362206347895
+        4.053835585071951,
+        4.044363351628843
       ]
     },
     {
@@ -280,10 +281,10 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         4.044180478354103
       ],
       "beatGaps": [
-        4.05376958403467,
-        4.0443622056002715,
-        4.044183881935932,
-        4.044180498204564
+        4.053835585071951,
+        4.044363350881221,
+        4.044183902002163,
+        4.044180498556205
       ]
     },
     {
@@ -319,7 +320,7 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         9.424842632664076
       ],
       "beatGaps": [
-        9.424846753114327
+        9.424846908083722
       ]
     },
     {
@@ -428,8 +429,8 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         6.320328580981218
       ],
       "beatGaps": [
-        3.692082071697298,
-        6.34686888466719
+        3.6928975267100994,
+        6.346889666952234
       ]
     },
     {
@@ -469,8 +470,8 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         2.154283902180192
       ],
       "beatGaps": [
-        3.057621538064292,
-        2.1543117308808846
+        3.057621835962862,
+        2.154311743868443
       ]
     },
     {
@@ -514,9 +515,9 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         3.7378040362032454
       ],
       "beatGaps": [
-        5.333521324256889,
-        3.861504633607454,
-        3.7384602790967625
+        5.333689690123828,
+        3.86150543291028,
+        3.7384602958638298
       ]
     },
     {
@@ -556,8 +557,8 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         5.097364740502219
       ],
       "beatGaps": [
-        4.699772936982059,
-        5.098602262388812
+        4.699870795567814,
+        5.0986031552198225
       ]
     },
     {
@@ -601,9 +602,9 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         5.247031177689392
       ],
       "beatGaps": [
-        3.6054887525148795,
-        3.8559076213827517,
-        5.247010365422166
+        3.6055848916873288,
+        3.8559102497254463,
+        5.247010421925634
       ]
     },
     {
@@ -643,8 +644,8 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         4.011448198013595
       ],
       "beatGaps": [
-        2.390256288879716,
-        4.008626915951253
+        2.390276697865406,
+        4.0086289366493695
       ]
     },
     {
@@ -688,9 +689,9 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         2.991397861397055
       ],
       "beatGaps": [
-        4.1222420203214565,
-        3.7694553013826924,
-        2.996390802991919
+        4.122320816420391,
+        3.7694565694926108,
+        2.9963908314349177
       ]
     },
     {
@@ -730,8 +731,8 @@ JS local execution, 19 cases x four discretizations (two thin meshes and two fin
         5.705980323546377
       ],
       "beatGaps": [
-        2.8576317512770886,
-        5.7056224962118165
+        2.857676656821451,
+        5.7056252217211325
       ]
     }
   ]
@@ -793,7 +794,7 @@ function run(){
   if(coarse.nneg!==thin.nneg)throw Error("refine count");
   let rel=0;for(let j=0;j<thin.nneg;j++)rel=Math.max(rel,Math.abs(coarse.energies[j]/thin.energies[j]-1));maxRef=Math.max(maxRef,rel);
   let dw=null;if(thin.nneg&&w05.nneg===thin.nneg){dw=Math.max(...thin.energies.map((e,i)=>Math.abs(w05.energies[i]/e-1)));maxWidth=Math.max(maxWidth,dw);}
-  rows.push({name:c.name,L:c.L,thin,w05,w15,rel,dw,logGaps:thin.energies.slice(1).map((v,i)=>Math.log(thin.energies[i]/v)),beatGaps:w15.energies.slice(1).map((v,i)=>Math.log((Math.sqrt((Math.PI/.15)**2+w15.energies[i])+Math.sqrt((Math.PI/.15)**2))/(Math.sqrt((Math.PI/.15)**2+v)+Math.sqrt((Math.PI/.15)**2))*w15.energies[i]/v))});
+  rows.push({name:c.name,L:c.L,thin,w05,w15,rel,dw,logGaps:thin.energies.slice(1).map((v,i)=>Math.log(thin.energies[i]/v)),beatGaps:w15.energies.slice(1).map((v,i)=>Math.log((Math.sqrt((Math.PI/.15)**2+v)+Math.sqrt((Math.PI/.15)**2))/(Math.sqrt((Math.PI/.15)**2+w15.energies[i])+Math.sqrt((Math.PI/.15)**2))*w15.energies[i]/v))});
  }
  if(maxRef>.01)throw Error("refinement "+maxRef);
  return {goldenB:bg,goldenG:qg*qg/4,goldenAsymptoticLogGap:2*Math.PI/Math.sqrt(qg*qg/4-.25),solves:cases.length*4,maxRef,maxWidth,rows};
