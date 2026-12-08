@@ -1,0 +1,29 @@
+active dimension 28 hidden dimension 8
+Hamiltonian angle 2.39996323 max populations 0.00479481562 0.000653999996 current range -0.343832822 0.384908545 errors Q E refinement reverse 2.14e-13 9.01e-13 3.81e-10 9.94e-13
+initial current slope predicted/measured 0.554087346122 0.554087346218; mean sector odds 0.146769928964; max absolute current 0.00060722085707
+Hamiltonian angle 0 max populations 0.052784732 0.00563752545 current range -0.190649775 0.204225985 errors Q E refinement reverse 2.69e-12 1.36e-11 1.35e-09 5.14e-12
+initial current slope predicted/measured 0.554087346122 0.554087345899; mean sector odds 0.0926358519506; max absolute current 0.0075590718916
+local relaxation Q 1 energy drop 1.96416936e-06 projected gradient 0.00477638098 -> 1.6619727e-06
+relaxation angle 2.39996323 Q 1 starts 6 energy range 1.00132863 1.00133124 P3/P5 ranges 3.87547996e-07 5.30352478e-07 / 1.29873561e-09 1.45481248e-09 current -9.44533034e-06 0.00930220397 max residual 2.02e-07 min tangent eig -9.31e-11 second 0.0419
+local relaxation Q 4 energy drop 1.15428765e-05 projected gradient 0.0117407176 -> 6.40243356e-08
+relaxation angle 2.39996323 Q 4 starts 6 energy range 4.00537964 4.00542361 P3/P5 ranges 6.84549742e-07 1.15018447e-06 / 2.39154634e-09 2.96324631e-09 current -0.0111439224 1.32747391e-05 max residual 3.67e-07 min tangent eig -2.87e-11 second 0.156
+local relaxation Q 16 energy drop 4.81896401e-05 projected gradient 0.0256242544 -> 1.28577971e-09
+relaxation angle 2.39996323 Q 16 starts 6 energy range 16.0216129 16.0218591 P3/P5 ranges 8.12747026e-07 1.47868962e-06 / 3.22001326e-09 3.70191568e-09 current -0.0196188617 4.02107504e-06 max residual 1.18e-06 min tangent eig -8.23e-11 second 0.369
+local relaxation Q 4 energy drop 8.85118521e-06 projected gradient 0.00975748735 -> 2.54878238e-07
+relaxation angle 0 Q 4 starts 6 energy range 13.1210272 13.121068 P3/P5 ranges 3.0884973e-06 5.10973783e-06 / 1.79782478e-08 2.24644573e-08 current -0.0123764115 1.53993731e-05 max residual 6.21e-07 min tangent eig -1.2e-10 second 0.12
+source-free return probability sector 0 -> other 0
+source-free return probability sector 1 -> other 0
+pump-conditioned mean squared cross gain sector 0 -> other 0.000583131062241 step discrepancy 2.61e-12
+pump-conditioned mean squared cross gain sector 1 -> other 0.000593909330402 step discrepancy 3.37e-13
+hidden pump sector 0 Q 1 eight linear growth range 0.024390098343 0.0419113415909
+  seeded nonlinear growth factor 20.0855368233 linear 20.0855369232 rel discrepancy 6.78e-09
+hidden pump sector 0 Q 4 eight linear growth range 0.00410805274497 0.0562392036219
+  seeded nonlinear growth factor 20.0855367991 linear 20.0855369232 rel discrepancy 7.17e-09
+hidden pump sector 0 Q 16 eight linear growth range 3.65330339601 4.13686075413
+  seeded nonlinear growth factor 20.0862638423 linear 20.0862638458 rel discrepancy 1.91e-10
+hidden pump sector 1 Q 1 eight linear growth range 2.22044604927e-16 4.4408920985e-16
+hidden pump sector 1 Q 4 eight linear growth range 1.7447494207e-16 0.11075501043
+  seeded nonlinear growth factor 20.0084598402 linear 20.008459977 rel discrepancy 7.49e-09
+hidden pump sector 1 Q 16 eight linear growth range 0.62337192378 1.16888201815
+  seeded nonlinear growth factor 19.4837713921 linear 19.4837713971 rel discrepancy 3.22e-10
+ALL ASSERTIONS PASSED; numerical constrained minima not globally certified
