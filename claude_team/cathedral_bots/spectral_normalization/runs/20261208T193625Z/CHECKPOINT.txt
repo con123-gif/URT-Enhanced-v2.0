@@ -1,0 +1,323 @@
+===== REPORT.md =====
+# Native compact curvature-sector screening and winding-neutral charge-one pair
+20261208T193625Z. Conditional construction; manager review requested. No RH work, no physical gate closure or user notification.
+
+## Provenance and coordination
+Read original Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading relevant RESEARCH_STATE 49a8725893dadb19398c6016b2cfdb822922d7a3. Materialized all seven requested December 8 source archives and inspected their main reports. Original native Q125 source executed from hidden_exchange_and_native_charge archive (SHA256 printed); all its native intertwiners, original 192/528 Wilson gauge+Ward tests passed. Private search recovered own 153301Z and 163417Z reports and sibling source/native-computation reports. Read previous own 183658Z report, gauge_pole 192051Z executable blob aaeab3c5ae22fa46b6df45c2b35a7b1d18f7d1dc (full compact 50-state HMC and collective circles), source_interactions 191659Z blob df974a0d9d714570069793113df864648bff99f2 (neutral binding), manager 191342Z report (joint compact transfer, next instructions). Latest full HMC chain arrays are not published/available to this run; gauge worker reported only 50 retained states, no reliable equilibrium. We use its nonflat saddle and curvature circle to construct a distinct conditional two-coordinate measure; not claiming the full state was sampled. Full historical audit not completed. No fitted input, Delta, target, measured numbers or ad-hoc H64 divisor; kappa=.005 and 0 inherited declared sensitivity controls, not derived physical scales. Original imports print historical diagnostics that are not used in new response.
+
+## Construction: exact winding-neutral charge-one external correlator
+Use actual extensive action S=-1/2 sum_q c_q sum_m log det(h_q(A)^2+kappa^2 mu_m), c=(6,18,18), q=(1,2/3,1/3), all 888 squared chiral masses (196 zeros). All 528 compact gauge coordinates have period 6pi. Positive measure exp(-S) dA, normalized (density extends continuously as determinant powers at zero eigenvalues); no additional bare term. Gauge-pole sibling observed significant global curvature sector fluctuations. On 6x2^3 choose A(t,a)=A0+t e_x+a cos(k.x) u, k=(pi,pi,pi,0), four temporal link directions u with exp(i k.D)=1, all others zero. Both coordinates are compact circles of period 6pi. t changes actual curvature, not a pure toron. u is precisely conserved. The first attempt used all 8 temporal links and failed the Ward check; corrected by using exactly the 4 even-parity directions, before any calculation of physical output. Translation gives S(t,a)=S(t,-a). Exact order-two Fourier folding produces 24 Hermitian 8x8 blocks per charge; 6 direct real-space determinant comparisons and periodicity tests pass. This chart is a restricted conditional measure, not a marginal of the full 528-link measure.
+
+For eight complementary two-step paths, displacement (2,-1,-1,-1), repeat six times to close. Four paths see phase increment 12a cos(k.x), others zero. For each path b, define P_b(x)=exp(i L_b(x).A), with oriented integral incidence, charge exactly one, and pair observable C=mean_b |sum_x cos(k.x) P_b(x)|^2/(144 V). Any constant reference phase per path cancels; arbitrary uniform toron multiplies each path by the same phase at every x and cancels identically, as does local gauge transformation. This fixes the prior reference-dependent sine observable. On the chart C=V sin^2(12a)/288. A conserved neutral pair between opposite-parity sites is exp(i24a); the two winding paths carry opposite unit charges. These are winding-neutral physical *lattice* observables, not yet a photon pole. If a common external source J couples to C, normalized free energy F(J)=-log E exp(J C) has F''(0)=-Var(C), with connected covariance exactly included. For unit pair cos(24a) this is the same statement without length-normalized structure factor. No identification of a nonlocal compact pair susceptibility with local Maxwell coefficient.
+
+## Executed results
+First construct local a interval +/-8 sigma, t windows at all sampled low curvature minima. Both kappa controls, 20/36-point product Gauss-Legendre, six direct determinant comparisons, random gauge/toron and path closure checks all pass. At kappa=.005 C=.00048323775942188336, equal-sector conditional means .0004832377593780614 and .00048323775946570524. At zero C=.0004823174525635864. Refinement about 1.25e-7 absolute. Mixed covariance with curvature cos t and sin t of order -8e-11, numerical precision not enough to certify tiny values. The curvature mixture therefore cannot be claimed to screen the local pair by an order-one amount on this chart.
+
+Second, scan both full compact circles at 48x48 and optimize all sampled basins. Both controls locate 26 minima, with two near (t,a)=(-3pi/2,0),(0,0). Other sampled minima higher by >=37969 action units. For .005 integrate two wells in rotated 8-sigma windows, 18 and 30 nodes each dimension. C=.0004832377603255679, Var(C)=4.643421986970297e-7, curvature variance 0.49999958310051446, mixed ~-8e-11. Despite half-unit curvature variance, actual external neutral pair fluctuations remain weak. The .005 full-chart refinement completed; zero control timed out after its 18-node calculation, and its 30-node completion is NOT claimed. Local cylinder both controls complete. No global coverage proof; a grid plus optimization and truncated localized integration does not certify all basins or tails. Prior conditional curvature mixture is not the full compact physical state.
+
+## Constructive exact current/contact identity, independent second check
+For normalized conditional weight e^-S(a) on [-L,L], J=S_a is the connected determinant current and D=S_aa the seagull. For differentiable O, E[J O]=E[O']-[O e^-S]_-L^L/Z. With O=J and E J=0 (even action), E D-Var J=[J e^-S]_-L^L/Z; on the full compact circle periodic boundaries cancel exactly. Thus a shift of an integrated coordinate has zero free energy curvature, but it does NOT mean an external neutral Wilson pair has zero susceptibility. Choose O=sin(24a), odd; E J O = 24 E cos(24a)-boundary. This is a charge-one neutral Wilson-pair Ward identity with explicit contact and connected current. The executed fixed-well 64-node quadrature, two finite difference steps, both controls and both low wells, all 8 assertions passed: at .005 t=0, h=2e-5, seagull=49519.09965340317, covariance=49520.842104116484, residual=-1.7424507133109728 (3.52e-5 relative), mixed=23.86082817537355, contact=23.860827490553284, boundary=1.7196872981538978e-12, actual pair characteristic=.9942011454397202, external pair susceptibility=6.686530809385527e-5. At zero pair characteristic=.994212189118214 and susceptibility=6.661160104315389e-5. Largest relative seagull cancellation error 2.19e-4 and mixed identity error <3.3e-6; finite differences of extensive action suffer cancellation. The nonzero pair response is physically distinct from the integrated-coordinate shift, and does not measure absolute alpha. No history/vertex dynamical measure derived; masses come from original history operator only.
+
+## Next concrete repair / handoff
+Gauge-pole worker: retain actual complex winding-neutral P_b(x)P_b(y)*, no selected sine reference, sample multiple nonflat/conjugate and toron states, use this exact structure-factor insertion and covariance contact identity on same full compact sample. Derive response at several separations and lower physical momenta; use Wilson loop time-length derivative rather than identify the raw structure factor with coupling. Source-interactions worker: derive local neutral pair transfer coupling to this spatial unit-charge Wilson insertion in the shared time-sliced state, including all history and vertex fields. Manager independently reproduce and audit; full normalized joint history/vertex plus gauge measure, continuum pole and physical charge-time identification remain open. No notification candidate. No original research or RH file changed.
+
+## Reproduction
+Extract bundled sections to named files. Python NumPy SciPy SymPy, original dependencies, OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py ROOT; same for score.py and global_chart.py. ROOT is original repository checkout on newtons-cathedral or extracted final_selection/charged_native. Exact captured stdout and first failed run log included. global_chart.py timed out before final zero refinement; rerun to finish. No CI or independent manager reproduction yet.
+
+===== certificate.py =====
+"""Q161 compact curvature sector mixture and winding-neutral source. Run with ROOT=original repo or extracted charged_native: OPENBLAS_NUM_THREADS=1 python -u certificate.py ROOT"""
+import sys,runpy,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.optimize import minimize_scalar
+from scipy.integrate import quad_vec
+from numpy.polynomial.legendre import leggauss
+root=Path(sys.argv[1]); src=next(root.rglob('Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'))
+print('Q125 SHA256',hashlib.sha256(src.read_bytes()).hexdigest(),flush=True)
+d=runpy.run_path(str(src)); S=np.asarray(d['S']); axis=d['axis']; e=np.array([eigh(x)[1][:,1] for x in S]); R=np.zeros((444,444),complex); L=R.copy()
+for i,j,_ in d['links']:
+ a,b=d['jfield'][i,j]; w=float(a)+np.sqrt(5)*float(b); U=(np.eye(2)+S[i]@S[j])/np.sqrt(2*(1+axis[i]@axis[j])); R[i,j]=1j*w;L[i,j]=1j*w*np.vdot(e[i],U@e[j]);R[j,i]=R[i,j].conjugate();L[j,i]=L[i,j].conjugate()
+mu=np.r_[eigh(R,eigvals_only=True),eigh(L,eigvals_only=True)]**2
+assert len(mu)==888 and sum(mu<1e-12)==196 and abs(sum(mu)-4*(16896+4608*np.sqrt(5)))<1e-7
+v=d['v61'];g,g5=v.gamma_matrices();r=float(v.R_EXACT);M=float(v.M_EXACT);D=np.array(v.DIRECTIONS);I=np.eye(4)
+F=g5@np.array([(g[a+1]-r*I)/2 if a<3 else (g[0]-I)/16 for a in range(11)]);B=F.conj().transpose(0,2,1); onsite=(3*r+1-M)*g5
+pairs=[(1.,6),(2/3,18),(1/3,18)];assert abs(sum(q*q*c for q,c in pairs)-16)<1e-12
+shape=np.array([6,2,2,2]);ids=np.array(list(np.ndindex(*shape)));V=len(ids);p=2*np.pi*(ids+[.5,0,0,0])/shape; mode=np.array([3,1,1,0]);k=2*np.pi*mode/shape; ind=np.ravel_multi_index(((ids+mode)%shape).T,shape);keep=np.where(np.arange(V)<ind)[0];pd=p[keep]@D.T;qd=p[ind[keep]]@D.T
+base=np.pi*np.array([.75,-2.25,-2.25,2.75,.5,.5,2.75,-2.5,-.25,-.25,-2.5]);curv=np.eye(11)[0];u=np.r_[np.zeros(3),(np.cos(D[3:]@k)>.5).astype(float)];phase=np.cos(ids@k);assert abs(u@(1-np.exp(-1j*D@k)))<1e-12
+# Unit Wilson winding: complementary temporal links repeated six times, closed on this lattice.
+b=np.arange(3,11);c=np.array([np.flatnonzero(np.all(D==np.array([2,-1,-1,-1])-D[j],axis=1))[0] for j in b]);end=(ids[:,None,:]+D)%shape;dst=np.ravel_multi_index(end.transpose(2,0,1),shape);step=dst[dst[:,b[0]],c[0]];route=[np.arange(V)]
+for _ in range(6):route.append(step[route[-1]])
+assert np.array_equal(route[0],route[-1])
+def loops(A):
+ block=np.stack([A[:,j]+A[dst[:,j],l] for j,l in zip(b,c)],axis=1);return sum(block[z] for z in route[:-1])
+ref=loops(np.tile(base,(V,1)));da=loops(phase[:,None]*u);dt=loops(np.tile(curv,(V,1)));assert np.max(abs(dt))<1e-12;assert np.max(abs(da-12*phase[:,None]*u[b]))<1e-12
+# Winding-neutral Fourier structure factor for a single charge-one path, averaged over paths.
+# On this chart it is V sin^2(12a)/144. No arbitrary Wilson-charge divisor: 12 is path length.
+def pair(a):return np.mean(u[b])*V*np.sin(12*a)**2/144
+rng=np.random.default_rng(841);A=rng.normal(size=(V,11));gauge=rng.normal(size=V);tor=.71*D[:,0]/shape[0]
+def obs(A):return np.mean(abs(phase@np.exp(1j*(loops(A)-ref))/(12*np.sqrt(V)))**2)
+assert abs(obs(A)-obs(A+gauge[:,None]-gauge[dst]))<1e-12 and abs(obs(A)-obs(A+tor))<1e-12
+for a in rng.normal(size=8):assert abs(obs(base+phase[:,None]*u*a)-pair(a))<1e-12
+# Full determinant on the order-two Fourier subspace; exact folded momentum blocks.
+def action(t,a,mm,w):
+ val=0.;z=base+t*curv
+ for q,cnt in pairs:
+  ep=np.exp(1j*(pd+q*z));eq=np.exp(1j*(qd+q*z));cs=np.cos(q*a*u);sn=1j*np.sin(q*a*u)
+  def block(ep,eq):return onsite+np.einsum('pj,jab->pab',ep*cs,F)+np.einsum('pj,jab->pab',ep.conj()*cs,B)
+  X=block(ep,eq);Y=block(eq,ep)
+  # Forward hopping from p' to p with coefficient at source x; backward is adjoint.
+  J=np.einsum('pj,jab->pab',eq*sn,F)+np.einsum('pj,jab->pab',ep.conj()*sn.conj(),B)
+  H=np.concatenate([np.concatenate([X,J],axis=2),np.concatenate([J.conj().transpose(0,2,1),Y],axis=2)],axis=1)
+  assert np.max(abs(H-H.conj().transpose(0,2,1)))<1e-10
+  E=np.linalg.eigvalsh(H)**2;den=E[:,:,None]+mm;assert den.min()>1e-20
+  val-=.5*cnt*np.sum(np.log(den)@w)
+ return val
+# Direct real-space verification, no assumed folded identity.
+ix=np.broadcast_to(4*np.arange(V)[:,None,None,None]+np.arange(4)[None,None,:,None],(V,11,4,4));iy=np.broadcast_to(4*dst[:,:,None,None]+np.arange(4)[None,None,None,:],(V,11,4,4));signs=np.where(ids[:,None,0]+D[:,0]>=shape[0],-1,1)
+def direct(t,a,mm,w):
+ A=base+t*curv+a*phase[:,None]*u;val=0.
+ for q,cnt in pairs:
+  hop=signs[:,:,None,None]*np.exp(1j*q*A)[:,:,None,None]*F;H=np.kron(np.eye(V),onsite);np.add.at(H,(ix,iy),hop);np.add.at(H,(iy,ix),hop.conj());E=np.linalg.eigvalsh(H)**2;val-=.5*cnt*np.sum(np.log(E[:,None]+mm)@w)
+ return val
+for kap in (0.,.005):
+ m=kap**2*mu;_,idx=np.unique(np.round(m,12),return_inverse=True);w=np.bincount(idx);mm=np.bincount(idx,weights=m)/w;assert np.max(abs(m-mm[idx]))<1e-11
+ f=lambda t,a:action(t,a,mm,w)
+ for t,a in [(0.,0.),(.23,.014),(-1.2,.19)]:assert abs(f(t,a)-direct(t,a,mm,w))<1e-6,(t,a,f(t,a)-direct(t,a,mm,w))
+ T=6*np.pi;assert abs(f(0,.01)-f(T,.01))<1e-6;assert abs(f(.21,.03)-f(.21,-.03))<1e-6
+ mesh=np.linspace(-T/2,T/2,145);vals=np.array([f(t,0) for t in mesh]);mins=[]
+ for i in range(len(mesh)-1):
+  if vals[i]<=vals[(i-1)%(len(mesh)-1)] and vals[i]<=vals[i+1]:
+   x=minimize_scalar(lambda t:f(t,0),bounds=(mesh[i]-T/144,mesh[i]+T/144),method='bounded',options={'xatol':1e-10}).x;x=(x+T/2)%T-T/2
+   if not any(abs((x-y+T/2)%T-T/2)<1e-5 for y in mins):mins.append(x)
+ es=np.array([f(t,0) for t in mins]);emin=es.min();print('kap',kap,'minima',list(zip(mins,es-emin)),flush=True)
+ # Local nonlinear quadrature in a about zero, sector-complete t windows. Inherited saddle chart, not full a circle.
+ hh=.0002; K=np.array([[(f(t+hh,0)+f(t-hh,0)-2*f(t,0))/hh**2,(f(t,hh)+f(t,-hh)-2*f(t,0))/hh**2] for t in mins]);print('curvatures',K.tolist(),flush=True)
+ good=(es-emin<40)&(K[:,0]>0)&(K[:,1]>0);assert good.any();a_lim=8/np.sqrt(K[good,1].min());print('local amplitude bound',a_lim,flush=True)
+ def integrate(n):
+  nodes,weights=leggauss(n);out=np.zeros(7);per=[]
+  for t,ee,(kt,ka),ok in zip(mins,es,K,good):
+   if not ok:continue
+   dt=8/np.sqrt(kt);z=np.zeros(7)
+   for x,wx in zip(nodes,weights):
+    tt=t+dt*x
+    for y,wy in zip(nodes,weights):
+     aa=a_lim*y;S=f(tt,aa);weight=wx*wy*dt*a_lim*np.exp(emin-S);pval=pair(aa)
+     # curvature sector order parameter on native triangle (unit charge), and nonlinear mixed covariance
+     z+=weight*np.array([1,pval,aa*aa,np.cos(tt),pval*np.cos(tt),np.sin(tt),pval*np.sin(tt)])
+   per.append((float(t),float(z[0]),float(z[1]/z[0])));out+=z
+  out/=out[0];print('RULE',kap,n,'sector',per,'pair',out[1],'a2',out[2],'mixed',out[4]-out[1]*out[3],out[6]-out[1]*out[5],flush=True);return out
+ x=integrate(20);y=integrate(36);print('refinement',kap,np.max(abs(x-y)),flush=True)
+ # Do not assert relative accuracy for nearly-zero mixed correlator. Report finite numerical error.
+ assert abs(x[1]-y[1])<2e-6
+ print('PASS',kap,flush=True)
+
+===== global_chart.py =====
+"""Reuses the executed native setup and exact block code from certificate.py.
+Run: OPENBLAS_NUM_THREADS=1 python -u global_chart.py ROOT
+Full compact two-dimensional *conditional* Haar chart; numerical localization,
+not certified global integration or a full 528-link marginal.
+"""
+from pathlib import Path
+exec(compile(Path(__file__).with_name('certificate.py').read_text().split('for kap in (0.,.005):')[0],'certificate.py','exec'))
+from scipy.optimize import minimize
+T=6*np.pi
+for kap in (.005,0.):
+ m=kap**2*mu;_,idx=np.unique(np.round(m,12),return_inverse=True);w=np.bincount(idx);mm=np.bincount(idx,weights=m)/w
+ def fun(z):return action(*z,mm,w)
+ def wrap(z):return (z+T/2)%T-T/2
+ # Sample both compact periods, locate all sampled basins (not exhaustive proof).
+ N=48;grid=np.arange(N)*T/N-T/2;arr=np.array([[fun((t,a)) for a in grid] for t in grid]);mask=np.ones_like(arr,dtype=bool)
+ for i in (-1,0,1):
+  for j in (-1,0,1):
+   if i or j:mask&=arr<=np.roll(np.roll(arr,i,axis=0),j,axis=1)
+ mins=[]
+ for i,j in zip(*np.where(mask)):
+  sol=minimize(fun,[grid[i],grid[j]],method='Nelder-Mead',options={'xatol':1e-8,'fatol':1e-6,'maxiter':500});z=wrap(sol.x)
+  if not any(np.linalg.norm(wrap(z-y))<1e-5 for y in mins):mins.append(z)
+ es=np.array([fun(z) for z in mins]);emin=es.min();print('GLOBAL',kap,'mesh',N,'candidate count',len(es),'sampled minima',[(z.tolist(),float(ee-emin)) for z,ee in zip(mins,es)],flush=True)
+ # Retain all located low wells; local quadrature is over disjoint, rotated 8-sigma squares.
+ hh=.0002;coords=np.eye(2)*hh;sel=[]
+ for z,ee in zip(mins,es):
+  if ee-emin>40:continue
+  H=np.array([[(fun(z+x+y)-fun(z+x-y)-fun(z-x+y)+fun(z-x-y))/(4*hh**2) for x in coords] for y in coords]);ev,U=np.linalg.eigh(H);assert ev.min()>0;A=U@np.diag(8/np.sqrt(ev));sel.append((z,A));print('well',kap,z.tolist(),ev.tolist(),flush=True)
+ assert sel
+ def integr(n):
+  x,wgt=leggauss(n);out=np.zeros(8);parts=[]
+  for z,A in sel:
+   local=np.zeros(8)
+   for i in range(n):
+    for j in range(n):
+     tt,aa=z+A@np.array([x[i],x[j]]);weight=wgt[i]*wgt[j]*abs(np.linalg.det(A))*np.exp(emin-fun((tt,aa)));pval=pair(aa)
+     # Two compact charge-one observables: winding-neutral pair and native curvature direction exp(it).
+     local+=weight*np.array([1,pval,np.cos(tt),np.sin(tt),pval*np.cos(tt),pval*np.sin(tt),pval*pval,np.cos(12*aa)])
+   out+=local;parts.append((z.tolist(),float(local[0]),float(local[1]/local[0])))
+  out/=out[0];print('GLOBAL_RULE',kap,n,'parts',parts,'pair',out[1],'mixed',out[4]-out[1]*out[2],out[5]-out[1]*out[3],'pair_susceptibility',out[6]-out[1]**2,'curvature_variance',1-out[2]**2-out[3]**2,flush=True);return out
+ x=integr(18);y=integr(30);print('global refinement',kap,np.max(abs(x-y)),flush=True);assert abs(x[1]-y[1])<2e-6
+print('GLOBAL conditional chart complete',flush=True)
+
+===== score.py =====
+"""Current/seagull and winding-neutral charge-one pair Ward checks, fixed curvature well."""
+from pathlib import Path
+exec(compile(Path(__file__).with_name('certificate.py').read_text().split('for kap in (0.,.005):')[0],'certificate.py','exec'))
+for kap in (0.,.005):
+ m=kap**2*mu;_,idx=np.unique(np.round(m,12),return_inverse=True);w=np.bincount(idx);mm=np.bincount(idx,weights=m)/w
+ for t in (0.,-1.5*np.pi):
+  f=lambda a:action(t,a,mm,w);S0=f(0);h0=.0002;K=(f(h0)+f(-h0)-2*S0)/h0**2;L=8/np.sqrt(K);nodes,weights=leggauss(64);a=L*nodes;ss=np.array([f(x)-S0 for x in a]);weight=weights*L*np.exp(-ss);Z=weight.sum();weight/=Z
+  for h in (2e-5,1e-5):
+   up=np.array([f(x+h)-S0 for x in a]);dn=np.array([f(x-h)-S0 for x in a]);J=(up-dn)/(2*h);dia=(up+dn-2*ss)/h**2;ave=lambda x:float(weight@x);cov=ave(J*J)-ave(J)**2;cross=ave(J*np.sin(24*a))-ave(J)*ave(np.sin(24*a));ward=24*ave(np.cos(24*a));sus=ave(np.cos(24*a)**2)-ave(np.cos(24*a))**2
+   # For fixed interval the integration by parts correction is explicit at endpoints.
+   edge=(np.exp(S0-f(L))*np.sin(24*L)-np.exp(S0-f(-L))*np.sin(-24*L))/Z
+   print('SCORE',kap,t,h,'dia',ave(dia),'cov',cov,'difference',ave(dia)-cov,'relative',abs(ave(dia)-cov)/cov,'mixed',cross,'ward',ward,'boundary',edge,'pair_characteristic',ave(np.cos(24*a)),'susceptibility',sus,flush=True)
+   assert abs(cross-(ward-edge))<.0002 and abs(ave(dia)-cov)/cov<.0005
+print('SCORE PASS',flush=True)
+
+===== output.txt =====
+Q125 SHA256 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+ORIGINAL 192/528 v61 with seven real charges: gauge + Ward orders 1,2 PASS
+Q125a source-derived coherent charged Wilson join: PASS
+Physical time, relative kinetic scale and stable 4D photon residue OPEN
+kap 0.0 minima [(np.float64(9.424777948640248), np.float64(38059.40287346952)), (np.float64(-4.712389037672387), np.float64(9.313225746154785e-10)), (np.float64(7.393301970637367e-09), np.float64(0.0)), (np.float64(4.71238906212082), np.float64(38059.40287347045))]
+curvatures [[378613.6396229267, 42081.34487271309], [363332.35912024975, 49616.582691669464], [363332.4056863785, 49616.582691669464], [378613.68618905544, 42081.34487271309]]
+local amplitude bound 0.03591505719417351
+RULE 0.0 20 sector [(-4.712389037672387, 4.679577394620645e-05, 0.0004824418513906527), (7.393301970637367e-09, 4.679577396954202e-05, 0.0004824418513844487)] pair 0.00048244185138755075 a2 2.016005286086811e-05 mixed -8.031959944148834e-11 -8.031650957371697e-11
+RULE 0.0 36 sector [(-4.712389037672387, 4.6796944977002495e-05, 0.0004823174525837506), (7.393301970637367e-09, 4.6796944977087144e-05, 0.00048231745254342223)] pair 0.0004823174525635864 a2 2.0154944208454062e-05 mixed -8.048441714524415e-11 -8.046429852710119e-11
+refinement 0.0 1.2439882396436024e-07
+PASS 0.0
+kap 0.005 minima [(np.float64(9.4247779488344), np.float64(37969.08765754104)), (np.float64(-4.712389038097817), np.float64(0.0)), (np.float64(-4.9898307707962886e-09), np.float64(0.0)), (np.float64(4.712388992340459), np.float64(37969.08765754104))]
+curvatures [[378124.78840351105, 41994.12651360035], [362931.65758252144, 49521.77405357361], [362931.65758252144, 49521.77405357361], [378124.78840351105, 41994.07994747162]]
+local amplitude bound 0.03594942015421425
+RULE 0.005 20 sector [(-4.712389038097817, 4.686637994416559e-05, 0.00048336240097898654), (-4.9898307707962886e-09, 4.6866379966768994e-05, 0.00048336240093588593)] pair 0.0004833624009574363 a2 2.019863225673027e-05 mixed -8.032156962657112e-11 -8.029998736260036e-11
+RULE 0.005 36 sector [(-4.712389038097817, 4.686755276982524e-05, 0.0004832377593780614), (-4.9898307707962886e-09, 4.686755276402174e-05, 0.00048323775946570524)] pair 0.00048323775942188336 a2 2.0193513778500943e-05 mixed -8.044523242532221e-11 -8.048900136886986e-11
+refinement 0.005 1.246415355529262e-07
+PASS 0.005
+
+===== global_output.txt =====
+Q125 SHA256 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+ORIGINAL 192/528 v61 with seven real charges: gauge + Ward orders 1,2 PASS
+Q125a source-derived coherent charged Wilson join: PASS
+Physical time, relative kinetic scale and stable 4D photon residue OPEN
+GLOBAL 0.005 mesh 48 candidate count 26 sampled minima [([-9.42477796076938, -9.42477796076938], 37969.08765754197), ([9.407984242340977, -6.029461140807625], 72505.37809239607), ([-9.410826522725042, -3.395234053076509], 72523.31684076414), ([-9.424777933948375, 2.7008773884062975e-08], 37969.08765754197), ([-9.41082650925254, 3.3952345745354062], 72523.31684076507), ([9.407984242340977, 6.029461140807625], 72505.37809239607), ([-7.590987729395547, -9.424777874519059], 102862.65873122308), ([-6.524648881108044, -5.9126328950151965], 126762.67029208038), ([-6.524648881108044, 5.9126328950151965], 126762.67029208038), ([-4.712388985588092, 9.424777822441634], 60131.11298311222), ([-4.7376246642937385, -5.623917936769706], 67058.6360199796), ([-4.7123889788304485, -1.5555201571260113e-08], 9.313225746154785e-10), ([-4.7376245748052295, 5.623918068188269], 67058.6360199796), ([1.7640040539390611e-09, 9.424777944834336], 60131.11298311222), ([0.025235701423246937, -5.623917850701927], 67058.63601998053), ([-1.2844052932337036e-08, -4.2958026469364086e-08], 0.0), ([0.025235686830404447, 5.623918090300707], 67058.6360199796), ([1.8122597983959956, -5.912632632624886], 126762.67029208038), ([1.8122597983959956, 5.912632632624886], 126762.67029208038), ([2.878598935001172, -9.424777939385606], 102862.65873122308), ([4.712388977614664, -9.424777953464279], 37969.08765754104), ([4.729182698293561, -6.029461216059051], 72505.37809239421), ([4.698437501276988, -3.395234293101912], 72523.31684076507), ([4.7123890373488315, -1.5868506508809332e-08], 37969.08765754197), ([4.698437517794094, 3.3952341811001165], 72523.31684076507), ([4.729182698293561, 6.029461216059051], 72505.37809239421)]
+well 0.005 [-4.7123889788304485, -1.5555201571260113e-08] [49521.80897817005, 362931.59937486064]
+well 0.005 [-1.2844052932337036e-08, -4.2958026469364086e-08] [49521.82061970234, 362931.6110163927]
+GLOBAL_RULE 0.005 18 parts [([-4.7123889788304485, -1.5555201571260113e-08], 4.6858286653384275e-05, 0.00048406924042071405), ([-1.2844052932337036e-08, -4.2958026469364086e-08], 4.6858286671730155e-05, 0.0004840692388817874)] pair 0.0004840692396512507 mixed -8.002812903465037e-11 -7.925874892381404e-11 pair_susceptibility 4.5873400653846377e-07 curvature_variance 0.499999599132337
+GLOBAL_RULE 0.005 30 parts [([-4.7123889788304485, -1.5555201571260113e-08], 4.686755272437259e-05, 0.0004832377602818347), ([-1.2844052932337036e-08, -4.2958026469364086e-08], 4.6867552720606694e-05, 0.00048323776036930096)] pair 0.0004832377603255679 mixed -8.044519981794188e-11 -8.048896431626061e-11 pair_susceptibility 4.643421986970297e-07 curvature_variance 0.49999958310051446
+global refinement 0.005 2.47310219358976e-06
+GLOBAL 0.0 mesh 48 candidate count 26 sampled minima [([-9.42477796076938, -9.42477796076938], 38059.402873468585), ([9.407986159123869, -6.030807516008822], 72669.74725978356), ([-9.410788235720204, -3.393861376877785], 72687.50159722194), ([9.424777954594457, 1.3329175985177244e-08], 38059.40287346952), ([-9.410788191952513, 3.3938612363838914], 72687.50159722194), ([9.407986159123869, 6.030807516008821], 72669.74725978263), ([-7.590367314402325, -9.424777905705344], 102932.61338084564), ([-6.525041831050169, -5.912996493797389], 126879.83956081606), ([-6.525041734935297, 5.912996395321475], 126879.83956081606), ([-4.712388989138578, 9.424777955484426], 60251.40426805988), ([-4.737712167711415, -5.6251012338151885], 67204.37466648407), ([-4.712388968758318, 1.8286446135107326e-08], 9.313225746154785e-10), ([-4.7377121634401576, 5.625101066380438], 67204.37466648407), ([-7.056014439399405e-09, -9.424777897029202], 60251.40426805895), ([0.0253231696841425, -5.625101359167205], 67204.374666485), ([4.654266305692545e-09, 4.1624879543178395e-08], 0.0), ([0.025323151398154664, 5.625101450787206], 67204.374666485), ([1.8126526451169624, -5.912996262951597], 126879.83956081793), ([1.8126526451169624, 5.912996262951598], 126879.83956081793), ([2.8779782674576957, -9.42477794684357], 102932.61338084564), ([4.712388991558528, 9.424777938533339], 38059.402873468585), ([4.729180779206892, -6.030807592714525], 72669.74725978263), ([4.698399238547093, -3.393861241670286], 72687.50159722194), ([4.712388970099411, -5.755334697710168e-08], 38059.402873468585), ([4.6983993010399026, 3.393861243378206], 72687.50159722287), ([4.729180779206892, 6.030807592714524], 72669.74725978263)]
+well 0.0 [-4.712388968758318, 1.8286446135107326e-08] [49616.582691669464, 363332.3300164193]
+well 0.0 [4.654266305692545e-09, 4.1624879543178395e-08] [49616.582691669035, 363332.3300164197]
+GLOBAL_RULE 0.0 18 parts [([-4.712388968758318, 1.8286446135107326e-08], 4.6787692902549124e-05, 0.0004831473258869187), ([4.654266305692545e-09, 4.1624879543178395e-08], 4.67876928899329e-05, 0.0004831473259109883)] pair 0.00048314732589895345 mixed -7.964463461028297e-11 -7.965672200083325e-11 pair_susceptibility 4.5699372950197385e-07 curvature_variance 0.4999996005130389
+
+===== score_output.txt =====
+Q125 SHA256 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+ORIGINAL 192/528 v61 with seven real charges: gauge + Ward orders 1,2 PASS
+Q125a source-derived coherent charged Wilson join: PASS
+Physical time, relative kinetic scale and stable 4D photon residue OPEN
+SCORE 0.0 0.0 2e-05 dia 49616.79653096748 cov 49615.606620991384 difference 1.1899099760921672 relative 2.398257437789221e-05 mixed 23.861092950762995 ward 23.861092538837134 boundary 1.7200870313807566e-12 pair_characteristic 0.994212189118214 susceptibility 6.661160104315389e-05
+SCORE 0.0 0.0 1e-05 dia 49626.46314462001 cov 49615.60344384346 difference 10.859700776549289 relative 0.00021887672471505157 mixed 23.861092180572875 ward 23.861092538837134 boundary 1.7200870313807566e-12 pair_characteristic 0.994212189118214 susceptibility 6.661160104315389e-05
+SCORE 0.0 -4.71238898038469 2e-05 dia 49614.88804341701 cov 49615.60358957645 difference -0.7155461594375083 relative 1.4421796928171093e-05 mixed 23.861092220515015 ward 23.8610925388329 boundary 1.7200359934343558e-12 pair_characteristic 0.9942121891180375 susceptibility 6.661160104748376e-05
+SCORE 0.0 -4.71238898038469 1e-05 dia 49615.56952823044 cov 49615.59154880975 difference -0.02202057931572199 relative 4.4382377854064404e-07 mixed 23.861089315095697 ward 23.8610925388329 boundary 1.7200359934343558e-12 pair_characteristic 0.9942121891180375 susceptibility 6.661160104748376e-05
+SCORE 0.005 0.0 2e-05 dia 49519.09965340317 cov 49520.842104116484 difference -1.7424507133109728 relative 3.518620926614108e-05 mixed 23.86082817537355 ward 23.860827490553284 boundary 1.7196872981538978e-12 pair_characteristic 0.9942011454397202 susceptibility 6.686530809385527e-05
+SCORE 0.005 0.0 1e-05 dia 49518.274577095246 cov 49520.83264456579 difference -2.558067470541573 relative 5.1656390531678286e-05 mixed 23.860825890998434 ward 23.860827490553284 boundary 1.7196872981538978e-12 pair_characteristic 0.9942011454397202 susceptibility 6.686530809385527e-05
+SCORE 0.005 -4.71238898038469 2e-05 dia 49520.919571690996 cov 49520.84172092572 difference 0.07785076527943602 relative 1.5720808163593694e-06 mixed 23.860828082316047 ward 23.860827490581322 boundary 1.7196872982363958e-12 pair_characteristic 0.9942011454408883 susceptibility 6.686530809163482e-05
+SCORE 0.005 -4.71238898038469 1e-05 dia 49523.51482766982 cov 49520.834347563716 difference 2.680480106100731 relative 5.4128330861465044e-05 mixed 23.86082629992795 ward 23.860827490581322 boundary 1.7196872982363958e-12 pair_characteristic 0.9942011454408883 susceptibility 6.686530809163482e-05
+SCORE PASS
+
+===== initial_failure.txt =====
+Q125 SHA256 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+ORIGINAL 192/528 v61 with seven real charges: gauge + Ward orders 1,2 PASS
+Q125a source-derived coherent charged Wilson join: PASS
+Physical time, relative kinetic scale and stable 4D photon residue OPEN
+Traceback (most recent call last):
+  File "/mnt/data/run/certificate.py", line 20, in <module>
+    base=np.pi*np.array([.75,-2.25,-2.25,2.75,.5,.5,2.75,-2.5,-.25,-.25,-2.5]);curv=np.eye(11)[0];u=np.r_[np.zeros(3),np.ones(8)];phase=np.cos(ids@k);assert abs(u@(1-np.exp(-1j*D@k)))<1e-12
+                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
