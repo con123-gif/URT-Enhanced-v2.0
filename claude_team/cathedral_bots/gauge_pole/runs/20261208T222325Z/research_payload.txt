@@ -1,0 +1,367 @@
+===== BEGIN REPORT.md =====
+# Q161 blocked compact sampler and full-circle toron update with native charge-one loops
+Run 20261208T222325Z, gauge_pole lane. Constructive checkpoint only; manager independent reproduction requested; no notification or gate closure.
+
+## Provenance
+Repository newtons-cathedral: Claude STATE blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE read. Read all seven named Dec 8 package report openings; original Q161 source and previous certificates preserved. Prior gauge-pole compact quotient run commit 9c551be3795c763b27706be84725945012c82b36, private ZIP 212051Z; previous 201800Z commit ffcff44ada3d24e3696e24781b344a01c55b2f18. Read sibling spectral_normalization HANDOFF.md blob 95352d67f32de4e7af66c99d2a7467884b8372cd (commit f6939c881e36bc2f7666135da44d21493c776c74): weak temporal toron importance proposal and finite current variance; here instead construct full compact quotient Markov update, not its lifted chart importance integral. Manager prior 211455Z commit 46e065d6362db505da3a622f904d1207598a1e97 has conditional square-transfer Ward certificate; do not combine it with Q161 determinant. Native.npz SHA256 645a2054d05b628f9077c83b7c7ddb558f3a023741f2a379a98f8ea217a69f5a from prior independently reimported 888 spectrum (196 zero modes). Source Q125 SHA256 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943; v61 e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75. No target or fitted input, no Delta, divisor or bare action. kappa=.005 inherited unselected sensitivity control, not physical prediction. Exact determinant formula evaluated numerically with earlier rounded degeneracy compression (mass error <1e-11); all 888 modes represented, not an interval-certified exact evaluation. No independent CI or manager reproduction yet.
+
+## 1. Constructive update
+Let x be the transverse representative of A-A0 in the maximal-tree quotient chart of prior run, Q(x)=x^T H x/2 with positive corrected Fourier Hessian at stable nonflat A0. Chart map C=P wrap(T x) is a representative of the compact quotient, not a local-basin restriction. For a Fourier block B closed under k->-k, H commutes with its projector. Holding complement fixed, pCN on B is reversible against the conditional reference Gaussian, and MH log ratio -S(y)+S(x)+Q(y)-Q(x) therefore preserves the full finite compact target. Update masks are all, zero, nonzero lattice norm <=2.01, remaining; the threshold and proposal angles only affect numerical mixing, not action. Use deterministic scan of four kernels and a fifth toron kernel, so composition is invariant, not necessarily reversible. All-mode update has nonzero density to all chart interior; determinant zeros have measure zero. Extra numerical chart margin 1e-10 inherited; exact proof uses open chart, proposals outside chart rejected; orbit run has nonfinite log ratios, counted in summary.log, indicating chart or singular-action rejection. No global mixing proof. First fifth kernel: U is an orthonormal basis of uniform toron subspace span D, v=FFT(x)_0=z+U b with z perpendicular U. Reference conditional b is Gaussian mean -(U^T H0 U)^-1 U^T H0 z and covariance (U^T H0 U)^-1. Independence proposal with same MH correction is exact for Gaussian reference. Tiny temporal precision makes this poor in some chains.
+
+Repair: global temporal circle t= (sum_{r=0}^{Nt-1} x_3(r,0,0,0)/Nt) mod L, L=6pi/Nt (link 3 has D=(1,0,0,0)). This is well defined mod L under gauge/period wraps, and translating all links by u D[:,0] shifts t by u. Large gauge transformation of period L returns same compact quotient: action of temporal circle is free because this coordinate shifts injectively. Define section z=C(x-tD0); compact Haar measure disintegrates into Haar dt/L times pushforward section measure: invariance under circle translation implies uniform conditional t, and z is invariant. Proposal draw t' from fixed 64-bin piecewise-constant density p(t') proportional to uniform-background exact determinant weights at bin centers, mixed with 1/64 uniform so positive everywhere. Given x propose y=C(x+(t'-t)D0), preserving z. MH ratio exp[-S(y)+S(x)] p(t)/p(t') is the correct conditional Hastings ratio, independent of Gaussian Q. Bins are numerical proposal design, not a physical factor or modified action. Verified chart round trips and toron-coordinate phase to 1e-10; actual action at each proposal uses full nonuniform determinant. Remaining spatial torons are included in full Gaussian updates, not integrated exactly. S-Q logs track numerical reference residual only. Both algorithms use deterministic warmup and freeze angles after 15 steps. Same RNG seeds used for comparative runs, so not independent experiments across algorithms; four independent chains per algorithm.
+
+## 2. Native unit-charge loops
+For each complementary native temporal pair path P_b (two forward hops, total d=(2,-1,-1,-1)), define path phase U_b(x,t)=sum over t copies of P_b translated by d; spatial S_i(x,R) is R forward unit spatial hops. Closed loop angle F=U_b(x,t)+S_i(x+td,R)-U_b(x+R e_i,t)-S_i(x,R). Exactly zero lifted displacement, hence invariant under gauge and independent period wraps and all uniform shifts, including torons. At uniform background F=0 for any A0. Average Re exp(iF) over all V basepoints and eight complementary paths without changing unit charge. Check explicit gauge invariance <1e-12 and background expectation 1. This is an actual Wilson-loop insertion, not just linearized current. R=1 and t=1,2 on 6x2 box; finite differences of log means are finite-loop diagnostics, not Coulomb potential or pole. Need several spatial separations and times with volume extrapolation, and continuum/time scale identification. Prior conserved-current sine variance retained alongside Wilson loops. No use of measured constants.
+
+## 3. Executed output
+Two four-chain runs, 120 proposals each, 15 warmup; total 960 proposals and 840 retained (correlated) states. Same 6x2 native stable background; complete dense determinant on each accepted or rejected proposal. Blocked Gaussian temporal+spatial toron acceptance 0.5476190476190477 (chain 0 zero); full-circle temporal proposal 0.8690476190476191 (all four chains 76–95%). This compares different toron proposal kernels, not equal-dimensional updates. Power Rhat 1.066641898766061 vs 1.013009421838516, block-20 SE 6.456913056422246e-05 vs 4.2040172834702514e-05. Circle run finite power .0002535310492283908, harmonic .00024231746561740518, finite diagnostic 2511.0130467455647, not alpha. All four chain means still differ, small sample and possible disconnected metastability. Sibling importance estimate .0002415646394052246 is compatible within these sampling errors but uses a different chart/proposal and is not an independent physical validation. Wilson mean pooled t=1 and t=2 .99148366, .98326268 (circle run); log ratio .008326163954637018, block20 diagnostic SE .00017454891021712556. Gaussian conditional run .008299565192813892. These are finite-lattice loop increments only. Full exact outputs in logs and arrays. Initial summary assertion incorrectly required finite log ratios even for rejected chart proposals; corrected to require finite measured outputs, then rerun. No larger-volume run this turn; do not infer continuum residue. No user notification.
+
+## 4. Reproduce and next
+Extract previous public certificate_bundle.py at commit 9c551be3795c763b27706be84725945012c82b36 into fresh directory; it contains native.npz, vacuum.py, results.json, spectrum.py and original source references. Or use private ZIP supplied. Place blocked.py and orbit.py alongside. Run OPENBLAS_NUM_THREADS=1 python -u blocked.py 6 120 and OPENBLAS_NUM_THREADS=1 python -u orbit.py 6 120. Both scripts use numerical Hessian cache H6.npy (can delete for fresh run). Run python summarize.py to reproduce finite-loop differences. Source regeneration optional: python spectrum.py REPO_ROOT. Next: 8x4 full-circle kernel, add conditional spatial toron circles analogously using pure spatial links and L_i=6pi/N_i; measure R=1,2 Wilson loops and low modes; use sibling harmonic control variate with correctly matched compact proposal weighting and audit chart coverage. Need independent manager reproduction, physical normalization and action/continuum identification. No original files, RH archives or schedules modified.
+===== END REPORT.md =====
+===== BEGIN blocked.py =====
+"""Full compact Q161 determinant on maximal-tree quotient; no force calls."""
+import numpy as np,json,sys
+from scipy.linalg import eigvalsh
+from pathlib import Path
+from vacuum import D,F,onsite,pairs,grid,compressed,obj,hessian,source
+base=Path(__file__).parent; half=3*np.pi; period=2*half
+wrap=lambda a:(a+half)%period-half
+nt=int(sys.argv[1]); n=2 if nt==6 else 4; N=int(sys.argv[2]); warm=4 if nt==8 else 8
+shape,ids,p=grid(nt,n); V=len(ids); pd=p@D.T; mm,w=compressed(.005); assert w.sum()==888
+end=(ids[:,None,:]+D)%shape; dst=np.ravel_multi_index(end.transpose(2,0,1),shape); signs=np.where(ids[:,None,0]+D[:,0]>=shape[0],-1,1)
+ix=np.broadcast_to(4*np.arange(V)[:,None,None,None]+np.arange(4)[None,None,:,None],(V,11,4,4)); iy=np.broadcast_to(4*dst[:,:,None,None]+np.arange(4)[None,None,None,:],(V,11,4,4)); H0=np.kron(np.eye(V),onsite)
+def action(a):
+ val=0.
+ for q,c in pairs:
+  H=H0.copy();hop=signs[:,:,None,None]*np.exp(1j*q*a)[:,:,None,None]*F
+  np.add.at(H,(ix,iy),hop);np.add.at(H,(iy,ix),hop.conj()); e=eigvalsh(H,check_finite=False,overwrite_a=True); den=e[:,None]**2+mm
+  if np.min(den)<=0:return np.inf
+  val-=c*.5*np.sum(np.log(den)@w)
+ return float(val)
+parents=np.zeros(V,int); link=np.zeros(V,int)
+for i in range(1,V):
+ b=ids[i].copy(); d=np.flatnonzero(b)[0]; b[d]-=1; parents[i]=np.ravel_multi_index(b,shape);link[i]=3 if d==0 else d-1
+ assert parents[i]<i and dst[parents[i],link[i]]==i
+def tree(a):
+ f=np.zeros(V)
+ for i in range(1,V):f[i]=f[parents[i]]+a[parents[i],link[i]]
+ b=a+f[:,None]-f[dst]; assert np.max(abs(b[parents[1:],link[1:]]))<1e-9; return b
+def fft(a):return np.fft.fftn(a.reshape(*shape,11),axes=(0,1,2,3),norm='ortho').reshape(V,11)
+def ifft(a):
+ z=np.fft.ifftn(a.reshape(*shape,11),axes=(0,1,2,3),norm='ortho').reshape(V,11); assert np.max(abs(z.imag))<1e-7;return z.real
+kk=2*np.pi*ids/shape; gg=1-np.exp(1j*kk@D.T); nn=np.sum(abs(gg)**2,axis=1); P=np.broadcast_to(np.eye(11,dtype=complex),(V,11,11)).copy(); P[1:]-=gg[1:,:,None]*gg[1:,None,:].conj()/nn[1:,None,None]
+assert np.max(abs(P@P-P))<1e-12
+def apply(K,a):return ifft(np.einsum('pij,pj->pi',K,fft(a)))
+def project(a):return apply(P,a)
+def chart(a):return project(wrap(tree(a)))
+def in_chart(x):return np.max(abs(tree(x)))<half-1e-10
+rng=np.random.default_rng(202612082120+nt)
+for _ in range(5):
+ a=rng.normal(size=(V,11)); f=rng.normal(size=V); x=chart(a)
+ assert np.max(abs(x-chart(a+f[:,None]-f[dst]+period*rng.integers(-2,3,size=a.shape))))<1e-11
+ assert in_chart(x) and np.max(abs(chart(x)-x))<1e-11
+row=json.loads((base/'results.json').read_text())[0 if nt==6 else 1]['candidates'][0]; A=np.array(row['A']); a0=np.tile(A,(V,1)); S0=V*obj(A,pd,mm,w)[0];
+if nt==6: assert abs(action(a0)-S0)<1e-6
+cache=base/f"H{nt}.npy"
+if cache.exists(): H=np.load(cache)
+else:
+ H=np.array([hessian(A,shape,ids,pd,mm,w,m).conj() for m in ids]); H=(H+H.conj().transpose(0,2,1))/2; np.save(cache,H)
+assert np.max(abs(H-P@H@P))<1e-7
+K=H+np.eye(11)[None]-P; E,U=np.linalg.eigh(K); assert np.min(E)>0
+noise=P@((U*E[:,None,:]**(-.5))@U.conj().transpose(0,2,1))@P
+print('setup',nt,n,'native',int(w.sum()),'S0/V',S0/V,'min_metric',E.min(),'quotient_dimension',10*V+1,flush=True)
+if nt==6:
+ a=a0+.03*rng.normal(size=a0.shape); f=rng.normal(size=V); s=action(a); t=action(a+f[:,None]-f[dst]); assert abs(s-t)<1e-6; print('full action gauge residual',t-s,flush=True)
+def quad(x):return .5*np.sum(x*apply(H,x))
+ii,jj=np.triu_indices(11,1); eye=np.eye(11)
+def curls(a):return a[:,ii]+a[dst[:,ii],jj]-a[dst[:,jj],ii]-a[:,jj]
+modes=[np.array([nt//2,n//2,n//2,0])]+([np.array([1,1,0,0])] if nt==8 else []); obs=[]
+for m in modes:
+ k=2*np.pi*m/shape; g=1-np.exp(1j*D@k); L=g[jj,None]*eye[ii]-g[ii,None]*eye[jj]; j=source(k).conj(); assert abs(np.vdot(j,g))<1e-12
+ weight=j.conj()@L.conj().T/np.vdot(g,g).real; assert np.linalg.norm(weight@L-j.conj())<1e-12
+ phase=np.exp(-1j*ids@k)/np.sqrt(V); mi=np.ravel_multi_index(m,shape); var=np.vdot(j,np.linalg.solve(K[mi],j)).real; obs.append((phase,weight,var,k)); print('mode',m.tolist(),'linear variance',var,flush=True)
+def measure(a):
+ z=np.exp(1j*curls(a)); out=[]
+ for ph,weight,_,_ in obs:
+  X=ph@z.imag@weight;Y=ph@(z.real-1)@weight;out.extend([abs(X)**2,abs(Y)**2,X.real,X.imag,Y.real,Y.imag])
+ return out
+# Native two-hop closed charge-one loops, averaged over basepoints and eight paths.
+comp=np.array([np.flatnonzero(np.all(D==np.array([2,-1,-1,-1])-D[b],axis=1))[0] for b in range(3,11)])
+shift=lambda v,d:np.ravel_multi_index(((ids+v*d)%shape).T,shape)
+walk=shift(1,np.array([2,-1,-1,-1]))
+def loops(a):
+ path=a[:,3:]+a[dst[:,3:],comp]; out=[]
+ for t in (1,2):
+  endt=shift(t,np.array([2,-1,-1,-1])); W=path.copy()
+  if t==2:W+=path[walk]
+  for d in range(3):
+   for R in range(1,min(n,3)):
+    es=shift(R,D[d]); spatial=sum(a[shift(r,D[d]),d] for r in range(R)); angle=W+spatial[endt,None]-W[es]-spatial[:,None]; out.append(np.exp(1j*angle).mean().real)
+ return out
+assert max(abs(np.array(loops(a0))-1))<1e-12
+x=apply(noise,rng.normal(size=a0.shape)); f=rng.normal(size=V)
+assert np.max(abs(np.array(loops(a0+x))-loops(a0+x+f[:,None]-f[dst])))<1e-12
+kmag=np.linalg.norm(2*np.sin(kk/2),axis=1); low=(kmag>0)&(kmag<=2.01); high=kmag>2.01
+masks=[np.ones(V,bool),kmag==0,low,high]; assert np.all(sum(m.astype(int) for m in masks[1:])==1)
+for m in masks:assert np.array_equal(m,np.array([m[np.ravel_multi_index(tuple((-i)%shape),shape)] for i in ids]))
+# Conditional Gaussian toron proposal, all other coordinates fixed.
+U=np.linalg.qr(D.astype(float))[0]; H00=H[0].real; Tprec=U.T@H00@U; Tcov=np.linalg.inv(Tprec); Ltor=np.linalg.cholesky(Tcov)
+assert np.min(np.linalg.eigvalsh(Tprec))>0
+print('blocks',[int(m.sum()) for m in masks],'toron_precision_eigs',np.linalg.eigvalsh(Tprec).tolist(),flush=True)
+allrows=[]
+for chain in range(4 if nt==6 else 2):
+ rng=np.random.default_rng(202612082223+nt+100000*chain); center=(-1)**chain*a0; sx=S0; x=np.zeros_like(a0); qx=0.; rows=[]; theta=np.array([.8,1.3,1.3,.8]);
+ for step in range(N):
+  kind=step%5; y=x.copy()
+  if kind==4:
+   fx=fft(x); v=fx[0].real; z=v-U@(U.T@v); mean=-Tcov@U.T@H00@z; vnew=z+U@(mean+Ltor@rng.normal(size=4)); y+=((vnew-v)/np.sqrt(V))[None,:]
+  else:
+   mask=masks[kind]; fx=fft(x); fn=fft(apply(noise,rng.normal(size=x.shape))); fx[mask]=np.cos(theta[kind])*fx[mask]+np.sin(theta[kind])*fn[mask]; y=ifft(fx)
+  accepted=False; loga=-np.inf
+  if in_chart(y):
+   sy=action(center+y); qy=quad(y); loga=-(sy-sx)+(qy-qx); accepted=np.log(rng.random())<loga
+   if accepted:x,sx,qx=y,sy,qy
+  if step<N//8 and kind<4:theta[kind]=np.clip(theta[kind]*(1.12 if accepted else .75),.06,np.pi/2)
+  rows.append([kind,int(accepted),loga,sx-S0-qx,*measure(center+x),*loops(center+x)])
+  if (step+1)%20==0 or step+1==N:print('chain',chain,'step',step+1,'theta',theta.tolist(),'S-Q',sx-S0-qx,flush=True)
+  if (step+1)%10==0 or step+1==N:np.save(base/f'blocked_{nt}_{chain}.npy',np.array(rows))
+ allrows.append(np.array(rows)[N//8:])
+raw=np.array(allrows); print('shape',raw.shape,flush=True)
+for kind in range(5):print('accept',kind,[float(r[r[:,0]==kind,1].mean()) for r in raw],flush=True)
+for i,(_,_,v,k) in enumerate(obs):
+ x=raw[:,:,4+i*6]; means=x.mean(axis=1); mean=x.mean(); m=x.shape[1]; within=x.var(axis=1,ddof=1).mean(); between=m*means.var(ddof=1); rh=np.sqrt(((m-1)*within+between)/(m*within)); print('mode',k.tolist(),'power',mean,'chainmeans',means.tolist(),'rhat',rh,'linear',v,'finite_inverse',4*np.pi/(sum(k[1:]**2)*mean),flush=True)
+ for b in (10,20):
+  if m>=2*b:
+   z=x[:,:m//b*b].reshape(len(raw),-1,b).mean(axis=2).flatten();print('block',b,'se',z.std(ddof=1)/np.sqrt(len(z)),flush=True)
+lp=raw[:,:,4+6*len(obs):]; print('Wilson loop means',lp.mean(axis=(0,1)).tolist(),'per_chain',lp.mean(axis=1).tolist(),flush=True)
+===== END blocked.py =====
+===== BEGIN orbit.py =====
+"""Full compact Q161 determinant on maximal-tree quotient; no force calls."""
+import numpy as np,json,sys
+from scipy.linalg import eigvalsh
+from pathlib import Path
+from vacuum import D,F,onsite,pairs,grid,compressed,obj,hessian,source
+base=Path(__file__).parent; half=3*np.pi; period=2*half
+wrap=lambda a:(a+half)%period-half
+nt=int(sys.argv[1]); n=2 if nt==6 else 4; N=int(sys.argv[2]); warm=4 if nt==8 else 8
+shape,ids,p=grid(nt,n); V=len(ids); pd=p@D.T; mm,w=compressed(.005); assert w.sum()==888
+end=(ids[:,None,:]+D)%shape; dst=np.ravel_multi_index(end.transpose(2,0,1),shape); signs=np.where(ids[:,None,0]+D[:,0]>=shape[0],-1,1)
+ix=np.broadcast_to(4*np.arange(V)[:,None,None,None]+np.arange(4)[None,None,:,None],(V,11,4,4)); iy=np.broadcast_to(4*dst[:,:,None,None]+np.arange(4)[None,None,None,:],(V,11,4,4)); H0=np.kron(np.eye(V),onsite)
+def action(a):
+ val=0.
+ for q,c in pairs:
+  H=H0.copy();hop=signs[:,:,None,None]*np.exp(1j*q*a)[:,:,None,None]*F
+  np.add.at(H,(ix,iy),hop);np.add.at(H,(iy,ix),hop.conj()); e=eigvalsh(H,check_finite=False,overwrite_a=True); den=e[:,None]**2+mm
+  if np.min(den)<=0:return np.inf
+  val-=c*.5*np.sum(np.log(den)@w)
+ return float(val)
+parents=np.zeros(V,int); link=np.zeros(V,int)
+for i in range(1,V):
+ b=ids[i].copy(); d=np.flatnonzero(b)[0]; b[d]-=1; parents[i]=np.ravel_multi_index(b,shape);link[i]=3 if d==0 else d-1
+ assert parents[i]<i and dst[parents[i],link[i]]==i
+def tree(a):
+ f=np.zeros(V)
+ for i in range(1,V):f[i]=f[parents[i]]+a[parents[i],link[i]]
+ b=a+f[:,None]-f[dst]; assert np.max(abs(b[parents[1:],link[1:]]))<1e-9; return b
+def fft(a):return np.fft.fftn(a.reshape(*shape,11),axes=(0,1,2,3),norm='ortho').reshape(V,11)
+def ifft(a):
+ z=np.fft.ifftn(a.reshape(*shape,11),axes=(0,1,2,3),norm='ortho').reshape(V,11); assert np.max(abs(z.imag))<1e-7;return z.real
+kk=2*np.pi*ids/shape; gg=1-np.exp(1j*kk@D.T); nn=np.sum(abs(gg)**2,axis=1); P=np.broadcast_to(np.eye(11,dtype=complex),(V,11,11)).copy(); P[1:]-=gg[1:,:,None]*gg[1:,None,:].conj()/nn[1:,None,None]
+assert np.max(abs(P@P-P))<1e-12
+def apply(K,a):return ifft(np.einsum('pij,pj->pi',K,fft(a)))
+def project(a):return apply(P,a)
+def chart(a):return project(wrap(tree(a)))
+def in_chart(x):return np.max(abs(tree(x)))<half-1e-10
+rng=np.random.default_rng(202612082120+nt)
+for _ in range(5):
+ a=rng.normal(size=(V,11)); f=rng.normal(size=V); x=chart(a)
+ assert np.max(abs(x-chart(a+f[:,None]-f[dst]+period*rng.integers(-2,3,size=a.shape))))<1e-11
+ assert in_chart(x) and np.max(abs(chart(x)-x))<1e-11
+row=json.loads((base/'results.json').read_text())[0 if nt==6 else 1]['candidates'][0]; A=np.array(row['A']); a0=np.tile(A,(V,1)); S0=V*obj(A,pd,mm,w)[0];
+if nt==6: assert abs(action(a0)-S0)<1e-6
+cache=base/f"H{nt}.npy"
+if cache.exists(): H=np.load(cache)
+else:
+ H=np.array([hessian(A,shape,ids,pd,mm,w,m).conj() for m in ids]); H=(H+H.conj().transpose(0,2,1))/2; np.save(cache,H)
+assert np.max(abs(H-P@H@P))<1e-7
+K=H+np.eye(11)[None]-P; E,U=np.linalg.eigh(K); assert np.min(E)>0
+noise=P@((U*E[:,None,:]**(-.5))@U.conj().transpose(0,2,1))@P
+print('setup',nt,n,'native',int(w.sum()),'S0/V',S0/V,'min_metric',E.min(),'quotient_dimension',10*V+1,flush=True)
+if nt==6:
+ a=a0+.03*rng.normal(size=a0.shape); f=rng.normal(size=V); s=action(a); t=action(a+f[:,None]-f[dst]); assert abs(s-t)<1e-6; print('full action gauge residual',t-s,flush=True)
+def quad(x):return .5*np.sum(x*apply(H,x))
+ii,jj=np.triu_indices(11,1); eye=np.eye(11)
+def curls(a):return a[:,ii]+a[dst[:,ii],jj]-a[dst[:,jj],ii]-a[:,jj]
+modes=[np.array([nt//2,n//2,n//2,0])]+([np.array([1,1,0,0])] if nt==8 else []); obs=[]
+for m in modes:
+ k=2*np.pi*m/shape; g=1-np.exp(1j*D@k); L=g[jj,None]*eye[ii]-g[ii,None]*eye[jj]; j=source(k).conj(); assert abs(np.vdot(j,g))<1e-12
+ weight=j.conj()@L.conj().T/np.vdot(g,g).real; assert np.linalg.norm(weight@L-j.conj())<1e-12
+ phase=np.exp(-1j*ids@k)/np.sqrt(V); mi=np.ravel_multi_index(m,shape); var=np.vdot(j,np.linalg.solve(K[mi],j)).real; obs.append((phase,weight,var,k)); print('mode',m.tolist(),'linear variance',var,flush=True)
+def measure(a):
+ z=np.exp(1j*curls(a)); out=[]
+ for ph,weight,_,_ in obs:
+  X=ph@z.imag@weight;Y=ph@(z.real-1)@weight;out.extend([abs(X)**2,abs(Y)**2,X.real,X.imag,Y.real,Y.imag])
+ return out
+# Native two-hop closed charge-one loops, averaged over basepoints and eight paths.
+comp=np.array([np.flatnonzero(np.all(D==np.array([2,-1,-1,-1])-D[b],axis=1))[0] for b in range(3,11)])
+shift=lambda v,d:np.ravel_multi_index(((ids+v*d)%shape).T,shape)
+walk=shift(1,np.array([2,-1,-1,-1]))
+def loops(a):
+ path=a[:,3:]+a[dst[:,3:],comp]; out=[]
+ for t in (1,2):
+  endt=shift(t,np.array([2,-1,-1,-1])); W=path.copy()
+  if t==2:W+=path[walk]
+  for d in range(3):
+   for R in range(1,min(n,3)):
+    es=shift(R,D[d]); spatial=sum(a[shift(r,D[d]),d] for r in range(R)); angle=W+spatial[endt,None]-W[es]-spatial[:,None]; out.append(np.exp(1j*angle).mean().real)
+ return out
+assert max(abs(np.array(loops(a0))-1))<1e-12
+x=apply(noise,rng.normal(size=a0.shape)); f=rng.normal(size=V)
+assert np.max(abs(np.array(loops(a0+x))-loops(a0+x+f[:,None]-f[dst])))<1e-12
+kmag=np.linalg.norm(2*np.sin(kk/2),axis=1); low=(kmag>0)&(kmag<=2.01); high=kmag>2.01
+masks=[np.ones(V,bool),kmag==0,low,high]; assert np.all(sum(m.astype(int) for m in masks[1:])==1)
+for m in masks:assert np.array_equal(m,np.array([m[np.ravel_multi_index(tuple((-i)%shape),shape)] for i in ids]))
+# Temporal toron circle independence proposal via exact lifted Wilson cycle.
+direction=np.broadcast_to(D[:,0],a0.shape); L=period/nt; bins=64
+cycle=np.ravel_multi_index((np.arange(nt),np.zeros(nt,int),np.zeros(nt,int),np.zeros(nt,int)),shape)
+assert np.all(dst[cycle,3]==np.roll(cycle,-1))
+def coord(x):return (x[cycle,3].sum()/nt)%L
+def binid(t):return min(bins-1,int(t/L*bins))
+for _ in range(5):
+ x=chart(rng.normal(size=a0.shape)); t=rng.uniform(0,L); y=chart(x+(t-coord(x))*direction); assert abs(np.exp(2j*np.pi*coord(y)/L)-np.exp(2j*np.pi*t/L))<1e-11; z=chart(y+(coord(x)-coord(y))*direction); assert np.max(abs(z-x))<1e-10
+print('toron circle',L,'bins',bins,flush=True)
+allrows=[]
+for chain in range(4 if nt==6 else 2):
+ rng=np.random.default_rng(202612082223+nt+100000*chain); center=(-1)**chain*a0; sx=S0; x=np.zeros_like(a0); qx=0.; rows=[]; theta=np.array([.8,1.3,1.3,.8]);
+ logp=-V*np.array([obj(center[0]+D[:,0]*L*(i+.5)/bins,pd,mm,w)[0] for i in range(bins)]); logp-=logp.max(); pweight=np.exp(logp); pweight=(1-1/bins)*pweight/pweight.sum()+1/bins**2; assert abs(pweight.sum()-1)<1e-12; print("toron proposal max weight",pweight.max(),flush=True)
+ for step in range(N):
+  kind=step%5; y=x.copy()
+  if kind==4:
+   t=coord(x); b=rng.choice(bins,p=pweight); new=(b+rng.random())*L/bins; y=chart(x+(new-t)*direction); assert abs(np.exp(2j*np.pi*coord(y)/L)-np.exp(2j*np.pi*new/L))<1e-10; logproposal=np.log(pweight[binid(t)]/pweight[b])
+  else:
+   mask=masks[kind]; fx=fft(x); fn=fft(apply(noise,rng.normal(size=x.shape))); fx[mask]=np.cos(theta[kind])*fx[mask]+np.sin(theta[kind])*fn[mask]; y=ifft(fx)
+  accepted=False; loga=-np.inf
+  if in_chart(y):
+   sy=action(center+y); qy=quad(y); loga=-(sy-sx)+(logproposal if kind==4 else qy-qx); accepted=np.log(rng.random())<loga
+   if accepted:x,sx,qx=y,sy,qy
+  if step<N//8 and kind<4:theta[kind]=np.clip(theta[kind]*(1.12 if accepted else .75),.06,np.pi/2)
+  rows.append([kind,int(accepted),loga,sx-S0-qx,*measure(center+x),*loops(center+x)])
+  if (step+1)%20==0 or step+1==N:print('chain',chain,'step',step+1,'theta',theta.tolist(),'S-Q',sx-S0-qx,flush=True)
+  if (step+1)%10==0 or step+1==N:np.save(base/f'orbit_{nt}_{chain}.npy',np.array(rows))
+ allrows.append(np.array(rows)[N//8:])
+raw=np.array(allrows); print('shape',raw.shape,flush=True)
+for kind in range(5):print('accept',kind,[float(r[r[:,0]==kind,1].mean()) for r in raw],flush=True)
+for i,(_,_,v,k) in enumerate(obs):
+ x=raw[:,:,4+i*6]; means=x.mean(axis=1); mean=x.mean(); m=x.shape[1]; within=x.var(axis=1,ddof=1).mean(); between=m*means.var(ddof=1); rh=np.sqrt(((m-1)*within+between)/(m*within)); print('mode',k.tolist(),'power',mean,'chainmeans',means.tolist(),'rhat',rh,'linear',v,'finite_inverse',4*np.pi/(sum(k[1:]**2)*mean),flush=True)
+ for b in (10,20):
+  if m>=2*b:
+   z=x[:,:m//b*b].reshape(len(raw),-1,b).mean(axis=2).flatten();print('block',b,'se',z.std(ddof=1)/np.sqrt(len(z)),flush=True)
+lp=raw[:,:,4+6*len(obs):]; print('Wilson loop means',lp.mean(axis=(0,1)).tolist(),'per_chain',lp.mean(axis=1).tolist(),flush=True)
+===== END orbit.py =====
+===== BEGIN summarize.py =====
+import numpy as np
+for tag in ['blocked','orbit']:
+ a=np.array([np.load(f'{tag}_6_{i}.npy')[15:] for i in range(4)])
+ assert np.all(np.isfinite(np.delete(a,2,axis=2)))
+ print(tag,"nonfinite log ratios (chart or action rejection)",int(np.sum(~np.isfinite(a[:,:,2]))))
+ l=a[:,:,10:]; b=l.reshape(4,105,2,3).mean(axis=3); w=b.mean(axis=(0,1)); print(tag,'W1 W2',w.tolist(),'Veff increment',np.log(w[0]/w[1]),'chain',[float(np.log(c[:,0].mean()/c[:,1].mean())) for c in b]); print('toron_accept',a[:,:,1][a[:,:,0]==4].mean())
+ for n in [10,20]:
+  z=b[:,:105//n*n].reshape(4,-1,n,2).mean(axis=2).reshape(-1,2); v=np.log(z[:,0]/z[:,1]); print('loop V block',n,v.std(ddof=1)/np.sqrt(len(v)))
+===== END summarize.py =====
+===== BEGIN blocked6.log =====
+setup 6 2 native 888 S0/V -100212.10543323332 min_metric 0.07536404816007893 quotient_dimension 481
+full action gauge residual -9.313225746154785e-10
+mode [3, 1, 1, 0] linear variance 0.00024231746561740518
+blocks [48, 1, 8, 39] toron_precision_eigs [0.07576982312560683, 2040.9874601643498, 2040.987472874501, 3573.921089315546]
+chain 0 step 20 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -5.324226003256712
+chain 0 step 40 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -5.468387637075978
+chain 0 step 60 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -5.47970361333978
+chain 0 step 80 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -4.908776694642597
+chain 0 step 100 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -7.453723099100216
+chain 0 step 120 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -8.144558796586239
+chain 1 step 20 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.4827610107730038
+chain 1 step 40 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.19278440283483178
+chain 1 step 60 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -1.0747225343146738
+chain 1 step 80 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.6683192732126884
+chain 1 step 100 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -1.1605289652414967
+chain 1 step 120 theta [0.7526400000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -2.0767455089512055
+chain 2 step 20 theta [0.5040000000000001, 1.1780972450961724, 1.5707963267948966, 1.1239424000000002] S-Q -2.737945432372527
+chain 2 step 40 theta [0.5040000000000001, 1.1780972450961724, 1.5707963267948966, 1.1239424000000002] S-Q -0.17556862643189675
+chain 2 step 60 theta [0.5040000000000001, 1.1780972450961724, 1.5707963267948966, 1.1239424000000002] S-Q -0.33811806512207454
+chain 2 step 80 theta [0.5040000000000001, 1.1780972450961724, 1.5707963267948966, 1.1239424000000002] S-Q 0.29904696346716264
+chain 2 step 100 theta [0.5040000000000001, 1.1780972450961724, 1.5707963267948966, 1.1239424000000002] S-Q -0.61498520419741
+chain 2 step 120 theta [0.5040000000000001, 1.1780972450961724, 1.5707963267948966, 1.1239424000000002] S-Q -1.7978083266105784
+chain 3 step 20 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -2.737920891279657
+chain 3 step 40 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.49245695373991794
+chain 3 step 60 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.507964353582679
+chain 3 step 80 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.40670012980098136
+chain 3 step 100 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q 0.3770739379499446
+chain 3 step 120 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.6512402255893903
+shape (4, 105, 16)
+accept 0 [0.23809523809523808, 0.7142857142857143, 0.9047619047619048, 0.6190476190476191]
+accept 1 [0.0, 0.5238095238095238, 0.7142857142857143, 0.5714285714285714]
+accept 2 [0.9523809523809523, 0.9523809523809523, 0.8571428571428571, 0.9523809523809523]
+accept 3 [0.9523809523809523, 0.8095238095238095, 0.7619047619047619, 0.9523809523809523]
+accept 4 [0.0, 0.8095238095238095, 0.7142857142857143, 0.6666666666666666]
+mode [3.141592653589793, 3.141592653589793, 3.141592653589793, 0.0] power 0.0002838568233500178 chainmeans [0.00033060840414193425, 9.305207810659064e-05, 0.0004532300010783701, 0.0002585368100731763] rhat 1.066641898766061 linear 0.00024231746561740518 finite_inverse 2242.749583590524
+block 10 se 5.3137086578284394e-05
+block 20 se 6.456913056422246e-05
+Wilson loop means [0.9914776883624857, 0.9914687827534688, 0.9914437492912471, 0.9834388662606742, 0.983168863433824, 0.9831985044853817] per_chain [[0.9915435375102781, 0.9914853415841595, 0.9917440795413841, 0.9836139123361953, 0.9833181922995888, 0.9843230281425644], [0.9916206247969479, 0.9915350802993445, 0.9917120362050657, 0.9840127038146685, 0.983834430717905, 0.9838293812863282], [0.9912962634879102, 0.9914567285681973, 0.9912930806637726, 0.9829824236136371, 0.9824975010742458, 0.9824143152357012], [0.9914503276548068, 0.9913979805621675, 0.9910258007547633, 0.9831464252781902, 0.9830253296435543, 0.9822272932769344]]
+===== END blocked6.log =====
+===== BEGIN orbit6.log =====
+setup 6 2 native 888 S0/V -100212.10543323332 min_metric 0.07536404816007893 quotient_dimension 481
+full action gauge residual -9.313225746154785e-10
+mode [3, 1, 1, 0] linear variance 0.00024231746561740518
+toron circle 3.141592653589793 bins 64
+toron proposal max weight 0.04743229539618356
+chain 0 step 20 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -14.727729984836287
+chain 0 step 40 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -11.491510525733702
+chain 0 step 60 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q 0.15655940783096867
+chain 0 step 80 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -5.20354869254686
+chain 0 step 100 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -1.1327807671364383
+chain 0 step 120 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -6.2083783013742675
+toron proposal max weight 0.04743229539562985
+chain 1 step 20 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -8.631887901245847
+chain 1 step 40 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -13.519193694414298
+chain 1 step 60 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.4421179097332697
+chain 1 step 80 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.7265427596251186
+chain 1 step 100 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q 0.01853060640908666
+chain 1 step 120 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.16382856435467374
+toron proposal max weight 0.04743229539618356
+chain 2 step 20 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -0.918280457354399
+chain 2 step 40 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -13.892484245490891
+chain 2 step 60 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q 0.34114339136112903
+chain 2 step 80 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -3.3426683965741404
+chain 2 step 100 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q 0.00986154959588248
+chain 2 step 120 theta [1.1239424000000002, 1.5707963267948966, 1.5707963267948966, 1.1239424000000002] S-Q -10.825142555527407
+toron proposal max weight 0.04743229539562985
+chain 3 step 20 theta [0.5040000000000001, 0.8190000000000001, 1.5707963267948966, 0.7526400000000002] S-Q -0.05253084037303779
+chain 3 step 40 theta [0.5040000000000001, 0.8190000000000001, 1.5707963267948966, 0.7526400000000002] S-Q 0.28867528712237345
+chain 3 step 60 theta [0.5040000000000001, 0.8190000000000001, 1.5707963267948966, 0.7526400000000002] S-Q -0.1315464838200171
+chain 3 step 80 theta [0.5040000000000001, 0.8190000000000001, 1.5707963267948966, 0.7526400000000002] S-Q 0.26255447314528624
+chain 3 step 100 theta [0.5040000000000001, 0.8190000000000001, 1.5707963267948966, 0.7526400000000002] S-Q -0.30144257082281456
+chain 3 step 120 theta [0.5040000000000001, 0.8190000000000001, 1.5707963267948966, 0.7526400000000002] S-Q -13.636000646918774
+shape (4, 105, 16)
+accept 0 [0.23809523809523808, 0.38095238095238093, 0.42857142857142855, 0.8095238095238095]
+accept 1 [0.23809523809523808, 0.2857142857142857, 0.2857142857142857, 0.6190476190476191]
+accept 2 [0.9047619047619048, 0.9523809523809523, 0.9523809523809523, 0.9523809523809523]
+accept 3 [0.9523809523809523, 1.0, 0.9047619047619048, 0.9523809523809523]
+accept 4 [0.9047619047619048, 0.9523809523809523, 0.7619047619047619, 0.8571428571428571]
+mode [3.141592653589793, 3.141592653589793, 3.141592653589793, 0.0] power 0.0002535310492283908 chainmeans [0.0003184070326734172, 0.00030111881324702415, 0.0002045991461691654, 0.00018999920482395662] rhat 1.013009421838516 linear 0.00024231746561740518 finite_inverse 2511.0130467455647
+block 10 se 3.877073672940279e-05
+block 20 se 4.2040172834702514e-05
+Wilson loop means [0.9915368500233943, 0.9915095825124007, 0.9914045444103335, 0.9833416774180687, 0.983386666155724, 0.9830596832262839] per_chain [[0.9918179760268655, 0.991622958723882, 0.9919904349688305, 0.9839747278780913, 0.9838630854425718, 0.9842471521043519], [0.9910739778003071, 0.9915578681178222, 0.9914235517212069, 0.9827122217542829, 0.9839197584215817, 0.9837438500364253], [0.9917096548650942, 0.9913181899823896, 0.9911169662704902, 0.9835054788467684, 0.9824555318204616, 0.9821357902931027], [0.9915457914013093, 0.9915393132255139, 0.9910872246808089, 0.9831742811931279, 0.9833082889382774, 0.9821119404712537]]
+===== END orbit6.log =====
+===== BEGIN summary.log =====
+blocked nonfinite log ratios (chart or action rejection) 0
+blocked W1 W2 [0.9914634068024001, 0.983268744726626] Veff increment 0.008299565192813892 chain [0.007937171056419851, 0.007826261932349282, 0.008832241265804872, 0.008603189087886619]
+toron_accept 0.5476190476190477
+loop V block 10 0.0001620042706435741
+loop V block 20 0.00017617917454523416
+orbit nonfinite log ratios (chart or action rejection) 3
+orbit W1 W2 [0.9914836589820418, 0.9832626756000229] Veff increment 0.008326163954637018 chain [0.00787733806186519, 0.007993912872007776, 0.008796729291104746, 0.008637171918626932]
+toron_accept 0.8690476190476191
+loop V block 10 0.00015888040617723038
+loop V block 20 0.00017454891021712556
+===== END summary.log =====
