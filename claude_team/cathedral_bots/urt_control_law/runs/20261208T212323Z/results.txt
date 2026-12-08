@@ -1,0 +1,62 @@
+A=B 5.342822828219 primitive phase 2.3999632297287 N 24
+w -0.0098765432098765 binding 1.5903752174985e-8 C2 3.1469585356492e-10 bare stiffness 5.3428228281866 static stiffness 5.3428228272187 FD error 4.4523527203794e-15
+band 0.18205228905922 21.189239055624 isolated lower detuning 7.5991594337455e-21 residue 1.0422054991259e-21 upper detuning 5.9314646183561e-33 residue 1.1331974596846e-33 continuum weight 1.0
+resonance 2.3114546995771 decay rate 8.0283976390165e-12 periods per e-fold 45822274594.729
+phase barrier 0.045708542280678 critical adiabatic rotor momentum 0.30235258318949
+phase fraction 0 potential above min 0.0
+phase fraction .25 potential above min 0.0028606142532304
+phase fraction .5 potential above min 0.011439393795197
+phase fraction .75 potential above min 0.02572715225187
+phase fraction 1 potential above min 0.045708542280678
+initial a 0.0 p 0.1 excess 0.005 cannot cross half flux True
+initial a 0.0 p 0.4 excess 0.08 cannot cross half flux False
+initial a 0.065449846949787 p 0.1 excess 0.016439393795197 cannot cross half flux True
+initial a 0.065449846949787 p 0.4 excess 0.091439393795197 cannot cross half flux False
+initial a 2.3999632297287 p 0.0 excess 0.0051168127495306 cannot cross half flux True
+
+w -0.046090534979424 binding 3.5081904272712e-7 C2 3.2603659615062e-8 bare stiffness 5.3428228248623 static stiffness 5.3428227245839 FD error 4.4523901099876e-15
+band 0.18205262397451 21.18923939054 isolated lower detuning 8.1566723948949e-17 residue 1.1186690494389e-17 upper detuning 6.3666730559307e-29 residue 1.2163433622223e-29 continuum weight 1.0
+resonance 2.3114546990883 decay rate 8.3177196250994e-10 periods per e-fold 442284012.53486
+phase barrier 0.045707541769906 critical adiabatic rotor momentum 0.30234927408514
+phase fraction 0 potential above min 0.0
+phase fraction .25 potential above min 0.0028606141960157
+phase fraction .5 potential above min 0.011439393532254
+phase fraction .75 potential above min 0.025727151426709
+phase fraction 1 potential above min 0.045707541769906
+initial a 0.0 p 0.1 excess 0.005 cannot cross half flux True
+initial a 0.0 p 0.4 excess 0.08 cannot cross half flux False
+initial a 0.065449846949787 p 0.1 excess 0.016439393532254 cannot cross half flux True
+initial a 0.065449846949787 p 0.4 excess 0.091439393532254 cannot cross half flux False
+initial a 2.3999632297287 p 0.0 excess 0.0051168126436787 cannot cross half flux True
+
+w -0.029292296049438 binding 1.408569725181e-7 C2 8.2948615706477e-9 bare stiffness 5.342822827365 static stiffness 5.3428228018526 FD error 4.4523619511635e-15
+band 0.18205241401244 21.189239180577 isolated lower detuning 5.2795950179725e-18 residue 7.2408360436672e-19 upper detuning 4.1209578026301e-30 residue 7.8730283086353e-31 continuum weight 1.0
+resonance 2.3114546994563 decay rate 2.1161528017148e-10 periods per e-fold 1738435149.1695
+phase barrier 0.045708168468558 critical adiabatic rotor momentum 0.30235134684191
+phase fraction 0 potential above min 0.0
+phase fraction .25 potential above min 0.0028606142390905
+phase fraction .5 potential above min 0.011439393730224
+phase fraction .75 potential above min 0.025727152048061
+phase fraction 1 potential above min 0.045708168468558
+initial a 0.0 p 0.1 excess 0.005 cannot cross half flux True
+initial a 0.0 p 0.4 excess 0.08 cannot cross half flux False
+initial a 0.065449846949787 p 0.1 excess 0.016439393730224 cannot cross half flux True
+initial a 0.065449846949787 p 0.4 excess 0.091439393730224 cannot cross half flux False
+initial a 2.3999632297287 p 0.0 excess 0.0051168127233715 cannot cross half flux True
+
+w -0.11193580836632 binding 2.1184470526992e-6 C2 4.8380233146712e-7 bare stiffness 5.3428227784099 static stiffness 5.3428212904202 FD error 4.4529150305373e-15
+band 0.18205439160252 21.189241158168 isolated lower detuning 1.7959704544014e-14 residue 2.4631560021897e-15 upper detuning 1.4018949448332e-26 residue 2.6782990894433e-27 continuum weight 1.0
+resonance 2.3114546922582 decay rate 1.2342588865076e-8 periods per e-fold 29805695.063439
+phase barrier 0.045702297859751 critical adiabatic rotor momentum 0.30233192970558
+phase fraction 0 potential above min 0.0
+phase fraction .25 potential above min 0.0028606133963758
+phase fraction .5 potential above min 0.011439389854807
+phase fraction .75 potential above min 0.025727139864567
+phase fraction 1 potential above min 0.045702297859751
+initial a 0.0 p 0.1 excess 0.005 cannot cross half flux True
+initial a 0.0 p 0.4 excess 0.08 cannot cross half flux False
+initial a 0.065449846949787 p 0.1 excess 0.016439389854807 cannot cross half flux True
+initial a 0.065449846949787 p 0.4 excess 0.091439389854807 cannot cross half flux False
+initial a 2.3999632297287 p 0.0 excess 0.0051168111640386 cannot cross half flux True
+
+PASS all assertions
