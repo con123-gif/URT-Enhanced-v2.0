@@ -1,0 +1,12 @@
+peak opacity 1e-10 pair fraction 1.767766952902219e-11 decay fraction 0.9999999999823224
+peak opacity 1e-06 pair fraction 1.7677663114663824e-07 decay fraction 0.9999998232233689
+peak opacity 0.01 pair fraction 0.001761383022216295 decay fraction 0.9982386169777837
+peak opacity 1.0 pair fraction 0.13280011098781586 decay fraction 0.8671998890121841
+peak opacity 10.0 pair fraction 0.4911224135812817 decay fraction 0.5088775864187183
+peak opacity 100.0 pair fraction 0.8238752419547949 decay fraction 0.1761247580452051
+peak opacity 10000.0 pair fraction 0.9916920899292622 decay fraction 0.008307910070737834
+sigma 10.0 N5=1 exact fraction 3.024900974507929e-11 first-order 3.024900974695761e-11
+sigma 100.0 N5=1 exact fraction 3.024900974695574e-14 first-order 3.024900974695761e-14
+sigma 1000.0 N5=1 exact fraction 3.0249009747252304e-17 first-order 3.024900974695761e-17
+half pair loss requires peak opacity 10.505471034060482 peak density 3898159.24008466 N5 at sigma=10 61394487537.6471
+PASS local exact decay/annihilation balance and weak-density crosscheck
