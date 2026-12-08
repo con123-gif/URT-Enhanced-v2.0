@@ -5,7 +5,7 @@
     tau = 1/phi: common kernel 4, in-block kernels E9 0, O7 3; dim c(E9-block family) = 55, dim c(O7-block family) = 123 (in so(20))
     numerical: candidates near (-phi, -1/phi, 1/phi): (6, 3, 9); worst residual there 2.0e-12; smallest residual elsewhere 2.3e-03
     exact: deg q1 = 146, deg q2 = 146, gcd = [('x^2 + (-1)*x + (-1)', 1), ('x^2 + x + (-1)', 5)]
-PASS s4.pencil_stabiliser: 373 named checks (49 distinct), 40.9 s
+PASS s4.pencil_stabiliser: 373 named checks (49 distinct), 40.3 s
   exact: N_P + tau N_Q block diagonal on 1+E9+iota3+O7; iota3 block (phi+tau) Pi3 N_Q Pi3;
   exact: dim c = dim st = 6, 3, 9 at tau = -phi, -1/phi, 1/phi (so(1+iota3); 3 in so(E9); so(1+K3) + 3), 0 at phi, 1, -1;
   exact (Part E): no other complex tau has st != 0, so (VC) fails on the whole pencil; Part D is a float64 cross-check.

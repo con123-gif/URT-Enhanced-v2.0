@@ -62,7 +62,7 @@ Part 3: KMS / Gibbs on the A5-invariant sector
        no Sigma, gap = c for all c (c = None): 632 classes
        no Sigma, gap kink from a non-sector line (c = None): 8 classes
   ok bridge orbit: at c = 48 every Walsh block of K_48 - 48 is PSD on 1-perp and the eigenvalue 48 has multiplicity exactly 2 (parity and the U_h-support singlet): gap(c) = c up to 48 and the first kink of the gap is c = 48
-     archived Q65 certificate executed unmodified (15.2 s)
+     archived Q65 certificate executed unmodified (15.3 s)
   ok Q65's orbit 1 is the bridge orbit; four orbits of 8 classes
   ok orbit 1: one category on all 8 classes
        orbit 1: Sigma = first gap kink (c = 48); l2, l4 = [('3', '2/3')]
@@ -81,4 +81,4 @@ Part 3: KMS / Gibbs on the A5-invariant sector
   ok orbit 3: at c = 120 K_c - c is PSD on 1-perp with zero modes = parity (Walsh 6, 1) + a 4-dim Walsh-4 line; the sector levels there are 16 + (29/15)c = 248 and 16 + (6/5)c = 160, so the partner is not A5-invariant: gap(c) = c up to 120 and the kink is a non-sector (quartet) crossing
      classes where (Sigma) and the first gap kink disagree: 8 of 768 (orbit 3)
 
-ALL 44 CHECKS PASSED (27.2 s)
+ALL 44 CHECKS PASSED (27.3 s)

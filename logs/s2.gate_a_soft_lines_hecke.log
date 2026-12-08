@@ -58,11 +58,11 @@ Part 7: the four soft walls, typed
 Part 8: base orbits (Q65 labels, archived certificate executed unmodified) and the frame selection rule
   ok the joint (W2, W4) naming tag is constant on each of the 96 A5 x <I,R,S> orbits
   ok the soft lines are A60-named on both blocks on 200 classes (25 Q24 orbits)
-     archived Q65 certificate executed unmodified (20.0 s)
+     archived Q65 certificate executed unmodified (15.4 s)
   ok Q65's orbit 1 is the bridge orbit; four base orbits of 8 classes
   ok all four base orbits 1, 3, 5, X are A60-named on both W2 and W4 (the naming does not discriminate the base)
   ok same-frame (90°) coefficient (W2, W4) on the base orbits: 1: (0, 0); 3: (1/5, -1/5); 5: (1/3, -1/15); X: (-1/15, -1/5)
   ok frame rule (FR: <chi_P, Abar_D chi_Q> = 0 for the two other pairs Q of P's octahedral frame; sign-independent): holds on W2 for 192 classes (24 whole Q24 orbits), on W4 for 256, on both for the same 192
   ok within the recorded base B = {1, 3, 5, X}, FR holds exactly on orbit 1 (the bridge orbit), on W2 alone and on W4 alone
   ok FR and A60-naming on both blocks hold together on 40 classes (5 Q24 orbits), the bridge orbit among them
-PASS-local: 55 checks in 23.8 s (sandbox). The soft 5-lines on the bridge orbit are the eigenlines of the single native orbital A60; class-wide census recorded.
+PASS-local: 55 checks in 18.3 s (sandbox). The soft 5-lines on the bridge orbit are the eigenlines of the single native orbital A60; class-wide census recorded.

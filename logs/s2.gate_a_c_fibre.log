@@ -1,6 +1,6 @@
 Part A — the dictionary base: archived Q65 (re-executes Q64) and Q82, unmodified
-  Q65 archived certificate executed unmodified, its own checks passed (20.4 s)
-  Q82 archived certificate executed unmodified, its own checks passed (26.9 s)
+  Q65 archived certificate executed unmodified, its own checks passed (17.6 s)
+  Q82 archived certificate executed unmodified, its own checks passed (21.8 s)
   orbit 1: selected by Q64 conditioned likelihood; Q65 n = 1, 2; Q65 one-step Bayes marginal and mode; Q65 uniform-marginal bridge
   orbit 3: selected by Q65 n-step admissibility conditioning, n = 3..11
   orbit 5: selected by Q65 admissibility as data, P(one step admissible); Q64 unconditioned linear Q3 overlap (non-C3 lifts)
@@ -8,7 +8,7 @@ Part A — the dictionary base: archived Q65 (re-executes Q64) and Q82, unmodifi
   orbits 3 and 5 also tie under the unconditioned raw likelihood (Q64, sigma_1); recorded there as a non-selection
 Part B — K_c w63 = c w63 on every one of the 768 dictionary classes (re-derives Q86 Part 3, n = 1)
   Q and Q^T annihilate w63; parity is +-preserved by all 768 classes and all 60 A5 permutations; H w63 = 0
-  direct: 240 Abar_Q(D) w63 = 240 w63 on all 768 classes (1.2 s). Hence K_c w63 = c w63:
+  direct: 240 Abar_Q(D) w63 = 240 w63 on all 768 classes (1.1 s). Hence K_c w63 = c w63:
   in every dictionary, c is exactly the energy of the six-bit parity history (H gives it 0)
 Part C — CLASSIFICATION: exact spectrum of Abar_Q(D) on every Walsh block, four orbits (32 classes)
   orbit 1:
@@ -84,6 +84,6 @@ SUMMARY  every class: K_c w63 = c w63 (Q86 Part 3, re-derived); c is the parity-
 SUMMARY  gap(K_c) = c up to 48 (orbits 1, X), up to 120 (orbit 3), for all c (orbit 5)
 SUMMARY  collisions of source-carrying poles: orbit 1 none; orbit 3 40/(12+-sqrt37); orbit 5 120/(56+-3 sqrt37); orbit X 120/(4+3 sqrt29). Dark-branch collisions (no source weight): orbit 1 40/3; orbit 5 240+40 sqrt37
 SUMMARY  weights c-blind: (4,2,2,0) on orbit 1 only; on orbits 3, 5, X the 4 + 4 sign split of the P3 weights is the S-character: S swaps the two P3 weights, I and R (forward/reverse) keep them
-total 48.9 s
+total 40.8 s
 
 PASS (base, parity theorem, block spectra and coefficient fibre as stated)

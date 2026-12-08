@@ -45,10 +45,10 @@ F  Jacobian ranks over Q(zeta_10) (realification: Q-rank = 4 x K-rank); C11-Q60 
   ok    PC_4 (6 equations, 8 unknowns): Jacobian rank 6 at all 20 pullbacks: through each passes a smooth 2-dimensional family of PC_4 solutions (and by Krull every component of the PC_4 zero set has dimension >= 2)
   ok    <T y, T y'>_count(2I) = 6 <y, y'>_count(faces) for all 20 pullbacks (R_g permutes 2I): in metrics (c, d), C11-Q60 (sum_n T_n^dag T_n = P_h) holds iff c = d/6, on every PC_all solution found
 G  Groebner bases over K = Q(zeta_10) (sympy algebraic field, zeta = e^{i pi/5}), grevlex
-        PC_all: reduced Groebner basis of 36 elements (22.3 s); pure powers [2, 2, 2, 2, 2, 2, 2, 3]; standard monomials 21
+        PC_all: reduced Groebner basis of 36 elements (18.1 s); pure powers [2, 2, 2, 2, 2, 2, 2, 3]; standard monomials 21
   ok    PC_all is zero-dimensional with dim_K K[l, m]/I = 21: exactly 21 complex solutions counted with multiplicity. The 21 certified points (T = 0 and the 20 pullbacks) are distinct and simple, so they are ALL the solutions: PC_all <=> T = 0 or T = R_gF'P_h for one of the 20 cosets g<w> (complete classification)
 
-CLASSIFICATION CERTIFIED (34 checks, 178.3 s), exact over Q(zeta_10) on the archived 2I/Q55 data:
+CLASSIFICATION CERTIFIED (34 checks, 151.3 s), exact over Q(zeta_10) on the archived 2I/Q55 data:
 (1) Hom_A5(H8, C(2I)) has the basis {P_nF'P_h, P_nF'XP_h}, n = +-2, +-4 (dim 8): the general lift;
 (2) PC_k on it is 3 quadratic equations per channel; all coordinates exact (4 channels x 3 sheet pairs);
 (3) the 20 pullbacks R_gF'P_h along q -> fof(qg) (g in 2I/<w>) solve PC on all channels +-2, +-4; 5 are

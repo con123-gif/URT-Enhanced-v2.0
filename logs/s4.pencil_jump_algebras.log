@@ -24,7 +24,7 @@
     tau = (7-sqrt5)/11: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
     tau = -(5+sqrt5)/2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
     tau = -3/(2phi): Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
-PASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 5.7 s
+PASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 8.3 s
   exact: generic members (controls incl. 0, oo, phi, +-1, 2 and four special tau): Lie{N_tau} = so(9) + f1 + g2 (53);
          only su(2) ideal f1, so (GI) selects f1 there;
   exact: tau = -phi: Lie = so(9) + g2 (50), no su(2) ideal: (GI) selects nothing;
