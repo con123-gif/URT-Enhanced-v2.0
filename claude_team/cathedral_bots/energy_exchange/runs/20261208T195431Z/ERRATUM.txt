@@ -1,0 +1,6 @@
+Append-only correction to CHECKPOINT.txt (manual stdout transcription in 3 rows; no change to code or conclusions). Exact captured local rows:
+static 8 total P5 fraction 0.5104015529763005 induced P5 fraction 0.15554089026777748 cross norm 6.214032190932978e-06 Schur min 4.589068956719503
+clock 9 raw/reduced 11532 5208 bright threshold 3.877497808479194 contact bound None no contact bound 3.876720348061013
+static 9 total P5 fraction 0.5105726855019891 induced P5 fraction 0.1557728419258907 cross norm 6.484589885400392e-06 Schur min 4.5480431971893935
+static 10 total P5 fraction 0.5108170587448077 induced P5 fraction 0.15610780043097236 cross norm 6.8833093903529995e-06 Schur min 4.4911263829014585
+There are four corrected rows. The private checkpoint retains the unedited exact stdout. Additional notation clarification: the comparison H>=diag(M-D_m^2,E) is exact for the declared RWA model; the positive static response is not a population or a physical attractor. The test is finite-cell and threshold margin is numerical.
