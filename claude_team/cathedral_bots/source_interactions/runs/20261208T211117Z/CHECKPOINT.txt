@@ -1,0 +1,178 @@
+===== REPORT.md =====
+# Source interactions — reversible quantum-walk dilation and charge-coherence gap
+Run 20261208T211117Z. Constructive conditional candidate for manager reproduction, not a physical gate closure. No RH work.
+
+## Prior work and provenance
+Read AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Retrieved private worker 201818Z and all seven named Dec8 packages; read report openings. Read sibling physical_observables 205811Z, which found a connected scalar response and pure-gauge cancellation for a selected neutral pair. Previous source_interactions 201818Z (public blob 56578cd524e8508c42216ce934281572a4734c0a) established conditional gap for additive |Hch|+L and quantum mediator binding; the present run replaces that additive generator with a unitary dilation of the original discrete Q124 transition. Original Q101/Q124/Q125 loaded from the private copy of exact archive files, SHA256 in logs. Historical queue/CI and full sibling archive incomplete. No measured inputs, fitted constants, Delta insertion, target inversion, or deletion of charged states.
+
+## 1. Constructive reversible walk
+Original Q124 has directed transition p_xy=dt/(1+exp(beta(E_y-E_x))), dt=1/13, archived conditional beta=3 (not selected by action); beta=0 is control. Stay s_x=1-sum_y p_xy. Original Q125 wedge H is Hermitian and in R purely imaginary antisymmetric. In directed arc space (444 stays + 2064 directed links), define A|x>=sqrt(s_x)|xx>+sum_y sqrt(p_xy)|xy>. Thus A†A=I. Let S exchange orientations with original Berry phase, S†=S=S^-1. The new coherent dilation W=S(2AA†-I) is unitary, and D=A†SA has diagonal s_x and off-diagonal sqrt(p_xy p_yx)U_xy. It is the Hermitian discriminant of the reversible walk, not the recorded-jump Q124 channel. In span{x=A v, y=SAv}, where Dv=dv, choose e2=(y-dx)/sqrt(1-d²). Then W is rotation [[d,-sqrt(1-d²)],[sqrt(1-d²),d]], eigenphases ±arccos(d). Unit norm and every nontrivial invariant-plane residual checked. Arc complement is not deleted: it is orthogonal to the prepared A inputs and invariant under W. Realizing coherent coin reflection is a new physical premise.
+
+For all finite beta with positive stays, -1 is excluded since SAv=-Av implies each stay amplitude vanishes. +1 requires SAv=Av, so v_x/sqrt(pi_x)=U_xy v_y/sqrt(pi_y) by detailed balance. Connected original graph implies unique R stationary vector g=sqrt(pi); L has no such vector from the original nontrivial Berry loop certified in 201818Z. Thus L walk has positive smallest quasifrequency. Coherent wedge Q=exp(-i dt H), compose the projected walk block T=D Q D. This is a coherent return amplitude with fresh arc preparation between steps; not the closed W walk or original CPTP map. Norm equality would require both D factors saturate their contraction. For R this forces Qg parallel g. Exact witness.py shows the only four nonzero H row entries at mask459 have identical neighboring energy E=-8-2phi and signed coefficients totaling 8+8sqrt(5)/5, hence H g not zero at all finite beta. Some isolated wedge rows are exactly zero and g is strictly positive there, so H g cannot be proportional to g. The rational absolute row bound 26 gives dt||H||<=2<pi; exponentiation is injective on its spectrum, so Qg cannot be proportional either. Hence ||T||<1 for R; for L it follows directly from ||D||<1. Exponential coherent survival <=||T||^(2k) for every initial state, including every previous zero mode. This is a finite conditional attenuation theorem, not a mass or loss of charged degrees of freedom. At archived beta=3 R/L norms .9979286559895568/.9854300287345121, mean old-null survival after eight blocks .03403097071729511/.012700923171115644. All 196 nominal wedge zero modes included. R walk tiny 1.94e-7 numerical gap at beta=3 is roundoff; exact gap zero.
+
+Distinct recorded-jump control: the original Q124 Kraus channel with a preceding Q retains trace and charge on the one-charge sector. Jump probabilities add to 1-s_x; the vacuum-to-charged amplitude with vacuum environment record 0 propagates via diag(sqrt(s))Q if the bath records distinguish all jumps. It has norm sqrt(max s), so no coherent protected mode, yet inclusive charge remains one. This vacuum extension and ordering are declared; no fermion mass or spectral disappearance follows. Explicit density matrix positivity/trace and local frame covariance verified for each case.
+
+## 2. Constructive second-order energy hypothesis and predicted Wilson diagnostic
+Use positive quasifrequency K=arccos(D)/dt and the original wedge H as two independent quadratic stiffness contributions. NEW action hypothesis: internal positive squared mass M²=K²+H² (not the square of K+H, nor a derived consequence of DQD). Positivity follows from intersection of kernels; same weighted witness gives R strict positivity, L K positive. Also test adding the static P3 source stiffness 2|h3|²/9 as a separate new hypothesis in squared-mass units, using native OCT28 completed-square coefficient and unit relative scale. All coefficients specified independently, but relative time/stiffness and conversion from oscillator potential to squared mass are not established. No states removed, all 888 masses retained. At beta=3 minimum squared masses R/L .40461864866674613/12.784243940179351; dressed 1.8513978520155927/14.208705304997377. At beta=0 R/L 3.4971432862473266/23.807473900493253. This is a stable positive finite quadratic extension, not selected by original theory.
+
+Insert only these spectra into the original v61 Q161 flat graded determinant Hessian, with fixed original regulator, 11-link coframe, physical momentum (0,.1,0,0), original 8-path conserved two-step temporal unit charge Wilson line and exact charge-square weight 16 per chirality. No trace divisor. Midpoint off-grid quadrature 8^4,12^4,16^4. At 16^4 inverse response beta3 bare 21.08275584735018, dressed 12.296892625351408; beta0 bare 6.16311924036029, dressed 5.4024028417234975. These are independently computed blind model outputs, not physical alpha. The beta3 bare 8^4 Hessian had negative eigenvalue and no inverse reported; higher grids positive with decreasing Ward residual. Finite-grid convergence only, flat background not selected stable vacuum, no continuum pole, no physical absolute time/normalization. No inference from target agreement. Code prints all exact local stdout and assertions. No independent manager/CI reproduction yet.
+
+## Reproduction and next repair
+Extract native.py, certificate.py, witness.py from checkpoint. From original branch checkout ROOT, install numpy scipy sympy networkx; run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py ROOT, then same for witness.py. ROOT can also be final_selection/charged_native from hidden_exchange_and_native_charge package. Results captured in results.txt and witness.txt. Initial attempt to use interactive container session failed before file creation; noninteractive complete execution succeeded. Next: build a *closed* finite arc+contact charge-conserving clock step using W and Q lifted to the arc preparation image (complement identity), compute actual eigenphase response including complementary modes and spatial Peierls seagull, then decide whether any physical spectral gap survives without coin resetting or a quadratic stiffness identification. Compare recorded-jump and coherent return prescriptions, do not mistake attenuation for mass or impose a kinetic normalization. Coordinate with physical_observables on connected pair current. No gate closure or user notification.
+
+===== native.py =====
+import sys,pathlib,numpy as np,networkx as nx,hashlib,math
+from collections import Counter
+from math import lcm
+from fractions import Fraction
+from scipy.linalg import eigh
+root=pathlib.Path(sys.argv[1]).resolve(); archive=root/'research_archive'
+p=archive/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+p101=archive/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py'
+p124=archive/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py'
+for src in [p,p101,p124]:print(src.name,hashlib.sha256(src.read_bytes()).hexdigest())
+s=p101.read_text();old={};exec(s.split('# Exact enumeration:')[0],old)
+exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old)
+exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+charge={};exec(p124.read_text().split('W=words@xyz')[0],charge)
+raw=p.read_text();d={'old':old,'charge':charge,'math':math,'np':np,'sp':old['sp'],'lcm':lcm,'Counter':Counter,'Fraction':Fraction};exec(raw[raw.index('V=old["v"]'):raw.index('# Q124 U96 links')],d)
+n=len(d['masks']);assert n==444
+masks=np.array(d['masks']); assert len(d['links'])==1032
+axis=np.asarray(charge['Wcoef'],float);axis=axis[:,:,0]+float(charge['phi'])*axis[:,:,1];axis=axis[masks];axis/=np.linalg.norm(axis,axis=1)[:,None]
+sigma=np.asarray([[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]);S=np.einsum('xi,ijk->xjk',axis,sigma);u=np.linalg.eigh(S)[1][:,:,1]
+idx=np.array([(i,j) for i,j,b in d['links']]);i,j=idx.T
+J=np.array([float(a)+math.sqrt(5)*float(b) for a,b in d['jfield'].values()]);assert list(d['jfield'])==list(map(tuple,idx))
+U=np.einsum('ij,ij->i',u[i].conj(),u[j])*np.sqrt(2/(1+np.einsum('ij,ij->i',axis[i],axis[j])))
+assert np.max(abs(abs(U)-1))<1e-12
+Hs=[]
+for z in [np.ones(len(i)),U]:
+ H=np.zeros((n,n),complex);H[i,j]=1j*J*z;H[j,i]=H[i,j].conj();Hs.append(H)
+G0=nx.Graph();G0.add_nodes_from(range(n));G0.add_edges_from((int(x),int(y)) for x,y,w in zip(i,j,J) if abs(w)>1e-12)
+components=list(map(lambda c:np.array(sorted(c)),nx.connected_components(G0)))
+# Use the exact Q101 source numerator (Q125 rational denominator D**2).
+fa=np.array(d['fa'],float);fb=np.array(d['fb'],float)
+f=(fa+np.sqrt(5)*fb)/d['D']**2
+h3=f@np.array(old['P3'],float);h5=f@np.array(old['P5'],float)
+assert np.linalg.norm(f-(np.array(charge['words'])[masks]@np.array(old['Pl'],float)@np.array(old['C'],float).T)**2)<1e-10
+print('components',Counter(map(len,components)), 'nullities',[sum(abs(eigh(H,eigvals_only=True))<1e-8) for H in Hs]);print('source squared norms P3 P5',np.unique(np.round(np.sum(h3*h3,axis=1),10),return_counts=True),np.unique(np.round(np.sum(h5*h5,axis=1),10),return_counts=True))
+
+===== certificate.py =====
+"""Run: OPENBLAS_NUM_THREADS=1 python -u certificate.py ROOT (native branch checkout)."""
+from native import *
+from scipy.linalg import eigvals, svdvals
+from scipy.special import expit
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import norm as spnorm
+# Native Q124 conditional discrete step; beta=0 is control.
+dt=1/13; E=np.asarray(charge['H'])[masks]
+spectra={}
+for beta in (3.,0.):
+ p=dt*expit(-beta*(E[j]-E[i])); q=dt*expit(-beta*(E[i]-E[j]));stay=np.ones(n)
+ np.add.at(stay,i,-p);np.add.at(stay,j,-q);assert stay.min()>0
+ pi=np.exp(-beta*(E-E.min()));pi/=sum(pi);assert np.max(abs(pi[i]*p-pi[j]*q))<1e-13
+ for name,H,z in zip(('R','L'),Hs,[np.ones(len(i)),U]):
+  m=len(i);a=np.arange(n);l=np.arange(n,n+m);r=l+m;N=n+2*m
+  A=csr_matrix((np.r_[np.sqrt(stay),np.sqrt(p),np.sqrt(q)],(np.r_[a,l,r],np.r_[a,i,j])),shape=(N,n),dtype=complex)
+  S=csr_matrix((np.r_[np.ones(n),z,z.conj()],(np.r_[a,l,r],np.r_[a,r,l])),shape=(N,N),dtype=complex)
+  assert spnorm(A.conj().T@A-csr_matrix(np.eye(n)))<1e-12;assert spnorm(S@S-csr_matrix(np.eye(N)))<1e-12
+  D=(A.conj().T@S@A).toarray();de,V=eigh(D);assert de.min()>-1-1e-12 and de.max()<1+1e-12
+  err=0.
+  for k in range(n):
+   x=A@V[:,k];y=S@x;d0=np.clip(de[k],-1,1)
+   if abs(d0)<1-1e-11:
+    v=(y-d0*x)/np.sqrt(1-d0*d0);Wv=S@(2*A@(A.conj().T@v)-v)
+    err=max(err,np.linalg.norm(Wv+np.sqrt(1-d0*d0)*x-d0*v))
+  assert err<1e-9
+  phaseE=np.arccos(np.clip(de,-1,1))/dt
+  he,hv=eigh(H);Q=(hv*np.exp(-1j*dt*he))@hv.conj().T;assert np.linalg.norm(Q.conj().T@Q-np.eye(n))<1e-10
+  T=D@Q@D;sv=svdvals(T);rho=max(abs(eigvals(T)));assert sv[0]<1 and rho<=sv[0]+1e-11
+  g=V[:,-1];mix=np.linalg.norm(Q@g-g*np.vdot(g,Q@g));assert mix>1e-6
+  zero=hv[:,abs(he)<1e-8];assert zero.shape[1] in (112,84)
+  svzero=svdvals(T@zero);X=zero.copy();survive=[]
+  for k in range(1,9):
+   X=T@X;survive.append(float(np.linalg.norm(X,'fro')**2/zero.shape[1]));assert survive[-1]<=sv[0]**(2*k)+1e-12
+  N0=np.diag(np.sqrt(stay));C=N0@Q;sc=svdvals(C);assert abs(sc[0]-np.sqrt(stay.max()))<1e-12
+  psi=np.exp(1j*np.arange(n)*np.sqrt(2));psi/=np.linalg.norm(psi);w=Q@psi;y=N0@w;diagjump=np.zeros(n);np.add.at(diagjump,j,p*abs(w[i])**2);np.add.at(diagjump,i,q*abs(w[j])**2)
+  out=np.outer(y,y.conj())+np.diag(diagjump);assert abs(np.trace(out)-1)<1e-12 and eigh(out,eigvals_only=True)[0]>-1e-12
+  phase=np.exp(1j*np.arange(n)/13);G=phase[:,None]*phase.conj()[None,:];assert np.linalg.norm((D*G)@(Q*G)@(D*G)-T*G)<1e-10
+  print('CASE',beta,name,'stay',stay.min(),stay.max(),'D range',de[0],de[-1], 'walk gaps',phaseE[-1],phaseE[-2],'walk residual',err,'mix',mix,'block norm',sv[0],'rho',rho,'atten per block',-np.log(sv[0]),'null rank',zero.shape[1],'null survival norm range',svzero[-1]**2,svzero[0]**2,'null mean survival',survive,'recorded no-jump norm',sc[0],'trace',np.trace(out).real,flush=True)
+  # Separate reflection-space energy hypothesis: quadrature of walk frequency and wedge frequency.
+  K=(V*phaseE)@V.conj().T;mass=eigh(K@K+H@H,eigvals_only=True);assert mass[0]>0
+  vv=2*np.sum(h3*h3,axis=1)/9;dressed=eigh(K@K+H@H+np.diag(vv),eigvals_only=True);assert dressed[0]>0
+  spectra.setdefault(beta,[]).append((mass,dressed))
+  print('HYPOTHESIS squared masses',beta,name,'bare',mass[:5].tolist(),'dressed',dressed[:5].tolist(),'mean',np.mean(mass),np.mean(dressed),flush=True)
+# Q161 original determinant response, only replacing mass-squared spectrum under the
+# explicitly new second-order action hypothesis. This is not the response of DQD.
+from scipy.linalg import null_space
+from itertools import product
+import importlib.util
+p=archive/'2026-10-17_original_oct08_source/canonical_sources/Cathedral/Newton_Cathedral_Full_v61.py';spec=importlib.util.spec_from_file_location('native_v61',p);v=importlib.util.module_from_spec(spec);sys.modules[spec.name]=v;spec.loader.exec_module(v)
+D=np.array(v.DIRECTIONS,int);gams,g5=v.gamma_matrices();I4=np.eye(4,dtype=complex);r=float(v.R_EXACT);M=float(v.M_EXACT)
+F=np.array([(gams[a+1]-r*I4)/2 if a<3 else (gams[0]-I4)/16 for a in range(11)]);B=np.array([(-gams[a+1]-r*I4)/2 if a<3 else (-gams[0]-I4)/16 for a in range(11)])
+pairs=[(1.,16)]
+src=archive/'2026-11-17_q161_thermodynamic_photon/Q161_THERMODYNAMIC_PHOTON_NATIVE_CERT.py';raw=src.read_text();raw=raw[raw.index('def H_original'):raw.index('def K4_original')].replace('k=2*np.pi*np.array(mode)/np.array([nt,ns,ns,ns])','k=np.asarray(mode,float)').replace('uu=momenta[pos:pos+4096]@D.T','uu=momenta[pos:pos+4096]@D.T-(D@k)[None,:]/2').replace('assert ward<1e-10,(mode,ward)','pass # midpoint off-grid quadrature')
+ns=dict(np=np,product=product,D=D,g5=g5,I4=I4,r=r,M=M,F=F,B=B,pairs=pairs);exec(raw,ns)
+T=np.eye(4);T[0,1:]=-.5;k=np.linalg.inv(T)@np.array([0.,.1,0.,0.]);grad=1-np.exp(-1j*D@k);N=null_space(grad.conj()[None,:]);lookup={tuple(d):a for a,d in enumerate(D)};row=np.zeros(11,complex)
+for a in range(3,11):
+ b=lookup[tuple(np.r_[1,-1-D[a,1:]])];row[a]+=1/16;row[b]+=np.exp(-1j*D[a]@k)/16
+j=N.conj().T@row.conj();assert abs(np.vdot(row.conj(),grad))<1e-13
+for beta,ss in spectra.items():
+ for kind in (0,1):
+  ns['mu2']=np.concatenate([x[kind] for x in ss]);assert len(ns['mu2'])==888
+  for grid in (8,12,16):
+   H,w=ns['H_original'](grid,grid,k,False);A=N.conj().T@H@N;ev=eigh(A,eigvals_only=True);value=4*np.pi/(.1**2*np.vdot(j,np.linalg.solve(A,j)).real) if ev[0]>0 else None
+   print('WILSON diagnostic',beta,kind,grid,'ward',w,'min physical eigen',ev[0],'inverse',value,flush=True)
+print('All local numerical assertions completed; no physical mass identification.')
+
+===== witness.py =====
+"""Exact rational row bound and weighted stationary vector non-eigenvector witness."""
+from native import *
+from fractions import Fraction as F
+bounds=[F(0)]*n;rows=[[] for _ in range(n)]
+for (a,b),(u,v) in d['jfield'].items():
+    bound=abs(u)+F(9,4)*abs(v);bounds[a]+=bound;bounds[b]+=bound
+    if (u,v)!=(0,0):rows[a].append((b,u,v));rows[b].append((a,-u,-v))
+a=int(np.flatnonzero(masks==459)[0]);w=rows[a];s=tuple(sum(t[k] for t in w) for k in (1,2));assert s==(F(8),F(8,5))
+def energy_pair(mask):
+    word=charge['words'][mask];E=sum(int(word[a])*int(word[b]) for a,b in charge['edges']);M=sum(map(int,word));c=1-2*((int(mask)>>12)&1);return E,c*M
+energies=[energy_pair(int(masks[b])) for b,_,_ in w];assert len(set(energies))==1
+assert max(bounds)/13<3 # <pi, so exponential phase is injective on spectrum
+assert any(not row for row in rows)
+print('exact row 459',[(int(masks[b]),str(u),str(v)) for b,u,v in w], 'common energies (E,phi coefficient)',energies,'row sum',s,'max rational row bound',max(bounds),'phase norm bound',max(bounds)/13)
+
+===== results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+CASE 3.0 R stay 0.5861286972414116 0.9889532556179981 D range 0.5452773215202609 0.9999999999999999 walk gaps 1.9371509552001953e-07 0.16488453475808038 walk residual 1.3180081050800713e-13 mix 0.16937324343852578 block norm 0.9979286559895568 rho 0.9974482459936552 atten per block 0.00207349221040133 null rank 112 null survival norm range 0.0887089241890396 0.9951214941838985 null mean survival [0.4661167278082738, 0.27288292070200904, 0.1742190741615792, 0.11622533840955994, 0.08032045018886358, 0.057648583588470366, 0.04322046468347974, 0.03403097071729511] recorded no-jump norm 0.994461289150067 trace 0.9999999999999998
+HYPOTHESIS squared masses 3.0 R bare [0.40461864866674613, 0.42485103543860514, 8.849040916485203, 8.849040916485587, 8.849040916485704] dressed [1.8513978520155927, 1.8714891897913435, 10.276031581302286, 10.276031581302448, 10.276031581302567] mean 186.02587307089823 187.25590310092826
+CASE 3.0 L stay 0.5861286972414116 0.9889532556179981 D range 0.5452986301185161 0.9989189140548352 walk gaps 0.6045435533171637 0.6045435533172258 walk residual 8.813903778731993e-14 mix 0.37664067942502744 block norm 0.9854300287345121 rho 0.840979239987411 atten per block 0.014677155686787376 null rank 84 null survival norm range 0.08857706512446449 0.6584670762579142 null mean survival [0.434297762654454, 0.23468057393366107, 0.13634249648091842, 0.08186604857144214, 0.05025508327662025, 0.03136872130162225, 0.019841786982579674, 0.012700923171115644] recorded no-jump norm 0.9944612891500701 trace 0.9999999999999999
+HYPOTHESIS squared masses 3.0 L bare [12.784243940179351, 12.784243940179579, 12.7842439401797, 12.784243940179785, 12.784243940179879] dressed [14.208705304997377, 14.208705304997686, 14.208705304997753, 14.208705304997773, 14.208705304997848] mean 186.02587239831962 187.25590242834969
+CASE 0.0 R stay 0.7692307692307694 0.8846153846153847 D range 0.6098984704455772 1.0000000000000002 walk gaps 0.0 1.8304917873326736 walk residual 1.9098823683315e-14 mix 0.4091791215059631 block norm 0.9871508483908223 rho 0.9771236870469628 atten per block 0.01293241597771215 null rank 112 null survival norm range 0.13853362093880747 0.9585364751216108 null mean survival [0.4701107845720497, 0.26511748980584166, 0.16475585892788455, 0.1081787280657958, 0.07383401800456134, 0.05186163649357089, 0.03732449563359822, 0.027581816936180333] recorded no-jump norm 0.9405399431259762 trace 1.0
+HYPOTHESIS squared masses 0.0 R bare [3.4971432862473266, 10.61922342242425, 12.637586121021993, 12.6375861210227, 12.637586121022764] dressed [4.9678120441238045, 12.16538833064235, 14.056351177357799, 14.056351177358131, 14.056351177358248] mean 185.41092772821037 186.6409577582404
+CASE 0.0 L stay 0.7692307692307694 0.8846153846153847 D range 0.6293318824420583 0.9690201971412011 walk gaps 3.2443320315326085 3.24433203153262 walk residual 1.3460139886249126e-14 mix 0.7656429012513363 block norm 0.9203970225761849 rho 0.7967995225955967 atten per block 0.08295015574990379 null rank 84 null survival norm range 0.2134545322496236 0.6555735344423614 null mean survival [0.4604379452221445, 0.2447028015778166, 0.13985927625716119, 0.08308104054394233, 0.0507322600238035, 0.031540933085480574, 0.01976775480105898, 0.012443423491774071] recorded no-jump norm 0.9405399431259654 trace 1.0000000000000002
+HYPOTHESIS squared masses 0.0 L bare [23.807473900493253, 23.80747390049359, 25.447162649138534, 25.447162649138615, 25.44716264913869] dressed [25.04418856817452, 25.04418856817495, 26.639760546706505, 26.63976054670667, 26.63976054670684] mean 185.41084516583163 186.6408751958616
+WILSON diagnostic 3.0 0 8 ward 0.012655331028771082 min physical eigen -0.02317615210716906 inverse None
+WILSON diagnostic 3.0 0 12 ward 0.00028587863821711055 min physical eigen 0.002096092372107033 inverse 21.08539449816113
+WILSON diagnostic 3.0 0 16 ward 7.775374168032623e-06 min physical eigen 0.0020958300646680304 inverse 21.08275584735018
+WILSON diagnostic 3.0 1 8 ward 0.0019100170038434826 min physical eigen 0.001222595073561855 inverse 12.298551237819447
+WILSON diagnostic 3.0 1 12 ward 1.1953552005442682e-05 min physical eigen 0.0012224328686758486 inverse 12.296919556857723
+WILSON diagnostic 3.0 1 16 ward 8.321882552632765e-08 min physical eigen 0.0012224301914234715 inverse 12.296892625351408
+WILSON diagnostic 0.0 0 8 ward 0.0002694346353620427 min physical eigen 0.0006126708084355581 inverse 6.163089883479613
+WILSON diagnostic 0.0 0 12 ward 6.885078847977614e-07 min physical eigen 0.0006126737586520841 inverse 6.1631195608379805
+WILSON diagnostic 0.0 0 16 ward 2.014206348988181e-09 min physical eigen 0.000612673726793759 inverse 6.16311924036029
+WILSON diagnostic 0.0 1 8 ward 0.0001230971077627373 min physical eigen 0.0005370468489300905 inverse 5.402359564096623
+WILSON diagnostic 0.0 1 12 ward 1.6930504363278154e-07 min physical eigen 0.000537051149841592 inverse 5.402402828610029
+WILSON diagnostic 0.0 1 16 ward 2.8632463752829343e-10 min physical eigen 0.0005370511511450719 inverse 5.4024028417234975
+All local numerical assertions completed; no physical mass identification.
+
+===== witness.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+exact row 459 [(463, '4', '12/5'), (491, '4', '12/5'), (971, '0', '-8/5'), (1483, '0', '-8/5')] common energies (E,phi coefficient) [(-8, -2), (-8, -2), (-8, -2), (-8, -2)] row sum (Fraction(8, 1), Fraction(8, 5)) max rational row bound 26 phase norm bound 2
+
