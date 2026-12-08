@@ -1,0 +1,107 @@
+===== REPORT.md =====
+# Independent audit: dynamical quantum-mediator binding by certified-form Schur/Ritz bounds
+20261208T194509Z. Candidate for manager reproduction only; no gate promotion or RH work.
+
+## Provenance and coordination
+Read claude_team/STATE.md (dd68baf057d534da9f1b36a4f01bb2ca747f2c00), docs/RESEARCH_STATE.md (leading relevant entries), manager run 20261208T191342Z REPORT.md (694a2fba09e531083667a8220b50020f3b0faf0e), native_computation 190522Z (e575770f6d5f85b93390ae3bfa98441f933ec006), source_interactions 191659Z CHECKPOINT.txt (df974a0d9d714570069793113df864648bff99f2). Private title search initially empty; broader search recovered some prior lane checkpoints but not source interactions; used the public source worker's complete checkpoint instead. Materialized the seven requested Dec8 packages and read the principal reports and original OCT28_ACTION.md. Native charged sources recovered from hidden-exchange-and-native-charge archive; exact SHA256 in results. Manager already independently reproducing compact-dimer transfer; selected distinct newest source-interactions quantum mediator repair to avoid duplicating manager work. No direct manager reply available.
+
+## Model and independent reconstruction
+The source worker's conditional contact-sector model quantizes four neutral P3 oscillator coordinates with omega=sqrt(18). Rebuilt both native Q125 chiral matrices by analytic north/south spinor charts instead of eigenspinors, with h directly from word/face incidence and orthonormal P3 coordinates. Reproduced both 210-state active contact components and 24 isolated states; selected first 210-component as in source worker. Let K=|Hch| (declared positive-frequency kinetic), h_x the four-vector, V_x=2|h_x|^2/9. One-particle Hamiltonian, after subtracting oscillator zero point and completing squares, is K + omega N_x + V_x with N_x the number operator displaced by h_x/omega^2 in position. Shared oscillator pair uses source h_x+h_y; conjugate second kinetic; V_xy=V_x+V_y+c h_x dot h_y. Separate bare quartic c=-1/18, shared bare quartic c=4/9. The formulas follow from OCT28 unit cubic and harmonic cost and the two explicitly hypothesized quartic sharing rules; neither physical relative normalization nor quartic sharing is selected. No target or Delta used in calculation. This is NOT spatial confinement or proof of mass/alpha.
+
+## Constructive lower bound: exact complement elimination without finite-oscillator extrapolation
+P includes shifted vacuum or shifted vacuum plus all four one-quantum states at each x; Q=I-P. Let A=PHP; B=QHP=QKP since potential and number are diagonal in this basis. C=QHQ>=d Q with d=(1 or 2)*omega+min V from K>=0. B^*B=PK^2P-(PKP)^2 exactly. For any t<d, if A-tI-B^*B/(d-t)>=0 then H>=tI by completing the block square (or Schur). If U=lambda_min(A)<d, L=lambda_min(A-B^*B/(d-U)) is a lower bound: E<=U and the lower form on H-E implies E>=L (equivalently test Schur at L if L<=U). Numerical implementation checks slightly lowered L with positive Schur margin. The overlaps are those of real displacement D(delta), delta=(h_z-h_x)/sqrt(2 omega^3). Entries 00=g, i0=delta_i g, 0j=-delta_j g, ij=(delta_ij-delta_i delta_j)g; g=exp(-delta^2/2). Thus no uncontrolled truncation of complement. Double-precision matrices are not interval-certified. A rigorous numerical promotion needs enclosures of source, square roots, displacement exponentials and positive Schur margin.
+
+## Pair upper bound
+Shared displacement at (x,y) depends on sum h_x+h_y; a single hop changes exactly one summand. Thus pair compression for oscillator block a,b acts on X as (K elementwise O_ab)X + X(K elementwise O_ba), with O_ab[x,z]=<a,x|b,z>. The transpose in right action is essential because second line is conjugated and O_ab^T=O_ba; an initial trial incorrectly used the same block on both sides, corrected before final run. The vacuum pair Ritz vector X gives upper E0. Add one normalized direction Y from four vacuum-to-one-excitation components (K elementwise O_i0)X-X(K elementwise O_i0). The 2x2 Hermitian compression on X,Y has diagonals E0, d1=<Y,H Y> and offdiag ||Q1 H X||. Its least eigenvalue R is an upper bound, regardless of approximate eigenvector accuracy. No requirement that all excitations be solved. Then 2L-R is a lower bound on conditional binding, not an energy difference between different Hamiltonians. Static pair eigensolutions are numerical reproduction only, not used for this binding certificate.
+
+## Result and repair
+The source worker's vacuum-only dynamic bounds straddled zero. The new one-excitation Schur lower and pair Ritz upper yield positive binding margins for R/shared (0.0231597742), L/additive (0.00741522285), L/shared (0.19209821746), whereas R/additive remains inconclusive (-0.00608908534). These are reproducible numerical witnesses of an exact inequality, not interval-certified theorem values. One-particle bounds: R [0.38226188005,0.38265637002], L [0.80335724067,0.80485247716]. No fit or target insertion. The conditional quantum mediator now has evidence of surviving dynamical binding, not just static binding. The isolated states give global zero energy and invalidate any global contact gap claim. Physical charge density, chosen active component, K=|Hch|, oscillator kinetic, shared versus separate bare quartic remain hypotheses. No alpha or hidden transfer gate closed. Manager should independently reproduce positive margins and check sign/transpose and interval enclosures. Next repair for R/additive: expand pair Ritz subspace by independently generated residual Krylov directions in 5 oscillator blocks, without changing model. Then include both P3/P5 and derive charge density and spatial current; compare both quartic rules, not choose by outcome. External CI unavailable. Initial streaming command failed before writing; actual nonstreaming runs completed, first pair trial sign corrected. All final programmed assertions passed.
+
+Reproduction from repo root: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python certificate.py ROOT (ROOT is checkout or final_selection/charged_native in Dec8 hidden-exchange-and-native-charge archive). Python NumPy SciPy NetworkX SymPy. Exact final output in results.txt. Preserve original files.
+===== certificate.py =====
+import sys,pathlib,hashlib,math
+from collections import Counter
+from fractions import Fraction
+import numpy as np, networkx as nx
+from scipy.linalg import eigh
+from scipy.sparse.linalg import eigsh,LinearOperator
+ar=pathlib.Path(sys.argv[1])/'research_archive'
+p101=ar/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py';p124=ar/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py';p125=ar/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+for p in (p101,p124,p125):print(p.name,hashlib.sha256(p.read_bytes()).hexdigest())
+s=p101.read_text();old={};exec(s.split('# Exact enumeration:')[0],old);exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old);exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+ch={};exec(p124.read_text().split('W=words@xyz')[0],ch)
+s=p125.read_text();d=dict(old=old,charge=ch,math=math,np=np,sp=old['sp'],lcm=math.lcm,Counter=Counter,Fraction=Fraction);exec(s[s.index('V=old["v"]'):s.index('# Q124 U96 links')],d)
+mask=np.array(d['masks']);a=np.array(ch['Wcoef'],float);a=(a[:,:,0]+float(ch['phi'])*a[:,:,1])[mask];a/=np.linalg.norm(a,axis=1)[:,None]
+u=np.array([[1+z,x+1j*y] if z>=0 else [x-1j*y,1-z] for x,y,z in a]);u/=np.linalg.norm(u,axis=1)[:,None]
+H0=np.zeros((444,444),complex);H1=H0.copy();G=nx.Graph();G.add_nodes_from(range(444))
+for (i,j),(aa,bb) in d['jfield'].items():
+ J=float(aa)+np.sqrt(5)*float(bb)
+ if abs(J)<1e-12:continue
+ z=np.vdot(u[i],u[j]);z/=abs(z);H0[i,j]=1j*J;H1[i,j]=1j*J*z;H0[j,i]=H0[i,j].conjugate();H1[j,i]=H1[i,j].conjugate();G.add_edge(i,j)
+cs=sorted([sorted(c) for c in nx.connected_components(G)],key=lambda c:(-len(c),c[0]));assert list(map(len,cs[:2]))==[210,210];print('components',Counter(map(len,cs)))
+f=(np.array(ch['words'])[mask]@np.array(old['Pl'],float)@np.array(old['C'],float).T)**2;p3=np.array(old['P3'],float);pe,pu=eigh(p3);h=f@pu[:,pe>.5];assert h.shape==(444,4);assert np.max(abs(h@h.T-f@p3@f.T))<1e-10
+omega=np.sqrt(18.);c=cs[0];h=h[c];n2=np.sum(h*h,axis=1);dot=h@h.T;V=2*n2/9;n=len(c)
+delta=(h[None,:,:]-h[:,None,:])/np.sqrt(2*omega**3);S=np.exp(-np.sum(delta**2,axis=2)/2);B=np.zeros((5,5,n,n));B[0,0]=S
+for i in range(4):
+ B[i+1,0]=delta[:,:,i]*S;B[0,i+1]=-delta[:,:,i]*S
+ for j in range(4):B[i+1,j+1]=((i==j)-delta[:,:,i]*delta[:,:,j])*S
+print('overlap range',S.min(),S.max())
+def mat(K,B):return (B*K[None,None,:,:]).transpose(0,2,1,3).reshape(B.shape[0]*n,-1)
+def bounds(K,N):
+ b=B[:N,:N];J=mat(K,b);r=mat(K@K,b)-J@J;r=(r+r.conj().T)/2
+ assert np.linalg.norm(J-J.conj().T)<1e-9
+ A=J+np.diag(np.tile(V,N)+np.repeat([0]+[omega]*(N-1),n));U=eigh(A,eigvals_only=True,subset_by_index=[0,0])[0];d=(1 if N==1 else 2)*omega+min(V);assert U<d
+ L=eigh(A-r/(d-U),eigvals_only=True,subset_by_index=[0,0])[0]
+ # Verify Schur sufficient positivity with conservative numerical margin, not interval certification.
+ L-=1e-8;check=eigh(A-r/(d-L),eigvals_only=True,subset_by_index=[0,0])[0]-L;assert check>0
+ print('single N',N,'lower',L,'upper',U,'Schur margin',check,flush=True);return L,U
+for label,H in [('R',H0),('L',H1)]:
+ H=H[np.ix_(c,c)];e,u=eigh(H);K=(u*abs(e))@u.conj().T;assert np.linalg.norm(K@K-H@H)<1e-7
+ print('CHIRALITY',label,'static',eigh(K+np.diag(V),eigvals_only=True)[0],flush=True)
+ L0,U0=bounds(K,1);L1,U1=bounds(K,5);L=max(L0,L1);U=min(U0,U1)
+ for typ,coef in [('additive',-1/18),('shared',4/9)]:
+  for desc,k in [('static',K),('upper',K*S)]:
+   def act(x):
+    X=x.reshape(n,n);return (k@X+X@k+(coef*dot+V[:,None]+V[None,:])*X).ravel()
+   op=LinearOperator((n*n,n*n),matvec=act,dtype=np.complex128);v0=np.exp(1j*np.arange(n*n)*np.sqrt(2));ev,v=eigsh(op,k=1,which='SA',tol=1e-7,v0=v0,ncv=20,maxiter=1000);v=v[:,0];E=np.vdot(v,act(v)).real;res=np.linalg.norm(act(v)-E*v);assert res<1e-6
+   print('PAIR',label,typ,desc,E,'residual',res,'binding lower' if desc=='upper' else 'static comparison',2*L-E,flush=True)
+   if desc=='upper':
+    # Ritz compression on vacuum pair vector and one-quantum residual.
+    X=v.reshape(n,n); C=[K*B[i,0] for i in range(1,5)]
+    Y=np.array([q@X-X@q for q in C]); bnorm=np.linalg.norm(Y)
+    Y/=bnorm
+    Vpair=coef*dot+V[:,None]+V[None,:]
+    YY=np.array([(Vpair+omega)*Y[i] for i in range(4)])
+    for i in range(4):
+     for j in range(4):
+      A=K*B[i+1,j+1]; YY[i]+=A@Y[j]+Y[j]@(K*B[j+1,i+1])
+    d1=np.vdot(Y,YY).real
+    R=eigh(np.array([[E,bnorm],[bnorm,d1]]),eigvals_only=True)[0]
+    assert R<=E+1e-12
+    print('PAIR RITZ',label,typ,'upper',R,'coupling',bnorm,'excited diagonal',d1,'binding lower',2*L-R,flush=True)
+print('PASS')
+===== results.txt =====
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+components Counter({1: 24, 210: 2})
+overlap range 0.8857822779852528 1.0
+CHIRALITY R static 0.3595184419555928
+single N 1 lower 0.3203700030549636 upper 0.4146947584304215 Schur margin 0.0023153489817689388
+single N 5 lower 0.3822618800494702 upper 0.382656370021088 Schur margin 2.9078210783684e-08
+PAIR R additive static 0.7185973300508982 residual 6.143241561110156e-09 static comparison 0.0459264300480422
+PAIR R additive upper 0.8290636137789871 residual 6.523188435480977e-09 binding lower -0.06453985368004667
+PAIR RITZ R additive upper 0.7706128454341108 coupling 0.8586199441372536 excited diagonal 13.383418961521459 binding lower -0.0060890853351703855
+PAIR R shared static 0.6905525384651597 residual 2.3309807306736176e-08 static comparison 0.07397122163378067
+PAIR R shared upper 0.8019547140922964 residual 5.1643365413148786e-08 binding lower -0.03743095399335594
+PAIR RITZ R shared upper 0.7413639859039777 coupling 0.874189398130102 excited diagonal 13.35397199793976 binding lower 0.023159774194962734
+CHIRALITY L static 0.7653705180206245
+single N 1 lower 0.5717017126933045 upper 0.8793050959765079 Schur margin 0.02486156763976821
+single N 5 lower 0.8033572406656596 upper 0.8048524771634373 Schur margin 2.948254306245346e-07
+PAIR L additive static 1.510058986418926 residual 4.2442015392868405e-08 static comparison 0.09665549491239322
+PAIR L additive upper 1.7372408847357188 residual 4.632837698641427e-08 binding lower -0.13052640340439958
+PAIR RITZ L additive upper 1.59929925848364 coupling 1.4438549386636121 excited diagonal 16.712337581619167 binding lower 0.007415222847679148
+PAIR L shared static 1.3229949664287757 residual 2.4597046904408752e-08 static comparison 0.28371951490254355
+PAIR L shared upper 1.5572379026699306 residual 3.4157826429121706e-08 binding lower 0.04947657866138866
+PAIR RITZ L shared upper 1.414616263867757 coupling 1.4974948442915093 excited diagonal 17.137972323393555 binding lower 0.19209821746356215
+PASS
