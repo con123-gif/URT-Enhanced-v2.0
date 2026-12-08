@@ -1,0 +1,190 @@
+===== REPORT.md =====
+# NOV7 spatial continuum contact-resummed creation/decay
+20261208T224852Z. Conditional constructive candidate, manager reproduction requested; not physical gate closure. No RH work.
+
+Provenance: AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd, strategy reset 53ecf509b4bf6655508e8009051b406c6586bff8 read. Seven named Dec8 packages materialized and principal report openings inspected. Private checkpoint title search returned no matches. Read 195431Z coherent one-cell charge-two model, 175101Z moving creation/decay and neutral collision, 211944Z signed neutral shell report (blob 5ed7dd9e7158c76e980bbaada94dc8cb6ba23542), 214837Z virtual neutral pair bundle header (edf9864ec7d9bbac7d2358016fb0f3a7c6c73dc3; compressed report not decoded). Sibling source_interactions 221331Z report read; latest manager and hidden selector directory entries inspected, compressed reports not decoded. Full historical reconciliation and CI outstanding. Source: research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, original-action archive copy git hash-object verified as 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Execute geometry prefix only excluding Delta and eta. No measured inputs or target insertion.
+
+Assumptions: canonical complex Lorentzian continuation, 24-clock internal, stripped common unit cubic gain, normal ordered RWA one-hidden or two-vertex charge-two sector. Explicit new spatial extension hypothesis: use three orthogonal nearest-neighbor unit spatial differences motivated by v61 spatial links, NOT the complete oblique v61 kinetic operator. Unit spatial spacing and external time not derived. Total spatial momentum zero, clock winding k fixed. Earlier finite-cell coherent benchmark is extended into continuum spatial pairs. This is not the full original NOV7 action, whose relative gains and entropy terms contain frozen targets.
+
+Let U diagonalize actual NOV7 (D^2+Cbridge) vertex block; lambda eight active branches, Q quartet frames, X=C Plinear U, T(a,i,j)=sum_f Q(f,a)X(f,i)X(f,j). Set A_i(x)=lambda_i+2r²(1-cos(theta-2pi x/N)), M_s(k)=sqrt(mu_s+2r²(1-cos(2theta-2pi k/N))), mu=(18,16), N=24. With L(p)=2 sum_j(1-cos p_j), v=sqrt(A_i(x)+L), u=sqrt(A_j(k-x)+L), E=v+u. Spatial measure d³p/(2pi)^3 over [-pi,pi]^3. B has unordered Fock pair columns 2T/[sqrt(1+delta_ij) sqrt(4vuN)] times spatial Fourier normalization, where delta identifies identical full modes. Ordered sum with factor 1/2 accounts for identical-mode normalization. G_ij=sum over branch polarizations T T^T. Spectral density S(E)=B delta(E-E_pair) B* >=0. Derivative dL/dE=2vu/E cancels mode factors. Exact continuum formula:
+S_k(E)=(1/(N E)) sum_{i,j,x} G_ij rho(L_*) 1_{E>=sqrt(A_i)+sqrt(A_j)},
+L_*=[E²-(sqrt(A_i)+sqrt(A_j))²][E²-(sqrt(A_i)-sqrt(A_j))²]/(4E²).
+rho is convolution of three arcsine distributions on [0,4], density 1/(pi sqrt(l(4-l))). Exact bin masses are differences of arccos(1-l/2)/pi, convolved by FFT. Mean 6 and variance 6 in continuum. Finite density interpolation checked for normalization/moments, not a rigorous error enclosure.
+
+With d=diag(M^-1/2), H=[[M,dB],[B*d,E_pair+B*B]], using stripped portal/contact factors from previous 195431Z. H quadratic form = h*(M-d²)h+x*E_pair x+||Bx+dh||², strictly positive. Define Q(z)=B(z-E_pair)^-1 B*=integral S(E)/(z-E)dE. Contact resolvent identity gives Sigma=d (I-Q)^-1 Q d. On-shell Q^+=PV integral-i pi S(E0). F=(I-Q^+)^-1. Exact optical identity
+Gamma(E0)=-2 Im Sigma=2 pi d F S(E0) F* d >=0,
+by multiplying F-F* on either side by F^-1 and F*^-1. These are contact-distorted emission amplitudes; inverse creation is their adjoint, not separately chosen. Weak Markov/molecular-chaos collision coefficient for channel alpha is 2pi |(dF B_E)_h,alpha|² delta(E_h-E_alpha); signed creation flux under Bose approximation coefficient times [f_a f_b(1+f_h)-f_h(1+f_a)(1+f_b)]. Equal forward/reverse matrix elements; exact energy constraint. Asymptotic channel labels refer to scattering states of pair Hamiltonian; independent free occupations at finite density not proved. This supplies a conditional corrected kinetic kernel, not a simultaneous full moving multiparticle collision solution. Widths evaluated on bare energies, not exact resonance poles or stationary probabilities.
+
+PV computed by subtracting S(E0), then adding S(E0) log[(E0-Emin)/(Emax-E0)], without linewidth. Energy interval [.5,13] contains entire pair band. Independent direct negative-energy resolvent on 28³ spatial grid. All 24 clocks, two DOS/energy resolutions. P3 dressed widths .0139149874--.0152793885, P5 .0012291313--.0013925955; contact preferentially screens P3 (contact/tree .71967--.76904 vs .95524--.96312), narrowing asymmetry; P5/P3 width ratio .0847443--.0978813. Cross-block nonzero. Optical identity relative error 4.51e-16; independent negative-energy transform error 4.93e-7; coarse/fine width relative difference .001329. No fitted ratio.
+
+Below bright continuum, Schur E_pair-z+B*[I-d²/(M-z)]B positive whenever z<min_s(M_s-1/M_s). All 24 bright thresholds numerically below this bound by at least .278978841; conditional exclusion of below-bright-continuum bound poles; threshold overlaps/order not certified algebraically, and no exclusion of embedded or upper-band poles. Strict stability separately by exact square completion.
+
+Constructive coherent test: discretize S to B_j=sqrt(S(E_j)dE); i h'=M h+dBx, i x'=E_pair x+B*(Bx+dh). Sector current p_s'=2 Im(h_s* d_s(Bx)_s). Reservoir probability derivative minus total current. Energy ledger h*Mh+x*E_pair x+||Bx||²+2 Re[(dh)*Bx]. Retains complex reservoir correlations and inverse production, no resets, chosen beta or prescribed flux. Three starts at native minimum charge-two winding 18: single P3 polarization, single P5 polarization, normalized P3 bright pair. Different conserved initial energies; not a same-energy ergodicity test. Evolve from 0 to 100 at 400/800 energy samples, norm and energy errors <1.31e-13/5.23e-13; final population absolute grid difference .000124. Fine grid at t=100 P3 initial P3 .253584, P5 initial P5 .870833, pair-origin P3 .00364483. Longer lived P5, small dynamically generated cross-sector populations, no common population attractor. Finite unitary evolution cannot select a global density attractor; continuum local decay at infinite time not established. Neither physical gate closed, no independent replication or physical time/length/gain selection. Next: use contact-dressed kernel in a charge-zero multipair solver including real annihilation and inverse production, derive nonzero total momentum and actual physical spatial-time kinetic continuation; test equal-energy initial states. Do not interpret decay widths as stationary odds.
+
+Reproduction: split at ===== filename ===== headings; save named code sections in one directory. From branch checkout, git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/nov7.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py /tmp/nov7.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u evolve.py /tmp/nov7.py
+Python NumPy SciPy git. Both executed locally with final assertions passed. Benign NumPy trapz deprecation warning in original captured stdout. Private ZIP contains full report, exact files/stdout and SHA256 manifest. No protected original files touched. Manager audit requested; no user notification candidate.
+===== certificate.py =====
+"""NOV7 contact-resummed spatial continuum benchmark; see REPORT.md."""
+import sys, subprocess
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.signal import fftconvolve
+p=Path(sys.argv[1]); assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(z for z in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not z.startswith(('Delta=','eta='))),ns)
+D=ns['D'];idx=[i for g in ns['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];w,U=eigh((D@D+ns['Cbridge'])[np.ix_(idx,idx)]);X=ns['C']@ns['Plinear']@U
+blocks=[]
+for i,v in enumerate(w):
+    if not blocks or abs(v-w[blocks[-1][0]])>1e-8:blocks.append([i])
+    else:blocks[-1].append(i)
+blocks=[b for b in blocks if np.linalg.norm(X[:,b])>1e-8];lam=np.array([w[b[0]] for b in blocks]);N=ns['N'];r=ns['r'];theta=ns['theta'];n=np.arange(N)
+Q=np.column_stack([eigh(ns['P'+str(s)])[1][:,-4:] for s in [3,5]])
+T=np.einsum('fa,fi,fj->aij',Q,X,X)
+G=np.array([[np.einsum('aij,bij->ab',T[:,i][:,:,j],T[:,i][:,:,j]) for j in blocks] for i in blocks])
+a=lam[:,None]+2*r*r*(1-np.cos(theta-2*np.pi*n/N));m=np.sqrt(np.array([18,16])[:,None]+2*r*r*(1-np.cos(2*theta-2*np.pi*n/N)))
+print('native stiffness',lam,'multiplicity',[len(b) for b in blocks])
+# Conditional spatial extension: unit cubic spatial links, dispersion L=2 sum(1-cos p_j).
+# Exact one-dimensional bin masses convolved three times (no stochastic samples).
+def dos(bins):
+    edge=np.linspace(0,4,bins+1); prob=np.diff(np.arccos(1-edge/2))/np.pi
+    mass=fftconvolve(fftconvolve(prob,prob),prob);assert mass.min()>-1e-14
+    mass=np.maximum(mass,0);h=4/bins; centers=h*(np.arange(len(mass))+1.5)
+    assert abs(mass.sum()-1)<1e-12 and abs(mass@centers-6)<1e-12
+    assert abs(mass@(centers-6)**2-6)<.01
+    return np.r_[0,centers,12],np.r_[0,mass/h,0]
+# Ordered pair counting factor 1/2, Fourier factor 1/N. At P=0 E=v+u,
+# dL/dE=2vu/E, cancelling vu in B B*. Spectral density S(E) = sum G*rho(L)/(N E).
+def spectrum(k,E,grid,density):
+    out=np.zeros((len(E),8,8)); E2=E[None,:]**2
+    for i in range(len(lam)):
+      for j in range(len(lam)):
+        A=a[i,:,None];B=a[j,(k-n)%N,None];L=(E2-(np.sqrt(A)+np.sqrt(B))**2)*(E2-(np.sqrt(A)-np.sqrt(B))**2)/(4*E2)
+        rho=np.interp(L,grid,density,left=0,right=0)*(E[None,:]>=np.sqrt(A)+np.sqrt(B))
+        out+=rho.sum(axis=0)[:,None,None]*G[i,j]/(N*E[:,None,None])
+    return out
+# Matrix-valued Sokhotski-Plemelj boundary value; subtract the on-shell value
+# then trapezoid quadrature of the removable singularity. E grid avoids exact pole.
+def pv(E,S,z,Sz):
+    return np.trapz((S-Sz)/(z-E)[:,None,None],E,axis=0)+Sz*np.log((z-E[0])/(E[-1]-z))-1j*np.pi*Sz
+# Independent direct BZ integration of resolvent at a strictly negative energy.
+def direct(k,L,z):
+    out=np.zeros((8,8))
+    for i in range(len(lam)):
+      for j in range(len(lam)):
+        v=np.sqrt(a[i,:,None]+L);u=np.sqrt(a[j,(k-n)%N,None]+L)
+        out+=G[i,j]*np.sum(np.mean(1/(v*u*(z-v-u)),axis=1))/(2*N)
+    return out
+# contact Hamiltonian E_pair+B*B. Dressed B(z-H_pair)^-1 B*=Q(I-Q)^-1.
+# Width = -2 Im self-energy, reciprocal absorption same dressed matrix element.
+def run(bins,ne):
+    grid,rho=dos(bins);E=np.linspace(.5,13,ne); rows=[];maxid=0;maxdirect=0;minrate=1
+    pp=np.arange(28)*2*np.pi/28;L=(2*(3-np.cos(pp)[:,None,None]-np.cos(pp)[None,:,None]-np.cos(pp)[None,None,:])).ravel()
+    # compress exact spatial permutation degeneracy for independent direct control
+    L=np.round(L,12)
+    for k in range(N):
+      S=spectrum(k,E,grid,rho);M=np.repeat(m[:,k],4);Dm=np.diag(1/np.sqrt(M)); I=np.eye(8)
+      if k in [0,9,18]:
+        Qneg=np.trapz(S/(-1-E)[:,None,None],E,axis=0); ref=direct(k,L,-1.)
+        maxdirect=max(maxdirect,np.linalg.norm(Qneg-ref)/np.linalg.norm(ref))
+      # exact threshold check for possible below-continuum contact-dressed bound states
+      threshold=min(np.sqrt(a[i,x])+np.sqrt(a[j,(k-x)%N]) for i in range(len(lam)) for j in range(len(lam)) for x in n if np.trace(G[i,j])>1e-10)
+      # W(z)=I-D_m^2/(M-z) >0 up to this threshold if margin>0.
+      margin=float(np.min(M-1/M)-threshold)
+      for sector,z in enumerate(m[:,k]):
+        Sz=spectrum(k,np.array([z]),grid,rho)[0]; q=pv(E,S,z,Sz); F=np.linalg.inv(I-q); dressed=Dm@F@q@Dm
+        A=2*np.pi*Dm@F@Sz@F.conj().T@Dm
+        err=np.linalg.norm(A+(dressed-dressed.conj().T)/1j)/max(np.linalg.norm(A),1e-30);maxid=max(maxid,err)
+        assert err<1e-10 and np.linalg.norm(A-A.conj().T)<1e-12
+        minrate=min(minrate,eigh(A,eigvals_only=True).min());assert minrate>-1e-12
+        tree=2*np.pi*Dm@Sz@Dm; sl=slice(4*sector,4*sector+4)
+        gamma=np.trace(A[sl,sl]).real/4; bare=np.trace(tree[sl,sl]).real/4
+        assert gamma>0 and bare>0
+        # incoming bright continuum source; projected spectral injection strength,
+        # not a stationary occupation. Compare source-to-hidden transfer with and without contact.
+        rows.append([k,sector,z,bare,gamma,gamma/bare, np.linalg.norm(A[:4,4:]),margin])
+    rows=np.array(rows);print('bins/ne',bins,ne,'optical err',maxid,'direct err',maxdirect,'min rate eigenvalue',minrate,'bound margin min',rows[:,-1].min(),flush=True)
+    assert maxdirect<.004
+    for s in range(2):
+        z=rows[rows[:,1]==s];print('sector',s,'tree range',z[:,3].min(),z[:,3].max(),'dressed range',z[:,4].min(),z[:,4].max(),'contact/tree range',z[:,5].min(),z[:,5].max(),flush=True)
+    ratio=rows[1::2,4]/rows[::2,4];print('P5/P3 dressed width ratio',ratio.min(),ratio.max(),'cross-block max',rows[:,6].max(),flush=True)
+    return rows
+if __name__=='__main__':
+    A=run(1024,2000);B=run(4096,6000)
+    err=np.max(abs(A[:,4]-B[:,4])/B[:,4]);print('max coarse/fine width rel',err);assert err<.02
+    print('ALL ASSERTIONS PASSED')
+===== evolve.py =====
+"""Finite spectral-measure discretization of the same dressed continuum, no bath resets."""
+from certificate import *
+from scipy.sparse.linalg import LinearOperator,expm_multiply
+
+def evolve(ne):
+    k=int(np.argmin(m[0])); grid,rho=dos(4096); E=np.linspace(.5,13,ne); h=E[1]-E[0]
+    S=spectrum(k,E,grid,rho); vals,V=np.linalg.eigh(S)
+    assert vals.min()>-1e-12
+    root=V*np.sqrt(np.maximum(vals,0)*h)[:,None,:]
+    B=root.transpose(1,0,2).reshape(8,-1); Es=np.repeat(E,8)
+    active=np.linalg.norm(B,axis=0)>1e-13; B=B[:,active]; Es=Es[active]
+    M=np.repeat(m[:,k],4); d=1/np.sqrt(M); dim=8+len(Es)
+    def H(x):
+        h0=x[:8];p=x[8:]; u=B@p; Dh=d[:,None]*h0
+        return np.vstack((M[:,None]*h0+d[:,None]*u,Es[:,None]*p+B.T@(u+Dh)))
+    def mv(x):return H(x.reshape(dim,-1)).reshape(x.shape)
+    op=LinearOperator((dim,dim),matvec=lambda x:-1j*mv(x),rmatvec=lambda x:1j*mv(x),matmat=lambda x:-1j*H(x),rmatmat=lambda x:1j*H(x),dtype=complex)
+    trace=-1j*(M.sum()+Es.sum()+np.linalg.norm(B)**2)
+    # 3 inequivalent preparations, all charge two, k fixed. Different energy is allowed.
+    X=np.zeros((dim,3),complex);X[0,0]=1;X[4,1]=1;X[8:,2]=B[0]/np.linalg.norm(B[0]);
+    init=np.sum(X.conj()*H(X),axis=0).real
+    # Coupled creation and decay retain reservoir coherence and energy. No chosen temperature.
+    out=expm_multiply(op,X,start=0,stop=100,num=6,traceA=trace)
+    print('ne',ne,'k',k,'dim',dim,'initial energies',init,flush=True)
+    err=0;norm=0; last=None
+    for t,Y in zip(np.linspace(0,100,6),out):
+        p3=np.sum(abs(Y[:4])**2,axis=0);p5=np.sum(abs(Y[4:8])**2,axis=0);pair=np.sum(abs(Y[8:])**2,axis=0)
+        u=B@Y[8:];field=np.sum(abs(Y[:8])**2*M[:,None],axis=0);reservoir=np.sum(abs(Y[8:])**2*Es[:,None],axis=0)
+        contact=np.sum(abs(u)**2,axis=0);exchange=2*np.sum((d[:,None]*Y[:8]).conj()*u,axis=0).real
+        ledger=field+reservoir+contact+exchange;err=max(err,np.max(abs(ledger-init)));norm=max(norm,np.max(abs(p3+p5+pair-1)))
+        # nonfactorized reservoir/hidden cross amplitude u*h*, determines signed current.
+        J=2*np.imag(np.sum((d[:,None]*Y[:8]).conj()*u,axis=0))
+        print('t',t,'P3',p3,'P5',p5,'pair energy',reservoir,'exchange',exchange,'hidden flux',J,flush=True)
+        last=np.array([p3,p5])
+    print('energy error',err,'norm error',norm,flush=True);assert err<1e-8 and norm<1e-9
+    return last
+if __name__=='__main__':
+    A=evolve(400);B=evolve(800);err=np.max(abs(A-B));print('final population grid abs diff',err,flush=True);assert err<.02
+    print('ALL EVOLUTION ASSERTIONS PASSED')
+===== results.txt =====
+native stiffness [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] multiplicity [5, 3, 3, 8, 3, 3, 3, 3]
+bins/ne 1024 2000 optical err 4.181900351084985e-16 direct err 5.639781007145235e-06 min rate eigenvalue 0.0011621517830924235 bound margin min 0.2789788411849088
+sector 0 tree range 0.018227415190798325 0.02122123120373979 dressed range 0.013914844606779414 0.015278979303824157 contact/tree range 0.7196616721152667 0.7690342004213587
+sector 1 tree range 0.0012838511970603844 0.0014480311747841774 dressed range 0.0012291023167941145 0.0013925460979004986 contact/tree range 0.9552419620194492 0.9631208313228268
+P5/P3 dressed width ratio 0.08474435478259784 0.09787284232835447 cross-block max 0.00024922682975832635
+bins/ne 4096 6000 optical err 4.506653223870295e-16 direct err 4.932835122567195e-07 min rate eigenvalue 0.0011621771932643988 bound margin min 0.2789788411849088
+sector 0 tree range 0.018227536845187332 0.021221721541819092 dressed range 0.013914987368101598 0.015279388491953642 contact/tree range 0.719670202671407 0.7690381994650342
+sector 1 tree range 0.001283884083094532 0.001448081942791317 dressed range 0.001229131307071877 0.001392595526086756 contact/tree range 0.9552411002927195 0.9631223049404236
+P5/P3 dressed width ratio 0.08474430887695636 0.09788131358681441 cross-block max 0.0002492431081640497
+max coarse/fine width rel 0.001328908290244499
+ALL ASSERTIONS PASSED
+===== evolution.txt =====
+native stiffness [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] multiplicity [5, 3, 3, 8, 3, 3, 3, 3]
+ne 400 k 18 dim 1900 initial energies [4.24384598 4.00127839 6.79039039]
+t 0.0 P3 [1. 0. 0.] P5 [0. 1. 0.] pair energy [0.         0.         6.52971874] exchange [0. 0. 0.] hidden flux [0. 0. 0.]
+t 20.0 P3 [7.50754686e-01 4.39223626e-07 1.07756017e-02] P5 [2.70032629e-07 9.69918763e-01 1.11163744e-07] pair energy [1.09835797 0.12928305 6.74527517] exchange [-0.04340923 -0.009007   -0.00065977] hidden flux [-0.01016077 -0.00130938 -0.00013105]
+t 40.0 P3 [5.72209910e-01 4.53018330e-07 8.21931767e-03] P5 [2.79375116e-07 9.44102858e-01 1.05454181e-07] pair energy [1.84642912 0.23233339 6.75597632] exchange [-0.03309754 -0.00875832 -0.00050153] hidden flux [-7.75129372e-03 -1.27515430e-03 -9.62285340e-05]
+t 60.0 P3 [4.36560028e-01 2.99673422e-08 6.28819405e-03] P5 [1.89102140e-08 9.18992233e-01 7.62954826e-08] pair energy [2.41480091 0.33257456 6.76404532] exchange [-0.02528769 -0.00852079 -0.00036527] hidden flux [-5.91618741e-03 -1.23969415e-03 -9.11528586e-05]
+t 80.0 P3 [3.32713119e-01 1.93588296e-07 4.78772808e-03] P5 [1.19143289e-07 8.94518545e-01 9.22952346e-08] pair energy [2.84987481 0.43027673 6.77032347] exchange [-0.01926057 -0.00829551 -0.00026879] hidden flux [-4.51704187e-03 -1.20700504e-03 -6.53971084e-05]
+t 100.0 P3 [2.53576332e-01 3.52357546e-07 3.64348793e-03] P5 [2.17875434e-07 8.70709717e-01 9.84097121e-08] pair energy [3.18142313 0.5253292  6.77512533] exchange [-0.01466667 -0.00808093 -0.00021136] hidden flux [-3.44726145e-03 -1.17396974e-03 -4.59381858e-05]
+energy error 5.222489107836736e-13 norm error 1.3067324999838092e-13
+ne 800 k 18 dim 3807 initial energies [4.24384598 4.00127839 6.79045769]
+t 0.0 P3 [1. 0. 0.] P5 [0. 1. 0.] pair energy [0.        0.        6.5297605] exchange [0. 0. 0.] hidden flux [0. 0. 0.]
+t 20.0 P3 [7.50759973e-01 4.39430520e-07 1.07750892e-02] P5 [2.70172805e-07 9.69928569e-01 1.11183420e-07] pair energy [1.09833624 0.12924442 6.74534395] exchange [-0.04341008 -0.0090076  -0.00065898] hidden flux [-0.01016278 -0.00130857 -0.00013105]
+t 40.0 P3 [5.72190518e-01 4.53269335e-07 8.22073759e-03] P5 [2.79541218e-07 9.44124408e-01 1.05488093e-07] pair energy [1.84651463 0.23224737 6.75603573] exchange [-0.03310133 -0.00875854 -0.0004994 ] hidden flux [-7.75276139e-03 -1.27451310e-03 -9.66458081e-05]
+t 60.0 P3 [4.36527286e-01 2.99634433e-08 6.28573949e-03] P5 [1.89056156e-08 9.19032938e-01 7.64179063e-08] pair energy [2.4149362  0.33241273 6.76412301] exchange [-0.02528354 -0.00852184 -0.00036529] hidden flux [-5.91297737e-03 -1.23780703e-03 -9.19864383e-05]
+t 80.0 P3 [3.32733215e-01 1.94104036e-07 4.78929456e-03] P5 [1.19493847e-07 8.94598868e-01 9.24159426e-08] pair energy [2.84979405 0.4299575  6.77038376] exchange [-0.01926563 -0.00829771 -0.0002684 ] hidden flux [-4.51648259e-03 -1.20518086e-03 -6.62086027e-05]
+t 100.0 P3 [2.53584372e-01 3.52975956e-07 3.64483416e-03] P5 [2.18370021e-07 8.70833295e-01 9.86287657e-08] pair energy [3.181393   0.52483662 6.77518916] exchange [-0.01467111 -0.00808283 -0.000214  ] hidden flux [-3.44482027e-03 -1.17157246e-03 -4.83608908e-05]
+energy error 4.04121180963557e-13 norm error 1.0103029524088925e-13
+final population grid abs diff 0.00012357830414855275
+ALL EVOLUTION ASSERTIONS PASSED
