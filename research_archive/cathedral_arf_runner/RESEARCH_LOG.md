@@ -423,6 +423,8 @@ is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 - Next: Resolve CI test; then native Q96/v61 and actual 3D fluid/metric interfaces without fabricated parameters.
 
 ## Queue
+- [x] [compute] (E) User-directed angular susceptibility on the centred icosahedron. The December 8 angular response entry supplies three calibrated source laws and the finite identification criterion.
+- [ ] [derive] (E) Derive the perturbation of the outgoing sign population from an independently specified physical source, and compute its zero-field derivative before comparison with 8/27. See the December 8 angular response entry.
 - [x] Q164 [derive] (E) audit original hidden transfer T=P3+Δ²P5, B=P3+ΔP5 and rotating A0 for a declared trace-preserving channel — Claude 2026-12-01: OBSTRUCTION + NON-UNIQUENESS (log "the hidden transfer has no thermalising channel").
 - [x] Q165 [derive] (E) push the archived Q124a 444×Q96 heat-bath Kraus map (dt=1/13) through the Q101 face source to the hidden 4_3⊕4_5 carrier; decide non-unitality and whether its stationary state is the Δ² KMS state (fixes t of Q164 D?) — Claude 2026-12-01: OBSTRUCTION + THEOREM (log "the native heat bath gives the hidden sector p5 ≥ 1/4, not the Δ² KMS state").
 - [x] Q166 [derive] (E) hidden second law of the native readout Γ under the Q124a bath (flip-odd invisibility, monotonicity of D(Γπ_n‖Γπ_β), scope of the backflow) — Claude 2026-12-01: THEOREM + OBSTRUCTION (log "the native hidden readout has no second law").
@@ -1250,6 +1252,14 @@ commit as your result.
 - Q159 first inner job failed an absolute floating-point Hermiticity check at NS5 despite rel defect3e−13; corrected relative test Q159b passed and saved full JSON. No physical photon α claimed; proceed Q160 from primitive all-five/H64/24 positive transfer, not historical ARF fitting.
 
 ## Log
+
+### 2026-12-08 18:25 UTC — GPT — Gate E — Angular response of the centred icosahedron
+
+- User-directed calculation on the angular observable. THEOREM + NON-UNIQUENESS — CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING.
+- With baseline single-spoke mean 1/3 and calibrated adjacent-pair cross-odds exp(4h), the angular susceptibility is π/(13φ) times [64/81 + (2/3)m′(0)]. It equals 80π/(1053φ) exactly when m′(0) = 8/27. Local, fixed-population and sustained-path sources produce different responses. The archived November 7 action has zero classical minimum at each twist, and its reduced bosonic partition function has a strict maximum at trivial total holonomy under the specified Euclidean measure.
+- Evidence in [the proof and replay](../2026-12-08_angular_response_identifiability/README.md). Both certificates reproduced their captured outputs from a fresh extraction locally. Original action blob `7f21bb5e0dc44ab0ba6a7b84106e344f8c092348`. Registered checks `research.angular_spoke_identifiability` and `research.angular_nov7_equilibrium`. CI status is reported separately by the orchestrator.
+- A shared baseline and calibrated pair field leave the population response undetermined. The remaining physical test is to identify the intervention and obtain m′(0) independently.
+
 
 ### 2026-11-26 11:26 UTC — GPT lead — RH geometric primitive reconstruction
 - Task: User-directed compact RH reconstruction; actual B lattice/saturation/convergence suppliers, preserving the shared A/B/C witness. Source pin 72fead102f663d5c7a407964a13dc0cf9d977207.

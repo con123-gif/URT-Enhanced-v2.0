@@ -5220,3 +5220,19 @@ run = "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q183_hyb
 timeout_minutes = 320
 requested_by = "Claude"
 claim = "native"
+
+[[check]]
+id = "research.angular_spoke_identifiability"
+stage = "research"
+claim = "conditional"
+gating = true
+run = "python research_archive/2026-12-08_angular_response_identifiability/angular_source_check.py"
+timeout = 120
+
+[[check]]
+id = "research.angular_nov7_equilibrium"
+stage = "research"
+claim = "native"
+gating = true
+run = "python research_archive/2026-12-08_angular_response_identifiability/nov7_equilibrium_check.py --source research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py"
+timeout = 120

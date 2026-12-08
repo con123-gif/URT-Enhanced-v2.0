@@ -1,0 +1,6 @@
+Ground states 60; spokes 8 aligned, 4 opposed; half-cycle angle pi/phi.
+local mean-sign slope 8/27 pair slope 80/81 angular slope 0.14751081015957961
+fixed marginal mean-sign slope 0 pair slope 64/81 angular slope 0.11800864812766369
+sustained mean-sign slope 16/27 pair slope 32/27 angular slope 0.17701297219149553
+Two 26-state spatial lifts: exact stationary centre probability 1/13.
+All exact identities passed.

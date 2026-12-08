@@ -322,7 +322,7 @@ Nothing in the archive selects this map. Gates B → C → D are this object; ga
 | B | Charged operator | The §5 map, H64 ↔ v61 Wilson / Q96 |
 | C | Gauge selection | Photon projector and normalisation from that map; currently `unselected` |
 | D | Ward completion | Both Ward orders on the joined operator, not just on each side |
-| E | Physical observables | Pole residues and couplings without fitted values; six admissible observables exist today |
+| E | Physical observables | Pole residues and couplings without fitted values; six admissible observables exist today. The [centred angular response](../research_archive/2026-12-08_angular_response_identifiability/README.md) gives 80π/(1053φ) exactly when the calibrated spoke-sign slope is 8/27. Its physical source remains unselected. |
 | F | First-principles laws (historical four ARFs as comparisons) | Derive whatever equations E requires, with uniqueness, scale definition and falsification tests; no obligation to retain old ARF formulas or the number four |
 
 ## 9. Documents and their status

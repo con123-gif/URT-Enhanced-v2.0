@@ -1,0 +1,9 @@
+tetrahedron: V/E/F=4/6/4, ranks B1/B2=3/3
+cube: V/E/F=8/12/6, ranks B1/B2=7/5
+octahedron: V/E/F=6/12/8, ranks B1/B2=5/7
+dodecahedron: V/E/F=20/30/12, ranks B1/B2=19/11
+icosahedron: V/E/F=12/30/20, ranks B1/B2=11/19
+Verified 47 free geometry and 2 free history coordinates; retained dimensions 143 and 62.
+Reduced onsite coercivity, all-twist classical minimum, and strict thermal maximum at trivial holonomy follow from the proof in the module docstring.
+Replayed original 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348: free factor action residual 1.42e-14, gauge residual 0, conjugation residual 0.
+Original zero fields attain zero action at four twists; both clock determinant identities passed.
