@@ -1,0 +1,12 @@
+masses [1.41511781 1.54383021 4.24384598 4.00127839] deg [5 3 4 4]
+G [[[1.88089170e-03 1.12339812e+00]
+  [1.12339812e+00 1.65363088e-02]]
+
+ [[1.62398809e-01 7.54990791e-04]
+  [7.54990791e-04 3.40158002e-06]]]
+six independent 64-node azimuth checks passed
+pair integral coefficient sum 16,32 4.267109883092932e-06 4.267092557022012e-06 relative L1 5.231342812427087e-06
+FULL physical time integration 0 max energy error 2.7755575615628914e-17 min entropy increment -1.1102230246251565e-15 final relative occupation error 3.617737664995957e-08 P5 fractions at sampled times [0.55012115 0.2346174  0.5502049  0.55019816 0.55012115] nfev 1159
+FULL physical time integration 1 max energy error 2.7755575615628914e-17 min entropy increment 1.0408340855860843e-13 final relative occupation error 6.168547457274798e-07 P5 fractions at sampled times [0.01208048 0.245365   0.54790808 0.54825576 0.55012114] nfev 1864
+FULL physical time integration 2 max energy error 4.85722573273506e-17 min entropy increment 8.251732630526476e-14 final relative occupation error 5.741543125381554e-07 P5 fractions at sampled times [0.99188852 0.99325716 0.54845661 0.54842015 0.55012114] nfev 1792
+ALL REFINED ASSERTIONS PASSED

@@ -1,0 +1,9 @@
+masses [1.41511781 1.54383021 4.24384598 4.00127839] deg [5 3 4 4]
+G [[[1.88089170e-03 1.12339812e+00]
+  [1.12339812e+00 1.65363088e-02]]
+
+ [[1.62398809e-01 7.54990791e-04]
+  [7.54990791e-04 3.40158002e-06]]]
+microcanonical states, directed edges 43 216 detailed balance residual 1.0587911840678754e-22
+means [0.10748274 0.10748274] P5 among histories 0.5 exact connected covariance -0.005581275955703149 probability both sectors present 0.005971263295390931
+ALL MICROCANONICAL ASSERTIONS PASSED
