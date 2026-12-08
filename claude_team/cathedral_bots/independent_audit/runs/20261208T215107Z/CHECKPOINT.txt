@@ -1,0 +1,281 @@
+===== REPORT.md =====
+# Independent audit — common square transfer and charge-resolved unitary excitation
+Run 20261208T215107Z. Manager handoff only. Conditional finite-model result, no physical gate closure.
+
+## Provenance and coordination
+Read branch `newtons-cathedral` original `claude_team/STATE.md` blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading `docs/RESEARCH_STATE.md` blob 3e308e61b16e9b270f3ad036d564d14143ebaafd, root AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d. Searched private checkpoints before computing; title search failed to locate archives, recent file listing recovered manager and sibling bundles. All seven specified Dec8 packages materialized and principal report openings inspected; original action and hidden-exchange reports examined. Manager 211455Z `certificate_bundle.py` blob 827fa1e750fad4057bb45d4527e6f1f2cc367511 gives explicit independent-audit assignment: direct Bessel replay, temporal trace and spectral realization. Read full extracted REPORT and certificate. Read prior independent audit 204825Z CHECKPOINT blob 021b5663a9bc1126562a55323de51a28ba29dcac, energy exchange 211944Z conditional neutral collision checkpoint, hidden selector 214116Z bundle 257ace0005ce85a5019f15cf8944b1be6f8e5755 and extracted report, source interactions 211117Z report, spectral normalization 212910Z HANDOFF 95352d67f32de4e7af66c99d2a7467884b8372cd. This is coordination via manager written assignment, not a new live dispatch or conversation. Historical queue, CI and full sibling archives not exhaustively read. No RH work or original-file writes.
+
+NOV7 native source `research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py` extracted from original-action package; SHA1 Git blob verified exactly 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Only geometry prefix executed, skipping Delta and eta definitions. No measured inputs, target, fit or trace divisor used. Inherited hypothesis: same four-site square, one vertex ray, two hidden bright directions, unit Euclidean slice and charge, stripped equal cubic gains, temporal/spatial weights 1/2; none of those physical identifications derived from original action. R=1,2 radial Laguerre nodes, Fourier link cutoff 1, hidden total absolute winding B=0,1, one radial node per hidden sector. No physical extrapolation.
+
+## 1. Independently reproduce strongest common kernel
+Native ray v=(Eglobal[:,0]+Eglobal[:,3])/sqrt(2), m=v^T K v with K=(D^2+Cbridge)|vertices, c=r^2, g_s=||P_s(C Plinear v)^2||, quartic b=sum_s g_s^2/4. These computed values match manager without importing manager code or outputs. Gaussian/quartic positivity assertion passes. Temporal Gauss projection q_i=n_i-n_(i-1)-2(h_3i+h_5i). f=(1,-1,1,-1)/4 gives exact diagonal identity L=Q+H3+H5, Q=q.f, Hs=2h_s.f, L=n.(f-shift f). Total charge including hidden contributions vanishes on every retained basis label. This is a conserved source redundancy, not the unit physical electron charge.
+
+No angular FFT used. For a given radial configuration define a_i=c r_i r_(i+1), relative plaquette twist beta, Fourier difference d_i. The exact multiplication kernel is
+
+ M_d(beta)=sum_(j in Z) I_j(w) exp(i j beta) product_i I_(d_i-j)(a_i).
+
+Derivative factors are i*j and -j^2. Independent 12/16 winding truncation and explicit D-root application agree with manager for all five cases, including R=2 dimension 22032. The positive temporal factor uses one temporal gauge I_|n|(1/2)/I0(1/2), not two. W positive as angular multiplication compression, D PSD by positive I_q radial power series. Therefore S=D^(1/2) W D^(1/2) PSD. For all beta, entrywise |W(beta)|<=W(0) by positive Bessel summands; D entrywise nonnegative. Spectral radius domination of DW implies lambda_max(S(beta))<=lambda_max(S(0)), giving nonnegative magnetic static curvature at a simple top eigenvalue. This derivation confirms manager's stated scope. Analytic truncation bound: I_n(x)<=exp(x)(x/2)^n/n! for x>=0 (factorial series bound I_n<=I_0(x)(x/2)^n/n!). Since |d_i|<=2, A=max a_i and A/2,w/2<1 in all runs, for |j|>=17 the summand and either derivative through order 2 are bounded by exp(w+4A) j^2(w/2)^j/j! *((A/2)^(j-2)/(j-2)!)^4. Summing both tails by geometric majorant using the first successive ratio bounds the omitted absolute term by <=4.27e-86 for tested worst case (floating evaluation, not interval rounding of inputs). Actual 12/16 differences round to zero. This bounds only winding tail, not quadrature/radial or floating error.
+
+Let normalized top p, S/lambda restricted to p-perpendicular T. For diagonal source N_a, u_a=(1-T)N_a p; for magnetic beta, u_B=(dS/dbeta)p/(i lambda). At zero sources inversion symmetry makes u perpendicular to p. Put z=(1-T)^-1 u. From symmetric Euclidean insertions at separation k>=1, C(k)=u^T T^(k-1)u; equal-time contact fixed by static second derivative. Summing series gives K(nu)=K(0)+ell z^T (1-T^2)[(1-T)^2+ell T]^-1 z, ell=2(1-cos nu). Static phase block zero from constant conjugation; static magnetic is -p^T S''p/lambda -2u_B^T(1-T)^-1u_B. This includes the contact term, not a variance-only response. PSD follows on 0<=T<1 and nonnegative static magnetic. Ward row/column L=Q+H3+H5. R=1 full dense diagonalization, R=2 independent matrix-free iterative solves. All computed low and pi kernels agree with manager at printed precision; R=2 magnetic .00034251443758412804, relaxed Q .00033330769348567993. No physical coupling inferred.
+
+## 2. Independent direct finite temporal traces
+Use actual complex twisted transfer S(epsilon d cos(nu j), beta) normalized by lambda, product over six slices, then take trace rather than ground-eigenvalue power iteration. d=(1,.5,-.25,.75,0,.5). Evaluate -2 log(Z_epsilon/Z_0)/(6 eps^2 mean(cos^2)) at eps=.004,.002, nu=pi and pi/3. All four R=1 cases passed; largest final discrepancy relative to infinite-time response 1.275e-8 (absolute), includes finite-size and finite-amplitude effects. For R=2 only kernel reproduced; full trace not executed. Finite trace at length 6 is an independent numerical check, not proof of arbitrary finite-temperature identity. Auxiliary elimination tested on four frequencies: v_j=z_j sqrt((1+t_j)/(1-t_j)), Omega_j=(1-t_j)^2/t_j. Eliminating x_j from (ell x_j^2+Omega_j (x_j-v_j.a)^2)/2 gives ell Omega_j/(Omega_j+ell) v_j v_j^T. t_j=0 gives direct ell term. Reproduced to 1e-12. Scope: finite positive Euclidean kernel, not physical photon pole.
+
+## 3. Constructive transfer-Hamiltonian continuation and autonomous post-pulse dynamics
+A further concrete route uses the *same* positive transfer rather than a separately chosen kinetic law. On its strictly positive spectral subspace define H=-log(S/lambda), unit time slice hypothesis. H is nonnegative self-adjoint, ground zero. Crucial normalization: true transfer excitation E_j=-log t_j, not sqrt(Omega_j). Exact relation Omega_j=4 sinh^2(E_j/2); analytic continuation nu->i omega gives denominator zero at omega=+/-E_j, not at sqrt(Omega_j) unless E_j is small. No inference of a physical time unit or Lorentz covariance. For t=0, direct contact term has no finite Hamiltonian excitation. Numerically project out t<=1e-12 and repeat at 1e-14; unresolved tiny modes are not proven exact zeros. Project all source generators consistently. z_Q,j=<j|Q|p> and analogous Hs/L. Discrete correlation z_Q^T T^k z_Q independently reproduced by direct powers for k=1..5. Its Fourier spectral weights are (1-t_j^2)/(1-2t_j cos nu+t_j^2). The unitary continuation has nonnegative transition energies and nonnegative spectral strengths, and conserves total Gauss charge since restricted carrier already neutral. This supplies one common conditional dynamics for real-time source response without fitting an independent oscillator frequency.
+
+Predict a falsifiable finite-model response to a weak signed charge-profile kick U=exp(-i eps Q) on p, then isolated evolution exp(-i H tau). The work W(eps)=<p|U^dag H U|p>=eps^2 sum E_j |z_Q,j|^2+O(eps^3), nonnegative. Odd response of Hs/L/Q at time tau is -2 sum_j z_Q,j z_a,j sin(E_j tau) times eps plus O(eps^3) after central difference, since i<[Q,N_a(tau)]>=-2 sum products sin. Exact operator identity L=Q+H3+H5 enforces the signed response at all times and finite amplitudes. No relaxation claimed: post-pulse unitary is conservative, energy supplied by external preparation. Direct expm_multiply kicks +/- .002 on computed H spectral basis, four physical-time controls .25,.5,1,2. All 3 R=1 B=1 cases at both cutoffs passed (including w=0 and cubic=0). Full-case work coefficient .0013625346491358216, exact finite-kick ratio .0013625345384759375, maximum signed-response error 8.419e-11. At tau=.25 signed response coefficients Q=-.000504294242844629,H3=.000001997468840775861,H5=.00000034097130408851847,L=-.0005019558026997651. Zero cubic control hidden responses <5e-33. The two cutoffs retained same 1361-dimensional subspace and yielded identical printed outputs; not a full cutoff convergence claim. Dominant transition energies Q 5.196556674809226, H3 7.163366606709743, H5 7.061770412476198, with respective weights .00026048882581009887, .0000010310610786550985, .0000001750203091971898. No use of frozen rails or alpha. These are signed source transition weights, not stationary hidden occupation or inverse coupling. Under these explicit finite-model assumptions the source-to-hidden excitation is genuinely dynamical and disappears with cubic coupling disabled; no autonomous source-preparation/escape mechanism yet.
+
+## 4. Reproduce and next repair
+From branch checkout `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/nov7.py`. Run `OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python -u certificate.py /tmp/nov7.py` with Python 3 NumPy SciPy and native geometry imports. `results.txt` is exact captured stdout of final execution; all five cases PASS locally. No external CI or manager validation of new excitation result. First computation without analytic tail/pulse was successful; final rerun extends it. An initial hidden-selector bundle extraction failed because destination already existed; corrected by removing empty temporary directory, not source data. No protected edits. No new Wilson coupling computation, no direct verification of previous exact lane's interval residuals in this run. Next: derive time/charge normalization from native action, extend same transfer log to shared-edge two-plaquette/full cyclic-source space and independently compute finite-volume signed spectral strengths and conserved current insertion; identify neutral pair sector and compare with actual signed pair conversion under one common H, rather than concatenating incompatible continuations. Need radial/hidden cutoff convergence, proof of source preparation/real-time law and continuum identification. Neither central physical gap closed; manager only, no notification candidate.
+===== certificate.py =====
+"""Direct Bessel audit and transfer-Hamiltonian spectral extension. python certificate.py NOV7.py"""
+import sys, hashlib,itertools
+from pathlib import Path
+import numpy as np
+from scipy.special import iv,roots_laguerre
+from scipy.linalg import eigh
+from scipy.sparse.linalg import LinearOperator,eigsh,cg,expm_multiply
+src=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(src)).encode()+b'\0'+src).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+a={};exec('\n'.join(l for l in src.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),a)
+v=(a['Eglobal'][:,0]+a['Eglobal'][:,3])/np.sqrt(2); ix=[i for g in a['geom'].values() for i in range(g['offset'],g['offset']+g['V'])]; K=(a['D']@a['D']+a['Cbridge'])[np.ix_(ix,ix)]
+m=v@K@v;c=a['r']**2;f=(a['C']@a['Plinear']@v)**2;g=np.array([np.linalg.norm(a[s]@f) for s in ['P3','P5']]);b=g@g/4
+assert b-sum(g*g/np.array([36,32]))>0
+print('native m,c,g,b',m,c,g,b,flush=True)
+def run(R,B,w,cubic):
+ ns=np.array(list(itertools.product([-1,0,1],repeat=4))); hs=np.array([x for x in itertools.product([-1,0,1],repeat=8) if sum(map(abs,x))<=B]); nn=len(ns);nh=len(hs);nr=R**4;dim=nn*nh*nr
+ q=ns[:,None]-np.roll(ns,1,axis=1)[:,None]-2*(hs[None,:,:4]+hs[None,:,4:]);prof=np.array([1,-1,1,-1])/4
+ N0=np.broadcast_to(ns.mean(1)[:,None],(nn,nh));Q=q@prof;H3=np.broadcast_to(2*hs[:,:4]@prof,(nn,nh));H5=np.broadcast_to(2*hs[:,4:]@prof,(nn,nh));L=np.broadcast_to((ns@(prof-np.roll(prof,-1)))[:,None],(nn,nh));assert np.array_equal(L,Q+H3+H5)
+ N=np.repeat(np.array([N0,Q,H3,H5,L]).reshape(5,-1),nr,axis=1)
+ u,wr=roots_laguerre(R);r=np.sqrt(u/(m/2+2*c));rad=np.array(list(itertools.product(r,repeat=4)));hh=1/np.sqrt(np.array([18,16])/2+c)
+ dn=ns[:,None]-ns[None,:];dh=hs[:,None]-hs[None,:]
+ # Exact convolution over common plaquette Fourier winding. No angular FFT.
+ def terms(J):
+  j=np.arange(-J,J+1); out=np.empty((nr,nn,nn,len(j)))
+  for k,x in enumerate(rad):
+   args=c*x*np.roll(x,-1); out[k]=iv(abs(j),w)*np.prod(iv(abs(dn[...,None,:]-j[:,None]),args),axis=-1)
+  return j,out
+ j,F=terms(12);j2,F2=terms(16)
+ err=0
+ for n in range(3):err=max(err,np.max(abs(F@(j**n)-F2@(j2**n))))
+ assert err<1e-13; j,F=j2,F2
+ # Bound the omitted winding series analytically (reported evaluation not interval rounded).
+ import math
+ aa=c*max(rad.ravel())**2; J=17
+ assert aa/2<1 and w/2<1
+ ratio=((J+1)/J)**2*(w/2)/(J+1)*(aa/2/(J-1))**4
+ tail=2*np.exp(w+4*aa)*J**2*(w/2)**J/math.factorial(J)*((aa/2)**(J-2)/math.factorial(J-2))**4/(1-ratio)
+ print('analytic absolute derivative tail bound (evaluated)',tail,flush=True)
+ M0=F@np.ones_like(j);M1=F@j;M2=-(F@(j*j))
+ def MB(beta):return F@np.exp(1j*beta*j)
+ hsK=np.ones((nr,nh,nh))
+ for i in range(8):hsK*=iv(abs(dh[:,:,i])[None],(cubic*g[i//4]*hh[i//4]*rad[:,i%4]**2)[:,None,None])
+ hsK*=np.exp(-b*np.sum(rad**4,axis=1))[:,None,None]
+ roots=[]
+ for k in range(np.max(abs(q))+1):
+  d,V=eigh(np.sqrt(wr[:,None]*wr)*iv(k,c*r[:,None]*r));assert min(d)>-1e-13;roots.append((V*np.sqrt(np.maximum(d,0)))@V.T)
+ roots=np.array(roots)
+ pref=np.sqrt(np.prod(iv(abs(ns),.5)/iv(0,.5),axis=1)[:,None]*np.prod(iv(abs(hs),np.repeat(c*hh**2,4)),axis=1)[None,:])
+ def Droot(x):
+  x=x.reshape((nn,nh)+(R,)*4)
+  for k in range(4):
+   z=np.moveaxis(x,k+2,-1);x=np.moveaxis(np.einsum('nh...j,nhij->nh...i',z,roots[abs(q[:,:,k])],optimize=True),-1,k+2)
+  return x.reshape(nn,nh,nr)*pref[:,:,None]
+ def op(x,mat=M0):
+  z=Droot(x).transpose(2,0,1);z=mat@z;z=z@hsK.transpose(0,2,1);return Droot(z.transpose(1,2,0)).ravel()
+ if R==1:
+  d=Droot(np.ones(dim)).ravel(); S=(M0[0,:,None,:,None]*hsK[0,None,:,None,:]).reshape(dim,dim)*d[:,None]*d[None,:]
+  ev,V=eigh(S);lam=ev[-1];p=V[:,-1];gap=-np.log(ev[-2]/lam); S/=lam; t=ev[:-1]/lam; E=V[:,:-1]; assert t.min()>-1e-12
+ else:
+  ev,V=eigsh(LinearOperator((dim,dim),matvec=op,dtype=float),k=2,which='LA',tol=1e-12,v0=np.ones(dim));lam=ev[-1];p=V[:,-1];gap=-np.log(ev[-2]/lam)
+ if p.sum()<0:p=-p
+ def T(x):return op(x)/lam-p*np.dot(p,x)
+ Z=np.array([n*p for n in N]);U=np.array([z-T(z) for z in Z]);U=np.vstack([U,op(p,M1)/lam]);assert np.max(abs(U@p))<1e-12
+ seag=-p@op(p,M2)/lam
+ if R==1:
+  t=np.maximum(t,0); u=E.T@U.T;z=u/(1-t[:,None]); low=z.T@((1+t)[:,None]/(1-t[:,None])*z); static=seag-2*np.sum(u[:,-1]**2/(1-t))
+  def kernel(nu):
+   ell=2*(1-np.cos(nu));A=z.T@((ell*(1-t*t)/((1-t)**2+ell*t))[:,None]*z);A[-1,-1]+=static;return A
+ else:
+  def solve(y,fun):
+   if np.linalg.norm(y)<1e-17:return np.zeros_like(y)
+   x,info=cg(LinearOperator((dim,dim),matvec=fun,dtype=float),y,rtol=1e-12);assert info==0;return x
+  inv=lambda x:solve(x,lambda x:x-T(x));z=np.array([inv(y) for y in U]);static=seag-2*U[-1]@z[-1];low=z@np.array([2*inv(y)-y for y in z]).T
+  def kernel(nu):
+   ell=2*(1-np.cos(nu));X=np.array([solve(y,lambda x:x-2*np.cos(nu)*T(x)+T(T(x))) for y in z]);A=ell*U@np.array([x+T(x) for x in X]).T;A[-1,-1]+=static;return A
+ for nu in [0,np.pi/3,np.pi]:
+  A=kernel(nu);assert np.linalg.eigvalsh(A).min()>-1e-11;assert np.max(abs(A[4]-A[1:4].sum(0)))<1e-11
+ relaxed=low[1,1]-low[1,2:4]@np.linalg.pinv(low[2:4,2:4],rcond=1e-12)@low[2:4,1]
+ print('case',R,B,w,cubic,'dim',dim,'Bessel trunc error',err,'gap',gap,'mag',static,'relaxed Q',relaxed,flush=True);print('low',low,'Kpi',kernel(np.pi),flush=True)
+ if R==1:
+  # Transfer Hamiltonian of the positive eigenmodes. Physical slice duration unproved.
+  nz=t>1e-14; energies=-np.log(t[nz]); zz=z[nz]; direct=E.T@Z.T;assert np.max(abs(z[:,:5]-direct))<1e-11
+  # Verify independent auxiliary elimination and discrete dispersion relation.
+  Vaux=z*np.sqrt((1+t)/(1-t))[:,None]
+  for nu in [.19,np.pi/3,2.1,np.pi]:
+   ell=2*(1-np.cos(nu)); coeff=ell/(1+ell*t/(1-t)**2); aux=Vaux.T@(coeff[:,None]*Vaux);aux[-1,-1]+=static
+   assert np.max(abs(aux-kernel(nu)))<1e-12
+  assert np.max(abs((1-t[nz])**2/t[nz]-4*np.sinh(energies/2)**2)/((1-t[nz])**2/t[nz]))<1e-12
+  omitted=np.sum(z[~nz]**2,axis=0);print('contact/roundoff spectral weight',omitted,flush=True)
+  for name,i in [('loop',0),('charge',1),('hidden3',2),('hidden5',3),('magnetic',5)]:
+   weight=zz[:,i]**2; k=np.argmax(weight)
+   if weight.sum()<1e-24:print('dark transition channel',name,'weight',weight.sum(),flush=True)
+   else:print('dominant transfer transition',name,'E',energies[k],'Omega',4*np.sinh(energies[k]/2)**2,'weight',weight[k],'total',weight.sum(),flush=True)
+  if B==1:
+   # New hypothesis: use positive transfer logarithm as Hamiltonian and drive conserved charge profile Q.
+   # Unit slice duration only; project out numerically unresolved eigenvalues, test cutoff dependence.
+   pulse=[]
+   for cutoff in [1e-12,1e-14]:
+    keep=t>cutoff; en=np.r_[0,-np.log(t[keep])]; basis=np.column_stack([p,E[:,keep]])
+    qop=basis.T@(N[1,:,None]*basis); init=np.zeros(len(en),complex);init[0]=1
+    ops=[basis.T@(N[k,:,None]*basis) for k in [1,2,3,4]]
+    zq=qop[:,0]; work=np.sum(en*zq*zq); eps=.002
+    plus=expm_multiply(-1j*eps*qop,init); minus=expm_multiply(1j*eps*qop,init)
+    W=np.sum(en*abs(plus)**2)/eps**2; assert abs(W-work)<2e-8 and abs(np.linalg.norm(plus)-1)<1e-12
+    maxerr=0; resp=[]
+    for tt in [.25,.5,1.,2.]:
+     phase=np.exp(-1j*en*tt); yp=phase*plus;ym=phase*minus
+     obs=np.array([(np.vdot(yp,O@yp)-np.vdot(ym,O@ym)).real/(2*eps) for O in ops]);pred=np.array([-2*np.sum(zq*O[:,0]*np.sin(en*tt)) for O in ops]); maxerr=max(maxerr,np.max(abs(obs-pred)));assert abs(obs[3]-sum(obs[:3]))<1e-11
+     resp.append(obs.tolist())
+    assert maxerr<1e-8;print('charge kick',cutoff,'dim',len(en),'work coefficient exact/FD',work,W,'max signed response error',maxerr,'time rows .25 .5 1 2, Q H3 H5 L',resp,flush=True);pulse.append((work,np.array(resp)))
+   assert abs(pulse[0][0]-pulse[1][0])<1e-10 and np.max(abs(pulse[0][1]-pulse[1][1]))<1e-10
+  # Independent time-domain correlations from original transfer powers vs spectral weights.
+  for k in range(1,6):
+   v0=Z[1];v1=v0.copy()
+   for _ in range(k):v1=S@v1
+   assert abs(v0@v1-np.sum(z[:,1]**2*t**k))<1e-12
+  # Direct temporal trace, with mixed source and full finite matrix products.
+  # Per-slice second derivative divided by mean cos^2, compare infinite-time response.
+  dvec=np.array([1,.5,-.25,.75,0,.5]); phasegen=dvec[:5]@N
+  def shifted(e):
+   phase=np.exp(1j*e*phasegen); spatial=(MB(e*dvec[-1])[0,:,None,:,None]*hsK[0,None,:,None,:]).reshape(dim,dim)
+   return spatial*(d*phase)[:,None]*(d*phase).conj()[None,:]/lam
+  for nper,nu in [(2,np.pi),(6,np.pi/3)]:
+   cos=np.cos(nu*np.arange(nper)); Ltot=6 if nper==2 else 6
+   ref=np.sum((ev/lam)**Ltot); pred=dvec@kernel(nu)@dvec;vals=[]
+   for eps in [.004,.002]:
+    P=shifted(eps*cos[0])
+    for x in cos[1:]:P=P@shifted(eps*x)
+    if nper==2:P=P@P@P
+    tr=np.trace(P);assert abs(tr.imag)<1e-12 and tr.real>0
+    vals.append(-2*np.log(tr.real/ref)/(Ltot*np.mean(cos*cos)*eps**2))
+   print('direct finite trace',nper,'L',Ltot,'FD',vals,'prediction',pred,'error',vals[-1]-pred,flush=True);assert abs(vals[-1]-pred)<2e-7
+ print('PASS case',R,B,w,cubic,flush=True)
+np.set_printoptions(precision=12,suppress=True,linewidth=160)
+for args in [(1,0,.5,1),(1,1,.5,1),(1,1,0,1),(1,1,.5,0),(2,1,.5,1)]:run(*args)
+print('PASS complete direct Bessel audit',flush=True)
+===== results.txt =====
+native m,c,g,b 3.384414077444636 1.3357057070547476 [0.73600066 0.27386128] 0.1541742419234328
+analytic absolute derivative tail bound (evaluated) 2.232442304861779e-119
+case 1 0 0.5 1 dim 81 Bessel trunc error 0 gap 5.163121031770015 mag 0.0002701614901196704 relaxed Q 0.0002634324105924904
+low [[ 0.000483426615 -0.              0.              0.             -0.              0.000417600493]
+ [-0.              0.000263432411  0.              0.              0.000263432411 -0.            ]
+ [ 0.              0.              0.              0.              0.              0.            ]
+ [ 0.              0.              0.              0.              0.              0.            ]
+ [-0.              0.000263432411  0.              0.              0.000263432411 -0.            ]
+ [ 0.000417600493 -0.              0.              0.             -0.              0.000415370737]] Kpi [[ 0.001905358168 -0.              0.              0.             -0.              0.001647810974]
+ [-0.              0.001030656533  0.              0.              0.001030656533 -0.            ]
+ [ 0.              0.              0.              0.              0.              0.            ]
+ [ 0.              0.              0.              0.              0.              0.            ]
+ [-0.              0.001030656533  0.              0.              0.001030656533 -0.            ]
+ [ 0.001647810974 -0.              0.              0.             -0.              0.001909294184]]
+contact/roundoff spectral weight [0. 0. 0. 0. 0. 0.]
+dominant transfer transition loop E 5.688159160475025 Omega 293.3528148268173 weight 0.00040902355856042963 total 0.00047986946079011565
+dominant transfer transition charge E 5.196667285368866 Omega 178.67465377945103 weight 0.00026052924789644904 total 0.00026053230829997854
+dark transition channel hidden3 weight 0.0
+dark transition channel hidden5 weight 0.0
+dominant transfer transition magnetic E 5.688159160475025 Omega 293.3528148268173 weight 0.0004121606042148471 total 0.00041256749192168397
+direct finite trace 2 L 6 FD [np.float64(0.004288111828117268), np.float64(0.0042881448570256655)] prediction 0.004288156821575414 error -1.1964549748513797e-08
+direct finite trace 6 L 6 FD [np.float64(0.0011343276426387667), np.float64(0.001134328264810788)] prediction 0.0011343302073115913 error -1.942500803221378e-09
+PASS case 1 0 0.5 1
+analytic absolute derivative tail bound (evaluated) 2.232442304861779e-119
+case 1 1 0.5 1 dim 1377 Bessel trunc error 0 gap 5.1630109298386255 mag 0.00027016300423301706 relaxed Q 0.0002634595698752137
+low [[ 0.000483433904  0.             -0.              0.              0.              0.000417601012]
+ [ 0.              0.000264632072 -0.000001025306 -0.000000174074  0.000263432692  0.            ]
+ [-0.             -0.000001025306  0.000001048809  0.              0.000000023503 -0.            ]
+ [ 0.             -0.000000174074  0.              0.000000178065  0.000000003991 -0.            ]
+ [ 0.              0.000263432692  0.000000023503  0.000000003991  0.000263460186  0.            ]
+ [ 0.000417601012  0.             -0.             -0.              0.              0.000415371109]] Kpi [[ 0.001905386044  0.             -0.              0.              0.              0.001647812973]
+ [ 0.              0.001035440735 -0.000004090823 -0.000000694306  0.001030655606  0.            ]
+ [-0.             -0.000004090823  0.00000418237  -0.              0.000000091547 -0.            ]
+ [ 0.             -0.000000694306 -0.              0.000000709844  0.000000015538 -0.            ]
+ [ 0.              0.001030655606  0.000000091547  0.000000015538  0.001030762691  0.            ]
+ [ 0.001647812973  0.             -0.             -0.              0.              0.001909297141]]
+contact/roundoff spectral weight [0. 0. 0. 0. 0. 0.]
+dominant transfer transition loop E 5.688157901342735 Omega 293.35244294731166 weight 0.0004090246762294984 total 0.00047987658824342707
+dominant transfer transition charge E 5.196556674809226 Omega 178.65467158454717 weight 0.00026048882581009887 total 0.00026173016146998056
+dominant transfer transition hidden3 E 7.163366606709743 Omega 1289.2515314718853 weight 1.0310610786550985e-06 total 1.0471994393647522e-06
+dominant transfer transition hidden5 E 7.061770412476198 Omega 1164.5093972539717 weight 1.750203091971898e-07 total 1.7776288147780622e-07
+dominant transfer transition magnetic E 5.688157901342735 Omega 293.35244294731166 weight 0.0004121609472427301 total 0.00041256785811661766
+charge kick 1e-12 dim 1361 work coefficient exact/FD 0.0013625346491358216 0.0013625345384759375 max signed response error 8.418934158756913e-11 time rows .25 .5 1 2, Q H3 H5 L [[-0.000504294242844629, 1.997468840775861e-06, 3.4097130408851847e-07, -0.0005019558026997651], [-0.0002682793072614898, -9.361703824251884e-07, -1.4256400859047205e-07, -0.00026935804165250575], [0.0004591999836843331, 1.6804414154363863e-06, 2.6149756780473204e-07, 0.0004611419226675746], [0.0004268584915105822, 2.0791228677424695e-06, 3.6071916812131965e-07, 0.0004292983335464465]]
+charge kick 1e-14 dim 1361 work coefficient exact/FD 0.0013625346491358216 0.0013625345384759375 max signed response error 8.418934158756913e-11 time rows .25 .5 1 2, Q H3 H5 L [[-0.000504294242844629, 1.997468840775861e-06, 3.4097130408851847e-07, -0.0005019558026997651], [-0.0002682793072614898, -9.361703824251884e-07, -1.4256400859047205e-07, -0.00026935804165250575], [0.0004591999836843331, 1.6804414154363863e-06, 2.6149756780473204e-07, 0.0004611419226675746], [0.0004268584915105822, 2.0791228677424695e-06, 3.6071916812131965e-07, 0.0004292983335464465]]
+direct finite trace 2 L 6 FD [np.float64(0.004290500882841363), np.float64(0.004290533400215646)] prediction 0.004290546146551914 error -1.274633626771604e-08
+direct finite trace 6 L 6 FD [np.float64(0.0011349265385879215), np.float64(0.0011349264344768114)] prediction 0.0011349293661343514 error -2.9316575399923606e-09
+PASS case 1 1 0.5 1
+analytic absolute derivative tail bound (evaluated) 0.0
+case 1 1 0 1 dim 1377 Bessel trunc error 0 gap 5.177049111617396 mag 0.0 relaxed Q 0.0002595627389229017
+low [[ 0.000066371796  0.             -0.             -0.              0.              0.            ]
+ [ 0.              0.000260735564 -0.000001025249 -0.000000174065  0.00025953625   0.            ]
+ [-0.             -0.000001025249  0.000001048405  0.              0.000000023156  0.            ]
+ [-0.             -0.000000174065  0.              0.000000177997  0.000000003932  0.            ]
+ [ 0.              0.00025953625   0.000000023156  0.000000003932  0.000259563337  0.            ]
+ [ 0.              0.              0.              0.              0.              0.            ]] Kpi [[ 0.000259569485  0.             -0.             -0.              0.              0.            ]
+ [ 0.              0.001020404858 -0.000004090554 -0.000000694261  0.001015620043  0.            ]
+ [-0.             -0.000004090554  0.000004180767 -0.              0.000000090212  0.            ]
+ [-0.             -0.000000694261 -0.              0.000000709572  0.000000015311  0.            ]
+ [ 0.              0.001015620043  0.000000090212  0.000000015311  0.001015725567  0.            ]
+ [ 0.              0.              0.              0.              0.              0.            ]]
+contact/roundoff spectral weight [0. 0. 0. 0. 0. 0.]
+dominant transfer transition loop E 5.177049111617396 Omega 175.16490633685376 weight 6.547231044172612e-05 total 6.562791006475348e-05
+dominant transfer transition charge E 5.205901248386417 Omega 180.3506211023879 weight 0.00025666522674769234 total 0.0002579029485648048
+dominant transfer transition hidden3 E 7.164485245998934 Omega 1290.6967826422033 weight 1.0316194554918055e-06 total 1.0467969268260472e-06
+dominant transfer transition hidden5 E 7.062889716221838 Omega 1165.8158046706124 weight 1.751152998222045e-07 total 1.7769453452281947e-07
+dark transition channel magnetic weight 0.0
+charge kick 1e-12 dim 1361 work coefficient exact/FD 0.0013450354875403083 0.001345035378410528 max signed response error 8.378133500549015e-11 time rows .25 .5 1 2, Q H3 H5 L [[-0.0004972412898003562, 1.997255708702069e-06, 3.4093535548949946e-07, -0.0004949030987361646], [-0.00026227454177235355, -9.357453314310317e-07, -1.4249846185791522e-07, -0.00026335278556564244], [0.0004501846119732478, 1.6798475846994864e-06, 2.6141654823182656e-07, 0.00045212587610617925], [0.0004259172184974657, 2.078834581315976e-06, 3.607653319421667e-07, 0.0004283568184107239]]
+charge kick 1e-14 dim 1361 work coefficient exact/FD 0.0013450354875403083 0.001345035378410528 max signed response error 8.378133500549015e-11 time rows .25 .5 1 2, Q H3 H5 L [[-0.0004972412898003562, 1.997255708702069e-06, 3.4093535548949946e-07, -0.0004949030987361646], [-0.00026227454177235355, -9.357453314310317e-07, -1.4249846185791522e-07, -0.00026335278556564244], [0.0004501846119732478, 1.6798475846994864e-06, 2.6141654823182656e-07, 0.00045212587610617925], [0.0004259172184974657, 2.078834581315976e-06, 3.607653319421667e-07, 0.0004283568184107239]]
+direct finite trace 2 L 6 FD [np.float64(0.0005158323300006577), np.float64(0.0005158326189576743)] prediction 0.0005158330745592472 error -4.556015728530635e-10
+direct finite trace 6 L 6 FD [np.float64(0.00013111257470736973), np.float64(0.00013111195467813258)] prediction 0.00013111277363073043 error -8.189525978479113e-10
+PASS case 1 1 0 1
+analytic absolute derivative tail bound (evaluated) 2.232442304861779e-119
+case 1 1 0.5 0 dim 1377 Bessel trunc error 0 gap 5.163121031770015 mag 0.0002701614901196725 relaxed Q 0.00026343241059249004
+low [[ 0.000483426615 -0.              0.             -0.             -0.              0.000417600493]
+ [-0.              0.000263432411 -0.             -0.              0.000263432411 -0.            ]
+ [ 0.             -0.              0.              0.              0.              0.            ]
+ [-0.             -0.              0.              0.             -0.             -0.            ]
+ [-0.              0.000263432411  0.             -0.              0.000263432411 -0.            ]
+ [ 0.000417600493 -0.              0.             -0.             -0.              0.000415370737]] Kpi [[ 0.001905358168 -0.              0.             -0.             -0.              0.001647810974]
+ [-0.              0.001030656533 -0.             -0.              0.001030656533 -0.            ]
+ [ 0.             -0.              0.              0.              0.              0.            ]
+ [-0.             -0.              0.              0.             -0.             -0.            ]
+ [-0.              0.001030656533  0.             -0.              0.001030656533 -0.            ]
+ [ 0.001647810974 -0.              0.             -0.             -0.              0.001909294184]]
+contact/roundoff spectral weight [0. 0. 0. 0. 0. 0.]
+dominant transfer transition loop E 5.688159160475023 Omega 293.35281482681677 weight 0.0004090235585604275 total 0.00047986946079011403
+dominant transfer transition charge E 5.196667285368868 Omega 178.67465377945135 weight 0.0002605292478964487 total 0.00026053230829997816
+dark transition channel hidden3 weight 9.530177622200415e-33
+dark transition channel hidden5 weight 3.5232342306738125e-33
+dominant transfer transition magnetic E 5.688159160475023 Omega 293.35281482681677 weight 0.000412160604214845 total 0.00041256749192168185
+charge kick 1e-12 dim 1361 work coefficient exact/FD 0.0013539086687818858 0.0013539085588108828 max signed response error 8.412471533183336e-11 time rows .25 .5 1 2, Q H3 H5 L [[-0.0005019592798167786, -1.6229760248526855e-33, -5.312145838980128e-34, -0.0005019592798167786], [-0.0002693451050544861, 1.950682766305046e-33, 1.0200684317871595e-33, -0.0002693451050544861], [0.00046113660467142454, 2.0218824691148486e-33, 1.9826973999806882e-33, 0.00046113660467142454], [0.0004293911366413128, 4.9765372558315166e-33, 3.796671767344158e-33, 0.0004293911366413128]]
+charge kick 1e-14 dim 1361 work coefficient exact/FD 0.0013539086687818858 0.0013539085588108828 max signed response error 8.412471533183336e-11 time rows .25 .5 1 2, Q H3 H5 L [[-0.0005019592798167786, -1.6229760248526855e-33, -5.312145838980128e-34, -0.0005019592798167786], [-0.0002693451050544861, 1.950682766305046e-33, 1.0200684317871595e-33, -0.0002693451050544861], [0.00046113660467142454, 2.0218824691148486e-33, 1.9826973999806882e-33, 0.00046113660467142454], [0.0004293911366413128, 4.9765372558315166e-33, 3.796671767344158e-33, 0.0004293911366413128]]
+direct finite trace 2 L 6 FD [np.float64(0.004288111855872849), np.float64(0.004288145125329578)] prediction 0.004288156821575398 error -1.1696245820827511e-08
+direct finite trace 6 L 6 FD [np.float64(0.001134327809172225), np.float64(0.001134328708900001)] prediction 0.0011343302073115876 error -1.498411586649262e-09
+PASS case 1 1 0.5 0
+analytic absolute derivative tail bound (evaluated) 4.265615595248213e-86
+case 2 1 0.5 1 dim 22032 Bessel trunc error 0 gap 3.5572013990738642 mag 0.00034251443758412804 relaxed Q 0.00033330769348567993
+low [[ 0.00050278031   0.              0.              0.              0.              0.000419498833]
+ [ 0.              0.000339269039 -0.000005221407 -0.000000891642  0.00033315599   0.            ]
+ [ 0.             -0.000005221407  0.000005354277  0.              0.00000013287   0.            ]
+ [ 0.             -0.000000891642  0.              0.000000914335  0.000000022694  0.            ]
+ [ 0.              0.00033315599   0.00000013287   0.000000022694  0.000333311554  0.            ]
+ [ 0.000419498833  0.              0.              0.              0.              0.00041635788 ]] Kpi [[ 0.001980230018  0.              0.              0.              0.              0.001655151719]
+ [ 0.              0.001324665885 -0.000020758119 -0.000003542168  0.001300365599  0.            ]
+ [ 0.             -0.000020758119  0.00002127245  -0.000000000001  0.000000514331  0.            ]
+ [ 0.             -0.000003542168 -0.000000000001  0.000003629934  0.000000087765  0.            ]
+ [ 0.              0.001300365599  0.000000514331  0.000000087765  0.001300967695  0.            ]
+ [ 0.001655151719  0.              0.              0.              0.              0.001985472513]]
+PASS case 2 1 0.5 1
+PASS complete direct Bessel audit
+===== SHA256SUMS =====
+38019ba558da17811104cf3c41afdabb895f52753785b9bc6fcbcfb95c4160cd  REPORT.md
+9ce15868ee8315270af676ab39767f6e8590a5070357cd29e7846c8ea2a69be1  certificate.py
+5b4979223f88dd492be2553e3c4fbb2dc25dab344e84271be9aa716cb5e2ea58  results.txt
