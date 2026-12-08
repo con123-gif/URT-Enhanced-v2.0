@@ -1,0 +1,26 @@
+source blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 dipole Schur sum 90*sqrt(5)/1829 + 52163/64015 ground dimension 5
+g=1 leading monomials [(2, 0, 0, 0), (1, 1, 0, 0), (1, 0, 1, 0), (1, 0, 0, 1), (0, 2, 0, 0), (0, 1, 1, 0), (0, 1, 0, 3), (0, 0, 4, 0), (0, 0, 3, 1), (0, 0, 1, 3), (0, 0, 0, 5)] standard monomials 16
+g=0 homogeneous zero-dimensional: only origin
+root (5, -1, -1, -1, -1, -1) Jacobian minor -256/5
+root (-1, 5, -1, -1, -1, -1) Jacobian minor -256/5
+root (-1, -1, 5, -1, -1, -1) Jacobian minor -256/5
+root (-1, -1, -1, 5, -1, -1) Jacobian minor -256/5
+root (-1, -1, -1, -1, 5, -1) Jacobian minor 256
+root (-1, -1, -1, -1, -1, 5) Jacobian minor -256/5
+root (1, 1, w, w, -w - 1, -w - 1) Jacobian minor 64*w/15 + 64/15
+root (1, 1, -w - 1, -w - 1, w, w) Jacobian minor -64*w/15
+root (1, w, 1, -w - 1, -w - 1, w) Jacobian minor 64*w/15 + 64/15
+root (1, -w - 1, 1, w, w, -w - 1) Jacobian minor -64*w/15
+root (1, w, -w - 1, 1, w, -w - 1) Jacobian minor -64*w/15
+root (1, -w - 1, w, 1, -w - 1, w) Jacobian minor 64*w/15 + 64/15
+root (1, w, w, -w - 1, 1, -w - 1) Jacobian minor -64/15
+root (1, -w - 1, -w - 1, w, 1, w) Jacobian minor -64/15
+root (1, w, -w - 1, w, -w - 1, 1) Jacobian minor 64*w/15 + 64/15
+root (1, -w - 1, w, -w - 1, w, 1) Jacobian minor -64*w/15
+all 6 real rays: Y*Y=0; all 10 chiral rays: Y*Y=(81/5) P_hi for displayed pair values
+native parity-coupled portal survivor indices [6, 7]
+diagonal Gram [0, 0, 2, 8/3, 8/5] mix 4*sqrt(6)/9 portal norm squared 20/47 unit source singular 3*sqrt(5)/47 0.14272774324466742
+portal graph odd coefficient -0.03384630541349361 frequency 1.4151178065360075 singular per charge 0.1008592659815674
+native ray 6 source singulars [0.14272774 0.14272774 0.14272774]
+native ray 7 source singulars [0.14272774 0.14272774 0.14272774]
+PASS
