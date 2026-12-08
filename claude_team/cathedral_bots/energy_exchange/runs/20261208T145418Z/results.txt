@@ -1,0 +1,29 @@
+Open channels by sector min/max [126  78] [192 118]
+Unit-gain rest width min/max [0.01465661 0.00110621] [0.01838403 0.00123038]
+T 0.5 forward=reverse at chemical equilibrium, per unit V and fugacity squared [4.09256506e-05 4.56714753e-06] quadrature error 6.776263578034403e-21
+T 1.0 forward=reverse at chemical equilibrium, per unit V and fugacity squared [0.01082814 0.00094787] quadrature error 1.734723475976807e-18
+T 2.0 forward=reverse at chemical equilibrium, per unit V and fugacity squared [0.31500921 0.02449899] quadrature error 1.1102230246251565e-16
+E,Q,V,step 15.0 6 1.0 0.0025 means(v,3,5) [4.33392144 0.30040502 0.53263426] odds5/3 1.773053758874651 gap 0.0014620645265801078 cov35 -0.08020441190982475 kinetic mean 2.983331245878214 kinetic cov3/5 [-0.11372704 -0.13270889] max final L1 1.619980272973484e-10 KL max increase 0
+refinement relative max (floor .001) 0.00015541368505812364 coarser 0.00018383034778890158
+trajectory (6, 0, 0) scaled time 0 mean [ 6. -0. -0.] kinetic 4.842425872 cov35 0.0
+trajectory (6, 0, 0) scaled time 1 mean [5.14093372 0.2347817  0.19475144] kinetic 4.694633046 cov35 -0.030674681
+trajectory (6, 0, 0) scaled time 4 mean [4.97524976 0.21488675 0.29748837] kinetic 4.67816885 cov35 -0.041820438
+trajectory (6, 0, 0) scaled time 24 mean [4.9666037  0.21387558 0.30282257] kinetic 4.677345919 cov35 -0.042321322
+trajectory (0, 3, 0) scaled time 0 mean [0. 3. 0.] kinetic 4.468715197 cov35 -0.0
+trajectory (0, 3, 0) scaled time 1 mean [5.17024189 0.23839065 0.1764884 ] kinetic 4.697649135 cov35 -0.028356698
+trajectory (0, 3, 0) scaled time 4 mean [4.9766995  0.21505678 0.29659347] kinetic 4.678307495 cov35 -0.04173596
+trajectory (0, 3, 0) scaled time 24 mean [4.9666037  0.21387558 0.30282257] kinetic 4.677345919 cov35 -0.042321322
+trajectory (0, 0, 3) scaled time 0 mean [-0. -0.  3.] kinetic 5.142381381 cov35 0.0
+trajectory (0, 0, 3) scaled time 1 mean [2.94482608 0.06284038 1.46474658] kinetic 4.653342212 cov35 -0.060423203
+trajectory (0, 0, 3) scaled time 4 mean [4.85829105 0.20190402 0.36895046] kinetic 4.668069107 cov35 -0.048505164
+trajectory (0, 0, 3) scaled time 24 mean [4.9666037  0.21387558 0.30282257] kinetic 4.677345919 cov35 -0.042321322
+E,Q,V,step 18.0 6 1.0 0.0025 means(v,3,5) [4.9666037  0.21387558 0.30282257] odds5/3 1.4158818864328628 gap 0.0012511828288228357 cov35 -0.04232132170746375 kinetic mean 4.677345919196035 kinetic cov3/5 [-0.06079775 -0.0389886 ] max final L1 2.4510964367183597e-10 KL max increase 1.7009583633353475e-16
+refinement relative max (floor .001) 2.689416925370926e-05 coarser 0.00015453294041583175
+E,Q,V,step 24.0 6 1.0 0.0025 means(v,3,5) [5.73842673 0.06016544 0.07062119] odds5/3 1.1737833233350072 gap 0.0009277473835544801 cov35 -0.003386612626964145 kinetic mean 8.91812468545467 kinetic cov3/5 [0.01142025 0.02795169] max final L1 2.9795775277797626e-10 KL max increase 0
+refinement relative max (floor .001) 1.1499262137191885e-05 coarser 5.206304370667864e-05
+E,Q,V,step 18.0 6 8.0 0.0025 means(v,3,5) [5.81230238 0.0385208  0.05532801] odds5/3 1.4363149954742436 gap 0.001048516821952774 cov35 -0.0015366650098347762 kinetic mean 4.810763873639543 kinetic cov3/5 [-0.01537013 -0.01385675] max final L1 2.556409239043803e-10 KL max increase 9.006114644114664e-17
+refinement relative max (floor .001) 3.3200344617262706e-05 coarser 0.00010552493092529082
+ALL ASSERTIONS PASSED
+Coherent common-energy spectral matrix first-band rank histogram (array([8]), array([24]))
+Native shell common-energy min/max eigenvalue ratio range 0.08534277454908944 0.11054065414771805 P5 weight of least-coupled eigenvectors range 0.9997860593147806 0.9998329266734066 cross-block relative norm range 0.0068951129682677 0.007730601527766767
+COHERENT REPAIR ASSERTIONS PASSED
