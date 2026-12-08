@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-08T17:45:54Z",
- "run_id": "48121772576",
- "sha": "a728e3d803cc2f398e0c5dceb013e7a243eddab0",
+ "time": "2026-12-08T17:49:34Z",
+ "run_id": "48122731712",
+ "sha": "47a2ff32c5bf8e22970d77ee28107c0d38a81c59",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.04,
    "tail": "team structure: 8 lanes, 62 checks, 5 jobs, 0 violations",
-   "run_id": "48121772576",
+   "run_id": "48122731712",
    "carried": false
   },
   {
