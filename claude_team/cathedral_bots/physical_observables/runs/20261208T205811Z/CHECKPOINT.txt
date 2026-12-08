@@ -1,0 +1,149 @@
+===== REPORT.md =====
+# Connected charge response from the neutral pair, before spacetime embedding
+Run 20261208T205811Z, physical_observables. Candidate for manager review only; no physical gate closed.
+
+## Provenance and scope
+Read original AGENTS.md, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd, and compute protocol. Read principal report openings from all seven named Dec8 packages. Library title search did not index archives; metadata list and materialization recovered previous physical-observables 195817Z, manager 201602Z and source-interactions 201818Z. This calculation directly follows manager assignment to replace the previous density-weighted determinant by a genuine connected response of the prepared pair. Native.py is unchanged from the manager checkpoint; original Q101/Q124/Q125 archive source hashes printed in exact logs. No original files modified. No measured targets, Delta, fitted coefficients or rescaling by 64/444. Full history/CI retrieval incomplete. No independent reproduction.
+
+## Constructive mechanism
+Take the conditional dynamical neutral pair of manager 201602Z, including BOTH hidden quartets (squared oscillator frequencies 18 and 16) and both shared and additive bare quartic choices. Unit relative kinetic scale, P5 unit source gain and canonical positive-frequency quantization K=|Hch| are inherited hypotheses, not forced native action. Restrict to the first active 210-contact component and project each oscillator onto its contact-dependent displaced vacuum. This is a Galerkin truncation, not an exact ground of the full oscillator system. Kinetic contact changes have overlap S_xy=exp[-sum_s ||h_s(x)-h_s(y)||²/(4 omega_s³)]. The pair kinetic term in matrix form is A X+X A, A=K elementwise S, because the opposite-charge carrier is complex conjugate. Potential V_xy=sum_s[(1/4-1/(2 omega_s²))(||h_s(x)||²+||h_s(y)||²)+b_s h_s(x)·h_s(y)] with b_s=2(1/4-1/(2omega_s²)) for shared, b_s=-1/omega_s² for separate. Independent bath control sets b_s=0, with the same single-contact displacement overlap. The shared oscillator displacement depends on h_s(x)+h_s(y); independent bath overlap for a change in only one contact is identical. This gives a finite Hermitian Hamiltonian on 44,100 pair coordinates without imposing a contact probability or a trace multiplier. The model is stable (finite self-adjoint matrix; nonnegative kinetic and completed-square potentials). The selected active component is conditional, not global vacuum selection.
+
+Define f_x=(Pl s_x)_0, the actual projected contact word at one original vertex. This specifies a test probe rather than an adjustable coupling: a unit positive/negative charge pair sees D_xy=f_x-f_y. Contact vertex labels are internal, NOT spacetime coordinates. Perturb H by epsilon D. For nondegenerate ground u, E, put b=(D-<D>)u and R=(H-E)^+ on the excited complement. Then E''(0)=-chi with chi=2<b,Rb>. For spectral weights w_n=|<n|D|u>|² and gaps g_n>0, variance m0=sum w_n, m1=sum g_n w_n, chi=2 sum w_n/g_n. Cauchy-Schwarz and min gap imply 2m0²/m1 <= chi <= 2m0/gmin. Ground eigenpair, complement solve, finite difference independently rediagonalized. This is a connected scalar response of the same interacting pair; no trace-log or selected contact weighting. Epsilon=.001 is finite-difference control only, not a model parameter.
+
+For a pure gauge twist H(theta)=exp(i theta D)H exp(-i theta D), J=i[D,H], H''=-[D,[D,H]]. Exact <H''>=2m1=2<Ju,RJu> because Ju=-i(H-E)b. Thus the paramagnetic term cancels the diamagnetic term exactly; computed separately via a second CG solve. The pure gauge response is zero although the scalar charge response is positive. This is a finite internal gauge covariance check, NOT a transverse compact-Wilson spacetime Ward calculation; it supplies the proper connected-current recipe to transfer to spatial Peierls coupling. Total pair charge is exactly zero. Isolated contacts have K=0 and both source norms zero, so a fixed dark isolated pair has no connected scalar response. Degenerate mixtures can have static variance; they do not thereby have a finite susceptibility.
+
+For flavour, compute native source Y_x=Ulo^T diag(C^T(C Pl s_x)^2) Uhi, using the actual icosahedron Laplacian triplets (5±sqrt5). Ground contact marginal p_x=sum_y |u_xy|² replaces arbitrary A5 averaging. At distinct nonzero singulars compute normalized rank-one right projectors, then sum with p_x; measure retained probability. Two-body common interaction changes the response strongly without generating preferred flavour direction at this finite symmetric ground. Thus a genuinely selected local orientation would need an inter-cell interaction or symmetry-breaking limit, not choosing a history by hand.
+
+## Numerical findings and limitations
+Initial run computed R/shared, R/separate, R/independent, each with all assertions through finite-difference and Ward checks. L/shared encountered near-degenerate first two computed eigenvalues, so the original nondegenerate assumption stopped execution: do not claim L numerical response. The subsequent 8-eigenvalue refinement reproduced R/shared and R/separate and calculated all three flavour projector residues from actual pair marginal; timed out before third case. Final 2-eigenvalue R-only replay reproduced same two cases and timed out before independent. Logs preserved exactly, no claim complete replay. Exact output files: initial_results.txt, refinement_partial.txt, results.txt. R/shared chi 8.235934833462746, separate .8298105394937405, independent 1.7491983115790446. Shared-to-independent enhanced response, additive-to-independent suppression. Finite-difference checks agree and pure gauge cancellation errors below 3e-13 in completed cases. Both interacting preparations have retained rank-one-source probability essentially one and all averaged residue eigenvalues 1/3 within ~4e-14. Finite eigenvalue/gap estimates not interval-certified. Only R first active component, zero-quantum approximation, one internal probe, two quartic hypotheses. No full dynamic oscillator correction, global vacuum or physical electromagnetic identification. Neither hidden reverse rate nor absolute charge solved. No RH work.
+
+## Reproduction / next constructive repair
+Extract the bundled files; install Python NumPy SciPy SymPy NetworkX. From the original branch checkout ROOT run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py ROOT (allow several minutes). Original Q101/Q124/Q125 inputs loaded unchanged; can alternatively use final_selection/charged_native from the original hidden exchange package. Compare the first two cases to results.txt; independent previous result is in initial_results.txt. For the degenerate L case, change label list and use k>=8 with complete isolated ground subspace and projected D before attempting a resolvent (the included branch illustrates the formula but has not been executed and does not certify rank if solver misses eigenvalues). Next: embed opposite charges in same physical native v61 spatial cells with actual Wilson link phases; use the same joint pair Hamiltonian, take Peierls derivative and seagull in the full charge sector (not a 444 multiplier), and compute connected response using this exact resolvent identity. Include the 1-quantum oscillator correction and a physical spatial orientation coupling; check transverse pole and dark-sector selection. Manager independently reproduce first. No user notification requested for conditional results.
+
+===== native.py =====
+import sys,pathlib,numpy as np,networkx as nx,hashlib,math
+from collections import Counter
+from math import lcm
+from fractions import Fraction
+from scipy.linalg import eigh
+root=pathlib.Path(sys.argv[1]).resolve(); archive=root/'research_archive'
+p=archive/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+p101=archive/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py'
+p124=archive/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py'
+for src in [p,p101,p124]:print(src.name,hashlib.sha256(src.read_bytes()).hexdigest())
+s=p101.read_text();old={};exec(s.split('# Exact enumeration:')[0],old)
+exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old)
+exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+charge={};exec(p124.read_text().split('W=words@xyz')[0],charge)
+raw=p.read_text();d={'old':old,'charge':charge,'math':math,'np':np,'sp':old['sp'],'lcm':lcm,'Counter':Counter,'Fraction':Fraction};exec(raw[raw.index('V=old["v"]'):raw.index('# Q124 U96 links')],d)
+n=len(d['masks']);assert n==444
+masks=np.array(d['masks']); assert len(d['links'])==1032
+axis=np.asarray(charge['Wcoef'],float);axis=axis[:,:,0]+float(charge['phi'])*axis[:,:,1];axis=axis[masks];axis/=np.linalg.norm(axis,axis=1)[:,None]
+sigma=np.asarray([[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]);S=np.einsum('xi,ijk->xjk',axis,sigma);u=np.linalg.eigh(S)[1][:,:,1]
+idx=np.array([(i,j) for i,j,b in d['links']]);i,j=idx.T
+J=np.array([float(a)+math.sqrt(5)*float(b) for a,b in d['jfield'].values()]);assert list(d['jfield'])==list(map(tuple,idx))
+U=np.einsum('ij,ij->i',u[i].conj(),u[j])*np.sqrt(2/(1+np.einsum('ij,ij->i',axis[i],axis[j])))
+assert np.max(abs(abs(U)-1))<1e-12
+Hs=[]
+for z in [np.ones(len(i)),U]:
+ H=np.zeros((n,n),complex);H[i,j]=1j*J*z;H[j,i]=H[i,j].conj();Hs.append(H)
+G0=nx.Graph();G0.add_nodes_from(range(n));G0.add_edges_from((int(x),int(y)) for x,y,w in zip(i,j,J) if abs(w)>1e-12)
+components=list(map(lambda c:np.array(sorted(c)),nx.connected_components(G0)))
+# Use the exact Q101 source numerator (Q125 rational denominator D**2).
+fa=np.array(d['fa'],float);fb=np.array(d['fb'],float)
+f=(fa+np.sqrt(5)*fb)/d['D']**2
+h3=f@np.array(old['P3'],float);h5=f@np.array(old['P5'],float)
+assert np.linalg.norm(f-(np.array(charge['words'])[masks]@np.array(old['Pl'],float)@np.array(old['C'],float).T)**2)<1e-10
+print('components',Counter(map(len,components)), 'nullities',[sum(abs(eigh(H,eigvals_only=True))<1e-8) for H in Hs]);print('source squared norms P3 P5',np.unique(np.round(np.sum(h3*h3,axis=1),10),return_counts=True),np.unique(np.round(np.sum(h5*h5,axis=1),10),return_counts=True))
+
+===== certificate.py =====
+"""Conditional neutral pair scalar and pure-gauge response. Run with native.py beside this script."""
+from native import *
+from scipy.sparse.linalg import LinearOperator,eigsh,cg
+from scipy.linalg import eigh
+c=next(c for c in components if len(c)==210); n=len(c)
+f=(np.array(charge['words'])[masks[c]]@np.array(old['Pl'],float))[:,0]
+D=f[:,None]-f[None,:]; d=D.ravel(); fsource=(np.array(charge['words'])[masks]@np.array(old['Pl'],float)@np.array(old['C'],float).T)**2@np.array(old['C'],float)
+print('probe range',f.min(),f.max(),'pair charge range',D.min(),D.max())
+for label,H in zip(('R',),Hs[:1]):
+ ev,Q=eigh(H[np.ix_(c,c)]);K=(Q*abs(ev))@Q.conj().T
+ S=np.ones((n,n));V=np.zeros(n);hs=[]
+ for h,om2 in ((h3[c],18),(h5[c],16)):
+  gram=h@h.T;sq=gram.diagonal();S*=np.exp(-(sq[:,None]+sq[None,:]-2*gram)/(4*om2**1.5));V+=(.25-.5/om2)*sq;hs.append((gram,om2))
+ A=K*S
+ for kind in ('shared','separate','independent'):
+  P=V[:,None]+V[None,:]
+  if kind!='independent':
+   for gram,om2 in hs:P=P+(2*(.25-.5/om2) if kind=='shared' else -1/om2)*gram
+  def act(x):
+   X=x.reshape(n,n);return (A@X+X@A+P*X).ravel()
+  N=n*n;op=LinearOperator((N,N),matvec=act,dtype=complex)
+  E,U=eigsh(op,k=2,which='SA',v0=np.exp(1j*np.arange(N)*np.sqrt(3)),tol=2e-9);ix=np.argsort(E);E=E[ix];U=U[:,ix];u=U[:,0];gap=E[1]-E[0]
+  if gap<1e-9:
+   # Degenerate perturbation: resolve the projected scalar observable, not an arbitrary eigenvector.
+   g=int(sum(E-E[0]<1e-8));assert g<len(E);Z=U[:,:g];Z=np.linalg.qr(Z)[0];r=np.linalg.norm(np.column_stack([act(z) for z in Z.T])-E[0]*Z);assert r<1e-6
+   w=eigh(Z.conj().T@(d[:,None]*Z),eigvals_only=True);print('DEGENERATE',label,kind,'E',E.tolist(),'rank',g,'resid',r,'slopes',w.tolist(),flush=True);continue
+  err=np.linalg.norm(act(u)-E[0]*u);assert err<1e-6
+  m=np.vdot(u,d*u).real;b=(d-m)*u;var=np.vdot(b,b).real;assert abs(m)<1e-6
+  def shifted(x):return act(x)-E[0]*x+u*np.vdot(u,x)
+  T=LinearOperator((N,N),matvec=shifted,dtype=complex);x,info=cg(T,b,rtol=1e-9,maxiter=5000);assert info==0
+  chi=2*np.vdot(b,x).real;res=np.linalg.norm(shifted(x)-b);assert res<1e-7
+  m1=np.vdot(b,act(b)-E[0]*b).real;assert chi>=2*var**2/m1-1e-7 and chi<=2*var/gap+1e-7
+  Ju=1j*(d*act(u)-act(d*u));dia=2*m1
+  y,info=cg(T,Ju,rtol=1e-9,maxiter=5000);assert info==0
+  para=2*np.vdot(Ju,y).real;assert abs(para-dia)<1e-6
+  eps=.001;es=[]
+  for sign in (-1,1):
+   O=LinearOperator((N,N),matvec=lambda x:act(x)+sign*eps*d*x,dtype=complex)
+   es.append(eigsh(O,k=1,which='SA',v0=u,tol=1e-11,return_eigenvectors=False)[0])
+  fd=-(sum(es)-2*E[0])/eps**2;assert abs(fd-chi)<max(2e-5,abs(chi)*.002)
+  X=u.reshape(n,n);p=np.sum(abs(X)**2,axis=1);q=np.sum(abs(X)**2,axis=0);assert np.linalg.norm(p-q)<1e-6
+  # Compute full Q101 nonlinear face-to-vertex generation map, not a new coupling.
+  vv=np.array(old['v'],float); dist=np.linalg.norm(vv[:,None]-vv[None,:],axis=2); adj=np.isclose(dist,dist[dist>1e-8].min()); lap=5*np.eye(12)-adj; ee,uu=eigh(lap); lo=uu[:,np.isclose(ee,5-np.sqrt(5))];hi=uu[:,np.isclose(ee,5+np.sqrt(5))];assert lo.shape==hi.shape==(12,3)
+  Y=np.einsum('ia,xi,ib->xab',lo,fsource[c],hi);_,sing,vh=np.linalg.svd(Y); weights=np.zeros((3,3,3));
+  # Exclude unresolved/degenerate peaks from rank-one claim; report exact retained probability.
+  ok=(sing[:,2]>1e-8)&(np.min(abs(np.diff(sing,axis=1)),axis=1)>1e-8)
+  for k in range(3):weights[k]=np.einsum('x,xi,xj->ij',p*ok,vh[:,k,:],vh[:,k,:])
+  print('RESIDUES',label,kind,'retained',p@ok,'eigenvalues',np.linalg.eigvalsh(weights).tolist(),flush=True)
+  print('CASE',label,kind,'E',E.tolist(),'resid',err,'mean',m,'var',var,'chi',chi,'m1',m1,'cg_resid',res,'FD',fd,'dia',dia,'para',para,'marginal_entropy',-np.sum(p[p>0]*np.log(p[p>0])),'marginal_max',p.max(),flush=True)
+print('Dark isolated contact pairs: fixed source-zero pair has no connected scalar response. No global vacuum selection.')
+
+===== results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+probe range -1.0569401310833124 1.390273464416646 pair charge range -2.4472135954999583 2.4472135954999583
+RESIDUES R shared retained 0.9999999999999821 eigenvalues [[0.33333333333332266, 0.33333333333332543, 0.3333333333333336], [0.33333333333332654, 0.33333333333332676, 0.33333333333332854], [0.33333333333331966, 0.33333333333332965, 0.33333333333333237]]
+CASE R shared E [2.1211480437751202, 2.1472780282323307] resid 4.536939963772199e-14 mean -1.8575172917688473e-14 var 0.5976071846074991 chi 8.235934833462746 m1 2.3782752330097323 cg_resid 6.852769719655684e-10 FD 8.236073044898262 dia 4.756550466019465 para 4.756550466019378 marginal_entropy 4.317658837105855 marginal_max 0.01568870069998971
+RESIDUES R separate retained 0.9999999999999666 eigenvalues [[0.33333333333330417, 0.33333333333332327, 0.333333333333339], [0.333333333333318, 0.33333333333332255, 0.33333333333332615], [0.3333333333333016, 0.333333333333321, 0.3333333333333444]]
+CASE R separate E [4.328401396916711, 4.344625544110785] resid 1.6099573924229194e-13 mean 1.4147483098220226e-16 var 0.3843266123763485 chi 0.8298105394937405 m1 2.24436864949352 cg_resid 5.805268979616081e-10 FD 0.8298291920283418 dia 4.48873729898704 para 4.488737298986794 marginal_entropy 4.361268842626371 marginal_max 0.015413083304855045
+
+===== initial_results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+probe range -1.0569401310833124 1.390273464416646 pair charge range -2.4472135954999583 2.4472135954999583
+CASE R shared E [2.1211480437751202, 2.1472780282323307] resid 4.536939963772199e-14 mean -1.8575172917688473e-14 var 0.5976071846074991 chi 8.235934833462746 m1 2.3782752330097323 cg_resid 6.852769719655684e-10 FD 8.236073044898262 dia 4.756550466019465 para 4.756550466019378 marginal_entropy 4.317658837105855 marginal_max 0.01568870069998971
+CASE R separate E [4.328401396916711, 4.344625544110785] resid 1.6099573924229194e-13 mean 1.4147483098220226e-16 var 0.3843266123763485 chi 0.8298105394937405 m1 2.24436864949352 cg_resid 5.805268979616081e-10 FD 0.8298291920283418 dia 4.48873729898704 para 4.488737298986794 marginal_entropy 4.361268842626371 marginal_max 0.015413083304855045
+CASE R independent E [4.4812163013251345, 4.494080996058073] resid 1.834168054152772e-12 mean -3.9844748760615825e-15 var 0.5162872579503007 chi 1.7491983115790446 m1 2.658376820310094 cg_resid 4.259308448795046e-11 FD 1.7491997734708775 dia 5.316753640620188 para 5.316753640620036 marginal_entropy 3.445339746167158 marginal_max 0.033114192207463096
+Traceback (most recent call last):
+  File "/mnt/data/work/run/certificate.py", line 22, in <module>
+    E,U=eigsh(op,k=2,which='SA',v0=np.exp(1j*np.arange(N)*np.sqrt(3)),tol=2e-9);ix=np.argsort(E);E=E[ix];u=U[:,ix[0]];gap=E[1]-E[0];assert gap>1e-9
+                                                                                                                                           ^^^^^^^^
+AssertionError
+
+===== refinement_partial.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+probe range -1.0569401310833124 1.390273464416646 pair charge range -2.4472135954999583 2.4472135954999583
+RESIDUES R shared retained 0.9999999999999974 eigenvalues [[0.3333333333333091, 0.33333333333333215, 0.3333333333333558], [0.3333333333333277, 0.33333333333333204, 0.3333333333333373], [0.33333333333330434, 0.3333333333333328, 0.3333333333333607]]
+CASE R shared E [2.1211480437751598, 2.147278028232387, 2.147278028232388, 2.165235772831153, 2.1652357728311635, 2.1758794779255326, 2.1758794779255384, 2.1919737571605826] resid 2.394390462330128e-14 mean -3.90770588579696e-14 var 0.5976071846075144 chi 8.235934833467454 m1 2.3782752330097683 cg_resid 6.817012001013644e-10 FD 8.236073116840714 dia 4.756550466019537 para 4.756550466019547 marginal_entropy 4.317658837105906 marginal_max 0.015688700699997244
+RESIDUES R separate retained 0.9999999999999255 eigenvalues [[0.3333333333332978, 0.3333333333333053, 0.3333333333333226], [0.3333333333333057, 0.33333333333330795, 0.33333333333331194], [0.3333333333332913, 0.3333333333333124, 0.33333333333332216]]
+CASE R separate E [4.3284013969165915, 4.344625544110847, 4.344625544111207, 4.344779016529959, 4.344779016530176, 4.352795949256466, 4.352795949256674, 4.361842639605928] resid 2.8101585199520944e-13 mean 1.3188641801928358e-16 var 0.3843266123763556 chi 0.8298105394934345 m1 2.244368649493577 cg_resid 5.529289018179985e-10 FD 0.829828946891098 dia 4.488737298987154 para 4.48873729898672 marginal_entropy 4.361268842626233 marginal_max 0.015413083304857392
