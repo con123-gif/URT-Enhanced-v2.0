@@ -5252,3 +5252,11 @@ claim = "native"
 gating = true
 run = "python research_archive/2026-12-08_spoke_return_current/chiral_spoke_response.py"
 timeout = 240
+
+[[check]]
+id = "research.empirical_exit_comparison"
+stage = "research"
+claim = "conditional"
+gating = true
+run = "python research_archive/2026-12-08_empirical_spoke_tests/verify.py"
+timeout = 120

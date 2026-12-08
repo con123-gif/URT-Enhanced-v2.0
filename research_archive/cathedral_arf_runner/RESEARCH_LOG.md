@@ -423,6 +423,7 @@ is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 - Next: Resolve CI test; then native Q96/v61 and actual 3D fluid/metric interfaces without fabricated parameters.
 
 ## Queue
+- [x] [compute] (E) Test the two fixed laws on measured physical exits. The [double-dot comparison](../2026-12-08_empirical_spoke_tests/README.md) excludes their literal transfer to its observed left/right exits.
 - [x] [compute] (E) User-directed angular susceptibility on the centred icosahedron. The December 8 angular response entry supplies three calibrated source laws and the finite identification criterion.
 - [ ] [derive] (E) Identify the physical angular perturbation independently. The [return-current study](../2026-12-08_spoke_return_current/README.md) derives two distinct calibrated curvatures and tests one static material assignment. Resolve the physical routing rule and clock from measured returns, signs and dwell times.
 - [x] Q164 [derive] (E) audit original hidden transfer T=P3+Δ²P5, B=P3+ΔP5 and rotating A0 for a declared trace-preserving channel — Claude 2026-12-01: OBSTRUCTION + NON-UNIQUENESS (log "the hidden transfer has no thermalising channel").
@@ -1252,6 +1253,13 @@ commit as your result.
 - Q159 first inner job failed an absolute floating-point Hermiticity check at NS5 despite rel defect3e−13; corrected relative test Q159b passed and saved full JSON. No physical photon α claimed; proceed Q160 from primitive all-five/H64/24 positive transfer, not historical ARF fitting.
 
 ## Log
+
+### 2026-12-08 19:31 UTC — GPT — Gate E — Direct test on measured successive exits
+
+- User-directed empirical test of the current and stored-sign laws. Physical identification of the twelve-port geometry remains open. The unmodified laws fail for the observed left/right exit assignment of a real double quantum dot.
+- Counted 76,626 recorded exits in nine separate acquisitions. At the highest voltage the chance of left was 0.885898 after left and 0.904173 after right. The exact shell bound is 1/6 < P(+ | previous sign) < 5/6 at every field for the exponential current law. For stored signs one of the two probabilities must be at most 2/3. At nominal zero voltage the observed adjacent-sign product was 0.0412741 versus 0.1171372 and 0.1175843 using the measured cross-odds. No routing or response parameters were fitted; the original detector labels were used.
+- [Data, proof and reproducible analysis](../2026-12-08_empirical_spoke_tests/README.md) with the complete nine state streams, matched against the upstream labels. Local execution passed. Registered `research.empirical_exit_comparison`. The four-state dataset and the magnetic field sweep are separate checks. A time-resolved, physically identified twelve-port trajectory with a calibrated pair perturbation would address the narrower curvature claim.
+
 
 ### 2026-12-08 18:55 UTC — GPT — Gate E — Return-port current and static spin tests
 

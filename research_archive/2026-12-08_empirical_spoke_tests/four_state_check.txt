@@ -1,0 +1,9 @@
+All-field current lower bound on P(+|-) = 0.38556068; (+, opportunities, empirical probability, p upper bound) = (1382, 4437, 0.31147171512283073, 2.359797955132946e-22)
+Matched-row stored-sign diagnostic: (discordant, A successes, log10 p bound) = (1146, 202, np.float64(-446.0827559721342))
+5549: events=6424, excursion charge counts=[490, 3680, 2254], pair counts (-,+ order)=[[3055, 1382], [1382, 604]], P(+)=0.30930884, b=0.13934299, h=-0.00861623, runs=2765, p=0.58730975, permuted h central 95%=[-0.02898487, 0.02818080]
+All-field current lower bound on P(+|-) = 0.38556068; (+, opportunities, empirical probability, p upper bound) = (310, 445, 0.6966292134831461, 1.0)
+Matched-row stored-sign diagnostic: (discordant, A successes, log10 p bound) = (284, 238, np.float64(-0.0))
+6013: events=1502, excursion charge counts=[323, 895, 284], pair counts (-,+ order)=[[135, 310], [310, 746]], P(+)=0.70372836, b=0.17388408, h=0.01171395, runs=621, p=0.72028810, permuted h central 95%=[-0.06239971, 0.05907169]
+All-field current lower bound on P(+|-) = 0.38556068; (+, opportunities, empirical probability, p upper bound) = (1513, 3316, 0.4562726176115802, 1.0)
+Matched-row stored-sign diagnostic: (discordant, A successes, log10 p bound) = (1364, 541, np.float64(-228.743177328316))
+5515: events=6007, excursion charge counts=[644, 3608, 1755], pair counts (-,+ order)=[[1803, 1513], [1513, 1177]], P(+)=0.44781089, b=-0.00765901, h=-0.01894202, runs=3027, p=0.15336217, permuted h central 95%=[-0.02575940, 0.02530618]

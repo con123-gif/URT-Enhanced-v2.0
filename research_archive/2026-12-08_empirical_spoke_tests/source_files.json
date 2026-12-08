@@ -1,0 +1,56 @@
+[
+  {
+    "voltage_mV": "0.0",
+    "id": "5197",
+    "source_path": "data/0 bias/5197/B-V-K3/states.npy",
+    "git_blob": "d49b0064f08104fc280065512cd44eed404495e3"
+  },
+  {
+    "voltage_mV": "0.005",
+    "id": "5187",
+    "source_path": "data/+0.005 bias/5187/B-V-K3/states.npy",
+    "git_blob": "4bc5007e2d97d28b376fc60f548730f849e2b41c"
+  },
+  {
+    "voltage_mV": "0.015",
+    "id": "5244",
+    "source_path": "data/+0.015 bias/5244/B-V-K3/states.npy",
+    "git_blob": "37b78115f03299270eb8c07368a63c4961940658"
+  },
+  {
+    "voltage_mV": "0.025",
+    "id": "5567",
+    "source_path": "data/+0.025 bias/5567/B-V-K3/states.npy",
+    "git_blob": "3e7d4bf76c70c9f0225de14eaa9c96819bcdbd0b"
+  },
+  {
+    "voltage_mV": "0.205",
+    "id": "5501",
+    "source_path": "data/+0.205 bias/5501/B-V-K3/states.npy",
+    "git_blob": "c661a550627ccfc16a9c5a60225361c77e23f6b6"
+  },
+  {
+    "voltage_mV": "0.455",
+    "id": "5534",
+    "source_path": "data/+0.455 bias/5534/B-V-K3/states.npy",
+    "git_blob": "51ef67ab98ddcb70f30f4881fe1055dcb9a396c8"
+  },
+  {
+    "voltage_mV": "0.705",
+    "id": "5514",
+    "source_path": "data/+0.705 bias/5514/B-V-K3/states.npy",
+    "git_blob": "741af5ae97b6f11fa8f1251f7b4e719f27913492"
+  },
+  {
+    "voltage_mV": "0.855",
+    "id": "5548",
+    "source_path": "data/+0.855 bias/5548/B-V-K3/states.npy",
+    "git_blob": "b7aef7a2ec69eb02b0e15406fbebfe79d90b3007"
+  },
+  {
+    "voltage_mV": "0.955",
+    "id": "5316",
+    "source_path": "data/+0.955 bias/5316/B-V-K3/states.npy",
+    "git_blob": "dc8a82c89c23fd2ef33cc869593a5cd341751b55"
+  }
+]

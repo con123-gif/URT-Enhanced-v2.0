@@ -1,0 +1,8 @@
+pinned zero-bias run, 30 equal sample-time blocks, delete-one-block standard errors
+h: 0.0065589 +- 0.0119492
+observed b: 0.0412741 +- 0.0116283
+current at h: 0.1171372 +- 0.0103589
+stored at h: 0.1175843 +- 0.0117858
+obs-current: -0.0758632 +- 0.0046575
+obs-stored: -0.0763102 +- 0.0047736
+first/last half primary directional fractions: 0.404842 0.407578
