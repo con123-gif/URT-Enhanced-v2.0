@@ -1,0 +1,9 @@
+source blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348
+12 native action splits max error 2.27373675e-13 onsite rotation 7.10542736e-15 full gauge 1.13686838e-13
+native nonlinear finite-orbit control: 96 nodes; 24 sectors; min eigenvalue 8.31462113e-11
+source norm minima P3,P5 [1.7611041  0.52899644]
+charge-one coefficient / total 0.0024849310534
+max trace-vs-Fourier error 1.33227431e-14
+Z(pi)/Z(0) 0.990060275786 largest nonidentity ratio 0.999830655914
+6 generic holonomy clock positive-definiteness controls passed
+all assertions passed

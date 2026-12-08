@@ -1,0 +1,15 @@
+native git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348
+tetrahedron edge null 3
+cube edge null 7
+octahedron edge null 5
+dodecahedron edge null 19
+icosahedron edge null 11
+block size/nullity 50 1
+block size/nullity 90 45
+block size/nullity 50 1
+flat channel counts q=1:47 q=2:2; source decoupled
+18 determinant comparisons passed
+eps 0.0001 log10 W(pi)/W(0) -86.752429266646 scaled profile log error 0.004106185
+eps 1.0e-8 log10 W(pi)/W(0) -274.55698248389 scaled profile log error 4.1179928e-7
+eps 1.0e-12 log10 W(pi)/W(0) -462.55696287348 scaled profile log error 4.117994e-11
+all assertions passed
