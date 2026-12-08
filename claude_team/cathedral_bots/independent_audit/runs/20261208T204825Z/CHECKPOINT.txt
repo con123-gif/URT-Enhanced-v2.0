@@ -1,0 +1,90 @@
+===== REPORT.md =====
+# Independent audit: joint two-quartet dynamical contact binding
+20261208T204825Z. Manager handoff only; not a promoted physical result.
+
+Provenance: read claude_team/STATE.md (dd68baf057d534da9f1b36a4f01bb2ca747f2c00), leading docs/RESEARCH_STATE.md (3e308e61b16e9b270f3ad036d564d14143ebaafd), manager 20261208T201602Z REPORT_MANAGER.md (8f5341aeac25552b9762cc398577b756de6854db), hidden selector 204406Z selector.py and symmetric_results.txt, prior independent_audit 194509Z CHECKPOINT.txt (9de011ce5546d0e748beb1629afcfedddd765570). Private title search returned empty, broader search located prior audit and materialized it. Materialized all seven Dec8 archives and read report openings plus OCT28_ACTION.md. Q101/Q124/Q125 original source hashes in output. Reused own prior chart-based construction as instructed by manager, not manager's loader; no new direct manager response. No frozen Delta or target value used.
+
+Construction: two native quartets with omega^2=18,16. Unit gains (P5 stripped gain hypothesized), K=|Hch| (hypothesized positive-frequency contact kinetic). For each contact x the harmonic completion gives V_x=sum a_s||h_s(x)||^2, a_s=1/4-1/(2 omega_s^2). Pair shares neutral mediator, second contact conjugate kinetic. Separate quartic cross coefficient -1/omega_s^2, shared quartic 2a_s. Both tested without outcome selection. Complete square potential nonnegative. Compact resolvent in each finite contact component follows from finitely many translated harmonic oscillators plus bounded kinetic. Not a derivation of charged density, physical time, spatial confinement or alpha.
+
+Independent displacement sign: real Weyl D(d)=exp(d·(a†-a)); normal order yields vacuum column e^-||d||²/2 times (1,d), vacuum row (1,-d) and one-excitation block (I-dd^T). d=(h_z-h_x)/sqrt(2 omega^3). Pair right action on matrix of amplitudes is X A_ba, not X A_ab, since kinetic is conjugate and overlaps satisfy O_ab[x,z]=O_ba[z,x]. Tested Hermiticity independently with random complex vectors. P includes displaced vacuum and 8 one-quantum modes. A=PHP, R=PK²P-(PKP)²=B†B, QHQ>=d0=2 min omega+min V. For t<d0, S_t=A-tI-R/(d0-t)>=0 implies H>=t by Schur. Select t=L-.001 with L=min eig(A-R/(d0-U)) and U=min eig A. This reserve is a numerical certificate tolerance, not a physical coefficient. Cholesky S_t≈CC† provides exact-form perturbation bound λmin(S_t)>=1/||C^-1||_F²-||S_t-CC†||_F. To certify a computed inverse X, use ||C^-1||<=||X||/(1-||I-CX||) if residual <1, then outward round all norms and source entries. Current inverse and residual computations are double precision, not interval bounds. No claim of rigorous numerical enclosure. Seven-vector Ritz pair expectation is upper by Rayleigh principle for any trial vector, without relying on convergence.
+
+Executed: R separate/shared and L separate reproduce manager pair upper values and positive binding margins even reserving .001 on each single energy. Cholesky robustness estimate >.00033 in both chiralities; residual <1.2e-13. All assertions in completed cases passed. L shared timed out, no output and not counted. First streaming attempt failed before writing; nonstreaming rerun reached three cases before timeout. No final PASS line. Isolated 24 contacts have zero source norm (numerical), K=0 by graph, so global ground zero under this completion; restricted active-component binding not spatial confinement. Manager's claimed four-case result not independently fully reproduced. No full exact geometry rebuild beyond prior source-prefix/chart construction, no interval certification, no external CI. Next repair: interval bound actual Schur inputs using exact radicals and exp enclosures; robust numerical gap identifies available error budget; split L shared into standalone case; derive spatial coupling to isolated sectors from actual charged action rather than delete them. Hidden-selector coherent inverse filter remains engineered off-shell input, not autonomous state preparation. No physical gate closed, no RH work.
+
+Reproduce: save the certificate.py section below as certificate.py. Run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py ROOT, ROOT original checkout or extracted final_selection/charged_native. Python NumPy SciPy NetworkX SymPy. results.txt section is actual partial stdout.
+===== certificate.py =====
+import sys,pathlib,hashlib,math
+from collections import Counter
+from fractions import Fraction
+import numpy as np, networkx as nx
+from scipy.linalg import eigh
+from scipy.sparse.linalg import eigsh,LinearOperator
+ar=pathlib.Path(sys.argv[1])/'research_archive'
+p101=ar/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py';p124=ar/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py';p125=ar/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+for p in (p101,p124,p125):print(p.name,hashlib.sha256(p.read_bytes()).hexdigest())
+s=p101.read_text();old={};exec(s.split('# Exact enumeration:')[0],old);exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old);exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+ch={};exec(p124.read_text().split('W=words@xyz')[0],ch)
+s=p125.read_text();d=dict(old=old,charge=ch,math=math,np=np,sp=old['sp'],lcm=math.lcm,Counter=Counter,Fraction=Fraction);exec(s[s.index('V=old["v"]'):s.index('# Q124 U96 links')],d)
+mask=np.array(d['masks']);a=np.array(ch['Wcoef'],float);a=(a[:,:,0]+float(ch['phi'])*a[:,:,1])[mask];a/=np.linalg.norm(a,axis=1)[:,None]
+u=np.array([[1+z,x+1j*y] if z>=0 else [x-1j*y,1-z] for x,y,z in a]);u/=np.linalg.norm(u,axis=1)[:,None]
+H0=np.zeros((444,444),complex);H1=H0.copy();G=nx.Graph();G.add_nodes_from(range(444))
+for (i,j),(aa,bb) in d['jfield'].items():
+ J=float(aa)+np.sqrt(5)*float(bb)
+ if abs(J)<1e-12:continue
+ z=np.vdot(u[i],u[j]);z/=abs(z);H0[i,j]=1j*J;H1[i,j]=1j*J*z;H0[j,i]=H0[i,j].conjugate();H1[j,i]=H1[i,j].conjugate();G.add_edge(i,j)
+cs=sorted([sorted(c) for c in nx.connected_components(G)],key=lambda c:(-len(c),c[0]));assert list(map(len,cs[:2]))==[210,210];print('components',Counter(map(len,cs)))
+f=(np.array(ch['words'])[mask]@np.array(old['Pl'],float)@np.array(old['C'],float).T)**2
+hs=[]
+for name in ['P3','P5']:
+ P=np.array(old[name],float);pe,pu=eigh(P);h=f@pu[:,pe>.5];assert h.shape==(444,4);assert np.max(abs(h@h.T-f@P@f.T))<1e-10;hs.append(h)
+print('isolated source squared',np.unique(np.round(sum(np.sum(h*h,axis=1) for h in hs)[[c[0] for c in cs if len(c)==1]],12)))
+c=cs[0];n=len(c);hs=[h[c] for h in hs];w=np.repeat(np.sqrt([18.,16.]),4);h=np.hstack(hs);aa=1/4-1/(2*w*w);V=(h*h)@aa
+D=(h[None,:,:]-h[:,None,:])/np.sqrt(2*w**3);S=np.exp(-np.sum(D**2,axis=2)/2);B=np.zeros((9,9,n,n));B[0,0]=S
+for i in range(8):
+ B[i+1,0]=D[:,:,i]*S;B[0,i+1]=-D[:,:,i]*S
+ for j in range(8):B[i+1,j+1]=((i==j)-D[:,:,i]*D[:,:,j])*S
+print('joint overlap range',S.min(),S.max())
+from scipy.linalg import cholesky,solve_triangular
+def mat(K):return (B*K[None,None,:,:]).transpose(0,2,1,3).reshape(9*n,-1)
+for label,H in [('R',H0),('L',H1)]:
+ H=H[np.ix_(c,c)];e,u=eigh(H);K=(u*abs(e))@u.conj().T;assert np.linalg.norm(K@K-H@H)<1e-7
+ J=mat(K);R=mat(K@K)-J@J;R=(R+R.conj().T)/2;A=J+np.diag(np.tile(V,9)+np.repeat(np.r_[0,w],n));U=eigh(A,eigvals_only=True,subset_by_index=[0,0])[0];d0=2*min(w)+min(V);assert U<d0
+ L=eigh(A-R/(d0-U),eigvals_only=True,subset_by_index=[0,0])[0];t=L-.001;C=A-t*np.eye(9*n)-R/(d0-t);C=(C+C.conj().T)/2
+ chol=cholesky(C,lower=True);inv=solve_triangular(chol,np.eye(9*n),lower=True);res=np.linalg.norm(C-chol@chol.conj().T,'fro');gap=1/np.linalg.norm(inv,'fro')**2-res
+ assert gap>0
+ print(label,'single L U t chol_gap residual',L,U,t,gap,res,flush=True)
+ blocks=K[None,None,:,:]*B;freq=np.r_[0,w]
+ for typ,coef in [('separate',-1/(w*w)),('shared',2*aa)]:
+  vp=V[:,None]+V[None,:]+(h*coef)@h.T
+  def av(x):
+   X=x.reshape(n,n);return (blocks[0,0]@X+X@blocks[0,0]+vp*X).ravel()
+  op=LinearOperator((n*n,n*n),matvec=av,dtype=np.complex128);_,v=eigsh(op,k=1,which='SA',tol=1e-7,v0=np.exp(1j*np.arange(n*n)*np.sqrt(2)),ncv=20);x=np.zeros((9,n,n),complex);x[0]=v[:,0].reshape(n,n)
+  def act(X):
+   Y=(vp[None,:,:]+freq[:,None,None])*X
+   for i in range(9):
+    for j in range(9):Y[i]+=blocks[i,j]@X[j]+X[j]@blocks[j,i]
+   return Y
+  rng=np.random.default_rng(941);p=rng.normal(size=x.shape)+1j*rng.normal(size=x.shape);q=rng.normal(size=x.shape)+1j*rng.normal(size=x.shape);p/=np.linalg.norm(p);q/=np.linalg.norm(q);err=abs(np.vdot(p,act(q))-np.vdot(act(p),q));assert err<1e-12
+  Q=[];Y=[];v=x/np.linalg.norm(x)
+  for k in range(7):
+   Q.append(v);y=act(v);Y.append(y);v=y.copy()
+   for _ in range(2):
+    for q in Q:v-=np.vdot(q,v)*q
+   norm=np.linalg.norm(v)
+   if norm<1e-12:break
+   v/=norm
+  M=np.array([[np.vdot(q,y) for y in Y] for q in Q]);assert np.linalg.norm(M-M.conj().T)<1e-10
+  ev,z=eigh(M);v=sum(z[i,0]*q for i,q in enumerate(Q));v/=np.linalg.norm(v);E=np.vdot(v,act(v)).real;assert abs(E-ev[0])<1e-10;assert 2*t-E>0
+  print(label,typ,'pair upper',E,'binding margin with reserve',2*t-E,'Hermiticity',err,flush=True)
+print('PASS joint conditional bounds; no target input')
+===== results.txt =====
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+components Counter({1: 24, 210: 2})
+isolated source squared [0.]
+joint overlap range 0.8851185742667684 1.0
+R single L U t chol_gap residual 2.0236503489466697 2.0312910773356796 2.02265034894667 0.0004720035301256371 1.0516691732972226e-13
+R separate pair upper 3.984181680197025 binding margin with reserve 0.06111901769631478 Hermiticity 4.717044560818647e-16
+R shared pair upper 1.76950131875308 binding margin with reserve 2.2757993791402598 Hermiticity 9.024068370657403e-16
+L single L U t chol_gap residual 2.1116411509552426 2.125875859909651 2.1106411509552427 0.00033366297374311926 1.1650674823257046e-13
+L separate pair upper 4.0941355196242455 binding margin with reserve 0.12714678228624 Hermiticity 3.480531475248531e-16
