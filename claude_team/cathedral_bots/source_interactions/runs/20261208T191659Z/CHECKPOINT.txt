@@ -1,0 +1,133 @@
+===== REPORT.md =====
+# Neutral source-mediated pair binding: static and quantum mediator bounds
+Run 20261208T191659Z. Conditional mechanism for manager reproduction, not a gate closure. No RH work. 
+Provenance: AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE aff4ebd7e15b06b58411317ba87c669c79afe101. Read all seven Dec8 package report openings, original Q101/Q124/Q125 prefixes from native charge archive (SHA256 below), OCT28 action Git blob 05b1a061552207185794f1603b7dab247694d765. Previous source run 174603Z d5fb30a4a59518daabd6b180929aea05127add92: primitive coherent instrument, no screening. Private search recovered sibling energy exchange and compact connected response reports; direct sibling report paths returned 404, historical retrieval incomplete. No Delta, fitted parameters, targets, measured inputs or divisors. 
+Original OCT28 P3 cost: |h|²/4 + 18|y|²/2 - y·h, with H64 P3 isometry. Use Q101 source h_x=P3(C Pl s_x)^2. New hypothesis: opposite equal charges couple through this same neutral oscillator; choose K=|Hch| from native squared chiral spectrum as dimensionless positive-frequency kinetic, with relative unit scale unselected. No assertion this is full native physical dynamics. Preserve separate populations, no arbitrary mode deletion, no 4D Gauss identification. Two possible completions of bare quartic must be tested: separate bare costs give single V=2|h|²/9 and pair V=2(|h_x|²+|h_y|²)/9-h_x·h_y/18; shared bare cost gives V=2|h_x+h_y|²/9, cross +4h_x·h_y/9. Both positive (separate V>=7/36 times norm sum). Source densities assumed to add; no coefficient selected from outcome. 24 isolated contact states have zero source numerically, so no global gap. 
+On one native 210-state active component compute pair K_d X+X K_d+c dot(h_x,h_y) X, K_d=K+diag(V_single), second line conjugated. Two-dimensional Ritz upper bound from product ground and normalized residual direction, then matrix-free eigensolve. Both cross signs lower pair energy below independent threshold through opposite source alignment. Shared quartic gives stronger anticorrelation. This is contact-sector binding, not physical spatial mass. Internal direction-difference squared remains near 2, no physical screening established. Ground degeneracy means observables depend on chosen vector. Only one active component tested, both chiralities, numerical estimates not interval-certified.
+Second constructive route retains four canonical oscillator coordinates at omega=sqrt(18), subtracts vacuum zero point. Completing square fiberwise gives exact operator H_full>=H_static tensor I. Variational subspace of shifted oscillator ground states yields upper bound replacing K by K elementwise overlap S=exp(-|h_x-h_z|²/(4 omega³)); shifting one source of a pair gives identical overlap regardless of other source. Thus exact binding bounds 2L_single-U_pair <= 2E_single-E_pair <= 2U_single-L_pair, evaluated numerically. All intervals straddle zero; no dynamical binding established. Minimum overlap .8857822779852528. No alpha derived.
+Next repair: retain all four one-quantum oscillator excitations per contact pair with exact displacement matrix elements d=(h_x-h_z)/sqrt(2 omega³), <0|D(d)|0>=exp(-d²/2), <1_i|D(d)|0>=d_i exp(-d²/2), <0|D(d)|1_i>=-d_i exp(-d²/2), <1_i|D(d)|1_j>=(delta_ij-d_i d_j)exp(-d²/2). Derive Schur lower bound on complement; do not tune. Need microscopic charge-density and quartic sharing derivation, propagation and physical conserved current. Manager independently reproduce before promotion; no CI. Private checkpoint saved. Initial streaming tool call failed before code was written; actual nonstreaming runs completed.
+Reproduction: extract files below by splitting on lines ===== NAME =====. Keep native.py, pair.py, polaron.py together. Run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u pair.py ROOT and same for polaron.py. ROOT checkout of newtons-cathedral or final_selection/charged_native from native charge archive. Python NumPy SciPy SymPy NetworkX. Exact captured result lines included.
+===== native.py =====
+import sys,pathlib,numpy as np,networkx as nx,hashlib,math
+from collections import Counter
+from math import lcm
+from fractions import Fraction
+from scipy.linalg import eigh
+root=pathlib.Path(sys.argv[1]).resolve(); archive=root/'research_archive'
+p=archive/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+p101=archive/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py'
+p124=archive/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py'
+for src in [p,p101,p124]:print(src.name,hashlib.sha256(src.read_bytes()).hexdigest())
+s=p101.read_text();old={};exec(s.split('# Exact enumeration:')[0],old)
+exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old)
+exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+charge={};exec(p124.read_text().split('W=words@xyz')[0],charge)
+raw=p.read_text();d={'old':old,'charge':charge,'math':math,'np':np,'sp':old['sp'],'lcm':lcm,'Counter':Counter,'Fraction':Fraction};exec(raw[raw.index('V=old["v"]'):raw.index('# Q124 U96 links')],d)
+n=len(d['masks']);assert n==444
+masks=np.array(d['masks']); assert len(d['links'])==1032
+axis=np.asarray(charge['Wcoef'],float);axis=axis[:,:,0]+float(charge['phi'])*axis[:,:,1];axis=axis[masks];axis/=np.linalg.norm(axis,axis=1)[:,None]
+sigma=np.asarray([[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]);S=np.einsum('xi,ijk->xjk',axis,sigma);u=np.linalg.eigh(S)[1][:,:,1]
+idx=np.array([(i,j) for i,j,b in d['links']]);i,j=idx.T
+J=np.array([float(a)+math.sqrt(5)*float(b) for a,b in d['jfield'].values()]);assert list(d['jfield'])==list(map(tuple,idx))
+U=np.einsum('ij,ij->i',u[i].conj(),u[j])*np.sqrt(2/(1+np.einsum('ij,ij->i',axis[i],axis[j])))
+assert np.max(abs(abs(U)-1))<1e-12
+Hs=[]
+for z in [np.ones(len(i)),U]:
+ H=np.zeros((n,n),complex);H[i,j]=1j*J*z;H[j,i]=H[i,j].conj();Hs.append(H)
+G0=nx.Graph();G0.add_nodes_from(range(n));G0.add_edges_from((int(x),int(y)) for x,y,w in zip(i,j,J) if abs(w)>1e-12)
+components=list(map(lambda c:np.array(sorted(c)),nx.connected_components(G0)))
+fa=np.array(d['fa'],float);fb=np.array(d['fb'],float)
+f=(fa+np.sqrt(5)*fb)/d['D']**2
+h3=f@np.array(old['P3'],float);h5=f@np.array(old['P5'],float)
+assert np.linalg.norm(f-(np.array(charge['words'])[masks]@np.array(old['Pl'],float)@np.array(old['C'],float).T)**2)<1e-10
+print('components',Counter(map(len,components)), 'nullities',[sum(abs(eigh(H,eigvals_only=True))<1e-8) for H in Hs]);print('source squared norms P3 P5',np.unique(np.round(np.sum(h3*h3,axis=1),10),return_counts=True),np.unique(np.round(np.sum(h5*h5,axis=1),10),return_counts=True))
+===== pair.py =====
+"""Conditional neutral pair mediated by the original OCT28 P3 static kernel."""
+from native import *
+from scipy.sparse.linalg import eigsh,LinearOperator
+from scipy.linalg import eigh
+import json
+active=[c for c in components if len(c)>1];isolated=np.array([c[0] for c in components if len(c)==1]);assert len(active)==2
+print('isolated P3/P5 norm max',np.max(np.linalg.norm(h3[isolated],axis=1)),np.max(np.linalg.norm(h5[isolated],axis=1)),flush=True)
+assert np.max(np.linalg.norm(h3[isolated],axis=1))<1e-10
+results=[]
+for label,H in zip(('R','L'),Hs):
+ c=active[0];X=H[np.ix_(c,c)];ev,u=eigh(X);K=(u*abs(ev))@u.conj().T
+ assert np.linalg.norm(K@K-X@X)<1e-8
+ K+=np.diag(2/9*np.sum(h3[c]**2,axis=1));e,g=eigh(K);ref=2*e[0];n1=len(c);ground=np.outer(g[:,0],g[:,0].conj());print('one-body',label,e[:5],flush=True)
+ dot=h3[c]@h3[c].T;d2=np.sum((axis[c,None,:]-axis[None,c,:])**2,axis=2)
+ def obs(z):
+  p=abs(z.reshape(n1,n1))**2;return [float(np.sum(p*dot)),float(np.sum(p*d2)),float(np.trace(p))]
+ for typ,coef in [('additive',-1/18),('shared',4/9)]:
+  v=coef*dot
+  def act(x):
+   z=x.reshape(n1,n1);return (K@z+z@K+v*z).ravel()
+  op=LinearOperator((n1*n1,n1*n1),matvec=act,dtype=np.complex128)
+  z0=ground.ravel()+0.01*np.exp(1j*np.arange(n1*n1)*np.sqrt(2));z0/=np.linalg.norm(z0)
+  gg=ground.ravel();w=act(gg);aa=np.vdot(gg,w).real;ww=w-aa*gg;nn=np.linalg.norm(ww)
+  if nn>1e-12:
+   t=ww/nn;bb=np.vdot(t,act(t)).real;ritz=np.linalg.eigvalsh([[aa,nn],[nn,bb]])[0]
+  else:ritz=aa
+  print('Ritz',label,typ,'trial',aa,'variance',nn**2,'upper',ritz,'threshold',ref,flush=True)
+  ev,vec=eigsh(op,k=1,which='SA',tol=1e-7,maxiter=700,v0=z0,ncv=20);z=vec[:,0]
+  residual=np.linalg.norm(act(z)-ev[0]*z);assert residual<1e-5 and ev[0]<=ritz+1e-7 and ev[0]>=ref+v.min()-1e-8
+  info=dict(chirality=label,model=typ,independent=float(ref),energy=float(ev[0]),binding=float(ref-ev[0]),residual=float(residual),ritz=float(ritz),free_observables=obs(ground),pair_observables=obs(z))
+  results.append(info);print('RESULT',json.dumps(info),flush=True)
+  pathlib.Path(__file__).with_name('pair_results.json').write_text(json.dumps(results,indent=2))
+print('Completed conditional pair model checks',flush=True)
+===== polaron.py =====
+"""Quantize OCT28 P3 neutral mediator; rigorous static and coherent-state bounds in declared contact model."""
+from native import *
+from scipy.sparse.linalg import eigsh,LinearOperator
+from scipy.linalg import eigh
+import json
+c=next(c for c in components if len(c)==210);g3=h3[c];norm2=np.sum(g3**2,axis=1);dot=g3@g3.T;omega=np.sqrt(18.)
+D2=np.maximum(0,norm2[:,None]+norm2[None,:]-2*dot);overlap=np.exp(-D2/(4*omega**3));assert np.max(abs(overlap.diagonal()-1))<1e-14
+print('coherent overlap all active pairs min max',overlap.min(),overlap.max(),'omega',omega)
+for label,H in zip(('R','L'),Hs):
+ ev,u=eigh(H[np.ix_(c,c)]);K=(u*abs(ev))@u.conj().T
+ L=K+np.diag(2/9*norm2);U=K*overlap+np.diag(2/9*norm2)
+ a=eigh(L,eigvals_only=True)[0];b=eigh(U,eigvals_only=True)[0];assert a<=b+1e-10
+ print('single interval',label,a,b,'width',b-a,flush=True)
+ for typ,coef in [('additive',-1/18),('shared',4/9)]:
+  def solve(k):
+   def act(x):
+    z=x.reshape(len(c),len(c));return (k@z+z@k+coef*dot*z).ravel()
+   op=LinearOperator((len(c)**2,len(c)**2),matvec=act,dtype=np.complex128)
+   z0=np.exp(1j*np.arange(len(c)**2)*np.sqrt(2));e,v=eigsh(op,k=1,which='SA',tol=1e-8,maxiter=1000,v0=z0,ncv=25);res=np.linalg.norm(act(v[:,0])-e[0]*v[:,0]);assert res<1e-5
+   return float(e[0]),float(res)
+  low,rl=solve(L);up,ru=solve(U);assert low<=up+1e-8
+  print('pair interval',label,typ,low,up,'binding interval',2*a-up,2*b-low,'residuals',rl,ru,flush=True)
+print('Completed dynamic mediator variational tests',flush=True)
+===== pair.log =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+isolated P3/P5 norm max 1.50102675128505e-16 3.909698567669403e-16
+one-body R [0.35951844 0.35951844 0.35951844 0.35951844 0.35951844]
+Ritz R additive trial 0.7190368839112316 variance 0.0026213004867509603 upper 0.7187893447991169 threshold 0.7190368839112156
+RESULT {"chirality": "R", "model": "additive", "independent": 0.7190368839112156, "energy": 0.718597330051344, "binding": 0.0004395538598715998, "residual": 4.466747966894082e-08, "ritz": 0.7187893447991169, "free_observables": [5.930924696674574e-18, 1.999999999999997, 0.04315840476208657], "pair_observables": [0.01582514090050479, 1.9999449144609618, 0.10138236918579578]}
+Ritz R shared trial 0.7190368839112317 variance 0.16776323115206138 upper 0.7032176428268048 threshold 0.7190368839112156
+RESULT {"chirality": "R", "model": "shared", "independent": 0.7190368839112156, "energy": 0.6905525384651553, "binding": 0.028484345446060266, "residual": 1.2876238195435932e-08, "ritz": 0.7032176428268048, "free_observables": [5.930924696674574e-18, 1.999999999999997, 0.04315840476208657], "pair_observables": [-0.13229563985252119, 2.0026377807405344, 0.08396568872094418]}
+one-body L [0.76537052 0.76537052 0.76537052 0.76537052 0.76537052]
+Ritz L additive trial 1.528174868997715 variance 0.007048297811387931 upper 1.52758701961766 threshold 1.5307410360412643
+RESULT {"chirality": "L", "model": "additive", "independent": 1.5307410360412643, "energy": 1.510058986418926, "binding": 0.020682049622338328, "residual": 9.554281176652727e-08, "ritz": 1.52758701961766, "free_observables": [0.046191006784734395, 1.9959875612495872, 0.01751237541252573], "pair_observables": [0.39199039250689016, 1.9701939316808885, 0.07276077844181016]}
+Ritz L shared trial 1.5512703723900823 variance 0.4510910599288243 upper 1.5139023717873483 threshold 1.5307410360412643
+RESULT {"chirality": "L", "model": "shared", "independent": 1.5307410360412643, "energy": 1.3229949664287781, "binding": 0.2077460696124862, "residual": 7.786437706453177e-08, "ritz": 1.5139023717873483, "free_observables": [0.046191006784734395, 1.9959875612495872, 0.01751237541252573], "pair_observables": [-0.853609995212544, 2.095535281027068, 0.008032633353813812]}
+Completed conditional pair model checks
+===== polaron.log =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+coherent overlap all active pairs min max 0.8857822779852528 1.0 omega 4.242640687119285
+single interval R 0.3595184419556014 0.41469475843038184 width 0.05517631647478044
+pair interval R additive 0.7185973300508972 0.8290636137789922 binding interval -0.11002672986778939 0.11079218680986647 residuals 8.13345297351185e-10 5.326367973700497e-09
+pair interval R shared 0.6905525384651592 0.801954714092298 binding interval -0.08291783018109522 0.1388369783956045 residuals 4.673219918944545e-10 6.65863482471157e-09
+single interval L 0.7653705180206449 0.8793050959764991 width 0.11393457795585415
+pair interval L additive 1.5100589864189295 1.7372408847357206 binding interval -0.20649984869443072 0.24855120553406862 residuals 4.466103483377363e-09 5.075580493968098e-09
+pair interval L shared 1.3229949664287788 1.5572379026699332 binding interval -0.026496866628643367 0.4356152255242194 residuals 3.809548985409705e-09 2.7880394643407104e-09
+Completed dynamic mediator variational tests
