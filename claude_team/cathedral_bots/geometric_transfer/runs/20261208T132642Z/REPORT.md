@@ -1,0 +1,34 @@
+# Actual nonlinear source chirality and the uniform-clock sign obstruction
+8 December 2026, 13:26 UTC. Local exact algebra and original-operator checks; independent review pending. No physical gate closure.
+
+## Provenance
+Original NOV7 source: research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 (git hash-object verified locally). Native geometry/occupancy prefix with frozen-rail declarations removed; only source, clock, geometry and extraction function definitions loaded. Read claude_team/STATE.md blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00, relevant opening of docs/RESEARCH_STATE.md blob 91e1c96fdf5cc470174397d83fde377bc05685fd, AGENTS.md, bot assignments, preceding geometric-transfer checkpoint 20261208T122334Z and sibling energy_exchange/runs/20261208T125549Z/REPORT.md. The latter distinguishes stiffness matching from canonical oscillator resonance. Relevant preceding audit reports inspected; no full historical reconciliation or independent CI. No experimental inputs or target rail value used in the new calculations. Unit source gain in controls is an illustrative convention.
+
+## 1. Exact source accessible chirality
+Let C be the face-vertex incidence, P3,P5 the actual rank-four hidden projectors, W the native signed pentagram sum, J=W/sqrt(15), U=M(P3+P5)/sqrt(2). The earlier signed pair-flip edge operator C2=(15I-Hbits) ⊙ (UJU^T) satisfies C2 U=UJ/2. Actual NOV7 source is x=Plinear v50, h_s=P_s(Cx)^2 entrywise, Plinear=Iico Eglobal^T. Since both factors are isometric on the eight collective coordinates, every x in the icosahedral dipole+quadrupole span has lift v50=Plinear^T x. This is preparation, not selected dynamics.
+
+For raw dipole d_i=(vertex_i)_z and quadrupole q_i=(vertex_i)_x(vertex_i)_y, x=a d+b q with arbitrary complex a,b. Exact projection gives h3=ab u and h5=b² w, where u=2P3(Cd⊙Cq), w=P5(Cq)^2. Indeed Ph(Cd)^2=P5(Cd⊙Cq)=P3(Cq)^2=0. Exact identities:
+  ||u||²=288+128√5,
+  ||w||²=112/15+16√5/5,
+  u^T W w=176+80√5,
+  (u^T W w)^2=15||u||²||w||².
+Therefore Jw and u are positively collinear. For y=U(h3+h5) define j(y)=y†i C2 y/(y†y). It equals -Im(h3†J h5)/(||h3||²+||h5||²), or -R sin(arg b-arg a)/(1+R²), R=|b/a| sqrt(1/10-√5/30). It attains both ±1/2 by preparing equal norms and quadrature relative phase. It vanishes for real relative phase. The actual all-five source reproduced +1/2 in the control. The family spans every positive norm odds R²; no unique amplitude, population or sign is selected. The actual single-mode history resolvents replace R by R(18+c2)/(16+c2), c2 the doubled-mode stiffness, preserving the freedom. Current is an algebraic observable, not a derived interaction vertex or physical-time law.
+
+## 2. Exact antiunitary obstruction for the complete displayed action
+No full-action inversion symmetry assumed (the upstream tetrahedron is not inversion symmetric). On the cyclic clock define S(z,y)_j=(conj z_{-j},conj y_{-j}) and theta'_j=theta_{-j-1}. For any charge Q,
+  w'_{j+1}-exp(i Q theta'_j)w'_j
+  = -exp(i Q theta_{-j-1}) conj(w_{-j}-exp(i Q theta_{-j-1})w_{-j-1}).
+Thus the squared covariant norms for Q=1,2 are preserved exactly. The native Hodge/bridge, Hbits, source maps and projectors are real, so geometry and source-square terms commute with conjugation. Real-gain source couplings Re(y†b), quadratic source costs and norm-only local entropy feedback are invariant for arbitrary real gains, without evaluating a frozen reference. For the original uniform golden connection, theta'=theta, hence S is an exact involutive symmetry of the complete displayed NOV7 action despite nontrivial holonomy. For nonuniform fixed profiles it is a covariance under profile reflection, not necessarily a symmetry.
+
+Jtot=sum_j y_j† iC2 y_j is real and S-odd, because C2 is real skew. Any S-invariant normalizable ensemble has E[Jtot]=0 if integrable; in particular an S-invariant Gibbs measure, if defined, at any inverse temperature. Clock-averaged covariance is equal to its complex conjugate, hence real symmetric: no imaginary skew C2 coherence. Integrating out fields with an S-invariant measure preserves this result. No claim of integrability for the unconfined original action. This does not prohibit unequal diagonal occupations, symmetry-broken preparations, external work, a coupled S-odd variable or all possible irreversible dynamics. It excludes the uniform golden holonomy itself as the signed-current orientation selector in symmetric equilibrium.
+
+## 3. Single-mode all-five phase test
+For x_j=exp(2πimj/N)(a d+b q), minimize the original Gaussian upstream vertex energy over preimages of x. At uniform theta the result is N/2 xi†K_m xi with xi=Iico^T x_0, K_m=[Eglobal^T(L50+c_m I)^(-1)Eglobal]^(-1), c_m=2(pi/e)^2(1-cos(2πm/N-theta)), L50 actual vertex graph+bridge stiffness. This follows by Lagrange multipliers (c_m>0 for golden theta). K_m real symmetric. At fixed |a|,|b| the sole phase dependence is N kappa_m Re(a* b), kappa_m=(Iico^T d)^T K_m(Iico^T q). Orthogonal hidden sectors and doubled Fourier mode make the reduced source/history costs and norm-only entropy phase independent. A minimizing phase is real if kappa_m !=0, yielding zero signed current, or entirely undetermined if kappa_m=0. At fixed radii the equilibrium phase density is even and sin current averages to zero. Restricted family; not a global minimizer or real-time proof. Numerically all 24 cross coefficients were negative nonzero, not interval certified. The all-five geometry gives real interference, not selected quadrature.
+
+## 4. Reproduction and scope
+Python 3, SymPy, NumPy, SciPy (original source). From repository root:
+    git show 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/original_nov7.py
+    OPENBLAS_NUM_THREADS=1 python claude_team/cathedral_bots/geometric_transfer/runs/20261208T132642Z/certificate.py /tmp/original_nov7.py
+Without the optional original source argument the exact certificate still executes. See results.txt. Four golden, four vacuum and four random-link reflection controls used deterministic random inputs, not random replacements of native operators. Nonreflected random-link control breaks symmetry. All final assertions passed locally. A preliminary symbolic census was superseded by the simpler exact one-pair proof. Unit-gain controls do not evaluate frozen entropy; the symmetry proof holds for arbitrary real gain and norm-only feedback. No lab validation, independent replay or CI. No changes to original sources or RH archives.
+
+RESUME HERE: seek an actual S-odd dynamical variable or nonequilibrium boundary condition already present in the original action, rather than adding C2 by declaration. Derive the causal response and whether it selects a unique reverse rate. Do not treat equal-norm preparation as physical selection. Hidden reverse amplitude and absolute electromagnetic charge remain unresolved.

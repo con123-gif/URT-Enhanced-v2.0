@@ -1,0 +1,7 @@
+Exact source norms: 128*sqrt(5) + 288 16*sqrt(5)/5 + 112/15 cross W: 176 + 80*sqrt(5) ratio: 1/10 - sqrt(5)/30
+Exact maximal overlap, native history C2 compression and source support PASS
+Original all-five source: normalized signed current at quadrature = 0.5
+24 native Fourier upstream phase cross coefficients: min/max -1.5063155436 -0.870298659689
+12 native action symmetry controls: max absolute term residual 1.70530256582e-13 current-odd residual 5.6898930012e-16
+Nonreflected random-link negative control: max residual 1.76167555837
+ALL ASSERTIONS PASSED
