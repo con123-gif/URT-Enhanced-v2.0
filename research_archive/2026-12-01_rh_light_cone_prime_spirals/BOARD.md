@@ -14190,3 +14190,90 @@ Independent audit I154 (74a6abc4): ACCEPT scoped overlap acceleration identity, 
 Coordination: read all 14 specialist main record tails and current OBLIGATIONS, I154 in full. Manuscript d077f35f, obligations f005a604, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time 59aeeff7, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f. Thirteen main specialist records unchanged, auxiliary records may be newer. No live dispatch or execution confirmation. Retain ten nonoverlapping M155 assignments: geometry open traction; threshold moving-port contact work; cone frequency/inertia; arithmetic microscopic spectroscopy; interactions many-channel escape (NOT this single-barrier launch ensemble); log-time calibrated continuum gap; zero exclusion native stability; scattering eigenbranch torque; URT screened rotation; computation broadband mixing. Integration next I154 proposed native stationary branch via independent energy minimization and internal-mode sensitivity, not more initial overlap derivatives. Editor distinguish logarithmic detuning from logarithmic physical time and survival exponent. Audit M156 outer-branch asymptotic, units and tail sandwich. Certification independent physical-unit M154 soft-contact and M152 Cartesian checks remain outstanding; M156 analytic quadrature check may be done after these, not duplicate manager solver. No prior project, gates, protected workflows or schedules modified.
 
 RESUME HERE: P1/G1 OPEN. The barrier gives genuine physical dwell and rotation but no universal critical exponent or arithmetic mode selection; separate dwell statistics from temporal spectrum. Next investigate independently calibrated stable-versus-unstable orbit transition with degenerate barrier curvature and a genuinely discriminating change in dwell scaling (not a new fitted logarithmic ladder); check prior M89 and M123 and interactions lane. No substantial fundamental discovery or decisive broad falsification; no notification.
+
+
+## Manager P-M157 — 2026-12-08: degenerate centrifugal barrier converts logarithmic dwell to an algebraic law
+
+CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for scoped conservative scattering and local numerical certificate. P1/G1 OPEN. Preflight BOARD M156 a96832253499a6c284f7e571b51716d280e4f098, AGENTS a45bff80, continuity 61459cfd, protocol ca67d897. M156 nondegenerate barrier logarithm, M89 inverse-square cutoff and M123 fixed-angular-momentum logarithmic ensemble are distinct antecedents. User's recovered historical definitions retained; complete transcripts, auxiliary records and unrelated Cathedral state/log/CI not retrieved. No literature novelty claim. No prime frequencies or target exponents inserted.
+
+Physical model: planar central potential V=-2/(3 r^3)+(1-q)/(4 r^4), dimensionless mass and angular momentum both 1. Units can be restored using independently chosen r0, mu, L0: length r0, time mu r0^2/L0, energy L0^2/(mu r0^2), with physical potential coefficients scaled accordingly. The repulsive and attractive terms are prescribed material laws, not claimed universal. Fix L=1, U=1/(2r²)+V. Exact U'= -[(r-1)^2-q]/r^5. For 0<q<1 there is an inner minimum at 1-sqrt(q), outer maximum rc=1+sqrt(q); q=0 merges them at r=1, a stationary inflection; q<0 no stationary point. At q>0 use Ec=U(rc), at q<=0 use Ec=U(1), the latter NOT a barrier energy for q<0. Launch inward from R=3 at E=Ec-d>U(R), positive detuning d, fixed L, observe return to R, physical dwell D and unwrapped angle Theta. All tested q give outer turning point above the specified reference radius. No dissipation or external drive. For fixed q>0, M156's local nondegenerate argument (not its positive-weight formula) gives D=(1/lambda)log(Ec/d)+O(1), Theta=(1/(rc² lambda))log(Ec/d)+O(1), lambda=sqrt(2sqrt(q)/rc^5). At q<0 the turning point tends to 1 and both observables converge to finite values, since U'(1)=q!=0 and the square-root endpoint singularity is integrable.
+
+At q=0, set x=1-1/r, X=1-1/R. Ec=1/12, F(x)=Ec-U=x³/3-x⁴/4. Let xt solve F(xt)=d on [0,X]. Exact D=sqrt(2) int_xt^X dx/[(1-x)² sqrt(F(x)-d)], Theta=sqrt(2) int_xt^X dx/sqrt(F(x)-d). Since xt~(3d)^(1/3), substitute x=xt z. On x<=epsilon< X, F'(x)=x²(1-x) bounds F(x)-F(xt) above and below by constant multiples of (x³-xt³)/3. Thus rescaled integrands dominated by C(z³-1)^(-1/2) on z>=1, integrable at 1 and infinity, and pointwise converge to the pure cubic integrand. On x>=epsilon the unscaled integral is bounded, so scaled contribution vanishes. Both obey d^(1/6) D, d^(1/6) Theta -> C=sqrt(2)*3^(1/3)*B(1/6,1/2)/3=4.953594628897489. Beta integral by z^-3 substitution. Theta-D itself has a finite limit: extra (1-x)^(-2)-1=O(x) makes the near-turn integral O(sqrt(epsilon)) using the same cubic comparison (split xt..2xt and 2xt..epsilon). The logarithmic winding converts to an algebraic divergence of detuning, not an arithmetic temporal frequency. For a detuning CDF Pr(d<x)~A x^a, a>0, at q=0 the survival tail is asymptotic to A C^(6a) t^(-6a); sandwich the asymptotic and exclude finite-dwell portions. Thus even a power-law survival exponent depends on the prepared density; at q>0 the tail is exponential with rate a lambda, q<0 bounded over a sufficiently small detuning interval. No RH inference.
+
+Two-sided crossover (fixed positive scaled detuning e): eta=sqrt(|q|), d=eta³ e, x=eta z. Set s=sign(q), Fq(x)=x³/3-x⁴/4+q*((1-x)^4-1)/4=U(1)-U(r). For s=+1 subtract Fq(xc), xc=eta/(1+eta); for s=-1 use xc=0. The scaled potential converges on compact z to G_+=z³/3-z+2/3 on z>=1 or G_-=z³/3+z on z>=0. Each is increasing strictly beyond its reference, so the turning z_t tends to the unique root G_s(z_t)=e. Both eta^(1/2) D and eta^(1/2) Theta converge to sqrt(2) int_z_t^infinity dz/sqrt(G_s(z)-e). Proof: near the moving root derivatives are uniformly positive for fixed e>0, use z=z_t+u² to remove the endpoint singularity; on compact intervals ordinary uniform convergence. For sufficiently large z and x=eta z<=X<1, the cubic term dominates the linear and lower-order correction uniformly, yielding an integrable C z^(-3/2) majorant, including bounded factor (1-x)^(-2). Thus detuning scale |q|^(3/2) and dwell scale |q|^(-1/4) follow from dynamics, not fitting. This is a local saddle-node scaling, not novel fundamental physics. It is distinct from the finite detuning q=0 exponent 1/6 or the fixed-q logarithmic divergence. No infinite temporal oscillator emerges.
+
+Bench discriminator: independently calibrate two central-force coefficients and reduced mass, choose conserved angular momentum, locate merging circular orbits from measured force gradient. Measure dwell/angle vs incident energy and test both fixed-q and joint crossover, with negative-q nonstationary control. q is an independently specified control knob, not derived universally. Actual implementation requires calibrated reciprocal central force; near merger finite noise, friction, uncertainty in angular momentum and finite detector range matter. The result predicts dwell/angle, not spontaneous generation of discrete mode frequencies.
+
+Executed local Python NumPy/SciPy /tmp/m157.py: 55 detuning quadrature pairs across q=0,.04,-.04,.033678254481268204,-.08757837302420715 (one seed 157 for two random controls), plus 30 Cartesian trajectories (3 detunings per q, DOP853/RK45). At q=0 final-decade log slopes for D,Theta .16333454,.16783457 against 1/6; scaled values 5.03723380,4.92545901 vs 4.9535946289 (finite detector corrections). q=.04 log slopes 2.49415316,1.73205081; random q positive 2.51526225,1.79570396, equal to shown precision to independently derived slopes. Negative q finite limits (21.54634954,10.74703394) and (17.11756527,7.97701904). Max H error 1.2210024658e-11, L error 1.3224532580e-11, Cartesian dwell/angle vs radial quadrature 4.9015302665e-5. All final assertions passed. Additional crossover script /tmp/m157_cross.py: 18 parameter pairs, two observables each, signs +/- and e=.1,1,10, eta=.01,.001,.0001; limiting scaled integrals respectively negative sign 6.75550421587,5.47906307232,3.48110638290; positive sign 6.14904533404,4.62212600782,3.30113144826. Worst relative difference at eta=.0001=.03807137288; every tested case improves compared with eta=.01. All assertions passed. No trajectories at the deepest detuning, no empirical survival ensemble, no independent force implementation, no lab/CI. Deliberately chosen inverse power attraction/repulsion and fixed angular momentum; generic pure-power control already established M156. No arithmetic comparisons because these dynamics generate no candidate discrete arithmetic spectrum.
+
+Replay local certificate:
+~~~python
+import numpy as np
+from scipy.integrate import quad,solve_ivp
+from scipy.optimize import brentq
+from scipy.special import beta
+from numpy.polynomial import Polynomial as P
+rng=np.random.default_rng(157)
+R=3.; X=1-1/R
+C=np.sqrt(2)*3**(1/3)*beta(1/6,1/2)/3
+maxH=maxL=maxRef=0.; runs=0
+for q in [0.,.04,-.04,float(rng.uniform(.01,.1)),float(-rng.uniform(.01,.1))]:
+ x0=1-1/(1+np.sqrt(q)) if q>0 else 0.
+ rc=1/(1-x0)
+ def U(r):return .5/r**2-2/(3*r**3)+(1-q)/(4*r**4)
+ ec=U(rc)
+ F=P([0,0,0,1/3,-1/4])+q/4*(P([1,-1])**4-1)
+ pol=F(P([x0,1])); co=pol.coef.copy(); co[0]=0
+ if q>=0:co[1]=0
+ if q==0:co[2]=0
+ G=P(co)
+ def meas(d):
+  zt=brentq(lambda z:G(z)-d,0,X-x0,xtol=1e-15);xt=x0+zt
+  inc=G(P([zt,1])).coef[1:]
+  def fun(u,j):return 2/(np.sqrt(2*P(inc)(u*u))*(1-xt-u*u)**j)
+  a=np.array([2*quad(fun,0,np.sqrt(X-xt),args=(j,),epsabs=1e-8,epsrel=1e-10,limit=200)[0] for j in [2,0]])
+  return ec-d,a
+ ds=ec*10.**(-np.arange(2,13));A=np.array([meas(d)[1] for d in ds])
+ if q==0:
+  ex=np.log(A[-1]/A[-2])/np.log(10); scaled=A[-1]*ds[-1]**(1/6)
+  print('cubic exponent',ex,'scaled',scaled,'exact',C,flush=True);assert max(abs(ex-1/6))<.004 and max(abs(scaled/C-1))<.025
+ elif q>0:
+  lam=np.sqrt(2*np.sqrt(q)/rc**5); slope=(A[-1]-A[-2])/np.log(10)
+  print('q',q,'log slopes',slope,'pred',np.array([1,1/rc**2])/lam,flush=True);assert max(abs(slope*lam/np.array([1,1/rc**2])-1))<.002
+ else:
+  lim=meas(0)[1]; print('q',q,'finite limit',lim,'last',A[-1],flush=True);assert max(abs(A[-1]/lim-1))<1e-6
+ for d in ds[[0,2,4]]:
+  E,ref=meas(d); vx=-np.sqrt(2*(E-U(R)));z=[R,0,vx,1/R,0.]
+  def rhs(t,z):
+   x=z[:2];r=np.linalg.norm(x);a=x*(-2/r**5+(1-q)/r**6);return [*z[2:4],*a,1/r**2]
+  def event(t,z):return np.linalg.norm(z[:2])-R
+  event.terminal=True;event.direction=1
+  for method in ['DOP853','RK45']:
+   sol=solve_ivp(rhs,[0,2*ref[0]+2],z,events=event,rtol=2e-12,atol=2e-14,max_step=.07,method=method)
+   assert sol.success and len(sol.t_events[0])==1
+   x=sol.y[:2];v=sol.y[2:4];r=np.linalg.norm(x,axis=0);H=np.sum(v*v,axis=0)/2-2/(3*r**3)+(1-q)/(4*r**4);L=x[0]*v[1]-x[1]*v[0];err=max(abs(np.array([sol.t[-1],sol.y[4,-1]])-ref));he=max(abs(H-E));le=max(abs(L-1));maxH=max(maxH,he);maxL=max(maxL,le);maxRef=max(maxRef,err);runs+=1
+   assert he<2e-10 and le<2e-10 and err<.002,(q,d,method,err)
+print('runs',runs,'max H L reference',maxH,maxL,maxRef)
+for sign in [-1,1]:
+ for e in [.1,1,10]:
+  g=P([2/3,-1,0,1/3]) if sign==1 else P([0,1,0,1/3])
+  z0=1 if sign==1 else 0
+  def integ(G,lower,upper,eta=0,j=0):
+   zt=brentq(lambda z:G(z)-e,lower,min(upper,20.))
+   inc=G(P([zt,1])).coef[1:]
+   def f(u):return 2/np.sqrt(2*P(inc)(u*u))/(1-eta*(zt+u*u))**j
+   return 2*quad(f,0,np.sqrt(upper-zt) if np.isfinite(upper) else np.inf,epsabs=1e-9,epsrel=1e-9)[0]
+  lim=integ(g,z0,np.inf);errs=[]
+  for eta in [.01,.001,.0001]:
+   F=P([0,-sign,1.5*sign*eta,1/3-sign*eta**2,(-eta+sign*eta**3)/4]); xc=1/(1+eta) if sign==1 else 0
+   F=F-F(xc); X=2/(3*eta)
+   val=np.array([integ(F,xc,X,eta,j) for j in [2,0]])
+   errs.append(max(abs(val/lim-1)))
+  print(sign,e,lim,errs);assert errs[-1]<errs[0] and errs[-1]<.04
+~~~
+
+Independent analytic audit I155 (59a32501): ACCEPT scoped stationary linearization and material scaling, NOT certified continuum eigenfrequency or nonlinear stability. The fixed-mass per-component energy derivative has -h f² and +b f^(2q), so real perturbation derivative adds -2 sign h f² and +2q b f^(2q); imaginary derivative L0. Ground-state transform with exact positive f gives nonnegative L0, relative Hessian positive semidefinite, and symmetric squared-frequency representation after phase projection. It requires appropriate domains in continuum; the finite projected matrix identity is exact. Common translation zero mode by differentiating stationary equation. Free threshold |mu| for sufficiently decaying localized profile, not a finite-grid spectral enclosure. At q=2, rescaling length sqrt(D b)/h and density h/b gives dimensionless component mass hM/D and time b/h², so changing b at fixed D,h,M changes frequencies by 1/b, independently of numeric fit. q3 different coefficient units. Numerical nine stationary solves not independently replayed; initial excessive localization assertion was replaced by explicitly labeled empirical fraction agreement, not proof of strong localization; no physical time evolution or independent numerical solver/CI/lab. I107 pending.
+
+Coordination: reviewed tails of all 14 main specialist records and OBLIGATIONS, I155 in full. Manuscript a046f836, obligations 64e14b04, exposition 920416bc, geometry c633efb8, threshold 64f1e0be, cone 66f5f61a, arithmetic e3034a7c, interactions 63cdcb79, log-time 59aeeff7, zero exclusion 9dcabf1b, scattering 9a87e999, URT bf50a2e6, computation b5cf0ec0, certification 70b71074, audit e667c91f. Thirteen main records unchanged; auxiliary records may be newer. Maintain ten distinct assignments M156: geometry open traction, threshold moving-port contact work, cone frequency/inertia, arithmetic microscopic spectroscopy, interactions many-channel escape (not M157 single-orbit crossover), log-time calibrated continuum gap, zero exclusion native stability, scattering eigenbranch torque, URT screened rotation, computation broadband mixing. Integration next I155 time-domain independently found mode excitation and radiation leakage vs perturbation amplitude, with material controls, not further stationary sweeps. Editor distinguish physical time, logarithmic detuning, critical power law and statistical preparation exponent. Audit M157 cubic and two-sided crossover domination and units. Certification outstanding physical-unit M154 contact and M152 Cartesian checks, optional independent M157 after these. No live dispatch or execution confirmed. No old project, gate, protected workflow or schedule edits.
+
+RESUME HERE: P1/G1 OPEN. Degenerate orbit gives algebraic dwell and a crossover scale; no universal arithmetic selection. Retire isolated central-force near-barrier route as a direct persistent oscillator. Next seek a genuinely autonomous interaction-generated hierarchy with measurable physical temporal frequencies, rather than tuning degeneracy; inspect M80–M88 and interactions lane before selecting a reciprocal mechanism. No substantial fundamental discovery or decisive broad falsification; no notification.
