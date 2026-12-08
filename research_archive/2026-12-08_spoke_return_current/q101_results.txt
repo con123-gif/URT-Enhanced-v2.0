@@ -1,0 +1,11 @@
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+C_0(h) = 1 on all twelve labelled spokes
+C_1(h) = 2/3 on all twelve labelled spokes
+C_2(h) = 7/12 - t**2/12 on all twelve labelled spokes
+C_3(h) = t**2/24 + 11/24 on all twelve labelled spokes
+t = tanh(h) is the mean oriented move. 2 C_3 + C_2 = 3/2.
+On all 20 outward oriented faces D = tanh(h)/15.
+12 C_2 + 225 D^2 = 7 and 24 C_3 - 225 D^2 = 11, with no field calibration.
+Fresh independent uniform spoke choices yield adjacent product 1/9 at every h.

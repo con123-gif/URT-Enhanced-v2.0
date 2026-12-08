@@ -5236,3 +5236,19 @@ claim = "native"
 gating = true
 run = "python research_archive/2026-12-08_angular_response_identifiability/nov7_equilibrium_check.py --source research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py"
 timeout = 120
+
+[[check]]
+id = "research.return_current_controls"
+stage = "research"
+claim = "conditional"
+gating = true
+run = "python research_archive/2026-12-08_spoke_return_current/verify.py"
+timeout = 120
+
+[[check]]
+id = "research.q101_spoke_correlations"
+stage = "research"
+claim = "native"
+gating = true
+run = "python research_archive/2026-12-08_spoke_return_current/chiral_spoke_response.py"
+timeout = 240

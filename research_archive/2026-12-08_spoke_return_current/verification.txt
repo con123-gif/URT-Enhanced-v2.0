@@ -1,0 +1,37 @@
+
+angular_static_spatial_signature
+30 centre-fixed ground states, 60 with global reversal
+Every shell edge occurs once as the unique minority-minority edge.
+distance 1: 30 pairs, sign product -1/5
+distance 2: 30 pairs, sign product 1/3
+distance 3: 6 pairs, sign product -1/3
+Each face rotation splits the 12 vertices into four triples.
+No individual ground-state sign pattern is invariant under it.
+
+microscopic_return_current_check
+30 relative ground layouts. The return kernel is (6I-A)^(-1).
+Uncompensated return sign correlation: 115/868
+Restoring current counts: ((-11, 2), (-9, 2), (5, 6), (7, 2))
+Conditional second current moments: (359/7, 423/7)
+incoming sign: dh/du = 115/868, dm/dh = 6944/3105, db/dh = 21248/9315, d2b/dh2 = -184546816/9641025
+grounded current: dh/du = 1, dm/dh = 8/27, db/dh = 80/81, d2b/dh2 = -111712/5103
+stored departure: dh/du = 1, dm/dh = 8/27, db/dh = 80/81, d2b/dh2 = -160/729
+The centre has probability 1/13 since scatterer normalization preserves total centre exit rate 12 and all shell-to-centre rates are 1.
+
+equal_flux_check
+All twelve port fluxes remain uniform. The sign mean remains 1/3
+dh/du = 115/868 and the event pair susceptibility db/dh = 64/81
+
+spoke_clock_observation
+clock     baseline centre | event mean slope | event pair slope | centre slope | conditional pair slope | angular coefficient
+fixed     1/13 8/27 80/81 0 80/81 80/81
+raw       1/13 8/27 80/81 -4/507 8/9 308/351
+angular susceptibility = final coefficient times pi/(13*phi)
+
+exact_return_scatterer
+30 ground layouts; K=(6I-A)^(-1), unique return-only solution.
+Next-exit plus probability at incoming port v: (6-2t^2+4t f_v)/(9-t^2).
+Current extrema: -11 7
+Sharp range for t=tanh(h): Interval(-22 + sqrt(481), 14 - sqrt(193))
+Sharp calibrated h bounds: -0.0683942456208 0.107973659868
+All 12x12 transitions replayed exactly at t=-1/20 and t=1/10 for all layouts.

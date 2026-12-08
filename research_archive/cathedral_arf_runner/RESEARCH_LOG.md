@@ -424,7 +424,7 @@ is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 
 ## Queue
 - [x] [compute] (E) User-directed angular susceptibility on the centred icosahedron. The December 8 angular response entry supplies three calibrated source laws and the finite identification criterion.
-- [ ] [derive] (E) Derive the perturbation of the outgoing sign population from an independently specified physical source, and compute its zero-field derivative before comparison with 8/27. See the December 8 angular response entry.
+- [ ] [derive] (E) Identify the physical angular perturbation independently. The [return-current study](../2026-12-08_spoke_return_current/README.md) derives two distinct calibrated curvatures and tests one static material assignment. Resolve the physical routing rule and clock from measured returns, signs and dwell times.
 - [x] Q164 [derive] (E) audit original hidden transfer T=P3+Δ²P5, B=P3+ΔP5 and rotating A0 for a declared trace-preserving channel — Claude 2026-12-01: OBSTRUCTION + NON-UNIQUENESS (log "the hidden transfer has no thermalising channel").
 - [x] Q165 [derive] (E) push the archived Q124a 444×Q96 heat-bath Kraus map (dt=1/13) through the Q101 face source to the hidden 4_3⊕4_5 carrier; decide non-unitality and whether its stationary state is the Δ² KMS state (fixes t of Q164 D?) — Claude 2026-12-01: OBSTRUCTION + THEOREM (log "the native heat bath gives the hidden sector p5 ≥ 1/4, not the Δ² KMS state").
 - [x] Q166 [derive] (E) hidden second law of the native readout Γ under the Q124a bath (flip-odd invisibility, monotonicity of D(Γπ_n‖Γπ_β), scope of the backflow) — Claude 2026-12-01: THEOREM + OBSTRUCTION (log "the native hidden readout has no second law").
@@ -1252,6 +1252,14 @@ commit as your result.
 - Q159 first inner job failed an absolute floating-point Hermiticity check at NS5 despite rel defect3e−13; corrected relative test Q159b passed and saved full JSON. No physical photon α claimed; proceed Q160 from primitive all-five/H64/24 positive transfer, not historical ARF fitting.
 
 ## Log
+
+### 2026-12-08 18:55 UTC — GPT — Gate E — Return-port current and static spin tests
+
+- User-directed follow-up to the angular source. THEOREM + physical comparison — CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING. The return kernel is K=(6I−A)⁻¹. The unique per-vertex mean-unbiased arrival signal is the grounded current f=(6I−A)s. A specified exponential scatterer using f reproduces the prior angular susceptibility, with calibrated pair curvature −111712/5103. Using the stored sign gives −160/729. Equal-flux reciprocal and variable-clock controls distinguish the assumptions.
+- All 60 static ground states have shell pair means (−1/5,1/3,−1/3) at distances 1,2,3. The reported threefold ordered structure of TAS(100) excludes interpreting its refined ordered spin projections as one such texture. This observation does not address instantaneous scalar spins or the angular response. The native Q101 operator independently predicts 2 C3+C2=3/2 for the time series on a labelled spoke.
+- Evidence in [the derivations and direct checks](../2026-12-08_spoke_return_current/README.md). All certificates ran locally, including original Q101 blob `3e6f695bb0c115e139845d4affeb733eff2cddeb`. Registered checks `research.return_current_controls` and `research.q101_spoke_correlations`.
+- The remaining test is to independently identify a physical intervention and record return ports, outgoing signs and centre dwell times. The two curvature predictions distinguish the stated exponential scattering mechanisms under the same calibration.
+
 
 ### 2026-12-08 18:25 UTC — GPT — Gate E — Angular response of the centred icosahedron
 
