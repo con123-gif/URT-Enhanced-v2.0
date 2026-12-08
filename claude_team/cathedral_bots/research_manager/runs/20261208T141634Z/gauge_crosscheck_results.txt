@@ -1,0 +1,3 @@
+384 independent direct-inverse momenta; transverse diagonal -0.2510941388029533 min gap 0.8255933137797272
+worker analytic error budget evaluated in float: all-mass upper -1446.4242447153792
+PASS; numerical reproduction only, finite box not thermodynamic limit
