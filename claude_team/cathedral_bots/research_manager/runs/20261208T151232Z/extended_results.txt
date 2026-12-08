@@ -1,0 +1,9 @@
+native beams 18 0 1 9 9 dims 5 3 masses 4.243845982730506 1.415117806536006 1.5438302082873858 p 1.520389933771634 mixed Gram 1.1233981159720872 selected polarization squared 0.4526183772696857
+expanded amp 0.2 vertex dims 62 P3max 0.6516562117321085 P5max 3.588900621519788e-06 P5atP3max 9.971499055313453e-07 omitted-branch max energy 4.185164093126575e-05 err [2.40781790e-07 1.13644763e-07 8.06824243e-11]
+expanded amp 0.1 vertex dims 62 P3max 0.6520713579978588 P5max 9.048229616279031e-07 P5atP3max 3.039982360003867e-07 omitted-branch max energy 9.271127058137757e-06 err [4.77163940e-07 2.25050760e-07 1.60972558e-10]
+ALL EXPANDED ASSERTIONS PASSED
+native beams 18 0 1 9 9 dims 5 3 masses 4.243845982730506 1.415117806536006 1.5438302082873858 p 1.520389933771634 mixed Gram 1.1233981159720872 selected polarization squared 0.4526183772696857
+detuning sector pm 0 0 closest pair (0, 1) 8.881784197001252e-16 near zero pairs [[0, 1], [1, 0]] difference minimum 2.9572473374717325
+detuning sector pm 0 2 closest pair (0, 5) -0.025765647623966714 near zero pairs [] difference minimum 3.9341839520147723
+detuning sector pm 1 0 closest pair (0, 0) 0.15282510637726254 near zero pairs [] difference minimum 2.714679741099498
+detuning sector pm 1 2 closest pair (2, 2) 4.875409116422702e-07 near zero pairs [] difference minimum 3.7389929545426175
