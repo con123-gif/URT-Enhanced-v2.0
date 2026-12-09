@@ -1,0 +1,256 @@
+===== BEGIN FILE REPORT.md =====
+# Independent audit: density response of the native dark quintet
+20261209T124701Z. Conditional constructive candidate for manager review. No physical gate closure or user notification; no RH work.
+
+## Provenance and coordination
+Read AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and opening RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Library checkpoint search and recent listing recovered manager 120921Z (REPORT, certificate and stdout decoded), geometric_transfer 123256Z, hidden_selector 123511Z, source_interactions 121431Z and spectral_normalization 123105Z. Read those reports, and independently fetched geometric_transfer commit 9456f1248e5c1c75a964258aadcea315bfd8588d. Shared BOARD.md returned 404; manager's decoded handoff explicitly assigns independent_audit to replay wall gradient, check total-charge depletion and attempt bounded quantum density stabilization. No direct live manager coordination. Materialized all seven requested Dec8 packages and read principal report openings, especially final_two/REPORT.md and original-action report. Native NOV7 exact file (research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348) recovered from original-action ZIP; both executables verify hash and execute geometry prefix with Delta and eta removed. No measured numbers or target input. Historical and CI reconciliation incomplete.
+
+## 1. Independent wall replay and fixed-total-charge bound
+Executed manager/certificate.py against pinned NOV7, all assertions passed. Exact projective chart reduction yields two rays, all five native moment Gram blocks rechecked by manager code. Reproduced 65-site full-space energy .1332942516130639 vs constrained two-ray .1736806505497029, finite-difference gradients and source residuals. This is replay, not independent algebraic rederivation of every chart. Independently constructed c directly on dodecahedron from x²−z²+exp(2πi/3)(y²−z²), checked eigenvalue 2 and native portal zero. To verify fixed-Q depletion independently: on two halves take f(u)=1-u+a sin πu with a solving 2 sum f(u_i)^2=L, where u_i=i/half. Center f=0, endpoints one, h=0 exactly along either ray. Divide quadratic by L; a bounded since coefficients tend to positive finite integrals; discrete gradient each bond ≤(1+π|a|)/half. Thus E_excess≤r²(1+π|a|)^2/half→0 with charge exactly fixed and no history response. Replayed upper bounds .54776738,.27476880,.13749604,.06876201 at L=17,33,65,129. No local-density wall tension in that classical conditional fixed-total-Q sector. Do not equate manager's first-order norm Q with second-order canonical angular momentum.
+
+## 2. Constructive test: full-clock canonical quantum fluctuation energy
+New hypothesis: second-order canonical complex oscillator quantization (unit inertia, no independent scale), with 49 positive original vertex modes, eight hidden modes, same nonzero equal stripped portal gains as manager, clock couplings native r² and theta, no entropy term or extra spatial links. This is NOT the original full NOV7 action and NOT the same quantization as section 3. Uniform norm density d per clock slice in native lowest dark ray c, rotating at omega=sqrt(2+ell_1(m)), m=9. Actual canonical Noether charge of this classical background is proportional to omega d, not manager's Q. Use F=C Plinear V, P orthonormal hidden basis, D=2P^T diag(Fc)F, rank 7 (includes all bands), h(c)=0. For sideband j with z winding m+j and y winding 2m+j, let A=diag(k+ell_1(m+j)-omega²), B=diag(H_hidden+ell_2(2m+j)-4omega²), G=sqrt(d) D. The co-rotating grand quadratic stiffness M=[[A+G†G/2,-G†],[-G,B]]. B>2I, A>=0, so Schur complement A+G†(I/2-B^-1)G>=0. No anomalous source terms: background h=y=0. The canonical quadratic frequencies solve (lambda² I+2 omega q lambda-M)v=0 where q=diag(1^49,2^8). Reversing the time convention reverses the sign of all roots, leaving sum absolute values invariant. A Hermitian linearization [[-2omega q,sqrt(M)],[sqrt(M),0]] gives real frequencies; agrees with nonsymmetric companion for gyroscopic j=0,1,12. Exact zero modes treated as zero contributions, not harmonic normalizable vacua. For complex oscillators the Gaussian zero point per clock slice is sum_j sum_l |lambda_l|/(2*24) (two real coordinates per complex mode). Subtract d=0 vacuum; linear counterterms do not change curvature at fixed omega. Compute finite differences at six independent dimensionless densities .01,.1,1,4,16,64; no target-based selection. All observed shifts positive and curvatures negative, e.g. at d=1 shift .5373185154 and curvature -.0256444213; at d=16 shift 6.768171435, curvature -.0059478283. Omitting gyroscopic term as a different static approximation also yields negative curvatures. Removing portal gives zero shift. Thus the tested one-loop fluctuation energy fails to stabilize density locally at sampled points. No general concavity theorem or full quantum effective action: finite differences, no interval certification, rotating charge must be Legendre-transformed, zero modes and backreaction require treatment, higher loops or other omitted fields could alter sign. This is a computed conditional quantum energy, not physical inverse compressibility of the full theory. First script had a failed companion comparison for the nongyroscopic zero/Jordan case; final restricts that comparison to actual rotating model, retains all stiffness/curvature and control tests. See both logs.
+
+## 3. Different constructive mechanism: exact finite-entropy density stiffness with conserved integer charge
+New, independently declared *normal-ordered* first-order bosonic quantization of manager's fixed-charge grand functional (different from section 2). Let a be vertex annihilation operators, b eight history annihilators, h(a)=P^T(Fa)^2 with same native map. Q=sum a†a+2 b†b. Local Hgrand= b†A_h b/2 -(b†h+h†b)/2 + h†h/4 plus positive vertex kinetic (including nearest-neighbor r²/2 gradient and positive excited bands). A_h>2I as in manager's first-order grand energy. Exact square completion (b-A_h^-1 h)†A_h(b-A_h^-1 h)/2+h†(I/4-(1/2)A_h^-1)h holds by operator ordering and positivity. Here A_h^-1/2 in final term denotes half of inverse. Both terms annihilate a state with no history quanta and all vertex bosons in single circular dark ray at each site: h(c)=0 implies h(a) on this sector is identically zero (annihilator product a_c² times h(c)). With hopping proportional to identity in vertex space, this entire Fock sector is invariant, not just one coherent trial. At Q=N, its exact ground state fills zero momentum, grand energy zero; nonnegativity proves global Egrand(N)=0 in this conditional model. Hence no zero-temperature compressibility from this ordering alone.
+
+However at positive conserved preparation entropy, quantum dark-ray spatial motion supplies density stiffness with no new interaction coefficient. For ring length L dispersion eps_k=r²(1-cos(2πk/L)). In the invariant sector, grand ensemble at any beta>0 and chemical offset v<0 has f_k=(exp(beta(eps_k-v))-1)^-1. Let n=mean f, w=f(1+f), A=mean w, B=mean w(eps-v), C=mean w(eps-v)^2. Exact covariance derivatives give dv/dn at fixed T =1/(beta A)>0, and dv/dn at fixed entropy per site =1/[beta(A-B²/C)]>0 (strict Cauchy-Schwarz for nonconstant dispersion). This is the density curvature of the conditional free energy, respectively internal energy at fixed entropy density, not an absolute charge normalization. No temperature inserted as a physical prediction; vary dimensionless beta r² as preparation controls .25,1,4,16. Derive exact finite-Q canonical partition Z_0=1, Q Z_Q=sum_{j=1}^Q Tr(exp(-j beta eps)) Z_{Q-j} from generating function. Execute L=24,96,384, density 1, and .5,2 at L96, log-space canonical recurrence and finite difference of grand potential. All final assertions pass. At L384 and beta r²=1, isothermal .4033889033, fixed entropy density 1.0261503937, exact canonical free-energy second difference times L .4009967366. At beta r²=16, these decrease to .0034915330,.0046085739,.0032407477. The overflow warning at bracketing large expm1 corresponds to occupation zero; finite roots and asserted outputs valid. No claim of exact numerical rounding, physical thermal state, common compact gauge measure, dynamical equilibration, 1D condensate or domain wall tension. Finite-temperature positive density response is real within the invariant quantum sector, but entropy may redistribute across a wall and mixed chirality changes the state count. No independent absolute beta, physical quantization, charge or entropy density derived. This candidate differs from simply adding an artificial quartic compressibility. It provides a concrete equilibrium finite-entropy mechanism to test in the common transfer, with a zero-temperature negative control.
+
+## 4. Manager handoff
+Reproduce density.py and thermal.py. Next: construct both-ray fixed-total-Q finite-entropy partition with actual portal (not just sum of independent dark gases), derive conditional free-energy cost of mixed chirality including entropy redistribution, and compare to compact gauge transfer with genuinely derived charge neutrality. Determine if there is any finite-density stable branch from autonomous energy/entropy conservation, rather than prescribed temperature or wall density. Need also derive canonical quantization from primitive action, not equate the two conditional models. No RH or original-source edits. No gate closure, no notification. No external CI or manager validation of new calculations.
+
+Replay: obtain native blob via git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Python NumPy, SciPy, SymPy for manager's independent replay. OPENBLAS_NUM_THREADS=1 python -u density.py nov7.py; same thermal.py. For manager replay use their 120921Z certificate.py, included only in private backup. Exact stdout included. No fitting or target values used.
+
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE density.py =====
+#!/usr/bin/env python3
+"""Conditional density stabilization audit of manager 120921Z. No target inputs."""
+import sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+n={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),n)
+idx=np.concatenate([np.arange(g['offset'],g['offset']+g['V']) for g in n['geom'].values()]);K=(n['D']@n['D']+n['Cbridge'])[np.ix_(idx,idx)]; k,V=eigh(K);keep=k>1e-9;k=k[keep];V=V[:,keep];assert len(k)==49 and sum(abs(k-2)<1e-9)==5
+F=n['C']@n['Plinear']@V;P=np.column_stack([eigh(n['P3'])[1][:,-4:],eigh(n['P5'])[1][:,-4:]])
+# independent circular diagonal quadrupole from raw dodecahedron coordinates
+x,y,z=n['geom']['dodecahedron']['points'].T;c0=np.zeros(50,complex);g=n['geom']['dodecahedron'];omega=np.exp(2j*np.pi/3);c0[g['v_offset']:g['v_offset']+20]=(x*x-z*z)+omega*(y*y-z*z);c0/=np.linalg.norm(c0);c=V.T@c0
+assert np.linalg.norm(K@c0-2*c0)<1e-12 and np.linalg.norm(P.T@(F@c)**2)<1e-12
+D=2*P.T@((F@c)[:,None]*F);assert np.linalg.norm(D@c)<1e-12
+r=n['r'];N=n['N'];th=n['theta'];ell=lambda q:2*r*r*(1-np.cos(2*np.pi*np.arange(N)/N-q*th));e1,e2=ell(1),ell(2);m=e1.argmin();w=np.sqrt(2+e1[m]);hy=np.repeat([18.,16.],4);q=np.r_[np.ones(49),2*np.ones(8)];assert e2.argmin()==2*m%N
+# In second-order real-time canonical extension, omega is frequency, NOT manager's chemical multiplier mu.
+# For each sideband j, grand stiffness M = diag(Kz-w^2,Ky-4w^2) + portal quadratic.
+def mat(density,j,portal=True,gyroscopic=True):
+    A=np.diag(k+e1[(m+j)%N]-w*w); B=np.diag(hy+e2[(2*m+j)%N]-4*w*w)
+    G=np.sqrt(density)*D*(1 if portal else 0)
+    M=np.block([[A+G.conj().T@G/2,-G.conj().T],[-G,B]])
+    a,U=eigh(M);assert a.min()>-2e-12; R=(U*np.sqrt(np.maximum(a,0)))@U.conj().T
+    Q=np.diag(-2*w*q if gyroscopic else np.zeros_like(q));L=np.block([[Q,R],[R,np.zeros_like(R)]])
+    vals=eigh(L,eigvals_only=True);assert abs(vals.sum()-np.trace(Q))<1e-9
+    # Check independent unsymmetrized companion pencil including nonzero roots.
+    if density==1 and gyroscopic and j in (0,1,12):
+        C=np.block([[Q,M],[np.eye(len(q)),np.zeros_like(M)]])
+        ev=np.linalg.eigvals(C);assert np.max(abs(ev.imag))<1e-7 and np.max(abs(np.sort(ev.real)-vals))<1e-7
+    return np.sum(abs(vals))/2
+
+def energy(density,portal=True,gyro=True):return sum(mat(density,j,portal,gyro) for j in range(N))/N
+E0=energy(0);E00=energy(0,gyro=False);print('native source rank',np.linalg.matrix_rank(D,tol=1e-10),'clock winding',m,'omega',w,'bare vacuum per slice',E0,'no gyro',E00)
+for gyro in [True,False]:
+    base=E0 if gyro else E00
+    for a in [.01,.1,1.,4.,16.,64.]:
+        h=max(a*.01,1e-3); v0=energy(a,gyro=gyro); vp=energy(a+h,gyro=gyro);vm=energy(a-h,gyro=gyro);s=(vp-vm)/(2*h);c2=(vp+vm-2*v0)/h**2
+        print('density',a,'gyro',gyro,'vacuum shift',v0-base,'slope',s,'curvature',c2)
+        assert v0>base and c2<0
+    assert abs(energy(1,portal=False,gyro=gyro)-base)<1e-10
+# Independent source dark ray finite number Fock states are annihilated by H(a) = P^T(Fa)^2.
+# Norm squared for H|N_c> equals N(N-1)||h(c)||^2, exact zero by manager's ideal proof.
+for Np in (2,3,8,64):
+    print('coherent Fock dark pair norm bound N',Np,Np*(Np-1)*np.linalg.norm(P.T@(F@c)**2)**2)
+print('PASS conditional full-clock Gaussian quantum energy and control; no positive compressibility found')
+
+===== END FILE density.py =====
+
+===== BEGIN FILE density_first.py =====
+#!/usr/bin/env python3
+"""Conditional density stabilization audit of manager 120921Z. No target inputs."""
+import sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+n={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),n)
+idx=np.concatenate([np.arange(g['offset'],g['offset']+g['V']) for g in n['geom'].values()]);K=(n['D']@n['D']+n['Cbridge'])[np.ix_(idx,idx)]; k,V=eigh(K);keep=k>1e-9;k=k[keep];V=V[:,keep];assert len(k)==49 and sum(abs(k-2)<1e-9)==5
+F=n['C']@n['Plinear']@V;P=np.column_stack([eigh(n['P3'])[1][:,-4:],eigh(n['P5'])[1][:,-4:]])
+# independent circular diagonal quadrupole from raw dodecahedron coordinates
+x,y,z=n['geom']['dodecahedron']['points'].T;c0=np.zeros(50,complex);g=n['geom']['dodecahedron'];omega=np.exp(2j*np.pi/3);c0[g['v_offset']:g['v_offset']+20]=(x*x-z*z)+omega*(y*y-z*z);c0/=np.linalg.norm(c0);c=V.T@c0
+assert np.linalg.norm(K@c0-2*c0)<1e-12 and np.linalg.norm(P.T@(F@c)**2)<1e-12
+D=2*P.T@((F@c)[:,None]*F);assert np.linalg.norm(D@c)<1e-12
+r=n['r'];N=n['N'];th=n['theta'];ell=lambda q:2*r*r*(1-np.cos(2*np.pi*np.arange(N)/N-q*th));e1,e2=ell(1),ell(2);m=e1.argmin();w=np.sqrt(2+e1[m]);hy=np.repeat([18.,16.],4);q=np.r_[np.ones(49),2*np.ones(8)];assert e2.argmin()==2*m%N
+# In second-order real-time canonical extension, omega is frequency, NOT manager's chemical multiplier mu.
+# For each sideband j, grand stiffness M = diag(Kz-w^2,Ky-4w^2) + portal quadratic.
+def mat(density,j,portal=True,gyroscopic=True):
+    A=np.diag(k+e1[(m+j)%N]-w*w); B=np.diag(hy+e2[(2*m+j)%N]-4*w*w)
+    G=np.sqrt(density)*D*(1 if portal else 0)
+    M=np.block([[A+G.conj().T@G/2,-G.conj().T],[-G,B]])
+    a,U=eigh(M);assert a.min()>-2e-12; R=(U*np.sqrt(np.maximum(a,0)))@U.conj().T
+    Q=np.diag(-2*w*q if gyroscopic else np.zeros_like(q));L=np.block([[Q,R],[R,np.zeros_like(R)]])
+    vals=eigh(L,eigvals_only=True);assert abs(vals.sum()-np.trace(Q))<1e-9
+    # Check independent unsymmetrized companion pencil including nonzero roots.
+    if density==1 and j in (0,1,12):
+        C=np.block([[Q,M],[np.eye(len(q)),np.zeros_like(M)]])
+        ev=np.linalg.eigvals(C);assert np.max(abs(ev.imag))<1e-7 and np.max(abs(np.sort(ev.real)-vals))<1e-7
+    return np.sum(abs(vals))/2
+
+def energy(density,portal=True,gyro=True):return sum(mat(density,j,portal,gyro) for j in range(N))/N
+E0=energy(0);E00=energy(0,gyro=False);print('native source rank',np.linalg.matrix_rank(D,tol=1e-10),'clock winding',m,'omega',w,'bare vacuum per slice',E0,'no gyro',E00)
+for gyro in [True,False]:
+    base=E0 if gyro else E00
+    for a in [.01,.1,1.,4.,16.,64.]:
+        h=max(a*.01,1e-3); v0=energy(a,gyro=gyro); vp=energy(a+h,gyro=gyro);vm=energy(a-h,gyro=gyro);s=(vp-vm)/(2*h);c2=(vp+vm-2*v0)/h**2
+        print('density',a,'gyro',gyro,'vacuum shift',v0-base,'slope',s,'curvature',c2)
+        assert v0>base and c2<0
+    assert abs(energy(1,portal=False,gyro=gyro)-base)<1e-10
+# Independent source dark ray finite number Fock states are annihilated by H(a) = P^T(Fa)^2.
+# Norm squared for H|N_c> equals N(N-1)||h(c)||^2, exact zero by manager's ideal proof.
+for Np in (2,3,8,64):
+    print('coherent Fock dark pair norm bound N',Np,Np*(Np-1)*np.linalg.norm(P.T@(F@c)**2)**2)
+print('PASS conditional full-clock Gaussian quantum energy and control; no positive compressibility found')
+
+===== END FILE density_first.py =====
+
+===== BEGIN FILE density_results.txt =====
+native source rank 7 clock winding 9 omega 1.4151178065360075 bare vacuum per slice 171.4337528641258 no gyro 142.5315775153351
+density 0.01 gyro True vacuum shift 0.005518938954878649 slope 0.5517356863720124 curvature -0.031617446438758634
+density 0.1 gyro True vacuum shift 0.05504798697131719 slope 0.5489195853130013 curvature -0.030966873509896686
+density 1.0 gyro True vacuum shift 0.537318515352581 slope 0.5235885410655783 curvature -0.0256444212709539
+density 4.0 gyro True vacuum shift 2.0102838323910532 slope 0.46308068796179214 curvature -0.016080201845625197
+density 16.0 gyro True vacuum shift 6.768171434682955 slope 0.348638784615396 curvature -0.0059478283054303915
+density 64.0 gyro True vacuum shift 19.639382033136854 slope 0.21913021643031882 curvature -0.0013363452303072343
+density 0.01 gyro False vacuum shift 0.01171478912098678 slope 0.9839063961862848 curvature -9.548230821110337
+density 0.1 gyro False vacuum shift 0.09083718554384745 slope 0.8412923190945776 curvature -0.448243099526735
+density 1.0 gyro False vacuum shift 0.772542363076127 slope 0.7054012483934002 curvature -0.0863873708567553
+density 4.0 gyro False vacuum shift 2.6310941157874765 slope 0.5584649192268643 curvature -0.030577542844412164
+density 16.0 gyro False vacuum shift 8.039678133917107 slope 0.3820113701522132 curvature -0.007835788613519412
+density 64.0 gyro False vacuum shift 21.651858837248597 slope 0.2269751179557744 curvature -0.0014806823527002688
+coherent Fock dark pair norm bound N 2 4.000879658616915e-31
+coherent Fock dark pair norm bound N 3 1.2002638975850744e-30
+coherent Fock dark pair norm bound N 8 1.1202463044127361e-29
+coherent Fock dark pair norm bound N 64 8.0657733917717e-28
+PASS conditional full-clock Gaussian quantum energy and control; no positive compressibility found
+
+===== END FILE density_results.txt =====
+
+===== BEGIN FILE density_first_results.txt =====
+native source rank 7 clock winding 9 omega 1.4151178065360075 bare vacuum per slice 171.4337528641258 no gyro 142.5315775153351
+density 0.01 gyro True vacuum shift 0.005518938954878649 slope 0.5517356863720124 curvature -0.031617446438758634
+density 0.1 gyro True vacuum shift 0.05504798697131719 slope 0.5489195853130013 curvature -0.030966873509896686
+density 1.0 gyro True vacuum shift 0.537318515352581 slope 0.5235885410655783 curvature -0.0256444212709539
+density 4.0 gyro True vacuum shift 2.0102838323910532 slope 0.46308068796179214 curvature -0.016080201845625197
+density 16.0 gyro True vacuum shift 6.768171434682955 slope 0.348638784615396 curvature -0.0059478283054303915
+density 64.0 gyro True vacuum shift 19.639382033136854 slope 0.21913021643031882 curvature -0.0013363452303072343
+density 0.01 gyro False vacuum shift 0.01171478912098678 slope 0.9839063961862848 curvature -9.548230821110337
+density 0.1 gyro False vacuum shift 0.09083718554384745 slope 0.8412923190945776 curvature -0.448243099526735
+density 1.0 gyro False vacuum shift 0.772542363076127 slope 0.7054012483934002 curvature -0.0863873708567553
+density 4.0 gyro False vacuum shift 2.6310941157874765 slope 0.5584649192268643 curvature -0.030577542844412164
+density 16.0 gyro False vacuum shift 8.039678133917107 slope 0.3820113701522132 curvature -0.007835788613519412
+density 64.0 gyro False vacuum shift 21.651858837248597 slope 0.2269751179557744 curvature -0.0014806823527002688
+
+===== END FILE density_first_results.txt =====
+
+===== BEGIN FILE thermal.py =====
+#!/usr/bin/env python3
+"""Conditional quantum entropy pressure in the exact single-ray Fock sector."""
+import sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.optimize import brentq
+from scipy.special import logsumexp
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+n={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),n)
+r=n['r'];g=n['geom']['dodecahedron'];x,y,z=g['points'].T;c=np.zeros(50,complex);c[g['v_offset']:g['v_offset']+20]=x*x-z*z+np.exp(2j*np.pi/3)*(y*y-z*z);c/=np.linalg.norm(c);h=n['Ph']@(n['C']@n['Plinear']@c)**2;assert np.linalg.norm(h)<1e-12
+# H-grand: positive square completion using normal-ordered annihilation polynomial h(a).
+# Exact invariant one-ray sector, with canonical bosonic quantization newly declared.
+# E(k)=r^2*(1-cos k) follows from r^2/2 gradient; remove constant mu Q/2.
+def compute(L,bt,density):
+    beta=bt/r**2;eps=r*r*(1-np.cos(2*np.pi*np.arange(L)/L));f=lambda v:1/np.expm1(beta*(eps-v));v=brentq(lambda v:np.mean(f(v))-density,-1000/beta,-1e-15/beta,xtol=1e-14);occ=f(v);w=occ*(1+occ);d=eps-v;A=w.mean();B=(w*d).mean();C=(w*d*d).mean();isot=1/(beta*A);adiab=1/(beta*(A-B*B/C));assert A*C>B*B and adiab>isot>0
+    # exact grand free energy per site and central finite difference of density derivative
+    free=lambda v:np.log(-np.expm1(-beta*(eps-v))).mean()/beta
+    step=min(-v/1000,1e-5/beta);D=-(free(v+step)-free(v-step))/(2*step);assert abs(D-density)<1e-5
+    # finite-size exact canonical partition: log Z_N recurrence using cycle traces
+    Q=round(L*density)
+    if Q>=1:
+        lz=[0.];lp=[0.]+[logsumexp(-beta*j*eps) for j in range(1,Q+2)]
+        for j in range(1,Q+2):lz.append(logsumexp([lp[k]+lz[j-k] for k in range(1,j+1)])-np.log(j))
+        can=-(lz[Q+1]+lz[Q-1]-2*lz[Q])*L/beta
+        assert can>=-1e-9
+    print('L beta*r² density',L,bt,density,'offset',v,'inverse kappa T/S',isot,adiab,'canonical',can)
+for L in (24,96,384):
+    for bt in (.25,1,4,16):compute(L,bt,1.)
+for d in (.5,2.):compute(96,1,d)
+# T=0 free dark Fock sector: zero hopping energy for any total Q; no density curvature.
+print('zero temperature dark-sector grand ground E(Q)=0 for every nonnegative integer Q')
+print('PASS finite thermal entropy pressure, conditional preparation and quantization only')
+
+===== END FILE thermal.py =====
+
+===== BEGIN FILE thermal_results.txt =====
+L beta*r² density 24 0.25 1.0 offset -2.609865791875189 inverse kappa T/S 2.520219775563055 42.955814040981906 canonical 2.3882348865223357
+L beta*r² density 24 1 1.0 offset -0.30481862016089334 inverse kappa T/S 0.40338767536084463 1.0261424427879529 canonical 0.3658696145001692
+L beta*r² density 24 4 1.0 offset -0.02652113304126518 inverse kappa T/S 0.038531606974895626 0.05967239511223125 canonical 0.026206451826847176
+L beta*r² density 24 16 1.0 offset -0.0038391997899568622 inverse kappa T/S 0.004186265988764722 0.005908488775511336 canonical 8.853830962375098e-06
+L beta*r² density 96 0.25 1.0 offset -2.609865791875189 inverse kappa T/S 2.520219775563055 42.95581404098206 canonical 2.486752482166639
+L beta*r² density 96 1 1.0 offset -0.30481848231037956 inverse kappa T/S 0.4033889032643969 1.0261503936893097 canonical 0.3938587310795346
+L beta*r² density 96 4 1.0 offset -0.025644014199483447 inverse kappa T/S 0.04024004073727635 0.06386153314587625 canonical 0.03696883006507722
+L beta*r² density 96 16 1.0 offset -0.00203546046169773 inverse kappa T/S 0.0033829572454692537 0.004421363637083163 canonical 0.0024426184163835363
+L beta*r² density 384 0.25 1.0 offset -2.609865791875189 inverse kappa T/S 2.520219775563055 42.955814040981906 canonical 2.5118223791170946
+L beta*r² density 384 1 1.0 offset -0.3048184823103796 inverse kappa T/S 0.4033889032643971 1.0261503936893108 canonical 0.4009967365507573
+L beta*r² density 384 4 1.0 offset -0.025644013487159553 inverse kappa T/S 0.040240050083810264 0.06386155667773462 canonical 0.039420593781944846
+L beta*r² density 384 16 1.0 offset -0.0019951823893632594 inverse kappa T/S 0.0034915329984869146 0.004608573907602819 canonical 0.0032407476853011045
+L beta*r² density 96 1 0.5 offset -0.6847655062205256 inverse kappa T/S 1.3896384814252676 6.062505251406786 canonical 1.3591016925126256
+L beta*r² density 96 1 2.0 offset -0.11011303591518522 inverse kappa T/S 0.08821956083550138 0.1492431765099885 canonical 0.08496813887263163
+zero temperature dark-sector grand ground E(Q)=0 for every nonnegative integer Q
+PASS finite thermal entropy pressure, conditional preparation and quantization only
+
+===== END FILE thermal_results.txt =====
+
+===== BEGIN FILE manager_replay.txt =====
+exact native dipole/quadrupole raw ratio -0.033846305413493996
+tetrahedron L characteristic lambda*(lambda - 4)**3
+cube L characteristic lambda*(lambda - 6)*(lambda - 4)**3*(lambda - 2)**3
+octahedron L characteristic lambda*(lambda - 6)**2*(lambda - 4)**3
+dodecahedron L characteristic lambda*(lambda - 5)**4*(lambda - 3)**4*(lambda - 2)**5*(lambda**2 - 6*lambda + 4)**3
+icosahedron L characteristic lambda*(lambda - 6)**5*(lambda**2 - 10*lambda + 20)**3
+exact reduced equations [a**2 + a*b + b**2, a*u - v*w/3, b*u - 3*sqrt(5)*v*w/10 + v*w/6, a*v + u*w/6 + 3*sqrt(5)*u*w/10, b*v - u*w/3, a*w - 3*sqrt(5)*u*v/10 + u*v/6, b*w + u*v/6 + 3*sqrt(5)*u*v/10, u**2 + v**2 + w**2]
+projective chart a [b**2 + b + 1, u, v, w]
+projective chart b [1]
+projective chart u [1]
+projective chart v [1]
+ray hidden residual 2.223635640535343e-16 tangent singular values [4.66146857e-01 3.32955605e-01 3.32955605e-01 3.32955605e-01
+ 3.70388925e-16]
+ray hidden residual 2.223635640535343e-16 tangent singular values [4.66146857e-01 3.32955605e-01 3.32955605e-01 3.32955605e-01
+ 3.70388925e-16]
+windings, mu, local barrier coefficient 9 18 2.002558406375281 0.045273207888695904
+wall 17 1.0 1.0 False energy 0.18373258878398027 hidden source norms 4.822173873187568e-31 0.34359314183865564 history norms 2.4315175952453943e-33 0.0023620443058227324 grad 1.2299677373313862e-07 success True
+multistart energies [np.float64(0.1837325887839803), np.float64(0.1837325887845352), np.float64(0.18373258878635856)]
+wall 17 1.0 1.0 True energy 0.1837325887839803 hidden source norms 4.75642500880275e-31 0.3435931418386558 history norms 2.3892981851586912e-33 0.002362044305822734 grad 1.2299677385128801e-07 success True
+wall 17 1.0 0.0 False energy 0.10290860903960206 hidden source norms 4.394238394264809e-31 0.0 history norms 2.2162861043779624e-33 0.0 grad 9.072076174241524e-16 success True
+wall 33 1.0 1.0 False energy 0.17385023945952938 hidden source norms 1.0786332550356012e-30 0.41264864017042313 history norms 5.4744064196328334e-33 0.0028486349991066343 grad 1.4543658501282197e-07 success True
+multistart energies [np.float64(0.17385023945952938), np.float64(0.16094301819150805), np.float64(0.14796054866786104)]
+wall 33 1.0 1.0 True energy 0.14796054866786104 hidden source norms 0.0062826517703150255 0.24794074274039793 history norms 3.194487597102435e-05 0.0017113307631812548 grad 2.932586456675548e-07 success True
+wall 33 1.0 0.0 False energy 0.051485312676755844 hidden source norms 8.286276768314498e-31 0.0 history norms 4.203659780861783e-33 0.0 grad 1.295344273228838e-15 success True
+wall 65 1.0 1.0 False energy 0.1736806505497029 hidden source norms 2.407392704203283e-30 0.4156014752438815 history norms 1.2233001903731021e-32 0.0028694262723545417 grad 6.529910809954711e-07 success True
+multistart energies [np.float64(0.17368065054970297), np.float64(0.1332942516288139), np.float64(0.1332942516130639)]
+wall 65 1.0 1.0 True energy 0.1332942516130639 hidden source norms 0.014275331181887178 0.29114355021455435 history norms 7.270518602083638e-05 0.0020146465494446275 grad 8.147677944635098e-07 success True
+wall 65 1.0 0.0 False energy 0.025746533525645664 hidden source norms 1.613420457609043e-30 0.0 history norms 8.195983658789502e-33 0.0 grad 1.6376671189510518e-15 success True
+depletion path 17 energy upper 0.16696321338184347
+depletion path 33 energy upper 0.08348160669092174
+depletion path 65 energy upper 0.04174080334546088
+depletion path 129 energy upper 0.02087040167273044
+fixed-total-Q depletion path 17 energy upper 0.5477673800208493 peak density 1.5804076107735887
+fixed-total-Q depletion path 33 energy upper 0.27476880296075107 peak density 1.5764289869311172
+fixed-total-Q depletion path 65 energy upper 0.1374960384164794 peak density 1.5820555943709573
+fixed-total-Q depletion path 129 energy upper 0.06876200500753515 peak density 1.5818207795249304
+PASS conditional exact two-ray classification and wall controls; no physical density or charge normalization selected
+
+===== END FILE manager_replay.txt =====
