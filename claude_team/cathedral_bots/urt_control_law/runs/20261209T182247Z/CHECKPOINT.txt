@@ -1,0 +1,159 @@
+# A2/A1 — Spatial radiation threshold for an internally powered clock, and holonomy metric quotient
+Run 20261209T182247Z. Conditional research candidate for Research Manager and Exact Certification; no physical gate closure, no RH work.
+
+## Provenance and coordination
+Original NOV7 `research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py`, blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, fetched via connector; verified returned blob identity and geometry/clock expressions. Reviewed both STATE and RESEARCH_STATE, PROGRAMME and registry excerpts, manager assignment 133500Z blob 684fe61c3156e679f01bcf4f026477f2d08875a2, manager reports 151410Z (51cb3b6e9d7dac66cff7059115951949c14a153d) and 161309Z (d53266dcbd3494468cad08a10cbb6e0580038002; clock inertia/energy budget). Latest own checkpoint recovered by Library search is 152440Z (matter-powered holonomy, commit 7b0edeb07a29df1d5481d37e88bc61413fb627c9); also read own 142835Z continuum recapture (0649f2a8bb384531474d2d8a0c9dceac9a7d4831). Read sibling entropy 163326Z and geometric-transfer dark-mode/belt report excerpts and manager sibling handoffs. Prior lane reports document inspection of the seven Dec8 packages and Dec9 excitation/clock report/replay; not re-extracted in this run. No newer control checkpoint was recovered; historical audit incomplete. No laboratory data used. Prior continuum portal Gram certification remains open (different spectrum from this rotor). No target or frozen Delta input.
+
+## A2: a spatially radiating autonomous holonomy model
+Retain exact native cube xyz dark mode: cube nearest-neighbor sign flips give eigenvalue 6, and all degree 0,1,2 harmonic moments vanish by parity. Rebuild this check in replay.py. The second real orthogonal E6 dark direction is inherited from prior 152440Z reconstruction (and sibling E1); not independently reconstructed here. Both have zero hidden source. Real standing vs real quadrature preparations then have identical unperturbed energy and zero U(1) charge, but different internal angular momentum. Let x be their two real coefficients, d_n the phase residual at lattice site n, and g=(pi/e)^2. Prior conditional single-winding Hamiltonian and kinetic metric per site extended to a simple-cubic lattice of real (unwrapped) phase displacements with unit nearest-neighbor torsion coefficient in units of g. Only the origin has a dark core. This gradient, canonical time, unit mass, absence of other matter, and far-phase preparation are additional hypotheses, not native predictions. Total energy is
+E = (|xdot|^2 + [6+2g(1-cos d_0)]|x|^2)/2 + g/2 sum_n dot(d_n)^2 + g/2 sum_unordered_edges (d_n-d_m)^2.
+The autonomous equations from variation are xddot=-(6+2g(1-cos d_0))x and dddot=-L_cubic d - e_0 |x|^2 sin(d_0). Here dddot denotes the second time derivative of the phase field, not a third derivative. L_cubic is the positive nearest-neighbor graph Laplacian. The rotor torque comes from the same potential as the field recoil. Total energy is conserved by direct differentiation; internal angular momentum x1*xdot2-x2*xdot1 is also conserved. No drive, reset or damping is imposed. The lead energy diagnostic includes the whole lattice (including origin kinetic energy), not an asymptotic outgoing flux. Edge energy continuity has current J_nm=-g/2 (dot d_n+dot d_m)(d_m-d_n) from n to m, with field-core work accounted separately. This constructs a conditional energy budget; no physical clock scale or entropy rate inferred.
+
+At aligned d=0 and omega=sqrt(6), the quadrature solution x=A(cos omega t,sin omega t)/sqrt(2) gives constant stiffness b=A^2/2=3a^2 with a=A/omega. The standing solution gives b(t)=6a^2 cos^2(omega t). In both cases linear phase perturbations decouple from x to first order. For constant b the infinite-lattice wave generator has squared-frequency operator H=L+b|0><0|. Eliminating the free lattice gives autonomous local Volterra memory d_0(t)=d_free,0(t)-b integral_0^t [sin(sqrt(L)(t-s))/sqrt(L)]_00 d_0(s) ds. No prescribed feedback kernel apart from the independently hypothesized spatial action.
+
+The free spectrum is [0,12] and G(z)=<0|(z-L)^-1|0>=integral over Brillouin cube of 1/(z-6+2 sum cos p_j). For z>12, the sign-flip shift or product heat kernel gives G(z)=integral_0^infty exp(-(z-12)t) i0e(2t)^3 dt. G strictly decreases to zero, with finite positive G(12) because the edge singularity is integrable in three dimensions. Rank-one resolvent G_b=G/(1-bG). Thus exactly one above-band atom exists iff b>1/G(12); its frequency is sqrt(z*) where bG(z*)=1 and its local spectral weight is 1/(b^2*(-G'(z*))). No below-band eigenvalue for b>=0 by positivity; embedded origin-visible eigenstate cannot be square integrable because the nonzero source numerator divided by z-E(p) is singular on an interior regular level surface (there is a regular point on each interior energy shell). At threshold the edge numerator gives divergence of integral r^2/r^4 dr, so no atom. Source-invisible eigenvectors would be free eigenvectors, impossible because level surfaces have measure zero. For b>bc and initial phase displacement at origin, zero velocity, the atom contributes m cos(sqrt(z*) t) to normalized displacement. The continuous part decays: away from finite critical values of dispersion the pushforward density is smooth positive and the rank-one density is rho/|1-bG(E+i0)|^2, hence absolutely continuous there. Exceptional finite energies cannot carry continuous singular mass and no atoms exist there. Consequently late mean squared normalized displacement is m^2/2 above threshold and zero below, in this **linear infinite-lattice model**. This is radiative relaxation in a local observable, not an attractor of total conservative dynamics; no hidden exchange takes place. Finite periodic lattices instead always have a top atom; its vanishing subcritical weight is tested separately. In 1D/2D the edge integral diverges (quadratic dispersion), giving an above-band atom at every b>0, a distinguishing dimensional prediction. Neither geometry nor b is selected from the primitive; amplitudes are controls, not fitted.
+
+## Results and checks
+5 infinite stiffness evaluations, 9 independent finite Fourier secular calculations, 12 nonlinear Verlet trajectories (three amplitudes, two preparations and two steps). Edge quadrature gives bc=3.9567760226940596, critical a=1.1484447487354452 (not interval-certified). a=1.5 local weight .8336798432584347, a=2 weight .9554940598783026; above-band poles independently reproduced on 25,49,81 cubed grids. a=1 finite top weight falls .00704413 -> .00104565 -> .000241744, consistent with absence of a continuum atom. At t in final fifth of [0,10], refined standing/circular RMS relative to initial displacement is .14758/.14778 for a=1, .89893/.56102 for a=1.5, 1.28474/.64945 for a=2. Finite-time/finite-volume, small perturbation only (1e-3 rad), not a nonlinear basin or long-time conclusion. Same energy preparations matched including initial displacement; standing initially has zero momentum in dark plane, quadrature nonzero. Maximum reported relative energy error 9.38e-4 at coarse step, 2.35e-4 refined; lead energy fractions ~1e-7 are below total-energy discretization error and cannot be interpreted as precise physical energy transfer. The linear threshold and finite Fourier pole check, not these energy fractions, provide the strongest result. Step-refinement RMS change <=8.64e-4; no lattice-size refinement for nonlinear trajectories. No proof of standing Floquet stability in infinite lead. No real data, CI, or independent manager reproduction. No universal reverse transition ratio or unit-charge normalization.
+
+## A1: exact conditional kinetic quotient
+For a ring of N link angles, gauge changes act by zero-sum vectors; the only circle coordinate is total holonomy Phi modulo 2pi. Under a stipulated positive diagonal kinetic metric W=diag(w_j), minimizing link kinetic energy at fixed Phi_dot gives dot theta_j=Phi_dot/(w_j sum_i 1/w_i), hence I_Phi=(sum_i 1/w_i)^-1. Equivalently, project out the image of the incidence difference operator in the W inner product. Uniform charge-one embedding r exp(i theta_j) gives w_j=r^2, I_Phi=r^2/N; charge-one plus charge-two embeddings with the same coefficient give w_j=5r^2, I_Phi=5r^2/N. Both are legitimate positive kinetic metrics in the same quotient; primitive q alone fixes neither. This is the total-ring metric, unlike the per-site inertia of the prior conditional rotor. For uniform per-link residual d, Phi=N*d modulo 2pi, giving total-ring inertia N*r^2 in the charge-one metric. Nonuniform positive weights give further freedom. Fifteen direct normal-equation checks versus the analytic constrained minimum pass. N=24 has larger per-link winding residual than N=13,21,34,55 under the independently stated mismatch cost; this cost alone cannot select 24. The full fast-cycle phase versus 24 repeated link phases remains distinct. Neither 80/81 nor 3/20 is derived. Need genuine microscopic kinetic action or physical measuring principle, not metric choice by target.
+
+## Manager register / next executable steps
+A2-clock-radiation: owner URT Control Law; checker Exact Certification. Inputs: native NOV7 E6 dark carrier; independently justified J1/B1 physical phase metric and spatial action, G2/E1 energy flux. Next: obtain rigorous edge quadrature enclosure via positive Bessel tail bounds; compute standing periodic core Floquet resolvent in infinite lattice with convergent harmonic truncation, and independently integrate energy flux across nested shells at smaller step; compare equal-energy initial states beyond perturbative domain. Closure criterion: a unique native spatial action/inertia, outgoing energy budget and independently reproduced gain-free capture law from a nonzero basin, not just an above-band pole. A1-clock-metric: derive temporal connection and quotient metric from original moving-contact kinetic law and identify physical scale; distinguish per-site vs total holonomy, independently measure phase inertia. Closure = unique normalization and a physical clock trajectory, including 24-step selection rather than postulating N. Prior A2/H1 142835Z portal Gram/external pole interval test still open. M2 and E1 event/occupation measures are not these amplitudes. Exact Certification and manager review requested. No physical gate changes, no protected file changes, no RH work.
+
+## Reproduction
+Python 3, NumPy, SciPy. Extract replay.py and metric.py below and run `OPENBLAS_NUM_THREADS=1 python replay.py` and `python metric.py`. Source dark cube check is standalone; second E6 direction conditional on earlier reconstruction. Exact captured stdout below; final digits platform-dependent. All final assertions passed. Numerical edge integral/root, not formal interval proof.
+
+===== BEGIN FILE replay.py =====
+import numpy as np
+from scipy.special import i0e
+from scipy.integrate import quad
+from scipy.optimize import brentq
+from itertools import product
+r=np.pi/np.e; g=r*r; w=np.sqrt(6); phi=(1+np.sqrt(5))/2; theta=2*np.pi/phi**2; N=24
+# Exact cube dark direction: sign-orthogonal to degrees 0,1,2 and Laplacian eigenvalue 6.
+v=np.array(list(product([-1,1],repeat=3))); d=np.prod(v,axis=1)/np.sqrt(8)
+L=3*np.eye(8)-(np.sum(v[:,None]!=v[None,:],axis=2)==1)
+assert np.linalg.norm(L@d-6*d)<1e-14
+assert max(abs(d@np.column_stack([np.prod(v**np.array(p),axis=1) for p in product(range(3),repeat=3) if sum(p)<=2])))<1e-14
+# 3D infinite lattice resolvent, z >= 12, integrated after t=u/(1-u).
+def G(z,j=0):
+ return quad(lambda t: np.exp(-(z-12)*t)*i0e(2*t)**3*t**j,0,np.inf,epsabs=2e-10,epsrel=2e-10,limit=300)[0]
+bc=1/G(12); print('3D edge G, critical stiffness, critical a',G(12),bc,np.sqrt(bc/3))
+for a in [.5,1,1.5,2,3]:
+ b=3*a*a
+ if b>bc:
+  z=brentq(lambda z:b*G(z)-1,12+1e-12,12+b); m=1/(b*b*G(z,1));print('atom',a,b,z,np.sqrt(z),m,'late mean displacement squared',m*m/2)
+ else: print('no upper atom',a,b)
+# Independent finite-lattice secular solve via exact Fourier energies.
+for L0 in [25,49,81]:
+ q=2*np.pi*np.arange(L0)/L0; e=2-2*np.cos(q); E=(e[:,None,None]+e[None,:,None]+e[None,None,:]).ravel(); top=E.max()
+ for a in [1.,1.5,2.]:
+  b=3*a*a;z=brentq(lambda z:b*np.mean(1/(z-E))-1,top+1e-12,top+b+1e-8);m=1/(b*b*np.mean(1/(z-E)**2));print('finite atom',L0,a,z,m)
+# Nonlinear extension: one local dark core coupled to a passive torsional lattice.
+# Core dark field has two real coordinates (prior E6 dark rank 3); no hidden source.
+# Unit nearest-neighbor torsional stiffness after dividing kinetic coefficient g.
+# Dimensionless time, periodic cubic lattice. Initial displacement small; compare
+# same unperturbed field energy, equal perturbed energy via amplitude rescaling.
+def run(a,kind,L0,dt,delta0=1e-3,T=10.):
+ n=int(round(T/dt)); c=L0//2; at=(c,c,c); x=np.zeros(2);p=np.zeros(2)
+ D=np.zeros((L0,)*3);P=D.copy(); D[at]=delta0
+ k=6+2*g*(1-np.cos(delta0)); A=a*w; x[0]=A if kind=='standing' else A*np.sqrt(k/(k+6));p[1]=w*x[0] if kind=='circular' else 0
+ # standing and quadrature have equal initial field energy at given a,delta.
+ def force():
+  dd=D[at]; F=-6*D
+  for j in range(3): F+=np.roll(D,1,j)+np.roll(D,-1,j)
+  F[at]-=np.dot(x,x)*np.sin(dd)
+  return -(6+2*g*(1-np.cos(dd)))*x,F
+ def energy():
+  efield=(p@p+(6+2*g*(1-np.cos(D[at])))*(x@x))/2
+  eb=g*(np.sum(P*P)+sum(np.sum((D-np.roll(D,1,j))**2) for j in range(3)))/2
+  return efield,eb
+ E0=sum(energy()); ext=[];hist=[];err=0.;peak=0.;
+ f,F=force()
+ for j in range(n):
+  p+=dt/2*f;P+=dt/2*F;x+=dt*p;D+=dt*P;f,F=force();p+=dt/2*f;P+=dt/2*F
+  if (j+1)%max(1,n//100)==0:
+   ef,eb=energy();err=max(err,abs((ef+eb)/E0-1));peak=max(peak,abs(D[at]));hist.append(D[at]/delta0);ext.append(eb/E0)
+ late=np.sqrt(np.mean(np.array(hist[-20:])**2)); print('nonlinear',a,kind,L0,dt,'late rms/d0',late,'peak/d0',peak/delta0,'lead frac',ext[-1],'err',err)
+ assert err<.002
+ return late
+for a in [1.,1.5,2.]:
+ for kind in ['standing','circular']:
+  v1=run(a,kind,25,.025); v2=run(a,kind,25,.0125); print('dt change',abs(v1-v2))
+print('ALL ASSERTIONS PASSED')
+===== END FILE replay.py =====
+
+===== BEGIN FILE metric.py =====
+import numpy as np
+r=np.pi/np.e; phi=(1+np.sqrt(5))/2; theta=2*np.pi/phi**2
+# Quotient kinetic metric: given total phase speed 1, minimize link motion.
+for N in [13,21,24,34,55]:
+ for kind in ['charge1','both','nonuniform']:
+  W=np.full(N,r*r*(5 if kind=='both' else 1.))
+  if kind=='nonuniform':W*=np.arange(1,N+1)
+  v=1/W; v/=sum(v); I=np.dot(W*v,v)
+  # Independent constrained normal equations, using N-1 incidence columns.
+  B=np.eye(N)[:,:-1]-np.eye(N)[:,[-1]]; u=np.ones(N)/N
+  z=np.linalg.solve(B.T@(W[:,None]*B),-B.T@(W*u)); vv=u+B@z
+  assert np.linalg.norm(v-vv)<1e-13 and abs(sum(vv)-1)<1e-13
+  print('metric',N,kind,I,'phase mismatch',abs(np.angle(np.exp(1j*N*theta)))/N)
+print('METRIC ASSERTIONS PASSED')
+===== END FILE metric.py =====
+
+===== BEGIN FILE results.txt =====
+3D edge G, critical stiffness, critical a 0.25273100985865954 3.9567760226940596 1.1484447487354452
+no upper atom 0.5 0.75
+no upper atom 1 3
+atom 1.5 6.75 13.70834040299334 3.7024776033074582 0.8336798432584347 late mean displacement squared 0.3475110405277041
+atom 2 12 18.510970919959153 4.302437788040537 0.9554940598783026 late mean displacement squared 0.45648444923136067
+atom 3 27 33.223145994464375 5.763952289398688 0.9916662128937479 late mean displacement squared 0.4917009388975141
+finite atom 25 1.0 11.958424883191125 0.007044133727444802
+finite atom 25 1.5 13.708340402993288 0.8336798432586424
+finite atom 25 2.0 18.51097091995916 0.955494059878304
+finite atom 49 1.0 11.988473890755351 0.001045646477239917
+finite atom 49 1.5 13.708340402993343 0.8336798432584362
+finite atom 49 2.0 18.510970919959146 0.9554940598783016
+finite atom 81 1.0 11.995668825233485 0.00024174380571898827
+finite atom 81 1.5 13.708340402993327 0.8336798432584301
+finite atom 81 2.0 18.510970919959142 0.9554940598783007
+nonlinear 1.0 standing 25 0.025 late rms/d0 0.14740261282353415 peak/d0 1.123040241176504 lead frac 6.467793116971451e-07 err 0.0009373060911660458
+nonlinear 1.0 standing 25 0.0125 late rms/d0 0.147578735082024 peak/d0 1.1234648485738743 lead frac 6.472361842760334e-07 err 0.0002343201269572326
+dt change 0.00017612225848984142
+nonlinear 1.0 circular 25 0.025 late rms/d0 0.147701310890727 peak/d0 0.9553388640836119 lead frac 3.335287005718779e-07 err 4.394893928783006e-07
+nonlinear 1.0 circular 25 0.0125 late rms/d0 0.14778174929810864 peak/d0 0.955355685904968 lead frac 3.33727948844545e-07 err 2.7394720936158024e-08
+dt change 8.043840738164443e-05
+nonlinear 1.5 standing 25 0.025 late rms/d0 0.8989795508174873 peak/d0 1.458639925587981 lead frac 5.544853481849862e-07 err 0.0009373062506634611
+nonlinear 1.5 standing 25 0.0125 late rms/d0 0.8989274273819043 peak/d0 1.4588006734062988 lead frac 5.548368808925164e-07 err 0.00023432016691660174
+dt change 5.21234355829181e-05
+nonlinear 1.5 circular 25 0.025 late rms/d0 0.5618836807636272 peak/d0 0.9369059555734458 lead frac 1.6092547113974957e-07 err 4.395668549150855e-07
+nonlinear 1.5 circular 25 0.0125 late rms/d0 0.5610201169914115 peak/d0 0.9369384034825128 lead frac 1.6199884335979422e-07 err 2.7413503023154817e-08
+dt change 0.0008635637722156364
+nonlinear 2.0 standing 25 0.025 late rms/d0 1.2839660736317617 peak/d0 1.9784390228809379 lead frac 3.3780979725358804e-07 err 0.0009373065460241969
+nonlinear 2.0 standing 25 0.0125 late rms/d0 1.2847391766811296 peak/d0 1.9772466720671815 lead frac 3.337482784590133e-07 err 0.00023432024129654838
+dt change 0.0007731030493678404
+nonlinear 2.0 circular 25 0.025 late rms/d0 0.6488689427780803 peak/d0 0.9605504776824346 lead frac 1.3021349242871147e-07 err 4.393483770126494e-07
+nonlinear 2.0 circular 25 0.0125 late rms/d0 0.6494491599615129 peak/d0 0.9601243680280775 lead frac 1.3241134370449237e-07 err 2.7414595926700258e-08
+dt change 0.0005802171834325964
+ALL ASSERTIONS PASSED
+===== END FILE results.txt =====
+
+===== BEGIN FILE metric_results.txt =====
+metric 13 charge1 0.10274659285036522 phase mismatch 0.01664650380195709
+metric 13 both 0.5137329642518264 phase mismatch 0.01664650380195709
+metric 13 nonuniform 0.4200155747847056 phase mismatch 0.01664650380195709
+metric 21 charge1 0.06360503366927374 phase mismatch 0.006368826993572348
+metric 21 both 0.31802516834636874 phase mismatch 0.006368826993572348
+metric 21 nonuniform 0.36641269494539 phase mismatch 0.006368826993572348
+metric 24 charge1 0.055654404460614475 phase mismatch 0.04376873953630798
+metric 24 both 0.2782720223030726 phase mismatch 0.04376873953630798
+metric 24 nonuniform 0.3537395395225012 phase mismatch 0.04376873953630798
+metric 34 charge1 0.03928546197219842 phase mismatch 0.002431152428247523
+metric 34 both 0.1964273098609924 phase mismatch 0.002431152428247523
+metric 34 nonuniform 0.3243413303725865 phase mismatch 0.002431152428247523
+metric 55 charge1 0.024285558310086316 phase mismatch 0.0009288397146292839
+metric 55 both 0.12142779155043165 phase mismatch 0.0009288397146292839
+metric 55 nonuniform 0.2907745898939717 phase mismatch 0.0009288397146292839
+METRIC ASSERTIONS PASSED
+===== END FILE metric_results.txt =====
