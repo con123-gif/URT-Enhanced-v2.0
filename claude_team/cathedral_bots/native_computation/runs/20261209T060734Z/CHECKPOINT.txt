@@ -1,0 +1,417 @@
+
+===== REPORT.md =====
+# Native computation 20261209T060734Z — conditional time-block sampler and compact gauge integration
+Manager handoff, local execution only. No physical gate closure or manager validation. No target or experimental numbers used. No RH work.
+
+## Provenance and continuity
+Read AGENTS.md blob a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd on newtons-cathedral. All seven named Dec8 packages retrieved and principal report openings inspected. Latest native 050849Z private bundle recovered with complete code and report. Sibling proof_integration 060119Z and physical_observables 060143Z reports inspected (conditional variational displacement and source product classification respectively; neither identifies a physical Q161 pole). Historical queue and latest CI not comprehensively reviewed. Original NOV7 source research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, checked by unchanged flux.py. This executes geometry prefix only, excluding Delta/eta. Prior connected.py, dynamic.py, flux.py, verify.py are unchanged from 050849Z. Retained 49 nonconstant vertex modes, 8 sourced history modes, 4 spatial sites; native contact quartic and unit portal gains (the latter are not selected by the original action). Conditional spatial and Euclidean time dynamics, not full 190/64/24/Q161 action. Original research and RH archives not modified.
+
+## A. Local conditional sampler with exact stationary measure
+Given portal v at all other time slices, in each spatial Fourier channel the Gaussian conditional mean and covariance for block b are m=-K_bb^-1 K_b,-b v_-b and V=K_bb^-1, K=C^-1, C=R R^T. Independent covariance Schur complement and precision derivations agree within 1e-11 (asserted at every block). Proposal v_b'=m+sqrt(1-a^2)(v_b-m)+a V^1/2 xi with independent standard real/imaginary normal xi preserves conditional Gaussian and is reversible. Metropolis acceptance min(1,exp(w'-w)) gives exact invariant interacting posterior. Composition over time blocks in randomly permuted order preserves it; no claim of finite-time stationarity. Step a=.8 is numerical proposal only, not material coefficient. Half chains start at zero, half at prior draw. Pointwise weight agrees with previous whitened estimator within 1e-10 throughout. Direct current Hessian and independently differentiated Cholesky reparameterization evaluated on same samples. Exact reflection symmetry projected in direct matrix; raw residual and its chain SE retained. Rhat and ESS rough within-chain estimates, not reliable guarantees.
+
+T4 12 chains x240 sweeps (4 blocks each), acceptance .490625, max paired z 2.63157, max Rhat 1.02742, min ESS 268.47. T8 12x320 sweeps (8 blocks), acceptance .521516927, max paired z 1.75254 (prior run 4.19), max Rhat 1.01393, min ESS 433.34. T8 direct path curvatures [.0603563943,.0912586671,.0719319473,.0907784832,.0881958613,.0907530144,.1026798236,.0915625346]; differentiated [.0690294393,.0791433770,.0804143208,.0849228719,.0915385725,.0970021187,.0992318654,.0984422967]. Smallest direct symmetrized matrix eigenvalue .05281513595. T8 improved agreement is sampling evidence, not certified convergence or positive infinite-volume gap. T4 differences still substantial. T8 16x1000 refinement timed out before results; not counted. Current response still lacks physical gauge integration and time calibration.
+
+## B. Different constructive route: integrate compact gauge variables instead of freezing flux
+Two-time four-site square in temporal gauge, one spatial link per slice variable f_t (other spatial links fixed zero). This is a new restricted compact gauge hypothesis: not equivalent to spreading each flux uniformly over four links with time links fixed, nor a full gauge quotient. Physical spatial Wilson loop exp(i f_t) and the active temporal plaquette exp(i(f_1-f_0)) both gauge invariant. All other temporal plaquettes trivial on this ansatz. Chosen bare compact action (1/2) sum_t(1-cos f_t)+(1/2)(1-cos(f_1-f_0)), using normalized-clock DEC relative weights; overall action normalization is not selected. The compact angle measure is normalized Haar on two U(1)s. Hopping c=(pi/e)^2 from native clock, q=1,2; onsite native quadratic and quartic coefficients exactly as A. No measured or target inputs.
+
+For each flux pair diagonalize positive covariant site-time graph Laplacian L_q. Inverse for internal mass m is G_q(m)=(m+cL_q)^-1; complex scalar with action z^* M z/2 gives real/imag independent standard normal in whitened basis and E zz^*=2G. Gaussian determinant contribution Z0 proportional to product det(M)^-1, all retained spectator modes included. Portal covariance C_ij=sum_m A_am G_1(m)_ij A_bm (indices ia,jb), Cholesky R. Conditional hidden integration gives exact logweight w=-||h||^2/4+Re h^*G2 h/2, h=P[(B v)^2], v=R xi. Since G2<=I/16, w<=-7||h||^2/32, proving integrability. The joint conditional compact measure is positive and finite; a finite-cell equilibrium exists without selecting a saddle. No unproved ground state or real-time dynamics claim. Grid exactly periodic and conjugation/reflection determinants checked; conjugate-normal paired QMC ensures exact conjugate flux symmetry up to floating error. Three or four scrambled replicas, same Gaussian inputs across angles (variance reduction); uncertainty is between-replica SE, no certified quadrature error. The connected real Wilson correlator C_W=E cos(f0-f1)-E cos f0 E cos f1-E sin f0 E sin f1; separate connected cos correlator also recorded. Compare bare rotor, Gaussian matter and interacting portal with identical gauge action. On 16x16 grid with 4 replicas x 2048 antithetic normals per point, C_W bare .2079195908465; Gaussian .2286786102799; interacting .2248634287614 +/- .0004018301426. Portal shift relative Gaussian -0.0038151815185 at fixed grid. Interacting connected cos .1000382695793 +/- .0003846529207. Interacting mean cos f0 .3534696493 +/- .00219745, f1 .3574878686 +/- .00236106: exact reflection symmetry not fully converged numerically. 8-grid and 16-grid coarse samples also supplied; finite-grid plus QMC error confounded at coarse comparisons. This shows how to compute finite compact gauge correlations with actual retained interacting matter, rather than identifying a Hessian with a gauge pole. Two slices cannot identify a pole; no derived time unit, physical charge normalization, or full native action. No claim of physical prediction beyond stated dimensionless restricted model.
+
+## Reproduce and next repair
+From repository checkout: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/nov7.py. Extract named code files and run Python with NumPy/SciPy, OPENBLAS_NUM_THREADS=1:
+  python -u block.py /tmp/nov7.py 4 12 240 6101
+  python -u block.py /tmp/nov7.py 8 12 320 6102
+  python -u compact.py /tmp/nov7.py 8 7 3
+  python -u compact.py /tmp/nov7.py 16 8 3
+  python -u compact.py /tmp/nov7.py 16 10 4
+All completed commands exited 0. b8fine attempt (8 16 1000 6103) exceeded available command time; empty output omitted. Exact JSON outputs supplied. Manager please reproduce B and validate covariance index conventions, then expand compact transfer to T>=3 with temporal reflection averaging, use sequential local compact-angle Metropolis updates with exact determinant and conditional portal weight; compare correlator decay against independent transfer eigenvalues and refine the one-link ansatz to full spatial links. A pole must be extracted with multiple separations and physical time/charge identification derived. No breakthrough qualifying for user notification.
+
+
+===== block.py =====
+"""Time-block pCN on exact marginal of conditional NOV7 tube."""
+from connected import *
+class Block:
+ def __init__(self,E):
+  self.E=E; self.T=E.T; self.R=E.R; self.Ri=np.linalg.inv(self.R); self.C=self.R@self.R.transpose(0,2,1); self.K=np.linalg.inv(self.C);self.blocks=[]
+  for t in range(self.T):
+   sl=slice(8*t,8*t+8); v=np.linalg.inv(self.K[:,sl,sl]); F=-v@self.K[:,sl,:]; F[:,:,sl]=0
+   self.blocks.append((sl,F,np.linalg.cholesky(v)))
+   other=np.r_[0:8*t,8*t+8:8*self.T]; cov=self.C[:,sl,:][:,:,other]; cc=self.C[:,other,:][:,:,other]; m=cov@np.linalg.inv(cc)
+   assert np.max(abs(m-F[:,:,other]))<1e-11
+   assert np.max(abs(self.C[:,sl,sl]-m@cov.transpose(0,2,1)-v))<1e-11
+ def white(self,v):return np.einsum('kij,bkj->bki',self.Ri,v)
+ def source(self,v):
+  u=np.fft.ifft(v.reshape(-1,4,self.T,8)@B.T,axis=1,norm='ortho')
+  return np.fft.fft((u*u)@P,axis=1,norm='ortho').transpose(0,1,3,2)
+ def weights(self,v):
+  h=self.source(v);return (-.25*np.sum(abs(h)**2,axis=(1,2,3))+.5*np.einsum('bkis,kist,bkit->b',h.conj(),self.E.H,h,optimize=True).real)
+ def sweep(self,v,w,rng,step):
+  n=len(v);acc=0
+  for t in rng.permutation(self.T):
+   sl,F,R=self.blocks[t];m=np.einsum('kij,bkj->bki',F,v); eta=rng.normal(size=(n,4,8))+1j*rng.normal(size=(n,4,8)); trial=v.copy();trial[:,:,sl]=m+np.sqrt(1-step**2)*(v[:,:,sl]-m)+step*np.einsum('kij,bkj->bki',R,eta); ww=self.weights(trial); take=np.log(rng.random(n))<ww-w;v[take]=trial[take];w[take]=ww[take];acc+=take.sum()
+  return acc
+
+def run(T,n,steps,seed):
+ E=Est(T);O=E.obj;K=Block(E);rng=np.random.default_rng(seed);shape=(n,4,8*T)
+ Q=eigh(O.L)[1].T; ps=[O.prep(np.zeros(T),d) for d in Q]
+ z=rng.normal(size=shape)+1j*rng.normal(size=shape); z[:n//2]=0
+ v=np.einsum('kij,bkj->bki',E.R,z);w=K.weights(v);assert np.max(abs(w-O.weights(E.p,z)))<1e-10
+ acc=0;step=.8;burn=steps//3; series=[]; mats=[]; refl=[]; js=[]
+ for i in range(steps):
+  acc+=K.sweep(v,w,rng,step)
+  if i>=burn and i%4==0:
+   z=K.white(v);ww,J,D,C=E.eval(z); assert np.max(abs(w-ww))<1e-10
+   H=D[:,:,None]*np.eye(T)-(C+J[:,:,None]*J[:,None,:]);refl.append(H-H[:,::-1,::-1]);H=(H+H[:,::-1,::-1])/2
+   direct=np.einsum('it,nts,is->ni',Q,H,Q);der=[]
+   for p in ps:
+    _,u,vv=O.weights(p,z,True);der.append(p[-1]-vv-u*u)
+   series.append(np.stack([direct,np.array(der).T],axis=-1));mats.append(H);js.append(J)
+ series=np.array(series);mats=np.array(mats);refl=np.array(refl);js=np.array(js)
+ chain=series.mean(0); diff=chain[:,:,0]-chain[:,:,1]; avg=lambda a: a.mean(0).tolist(); se=lambda a:(a.std(0,ddof=1)/np.sqrt(n)).tolist()
+ def ess(a):
+  a=a-a.mean(0,keepdims=True); den=np.sum(a*a,axis=(0,1)); ac=[np.sum(a[:-k]*a[k:],axis=(0,1))/np.maximum(den,1e-30) for k in range(1,min(len(a)//2,60))];tau=np.ones_like(den);active=np.ones_like(den,dtype=bool)
+  for j in range(0,len(ac)-1,2):
+   p=ac[j]+ac[j+1];active&=p>0;tau+=2*np.where(active,p,0)
+  return (len(a)*n/tau).tolist()
+ within=series.var(0,ddof=1).mean(0);between=len(series)*chain.var(0,ddof=1);rh=np.sqrt(((len(series)-1)*within+between)/(len(series)*within))
+ res=dict(T=T,n=n,sweeps=steps,burn=burn,measurements_per_chain=len(series),seed=seed,step=step,acceptance=acc/(n*steps*T),direct=avg(chain[:,:,0]),direct_se=se(chain[:,:,0]),derivative=avg(chain[:,:,1]),derivative_se=se(chain[:,:,1]),paired_diff=avg(diff),paired_se=se(diff),Rhat=rh.tolist(),ess=ess(series),paired_ess=ess(series[:,:,:,0]-series[:,:,:,1]),H=avg(mats.mean(0)),H_se=se(mats.mean(0)),H_eigs=np.linalg.eigvalsh(mats.mean((0,1))).tolist(),reflection_residual=avg(refl.mean(0)),reflection_se=se(refl.mean(0)),mean_J=avg(js.mean(0)),mean_J_se=se(js.mean(0)),cold_start=chain[:n//2].mean(0).tolist(),gaussian_start=chain[n//2:].mean(0).tolist(),chain=chain.tolist())
+ print(json.dumps(res),flush=True)
+ assert .03<res['acceptance']<.99 and np.all(np.isfinite(series))
+if __name__=='__main__':run(*map(int,sys.argv[2:6]))
+
+
+===== compact.py =====
+"""Compact holonomy on one link of square, two time slices; conditional extension.
+Integrates all retained matter modes. Temporal gauge, only one dynamical spatial link per slice.
+"""
+from dynamic import *
+from scipy.special import logsumexp
+
+def matrices(f,q,m):
+ T=len(f); N=4*T; K=np.zeros((N,N),complex)
+ def edge(i,j,a):
+  K[i,i]+=1; K[j,j]+=1; K[j,i]-=np.exp(1j*q*a); K[i,j]-=np.exp(-1j*q*a)
+ for t in range(T):
+  for x in range(4):edge(4*t+x,4*t+(x+1)%4,f[t] if x==3 else 0)
+  if t+1<T:
+   for x in range(4):edge(4*t+x,4*(t+1)+x,0)
+ ev,V=eigh(c*K); z=1/(m[:,None]+ev[None,:]); I=np.einsum('ia,ma,ja->mij',V,z,V.conj(),optimize=True)
+ return I,-np.log(m[:,None]+ev[None,:]).sum()
+
+def prep(f):
+ I,g=matrices(f,1,l); H,g2=matrices(f,2,mu); N=len(f)*4
+ C=np.einsum('mij,am,bm->iajb',I,A,A,optimize=True).reshape(N*8,N*8); R=np.linalg.cholesky(C)
+ return R,H,g+g2
+
+def weight(R,H,xi):
+ N=H.shape[-1]; v=(xi@R.T).reshape(-1,N,8)@B.T; h=(v*v)@P
+ w=-.25*np.sum(abs(h)**2,axis=(1,2))+.5*np.einsum('bim,mij,bjm->b',h.conj(),H,h,optimize=True).real
+ assert w.max()<1e-10
+ return w
+
+def run(grid,pow,rep):
+ T=2;N=8;f=2*np.pi*np.arange(grid)/grid;angles=np.array([(a,b) for a in f for b in f]);bare=-.5*np.sum(1-np.cos(angles),axis=1)-.5*(1-np.cos(angles[:,1]-angles[:,0])); base=prep(np.zeros(T));p=prep(np.array([.7,1.2]));p2=prep(np.array([.7+2*np.pi,1.2]));assert abs(p[-1]-p2[-1])<1e-10 and np.max(abs(p[0]-p2[0]))<1e-10
+ # exact angle conjugation and temporal reflection tests of Gaussian marginal
+ assert abs(p[-1]-prep(np.array([-0.7,-1.2]))[-1])<1e-10 and abs(p[-1]-prep(np.array([1.2,.7]))[-1])<1e-10
+ # antithetic normals for conjugation; grid includes both reflected fluxes
+ samples=[]
+ for j in range(rep):
+  z=ndtri(qmc.Sobol(2*N*8,scramble=True,seed=7200+j).random_base2(pow)).reshape(-1,N*8,2);xi=z[...,0]+1j*z[...,1];xi=np.concatenate([xi,xi.conj()])
+  logs=[]
+  for a in angles:
+   R,H,g=prep(a);w=weight(R,H,xi);logs.append([g,logsumexp(w)-np.log(len(w))])
+  logs=np.array(logs);logp=np.stack([bare,bare+logs[:,0]-base[-1],bare+logs.sum(1)-base[-1]],axis=1);prob=np.exp(logp-logsumexp(logp,axis=0)); u=np.cos(angles[:,0]);v=np.cos(angles[:,1]);d=np.cos(angles[:,0]-angles[:,1]);s=np.sin(angles[:,0]);t=np.sin(angles[:,1]);
+  out=np.stack([u@prob,v@prob,(u*v)@prob-(u@prob)*(v@prob),d@prob-(u@prob)*(v@prob)-(s@prob)*(t@prob),s@prob,t@prob],axis=1);samples.append(out)
+ r=np.array(samples);print(json.dumps(dict(grid=grid,power=pow,replicas=rep,models=['bare','matter_gaussian','matter_portal'],columns=['cos0','cos1','connected_cos','connected_complex_real','sin0','sin1'],mean=r.mean(0).tolist(),se=(r.std(0,ddof=1)/np.sqrt(rep)).tolist(),raw=r.tolist())),flush=True)
+if __name__=='__main__':run(*map(int,sys.argv[2:5]))
+
+
+===== connected.py =====
+"""Conditional microscopic current estimator; exact Rao-Blackwellization over native spectators and hidden fields."""
+from dynamic import *
+import time
+class Est:
+ def __init__(self,T):
+  self.T=T; self.obj=Dyn(T); self.p=self.obj.prep(np.zeros(T),np.ones(T)); self.R=self.p[0]
+  a,b=self.obj.mats(np.zeros(T),np.ones(T)); I=a[0]; self.H=b[0]
+  # flatten time-major z, portal; E(real z real z^T) = I
+  G=np.einsum('kist,ij->ksitj',I,np.eye(len(l))).reshape(4,T*len(l),T*len(l))
+  M=np.kron(np.eye(T),A); C=M@G@M.T
+  self.Z=G@M.T@np.linalg.inv(C)@self.R
+  V=G-G@M.T@np.linalg.solve(C,M@G); self.V=V.reshape(4,T,len(l),T,len(l))
+  assert np.max(abs(M@self.Z-self.R))<1e-10
+  assert np.max(abs(M@V))<1e-10
+  self.d1=-2*c/4*np.sin(self.obj.k); self.d2=2*self.d1
+  self.e1=2*c/16*np.cos(self.obj.k); self.e2=4*self.e1
+  self.vdiag=np.diagonal(V,axis1=1,axis2=2).reshape(4,T,len(l)).sum(-1)
+  self.hdiag=np.trace(self.H,axis1=1,axis2=1) if False else np.diagonal(self.H,axis1=-2,axis2=-1).sum(1)
+  self.noisecov=np.einsum('k,ksitj,ksitj->st',self.d1**2,self.V,self.V)+np.einsum('k,kist,kist->st',self.d2**2,self.H,self.H)
+  # exact prior Gaussian covariance decomposition independent check
+  np.testing.assert_allclose(self.Z@self.Z.transpose(0,2,1)+V,G,atol=1e-12)
+ def eval(self,z):
+  T=self.T
+  u=np.einsum('kij,bkj->bki',self.R,z).reshape(-1,4,T,8)@B.T
+  h=np.fft.fft((np.fft.ifft(u,axis=1,norm='ortho')**2)@P,axis=1,norm='ortho').transpose(0,1,3,2)
+  y=np.einsum('kist,bkit->bkis',self.H,h,optimize=True)
+  w=(-.25*np.sum(abs(h)**2,axis=(1,2,3))+.5*np.sum((h.conj()*y).real,axis=(1,2,3)))
+  x=np.einsum('kij,bkj->bki',self.Z,z).reshape(-1,4,T,len(l))
+  xx=np.sum(abs(x)**2,axis=-1)+2*self.vdiag; yy=np.sum(abs(y)**2,axis=2)+2*self.hdiag
+  J=.5*(np.einsum('k,bkt->bt',self.d1,xx)+np.einsum('k,bkt->bt',self.d2,yy))
+  D=.5*(np.einsum('k,bkt->bt',self.e1,xx)+np.einsum('k,bkt->bt',self.e2,yy))
+  # conditional covariance from complex Gaussian Wick identity, real/imag variance V
+  cv=self.noisecov+np.einsum('k,bksi,ksitj,bktj->bst',self.d1**2,x.conj(),self.V,x,optimize=True).real+np.einsum('k,bkis,kist,bkit->bst',self.d2**2,y.conj(),self.H,y,optimize=True).real
+  return w,J,D,cv
+
+def run(T,n,steps,seed):
+ E=Est(T); O=E.obj; rng=np.random.default_rng(seed); shape=(n,4,8*T)
+ normal=lambda:rng.normal(size=shape)+1j*rng.normal(size=shape)
+ # directions orthonormal path modes (free boundary)
+ Q=eigh(O.L)[1].T; ps=[O.prep(np.zeros(T),d) for d in Q]
+ z=normal(); w=O.weights(E.p,z); step=.55/np.sqrt(T/2); acc=0; burn=steps//4; count=0
+ Jsum=np.zeros((n,T)); Msum=np.zeros((n,T,T)); Ksum=Msum.copy(); Ds=Jsum.copy(); deriv=np.zeros((n,T))
+ for i in range(steps):
+  zz=np.sqrt(1-step**2)*z+step*normal(); ww=O.weights(E.p,zz); take=np.log(rng.random(n))<ww-w; z[take]=zz[take];w[take]=ww[take];acc+=take.sum()
+  if i>=burn and i%8==0:
+   w0,J,D,C=E.eval(z); assert np.max(abs(w0-w))<1e-10
+   Jsum+=J; Ds+=D; Msum+=C+J[:,:,None]*J[:,None,:]
+   # exact charge conjugation symmetry E J=0, no sample-mean bias correction
+   Ksum+=D[:,:,None]*np.eye(T)-(C+J[:,:,None]*J[:,None,:]);count+=1
+   for j,p in enumerate(ps):
+    _,u,v=O.weights(p,z,True); deriv[:,j]+=p[-1]-v-u*u
+ K=Ksum/count; M=Msum/count; J=Jsum/count; der=deriv/count
+ direct=np.einsum('it,nts,is->ni',Q,K,Q) if False else np.einsum('it,nts,is->ni',Q,K,Q)
+ # indices t,s on K; above n,t,s; Q rows i
+ avg=lambda x:x.mean(0).tolist(); se=lambda x:(x.std(0,ddof=1)/np.sqrt(n)).tolist()
+ result=dict(T=T,seed=seed,chains=n,steps=steps,burn=burn,samples=count,step=step,acceptance=acc/(n*steps),J=avg(J),J_se=se(J),cov=avg(M),cov_se=se(M),H=avg(K),H_se=se(K),path_directions=Q.tolist(),direct_modes=avg(direct),direct_se=se(direct),derivative_modes=avg(der),derivative_se=se(der),paired_diff=avg(direct-der),paired_se=se(direct-der),H_eigs=np.linalg.eigvalsh(K.mean(0)).tolist(),chain_direct=direct.tolist(),chain_derivative=der.tolist())
+ print(json.dumps(result),flush=True)
+ assert .05<result['acceptance']<.95
+if __name__=='__main__':run(int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5]))
+
+
+===== dynamic.py =====
+"""Time-dependent transverse holonomy; reduced native portal. Conditional model."""
+import numpy as np
+from flux import g,l,U,P,mu,c,qmc,ndtri
+from scipy.linalg import eigh
+import sys,json
+A=g['Eglobal'].T@U; B=g['C']@g['Iico']
+# Site-time and Fourier momentum; flux differences are physical in temporal gauge.
+class Dyn:
+ def __init__(self,T):
+  self.T=T; D=np.diff(np.eye(T),axis=0); self.L=D.T@D; self.k=2*np.pi*np.arange(4)/4
+ def mats(self,f,d):
+  T=self.T; out=[]
+  for q,m in [(1,l),(2,mu)]:
+   ang=self.k[:,None]-q*f[None,:]/4
+   v=2*c*(1-np.cos(ang)); vp=-2*c*q/4*np.sin(ang)*d; vpp=2*c*(q/4)**2*np.cos(ang)*d*d
+   eye=np.eye(T); M=c*self.L+v[:,None,:,None]*eye+m[None,:,None,None]*eye
+   Mp=vp[:,None,:,None]*eye; Mpp=vpp[:,None,:,None]*eye
+   I=np.linalg.inv(M); Ip=-I@Mp@I; Ipp=2*I@Mp@I@Mp@I-I@Mpp@I
+   logdet=np.linalg.slogdet(M)[1].sum(); cur=np.trace(I@Mpp-I@Mp@I@Mp,axis1=-2,axis2=-1).sum()
+   out.append((I,Ip,Ipp,logdet,cur))
+  return out
+ def prep(self,f,d):
+  a,b=self.mats(f,d); T=self.T
+  def cov(I):return np.einsum('kist,ai,bi->ksatb',I,A,A,optimize=True).reshape(4,8*T,8*T)
+  C,Cp,Cpp=map(cov,a[:3]); R=np.linalg.cholesky(C); Ri=np.linalg.inv(R)
+  def low(x):return np.tril(x,-1)+np.eye(8*T)*np.diagonal(x,axis1=-2,axis2=-1)[:,None,:]/2
+  Rp=R@low(Ri@Cp@Ri.transpose(0,2,1)); Rpp=R@low(Ri@(Cpp-2*Rp@Rp.transpose(0,2,1))@Ri.transpose(0,2,1))
+  assert np.max(abs(Rp@R.transpose(0,2,1)+R@Rp.transpose(0,2,1)-Cp))<1e-11
+  return R,Rp,Rpp,b[:3],a[3]+b[3],a[4]+b[4]
+ def weights(self,p,z,deriv=False):
+  R,Rp,Rpp,(H,Hp,Hpp),_,_=p; T=self.T
+  def site(R):
+   u=np.einsum('kij,bkj->bki',R,z).reshape(-1,4,T,8)@B.T
+   return np.fft.ifft(u,axis=1,norm='ortho')
+  def source(u):return np.fft.fft(u@P,axis=1,norm='ortho').transpose(0,1,3,2)
+  def dot(a,M,b):return np.einsum('bkis,kist,bkit->b',a.conj(),M,b,optimize=True).real
+  u=site(R); h=source(u*u); I=np.broadcast_to(np.eye(T),H.shape); F=-.25*I+.5*H
+  w=dot(h,F,h)
+  assert w.max()<1e-10
+  if not deriv:return w
+  up=site(Rp); upp=site(Rpp); hp=source(2*u*up); hpp=source(2*(up*up+u*upp))
+  wp=2*dot(hp,F,h)+.5*dot(h,Hp,h)
+  wpp=2*dot(hp,F,hp)+2*dot(hpp,F,h)+2*dot(hp,Hp,h)+.5*dot(h,Hpp,h)
+  return w,wp,wpp
+
+def run(T,pow,reps):
+ obj=Dyn(T); dirs=[np.ones(T),(-1.)**np.arange(T)] if T>1 else [np.ones(T)]; dirs += [np.eye(T)[0]] if T>1 else []
+ eps=.04; results=[]
+ for j,d in enumerate(dirs):
+  p=obj.prep(np.zeros(T),d); pm=obj.prep(-eps*d,d); pp=obj.prep(eps*d,d); small=1e-4
+  z=np.random.default_rng(123).normal(size=(12,4,T*8,2)); z=z[...,0]+1j*z[...,1]
+  w,wp,wpp=obj.weights(p,z,True); wm=obj.weights(obj.prep(-small*d,d),z); wplus=obj.weights(obj.prep(small*d,d),z)
+  assert np.max(abs((wplus-wm)/(2*small)-wp))<1e-6
+  assert np.max(abs((wplus+wm-2*w)/small**2-wpp))<2e-5
+  r=[]
+  for seed in range(reps):
+   rng=qmc.Sobol(64*T,scramble=True,seed=771+seed); ac=np.zeros(5)
+   for i in range(0,2**pow,128):
+    z=ndtri(rng.random(min(128,2**pow-i))).reshape(-1,4,T*8,2); z=z[...,0]+1j*z[...,1]
+    w,wp,wpp=obj.weights(p,z,True); v=np.exp(w)
+    ac += [v.sum(),np.sum(v*(wpp+wp*wp)),np.exp(obj.weights(pm,z)).sum(),np.exp(obj.weights(pp,z)).sum(),np.sum(v*v)]
+   # Antithetic Z, not F; F is even under simultaneous charge conjugation.
+   f=p[-1]-ac[1]/ac[0]; fd=(pp[-2]+pm[-2]-2*p[-2]-2*np.log((ac[2]+ac[3])/(2*ac[0])))/eps**2
+   assert abs(fd-f)<.002,(fd,f)
+   r.append([f,fd,p[-1],ac[0]**2/ac[4]])
+  r=np.array(r); results.append(r); print(json.dumps(dict(T=T,power=pow,d=d.tolist(),mean=r.mean(0).tolist(),se=(r.std(0,ddof=1)/np.sqrt(reps)).tolist(),replicas=r.tolist())),flush=True)
+ if T==2:
+  x,y,z=results; diag=(x[:,0]+y[:,0])/4; cross=(x[:,0]-y[:,0])/4
+  print('H_diag/offdiag/one_site_closure', np.mean(diag),np.mean(cross),np.mean(diag-z[:,0]),'cross_SE',np.std(cross,ddof=1)/np.sqrt(reps),flush=True)
+if __name__=='__main__':
+ for T,p in [(1,12),(2,12),(2,15),(4,11)]:run(T,p,4)
+
+
+===== flux.py =====
+#!/usr/bin/env python3
+"""Full 49 vertex / 8 hidden static-flux square-tube integration, conditional extension.
+Usage: OPENBLAS_NUM_THREADS=1 python flux.py /tmp/nov7.py
+"""
+import numpy as np, sys, hashlib, json
+from pathlib import Path
+from scipy.linalg import eigh
+from scipy.special import ndtri, logsumexp
+from scipy.stats import qmc
+src=Path(sys.argv[1]).read_bytes()
+assert hashlib.sha1(b'blob '+str(len(src)).encode()+b'\0'+src).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s=src.decode().split('# For any 50-component complex vertex scalar')[0]
+s='\n'.join(l for l in s.splitlines() if not l.startswith(('Delta=','eta=')))
+g={};exec(s,g)
+ids=np.concatenate([np.arange(a['offset'],a['offset']+a['V']) for a in g['geom'].values()]);K=(g['D']@g['D']+g['Cbridge'])[np.ix_(ids,ids)]
+l,U=eigh(K); assert abs(l[0])<1e-10 and l[1]>0
+l=l[1:];U=U[:,1:];X=g['C']@g['Plinear']@U
+p=[]
+for P in (g['P3'],g['P5']):
+ w,v=eigh(P);p.append(v[:,w>.5])
+P=np.concatenate(p,axis=1); mu=np.repeat([18.,16.],4);c=g['r']**2
+assert np.linalg.norm(P.T@P-np.eye(8))<1e-10
+# Static holonomy Phi shared over open temporal slices; c/2|z'-e^{iA}z|^2,
+# charge 2 for y, both spatial and temporal. Bare spatial coefficient .5 is a declared DEC relative unit.
+# Diagonalize temporal free-end path Laplacian, unitary discrete spatial Fourier.
+class Tube:
+ def __init__(self,T):
+  self.T=T; Lt=np.zeros((T,T))
+  for i in range(T-1):
+   Lt[i,i]+=1;Lt[i+1,i+1]+=1;Lt[i,i+1]-=1;Lt[i+1,i]-=1
+  self.lt,self.Q=eigh(Lt);self.k=2*np.pi*np.arange(4)/4
+  # only 8 portal input coordinates are needed, covariance per Fourier mode exact.
+  self.A=g['Eglobal'].T@U
+  self.B=g['C']@g['Iico']
+  assert np.linalg.norm(self.B@self.A-X)<1e-10
+ def mats(self,phi):
+  out=[]
+  for charge,base in [(1,l),(2,mu)]:
+   t=self.k-charge*phi/4
+   a=base[None,None,:]+c*self.lt[:,None,None]+2*c*(1-np.cos(t))[None,:,None]
+   da=-2*c*(charge/4)*np.sin(t); dda=2*c*(charge/4)**2*np.cos(t)
+   out.append((a,da[None,:,None],dda[None,:,None]))
+  return out
+ def gauss(self,phi):
+  return -sum(np.log(a).sum() for a,_,_ in self.mats(phi))
+ def eval(self,phi,normal,full=False):
+  # normal complex standard with E|normal|^2=2; use full native 49 modes for exact current estimator.
+  (a,da,dda),(b,db,ddb)=self.mats(phi)
+  z=normal/np.sqrt(a)
+  # unitary temporal inverse then spatial inverse; x in face coordinates
+  u=np.einsum('btki,fi->btkf',z,X,optimize=True)
+  u=np.fft.ifft(u,axis=2,norm='ortho');u=np.einsum('st,btkf->bskf',self.Q,u,optimize=True)
+  h=(u*u)@P
+  h=np.einsum('st,bskf->btkf',self.Q,h,optimize=True);h=np.fft.fft(h,axis=2,norm='ortho')
+  h2=abs(h)**2
+  logw=np.sum(h2*(-.25+.5/b),axis=(1,2,3));assert logw.max()<=1e-10
+  if not full:return logw
+  # J=S', D=S''; conditional Gaussian y mean h/b and E|noise|^2=2/b.
+  z2=abs(z)**2;m2=h2/b**2
+  axes=(1,2,3)
+  j=.5*np.sum(da*z2+0.,axis=axes)+.5*np.sum(db*(m2+2/b),axis=axes)
+  d=.5*np.sum(dda*z2,axis=axes)+.5*np.sum(ddb*(m2+2/b),axis=axes)
+  v=np.sum(db**2*(1/b**2+m2/b),axis=axes)
+  return logw,j,d,v
+ def small_exact(self,phi):
+  # independent direct real-space determinant at any volume; matter free control.
+  S=np.zeros((4,4),complex)
+  for i in range(4):
+   j=(i+1)%4;S[i,i]+=1;S[j,j]+=1;S[j,i]-=np.exp(1j*phi/4);S[i,j]-=np.exp(-1j*phi/4)
+  Lt=self.Q@np.diag(self.lt)@self.Q.T
+  # separate independent internal eigenvalues, no use of Fourier eigenvalues of square
+  val=0
+  for charge,base in [(1,l),(2,mu)]:
+   Z=np.zeros((4,4),complex)
+   for i in range(4):
+    j=(i+1)%4;Z[i,i]+=1;Z[j,j]+=1;Z[j,i]-=np.exp(1j*charge*phi/4);Z[i,j]-=np.exp(-1j*charge*phi/4)
+   Q=c*(np.kron(Lt,np.eye(4))+np.kron(np.eye(self.T),Z))
+   for mass in base:val-=np.linalg.slogdet(Q+mass*np.eye(4*self.T))[1]
+  return val
+
+def run(T,pow2,rep):
+ tube=Tube(T);phis=[0.,.04,.08,np.pi/2,np.pi,2*np.pi]
+ for phi in phis:assert abs(tube.gauss(phi)-tube.small_exact(phi))<1e-9
+ # qmc full native vertex dimension; process batches to limit memory
+ dim=2*T*4*49; M=2**pow2; results=[]
+ for r in range(rep):
+  rng=qmc.Sobol(dim,scramble=True,seed=2081+37*r+T)
+  acc=np.zeros((len(phis),5)); n=0
+  for start in range(0,M,128):
+   count=min(128,M-start)
+   a=ndtri(rng.random(count)).reshape(count,T,4,49,2)
+   z=a[...,0]+1j*a[...,1]
+   for i,phi in enumerate(phis):
+    v=tube.eval(phi,z,full=(i==0));
+    if i==0:
+     w,j,d,var=v; w=np.exp(w);acc[i]+=np.array([w.sum(),(w*j).sum(),(w*j*j).sum(),(w*d).sum(),(w*var).sum()])
+    else:acc[i,0]+=np.exp(v).sum()
+   n+=count
+  avg=acc[:,0]/n; f=np.array([tube.gauss(phi) for phi in phis])+np.log(avg);f-=f[0]
+  a=acc[0]/acc[0,0];cur=a[3]-a[2]+a[1]**2-a[4]
+  # finite-difference curvature extrapolated O(h^4); charge conjugation even.
+  fd=(4*(-2*f[1]/phis[1]**2)-(-2*f[2]/phis[2]**2))/3
+  bare=.5*T
+  results.append([*avg,*f,fd,cur,a[1],bare])
+ results=np.array(results);m=results.mean(0);se=results.std(0,ddof=1)/np.sqrt(rep) if rep>1 else np.zeros_like(m)
+ print(json.dumps(dict(T=T,power=pow2,rep=rep,phi=phis,mean=m.tolist(),se=se.tolist(),gauss_flux=[tube.gauss(x)-tube.gauss(0) for x in phis],columns=['weight']*6+['logZrelative']*6+['fd_curvature','connected_current_curvature','mean_current','bare_spatial_curvature'],per_rep=results.tolist())),flush=True)
+if __name__=='__main__':
+ print('native',dict(mass_min=float(l.min()),mass_max=float(l.max()),portal_rank=int(np.linalg.matrix_rank(X)),c=c),flush=True)
+ for T,power,rep in [(1,10,4),(1,12,4),(2,11,4),(4,10,4)]:run(T,power,rep)
+
+
+===== verify.py =====
+"""Independent pointwise check using fixed-portal effective action and direct Gaussian conditional currents."""
+from connected import *
+
+def check(T):
+ E=Est(T); O=E.obj;rng=np.random.default_rng(183+T);z=rng.normal(size=(6,4,T*8))+1j*rng.normal(size=(6,4,T*8));v=np.einsum('kij,bkj->bki',E.R,z)
+ w,J,D,C=E.eval(z); B0=np.fft.ifft(v.reshape(-1,4,T,8)@B.T,axis=1,norm='ortho');h=np.fft.fft((B0*B0)@P,axis=1,norm='ortho').transpose(0,1,3,2)
+ def action(f):
+  a,b=O.mats(f,np.ones(T));I=a[0];H=b[0];Cov=np.einsum('kist,ai,bi->ksatb',I,A,A,optimize=True).reshape(4,8*T,8*T)
+  q=.5*np.einsum('bki,kij,bkj->b',v.conj(),np.linalg.inv(Cov),v,optimize=True).real
+  wh=(-.25*np.sum(abs(h)**2,axis=(1,2,3))+.5*np.einsum('bkis,kist,bkit->b',h.conj(),H,h,optimize=True).real)
+  return a[3]+b[3]+np.linalg.slogdet(Cov)[1].sum()+q-wh
+ # subtract baseline to avoid unnecessary large offsets (still finite-difference cancellation)
+ f=np.zeros(T);base=action(f);eps=1e-3;err1=0.;err2=0.
+ dirs=[np.eye(T)[i] for i in range(T)]+[np.ones(T),rng.normal(size=T)]
+ for d in dirs:
+  plus=action(eps*d);minus=action(-eps*d);fd1=(plus-minus)/(2*eps);fd2=(plus+minus-2*base)/eps**2
+  exact1=J@d;exact2=D@(d*d)-np.einsum('i,bij,j->b',d,C,d)
+  err1=max(err1,np.max(abs(fd1-exact1)));err2=max(err2,np.max(abs(fd2-exact2)))
+ print(json.dumps(dict(T=T,dirs=len(dirs),points=len(z),gradient_error=err1,conditional_hessian_error=err2)))
+ assert err1<2e-6 and err2<5e-5
+for T in (2,4,8):check(T)
+
+
+===== b4.json =====
+{"T": 4, "n": 12, "sweeps": 240, "burn": 80, "measurements_per_chain": 40, "seed": 6101, "step": 0.8, "acceptance": 0.490625, "direct": [0.06551100471752042, 0.07404734288052163, 0.10173969505414844, 0.095599656528871], "direct_se": [0.009314374394858565, 0.007420498838086071, 0.007121436047209637, 0.00510336961518836], "derivative": [0.07881339384227726, 0.09438239443046925, 0.10381021460478523, 0.10662908545797384], "derivative_se": [0.0018712312502508317, 0.002027166073066205, 0.0016730969517451755, 0.0016637726077603004], "paired_diff": [-0.013302389124756842, -0.02033505154994761, -0.002070519550636771, -0.011029428929102863], "paired_se": [0.009061170789750236, 0.007727354178832235, 0.00801251085496419, 0.006222717522474327], "Rhat": [[1.0047939750996848, 1.0242724659752704], [0.9971770843763207, 1.014980723661642], [1.002515636176792, 1.0198890780484147], [0.995906723760485, 1.0274163860404002]], "ess": [[480.0, 317.4737248835129], [456.37493177549777, 330.58712060635565], [480.0, 268.4713560374764], [480.0, 321.07456174633154]], "paired_ess": [480.0, 441.03632028058246, 480.0, 480.0], "H": [[0.08685893443834385, -0.01627869437364966, -0.0018356507946643435, 0.00283217828566942], [-0.01627869437364966, 0.08158991515218686, -0.004030328104531306, -0.0018356507946643442], [-0.0018356507946643442, -0.004030328104531306, 0.08158991515218686, -0.01627869437364966], [0.00283217828566942, -0.0018356507946643435, -0.01627869437364966, 0.08685893443834385]], "H_se": [[0.008117044702487941, 0.0038506556718518837, 0.003462081286918294, 0.003941598596437734], [0.0038506556718518837, 0.0055325451325312965, 0.003622995896135155, 0.003462081286918294], [0.003462081286918294, 0.003622995896135155, 0.0055325451325312965, 0.0038506556718518837], [0.003941598596437734, 0.003462081286918294, 0.0038506556718518837, 0.008117044702487941]], "H_eigs": [0.06452239253138657, 0.07035849683182561, 0.099288502577567, 0.10272830724028224], "reflection_residual": [[0.01928329186100386, -0.008343497635566627, -0.0036339453383111395, -6.4798020464953994e-21], [-0.008343497635566627, -0.00016038693251110964, -1.1203422449016878e-19, 0.003633945338311141], [-0.003633945338311141, 1.1203422449016878e-19, 0.00016038693251110964, 0.008343497635566627], [6.4798020464953994e-21, 0.0036339453383111395, 0.008343497635566627, -0.01928329186100386]], "reflection_se": [[0.01174536268760736, 0.004155480170498764, 0.005923068535460101, 1.2796377073435889e-20], [0.004155480170498764, 0.011476243647129512, 1.8753940505986756e-19, 0.005923068535460101], [0.005923068535460101, 1.8753940505986756e-19, 0.011476243647129512, 0.004155480170498764], [1.2796377073435889e-20, 0.005923068535460101, 0.004155480170498764, 0.01174536268760736]], "mean_J": [-0.0035403564657084004, -0.023941080016857935, -0.011133304395998458, 0.01319551944090408], "mean_J_se": [0.02538461990642759, 0.014934655287144152, 0.01194051559558998, 0.01720436095586047], "cold_start": [[0.07309094254531594, 0.08080731121332828], [0.07269179804584971, 0.09586618102493621], [0.09136839800955361, 0.10505915470826578], [0.08652808674223078, 0.1082579764530397]], "gaussian_start": [[0.05793106688972487, 0.07681947647122624], [0.07540288771519356, 0.09289860783600229], [0.1121109920987433, 0.10256127450130464], [0.10467122631551119, 0.105000194462908]], "chain": [[[0.07220667450237386, 0.084610816908027], [0.051077994510691574, 0.10308119127109705], [0.10303300644243343, 0.10990714845460973], [0.10013713809708968, 0.11021163913578894]], [[0.020512860554419837, 0.08242603922595655], [0.025862878816451097, 0.09774451596804568], [0.09656295839178392, 0.10623549648217223], [0.06060650409042434, 0.10979811602100031]], [[0.08434062826442074, 0.07465234352785483], [0.10843880750920945, 0.09208207872406024], [0.11640067598213388, 0.0992961989090727], [0.0866594841652116, 0.10202512350343632]], [[0.09247630227191359, 0.08490511872621885], [0.10829981789698089, 0.09651978273459552], [0.05878810674375663, 0.10811926808115165], [0.07388910821559035, 0.1125598838806761]], [[0.10339652206060064, 0.07582761227650583], [0.05262419399007795, 0.09021640512909583], [0.09458050855686304, 0.10068398582797522], [0.1151918978861787, 0.10280460294669427]], [[0.06561266761816696, 0.0824219366154065], [0.08984709555168736, 0.09555311232272293], [0.07884513194035078, 0.1061128304946132], [0.08268438799888997, 0.11214849323064224]], [[0.10615044348267659, 0.0753080042100373], [0.10537263000529647, 0.09296147908736346], [0.1264999796884783, 0.10080491028961074], [0.11749775135640779, 0.09931837329532826]], [[0.04639981168636266, 0.0827221145178347], [0.06493190568496678, 0.10005517917947934], [0.09016974890424319, 0.10738222636172068], [0.10992298376751948, 0.11027339393307015]], [[0.01074606148498132, 0.07573378410921469], [0.07267559765799561, 0.09134437772689177], [0.12336825434068414, 0.10613540253663409], [0.10486949651685806, 0.10653759165177393]], [[0.02858529648569248, 0.0626289127406041], [0.057335391976252745, 0.07673167935521245], [0.12101631344190149, 0.08861208014579783], [0.11208544757535877, 0.09435687259318831]], [[0.06833396040290593, 0.0793980861350265], [0.07536687001048624, 0.09348449977606348], [0.14052834266749553, 0.10506200837297648], [0.09498300001462501, 0.11119603463072929]], [[0.08737082779573029, 0.08512595711464012], [0.0767349309561635, 0.10281443189100323], [0.07108331354965702, 0.10737101930108806], [0.08866867866229806, 0.10831890067335803]]]}
+
+
+===== b8.json =====
+{"T": 8, "n": 12, "sweeps": 320, "burn": 106, "measurements_per_chain": 53, "seed": 6102, "step": 0.8, "acceptance": 0.5215169270833333, "direct": [0.06035639430887225, 0.09125866714404378, 0.07193194734548711, 0.09077848324350536, 0.08819586130573165, 0.09075301444817054, 0.10267982358539142, 0.09156253461775982], "direct_se": [0.0054692983519949705, 0.006186684515880311, 0.0066195929276790496, 0.005173766462378213, 0.0051380233938780545, 0.004568586410936694, 0.0042507122971312886, 0.005392420689790678], "derivative": [0.06902943927400117, 0.07914337704816414, 0.08041432083552046, 0.08492287194972298, 0.09153857254572396, 0.09700211871924425, 0.09923186536989947, 0.0984422966729121], "derivative_se": [0.0009744173947549642, 0.00109018090873041, 0.0010457661180912794, 0.0010758554772821065, 0.0007718352830249331, 0.0005894308893599456, 0.0007560508660226326, 0.00046324709845087903], "paired_diff": [-0.008673044965128914, 0.012115290095879624, -0.008482373490033335, 0.005855611293782385, -0.0033427112399923146, -0.006249104271073722, 0.0034479582154919365, -0.006879762055152274], "paired_se": [0.005219911232150973, 0.0069129881033718876, 0.006903634299321744, 0.005846932504091523, 0.005451943621980004, 0.004737514540964845, 0.0045659047171396116, 0.005509971355351571], "Rhat": [[0.9985327929060355, 1.0139296638194368], [1.001346700066768, 1.0070319397028435], [1.0021922561942163, 1.008448473030465], [1.0005687270127206, 1.0120384800237854], [0.9992276084028067, 1.0051984564240783], [0.9979781184292037, 0.9991337511821412], [1.0002078734135749, 1.0041388727806844], [1.0019449604518735, 0.9959076426345338]], "ess": [[555.0036221721668, 500.91623732012437], [574.2222264709281, 515.7526610896398], [583.4918988100859, 480.37439919292115], [606.2224523324171, 496.96808694358907], [600.8507429075788, 479.8852833064424], [636.0, 433.3448812396298], [529.3343547903369, 503.87427607507664], [520.056583628199, 454.54132523465944]], "paired_ess": [547.4440272890755, 555.3063339352582, 556.2743128260142, 593.3292102214684, 595.0696825548774, 636.0, 513.2375599989687, 497.34526985690235], "H": [[0.10891236548095522, -0.013852357761820209, -0.001025544322468261, -0.0023499754441492528, -0.0023670828616247706, -0.0008920348580698095, -0.0070870864440614875, -0.008038101718132974], [-0.013852357761820207, 0.08608626642275892, -0.008717839331406223, 0.004008326886045007, 0.002948065992905312, 0.0004051399790429209, -0.002544202455793236, -0.0070870864440614875], [-0.0010255443224682608, -0.008717839331406225, 0.08328402537483903, -0.009344657436059353, -0.0025941790533306063, -0.0032727479166946584, 0.0004051399790429209, -0.0008920348580698095], [-0.002349975444149253, 0.004008326886045007, -0.009344657436059353, 0.06547570572092783, -0.006739284363377632, -0.002594179053330607, 0.002948065992905312, -0.0023670828616247706], [-0.0023670828616247706, 0.002948065992905312, -0.002594179053330607, -0.006739284363377632, 0.06547570572092783, -0.009344657436059353, 0.004008326886045007, -0.002349975444149253], [-0.0008920348580698095, 0.0004051399790429209, -0.0032727479166946584, -0.0025941790533306063, -0.009344657436059353, 0.08328402537483903, -0.008717839331406225, -0.0010255443224682608], [-0.0070870864440614875, -0.002544202455793236, 0.0004051399790429209, 0.002948065992905312, 0.004008326886045007, -0.008717839331406223, 0.08608626642275892, -0.013852357761820207], [-0.008038101718132974, -0.0070870864440614875, -0.0008920348580698095, -0.0023670828616247706, -0.0023499754441492528, -0.001025544322468261, -0.013852357761820209, 0.10891236548095522]], "H_se": [[0.005439581698345441, 0.003010647673651726, 0.002616277881601269, 0.0025493836264679558, 0.0026932123280796277, 0.003208175747949335, 0.001966661261100697, 0.004294068370803185], [0.003010647673651726, 0.0030155258952057943, 0.0019443036480538078, 0.0031265578812625034, 0.002432805130292523, 0.0020881630586927647, 0.002722389691820464, 0.001966661261100697], [0.002616277881601269, 0.001944303648053808, 0.0055862721515682525, 0.0025213575453638445, 0.0013812323892173795, 0.00369562870808998, 0.0020881630586927647, 0.003208175747949335], [0.0025493836264679558, 0.0031265578812625034, 0.0025213575453638445, 0.0043340357879759345, 0.003285530584082977, 0.0013812323892173795, 0.002432805130292523, 0.0026932123280796277], [0.0026932123280796277, 0.002432805130292523, 0.0013812323892173795, 0.003285530584082977, 0.0043340357879759345, 0.0025213575453638445, 0.0031265578812625034, 0.0025493836264679558], [0.003208175747949335, 0.0020881630586927647, 0.00369562870808998, 0.0013812323892173795, 0.0025213575453638445, 0.0055862721515682525, 0.001944303648053808, 0.002616277881601269], [0.001966661261100697, 0.002722389691820464, 0.0020881630586927647, 0.002432805130292523, 0.0031265578812625034, 0.0019443036480538078, 0.0030155258952057943, 0.003010647673651726], [0.004294068370803185, 0.001966661261100697, 0.003208175747949335, 0.0026932123280796277, 0.0025493836264679558, 0.002616277881601269, 0.003010647673651726, 0.005439581698345441]], "H_eigs": [0.052815135946169836, 0.06567328274189768, 0.06914833486588073, 0.07968078725663699, 0.08807198985404094, 0.09690952911030176, 0.11660361800337396, 0.11861404822065985], "reflection_residual": [[0.009298677004512387, 0.0021652499539105917, 0.002872660381519914, -0.0033741616377486413, -0.00944134239915379, 0.005317437272222056, 0.0023138103981809317, 0.0], [0.002165249953910591, -0.01113985691462315, -0.006065472954927194, -0.002474948863390131, 0.00535979554601817, 0.0035268135950930726, 2.5291125264715666e-21, -0.0023138103981809317], [0.0028726603815199155, -0.006065472954927194, -0.0017832348232392503, -0.0009235717039288976, -0.007361944690248641, -1.1410972157350385e-20, -0.0035268135950930726, -0.005317437272222056], [-0.0033741616377486413, -0.002474948863390131, -0.0009235717039288979, 0.014314732707664896, -3.5185428993869198e-19, 0.007361944690248641, -0.00535979554601817, 0.00944134239915379], [-0.00944134239915379, 0.00535979554601817, -0.007361944690248641, 3.5185428993869198e-19, -0.014314732707664896, 0.0009235717039288979, 0.002474948863390131, 0.0033741616377486413], [0.005317437272222056, 0.0035268135950930726, 1.1410972157350385e-20, 0.007361944690248641, 0.0009235717039288976, 0.0017832348232392503, 0.006065472954927194, -0.0028726603815199155], [0.0023138103981809317, -2.5291125264715666e-21, -0.0035268135950930726, -0.00535979554601817, 0.002474948863390131, 0.006065472954927194, 0.01113985691462315, -0.002165249953910591], [0.0, -0.0023138103981809317, -0.005317437272222056, 0.00944134239915379, 0.0033741616377486413, -0.002872660381519914, -0.0021652499539105917, -0.009298677004512387]], "reflection_se": [[0.00888008972317425, 0.006939880595685484, 0.005658157158397267, 0.006181813303680932, 0.006030241971240279, 0.005036594834057945, 0.005083893558549179, 0.0], [0.006939880595685484, 0.009164713506137278, 0.003789525664467921, 0.003481237286412191, 0.005368583219548756, 0.004410847552588945, 1.6177638854045836e-21, 0.005083893558549179], [0.005658157158397267, 0.0037895256644679205, 0.007955095645846367, 0.0031445650541583894, 0.0062648810680205405, 2.0940704700596605e-20, 0.004410847552588945, 0.005036594834057945], [0.006181813303680932, 0.0034812372864121916, 0.003144565054158389, 0.011223073000211043, 1.532755742597068e-19, 0.0062648810680205405, 0.005368583219548756, 0.006030241971240279], [0.006030241971240279, 0.005368583219548756, 0.0062648810680205405, 1.532755742597068e-19, 0.011223073000211043, 0.003144565054158389, 0.0034812372864121916, 0.006181813303680932], [0.005036594834057945, 0.004410847552588945, 2.0940704700596605e-20, 0.0062648810680205405, 0.0031445650541583894, 0.007955095645846367, 0.0037895256644679205, 0.005658157158397267], [0.005083893558549179, 1.6177638854045836e-21, 0.004410847552588945, 0.005368583219548756, 0.003481237286412191, 0.003789525664467921, 0.009164713506137278, 0.006939880595685484], [0.0, 0.005083893558549179, 0.005036594834057945, 0.006030241971240279, 0.006181813303680932, 0.005658157158397267, 0.006939880595685484, 0.00888008972317425]], "mean_J": [0.017475655530717598, -0.012500667974814403, -0.006317621891888127, -0.013295269670041245, 0.008432660002555154, -6.383072771929132e-05, -0.009307508673246069, -0.008974078662230593], "mean_J_se": [0.01985782071470275, 0.014978929351573553, 0.01278242358025571, 0.01434342862327777, 0.013383303636748287, 0.01642574208599553, 0.011166087121429163, 0.014482412232441049], "cold_start": [[0.055762886201496546, 0.06840536526613458], [0.09133501466191885, 0.07812907413100359], [0.07134481670405811, 0.07980882090550133], [0.09183658419928993, 0.08389514089038674], [0.08934984052503904, 0.09119606129875713], [0.09693868877573199, 0.09671686760566987], [0.10675067323471765, 0.09884658725533442], [0.0952771273744858, 0.0986114815176803]], "gaussian_start": [[0.06494990241624794, 0.06965351328186774], [0.0911823196261687, 0.08015767996532468], [0.07251907798691613, 0.08101982076553958], [0.08972038228772078, 0.08595060300905921], [0.08704188208642426, 0.09188108379269082], [0.08456734012060907, 0.09728736983281865], [0.09860897393606516, 0.09961714348446453], [0.08784794186103383, 0.0982731118281439]], "chain": [[[0.062368600206639244, 0.06850196672362205], [0.1136134810346953, 0.07752655233881349], [0.05889267979381029, 0.07871168939467342], [0.10363999233877987, 0.08238202247944813], [0.0784022169963924, 0.09170974442656032], [0.09990816114734413, 0.09748903152043623], [0.11682590066388884, 0.10052377251220063], [0.07523537889914116, 0.09969077090185247]], [[0.028255968152996646, 0.0726859612143504], [0.057780423151652216, 0.08104788437858838], [0.08143660615938192, 0.0829858234013111], [0.06598420221256752, 0.08796532405183512], [0.09103669593628617, 0.09559106126329696], [0.10326418450836476, 0.10023523697907602], [0.07563398693076073, 0.10300982520067699], [0.08673381478878735, 0.10235992136195693]], [[0.047433945588621095, 0.06377167292281004], [0.10369471078541087, 0.07341853341370097], [0.10144019320986634, 0.07620137976089707], [0.0967785956974758, 0.0811747894032168], [0.11381450439967554, 0.08820912138176609], [0.11504537645336842, 0.0941366852484644], [0.11285310445347012, 0.09507911263643987], [0.09922699091489313, 0.09702394479860199]], [[0.07015523603953798, 0.0687836650917485], [0.06517684816797403, 0.07864374833144341], [0.047997092563648945, 0.08283222392839067], [0.10285516705421822, 0.0849490531672374], [0.0993356953176325, 0.09041987485772957], [0.07951590019979625, 0.09620019771056762], [0.10583709702974604, 0.09608557476966864], [0.09712384266199423, 0.09753891562484716]], [[0.04687119783917305, 0.0685951295935467], [0.10806220057486707, 0.0802601476531281], [0.03861068221541629, 0.07995020700622332], [0.07799185413677849, 0.08352457426364346], [0.081709922141577, 0.09118147343503305], [0.09568446391680138, 0.09580519721608881], [0.12278453584325043, 0.09837993491342266], [0.10469038334338623, 0.09761568747459949]], [[0.07949236938201125, 0.06809379605072978], [0.0996824242569135, 0.07787757867034717], [0.09969164628222486, 0.07817160194151244], [0.10376969375591971, 0.08337508197693955], [0.07180000835867066, 0.09006509242815677], [0.08821404642871696, 0.09643485695938615], [0.10656941448718987, 0.1000013034995978], [0.10865235363871288, 0.09743964894422376]], [[0.04264279373633033, 0.06898946525698393], [0.0863075684467227, 0.08178448694192644], [0.058685487506759754, 0.08106253161880078], [0.09037229437334396, 0.08836972605871549], [0.07262566840168168, 0.09224446974560005], [0.1013737460232861, 0.09750970109809647], [0.11800838734626862, 0.10015702731315276], [0.09787217555924535, 0.09929535795933622]], [[0.08426107521252285, 0.0693324042913555], [0.07408741090511685, 0.07849401260744253], [0.0792074750169885, 0.0793755145532438], [0.1019223639604049, 0.08303384081099761], [0.10917328395659125, 0.09186864753695591], [0.09372603108855511, 0.09855961667602842], [0.10185143128535444, 0.10060880134555826], [0.12013815132668747, 0.09707703718884399]], [[0.07975672958170112, 0.07256612374736626], [0.07762709876885766, 0.08357663573020642], [0.03999783530631344, 0.08510761461518683], [0.10847972207787093, 0.08902174530027179], [0.05703335281172989, 0.09274529105606578], [0.06584918429046388, 0.0978227349226725], [0.08286384348017212, 0.09787418950909829], [0.07845627819047259, 0.09755048298351018]], [[0.05427519448533846, 0.06953373156419608], [0.10608365087627235, 0.07983672623177378], [0.08745901379018955, 0.08146195682868934], [0.06156930054919558, 0.08699309363515537], [0.10762681485436144, 0.09293018090166655], [0.10165148767003143, 0.0969182424450662], [0.08617933837461611, 0.10008518778333698], [0.05424160490272755, 0.09709092859223728]], [[0.04473430604030207, 0.06283768662430007], [0.12707778110415313, 0.07204294669138364], [0.0711979779896338, 0.07323472101380181], [0.10958381130874943, 0.07778179643546217], [0.09925590058908688, 0.08614993548148137], [0.08320567652887464, 0.09324728988363111], [0.1042628932929001, 0.09591159389181912], [0.10478189744040703, 0.09901528069934978]], [[0.08402931544129284, 0.0746616682070046], [0.07591040765588947, 0.08521127158921532], [0.09856667831161174, 0.08587658596351487], [0.0663948014567599, 0.09050341581375279], [0.0765362719050944, 0.09534797803437518], [0.0615979151224433, 0.0996666339714171], [0.09848794983707958, 0.10306606106382177], [0.07159754374666291, 0.09960958354558591]]]}
+
+
+===== c8.json =====
+{"grid": 8, "power": 7, "replicas": 3, "models": ["bare", "matter_gaussian", "matter_portal"], "columns": ["cos0", "cos1", "connected_cos", "connected_complex_real", "sin0", "sin1"], "mean": [[0.29486494701064786, 0.2948649470106479, 0.0961643156126636, 0.20791961003505569, 6.938893903907228e-18, 2.7755575615628914e-17], [0.373945691124056, 0.3739456911240684, 0.10058748963129871, 0.228678661123655, -4.260480856999038e-15, 1.6361911825413245e-14], [0.3479507285543783, 0.36207408805773617, 0.09916484126721341, 0.22118731254064708, -4.427014310692812e-15, 1.6324904391259072e-14]], "se": [[0.0, 0.0, 0.0, 1.9626155733547187e-17, 0.0, 0.0], [0.0, 0.0, 0.0, 1.9626155733547187e-17, 0.0, 0.0], [0.006652594449654709, 0.0033793189262945993, 0.0011069489693182688, 0.0022235012933114087, 3.8839215091725304e-16, 1.287180924622926e-16]], "raw": [[[0.29486494701064786, 0.2948649470106479, 0.0961643156126636, 0.2079196100350557, 6.938893903907228e-18, 2.7755575615628914e-17], [0.373945691124056, 0.3739456911240684, 0.10058748963129871, 0.22867866112365504, -4.260480856999038e-15, 1.6361911825413245e-14], [0.3563850437481093, 0.3572312918153892, 0.1013651910052531, 0.22465149643822488, -3.920475055707584e-15, 1.657701753643437e-14]], [[0.29486494701064786, 0.2948649470106479, 0.0961643156126636, 0.2079196100350557, 6.938893903907228e-18, 2.7755575615628914e-17], [0.373945691124056, 0.3739456911240684, 0.10058748963129871, 0.22867866112365504, -4.260480856999038e-15, 1.6361911825413245e-14], [0.3526452365787269, 0.36857836293839813, 0.09785287915883334, 0.2218700593953593, -5.190292640122607e-15, 1.6243950629046822e-14]], [[0.29486494701064786, 0.2948649470106479, 0.0961643156126636, 0.2079196100350557, 6.938893903907228e-18, 2.7755575615628914e-17], [0.373945691124056, 0.3739456911240684, 0.10058748963129871, 0.22867866112365504, -4.260480856999038e-15, 1.6361911825413245e-14], [0.33482190533629874, 0.3604126094194211, 0.09827645363755377, 0.2170403817883571, -4.170275236248244e-15, 1.6153745008296028e-14]]]}
+
+
+===== c16.json =====
+{"grid": 16, "power": 8, "replicas": 3, "models": ["bare", "matter_gaussian", "matter_portal"], "columns": ["cos0", "cos1", "connected_cos", "connected_complex_real", "sin0", "sin1"], "mean": [[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.20791959084654552, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.3739453935149239, 0.1005867509510408, 0.22867861027987843, 2.55351295663786e-15, 5.374173328576148e-15], [0.3580805543088776, 0.3567328995308425, 0.09993027625925843, 0.2238702017799216, 3.847038428557899e-15, 5.285124190142672e-15]], "se": [[0.0, 0.0, 0.0, 1.9626155733547187e-17, 0.0, 0.0], [0.0, 3.925231146709437e-17, 0.0, 1.9626155733547187e-17, 0.0, 0.0], [0.005259035188474377, 0.003987354275192873, 0.0015256572456222469, 0.002159369987646215, 1.4014920798621783e-15, 2.7047844435316758e-17]], "raw": [[[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.2079195908465455, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.37394539351492384, 0.1005867509510408, 0.2286786102798784, 2.55351295663786e-15, 5.374173328576148e-15], [0.3476481887274787, 0.3523297774850844, 0.1019310562048322, 0.22588609877724344, 6.6491950834191016e-15, 5.2839677078253544e-15]], [[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.2079195908465455, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.37394539351492384, 0.1005867509510408, 0.2286786102798784, 2.55351295663786e-15, 5.374173328576148e-15], [0.36213627830114054, 0.3531763037709206, 0.1009250178110587, 0.2261699345994628, 2.3869795029440866e-15, 5.332539965152705e-15]], [[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.2079195908465455, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.37394539351492384, 0.1005867509510408, 0.2286786102798784, 2.55351295663786e-15, 5.374173328576148e-15], [0.36445719589801345, 0.3646926173365224, 0.09693475476188443, 0.21955457196305858, 2.5049406993105094e-15, 5.2388648974499574e-15]]]}
+
+
+===== c16fine.json =====
+{"grid": 16, "power": 10, "replicas": 4, "models": ["bare", "matter_gaussian", "matter_portal"], "columns": ["cos0", "cos1", "connected_cos", "connected_complex_real", "sin0", "sin1"], "mean": [[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.2079195908465455, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.37394539351492384, 0.1005867509510408, 0.2286786102798784, 2.55351295663786e-15, 5.374173328576148e-15], [0.3534696492611386, 0.3574878686132394, 0.10003826957932332, 0.2248634287613974, 2.643718577388654e-15, 4.9873299934333204e-15]], "se": [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0021974503527737964, 0.002361060644830989, 0.00038465292069776486, 0.00040183014263098866, 3.484139307983952e-16, 3.175199549302017e-16]], "raw": [[[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.2079195908465455, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.37394539351492384, 0.1005867509510408, 0.2286786102798784, 2.55351295663786e-15, 5.374173328576148e-15], [0.3519012432388336, 0.35620137953888453, 0.1003195047152621, 0.22475023918608944, 2.185751579730777e-15, 5.160802341031001e-15]], [[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.2079195908465455, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.37394539351492384, 0.1005867509510408, 0.2286786102798784, 2.55351295663786e-15, 5.374173328576148e-15], [0.3541251397328406, 0.36111277387587287, 0.09979918818603459, 0.22541305361143843, 2.6211671722009555e-15, 5.4262150328554526e-15]], [[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.2079195908465455, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.37394539351492384, 0.1005867509510408, 0.2286786102798784, 2.55351295663786e-15, 5.374173328576148e-15], [0.34869929232648966, 0.3513504515366532, 0.10092227636421544, 0.2255191311238207, 3.635980405647388e-15, 4.048844592929868e-15]], [[0.2948649002402206, 0.2948649002402206, 0.09616417405163148, 0.2079195908465455, 2.6020852139652106e-17, -1.9081958235744878e-17], [0.37394539351491357, 0.37394539351492384, 0.1005867509510408, 0.2286786102798784, 2.55351295663786e-15, 5.374173328576148e-15], [0.3591529217463904, 0.36128686950154704, 0.09911210905178117, 0.223771291124241, 2.131975151975496e-15, 5.31345800691696e-15]]]}
