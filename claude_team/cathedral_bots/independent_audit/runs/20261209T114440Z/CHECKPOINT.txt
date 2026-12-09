@@ -1,0 +1,163 @@
+# Independent audit — energy-resolved charge-one transfer and Wilson strip
+20261209T114440Z. Conditional constructive candidate for manager review, NOT physical gate closure. No RH work.
+
+Provenance: Manager 112925Z REPORT.md blob 9040e387196d629a3213e194bae7b27d38778278 and RESULTS_exact.txt, explicit assignment of independent scalar Fourier/minmax and matter-retaining Wilson reproduction. Read STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd, source_interactions 111930Z blob 57421b28bcd5fa045d2582f7bb0ea2c9fe985cc4, spectral_normalization 113653Z blob 2a14fbe8dfb461dcf7e76c9b0f2f58826f7b4425, previous independent audit 105300Z blob 76c4687de73e0d0a754fba183cb946984e718663. Searched private prior workers; materialized seven Dec8 packages and read principal report openings. Original NOV7 extracted and verified against Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, original path research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py. Execute original geometry prefix excluding Delta and eta assignments. No measured inputs, target fit, or frozen parameter inserted. Hidden selector bundle header only. No exhaustive historical or CI review.
+
+## Independent constructive proof
+Same conditional equal-gain, zero-holonomy Euclidean transfer T=C T' C as manager, C=exp(-||h/2-y||²/2), h=P_h(Rx)^2. Shift hidden free masses 18,16 to 16,14 by completing square, not by fitting. Free vertex contraction t_j=exp(-E_j), E_j=2 asinh(sqrt(lambda_j)/(2r)), r=pi/e. F=exp(4 sum_s(E(m_s)-E(m_s-2))). Hidden reduced vacuum variance d_s=1/(r² sinh E(m_s-2)); eta0=prod_s(1+d_s)^(-4) is a vacuum multiplier, not frozen eta_Delta. Normalize original free ground eigenvalue to one. On charge +1 sector let P select single-vertex excitations with hidden vacuum, a=max t_j, b_h=max reduced hidden contraction. Outside P at least three vertex excitations or at least one vertex and one hidden quantum are needed. T'/F <= k I+P D² P, k=max(a³,a b_h), D_j=sqrt(max(t_j-k,0)). Since 0<C<=1, ||T_q||<=F[k+||D P C² P D||], retaining each free one-quantum energy instead of replacing all by the maximum.
+
+Hidden vacuum Gaussian integration gives <v,P C² P v>=eta0 E[|v*u|² exp(-sum_i k_i |u^T A_i u|²)] for unit v, proper complex standard Gaussian u, A_i=B^T diag(e_i) B, B=R U diag(sqrt(c_j)), c_j=1/(r² sinh E_j), e_i orthonormal real quartet bases, k_i=1/[4(1+d_s)]. Independently diagonalize A_i (signed eigenvalues l_j). Integrating the two real normal coordinates gives characteristic factor (1+rho² l_j²)^(-1/2). Insertion |u_j|² differentiates both Gaussian masses and multiplies by (1+rho² l_j²)^(-1). Off-diagonal insertion terms vanish by independent sign changes; common phase rotation removes angle. The Gaussian Fourier formula for exp(-K|q|²) has positive radial weight; substitute x=rho²/(4K). Thus J_i=integral exp(-x) prod_j(1+4K_i x l_j²)^(-1/2) dx, K_i=8 k_i; weighted matrix L_i has same integral in its A_i eigenbasis with additional diagonal factor 1/(1+4K_i x l_j²). Hence 0<=L_i<=J_i I. Holder under probability |v*u|² dmu and AM-GM give <v,P C² P v> <= eta0 H v*S v, H=(prod_i J_i)^(1/8), S=(1/8)sum_i L_i/J_i. New energy-resolved norm bound F[k+eta0 H ||D S D||]. This proof exact within conditional transfer. Numerical evaluation is NOT an interval enclosure.
+
+Independent 49-mode geometry and direct 49x49 eigenvalues, adaptive quadrature and Gauss-Laguerre controls reproduce manager's inequality with point H=.4459021998293929 versus interval upper .514857011; scalar point upper .20014693280057905 versus manager interval .219661423; new weighted energy-resolved point upper .19244592962055163. Combined with manager's certified lower ground .22572709370810439, scalar point gap .1202749588; weighted point gap about .1595. Do not promote these as certified lower gaps. Manager interval source arithmetic not independently rerun. Weighted compression on active space alone saturates 1 because instantaneous source has rank 8. Next certify matrix integrals with fixed upper normalizers J_i^+ (AM-GM still holds), native interval eigensystem residuals and monotone quadrature/resolvent perturbations.
+
+## Dark factor
+Within every vertex K eigenspace split into ker R and orthogonal complement. Exact invariant orthogonal split; portal sees only complement. Dark free transfer factorizes, not a gauge quotient. Numeric census 28 active and 21 dark, uniform zero omitted by hypothesis. Lowest dark band lambda=3, contraction .2502667212194121; one dark quantum atop exact active interacting ground yields charged eigenstate with that relative eigenvalue, not necessarily first overall charged excitation. Exact rank certification pending.
+
+## Wilson sector
+Accept source_interactions finite-strip transfer proof within its model: temporal gauge and residual site gauge, independent normalized spatial Haar, endpoint u=sqrt(w)F1/F0 in nontrivial integer local charge sector, nonzero by charge-one test. Positive injective trace-class transfer with unique positive neutral ground implies W_N>0 and positive asymptotic temporal decay for fixed separation; not area law. Independently computed free dense complex precision determinants, no Schur recursion. W1=.08118495515231446, W2=.007414486739197694, W3=.000678042488259477; source agreement within 7.3e-11 absolute, numerical band rounding. Portal sampling not repeated; interacting proof reviewed analytically only.
+
+New open strip L spatial links and N temporal links with identical free native onsite masses, isotropic b=r² (hypothesis) and no electric-link action. Fix vertical links and initial horizontal tree to one; remaining L*N Haar angles. Wilson phase sum of final horizontal angles. Exact graph-transpose symmetry W(L,N)=W(N,L) when boundary and onsite terms identical, also with identical onsite portal. Numeric free W(2,2)=.0002970889431923522; -log W/N at (1,1),(2,1),(3,1),(2,2) =2.5110253304,4.9043195250,7.2963006049,4.0607394960. These finite rectangles do not establish static string tension, continuum Coulomb pole, or Q161 normalization. Next study screened static endpoint sectors with spatial hopping and native Gauss measure rather than extrapolating small rectangles. No hidden reverse amplitude or physical time/charge identification. Neither central gate closed. All final local floating point assertions passed; external CI and independent manager validation pending.
+
+Reproduce: save audit.py below; git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py; OPENBLAS_NUM_THREADS=1 python audit.py nov7.py (NumPy/SciPy). No original files, schedules or RH archive changes. Private backup saved.
+
+===== BEGIN audit.py =====
+#!/usr/bin/env python3
+import sys, hashlib, numpy as np
+from pathlib import Path
+from scipy.integrate import quad
+from scipy.special import roots_laguerre
+from scipy.linalg import eigh
+from itertools import product
+src=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(src)).encode()+b'\0'+src).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s=src.decode().split('# The same 64 histories')[0]; s='\n'.join(l for l in s.splitlines() if not l.startswith(('Delta=','eta='))); g={}; exec(s,g)
+ix=np.concatenate([np.arange(g['geom'][n]['offset'],g['geom'][n]['offset']+g['geom'][n]['V']) for n in g['names']]); K=(g['D']@g['D']+g['Cbridge'])[np.ix_(ix,ix)]; R=g['C']@g['Plinear']; r=g['r']; b=r*r
+l,U=eigh(K); keep=l>1e-8; l=l[keep]; U=U[:,keep]; assert len(l)==49
+E=lambda m:2*np.arcsinh(np.sqrt(m)/(2*r))
+c=lambda m:1/(b*np.sinh(E(m)))
+t=lambda m:np.exp(-E(m))
+B=(R@U)*np.sqrt(c(l)); G=B@B.T
+print('native source rank',np.linalg.matrix_rank(B,tol=1e-9),'positive vertex modes',len(l))
+active=[];dark=[]
+for a in np.unique(np.round(l,8)):
+    mask=abs(l-a)<1e-7; rank=np.linalg.matrix_rank(R@U[:,mask],tol=1e-9); active.extend([a]*rank);dark.extend([a]*(sum(mask)-rank)); print('band',a,'active',rank,'dark',sum(mask)-rank)
+assert len(active)==28 and len(dark)==21
+# Manager model T=C Tprime C; hidden shifted masses m-2, same free vertex step.
+ms=np.array([18.,16.]); ds=c(ms-2); F=np.exp(4*sum(E(ms)-E(ms-2))); eta=np.prod((1+ds)**-4); a=max(t(l)); aa=max(t(np.array(active))); ad=max(t(np.array(dark))); bh=max(t(ms-2)); print('F eta a active_a dark_a b_hidden',F,eta,a,aa,ad,bh)
+# Independent direct 49x49 Takagi via Gram-Schmidt source projector columns.
+Js=[]; Jh=[]; As=[]
+for P,d in zip([g['P3'],g['P5']],ds):
+    basis=[]
+    for x in P.T:
+        v=x.copy()
+        for z in basis: v-=z*(z@v)
+        if np.linalg.norm(v)>1e-8: basis.append(v/np.linalg.norm(v))
+    assert len(basis)==4
+    for v in basis:
+        A=B.T@(v[:,None]*B); sig=np.abs(np.linalg.eigvalsh(A)); k=2/(1+d) # 8 k_i
+        f=lambda x:np.exp(-x-.5*np.log1p(4*k*x*sig**2).sum())
+        val,err=quad(f,0,np.inf,epsabs=2e-13,epsrel=2e-13); x,w=roots_laguerre(128); lag=np.sum(w*np.exp(-.5*np.log1p(4*k*x[:,None]*sig**2).sum(1)))
+        assert abs(val-lag)<2e-5
+        Js.append(val); Jh.append(err); As.append((A,sig,k)); print('J',format(val,'.15f'),'quad_error_est',err,'Laguerre128',lag)
+H=np.prod(Js)**(1/8); kap=max(a**3,a*bh); upper=F*(kap+(a-kap)*eta*H); print('point Holder multiplier',H,'charge1 upper (not interval)',upper,'relative gap vs manager certified lower',np.log(.22572709370810439/upper))
+assert upper<.219661423
+# Strengthen by retaining individual weighted characteristic matrices. For any
+# v, Holder uses J_i(v)=v*D_i v. Arithmetic mean of normalized factors bounds
+# geometric mean, resulting in an operator norm bound rather than scalar bound.
+S=np.zeros((49,49))
+for (A,sig,k),J in zip(As,Js):
+    ev,Q=eigh(A); x,w=roots_laguerre(256); den=1+4*k*x[:,None]*ev**2; fac=np.exp(-.5*np.log(den).sum(1)); diag=(w*fac)@ (1/den); S+=(Q* (diag/J))@Q.T/8
+# Dark subspace saturates normalized ratio, so compress to active separately.
+# Use exact spectral-band decomposition (up to roundoff) to find its complement.
+V=[]
+for a0 in np.unique(np.round(l,8)):
+    mask=np.where(abs(l-a0)<1e-7)[0]; _,sv,Vh=np.linalg.svd(R@U[:,mask],full_matrices=True); rank=sum(sv>1e-9); vv=np.zeros((49,rank)); vv[mask,:]=Vh[:rank].T; V.append(vv)
+V=np.column_stack(V); assert np.linalg.norm(V.T@V-np.eye(28))<1e-10
+Sact=V.T@S@V; rat=np.linalg.eigvalsh(Sact)[-1]; kact=max(aa**3,aa*bh); active_upper=F*(kact+(aa-kact)*eta*H*rat)
+print('weighted Holder active ratio',rat,'active charge1 upper (point)',active_upper,'exact dark one-quantum relative eigenvalue',ad)
+# More effective: use full one-vertex energy diagonal rather than its max.
+# T'/F <= k I + P diag(max(t_j-k,0)) P; nonzero compression eigenvalues
+# bounded with D^(1/2) (P C² P) D^(1/2). Weighted Holder gives matrix bound
+# for P C² P <= eta H S, by AM-GM for all unit v.
+D=np.sqrt(np.maximum(t(l)-kap,0)); tight=F*(kap+eta*H*np.linalg.eigvalsh(D[:,None]*S*D[None,:])[-1]); print('energy-resolved weighted Holder upper (point)',tight); assert tight<=upper+1e-5
+# Matter retaining free Wilson: independent full dense complex precision per
+# native band, no block Schur recursion. gauge spatial link at slice 0=0.
+from collections import Counter
+bands=Counter((float(a),1) for a in active);bands.update({(18.,2):4,(16.,2):4})
+def loop(n,grid):
+    # n time links, n+1 slices, free open action U=onsite/2 at every slice.
+    m=n+1; angles=2*np.pi*np.arange(grid)/grid; logs=[]; phases=[]
+    for rest in product(angles,repeat=n):
+        th=(0.,)+rest; lg=0.
+        for (lam,q),mult in bands.items():
+            Q=np.eye(2*m,dtype=complex)*lam
+            for j in range(m):
+                v=np.zeros(2*m,complex);v[2*j]=-np.exp(1j*q*th[j]);v[2*j+1]=1;Q+=b*np.outer(v.conj(),v)
+            for j in range(n):
+                for z in range(2):
+                    v=np.zeros(2*m);v[2*j+z]=-1;v[2*j+2+z]=1;Q+=b*np.outer(v,v)
+            sign,logdet=np.linalg.slogdet(Q);assert abs(sign-1)<1e-10;lg-=mult*logdet
+        logs.append(lg);phases.append(np.cos(th[-1]))
+    w=np.exp(np.array(logs)-max(logs));return np.dot(w,phases)/sum(w)
+for n in (1,2,3):
+    p=loop(n,10);q=loop(n,14); print('dense Wilson',n,p,q,'difference',abs(p-q));assert abs(p-q)<1e-7
+print('ALL ASSERTIONS PASSED; floating-point verification only')
+# New separation control: open spatial strip, temporal gauge, fix all initial
+# spatial links by independent site gauges (tree). Wilson phase is sum of final
+# spatial links; no electric link action. Dense exact Gaussian integration.
+def strip(L,n,grid):
+    m=n+1; d=L+1; size=m*d; angles=2*np.pi*np.arange(grid)/grid
+    logs=[]; phases=[]
+    for rest in product(angles,repeat=n*L):
+        th=np.vstack((np.zeros((1,L)),np.asarray(rest).reshape(n,L))); lg=0.
+        for (lam,q),mult in bands.items():
+            Q=np.eye(size,dtype=complex)*lam
+            for j in range(m):
+                for k in range(L):
+                    v=np.zeros(size,complex);v[j*d+k]=-np.exp(1j*q*th[j,k]);v[j*d+k+1]=1;Q+=b*np.outer(v.conj(),v)
+            for j in range(n):
+                for k in range(d):
+                    v=np.zeros(size);v[j*d+k]=-1;v[(j+1)*d+k]=1;Q+=b*np.outer(v,v)
+            sign,ld=np.linalg.slogdet(Q);assert abs(sign-1)<1e-10;lg-=mult*ld
+        logs.append(lg);phases.append(np.cos(sum(th[-1])))
+    w=np.exp(np.array(logs)-max(logs));return np.dot(w,phases)/sum(w)
+for L,n in [(1,1),(2,1),(3,1),(2,2)]:
+    p=strip(L,n,8);q=strip(L,n,12 if n==1 else 10);print('strip L,n',L,n,'Wilson',p,q,'grid_difference',abs(p-q),'minus_log_per_time',-np.log(q)/n);assert p>0 and q>0 and abs(p-q)<1e-6
+print('ALL STRIP ASSERTIONS PASSED')
+===== END audit.py =====
+
+===== BEGIN results.txt =====
+native source rank 8 positive vertex modes 49
+band 2.0 active 5 dark 0
+band 2.38085331 active 3 dark 0
+band 3.0 active 0 dark 4
+band 4.0 active 3 dark 0
+band 5.0 active 0 dark 8
+band 5.23606798 active 0 dark 3
+band 6.0 active 5 dark 3
+band 6.30208326 active 3 dark 0
+band 7.23606798 active 0 dark 3
+band 7.40756305 active 3 dark 0
+band 8.43736443 active 3 dark 0
+band 9.0 active 3 dark 0
+F eta a active_a dark_a b_hidden 2.385350373157252 0.41901390397230076 0.31415075798398684 0.3141507579839859 0.2502667212194121 0.0806405426909359
+J 0.277638892541733 quad_error_est 2.286309712491925e-14 Laguerre128 0.2776388925416706
+J 0.277638892541733 quad_error_est 2.286309340480369e-14 Laguerre128 0.2776388925416706
+J 0.294072906992096 quad_error_est 1.5776684116264573e-13 Laguerre128 0.29407290699197774
+J 0.270774232518003 quad_error_est 1.8056442096073966e-14 Laguerre128 0.2707742325179924
+J 0.710969488377190 quad_error_est 1.7070598204558265e-13 Laguerre128 0.7109694883771855
+J 0.709091426970117 quad_error_est 1.7660008133416696e-13 Laguerre128 0.709091426970113
+J 0.710673928231040 quad_error_est 1.657997713779399e-13 Laguerre128 0.7106739282310355
+J 0.710673928231040 quad_error_est 1.65801381587298e-13 Laguerre128 0.7106739282310355
+point Holder multiplier 0.4459021998293929 charge1 upper (not interval) 0.20014693280057905 relative gap vs manager certified lower 0.12027495881478126
+weighted Holder active ratio 1.0000000000000038 active charge1 upper (point) 0.20014693280057858 exact dark one-quantum relative eigenvalue 0.2502667212194121
+energy-resolved weighted Holder upper (point) 0.19244592962055163
+dense Wilson 1 0.08118495515234884 0.08118495515231446 difference 3.4389158187764224e-14
+dense Wilson 2 0.007414486739200574 0.007414486739197694 difference 2.8796409701214998e-15
+dense Wilson 3 0.0006780424882615529 0.000678042488259477 difference 2.0759218996579953e-15
+ALL ASSERTIONS PASSED; floating-point verification only
+strip L,n 1 1 Wilson 0.08118495519277917 0.08118495515231776 grid_difference 4.0461411998649055e-11 minus_log_per_time 2.5110253303566163
+strip L,n 2 1 Wilson 0.007414486739818552 0.007414486739198176 grid_difference 6.203761462875157e-13 minus_log_per_time 4.904319525046511
+strip L,n 3 1 Wilson 0.0006780424883143913 0.0006780424882621362 grid_difference 5.225507526684936e-14 minus_log_per_time 7.296300604934078
+strip L,n 2 2 Wilson 0.0002970889431996759 0.0002970889431923522 grid_difference 7.323677254922334e-15 minus_log_per_time 4.060739495983125
+ALL STRIP ASSERTIONS PASSED
+===== END results.txt =====
