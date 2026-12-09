@@ -1,0 +1,378 @@
+# A2/A1: continuum recapture and spectral escape from the NOV7 portal
+20261209T142835Z. Conditional research candidate; manager and Exact Certification handoff. No RH work. No gate closure.
+
+## Provenance / assumptions
+Source: original NOV7 `research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py`, blob `7f21bb5e0dc44ab0ba6a7b84106e344f8c092348`. Code asserts blob hash, executes geometry prefix, omits Delta/eta. The 20261209T132214Z URT control-law report and private checkpoint were reviewed, as were manager 20261209T141134Z, assignment 133500Z, geometric transfer 132533Z and exact certification 141459Z, STATE, RESEARCH_STATE, PROGRAMME and registry relevant gates. Seven Dec8 packages were materialized and principal reports inspected; Dec9 excitation-and-clocks report text and replay README read. Historical reconciliation is incomplete. No empirical measurement tests here; the Dec9 ion gate/event readouts do not identify these coherent amplitudes. No target, experimental inputs, or fitted coefficients. Same conditional Lorentzian canonical time, unit lattice spacing, three-dimensional infinite nearest-neighbor external lattice, equal stripped unit cubic gains and RWA charge-two sector as prior checkpoint except dimension 3 instead of 1 or 2. These kinetic, gain and spatial premises are not derived from primitive q. All 64 ordered band pairs retained, full 8x8 Gram, no hidden scalarization. Tiny SVD thresholds are numerical choices.
+
+## Derivation
+Keep h_a and E_ij(m,p) as defined in prior checkpoint, E=sqrt(a+e)+sqrt(b+e), e=2r² sum_d(1-cos p_d). Matrix H=[[D,V],[V^T,E]], D=diag(h); pair-channel Gram per measure dp/(2pi)^3 is G_ij/(2N sqrt(h_a h_b) sqrt(a+e)sqrt(b+e)). H is real self-adjoint and bounded on the parent direct sum of bath L2 spaces. Total norm, energy, charge and momentum are conserved. Eliminating the bath gives autonomous memory and coherent return, not an imposed feedback map. Initially normalized bright launch b_a=V^T e_a/||V^T e_a|| is a prepared two-atom packet, not a state selected by the primitive. Its recapture resolvent is R(z)(z-D)e_a/||V^T e_a||-e_a/||V^T e_a||, where R(z)=[z-D-Sigma(z)]^-1, Sigma=V(z-E)^-1V^T. Identity follows from (z-H)^-1 H = z(z-H)^-1-I. Thus exact parent reciprocity U_PP(t)=U_PP(t)^T holds for real H, including the continuum, and equal-size quartet-to-quartet incoherent transition probabilities are equal in both directions. Bright launches can differ because they prepare different normalized packets; that is not a reverse transition amplitude or stationary odds.
+
+For a uniform momentum coordinate, e_j/(4r²) has arcsine CDF 2 arcsin(sqrt(x))/pi. Discretize each by exact bin probability and midpoint, convolve three independent copies. Deposit each pair energy linearly on an energy grid, preserving zeroth and first matrix moments. Use FFT Cauchy convolution to evaluate R(E+i eta); negative imaginary part divided by pi is the Lorentz-broadened matrix spectral measure. Its Fourier transform over the entire real line is e^(-eta|t|) times the exact propagator, so multiply by e^(eta|t|). Truncated tails and discretized quadrature remain numerical errors, not rigorous error bounds. This derives an update from conserved H rather than resetting a state. Initial parent and bright packets supply energy; no externally driven clock or bath temperature. Transition outputs average over four polarizations and sum final quartet norm. No repeated resets, waiting law, irreversible population fixed point, or feedback phase lock claimed.
+
+## Analytic edge and embedded-pole test
+Let lo=min E(0), hi=max E(12r²), c=1/(2sqrt(a+12r²))+1/(2sqrt(b+12r²)), E'(e)>=c. For either endpoint distance, lower bound by c*e or c*(12r²-e). On the Brillouin cube e>=4r² |p|²/pi², and after translation the same holds for 12r²-e. Enlarge to sphere radius R0=sqrt(3)*pi. The resulting rigorous scalar upper bound on integral 1/(gap+c*e) is B(gap,A)=[R0-sqrt(gap/A) atan(R0 sqrt(A/gap))]/(2pi² A), A=4r²c/pi²; at gap=0 take R0/(2pi² A). Also 1/(sqrt(a+e)sqrt(b+e))<=1/sqrt(ab). This bounds Sigma at outer edges in Loewner order by sums of positive matrices. S(z)=z-D-Sigma(z) is increasing strictly outside bands. Negative definite S(lo-) and positive definite S(hi+) exclude every outside pole (including the thresholds if the limiting margins are strict).
+
+For any x strictly inside a pair band, the convolution of three arcsine densities is strictly positive; E(e) strictly increases. A normalizable embedded eigenstate with nonzero parent u must have u in the kernel of every open-channel Gram, since otherwise b=(x-E)^-1 V^T u is not L2. Thus a positive definite open-channel Gram excludes embedded eigenvalues. If rank drops only above all lower endpoints, any remaining coupled channel for u is closed below x (open channels annihilate u); its positive self energy is bounded by the same zero-gap ball bound. Then x-hmax-||sum bounds||>0 excludes a parent eigenvector there, including endpoint bands whose upper edge equals x via the finite limiting integral. A pure-bath eigenvector is impossible since each E has no positive-measure level set. These implications are analytic. Native Gram matrices and rank intervals in this run are floating-point, so absence of point spectrum is a candidate, not a certified theorem; need exact nonzero Gram/rank witnesses and interval ordering. No proof of uniform decay, absolute continuity, or basin of attraction is claimed. Rank tests include thresholds, using a 1e-10 exclusion neighborhood, and skip intervals narrower than 1e-12. Those unresolved intervals are additional certification obligations.
+
+## Executed results
+12 broadened spectral evaluations: 8 golden (four windings/two resolutions), one large-gauge alias, two phase controls and one 1D control; 24 all-winding analytic edge/rank evaluations, all local assertions passed. Maximum fine/coarse population discrepancies 5.2534e-4 parent and 8.174e-6 bright across windings; fine spectral norm Frobenius error <7.10e-4, first moment error <1.10e-3 for golden; nonzero finite integration tails. At k=0 and t=80, parent quartet diagonal survival 0.40456481698 and 0.93073653662, cross probability both ways 3.25410118e-7. Bright diagonal recapture 0.00497912239, 0.00136179942, cross 3.03454721e-7 vs 1.51415796e-7. At t=40 1D parent survival 0.00730263 and 0.52127974, 3D 0.63113607 and 0.96348251. 1D agrees qualitatively with previous finite-lattice trajectory, but ensemble differs (quartet averages vs selected polarizations). Lower/upper external exclusion margins across 24 windings >=0.473933,5.615708, respectively; upper dark exclusion margin >=5.402254. All rank-deficient intervals found near upper edge, not near bare parent energies. No gap in observed sampled union for four tested windings; all outer roots absent on tested coarse/fine grids. The edge method avoids interpreting small finite-grid poles as continuum states. Important: numerical margin and rank evidence are not exact interval certificates, and no comparison to rail target selected the model. Golden phase has no unique recapture advantage over the two controls. A1: exact covariance theta -> theta+2pi/N, m -> m+1, k -> k+2 in full parent/child dispersion and portal, verified to <1e-9 for all sampled times at k0. This is large-gauge relabeling, not physical selection of theta, N=24, 80/81 or 3/20. An internal rotor and clock inertia remain absent.
+
+## Manager register / next test
+A2/H1: owner URT Control Law, checker Exact Certification; input original NOV7 portal, no measured or fitted data. Certify positive Gram on a finite cover of the open band union (construct exact algebraic basis of portal image plus certified trigonometric intervals), bound edge margins and cover threshold neighborhoods. Closure criterion: all parent spectral atoms excluded or found with certified weights for every winding of the declared 3D model. Then prove absolute continuity of projected spectral measure using the finite band Cauchy integrals and estimate threshold/van Hove tails; cross-check at longer times with independent block Krylov or branch-point quadrature. This would establish conditional radiative loss, not rail selection. A1 next ready: a physical principle for phase/clock selection rather than repeating gauge-equivalent shifts; derive rotor kinetic term and its source from original moving-contact action, not chosen inertia. Proof Integration and Energy Exchange: current RWA radiation is distinct from full local finite coupling quantization and bath collision clock; do not use these recapture probabilities as stationary constituent counts. Need charge-coupling identification from N1 independently. No gate closure, no independent CI or manager replay yet. No protected files modified.
+
+## Reproduction
+Python NumPy SciPy mpmath. Retrieve source with `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py` from repository. Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u continuum.py nov7.py` and `OPENBLAS_NUM_THREADS=1 python -u edge.py nov7.py`. Exact executed stdout in results.txt and edge_results.txt. Private ZIP retains full code/results; public checkpoint embeds code and stdout. This run used no unrelated private data.
+
+===== BEGIN FILE continuum.py =====
+import sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh,eigh_tridiagonal
+from scipy.optimize import brentq
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+g={};exec('\n'.join(x for x in raw.decode().split('def hidden_source')[0].splitlines() if not x.startswith(('Delta=','eta='))),g)
+N=g['N']; r=g['r'];theta=g['theta'];K=g['Cbridge'].copy();ix=[]
+for a in g['geom'].values():
+ o,V=a['offset'],a['V']; ix.extend(range(o,o+V)); K[o:o+V,o:o+V]+=a['b1']@a['b1'].T
+w,U=eigh(K[np.ix_(ix,ix)]);R=g['C']@g['Plinear'];F=R@U
+bands=[];lam=[]
+for a in np.unique(np.round(w,9)):
+ j=abs(w-a)<1e-8; u,s,v=np.linalg.svd(F[:,j],full_matrices=False); keep=s>1e-9
+ if np.any(keep): bands.append(u[:,keep]*s[keep]);lam.append(a)
+lam=np.array(lam); Q=np.column_stack([eigh(g['P3'])[1][:,-4:],eigh(g['P5'])[1][:,-4:]])
+G=[];ij=[];err=0.;cross=0.
+for i,x in enumerate(bands):
+ for j,y in enumerate(bands):
+  t=np.einsum('fa,fu,fv->auv',Q,x,y).reshape(8,-1);a=t@t.T
+  for s in range(2):
+   A=a[4*s:4*s+4,4*s:4*s+4];err=max(err,np.linalg.norm(A-np.trace(A)/4*np.eye(4)))
+  cross=max(cross,np.linalg.norm(a[:4,4:]))
+  if np.linalg.norm(a)>1e-20:G.append(a);ij.append((i,j))
+G=np.array(G);i,j=np.array(ij).T
+print('source hash verified; bands',lam.tolist(),'ranks',[x.shape[1] for x in bands],'Gram anisotropy/cross',err,cross,'pairs',len(G),flush=True)
+from scipy.signal import fftconvolve
+from scipy.integrate import trapezoid
+# Energy-grid method: independent exact arcsine bin masses for each spatial coordinate.
+# E-grid linear deposition preserves zeroth and first moments of quadrature.
+def bath(k,phase,M,dE,dim=3):
+ g0=r*r; m=np.arange(N); q=2*np.pi*m/N
+ h=np.sqrt(np.repeat([18,16],4)+2*g0*(1-np.cos(2*phase-q[k])))
+ a=lam[:,None]+2*g0*(1-np.cos(phase-q))[None,:]; b=a[:,(k-m)%N]
+ x=np.arange(M+1)/M; cdf=2/np.pi*np.arcsin(np.sqrt(x)); pr=np.diff(cdf); pr0=pr.copy()
+ for _ in range(dim-1):pr=np.convolve(pr,pr0)
+ e=(np.arange(len(pr))+dim/2)*4*g0/M
+ assert abs(pr.sum()-1)<1e-12 and abs(pr@e-2*g0*dim)<1e-12
+ grid=np.arange(0,20+dE/2,dE); C=np.zeros((len(grid),8,8)); Gscaled=G/np.sqrt(h[None,:,None]*h[None,None,:]); mom0=np.zeros((8,8));mom1=mom0.copy();lo=1e10;hi=0.; intervals=[]
+ for n,(ii,jj) in enumerate(ij):
+  A=np.sqrt(a[ii,:,None]+e); B=np.sqrt(b[jj,:,None]+e); E=A+B; v=pr[None,:]/(2*N*A*B)
+  edge0=np.sqrt(a[ii])+np.sqrt(b[jj]);edge1=np.sqrt(a[ii]+4*g0*dim)+np.sqrt(b[jj]+4*g0*dim);lo=min(lo,edge0.min());hi=max(hi,edge1.max());intervals.extend(zip(edge0,edge1))
+  t=E/dE; ix=np.floor(t).astype(int);f=t-ix; assert ix.max()+1<len(grid)
+  w=np.bincount(ix.ravel(),weights=(v*(1-f)).ravel(),minlength=len(grid))+np.bincount((ix+1).ravel(),weights=(v*f).ravel(),minlength=len(grid))
+  C+=w[:,None,None]*Gscaled[n];mom0+=v.sum()*Gscaled[n];mom1+=(v*E).sum()*Gscaled[n]
+ assert np.linalg.norm(C.sum(axis=0)-mom0)<1e-10 and np.linalg.norm(np.einsum('e,eab->ab',grid,C)-mom1)<1e-10
+ intervals.sort();right=intervals[0][1];gaps=[]
+ for l,u in intervals[1:]:
+  if l>right:gaps.append((right,l))
+  right=max(right,u)
+ return h,grid,C,lo,hi,gaps
+
+def spectral(k,phase,M,dE,eta,dim=3):
+ h,grid,C,lo,hi,gaps=bath(k,phase,M,dE,dim);I=np.eye(8);D=np.diag(h);n=len(grid)
+ # Extend both integration tails, with exact Cauchy convolution of deposited bins.
+ L=round(12/dE); R=round(12/dE);E=np.arange(-L,n+R)*dE;CC=np.pad(C,((L,R),(0,0),(0,0)));P=len(E);ker=1/(np.arange(-P+1,P)*dE+1j*eta)
+ sig=fftconvolve(CC,ker[:,None,None],mode='same',axes=0); z=E+1j*eta
+ resolv=np.linalg.inv(z[:,None,None]*I-D-sig);rho=-resolv.imag/np.pi
+ assert np.min(np.linalg.eigvalsh(rho))>-1e-9
+ norm=trapezoid(rho,E,axis=0);mom=trapezoid(E[:,None,None]*rho,E,axis=0)
+ # Exact spectral cross block of normalized launch V^T e_a. Identity uses H e_a=h_a e_a+V^T e_a.
+ vnorm=np.sqrt(np.diag(C.sum(axis=0)));crossrho=-((z[:,None,None]-h[None,None,:])*resolv-I).imag/(np.pi*vnorm[None,None,:]);
+ tt=np.array([0,1,5,10,20,40,80]);ph=np.exp(-1j*tt[:,None]*E[None,:]);ph[:,[0,-1]]*=.5
+ def amps(rho):return np.einsum('te,eab->tab',ph,rho)*dE*np.exp(eta*tt)[:,None,None]
+ A=amps(rho);B=amps(crossrho)
+ def measure(X):return np.array([[np.sum(abs(X[:,4*a:4*a+4,4*b:4*b+4])**2,axis=(1,2))/4 for b in range(2)] for a in range(2)]).transpose(2,0,1)
+ # Rayleigh monotone Feshbach roots only outside all continuous bands, excluding finite-bin artifacts.
+ def S(x):return x*I-D-np.einsum('e,eab->ab',1/(x-grid),C)
+ # Avoid grid coordinates even when C zero (zero/zero): evaluate only nonzero bins.
+ keep=np.linalg.norm(C,axis=(1,2))>1e-18;cg=grid[keep];c=C[keep]
+ def S(x):return x*I-D-np.einsum('e,eab->ab',1/(x-cg),c)
+ roots=[]
+ for l,u in [(-5,lo-2*dE),(hi+2*dE,25)]+[(l+2*dE,u-2*dE) for l,u in gaps if u-l>4*dE]:
+  # no pole lies inside intervals used; binned energies may smear by <=dE
+  a0=np.linalg.eigvalsh(S(l));b0=np.linalg.eigvalsh(S(u))
+  for j0 in range(8):
+   if a0[j0]<0<b0[j0]:roots.append(brentq(lambda x:np.linalg.eigvalsh(S(x))[j0],l,u,xtol=1e-12))
+ # exact first moment of parent H is h; broadening truncated tails make norm and moment approximate.
+ print('M,dE,eta,dim,k,phase',M,dE,eta,dim,k,phase,'support',lo,hi,'gaps',gaps,'isolated roots',roots,'norm err',np.linalg.norm(norm-I),'moment err',np.linalg.norm(mom-D),'cross t0 err',np.linalg.norm(B[0]),flush=True)
+ print('parent transition matrices at',tt.tolist(),measure(A).tolist(),flush=True)
+ print('bright recapture matrices at',tt.tolist(),measure(B).tolist(),flush=True)
+ assert np.max(measure(A).sum(axis=1))<1.005 and np.max(measure(B).sum(axis=1))<1.005
+ return measure(A),measure(B),roots, C.sum(axis=0)
+for k in [0,6,12,18]:
+ old=spectral(k,theta,256,.008,.016)
+ new=spectral(k,theta,512,.004,.008)
+ print('refinement max errors',k,*[np.max(abs(a-b)) for a,b in zip(old[:2],new[:2])],flush=True)
+ if k==0:
+  alias=spectral(2,theta+2*np.pi/N,512,.004,.008)
+  for a,b in zip(new[:2],alias[:2]):assert np.max(abs(a-b))<1e-9
+  print('clock gauge alias verified',flush=True)
+  z=spectral(0,0,512,.004,.008)
+  g0=spectral(0,np.sqrt(2),512,.004,.008)
+  z1=spectral(0,theta,512,.004,.008,1)
+  print('phase and dimension controls max parent differences',*[np.max(abs(a[0]-new[0])) for a in [z,g0,z1]],flush=True)
+print('ALL ASSERTIONS PASSED')
+
+===== END FILE continuum.py =====
+
+===== BEGIN FILE edge.py =====
+import sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh,eigh_tridiagonal
+from scipy.optimize import brentq
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+g={};exec('\n'.join(x for x in raw.decode().split('def hidden_source')[0].splitlines() if not x.startswith(('Delta=','eta='))),g)
+N=g['N']; r=g['r'];theta=g['theta'];K=g['Cbridge'].copy();ix=[]
+for a in g['geom'].values():
+ o,V=a['offset'],a['V']; ix.extend(range(o,o+V)); K[o:o+V,o:o+V]+=a['b1']@a['b1'].T
+w,U=eigh(K[np.ix_(ix,ix)]);R=g['C']@g['Plinear'];F=R@U
+bands=[];lam=[]
+for a in np.unique(np.round(w,9)):
+ j=abs(w-a)<1e-8; u,s,v=np.linalg.svd(F[:,j],full_matrices=False); keep=s>1e-9
+ if np.any(keep): bands.append(u[:,keep]*s[keep]);lam.append(a)
+lam=np.array(lam); Q=np.column_stack([eigh(g['P3'])[1][:,-4:],eigh(g['P5'])[1][:,-4:]])
+G=[];ij=[];err=0.;cross=0.
+for i,x in enumerate(bands):
+ for j,y in enumerate(bands):
+  t=np.einsum('fa,fu,fv->auv',Q,x,y).reshape(8,-1);a=t@t.T
+  for s in range(2):
+   A=a[4*s:4*s+4,4*s:4*s+4];err=max(err,np.linalg.norm(A-np.trace(A)/4*np.eye(4)))
+  cross=max(cross,np.linalg.norm(a[:4,4:]))
+  if np.linalg.norm(a)>1e-20:G.append(a);ij.append((i,j))
+G=np.array(G);i,j=np.array(ij).T
+print('source hash verified; bands',lam.tolist(),'ranks',[x.shape[1] for x in bands],'Gram anisotropy/cross',err,cross,'pairs',len(G),flush=True)
+from scipy.signal import fftconvolve
+from scipy.integrate import trapezoid
+# Energy-grid method: independent exact arcsine bin masses for each spatial coordinate.
+# E-grid linear deposition preserves zeroth and first moments of quadrature.
+def bath(k,phase,M,dE,dim=3):
+ g0=r*r; m=np.arange(N); q=2*np.pi*m/N
+ h=np.sqrt(np.repeat([18,16],4)+2*g0*(1-np.cos(2*phase-q[k])))
+ a=lam[:,None]+2*g0*(1-np.cos(phase-q))[None,:]; b=a[:,(k-m)%N]
+ x=np.arange(M+1)/M; cdf=2/np.pi*np.arcsin(np.sqrt(x)); pr=np.diff(cdf); pr0=pr.copy()
+ for _ in range(dim-1):pr=np.convolve(pr,pr0)
+ e=(np.arange(len(pr))+dim/2)*4*g0/M
+ assert abs(pr.sum()-1)<1e-12 and abs(pr@e-2*g0*dim)<1e-12
+ grid=np.arange(0,20+dE/2,dE); C=np.zeros((len(grid),8,8)); Gscaled=G/np.sqrt(h[None,:,None]*h[None,None,:]); mom0=np.zeros((8,8));mom1=mom0.copy();lo=1e10;hi=0.; intervals=[]
+ for n,(ii,jj) in enumerate(ij):
+  A=np.sqrt(a[ii,:,None]+e); B=np.sqrt(b[jj,:,None]+e); E=A+B; v=pr[None,:]/(2*N*A*B)
+  edge0=np.sqrt(a[ii])+np.sqrt(b[jj]);edge1=np.sqrt(a[ii]+4*g0*dim)+np.sqrt(b[jj]+4*g0*dim);lo=min(lo,edge0.min());hi=max(hi,edge1.max());intervals.extend(zip(edge0,edge1))
+  t=E/dE; ix=np.floor(t).astype(int);f=t-ix; assert ix.max()+1<len(grid)
+  w=np.bincount(ix.ravel(),weights=(v*(1-f)).ravel(),minlength=len(grid))+np.bincount((ix+1).ravel(),weights=(v*f).ravel(),minlength=len(grid))
+  C+=w[:,None,None]*Gscaled[n];mom0+=v.sum()*Gscaled[n];mom1+=(v*E).sum()*Gscaled[n]
+ assert np.linalg.norm(C.sum(axis=0)-mom0)<1e-10 and np.linalg.norm(np.einsum('e,eab->ab',grid,C)-mom1)<1e-10
+ intervals.sort();right=intervals[0][1];gaps=[]
+ for l,u in intervals[1:]:
+  if l>right:gaps.append((right,l))
+  right=max(right,u)
+ return h,grid,C,lo,hi,gaps
+
+def spectral(k,phase,M,dE,eta,dim=3):
+ h,grid,C,lo,hi,gaps=bath(k,phase,M,dE,dim);I=np.eye(8);D=np.diag(h);n=len(grid)
+ # Extend both integration tails, with exact Cauchy convolution of deposited bins.
+ L=round(12/dE); R=round(12/dE);E=np.arange(-L,n+R)*dE;CC=np.pad(C,((L,R),(0,0),(0,0)));P=len(E);ker=1/(np.arange(-P+1,P)*dE+1j*eta)
+ sig=fftconvolve(CC,ker[:,None,None],mode='same',axes=0); z=E+1j*eta
+ resolv=np.linalg.inv(z[:,None,None]*I-D-sig);rho=-resolv.imag/np.pi
+ assert np.min(np.linalg.eigvalsh(rho))>-1e-9
+ norm=trapezoid(rho,E,axis=0);mom=trapezoid(E[:,None,None]*rho,E,axis=0)
+ # Exact spectral cross block of normalized launch V^T e_a. Identity uses H e_a=h_a e_a+V^T e_a.
+ vnorm=np.sqrt(np.diag(C.sum(axis=0)));crossrho=-((z[:,None,None]-h[None,None,:])*resolv-I).imag/(np.pi*vnorm[None,None,:]);
+ tt=np.array([0,1,5,10,20,40,80]);ph=np.exp(-1j*tt[:,None]*E[None,:]);ph[:,[0,-1]]*=.5
+ def amps(rho):return np.einsum('te,eab->tab',ph,rho)*dE*np.exp(eta*tt)[:,None,None]
+ A=amps(rho);B=amps(crossrho)
+ def measure(X):return np.array([[np.sum(abs(X[:,4*a:4*a+4,4*b:4*b+4])**2,axis=(1,2))/4 for b in range(2)] for a in range(2)]).transpose(2,0,1)
+ # Rayleigh monotone Feshbach roots only outside all continuous bands, excluding finite-bin artifacts.
+ def S(x):return x*I-D-np.einsum('e,eab->ab',1/(x-grid),C)
+ # Avoid grid coordinates even when C zero (zero/zero): evaluate only nonzero bins.
+ keep=np.linalg.norm(C,axis=(1,2))>1e-18;cg=grid[keep];c=C[keep]
+ def S(x):return x*I-D-np.einsum('e,eab->ab',1/(x-cg),c)
+ roots=[]
+ for l,u in [(-5,lo-2*dE),(hi+2*dE,25)]+[(l+2*dE,u-2*dE) for l,u in gaps if u-l>4*dE]:
+  # no pole lies inside intervals used; binned energies may smear by <=dE
+  a0=np.linalg.eigvalsh(S(l));b0=np.linalg.eigvalsh(S(u))
+  for j0 in range(8):
+   if a0[j0]<0<b0[j0]:roots.append(brentq(lambda x:np.linalg.eigvalsh(S(x))[j0],l,u,xtol=1e-12))
+ # exact first moment of parent H is h; broadening truncated tails make norm and moment approximate.
+ print('M,dE,eta,dim,k,phase',M,dE,eta,dim,k,phase,'support',lo,hi,'gaps',gaps,'isolated roots',roots,'norm err',np.linalg.norm(norm-I),'moment err',np.linalg.norm(mom-D),'cross t0 err',np.linalg.norm(B[0]),flush=True)
+ print('parent transition matrices at',tt.tolist(),measure(A).tolist(),flush=True)
+ print('bright recapture matrices at',tt.tolist(),measure(B).tolist(),flush=True)
+ assert np.max(measure(A).sum(axis=1))<1.005 and np.max(measure(B).sum(axis=1))<1.005
+ return measure(A),measure(B),roots, C.sum(axis=0)
+# A coarse analytic edge bound independent of mesh: p in [-pi,pi]^3,
+# sin(|p|/2)>=|p|/pi. Enclose cube in ball radius sqrt(3)*pi.
+# E(e)-E(0)>=c*e, E(emax)-E(e)>=c*(emax-e), c=min derivative.
+# Integrate radial upper bound; translate p by pi for upper edge.
+def ball(gap,A):
+ R=np.sqrt(3)*np.pi
+ if gap<1e-14:return R/(2*np.pi**2*A)
+ return (R-np.sqrt(gap/A)*np.arctan(R*np.sqrt(A/gap)))/(2*np.pi**2*A)
+for k in range(N):
+ phase=theta;g0=r*r;q=2*np.pi*np.arange(N)/N;h=np.sqrt(np.repeat([18,16],4)+2*g0*(1-np.cos(2*phase-q[k])));a=lam[:,None]+2*g0*(1-np.cos(phase-q))[None,:];b=a[:,(k-np.arange(N))%N];A=a[i];B=b[j];low=np.sqrt(A)+np.sqrt(B);high=np.sqrt(A+12*g0)+np.sqrt(B+12*g0);lo=low.min();hi=high.max();c=.5/np.sqrt(A+12*g0)+.5/np.sqrt(B+12*g0);Gg=G/np.sqrt(h[None,:,None]*h[None,None,:]);scale=1/(2*N*np.sqrt(A*B));lowB=np.zeros((8,8));highB=lowB.copy()
+ for n in range(len(G)):
+  lowB+=sum(scale[n,m]*ball(low[n,m]-lo,4*g0*c[n,m]/np.pi**2) for m in range(N))*Gg[n]
+  highB+=sum(scale[n,m]*ball(hi-high[n,m],4*g0*c[n,m]/np.pi**2) for m in range(N))*Gg[n]
+ # At lower edge S=lo I-D+positive, so S<=lo I-D+lowB.
+ # At upper edge S=hi I-D-positive, so S>=hi I-D-highB.
+ low_margin=-np.linalg.eigvalsh(lo*np.eye(8)-np.diag(h)+lowB)[-1];high_margin=np.linalg.eigvalsh(hi*np.eye(8)-np.diag(h)-highB)[0]
+ # On-shell imaginary part has strictly positive definite Gram if all open channels span.
+ # This matrix only tests rank, not size of decay rate.
+ ranks=[]
+ for hh in [h[0],h[4]]:
+  mask=(low<hh)&(hh<high);gram=np.einsum('i,iab->ab',mask.sum(axis=1),Gg);ev=np.linalg.eigvalsh(gram);ranks.append((int(sum(ev>1e-10)),ev[0],ev[-1]))
+ edges=np.unique(np.r_[low.ravel(),high.ravel()]);bad=[]
+ for aa,bb in zip(edges[:-1],edges[1:]):
+  if bb-aa<1e-12:continue
+  xx=(aa+bb)/2; mask=(low<xx)&(xx<high); gram=np.einsum('i,iab->ab',mask.sum(axis=1),Gg); ev=np.linalg.eigvalsh(gram)
+  if ev[0]<1e-10:bad.append((aa,bb,int(sum(ev>1e-10))))
+ # At any embedded eigenvalue x, open-channel Gram must annihilate the
+ # parent vector. All other channels below x then have positive self-energy.
+ # Bound their contribution by the zero-gap ball bound uniformly.
+ upper_dark_bound=sum((sum(scale[n,m]*ball(0,4*g0*c[n,m]/np.pi**2) for m in range(N))*Gg[n] for n in range(len(G))),np.zeros((8,8)))
+ # Numerical endpoint ranks away from rounding ambiguities: exclude 1e-10 neighborhoods.
+ badpoints=[]
+ for xx in edges[1:-1]:
+  mask=(low<xx-1e-10)&(xx+1e-10<high); gram=np.einsum('i,iab->ab',mask.sum(axis=1),Gg); ev=np.linalg.eigvalsh(gram)
+  if ev[0]<1e-10:badpoints.append(xx)
+ lowest_bad=min([z[0] for z in bad]+badpoints+[hi]); max_lower=low.max();dark_margin=lowest_bad-h.max()-np.linalg.eigvalsh(upper_dark_bound)[-1]
+ print('dark exclusion margin',k,dark_margin,'lowest rank failure',lowest_bad,'max lower endpoint',max_lower,'bad endpoint count',len(badpoints),flush=True)
+ assert lowest_bad>max_lower and dark_margin>0 and low_margin>0 and high_margin>0
+ print('rank-deficient open subintervals',k,len(bad),'first/last',bad[:2],bad[-2:],flush=True)
+ print('k',k,'lower/upper edge margin',low_margin,high_margin,'h',h[[0,4]].tolist(),'support',lo,hi,'on-shell Gram',ranks,flush=True)
+print('COMPLETE; margins numerical, not interval certified')
+
+===== END FILE edge.py =====
+
+===== BEGIN FILE results.txt =====
+source hash verified; bands [2.0, 2.380853306, 4.0, 6.0, 6.302083262, 7.407563052, 8.437364426, 9.0] ranks [5, 3, 3, 5, 3, 3, 3, 3] Gram anisotropy/cross 0.44276276320469377 0.026053514820607936 pairs 64
+M,dE,eta,dim,k,phase 256 0.008 0.016 3 0 2.399963229728653 support 3.287306360412402 10.893979169444744 gaps [] isolated roots [] norm err 0.0014023352039242362 moment err 0.0013411824098263994 cross t0 err 5.81724925425068e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9990131010801697, 3.1577819066882356e-20], [3.157781907182742e-20, 0.9990042090486104]], [[0.9731767104393966, 1.9804914528026084e-09], [1.9804914528026067e-09, 0.9961633977563338]], [[0.9313253552089883, 1.1502343508900119e-07], [1.1502343508900119e-07, 0.993006148290184]], [[0.8811483766850884, 3.8291139951125164e-07], [3.8291139951125164e-07, 0.9886877622529817]], [[0.7886543926812133, 4.2421392751550787e-07], [4.2421392751550787e-07, 0.9802342214347051]], [[0.6313277115760513, 2.961092969160028e-07], [2.961092969160028e-07, 0.9635385294905139]], [[0.40481757454966266, 3.250245640806005e-07], [3.250245640806005e-07, 0.9308106691826668]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[7.214108020404032e-12, 2.0727571022070348e-16], [3.378139218384842e-17, 1.2457481440135872e-12]], [[0.018742200090070642, 1.098966334291781e-06], [1.7753414161255828e-07, 0.0025900227901122282]], [[0.011394703346618944, 7.46101196364379e-07], [1.23341284271767e-07, 0.0014454146312413117]], [[0.010851409966533531, 6.875248329316531e-07], [1.5105746630235645e-07, 0.0014441004687488056]], [[0.009739984562521741, 6.145549742263872e-07], [1.6539158813189226e-07, 0.0014346529138141878]], [[0.007765525866234324, 4.861873562726415e-07], [1.4009656473696149e-07, 0.0014126803596585125]], [[0.0049817154563790746, 3.0329564268422675e-07], [1.5137852471220903e-07, 0.0013617855218726158]]]
+M,dE,eta,dim,k,phase 512 0.004 0.008 3 0 2.399963229728653 support 3.287306360412402 10.893979169444744 gaps [] isolated roots [] norm err 0.0007039297369543186 moment err 0.0006568546080977927 cross t0 err 3.779735583600071e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9995064617099345, 1.4346662119258808e-18], [1.434666211925272e-18, 0.9994981895770477]], [[0.9731812228624739, 1.9807751503086897e-09], [1.9807751503086905e-09, 0.9961654807752871]], [[0.9312907210316697, 1.1503055251940702e-07], [1.1503055251940702e-07, 0.9930002241072247]], [[0.8810779330113301, 3.829044437924066e-07], [3.829044437924066e-07, 0.9886764309052422]], [[0.7885168361542301, 4.242690862369514e-07], [4.242690862369514e-07, 0.9802094914344607]], [[0.6311360688883378, 2.961949174696962e-07], [2.961949174696962e-07, 0.9634825127837074]], [[0.4045648169838779, 3.25410118383492e-07], [3.2541011838349195e-07, 0.9307365366204088]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[2.9561135075580276e-12, 9.958966896501633e-17], [2.8909573988945556e-17, 6.153582636821604e-13]], [[0.018741532806106555, 1.0989429442194388e-06], [1.7752989407821933e-07, 0.0025899651116418347]], [[0.01139516956926415, 7.460070224394645e-07], [1.2332722795934267e-07, 0.0014455988270093427]], [[0.010850996109073733, 6.873252081083297e-07], [1.5105972858760883e-07, 0.0014442772755342537]], [[0.00973790170270401, 6.143965067608761e-07], [1.654189895897619e-07, 0.0014348303183248689]], [[0.007763438664006935, 4.857748937304646e-07], [1.402226181101344e-07, 0.0014126164342009042]], [[0.004979122387298601, 3.034547206929479e-07], [1.5141579599491173e-07, 0.0013617994235756788]]]
+refinement max errors 0 0.0004939805284372989 2.5930690804734993e-06
+M,dE,eta,dim,k,phase 512 0.004 0.008 3 2 2.6617626175278026 support 3.287306360412402 10.893979169444744 gaps [] isolated roots [] norm err 0.0007039297369541622 moment err 0.0006568546080987787 cross t0 err 3.7797355835934254e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9995064617099347, 1.4346662119519952e-18], [1.4346662119603241e-18, 0.9994981895770476]], [[0.9731812228624739, 1.9807751503086918e-09], [1.9807751503086947e-09, 0.9961654807752874]], [[0.9312907210316697, 1.1503055251940703e-07], [1.1503055251940702e-07, 0.9930002241072248]], [[0.8810779330113303, 3.829044437924067e-07], [3.829044437924066e-07, 0.988676430905242]], [[0.7885168361542301, 4.2426908623695153e-07], [4.2426908623695153e-07, 0.9802094914344608]], [[0.6311360688883381, 2.9619491746969613e-07], [2.9619491746969613e-07, 0.9634825127837074]], [[0.4045648169838782, 3.2541011838349115e-07], [3.254101183834911e-07, 0.9307365366204088]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[2.9561135075433888e-12, 9.958966896878435e-17], [2.890957398951939e-17, 6.153582636842354e-13]], [[0.018741532806106555, 1.0989429442194384e-06], [1.7752989407821927e-07, 0.002589965111641836]], [[0.011395169569264153, 7.460070224394645e-07], [1.2332722795934272e-07, 0.0014455988270093427]], [[0.010850996109073736, 6.873252081083295e-07], [1.5105972858760893e-07, 0.0014442772755342542]], [[0.009737901702704013, 6.143965067608763e-07], [1.6541898958976193e-07, 0.0014348303183248684]], [[0.007763438664006936, 4.857748937304645e-07], [1.4022261811013447e-07, 0.0014126164342009046]], [[0.004979122387298601, 3.034547206929476e-07], [1.514157959949113e-07, 0.001361799423575679]]]
+clock gauge alias verified
+M,dE,eta,dim,k,phase 512 0.004 0.008 3 0 0 support 2.8284271247461903 11.022030904125783 gaps [] isolated roots [] norm err 0.0007016081406741173 moment err 0.0010686283488379074 cross t0 err 3.701755938101972e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9995031570745228, 1.1611884369846312e-18], [1.161188436928351e-18, 0.9995047435099543]], [[0.9739989350078425, 2.1616447140529357e-09], [2.1616447140529365e-09, 0.9963609741190158]], [[0.9346039069105827, 1.0503288614747455e-07], [1.0503288614747456e-07, 0.9932955017486873]], [[0.8856921146367513, 3.3048085960451627e-07], [3.304808596045162e-07, 0.9889959276479359]], [[0.7948421414401579, 2.754165161034822e-07], [2.7541651610348215e-07, 0.9805001281474854]], [[0.6388670369520881, 3.2827345612887104e-07], [3.2827345612887104e-07, 0.9636992190213678]], [[0.41303242125259604, 8.938741621705683e-08], [8.938741621705686e-08, 0.930977283241972]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[3.071736500569431e-12, 9.605974156171555e-17], [8.74499491088591e-18, 3.539079510123996e-13]], [[0.01699942462869388, 1.0422343094933651e-06], [1.6686499195440562e-07, 0.0022925616853654183]], [[0.010182649873360358, 6.440078102977029e-07], [1.0606548726400648e-07, 0.0013101570384488046]], [[0.009660574886334872, 5.735649125608879e-07], [1.287748450387658e-07, 0.001309874311860985]], [[0.008681772076418237, 5.320126191047731e-07], [1.2908272558967594e-07, 0.0013025017594114664]], [[0.006978733838601903, 4.13048049767038e-07], [1.2826236400010557e-07, 0.0012794653253427974]], [[0.004510980562299607, 2.785904885144383e-07], [1.08457164067542e-07, 0.0012350580614892259]]]
+M,dE,eta,dim,k,phase 512 0.004 0.008 3 0 1.4142135623730951 support 4.073527836067557 10.604993100407203 gaps [] isolated roots [] norm err 0.0006999594711592597 moment err 0.0002621292657801362 cross t0 err 3.784499173752158e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9995099321323373, 2.989806000739253e-18], [2.989806000670718e-18, 0.9995003446301098]], [[0.9723378116028891, 1.8132622956447434e-09], [1.8132622956447426e-09, 0.9959683710073629]], [[0.9244001147534008, 1.4732739341775697e-07], [1.4732739341775697e-07, 0.9927129671783393]], [[0.8688813375689628, 5.497485968769088e-07], [5.497485968769088e-07, 0.9885769807096317]], [[0.7673659561683166, 8.20997515302862e-07], [8.209975153028622e-07, 0.9803204756633993]], [[0.5978730368967452, 2.237580040708264e-07], [2.2375800407082635e-07, 0.9637363002951939]], [[0.3624613566065268, 5.366693643354043e-07], [5.366693643354043e-07, 0.9315416380061097]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[2.93387722247548e-12, 1.1895850899733354e-16], [3.892175371048639e-17, 6.465733962945034e-13]], [[0.02067816575309131, 1.1584087941110358e-06], [1.8873437115659982e-07, 0.002925087751799292]], [[0.014561309122732194, 1.2591645087736796e-06], [1.8399643557365748e-07, 0.001698565027931099]], [[0.013254738772602553, 1.0547383384196485e-06], [2.2374098502760887e-07, 0.0016731388756899008]], [[0.01158638043760336, 9.069017308570218e-07], [2.8042782037457354e-07, 0.0016624353439026107]], [[0.009034727740905562, 7.413621413582649e-07], [1.9355785623350766e-07, 0.0016345100744428027]], [[0.005477341720690239, 4.156718978244588e-07], [2.3896486836852047e-07, 0.0015794341814127184]]]
+M,dE,eta,dim,k,phase 512 0.004 0.008 1 0 2.399963229728653 support 3.287306360412402 8.71413791023209 gaps [] isolated roots [] norm err 0.0007002628382407233 moment err 0.0006771048558755679 cross t0 err 5.954787020990994e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9995056594444636, 6.219682622943602e-18], [6.2196826218113644e-18, 0.999504143129857]], [[0.9296765965016167, 1.1850038265178893e-08], [1.185003826517889e-08, 0.989092948125228]], [[0.5463746540479378, 2.0291699599032916e-06], [2.029169959903291e-06, 0.9349984044416676]], [[0.2767272538455061, 6.088902594753844e-06], [6.088902594753844e-06, 0.8705601477163305]], [[0.055930016302650744, 5.24402362672026e-06], [5.244023626720261e-06, 0.7453355577913531]], [[0.007302628694002514, 2.2147313008188164e-06], [2.2147313008188164e-06, 0.5212797403189999]], [[6.489487031804297e-05, 1.6737823422180075e-06], [1.6737823422180069e-06, 0.2783465407748775]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[7.487748899907948e-12, 1.1123381461912328e-16], [3.909124823092102e-17, 1.3769728913698978e-12]], [[0.05541404077531463, 4.396231452300036e-06], [7.264992354283077e-07, 0.008383042785339492]], [[0.044571426206535335, 5.836973698660378e-06], [1.5555464702023295e-06, 0.00910669056777497]], [[0.02703570576975662, 3.5119191192334717e-06], [2.2768331400863735e-06, 0.009529327218846716]], [[0.007311515405113564, 1.6197496206945805e-06], [2.25708925402567e-06, 0.009574611201425982]], [[0.00039675264938194784, 2.1962253444741343e-07], [1.7953702205997e-06, 0.006643224608689976]], [[1.8461306345559067e-05, 1.013682787445297e-08], [1.033275221771948e-06, 0.0018421004225237466]]]
+phase and dimension controls max parent differences 0.00846760426871812 0.04210346037735113 0.7325868198515794
+M,dE,eta,dim,k,phase 256 0.008 0.016 3 6 2.399963229728653 support 4.123233185447008 10.548320602008108 gaps [] isolated roots [] norm err 0.001384201959009619 moment err 0.0005903920770773239 cross t0 err 5.514132377147244e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.999020044184018, 1.410860691468143e-18], [1.4108606915482494e-18, 0.9990228796973587]], [[0.9722966301078841, 1.806368597121556e-09], [1.8063685971215535e-09, 0.9959679010575677]], [[0.923972470111761, 1.4953914338758975e-07], [1.4953914338758972e-07, 0.9927183541275462]], [[0.8674798806871319, 5.647480340999802e-07], [5.6474803409998e-07, 0.9885368821259102]], [[0.7658804576472008, 8.139421197751643e-07], [8.139421197751641e-07, 0.9802602106248794]], [[0.5972076075826253, 2.4126629424413993e-07], [2.4126629424413993e-07, 0.9638543824210113]], [[0.3631665862319326, 5.43747361856433e-07], [5.43747361856433e-07, 0.9318019390652299]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[6.819453936990057e-12, 2.2776252421503776e-16], [2.5921553057992172e-17, 7.817063471085524e-13]], [[0.02076106971524791, 1.1608763200562e-06], [1.8920045802520616e-07, 0.002939505400515207]], [[0.014771333636140995, 1.3047344785013752e-06], [1.9046665884839703e-07, 0.0017149573456758061]], [[0.01328086201990349, 1.0714652025798313e-06], [2.332293123209031e-07, 0.001681977986828791]], [[0.011666467090612562, 9.185060806871818e-07], [2.777743466256046e-07, 0.0016624314864724494]], [[0.009122367205704866, 7.387673557052414e-07], [1.9713898157544106e-07, 0.0016295581932546537]], [[0.0055649568738091815, 4.2565345226734025e-07], [2.388894247609773e-07, 0.0015770061308307318]]]
+M,dE,eta,dim,k,phase 512 0.004 0.008 3 6 2.399963229728653 support 4.123233185447008 10.548320602008108 gaps [] isolated roots [] norm err 0.0006940471620604389 moment err 0.0002826355445552857 cross t0 err 3.6687720579424822e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9995100690715619, 4.838212244934852e-20], [4.8382122438266787e-20, 0.999508521729259]], [[0.9723036794239667, 1.8066277297574835e-09], [1.8066277297574822e-09, 0.9959684089222958]], [[0.9239295069162868, 1.495469829874273e-07], [1.4954698298742728e-07, 0.9927030972299813]], [[0.867407799768542, 5.64650732757982e-07], [5.646507327579821e-07, 0.9885176307091917]], [[0.7657379677510008, 8.140598763544182e-07], [8.14059876354418e-07, 0.9802313117042377]], [[0.5969733226268192, 2.412906116958607e-07], [2.4129061169586076e-07, 0.9638090953982028]], [[0.36264125049422924, 5.444123890068923e-07], [5.444123890068923e-07, 0.9317024231128374]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[2.938856155097816e-12, 1.2006168650882104e-16], [2.2699925373940856e-17, 4.2597318657518014e-13]], [[0.020760337245394347, 1.1608552518144524e-06], [1.8919669281691456e-07, 0.002939425920979854]], [[0.014770197726570698, 1.3042787448544482e-06], [1.904574109814168e-07, 0.001715199230497969]], [[0.013280618944655551, 1.0711855600754032e-06], [2.331404683849756e-07, 0.0016822149810409564]], [[0.011666338690464649, 9.185921549098668e-07], [2.7779149959672453e-07, 0.0016627748146734733]], [[0.009120090873037492, 7.390794767587627e-07], [1.971300859725836e-07, 0.0016299099469408143]], [[0.00555771626522682, 4.266053843943903e-07], [2.3930508467597676e-07, 0.0015770326456679199]]]
+refinement max errors 6 0.0005253357377033585 7.2406085823610924e-06
+M,dE,eta,dim,k,phase 256 0.008 0.016 3 12 2.399963229728653 support 3.386383871860412 10.863589163987541 gaps [] isolated roots [] norm err 0.0013917690942182824 moment err 0.001250928723066467 cross t0 err 5.649999094229024e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9990140511420529, 3.850945559046402e-18], [3.850945558994807e-18, 0.9990181787184951]], [[0.9730272043963137, 1.9496611939690353e-09], [1.9496611939690336e-09, 0.9961415467526386]], [[0.9305493485376554, 1.1834134899433099e-07], [1.1834134899433099e-07, 0.9929774094341917]], [[0.8803761076790988, 3.9721945159551363e-07], [3.9721945159551363e-07, 0.988698370528101]], [[0.7879241901247147, 4.6084086767379963e-07], [4.6084086767379963e-07, 0.9803492165839066]], [[0.630759331735293, 2.937759197842036e-07], [2.937759197842037e-07, 0.9639283009004939]], [[0.4042298460171704, 3.7474842650532006e-07], [3.7474842650532006e-07, 0.9319434339016027]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[7.208645147156598e-12, 2.094501800956974e-16], [1.6231413790107863e-17, 7.717516124467148e-13]], [[0.019072089189633754, 1.1093485996177696e-06], [1.794894145260955e-07, 0.0026468031386160367]], [[0.01173286557868783, 7.822939000945976e-07], [1.2717750700212382e-07, 0.0014762122119062616]], [[0.011158403109594461, 7.200878099080303e-07], [1.5692460811300488e-07, 0.0014751631208452767]], [[0.010019468354379571, 6.430418542745971e-07], [1.7450359096220344e-07, 0.0014631671086868469]], [[0.008025587559631365, 5.151067002298736e-07], [1.4613313310070738e-07, 0.0014403231224174354]], [[0.005147755727220871, 3.1811419205380723e-07], [1.6472741651260104e-07, 0.0013911222025785519]]]
+M,dE,eta,dim,k,phase 512 0.004 0.008 3 12 2.399963229728653 support 3.386383871860412 10.863589163987541 gaps [] isolated roots [] norm err 0.0006952529397670206 moment err 0.0006286780474039711 cross t0 err 3.6002695038797505e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9995071329599077, 1.8414159039088716e-18], [1.841415903896011e-18, 0.9995097552475071]], [[0.9730325067832841, 1.9498788581612397e-09], [1.9498788581612397e-09, 0.9961423499531743]], [[0.9305135675436504, 1.1834999033760175e-07], [1.1834999033760178e-07, 0.992968262834119]], [[0.8803038913816099, 3.9721987190612764e-07], [3.9721987190612764e-07, 0.9886828962622393]], [[0.7877803722560266, 4.608906586226399e-07], [4.6089065862263994e-07, 0.9803178753206286]], [[0.6305024451050376, 2.93606892053606e-07], [2.936068920536059e-07, 0.9638591077822136]], [[0.4038908091720469, 3.7411167825112775e-07], [3.7411167825112765e-07, 0.9317802496588883]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[2.9351658160952346e-12, 9.905769369738029e-17], [7.63652566571292e-18, 3.052126148270382e-13]], [[0.019071415837651887, 1.1093257570124997e-06], [1.7948570131632686e-07, 0.0026467429574420333]], [[0.0117333768302426, 7.822119856870467e-07], [1.2716816701275667e-07, 0.0014764082934183098]], [[0.011158023371034005, 7.198720436764739e-07], [1.5693207995099689e-07, 0.0014753528981711417]], [[0.010017484882093941, 6.428922732457114e-07], [1.7452833146965817e-07, 0.0014634431015579188]], [[0.008022174202088278, 5.149871242104634e-07], [1.460816974565094e-07, 0.0014403804295481043]], [[0.005139582686802379, 3.169930917251993e-07], [1.6447974678151832e-07, 0.0013908960655625523]]]
+refinement max errors 12 0.0004930818178547902 8.173040418491678e-06
+M,dE,eta,dim,k,phase 256 0.008 0.016 3 18 2.399963229728653 support 2.830235613072015 11.021566659327643 gaps [] isolated roots [] norm err 0.00141152324298865 moment err 0.0020961566990525477 cross t0 err 6.132858983936029e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9990059175089997, 8.437174761320578e-19], [8.437174761837932e-19, 0.9989983994485356]], [[0.9739933374124743, 2.1607616624660693e-09], [2.160761662466069e-09, 0.9963529961912501]], [[0.9346181054343076, 1.050569522157724e-07], [1.0505695221577239e-07, 0.9932885742177163]], [[0.8857321664567138, 3.3066878253426456e-07], [3.3066878253426467e-07, 0.98899651164145]], [[0.7949256008405219, 2.759273437828149e-07], [2.759273437828149e-07, 0.9805111144733841]], [[0.638997711838353, 3.281116790758237e-07], [3.2811167907582374e-07, 0.9637259429821982]], [[0.4132624609954341, 9.027050954614362e-08], [9.027050954614362e-08, 0.9310090028411744]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[7.998385279394902e-12, 2.2367768233520917e-16], [5.20212023053445e-17, 1.404328850931671e-12]], [[0.017007398023811546, 1.0425064622534644e-06], [1.6691385804616303e-07, 0.002293834719538249]], [[0.010186705894766335, 6.445002684828205e-07], [1.0615335496489417e-07, 0.0013105010685109122]], [[0.009665167876471736, 5.740529009026203e-07], [1.2885799045590682e-07, 0.0013102426489675835]], [[0.00868699813212083, 5.324951729756885e-07], [1.2913689660993082e-07, 0.0013029413803892704]], [[0.006982567663587801, 4.131761745418214e-07], [1.282374573907422e-07, 0.0012800113375566174]], [[0.004514676481299066, 2.78363537840749e-07], [1.0853796038390519e-07, 0.0012356764531344273]]]
+M,dE,eta,dim,k,phase 512 0.004 0.008 3 18 2.399963229728653 support 2.830235613072015 11.021566659327643 gaps [] isolated roots [] norm err 0.0007098378738082664 moment err 0.0010296449401049805 cross t0 err 3.872683437032824e-06
+parent transition matrices at [0, 1, 5, 10, 20, 40, 80] [[[0.9995030553611302, 4.575536259406688e-19], [4.575536259904819e-19, 0.9994932561246109]], [[0.9739952529632152, 2.160945928999275e-09], [2.160945928999277e-09, 0.9963485953213815]], [[0.9345904567629322, 1.0505890374773912e-07], [1.0505890374773915e-07, 0.9932821306882067]], [[0.8856705651160235, 3.306496212124693e-07], [3.306496212124693e-07, 0.9889814005082]], [[0.7948077581091479, 2.759690864640227e-07], [2.759690864640227e-07, 0.9804831025645392]], [[0.6388244652799878, 3.281919400541508e-07], [3.2819194005415084e-07, 0.9636742546500523]], [[0.41299353471224426, 9.019011714444748e-08], [9.019011714444743e-08, 0.9309312461975519]]]
+bright recapture matrices at [0, 1, 5, 10, 20, 40, 80] [[[3.0913490785630365e-12, 9.805931849943143e-17], [2.350952296672811e-17, 6.579486034625897e-13]], [[0.017006793148782565, 1.0424810877416437e-06], [1.669103030864683e-07, 0.0022937909142054643]], [[0.01018690464964409, 6.44380482693132e-07], [1.061411149915792e-07, 0.001310653968484397]], [[0.00966472043212361, 5.739141330784131e-07], [1.288474610351172e-07, 0.0013103730862210282]], [[0.00868461885175759, 5.321814877739387e-07], [1.2919219905458203e-07, 0.001303036714498577]], [[0.006980744110020707, 4.132716342500304e-07], [1.282791683038354e-07, 0.0012800461606451777]], [[0.004512327745691078, 2.787599823078043e-07], [1.0854455916764726e-07, 0.0012357042870423962]]]
+refinement max errors 18 0.0004971378521304581 2.3792803632398385e-06
+ALL ASSERTIONS PASSED
+
+===== END FILE results.txt =====
+
+===== BEGIN FILE edge_results.txt =====
+source hash verified; bands [2.0, 2.380853306, 4.0, 6.0, 6.302083262, 7.407563052, 8.437364426, 9.0] ranks [5, 3, 3, 5, 3, 3, 3, 3] Gram anisotropy/cross 0.44276276320469377 0.026053514820607936 pairs 64
+dark exclusion margin 0 6.033329549772245 lowest rank failure 10.84208550250493 max lower endpoint 7.38680636037443 bad endpoint count 3
+rank-deficient open subintervals 0 3 first/last [(np.float64(10.84208550250493), np.float64(10.844144536501876), 4), (np.float64(10.844144536501876), np.float64(10.881311215239062), 4)] [(np.float64(10.844144536501876), np.float64(10.881311215239062), 4), (np.float64(10.881311215239062), np.float64(10.893979169444744), 4)]
+k 0 lower/upper edge margin 0.9884889656553848 6.274914272766178 h [4.520825293595608, 4.293933084622281] support 3.287306360412402 10.893979169444744 on-shell Gram [(8, np.float64(1.371880002232419), np.float64(10.971191459618732)), (8, np.float64(0.9191680538760117), np.float64(7.894265343822482))]
+dark exclusion margin 1 5.914451458477925 lowest rank failure 10.79283002556784 max lower endpoint 7.313771257288164 bad endpoint count 2
+rank-deficient open subintervals 1 2 first/last [(np.float64(10.79283002556784), np.float64(10.822447216413297), 4), (np.float64(10.822447216413297), np.float64(10.844723692507657), 4)] [(np.float64(10.79283002556784), np.float64(10.822447216413297), 4), (np.float64(10.822447216413297), np.float64(10.844723692507657), 4)]
+k 1 lower/upper edge margin 0.9134363904275385 6.149736647415066 h [4.597236574679979, 4.374309559641991] support 3.442474409380286 10.844723692507657 on-shell Gram [(8, np.float64(1.4213507805531318), np.float64(11.858150405766978)), (8, np.float64(0.9590084758609946), np.float64(8.240842314687766))]
+dark exclusion margin 2 5.799059805073233 lowest rank failure 10.74309638964688 max lower endpoint 7.240736154201898 bad endpoint count 3
+rank-deficient open subintervals 2 3 first/last [(np.float64(10.74309638964688), np.float64(10.757737408457832), 4), (np.float64(10.757737408457832), np.float64(10.78585969368189), 4)] [(np.float64(10.757737408457832), np.float64(10.78585969368189), 4), (np.float64(10.78585969368189), np.float64(10.795468215570567), 4)]
+k 2 lower/upper edge margin 0.8333934115165076 6.028985619342378 h [4.669019432088048, 4.449690152945011] support 3.5976424583481696 10.795468215570567 on-shell Gram [(8, np.float64(1.4596346335173787), np.float64(13.087090968779396)), (8, np.float64(0.9167128023345178), np.float64(8.584256111279418))]
+dark exclusion margin 3 5.682769218723703 lowest rank failure 10.684232390821112 max lower endpoint 7.152373959837337 bad endpoint count 3
+rank-deficient open subintervals 3 3 first/last [(np.float64(10.684232390821112), np.float64(10.691459024930392), 4), (np.float64(10.691459024930392), np.float64(10.721149885726426), 4)] [(np.float64(10.691459024930392), np.float64(10.721149885726426), 4), (np.float64(10.721149885726426), np.float64(10.736604216744801), 4)]
+k 3 lower/upper edge margin 0.7305198513077483 5.907182569589274 h [4.731596653871059, 4.515308062017895] support 3.765482682636409 10.736604216744801 on-shell Gram [(8, np.float64(1.5710262896595253), np.float64(13.110380393778463)), (8, np.float64(0.778854313903045), np.float64(9.845302083852554))]
+dark exclusion margin 4 5.577738810680312 lowest rank failure 10.62478521103422 max lower endpoint 7.064011765472775 bad endpoint count 4
+rank-deficient open subintervals 4 4 first/last [(np.float64(10.62478521103422), np.float64(10.62815488319149), 4), (np.float64(10.62815488319149), np.float64(10.654871502198986), 4)] [(np.float64(10.654871502198986), np.float64(10.671894408789338), 4), (np.float64(10.671894408789338), np.float64(10.677740217919036), 4)]
+k 4 lower/upper edge margin 0.6139202225317542 5.797990469246658 h [4.781138796084305, 4.567196972698077] support 3.932954409692299 10.677740217919036 on-shell Gram [(8, np.float64(1.636801265536426), np.float64(14.920092421477001)), (8, np.float64(0.8988356361247108), np.float64(10.203969292323887))]
+dark exclusion margin 5 5.482079453983178 lowest rank failure 10.560075403078756 max lower endpoint 6.965415033424694 bad endpoint count 4
+rank-deficient open subintervals 5 4 first/last [(np.float64(10.560075403078756), np.float64(10.572326208810225), 4), (np.float64(10.572326208810225), np.float64(10.591567360460083), 4)] [(np.float64(10.591567360460083), np.float64(10.605616025261899), 4), (np.float64(10.605616025261899), np.float64(10.61303040996357), 4)]
+k 5 lower/upper edge margin 0.5192659663011798 5.698194282020973 h [4.8147138329767, 4.602333027221866] support 4.061910362512988 10.61303040996357 on-shell Gram [(8, np.float64(1.5175532463602535), np.float64(15.73443528547396)), (8, np.float64(1.0758471848593751), np.float64(11.501304008818796))]
+dark exclusion margin 6 5.40225447865305 lowest rank failure 10.494709247876132 max lower endpoint 6.866818301376614 bad endpoint count 13
+rank-deficient open subintervals 6 13 first/last [(np.float64(10.494709247876132), np.float64(10.503811327649696), 4), (np.float64(10.503811327649696), np.float64(10.503837612201906), 4)] [(np.float64(10.542311883522995), np.float64(10.546752026436131), 4), (np.float64(10.546752026436131), np.float64(10.548320602008108), 4)]
+k 6 lower/upper edge margin 0.4739332644008442 5.615708693246731 h [4.830382397189806, 4.618722128801551] support 4.123233185447008 10.548320602008108 on-shell Gram [(8, np.float64(1.616678668075343), np.float64(16.580347129694776)), (8, np.float64(1.0021019125931965), np.float64(11.653781081942551))]
+dark exclusion margin 7 5.426898220428348 lowest rank failure 10.51646368174302 max lower endpoint 6.899088564812675 bad endpoint count 6
+rank-deficient open subintervals 7 6 first/last [(np.float64(10.51646368174302), np.float64(10.51994626123044), 4), (np.float64(10.51994626123044), np.float64(10.532682394019552), 4)] [(np.float64(10.556658121560881), np.float64(10.565104916168035), 4), (np.float64(10.565104916168035), np.float64(10.569631827840592), 4)]
+k 7 lower/upper edge margin 0.4831528345721012 5.6409137983572135 h [4.827252190456179, 4.615448375863822] support 4.110825568410134 10.569631827840592 on-shell Gram [(8, np.float64(1.5655251902243927), np.float64(15.99334956780324)), (8, np.float64(1.0028258230014944), np.float64(11.81007957127732))]
+dark exclusion margin 8 5.512693974738487 lowest rank failure 10.582192822135339 max lower endpoint 6.999787781496254 bad endpoint count 4
+rank-deficient open subintervals 8 4 first/last [(np.float64(10.582192822135339), np.float64(10.59777235586128), 4), (np.float64(10.59777235586128), np.float64(10.617951710079218), 4)] [(np.float64(10.617951710079218), np.float64(10.630899131806723), 4), (np.float64(10.630899131806723), np.float64(10.635360968232913), 4)]
+k 8 lower/upper edge margin 0.5453382785344059 5.7303344394885105 h [4.805500834077355, 4.592694009654699] support 4.026419808630095 10.635360968232913 on-shell Gram [(8, np.float64(1.5828215649763548), np.float64(15.465236894999443)), (8, np.float64(1.078064352777546), np.float64(10.917489498389877))]
+dark exclusion margin 9 5.6106233511764465 lowest rank failure 10.64407173269354 max lower endpoint 7.092192712152268 bad endpoint count 3
+rank-deficient open subintervals 9 3 first/last [(np.float64(10.64407173269354), np.float64(10.659065944379618), 4), (np.float64(10.659065944379618), np.float64(10.683745925717908), 4)] [(np.float64(10.659065944379618), np.float64(10.683745925717908), 4), (np.float64(10.683745925717908), np.float64(10.696628272199042), 4)]
+k 9 lower/upper edge margin 0.6543230312029467 5.831936387702063 h [4.766371427405903, 4.551735557344186] support 3.8774978084791982 10.696628272199042 on-shell Gram [(8, np.float64(1.7049986742008567), np.float64(14.596839068650652)), (8, np.float64(0.846958134146698), np.float64(9.789075909893294))]
+dark exclusion margin 10 5.721749372009885 lowest rank failure 10.705339036659671 max lower endpoint 7.184597642808281 bad endpoint count 3
+rank-deficient open subintervals 10 3 first/last [(np.float64(10.705339036659671), np.float64(10.724860160018306), 4), (np.float64(10.724860160018306), np.float64(10.749475066110227), 4)] [(np.float64(10.724860160018306), np.float64(10.749475066110227), 4), (np.float64(10.749475066110227), np.float64(10.757895576165174), 4)]
+k 10 lower/upper edge margin 0.7674046596066939 5.948155344002838 h [4.712139966084925, 4.4949152450268555] support 3.7084832511189316 10.757895576165174 on-shell Gram [(8, np.float64(1.5471079500234832), np.float64(12.705714732335425)), (8, np.float64(0.7447242566189617), np.float64(9.420196090031599))]
+dark exclusion margin 11 5.835702082446593 lowest rank failure 10.758702132564952 max lower endpoint 7.2632556307823055 bad endpoint count 2
+rank-deficient open subintervals 11 2 first/last [(np.float64(10.758702132564952), np.float64(10.790589300410627), 4), (np.float64(10.790589300410627), np.float64(10.810742370076358), 4)] [(np.float64(10.758702132564952), np.float64(10.790589300410627), 4), (np.float64(10.790589300410627), np.float64(10.810742370076358), 4)]
+k 11 lower/upper edge margin 0.859557341263279 6.067129815152933 h [4.646048668433175, 4.425581117712078] support 3.5474335614896715 10.810742370076358 on-shell Gram [(8, np.float64(1.4045731799896026), np.float64(12.374148652445427)), (8, np.float64(0.9479819880430446), np.float64(9.392592292651983))]
+dark exclusion margin 12 5.956019057228274 lowest rank failure 10.811548926476135 max lower endpoint 7.341913618756329 bad endpoint count 3
+rank-deficient open subintervals 12 3 first/last [(np.float64(10.811548926476135), np.float64(10.817456967616543), 4), (np.float64(10.817456967616543), np.float64(10.851856604376756), 4)] [(np.float64(10.817456967616543), np.float64(10.851856604376756), 4), (np.float64(10.851856604376756), np.float64(10.863589163987541), 4)]
+k 12 lower/upper edge margin 0.9433675587499305 6.193583022607204 h [4.572194384866546, 4.347983612320219] support 3.386383871860412 10.863589163987541 on-shell Gram [(8, np.float64(1.3882087691237515), np.float64(11.79251464429591)), (8, np.float64(0.9075902934463208), np.float64(8.749174662296252))]
+dark exclusion margin 13 6.067442481556599 lowest rank failure 10.853057842293019 max lower endpoint 7.402479612043784 bad endpoint count 2
+rank-deficient open subintervals 13 2 first/last [(np.float64(10.853057842293019), np.float64(10.878724271582673), 4), (np.float64(10.878724271582673), np.float64(10.904703398287939), 4)] [(np.float64(10.853057842293019), np.float64(10.878724271582673), 4), (np.float64(10.878724271582673), np.float64(10.904703398287939), 4)]
+k 13 lower/upper edge margin 1.0005032342396 6.310739220692764 h [4.4953574612753195, 4.26711128336767] support 3.24836408119436 10.904703398287939 on-shell Gram [(8, np.float64(1.381439402514749), np.float64(11.50594838606094)), (8, np.float64(0.9899839123860557), np.float64(8.092043071047808))]
+dark exclusion margin 14 6.176146336105519 lowest rank failure 10.894172076593419 max lower endpoint 7.463045605331239 bad endpoint count 2
+rank-deficient open subintervals 14 2 first/last [(np.float64(10.894172076593419), np.float64(10.931571065493856), 4), (np.float64(10.931571065493856), np.float64(10.945817632588339), 4)] [(np.float64(10.894172076593419), np.float64(10.931571065493856), 4), (np.float64(10.931571065493856), np.float64(10.945817632588339), 4)]
+k 14 lower/upper edge margin 1.0599969964514944 6.42565045448563 h [4.420755633486564, 4.188446056833393] support 3.110344290528308 10.945817632588339 on-shell Gram [(8, np.float64(1.2645778918489028), np.float64(11.272198010479341)), (8, np.float64(0.9488860643229219), np.float64(7.747180892109908))]
+dark exclusion margin 15 6.263749506994838 lowest rank failure 10.92129442989207 max lower endpoint 7.50234139864761 bad endpoint count 2
+rank-deficient open subintervals 15 2 first/last [(np.float64(10.92129442989207), np.float64(10.942577911657592), 4), (np.float64(10.942577911657592), np.float64(10.972685299794255), 4)] [(np.float64(10.92129442989207), np.float64(10.942577911657592), 4), (np.float64(10.942577911657592), np.float64(10.972685299794255), 4)]
+k 15 lower/upper edge margin 1.086791111128664 6.518447647820951 h [4.3537128905447116, 4.117622606953579] support 3.012481290372148 10.972685299794255 on-shell Gram [(8, np.float64(1.2174528471987214), np.float64(10.23945103427292)), (8, np.float64(0.8354665767391124), np.float64(7.659203319995965))]
+dark exclusion margin 16 6.339559215373923 lowest rank failure 10.948162097097986 max lower endpoint 7.541637191963983 bad endpoint count 2
+rank-deficient open subintervals 16 2 first/last [(np.float64(10.948162097097986), np.float64(10.983692145957992), 4), (np.float64(10.983692145957992), np.float64(10.999552967000172), 4)] [(np.float64(10.948162097097986), np.float64(10.983692145957992), 4), (np.float64(10.983692145957992), np.float64(10.999552967000172), 4)]
+k 16 lower/upper edge margin 1.127126598322781 6.598994682139957 h [4.299248148315763, 4.059991950829031] support 2.9146182902159876 10.999552967000172 on-shell Gram [(8, np.float64(1.189463003314865), np.float64(10.174747093663491)), (8, np.float64(0.952501191148754), np.float64(7.246644200982965))]
+dark exclusion margin 17 6.384382483227626 lowest rank failure 10.959272552964801 max lower endpoint 7.557672755022674 bad endpoint count 2
+rank-deficient open subintervals 17 2 first/last [(np.float64(10.959272552964801), np.float64(10.978183243836527), 4), (np.float64(10.978183243836527), np.float64(11.010559813163908), 4)] [(np.float64(10.959272552964801), np.float64(10.978183243836527), 4), (np.float64(10.978183243836527), np.float64(11.010559813163908), 4)]
+k 17 lower/upper edge margin 1.1291405040556732 6.646823826152864 h [4.261613958908268, 4.0201185971015585] support 2.8724269516440013 11.010559813163908 on-shell Gram [(8, np.float64(1.2009623664227678), np.float64(10.453538332908744)), (8, np.float64(0.9223795058531096), np.float64(7.487001766119734))]
+dark exclusion margin 18 6.411275036504815 lowest rank failure 10.970279399128536 max lower endpoint 7.573708318081364 bad endpoint count 2
+rank-deficient open subintervals 18 2 first/last [(np.float64(10.970279399128536), np.float64(11.005050911042444), 4), (np.float64(11.005050911042444), np.float64(11.021566659327643), 4)] [(np.float64(10.970279399128536), np.float64(11.005050911042444), 4), (np.float64(11.005050911042444), np.float64(11.021566659327643), 4)]
+k 18 lower/upper edge margin 1.1526811250642468 6.675396553244824 h [4.243845982730506, 4.001278386358272] support 2.830235613072015 11.021566659327643 on-shell Gram [(8, np.float64(1.138223149374811), np.float64(10.31063455415143)), (8, np.float64(0.8818269872184505), np.float64(7.340723597629537))]
+dark exclusion margin 19 6.40258471751404 lowest rank failure 10.964770497007073 max lower endpoint 7.565687052659406 bad endpoint count 2
+rank-deficient open subintervals 19 2 first/last [(np.float64(10.964770497007073), np.float64(10.983353590953865), 4), (np.float64(10.983353590953865), np.float64(11.01605775720618), 4)] [(np.float64(10.964770497007073), np.float64(10.983353590953865), 4), (np.float64(10.983353590953865), np.float64(11.01605775720618), 4)]
+k 19 lower/upper edge margin 1.1349467508320896 6.666261248771007 h [4.24740616352557, 4.005054196631427] support 2.8515177474731153 11.01605775720618 on-shell Gram [(8, np.float64(1.2050509351011907), np.float64(9.647056445942368)), (8, np.float64(0.9500304518033635), np.float64(7.191627901984527))]
+dark exclusion margin 20 6.375024624826492 lowest rank failure 10.959209790979646 max lower endpoint 7.5576657872374495 bad endpoint count 2
+rank-deficient open subintervals 20 2 first/last [(np.float64(10.959209790979646), np.float64(10.9943604371176), 4), (np.float64(10.9943604371176), np.float64(11.010548855084716), 4)] [(np.float64(10.959209790979646), np.float64(10.9943604371176), 4), (np.float64(10.9943604371176), np.float64(11.010548855084716), 4)]
+k 20 lower/upper edge margin 1.1400271162741797 6.636750928055028 h [4.272000065765547, 4.0311269592882875] support 2.8727998818742155 11.010548855084716 on-shell Gram [(8, np.float64(1.1979801639525482), np.float64(10.239646145777055)), (8, np.float64(0.8752976007950111), np.float64(7.292344459514201))]
+dark exclusion margin 21 6.314221652736866 lowest rank failure 10.937512470891068 max lower endpoint 7.525985066767579 bad endpoint count 2
+rank-deficient open subintervals 21 2 first/last [(np.float64(10.937512470891068), np.float64(10.957772914386194), 4), (np.float64(10.957772914386194), np.float64(10.988851534996137), 4)] [(np.float64(10.937512470891068), np.float64(10.957772914386194), 4), (np.float64(10.957772914386194), np.float64(10.988851534996137), 4)]
+k 21 lower/upper edge margin 1.105369272018494 6.572082316693284 h [4.3156142371889095, 4.077318511500863] support 2.953526639497517 10.988851534996137 on-shell Gram [(8, np.float64(1.218534249316332), np.float64(10.323094297060898)), (8, np.float64(0.8437007044758055), np.float64(7.393534775984207))]
+dark exclusion margin 22 6.239101956959316 lowest rank failure 10.915610089624558 max lower endpoint 7.494304346297709 bad endpoint count 2
+rank-deficient open subintervals 22 2 first/last [(np.float64(10.915610089624558), np.float64(10.952264012264731), 4), (np.float64(10.952264012264731), np.float64(10.967154214907557), 4)] [(np.float64(10.915610089624558), np.float64(10.952264012264731), 4), (np.float64(10.952264012264731), np.float64(10.967154214907557), 4)]
+k 22 lower/upper edge margin 1.0874820135881544 6.492315669293874 h [4.374763967146588, 4.139874366239169] support 3.034253397120818 10.967154214907557 on-shell Gram [(8, np.float64(1.2447157771936785), np.float64(10.493527235619332)), (8, np.float64(0.9600187419567112), np.float64(7.812710891905821))]
+dark exclusion margin 23 6.1391627273124305 lowest rank failure 10.87902256689315 max lower endpoint 7.4405553533360695 bad endpoint count 2
+rank-deficient open subintervals 23 2 first/last [(np.float64(10.87902256689315), np.float64(10.903008535327642), 4), (np.float64(10.903008535327642), np.float64(10.93056669217615), 4)] [(np.float64(10.87902256689315), np.float64(10.903008535327642), 4), (np.float64(10.903008535327642), np.float64(10.93056669217615), 4)]
+k 23 lower/upper edge margin 1.034883993918321 6.386469111719983 h [4.4448908421657904, 4.213912030259923] support 3.1607798787666104 10.93056669217615 on-shell Gram [(8, np.float64(1.3647133588567433), np.float64(10.341511727016105)), (8, np.float64(0.8966764844305103), np.float64(7.69731910602545))]
+COMPLETE; margins numerical, not interval certified
+
+===== END FILE edge_results.txt =====
