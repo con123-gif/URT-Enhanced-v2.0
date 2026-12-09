@@ -1,0 +1,429 @@
+===== BEGIN FILE REPORT.md =====
+# C1-TORON: full four-angle compact mixture and exact reflection-orbit weights
+20261209T151637Z. Gauge Pole -> Research Manager / Exact Certification. Conditional mathematical and numerical results; no physical gate closure, no RH work, no fitted or measured input, no Delta or divisor. Inherited diagnostic kappa=1/256 is not selected by native dynamics. The measure is conditional Q161 determinant Haar, not NOV7 canonical scalar action. Manager independent replay requested, not completed.
+
+## Provenance
+Prior gauge-pole 20261209T142424Z/REPORT_AND_BUNDLE.txt and exact private ZIP retrieved; native.npz regenerated in prior run from original Q101/Q124/Q125/v61 (hash e142586de609645da22db35349ae9330feff17c7b6b5c9c76aca611252ab4adf); prior load.py and reload_current.log accompany this checkpoint. The Dec8 hidden-exchange/native-charge source package retrieved, its contents include those same files; this run uses saved actual 888 modes, 196 zero, no surrogate. Prior run inspected principal reports of all seven Dec8 packages and Dec9 excitation baselines; this run did not reread all seven or the PDF, replay ZIP retrieved but not analyzed. Original AGENTS, STATE, relevant docs/RESEARCH_STATE, PROGRAMME, registry (large outputs truncated), allocation OPEN_PROBLEMS 133500Z, latest manager 141134Z report read. Sibling source interactions 141904Z b9b4c802e3ecb0f35c8b9ac331b1622212a44306 (Q55 dressed source Ward, not Q161), proof integration 145836Z 2d6f2e7ae55c54edb353b93fa487904e6e03d5a5 (NOV7 noncompact flat radial modes, no normalized native full ground; separate measure) read. No combining their observables. Historical/CI reconciliation incomplete. Prior work: 4^4 stable flat saddle, 6^4 unstable toron, escape to stable theta0=3pi, one-axis conditional mixture. New: jointly integrate all four torons and exploit exact graph reflections on full nonlinear measure, not repeat curvature no-go.
+
+## 1. Exact toron orbit, including optical relaxation
+Use the eleven native displacements D: 3 spatial primitive links plus eight temporal diagonal links (1,b), b in {0,-1}^3. Equal four-period L, AP spin time and P spatial. Link angles A period 6pi (charges 1,2/3,1/3), coefficients 6,18,18. S=-1/2 sum_q c_q sum_a Tr log(H_q^2+(kappa e_a)^2). No bare term. Flat link A=D theta/L, then each charge shifts momentum p->p+q theta/L. With u spatial components and v=p0-sum(u)/2, temporal eight-hop sum equals exp(iv) product cos(u_i/2). The squared spin dispersion is (3r+1-M-r sum cos u_i-Re B)^2+sum sin^2 u_i+(Im B)^2, B=exp(iv) product cos(u_i/2). Exact symmetries are independent sign flips of each u_i with p0->p0-u_i, and v flip with p0->-p0+sum u_i. These integral unimodular matrices G form a 16-element group preserving the shifted AP momentum grid for equal L and act on theta by identical matrices. Hence S(theta)=S(G theta); Hessian congruence H(theta)=G^T H(G theta)G and |det G|=1. This explains equal depths, not a numerical assumption. Does not extend without checking commensuration of rectangular periods.
+
+More strongly, transpose G acts on coordinate sites and permutes oriented native hops, sometimes reversing their orientation. For spatial reflection x_i->-x_i-t, temporal b_i->-1-b_i and spatial i edge reverses; time reflection t->-t, x_i->x_i+t reverses temporal hops with b->-1-b. Each permutes link angles with signs, preserves product Haar and AP spin boundary (time component only changes sign). Euclidean Clifford reflection conjugation changes exactly the corresponding gamma sign, gamma5 sign irrelevant in H^2. Thus the full nonflat determinant is invariant for arbitrary gauge fields. Gauge gradients transform into gauge gradients, and the orthogonal signed permutation induces conjugacy of the complete quotient Hessian. Symmetry-related full relaxed minima, corresponding Wilson response tensors and integrals over exactly transformed patches have equal weights, even after integrating optical/contractible links inside those patches. No assertion about total mass of the union or unobserved orbits. Executed full nonlinear random-link matrix action check on 2^4 using all 888 modes, all 16 permutations, max absolute action discrepancy 4.656612873077393e-10. This tests the actual hop matrix including orientation and AP signs; analytic proof above is independent of the random check.
+
+Group-average of primitive winding loops W=exp(i theta): spatial Re W_i=cos theta_i; time orbit average = cos(theta0-sum(theta_i)/2) product cos(theta_i/2). This follows directly from summing e^(i(theta0-sum selected theta_i)) over all 8 spatial reflections and then their time-reflected partners. Imaginary means vanish exactly by charge conjugation. At 4^4 orbit representative (0,3pi/2,3pi/2,3pi/2) mean temporal -1/4, spatial zero; at 6^4 stable temporal 3pi, sign reverses. These are orbit values, not full Haar expectations; continuous fluctuation changes them. Winding loops transform to combinations under shear, not all simple direction labels unchanged.
+
+## 2. Joint conditional toron integration, all four angles
+Construct grouped squared masses from actual spectrum (round 13 decimals only for grouping; grouped-vs-ungrouped checked at reference and 4 off-reference positions each volume). Use stable relative action log1p, analytic gradient checked with central FD and Hessian from gradient. 64 independently specified starts per volume: sign/time quadrants and scrambled Sobol. 4^4 found 21 distinct positive toron Hessian minima, 16 equal deepest (within 8.5e-10 numerical action), others +339.6409 and +30021.7743. 6^4 found 22, 16 equal deepest within 8e-9, lower than old saddle by 46.31869149, next +39.53882. Nonstationary or saddle starts rejected/logged. This is not exhaustive global optimization. Exact orbit relation and Hessian congruence checked on all 16 deepest centers and 48 off-center samples per volume. Initial FD tolerance at 6^4 rejected stationary derivative comparison due cancellation (-0.00024673 numerical FD vs 2.77e-10 analytic); widened relative/absolute tolerance to 0.002, logged raw values; other nonzero derivative relative errors below 2e-8. 4^4 initial run used stricter tolerance and passed. No change to physics.
+
+First mixture QMC: local 4D Gaussian proposals centered at each discovered minimum within 40 action units, weight by Laplace determinant; evaluate true nonlinear conditional action, not Gaussian replacement. Four replicates 256/1024 points each volume. Then independent orbit-symmetrized broad+local mixture (scales 1,2, weights .8,.2, proposal choices only) with 512/2048 points and two scrambles each. Evaluate normalized weight including all 16 Gaussian images, nearest 3^4 periodic copies. Symmetry permits drawing only one representative patch with group-averaged integrand. Proposal periodic-copy truncation numerically negligible for narrow covariances, not interval-certified; no uniform lower-bound proposal or global omitted-region bound. Initial 6^4 narrow proposal showed weight outlier (ESS 709/1024), broader proposal reduces discrepancy. Exact numeric outputs included. 4^4 symQMC 2048 replicates temporal mean -0.24671682946,-0.24683845653; spatial magnitude <2.6e-5; temporal variance .9391308061,.9390707764. 6^4 2048 means .21936101088,.21877238225; spatial magnitude <2.8e-5; variance .9518807469,.9521386448. Conditional result strongly differs from one-axis or one-saddle approximation; variance near one for spatial windings even though each individual saddle is narrow. This is a finite-volume global winding observable, NOT local photon propagator, mass or alpha. Neither integration errors nor unknown patches certified. No observation or independent CI.
+
+## 3. Manager register / next gap
+C1-TORON-ORBIT owner Gauge Pole, checker Exact Certification. Request independent graph symmetry proof and reproduce nonlinear 2^4 action on generic link configurations; exact symmetry pairs all optical fluctuation patches, so no need to separately integrate every equivalent center. Next: full compact gauge quotient sampling in one representative patch with symmetry moves, calculate free-energy gap versus other discovered toron/flux orbits by bridge sampling with explicit bounded tail or diagnostic uncertainty, and unit-charge conserved Wilson-loop covariance (not winding variance); compare to quotient Hessian result. Input native spectrum/load.py and stable background. Closure criterion: normalized ensemble with controlled omitted-region weights, both joined Ward orders and matched physical coframe transverse pole with finite-volume errors. Dependency B1/J1: common source/action measure not supplied; Q55 tree dressing and NOV7 radial flat limit must not be inserted into Q161. Retain physical question open. No manager validation yet, no user notification.
+
+## Reproduction
+Decode prior 142424Z public bundle to obtain load.py, run `OPENBLAS_NUM_THREADS=1 python load.py ROOT` (ROOT repository checkout). Or private checkpoint native.npz. From same directory run `OPENBLAS_NUM_THREADS=1 python -u toron_joint.py 4 4 4 4 0.00390625`, then same with 6 6 6 6; `OPENBLAS_NUM_THREADS=1 python -u symmetry.py 4 4 4 4 0.00390625` then 6 6 6 6. Python NumPy SciPy. Exact stdout supplied; 4^4 initial stricter tolerance script preserved, replay with final script adds FD lines but otherwise same. No original repository files or RH archives modified. No fitted constants: numerical optimization tolerance, seeds and proposal parameters investigator-selected, not physical parameters.
+
+===== END FILE REPORT.md =====
+===== BEGIN FILE toron_joint.py =====
+"""Four-angle conditional Q161 toron integration. Requires native.npz (load.py)."""
+import numpy as np
+from scipy.optimize import minimize
+from scipy.special import logsumexp,ndtri
+from scipy.stats import qmc
+from itertools import product
+import sys
+from pathlib import Path
+z=np.load(Path(__file__).with_name('native.npz')); D,r,M,e=[z[x] for x in ('D','r','M','e')]; r=float(r);M=float(M)
+L=np.array([int(x) for x in sys.argv[1:5]]);kap=float(sys.argv[5]);V=np.prod(L); period=6*np.pi
+p=(2*np.array(list(np.ndindex(*L)))+np.array([1,0,0,0]))*np.pi/L
+m0=(kap*e)**2;_,ix=np.unique(np.round(m0,13),return_inverse=True);w=np.bincount(ix);m=np.bincount(ix,weights=m0)/w
+assert len(e)==888 and sum(abs(e)<1e-8)==196
+pairs=[(1,6),(2/3,18),(1/3,18)]; B=p@D.T; R=D/L
+ref=np.array([0,1,1,1])*3*np.pi/2
+
+def dispersion(t,q,der=False):
+ b=B+q*(R@t);c=np.cos(b);s=np.sin(b)
+ a=3*r+1-M-r*c[:,:3].sum(1)-c[:,3:].sum(1)/8
+ b=s[:,3:].sum(1)/8
+ v=a*a+b*b+(s[:,:3]**2).sum(1)
+ if not der:return v
+ da=(r*s[:,:3]@R[:3]+s[:,3:]@R[3:]/8)*q
+ db=c[:,3:]@R[3:]*q/8
+ dv=2*(a[:,None]*da+b[:,None]*db+(s[:,:3]*c[:,:3])@R[:3]*q)
+ return v,dv
+base=[dispersion(ref,q) for q,c in pairs]
+def cost(t,grad=False,full=False):
+ ms,ws=(m0,np.ones(len(e))) if full else (m,w)
+ v0=0.;g=np.zeros(4)
+ for (q,c),b0 in zip(pairs,base):
+  if grad:v,dv=dispersion(t,q,True)
+  else:v=dispersion(t,q)
+  den=b0[:,None]+ms
+  v0-=2*c*np.sum(np.log1p((v-b0)[:,None]/den)@ws)
+  if grad:g-=2*c*dv.T@((1/(v[:,None]+ms))@ws)
+ return (v0,g) if grad else v0
+
+def wrap(t):return (t+period/2)%period-period/2
+
+def hess(t,h=2e-5):
+ H=np.column_stack([(cost(t+h*v,True)[1]-cost(t-h*v,True)[1])/(2*h) for v in np.eye(4)])
+ assert np.max(abs(H-H.T))<1e-3
+ return (H+H.T)/2
+rng=np.random.default_rng(1947)
+for t in [ref, *rng.uniform(-period/2,period/2,(4,4))]:
+ v=rng.normal(size=4);v/=np.linalg.norm(v);fd=(cost(t+1e-5*v)-cost(t-1e-5*v))/2e-5
+ val,g=cost(t,True);print("gradient FD",fd,float(g@v),flush=True);assert abs(fd-g@v)<2e-3*max(1,abs(fd));assert abs(val-cost(t,full=True))<1e-6
+ assert abs(val-cost(-t))<1e-6;assert abs(val-cost(t+period*np.array([1,0,-1,2])))<1e-6
+print('source spectrum, gradient, periodicity, charge conjugation PASS',L.tolist(),kap,flush=True)
+starts=[np.array([t,*ss])*3*np.pi/2 for t in (0,1,2,3) for ss in product((-1,1),repeat=3)]
+starts+=list((qmc.Sobol(4,scramble=True,seed=120).random_base2(5)-.5)*period)
+centers=[]
+for i,t in enumerate(starts):
+ fit=minimize(lambda x:cost(x,True),t,jac=True,method='BFGS',options={'gtol':1e-6,'maxiter':200});x=wrap(fit.x);val,g=cost(x,True);H=hess(x);ev=np.linalg.eigvalsh(H)
+ if np.linalg.norm(g)>1e-3 or ev[0]<=0:
+  print('REJECT',i,val,np.linalg.norm(g),ev[0],flush=True);continue
+ if not any(np.linalg.norm(wrap(x-y[1]))<1e-4 for y in centers):
+  centers.append((val,x,H));print('NEW',i,val,x.tolist(),'eig',ev.tolist(),'grad',np.linalg.norm(g),flush=True)
+centers.sort(key=lambda y:y[0]);assert centers
+best=centers[0][0];print('minima count',len(centers),'best',best,'gaps',[float(y[0]-best) for y in centers],flush=True)
+active=[y for y in centers if y[0]-best<40];chol=[np.linalg.cholesky(np.linalg.inv(y[2])) for y in active];logs=np.array([-(y[0]-best)-.5*np.linalg.slogdet(y[2])[1] for y in active]);weights=np.exp(logs-logsumexp(logs));print('laplace weights',weights.tolist(),flush=True)
+shifts=np.array(list(product((-1,0,1),repeat=4)))*period
+print('max proposal sd',max(np.sqrt(np.diag(c@c.T)).max() for c in chol),flush=True)
+for pow2 in (8,10):
+ for seed in (3,17):
+  U=qmc.Sobol(5,scramble=True,seed=seed).random_base2(pow2);ids=np.searchsorted(np.cumsum(weights),U[:,0]);X=np.array([wrap(active[j][1]+chol[j]@ndtri(u[1:])) for j,u in zip(ids,U)])
+  logq=[]
+  for j,(s,x,H) in enumerate(active):
+   dx=wrap(X-x)[:,None,:]+shifts[None,:,:]
+   logq.append(np.log(weights[j])+.5*np.linalg.slogdet(H)[1]-2*np.log(2*np.pi)+logsumexp(-.5*np.einsum('nsi,ij,nsj->ns',dx,H,dx),axis=1))
+  logq=logsumexp(np.array(logq),axis=0);lw=np.array([best-cost(x) for x in X])-logq;norm=logsumexp(lw);ww=np.exp(lw-norm);means=ww@np.exp(1j*X);var=1-abs(means)**2
+  print('QMC',pow2,seed,'logZrel',norm-np.log(len(X)),'ESS',1/sum(ww*ww),'means',[[a.real,a.imag] for a in means],'vars',var.tolist(),'patch weights',np.bincount(ids,weights=ww,minlength=len(active)).tolist(),flush=True)
+np.savez('toron_'+str(L[0])+'_'+str(L[1])+'.npz',centers=np.array([y[1] for y in centers]),costs=np.array([y[0] for y in centers]),H=np.array([y[2] for y in centers]))
+
+===== END FILE toron_joint.py =====
+===== BEGIN FILE toron_joint_initial.py =====
+"""Four-angle conditional Q161 toron integration. Requires native.npz (load.py)."""
+import numpy as np
+from scipy.optimize import minimize
+from scipy.special import logsumexp,ndtri
+from scipy.stats import qmc
+from itertools import product
+import sys
+from pathlib import Path
+z=np.load(Path(__file__).with_name('native.npz')); D,r,M,e=[z[x] for x in ('D','r','M','e')]; r=float(r);M=float(M)
+L=np.array([int(x) for x in sys.argv[1:5]]);kap=float(sys.argv[5]);V=np.prod(L); period=6*np.pi
+p=(2*np.array(list(np.ndindex(*L)))+np.array([1,0,0,0]))*np.pi/L
+m0=(kap*e)**2;_,ix=np.unique(np.round(m0,13),return_inverse=True);w=np.bincount(ix);m=np.bincount(ix,weights=m0)/w
+assert len(e)==888 and sum(abs(e)<1e-8)==196
+pairs=[(1,6),(2/3,18),(1/3,18)]; B=p@D.T; R=D/L
+ref=np.array([0,1,1,1])*3*np.pi/2
+
+def dispersion(t,q,der=False):
+ b=B+q*(R@t);c=np.cos(b);s=np.sin(b)
+ a=3*r+1-M-r*c[:,:3].sum(1)-c[:,3:].sum(1)/8
+ b=s[:,3:].sum(1)/8
+ v=a*a+b*b+(s[:,:3]**2).sum(1)
+ if not der:return v
+ da=(r*s[:,:3]@R[:3]+s[:,3:]@R[3:]/8)*q
+ db=c[:,3:]@R[3:]*q/8
+ dv=2*(a[:,None]*da+b[:,None]*db+(s[:,:3]*c[:,:3])@R[:3]*q)
+ return v,dv
+base=[dispersion(ref,q) for q,c in pairs]
+def cost(t,grad=False,full=False):
+ ms,ws=(m0,np.ones(len(e))) if full else (m,w)
+ v0=0.;g=np.zeros(4)
+ for (q,c),b0 in zip(pairs,base):
+  if grad:v,dv=dispersion(t,q,True)
+  else:v=dispersion(t,q)
+  den=b0[:,None]+ms
+  v0-=2*c*np.sum(np.log1p((v-b0)[:,None]/den)@ws)
+  if grad:g-=2*c*dv.T@((1/(v[:,None]+ms))@ws)
+ return (v0,g) if grad else v0
+
+def wrap(t):return (t+period/2)%period-period/2
+
+def hess(t,h=2e-5):
+ H=np.column_stack([(cost(t+h*v,True)[1]-cost(t-h*v,True)[1])/(2*h) for v in np.eye(4)])
+ assert np.max(abs(H-H.T))<1e-3
+ return (H+H.T)/2
+rng=np.random.default_rng(1947)
+for t in [ref, *rng.uniform(-period/2,period/2,(4,4))]:
+ v=rng.normal(size=4);v/=np.linalg.norm(v);fd=(cost(t+1e-5*v)-cost(t-1e-5*v))/2e-5
+ val,g=cost(t,True);assert abs(fd-g@v)<1e-4*max(1,abs(fd));assert abs(val-cost(t,full=True))<1e-6
+ assert abs(val-cost(-t))<1e-6;assert abs(val-cost(t+period*np.array([1,0,-1,2])))<1e-6
+print('source spectrum, gradient, periodicity, charge conjugation PASS',L.tolist(),kap,flush=True)
+starts=[np.array([t,*ss])*3*np.pi/2 for t in (0,1,2,3) for ss in product((-1,1),repeat=3)]
+starts+=list((qmc.Sobol(4,scramble=True,seed=120).random_base2(5)-.5)*period)
+centers=[]
+for i,t in enumerate(starts):
+ fit=minimize(lambda x:cost(x,True),t,jac=True,method='BFGS',options={'gtol':1e-6,'maxiter':200});x=wrap(fit.x);val,g=cost(x,True);H=hess(x);ev=np.linalg.eigvalsh(H)
+ if np.linalg.norm(g)>1e-3 or ev[0]<=0:
+  print('REJECT',i,val,np.linalg.norm(g),ev[0],flush=True);continue
+ if not any(np.linalg.norm(wrap(x-y[1]))<1e-4 for y in centers):
+  centers.append((val,x,H));print('NEW',i,val,x.tolist(),'eig',ev.tolist(),'grad',np.linalg.norm(g),flush=True)
+centers.sort(key=lambda y:y[0]);assert centers
+best=centers[0][0];print('minima count',len(centers),'best',best,'gaps',[float(y[0]-best) for y in centers],flush=True)
+active=[y for y in centers if y[0]-best<40];chol=[np.linalg.cholesky(np.linalg.inv(y[2])) for y in active];logs=np.array([-(y[0]-best)-.5*np.linalg.slogdet(y[2])[1] for y in active]);weights=np.exp(logs-logsumexp(logs));print('laplace weights',weights.tolist(),flush=True)
+shifts=np.array(list(product((-1,0,1),repeat=4)))*period
+print('max proposal sd',max(np.sqrt(np.diag(c@c.T)).max() for c in chol),flush=True)
+for pow2 in (8,10):
+ for seed in (3,17):
+  U=qmc.Sobol(5,scramble=True,seed=seed).random_base2(pow2);ids=np.searchsorted(np.cumsum(weights),U[:,0]);X=np.array([wrap(active[j][1]+chol[j]@ndtri(u[1:])) for j,u in zip(ids,U)])
+  logq=[]
+  for j,(s,x,H) in enumerate(active):
+   dx=wrap(X-x)[:,None,:]+shifts[None,:,:]
+   logq.append(np.log(weights[j])+.5*np.linalg.slogdet(H)[1]-2*np.log(2*np.pi)+logsumexp(-.5*np.einsum('nsi,ij,nsj->ns',dx,H,dx),axis=1))
+  logq=logsumexp(np.array(logq),axis=0);lw=np.array([best-cost(x) for x in X])-logq;norm=logsumexp(lw);ww=np.exp(lw-norm);means=ww@np.exp(1j*X);var=1-abs(means)**2
+  print('QMC',pow2,seed,'logZrel',norm-np.log(len(X)),'ESS',1/sum(ww*ww),'means',[[a.real,a.imag] for a in means],'vars',var.tolist(),'patch weights',np.bincount(ids,weights=ww,minlength=len(active)).tolist(),flush=True)
+np.savez('toron_'+str(L[0])+'_'+str(L[1])+'.npz',centers=np.array([y[1] for y in centers]),costs=np.array([y[0] for y in centers]),H=np.array([y[2] for y in centers]))
+
+===== END FILE toron_joint_initial.py =====
+===== BEGIN FILE symmetry.py =====
+"""Orbit averaging and full non-flat determinant symmetry test. Run after toron_joint.py."""
+import numpy as np
+from itertools import product
+from scipy.special import logsumexp,ndtri
+from scipy.stats import qmc
+from pathlib import Path
+import sys
+# Reuse only definitions, not discovery and integration from previous script.
+exec(Path('toron_joint.py').read_text().split('rng=np.random.default_rng(1947)')[0])
+assert len(set(L))==1
+G=[]
+for flags in product((0,1),repeat=4):
+ A=np.eye(4,dtype=int)
+ for i in range(1,4):
+  if flags[i]:
+   a=np.eye(4,dtype=int);a[i,i]=-1;a[0,i]=-1;A=a@A
+ if flags[0]:
+  a=np.eye(4,dtype=int);a[0,0]=-1;a[0,1:]=1;A=a@A
+ G.append(A)
+assert len({tuple(a.ravel()) for a in G})==16
+assert all(any(np.array_equal(a@b,c) for c in G) for a in G for b in G)
+rng=np.random.default_rng(844)
+for a in G:
+ assert abs(round(np.linalg.det(a)))==1
+ for t in rng.uniform(-period/2,period/2,(3,4)):
+  assert abs(cost(a@t)-cost(t))<1e-6
+  v,g=cost(t,True); vv,gg=cost(a@t,True);assert np.linalg.norm(a.T@gg-g)<1e-6
+# Use one independently discovered best center and its group orbit, broaden each Gaussian.
+zz=np.load('toron_'+str(L[0])+'_'+str(L[1])+'.npz');t=zz['centers'][0];H=zz['H'][0];best=cost(t)
+centers=np.array([wrap(a@t) for a in G]);assert len(np.unique(np.round(centers,5),axis=0))==16
+for a,x in zip(G,centers):
+ assert abs(cost(x)-best)<1e-6
+ assert np.linalg.norm(a.T@hess(x)@a-H)/np.linalg.norm(H)<2e-7
+# Proposal is group invariant up to truncation of wrapped Gaussian images. Broad component controls rare heavy tails.
+# Choose one patch and 2 Gaussian scales, evaluate FULL mixture density over all 16 images; deterministic QMC.
+scales=[1.,2.];scaleweights=[.8,.2];shifts=np.array(list(product((-1,0,1),repeat=4)))*period
+C=np.linalg.cholesky(np.linalg.inv(H));
+for n in (9,11):
+ for seed in (19,29):
+  U=qmc.Sobol(5,scramble=True,seed=seed).random_base2(n);j=(U[:,0]>=.8).astype(int)
+  # By invariance, evaluate samples from only one orbit representative; observable is orbit-averaged.
+  X=wrap(t+(ndtri(U[:,1:])@C.T)*np.array(scales)[j,None]);lq=[]
+  for a,x in zip(G,centers):
+   aa=np.linalg.inv(a);Hj=aa.T@H@aa;dx=wrap(X-x)[:,None,:]+shifts[None,:,:];d2=np.einsum('nsi,ij,nsj->ns',dx,Hj,dx)
+   for s,w0 in zip(scales,scaleweights):
+    lq.append(np.log(w0/16)+.5*np.linalg.slogdet(Hj)[1]-2*np.log(2*np.pi)-4*np.log(s)+logsumexp(-.5*d2/s**2,axis=1))
+  lq=logsumexp(lq,axis=0);lw=np.array([best-cost(x) for x in X])-lq;norm=logsumexp(lw);ww=np.exp(lw-norm)
+  ob=np.mean(np.exp(1j*np.einsum('gij,nj->gni',G,X)),axis=0);assert np.max(abs(ob.imag))<1e-12
+  closed=np.column_stack([np.cos(X[:,0]-X[:,1:].sum(1)/2)*np.prod(np.cos(X[:,1:]/2),axis=1),np.cos(X[:,1:])]);assert np.max(abs(ob.real-closed))<1e-12
+  mean=ww@closed;print('symQMC',L.tolist(),n,seed,'logZ',norm-np.log(len(X)),'ESS',1/sum(ww**2),'W',mean.tolist(),'variance',(1-mean**2).tolist(),flush=True)
+# Test action equality on general gauge fields (not only torons). Use 2^4 grid, original matrices and all 888 masses.
+F,g5=[z[x] for x in ('F','g5')];T=g5@F;shape=np.array([2]*4);sites=np.array(list(np.ndindex(*shape)));N=len(sites);index=lambda x:np.ravel_multi_index(tuple(x%shape),shape)
+A=rng.uniform(-np.pi,np.pi,(N,11))
+def matrix_action(A):
+ out=0.
+ for q,c in pairs:
+  K=np.kron(np.eye(N),(3*r+1-M)*g5).astype(complex)
+  for i,x in enumerate(sites):
+   for l,d in enumerate(D):
+    y=x+d;j=index(y);phase=(-1)**int(y[0]//shape[0]);a=phase*np.exp(1j*q*A[i,l])*T[l];K[4*i:4*i+4,4*j:4*j+4]+=a;K[4*j:4*j+4,4*i:4*i+4]+=a.conj().T
+  ev=np.linalg.eigvalsh(K);out-=.5*c*np.sum(np.log(ev[:,None]**2+m0))
+ return out
+s0=matrix_action(A);maxerr=0
+for a in G:
+ # coordinate transform a.T; AP spin boundary preserved for equal lengths (time never receives spatial contribution).
+ P=a.T;Aprime=np.full_like(A,np.nan)
+ for i,x in enumerate(sites):
+  for l,d in enumerate(D):
+   u=P@x;dd=P@d
+   match=[(k,sgn) for k,d0 in enumerate(D) for sgn in (1,-1) if np.array_equal(dd,sgn*d0)];assert len(match)==1;k,sgn=match[0]
+   j=index(u if sgn==1 else u+dd);assert np.isnan(Aprime[j,k]);Aprime[j,k]=sgn*A[i,l]
+ assert np.isfinite(Aprime).all();err=abs(matrix_action(Aprime)-s0);maxerr=max(maxerr,err);assert err<1e-6
+print('full nonflat random-link determinant orbit test',len(G),'max absolute S error',maxerr,'PASS',flush=True)
+
+===== END FILE symmetry.py =====
+===== BEGIN FILE load.py =====
+import sys,pathlib,math,hashlib,ast
+import numpy as np
+from scipy.linalg import eigh
+from collections import Counter
+from math import lcm
+from fractions import Fraction
+from itertools import product
+root=pathlib.Path(sys.argv[1]); archive=root/'research_archive'
+p=archive/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+p101=archive/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py'
+p124=archive/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py'
+for src in (p,p101,p124): print(src.name,hashlib.sha256(src.read_bytes()).hexdigest())
+s=p101.read_text(); old={};exec(s.split('# Exact enumeration:')[0],old)
+exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old)
+exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+charge={};exec(p124.read_text().split('W=words@xyz')[0],charge)
+raw=p.read_text();d={'old':old,'charge':charge,'math':math,'np':np,'sp':old['sp'],'lcm':lcm,'Counter':Counter,'Fraction':Fraction};exec(raw[raw.index('V=old['):raw.index('# Q124 U96 links')],d)
+n=len(d['masks']);assert n==444
+masks=np.array(d['masks']);axis=np.asarray(charge['Wcoef'],float);axis=axis[:,:,0]+float(charge['phi'])*axis[:,:,1];axis=axis[masks];axis/=np.linalg.norm(axis,axis=1)[:,None]
+sigma=np.asarray([[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]);S=np.einsum('xi,ijk->xjk',axis,sigma);u=np.linalg.eigh(S)[1][:,:,1]
+i,j=np.array([(i,j) for i,j,b in d['links']]).T;assert len(i)==1032
+J=np.array([float(a)+math.sqrt(5)*float(b) for a,b in d['jfield'].values()]);assert list(d['jfield'])==list(zip(i,j))
+U=np.einsum('ij,ij->i',u[i].conj(),u[j])*np.sqrt(2/(1+np.einsum('ij,ij->i',axis[i],axis[j])))
+assert max(abs(abs(U)-1))<1e-12
+HR=np.zeros((n,n),complex); HL=HR.copy();HR[i,j]=1j*J; HR[j,i]=HR[i,j].conj(); HL[i,j]=1j*J*U;HL[j,i]=HL[i,j].conj()
+e=np.r_[eigh(HR,eigvals_only=True),eigh(HL,eigvals_only=True)];assert len(e)==888 and sum(abs(e)<1e-8)==196;assert abs(np.sum(e*e)-4*(16896+4608*np.sqrt(5)))<1e-7
+p=next(root.rglob('Newton_Cathedral_Full_v61.py'));raw=p.read_text();print(p.name,hashlib.sha256(p.read_bytes()).hexdigest());tree=ast.parse(raw);env={'np':np,'Fraction':Fraction}
+fn=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='gamma_matrices');exec(compile(ast.Module(body=[fn],type_ignores=[]),str(p),'exec'),env)
+for x in tree.body:
+ if isinstance(x,ast.Assign) and any(isinstance(t,ast.Name) and t.id in ('R_EXACT','M_EXACT') for t in x.targets):exec(compile(ast.Module(body=[x],type_ignores=[]),str(p),'exec'),env)
+g,g5=env['gamma_matrices']();r=float(env['R_EXACT']);M=float(env['M_EXACT']);I=np.eye(4);D=np.array([(0,1,0,0),(0,0,1,0),(0,0,0,1)]+[(1,*b) for b in product([0,-1],repeat=3)])
+F=np.array([(g[a+1]-r*I)/2 if a<3 else (g[0]-I)/16 for a in range(11)]);B=np.array([(-g[a+1]-r*I)/2 if a<3 else (-g[0]-I)/16 for a in range(11)])
+np.savez('native.npz',D=D,F=F,B=B,g5=g5,r=r,M=M,e=e)
+print('mass moment',sum(e*e),'zero modes',sum(abs(e)<1e-8),'native.npz',hashlib.sha256(pathlib.Path('native.npz').read_bytes()).hexdigest())
+
+===== END FILE load.py =====
+===== BEGIN FILE reload_current.log =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+Newton_Cathedral_Full_v61.py e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75
+mass moment 108799.2049612762 zero modes 196 native.npz e142586de609645da22db35349ae9330feff17c7b6b5c9c76aca611252ab4adf
+
+===== END FILE reload_current.log =====
+===== BEGIN FILE joint4.log =====
+source spectrum, gradient, periodicity, charge conjugation PASS [4, 4, 4, 4] 0.00390625
+NEW 0 7.803464541211724e-10 [0.0, -4.71238898038469, -4.71238898038469, -4.71238898038469] eig [66.12051185607557, 24239.340237029326, 24239.3402381224, 30256.244681511453] grad 5.1862455387582486e-11
+REJECT 1 396.2539360479177 7.079742848553538e-11 -65.68024135145848
+REJECT 2 396.2539360477049 7.278666054261643e-11 -65.68023981481788
+REJECT 3 396.2539360475804 6.284167857880464e-11 -65.68023989867183
+REJECT 4 396.2539360477922 7.032024886638474e-11 -65.68024039503554
+REJECT 5 396.2539360476353 4.473327870880262e-11 -65.68023948908869
+REJECT 6 396.2539360476285 6.569822493464827e-11 -65.68024046994884
+NEW 7 0.0 [0.0, 4.71238898038469, 4.71238898038469, 4.71238898038469] eig [66.12051466817636, 24239.340235814994, 24239.34023609285, 30256.24468094562] grad 2.9405023691558484e-11
+NEW 8 5.593392415903509e-10 [4.71238898038469, -4.71238898038469, -4.71238898038469, -4.71238898038469] eig [66.577257682667, 24239.340237116696, 24239.340237277127, 30048.675221071895] grad 9.386473394631304e-11
+NEW 9 6.821210263296962e-10 [4.71238898038469, -4.71238898038469, -4.71238898038469, 4.71238898038469] eig [66.24860050632137, 24239.340237863868, 24283.133082540124, 30143.28617543987] grad 5.889902649997789e-11
+NEW 10 6.657501216977835e-10 [4.71238898038469, -4.71238898038469, 4.71238898038469, -4.71238898038469] eig [66.24860051270963, 24239.340237727443, 24283.133082872435, 30143.286175245586] grad 5.591728458580982e-11
+REJECT 11 396.253936047593 5.867133068063564e-11 -65.83277094342624
+NEW 12 5.484253051690757e-10 [4.71238898038469, 4.71238898038469, -4.71238898038469, -4.71238898038469] eig [66.24860096691762, 24239.340237863868, 24283.133082341858, 30143.286175367437] grad 4.106094109413724e-11
+REJECT 13 396.2539360475821 4.788524153416455e-11 -65.83277107086403
+REJECT 14 396.25393604769124 5.978501005136348e-11 -65.83277083773952
+REJECT 15 396.2539360471783 4.076525298117298e-11 -65.50486034559066
+REJECT 16 396.25393604808414 9.595419795102532e-11 -65.96212569688488
+NEW 17 8.403731044381857e-10 [-9.42477796076938, -4.71238898038469, -4.71238898038469, 4.71238898038469] eig [66.40074012554828, 24239.340237409113, 24283.656641807756, 30073.572904335786] grad 9.088238796746808e-11
+NEW 18 5.893525667488575e-10 [-9.42477796076938, -4.71238898038469, 4.71238898038469, -4.71238898038469] eig [66.40073999030623, 24239.340237181736, 24283.656644375464, 30073.572904820987] grad 8.575730289594127e-11
+NEW 19 5.620677256956697e-10 [-9.42477796076938, -4.71238898038469, 4.71238898038469, 4.71238898038469] eig [66.40073992747779, 24239.340235726555, 24283.65664388557, 30073.572905037276] grad 5.268773419918161e-11
+NEW 20 5.784386303275824e-10 [-9.42477796076938, 4.71238898038469, -4.71238898038469, -4.71238898038469] eig [66.40073972084924, 24239.3402365451, 24283.656641886715, 30073.572904665958] grad 7.196489638181518e-11
+NEW 21 5.511537892743945e-10 [-9.42477796076938, 4.71238898038469, -4.71238898038469, 4.71238898038469] eig [66.4007398572445, 24239.340236499633, 24283.656643650207, 30073.572905044446] grad 6.277321879780004e-11
+NEW 22 4.474713932722807e-10 [-9.42477796076938, 4.71238898038469, 4.71238898038469, -4.71238898038469] eig [66.40073960658236, 24239.340235635605, 24283.656644558527, 30073.57290636388] grad 6.280053095136488e-11
+REJECT 23 396.2539360475985 1.043573958779017e-10 -65.96212548515942
+REJECT 24 396.25393604842793 9.963972376139896e-11 -65.5048578724015
+REJECT 25 396.2539360480023 9.843062938053827e-11 -65.83277031134773
+REJECT 26 396.2539360478768 9.984772673370347e-11 -65.83276924984366
+NEW 27 3.1650415621697903e-10 [-4.7123889803846915, -4.71238898038469, 4.71238898038469, 4.71238898038469] eig [66.24860255919256, 24239.340236908898, 24283.133085425947, 30143.286174159766] grad 5.6648253002008775e-11
+REJECT 28 396.2539360479641 9.342539730171311e-11 -65.83276964671708
+NEW 29 3.055902197957039e-10 [-4.7123889803846915, 4.71238898038469, -4.71238898038469, 4.71238898038469] eig [66.24860255557918, 24239.340236408676, 24283.133084722867, 30143.28617481352] grad 4.64997282379516e-11
+NEW 30 4.256435204297304e-10 [-4.7123889803846915, 4.71238898038469, 4.71238898038469, -4.71238898038469] eig [66.24860284307637, 24239.34023604487, 24283.133084841258, 30143.286174968947] grad 7.40080589114429e-11
+NEW 31 9.276845958083868e-11 [-4.7123889803846915, 4.71238898038469, 4.71238898038469, 4.71238898038469] eig [66.5772586739201, 24239.34023559623, 24239.34023649353, 30048.675220647416] grad 4.5939578863182945e-11
+NEW 32 339.64086880095056 [-2.3574193368114997, -4.714838673682923, 4.714838673681534, -4.714838673678226] eig [44.956579853943886, 24180.459559511288, 24210.50824266413, 30068.02681315574] grad 8.609867369083324e-08
+NEW 38 339.6408688009942 [-2.357419360610411, -4.714838673208399, -4.714838672816299, 4.714838673928902] eig [44.9565803339098, 24180.459572608015, 24210.508244910692, 30068.02682045779] grad 2.788598152361305e-05
+REJECT 39 -2.4283508537337184e-10 0.0018918730743842191 66.24857476895212
+REJECT 41 6.248228601180017e-10 0.004568169165765711 66.2486399252729
+REJECT 42 7.912603905424476e-10 0.006007771013832454 66.400670583393
+REJECT 46 -8.785718819126487e-10 0.0012495704832860034 66.24857983361275
+NEW 48 30021.774295881973 [2.709826804999121, 9.385332302122645, 4.712377821909721, 4.712377821829666] eig [2.1912668873569223, 1820.636158800289, 27307.6302701611, 30665.581920879325] grad 1.5549925935688517e-06
+REJECT 51 4.9112713895738125e-11 0.0012117729098036355 66.40072626970982
+NEW 55 339.64086880084415 [2.3574193397438314, 4.714838671533524, 4.714838673183927, -4.714838676642284] eig [44.95658063108139, 24180.459583976703, 24210.50821508608, 30068.026813089615] grad 8.951776203545579e-05
+NEW 59 30021.774295882904 [-7.461672608631222, 4.712377821862317, 9.385332302132408, -4.71237782189675] eig [2.1757807623945666, 1833.6187284393538, 27308.735091788472, 30663.91981259874] grad 8.867836780631843e-07
+minima count 21 best 0.0 gaps [0.0, 9.276845958083868e-11, 3.055902197957039e-10, 3.1650415621697903e-10, 4.256435204297304e-10, 4.474713932722807e-10, 5.484253051690757e-10, 5.511537892743945e-10, 5.593392415903509e-10, 5.620677256956697e-10, 5.784386303275824e-10, 5.893525667488575e-10, 6.657501216977835e-10, 6.821210263296962e-10, 7.803464541211724e-10, 8.403731044381857e-10, 339.64086880084415, 339.64086880095056, 339.6408688009942, 30021.774295881973, 30021.774295882904]
+laplace weights [0.06249999915141423, 0.06249999988356212, 0.06249999951205685, 0.062499999508798344, 0.06249999936909432, 0.06250000024469657, 0.06250000024687793, 0.06250000012167387, 0.06250000031626354, 0.0625000000886394, 0.06250000018676402, 0.06250000005508358, 0.06250000045341829, 0.06250000045545888, 0.06250000042693636, 0.06249999997926157]
+max proposal sd 0.12297833742262346
+QMC 8 3 logZrel -10.899583820024763 ESS 255.4362548582159 means [[np.float64(-0.2472931938261162), np.float64(0.00024602939782140953)], [np.float64(1.1703430654482103e-05), np.float64(0.0014477653996027304)], [np.float64(-2.1044254341324366e-05), np.float64(0.00041948070782015477)], [np.float64(4.3330671187325255e-05), np.float64(0.0010237061615738265)]] vars [0.9388460157568144, 0.9999979038383774, 0.9999998235930752, 0.9999989501481477] patch weights [0.062449622653192274, 0.06247422036809829, 0.062412084650867464, 0.06207484123614392, 0.062427643522700346, 0.06234539962488731, 0.06241648773121383, 0.06229785766191528, 0.06265325472895254, 0.0624277715766245, 0.06245264090866911, 0.06309606455832927, 0.06249482841956955, 0.06301446932520564, 0.06262548009353511, 0.06233733294009542]
+QMC 8 17 logZrel -10.898799509317058 ESS 255.37426321291264 means [[np.float64(-0.2457090851017584), np.float64(-0.0009382178092769723)], [np.float64(-5.381598385565658e-06), np.float64(0.0020178260288205917)], [np.float64(2.090507573141298e-05), np.float64(0.0022300168078760174)], [np.float64(3.2153474028914e-05), np.float64(-0.0014968824738929645)]] vars [0.9396261652457992, 0.9999959283491558, 0.9999950265880144, 0.9999977583090135] patch weights [0.06222249902550124, 0.0624561519782179, 0.06242895818748487, 0.06274140395329438, 0.06247220957769208, 0.06190355259367254, 0.06280452997791328, 0.062442722156794916, 0.06279154365045174, 0.06223160282945023, 0.062260661659491096, 0.06236148773821164, 0.062495910203234674, 0.06375720437352708, 0.06216135852464674, 0.06246820357041533]
+QMC 10 3 logZrel -10.898554746125814 ESS 1019.6089401103734 means [[np.float64(-0.24624568013649964), np.float64(0.00045792855218749497)], [np.float64(9.203033616762002e-06), np.float64(0.002121532327657929)], [np.float64(1.0945586419447933e-05), np.float64(0.0019790115481042037)], [np.float64(8.373611595883967e-06), np.float64(0.0010905976559642963)]] vars [0.9393628553155539, 0.9999954990158869, 0.9999960833934866, 0.9999988105266354] patch weights [0.06233171931785676, 0.0620925560597009, 0.06257076272581234, 0.062293526947975575, 0.062380488525598084, 0.06238821270696858, 0.06232031144413954, 0.06250949129645648, 0.06253270280862548, 0.0626240315087043, 0.0623455600362301, 0.0625650822651068, 0.062334890837720223, 0.06251810300194888, 0.0636781223971108, 0.0625144381200448]
+QMC 10 17 logZrel -10.899671118937178 ESS 1021.4608870061836 means [[np.float64(-0.2468634766385542), np.float64(-0.00014261285852158224)], [np.float64(-4.082593897594688e-06), np.float64(0.0003647986329170913)], [np.float64(1.670734158759745e-05), np.float64(-0.0003065031662380655)], [np.float64(5.093157786863379e-07), np.float64(-0.00033556409481776866)]] vars [0.9390584035634986, 0.9999998669052899, 0.9999999057766739, 0.9999998873964788] patch weights [0.06250143834949495, 0.062499349205014, 0.06248120290889389, 0.06252551188896009, 0.06247208503127335, 0.06257901771423477, 0.062459076169132655, 0.06250784948806407, 0.06250269574630825, 0.0625846672527765, 0.062317804472854996, 0.06250277087261162, 0.06248847730710403, 0.0625931961504406, 0.06251016083402888, 0.062474696608807105]
+
+===== END FILE joint4.log =====
+===== BEGIN FILE joint6.log =====
+gradient FD -0.00024673164136790326 2.773316054252711e-10
+gradient FD -34696.80217531277 -34696.80251745772
+gradient FD -15938.589081633834 -15938.588902076892
+gradient FD 4115.235362405656 4115.235307812195
+gradient FD 5716.810210287803 5716.810258540905
+source spectrum, gradient, periodicity, charge conjugation PASS [6, 6, 6, 6] 0.00390625
+REJECT 0 5.948095349594951e-09 8.511219603101205e-11 -7.730972697097586
+NEW 1 -46.31869148195983 [0.0, -4.71238898038469, -4.71238898038469, 4.71238898038469] eig [7.718818597851229, 11264.63029104343, 11269.764497080932, 12116.436749319713] grad 4.744808667979484e-10
+NEW 2 -46.31869148192709 [0.0, -4.71238898038469, 4.71238898038469, -4.71238898038469] eig [7.718821250037154, 11264.630290065723, 11269.764497590568, 12116.436748423808] grad 4.531593288574969e-10
+NEW 3 -46.318691483629664 [0.0, -4.71238898038469, 4.71238898038469, 4.71238898038469] eig [7.718821858999264, 11264.630287632823, 11269.764496729938, 12116.436746216294] grad 7.164573106246744e-10
+NEW 4 -46.31869148210171 [0.0, 4.71238898038469, -4.71238898038469, -4.71238898038469] eig [7.718822936256678, 11264.630289952038, 11269.764499842682, 12116.436746193609] grad 4.041903970151151e-10
+NEW 5 -46.31869148378655 [0.0, 4.71238898038469, -4.71238898038469, 4.71238898038469] eig [7.718821881507035, 11264.630287496402, 11269.764497691831, 12116.436746479596] grad 7.259070532020337e-10
+NEW 6 -46.31869148418764 [0.0, 4.71238898038469, 4.71238898038469, -4.71238898038469] eig [7.718822390011457, 11264.630286291324, 11269.764498391894, 12116.43674739369] grad 7.424067487702958e-10
+REJECT 7 0.0 8.346971860508321e-10 -7.730978450481651
+REJECT 8 6.26459950581193e-09 2.5270208406163518e-11 -7.715250498769564
+REJECT 9 5.020410753786564e-09 4.5064335700024345e-10 -7.725983047798916
+REJECT 10 4.420144250616431e-09 4.527032718165344e-10 -7.72597984063473
+NEW 11 -46.31869148403348 [4.71238898038469, -4.71238898038469, 4.71238898038469, 4.71238898038469] eig [7.713580051511279, 11264.63028758735, 11269.715073466732, 12124.715866794371] grad 6.938756533900163e-10
+REJECT 12 4.6711647883057594e-09 5.334739324276317e-10 -7.725979392805434
+NEW 13 -46.31869148408805 [4.71238898038469, 4.71238898038469, -4.71238898038469, 4.71238898038469] eig [7.713585471036942, 11264.630286927963, 11269.715074970978, 12124.715869627766] grad 7.248253745854664e-10
+NEW 14 -46.318691484655574 [4.71238898038469, 4.71238898038469, 4.71238898038469, -4.71238898038469] eig [7.713584289359123, 11264.630287632823, 11269.715075677284, 12124.71586785357] grad 6.679123510118063e-10
+NEW 15 -46.318691485517775 [4.71238898038469, 4.71238898038469, 4.71238898038469, 4.71238898038469] eig [7.724307694895954, 11264.630286128753, 11264.630287954555, 12113.341005068434] grad 8.824974591214036e-10
+NEW 16 -46.3186914803664 [-9.42477796076938, -4.71238898038469, -4.71238898038469, -4.71238898038469] eig [7.708601809561632, 11264.63029128996, 11264.63029302516, 12138.030097989667] grad 1.5214450126486407e-10
+REJECT 17 4.933099262416363e-09 4.996751802017546e-10 -7.720740972265814
+REJECT 18 5.0640664994716644e-09 4.906730772896335e-10 -7.720738226523611
+REJECT 19 2.9685907065868378e-09 6.518019629578882e-10 -7.720741500966717
+REJECT 20 5.020410753786564e-09 4.996805538754625e-10 -7.7207401999194145
+REJECT 21 2.5756889954209328e-09 7.170757799565704e-10 -7.72073833615955
+REJECT 22 1.9208528101444244e-09 6.384185662227879e-10 -7.72073894781726
+NEW 23 -46.31869148722035 [-9.42477796076938, 4.71238898038469, 4.71238898038469, 4.71238898038469] eig [7.708600816283649, 11264.63028551068, 11264.630289982344, 12138.030098904424] grad 8.873798863627309e-10
+NEW 24 -46.3186914794278 [-4.7123889803846915, -4.71238898038469, -4.71238898038469, -4.71238898038469] eig [7.724312159817076, 11264.63029144868, 11264.630292866443, 12113.341008206333] grad 6.491379683708596e-11
+NEW 25 -46.31869148138139 [-4.7123889803846915, -4.71238898038469, -4.71238898038469, 4.71238898038469] eig [7.713588230670515, 11264.630291111645, 11269.715072995692, 12124.715869562495] grad 4.89069848395229e-10
+NEW 26 -46.31869148111946 [-4.7123889803846915, -4.71238898038469, 4.71238898038469, -4.71238898038469] eig [7.713585295964705, 11264.630289565504, 11269.71507294032, 12124.71587052426] grad 5.033266906213462e-10
+REJECT 27 2.8594513423740864e-09 7.459036503708404e-10 -7.72598631299818
+NEW 28 -46.31869148109763 [-4.7123889803846915, 4.71238898038469, -4.71238898038469, -4.71238898038469] eig [7.713586681932543, 11264.630289520022, 11269.715071985183, 12124.715868795249] grad 4.827907330978771e-10
+REJECT 29 2.5538611225783825e-09 7.118675825632057e-10 -7.725980378497912
+REJECT 30 1.9754224922508e-09 7.708741924454106e-10 -7.725984227382765
+REJECT 31 -3.92901711165905e-10 8.020059079615617e-10 -7.715256566196278
+NEW 33 15635.550029680366 [1.851237890985713, 4.7123896622171735, -4.712389662220394, 9.403543981854785] eig [0.1237252899441874, 408.70207697529867, 11828.012484683833, 12463.905476179152] grad 1.8451000539310854e-07
+NEW 38 -6.779870861682866 [7.068223455029109, -4.713109182384481, -4.713109166657237, 4.713109173655919] eig [5.452461902363775, 11257.7663311864, 11261.40244902625, 12115.299731511881] grad 0.00013488086934098365
+NEW 39 15635.5500296787 [7.552305498942207, 9.403543959934922, 4.7123896632159195, -4.712389661965953] eig [0.12378321411504534, 408.523916710488, 11828.012470782303, 12463.905462374423] grad 1.5424971785483867e-05
+REJECT 41 -46.318691483160364 0.001672740561017074 7.713626977142137
+REJECT 46 -46.318691484939336 0.002022618985534777 7.718773741985987
+NEW 48 15635.550029680828 [2.8611517568725358, -9.403543976841018, 4.712389666532262, 4.71238966895929] eig [0.12372889055251074, 408.70203410406793, 11827.950546148712, 12464.015899155262] grad 9.954074816165304e-05
+REJECT 49 -46.318691480551934 0.004795670207348249 7.713541065621015
+REJECT 51 -46.31869148617261 0.0015391125248051458 7.713617596122593
+NEW 54 -6.779870860580559 [2.3551141958388335, -4.7131091765972855, -4.713109176597367, -4.713109176597474] eig [5.452588714123763, 11257.766315968547, 11257.76632086333, 12118.935699746238] grad 1.7238127789418956e-09
+REJECT 56 -46.31869148492842 0.0016751862760588049 7.713580039489075
+NEW 59 15635.550029683542 [-1.8512378979941415, 4.712389662216069, -9.403543982313547, -4.712389662228134] eig [0.1237280221368837, 408.7020751009574, 11828.012482887469, 12463.90547665652] grad 1.110089870092038e-07
+minima count 22 best -46.31869148722035 gaps [0.0, 1.7025740817189217e-09, 2.5647750589996576e-09, 3.0327100830618292e-09, 3.132299752905965e-09, 3.1868694350123405e-09, 3.4337972465436906e-09, 3.5906850825995207e-09, 5.11863618157804e-09, 5.260517355054617e-09, 5.293259164318442e-09, 5.838955985382199e-09, 6.100890459492803e-09, 6.122718332335353e-09, 6.853952072560787e-09, 7.792550604790449e-09, 39.53882062553748, 39.53882062663979, 15681.86872116592, 15681.868721167586, 15681.868721168048, 15681.868721170762]
+laplace weights [0.0625000024351128, 0.06250002089953291, 0.06250000035595302, 0.062499995128343755, 0.06249999553249977, 0.06250001749483379, 0.06249999716293457, 0.062499997247220704, 0.06249999277539215, 0.06250001032732605, 0.06249999959139128, 0.06249998417729095, 0.0624999960522351, 0.06249999044314018, 0.06249999795795948, 0.06250000241883383, 5.013967164010331e-19, 5.013966184382857e-19]
+max proposal sd 0.428256183616421
+QMC 8 3 logZrel -8.574435992279376 ESS 242.60926623831546 means [[np.float64(0.21911968072174418), np.float64(0.007323906040225675)], [np.float64(-0.0001613235097503727), np.float64(-0.010524397912253595)], [np.float64(-0.00034087389220878255), np.float64(-0.005450072629479096)], [np.float64(-1.2241558097854437e-06), np.float64(0.010836943196404668)]] vars [0.9519329259207149, 0.9998892110233097, 0.999970180513323, 0.9998825606606594] patch weights [0.06162265474320816, 0.06137929097334831, 0.06096312406876659, 0.07127713755636333, 0.061307783245254745, 0.06383697805659645, 0.061407871028920306, 0.06101337414575144, 0.06245527253546316, 0.06127755875367051, 0.06128984537820069, 0.06273615714476015, 0.06134358965463532, 0.06485095669072012, 0.0621132462364471, 0.061125159787893325, 0.0, 0.0]
+QMC 8 17 logZrel -8.571605969476852 ESS 242.8638108136387 means [[np.float64(0.20944832755446183), np.float64(-0.00012086278397170636)], [np.float64(6.602440763725764e-05), np.float64(-0.0029237965703082973)], [np.float64(-8.615852651711606e-05), np.float64(0.0054760779370875085)], [np.float64(0.00010346930978595307), np.float64(-0.0015719639535102601)]] vars [0.9561313834768264, 0.999991447054393, 0.9999700051471353, 0.9999975182234307] patch weights [0.061081824685009924, 0.061238480782110596, 0.061200371548432886, 0.06123427536623827, 0.06152878439328313, 0.06894868283812511, 0.06337353156930106, 0.06123057900723833, 0.06319849666588018, 0.06121025836517582, 0.06090931428277007, 0.062173152289403254, 0.06141702544565981, 0.06860496714353412, 0.061380791631936896, 0.06126946398590034, 0.0, 0.0]
+QMC 10 3 logZrel -8.563153972067134 ESS 709.0003047472634 means [[np.float64(0.21811387277406558), np.float64(-0.017263287118082192)], [np.float64(-0.00010588469311191142), np.float64(0.017245032187635293)], [np.float64(-0.0003866198473472857), np.float64(0.018208765454270838)], [np.float64(-5.745081078446841e-05), np.float64(0.02373783055628638)]] vars [0.9521283174213774, 0.9997025976532792, 0.999668291385725, 0.9994365120998854] patch weights [0.06082592023639504, 0.06062552189387949, 0.06161498660924965, 0.06319173370708564, 0.06107523673931938, 0.06138002717333582, 0.06093434527059368, 0.061401482916147554, 0.061516507239050694, 0.060894256445103594, 0.06090875835369099, 0.060994332159464315, 0.06094596429233557, 0.06159321139584592, 0.08045771943466842, 0.061639996133834335, 0.0, 0.0]
+QMC 10 17 logZrel -8.582067206905663 ESS 990.5818180984511 means [[np.float64(0.22115501230977538), np.float64(-0.0019140985797521934)], [np.float64(2.8719168671209406e-05), np.float64(6.464724123746752e-05)], [np.float64(-2.0368387591357567e-06), np.float64(-0.0013164287305567472)], [np.float64(5.411354825889396e-05), np.float64(0.0005697921038675052)]] vars [0.9510867967568901, 0.9999999949959435, 0.9999982670112486, 0.9999996724086823] patch weights [0.062314476892193604, 0.06250249029904408, 0.06279121927561189, 0.06217180888696805, 0.06218639665815226, 0.0635739130434299, 0.0623363028377528, 0.062283844811285516, 0.06225021693784339, 0.062473621749426826, 0.06286803643480295, 0.06204407046764364, 0.062152629923955996, 0.0634147869390014, 0.06251231980347127, 0.06212386503941681, 0.0, 0.0]
+
+===== END FILE joint6.log =====
+===== BEGIN FILE symmetry4.log =====
+symQMC [4, 4, 4, 4] 9 19 logZ -10.899174009235114 ESS 456.35197796086663 W [-0.24685920725765398, -1.4329863438737598e-06, -1.0808247623908251e-05, -2.7557354720276688e-05] variance [0.9390605317921227, 0.9999999999979465, 0.9999999998831818, 0.9999999992405922]
+symQMC [4, 4, 4, 4] 9 29 logZ -10.899180691021721 ESS 452.7617410504631 W [-0.2467754044995245, -1.6532484899495875e-05, -5.017940650530745e-05, 9.633845033257284e-05] variance [0.9391018997340961, 0.999999999726677, 0.9999999974820272, 0.999999990718903]
+symQMC [4, 4, 4, 4] 11 19 logZ -10.89751488135692 ESS 1820.4868374227322 W [-0.24671682946101442, 4.2197710576867796e-06, 2.787028688806364e-06, 8.952769096777243e-06] variance [0.9391308060607048, 0.9999999999821936, 0.9999999999922324, 0.9999999999198479]
+symQMC [4, 4, 4, 4] 11 29 logZ -10.898513324700563 ESS 1820.0703632738532 W [-0.2468384565284002, 2.561945953611585e-05, 2.4948991997669544e-05, -1.7921365967993184e-05] variance [0.9390707763786771, 0.9999999993436433, 0.9999999993775478, 0.9999999996788247]
+full nonflat random-link determinant orbit test 16 max absolute S error 4.656612873077393e-10 PASS
+
+===== END FILE symmetry4.log =====
+===== BEGIN FILE symmetry6.log =====
+symQMC [6, 6, 6, 6] 9 19 logZ -8.57208226226988 ESS 442.81399060387713 W [0.21839908216997492, -3.57735884163056e-05, -5.5665290317952285e-05, -9.408595426011379e-05] variance [0.9523018409073125, 0.9999999987202504, 0.9999999969013754, 0.9999999911478332]
+symQMC [6, 6, 6, 6] 9 29 logZ -8.576189253046131 ESS 447.6626185411939 W [0.22087683539109224, -4.072444560318689e-05, -6.782197772105052e-05, 0.00011683690859737292] variance [0.9512134235876164, 0.9999999983415195, 0.9999999954001794, 0.9999999863491368]
+symQMC [6, 6, 6, 6] 11 19 logZ -8.572451174377784 ESS 1790.1311051975276 W [0.21936101088092538, -8.732492169302069e-06, -1.5207692094517276e-05, -1.5698613119708593e-05] variance [0.9518807469052986, 0.9999999999237436, 0.9999999997687261, 0.9999999997535536]
+symQMC [6, 6, 6, 6] 11 29 logZ -8.57174609316024 ESS 1787.5816149395323 W [0.2187723822473783, 2.776923526047294e-05, 1.4909246181497636e-05, -1.5879008428466856e-05] variance [0.952138644765807, 0.9999999992288696, 0.9999999997777144, 0.9999999997478571]
+full nonflat random-link determinant orbit test 16 max absolute S error 4.656612873077393e-10 PASS
+
+===== END FILE symmetry6.log =====
