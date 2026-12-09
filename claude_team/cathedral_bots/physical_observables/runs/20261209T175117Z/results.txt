@@ -1,0 +1,15 @@
+A5 multiplicities 3x5 ->4, Sym^2(5)->4: 1 1
+native launch portal coordinates: [-0.055213309154, 0.0, -0.0, 0.0, 0.0, -0.0, 0.0, 0.257077107987]
+even/odd norm ratio 4.656071369879
+setting 0 c 1.4120226591665965 full [8.58636671e-02 1.16700049e-16] pure odd [8.58636671e-02 2.98453112e-17] pure even [2.49611633e-17 1.09853251e-16]
+relative null slope per c 0.25623058987490543
+four-phase residual 5.583311496896563e-16 two-phase linear contamination 6.797797760071177
+shape error 0.001 relative leakage 0.0002560752051037922
+shape error 0.01 relative leakage 0.0025468448025685766
+setting 1 c -0.430598689166877 full [1.09826630e-16 1.87492751e-01] pure odd [6.28287997e-17 2.19285083e-17] pure even [6.78063256e-17 1.87492751e-01]
+relative null slope per c 1.149467844093695
+four-phase residual 5.432612854547495e-16 two-phase linear contamination 6.797797760071177
+shape error 0.001 relative leakage 0.00115042206420255
+shape error 0.01 relative leakage 0.011590161311342804
+quadratic optical CEP factors at pi/2 and pi: [-1.+0.j  1.-0.j]
+PASS
