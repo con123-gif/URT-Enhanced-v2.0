@@ -1,0 +1,37 @@
+fixed shape 1.4120226591665965 native amplitudes [np.float64(0.08586366707487104), np.float64(1.1218413609574703e-16)]
+fixed shape -0.4305986891668767 native amplitudes [np.float64(9.405231585368068e-17), np.float64(0.18749275085449987)]
+t,kR,axes 0.25 1.0 1 full rank 162 nuisance rank 157 hidden min/max 1.99006338621586e-09 1.5722891162457292e-08 rank 8
+t,kR,axes 0.25 1.0 3 full rank 173 nuisance rank 171 hidden min/max 1.9684851698341143e-07 8.639452118327198e-07 rank 8
+t,kR,axes 0.25 3.0 1 full rank 180 nuisance rank 174 hidden min/max 3.3140009254710284e-05 0.00025506988831959466 rank 8
+t,kR,axes 0.25 3.0 3 full rank 180 nuisance rank 178 hidden min/max 0.0030361870981698066 0.004088694158508025 rank 8
+t,kR,axes 0.25 5.0 1 full rank 180 nuisance rank 174 hidden min/max 0.003139690845537717 0.014566414181390496 rank 8
+t,kR,axes 0.25 5.0 3 full rank 180 nuisance rank 178 hidden min/max 0.08459371939077664 0.3525580491198559 rank 8
+t,kR,axes 0.3333333333333333 1.0 1 full rank 161 nuisance rank 158 hidden min/max 4.9163527567794994e-09 2.9328642295541544e-08 rank 8
+t,kR,axes 0.3333333333333333 1.0 3 full rank 173 nuisance rank 171 hidden min/max 3.335130567104383e-07 1.4526836200510604e-06 rank 8
+t,kR,axes 0.3333333333333333 3.0 1 full rank 180 nuisance rank 174 hidden min/max 8.902345676637137e-05 0.0006467365365107237 rank 8
+t,kR,axes 0.3333333333333333 3.0 3 full rank 180 nuisance rank 178 hidden min/max 0.005316210348604896 0.009668051781260711 rank 8
+translation ramp rank 178 profile difference 1.3148710346952364e-12
+phase calibration parity residuals 1.8566056077108124e-15 2.1595424832540303e-15 min equilibrium amplitude 0.04527019843869307
+nuisance injection norm 1.0
+injection 0 0.01 target 0.08586366707487098 1.4926475564305322e-16 recovered 0.0858657479558403 5.546982326317513e-06 hidden error 6.701260880558526e-06
+injection 0 0.02 target 0.08586366707487098 1.4926475564305322e-16 recovered 0.08587199113395418 2.2187926172805386e-05 hidden error 2.6804950462774982e-05
+injection 0 0.04 target 0.08586366707487098 1.4926475564305322e-16 recovered 0.08589697187113478 8.875168971326879e-05 hidden error 0.0001072183738690555
+injection 1 0.01 target 1.3861494034224175e-16 0.18749275085449982 recovered 6.336185874082862e-06 0.18748738993307978 hidden error 1.1630377600209122e-05
+injection 1 0.02 target 1.3861494034224175e-16 0.18749275085449982 recovered 2.534459725115384e-05 0.18747130947566906 hidden error 4.65212552704153e-05
+injection 1 0.04 target 1.3861494034224175e-16 0.18749275085449982 recovered 0.00010137607896031901 0.1874070222733883 hidden error 0.00018608089673967555
+t,kR,axes 0.3333333333333333 5.0 1 full rank 180 nuisance rank 174 hidden min/max 0.0027579896607078367 0.06308280309175592 rank 8
+t,kR,axes 0.3333333333333333 5.0 3 full rank 180 nuisance rank 178 hidden min/max 0.17344165711189607 0.8114110639601004 rank 8
+t,kR,axes 0.4 1.0 1 full rank 164 nuisance rank 159 hidden min/max 4.875816845567343e-09 3.2221126755621444e-08 rank 8
+t,kR,axes 0.4 1.0 3 full rank 168 nuisance rank 166 hidden min/max 4.254926800595867e-07 1.8075964688102255e-06 rank 8
+t,kR,axes 0.4 3.0 1 full rank 180 nuisance rank 174 hidden min/max 0.00012267838636494346 0.0004406641402988914 rank 8
+t,kR,axes 0.4 3.0 3 full rank 180 nuisance rank 178 hidden min/max 0.005427745810025856 0.008814132503971353 rank 8
+t,kR,axes 0.4 5.0 1 full rank 180 nuisance rank 174 hidden min/max 0.006820002047618198 0.03302390837462249 rank 8
+t,kR,axes 0.4 5.0 3 full rank 180 nuisance rank 178 hidden min/max 0.18718374473911395 0.6729429499452394 rank 8
+PASS full vector detector and nuisance tests; no material response inferred
+quartet parity -1 radial/full ranks 8 24 source containment residual 1.801073698898106e-15
+quartet parity 1 radial/full ranks 8 24 source containment residual 2.1342631324724927e-15
+rotation orders {1: 1, 3: 20, 5: 24, 2: 15}
+cumulative shells 1 new bonds 90 hidden mixing residual [np.float64(0.6645742566238408), np.float64(0.7382572172888908)] rigid residual 1.4386180024229388e-15
+cumulative shells 2 new bonds 60 hidden mixing residual [np.float64(0.8589671810911244), np.float64(0.8529833008985805)] rigid residual 2.6843877171790648e-15
+cumulative shells 3 new bonds 120 hidden mixing residual [np.float64(2.58898275768009), np.float64(1.6338675912418898)] rigid residual 5.8219585328291486e-15
+PASS quartet multiplicities and conditional spring mixing; mode selection not fixed by symmetry
