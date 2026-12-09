@@ -1,0 +1,167 @@
+# Six exact coherent generation axes and neutral orientational locking
+Run 20261209T060143Z — physical_observables. Conditional candidate, manager replay required. No RH work, no measured inputs, no fitted or target parameters.
+
+## Provenance
+Original NOV7 joint dynamics source (Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py), recovered from unchanged Dec8 original-action package. The certificate checks the blob, executes only geometry prefix with Delta/eta declarations removed. All seven specified Dec8 packages materialized and principal report openings inspected, including hidden-exchange/Wilson charge. Read Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Prior own 045244Z checkpoint identifies a numerical rank-five bright pair pole and approximately separable polarization; private search recovered the same checkpoint and older universal fiveplet notes. Sibling source_interactions 052020Z (record-band construction), hidden_selector 054029Z (decay-fed inverse production) read; manager 052146Z bundle header inspected, not decompressed. Not a full CI/queue review. This run proves exact product directions of the Q161 source representation, not exact degeneracy or pole eigenvectors of the prior numerical RWA Hamiltonian. No changes to original files.
+
+## Exact coherent product theorem
+Use Cartesian coordinate representatives (0,1,±phi) and cyclic permutations of the six antipodal axes. The native second triplet has Galois-conjugate coordinates (0,1,±phi'), phi'=1-phi=-1/phi. The two whitened 12x3 vertex coordinate frames L,L' are orthogonal. The normalized Q161 map S(a)=sqrt(20/3)L^T diag(a)L' has range the fiveplet in 3 tensor 3'; H(h)=sqrt(2/3)L^T(sum h_f O_f)L' has range its orthogonal fourplet (P3 hidden domain). Certificate reconstructs incidence and oriented faces, verifies SS^T=P, HH^T=I-P=Q, H^TH=P3; maps are arranged as 9D vectors. Thus no arbitrary choice of a fiveplet basis.
+
+Unnormalized six tensors A_i=u_i v_i^T with both Galois axes at corresponding vertices obey Tr A_i=0, A_{j,j+1}=-phi^(-2) A_{j+1,j} for cyclic j (indices mod 3). Their exact Hilbert-Schmidt Gram has diagonal 5 and offdiagonal -1. They span dimension five, so these four independent linear equations characterize the full range P. Normalized tensors w_i=A_i/sqrt(5) have Gram (6I-11^T)/5, and P=(5/6)sum_i |w_i><w_i|. These are six distinct projective rank-one states, not three independent generation eigenvectors.
+
+Completeness, including complex product states: if M=u v^T nonzero satisfies the cyclic relations, the supports of u and v coincide (if u_i=0 but v_i nonzero, every nonzero u_j violates a cyclic relation). Support size one violates trace zero. Size three violates the product of the cyclic ratios, since (-phi^-2)^3 is not one. For support size two, write it as cyclic (j,j+1), trace gives u_j v_j=-u_{j+1}v_{j+1}, and the offdiagonal relation gives (u_{j+1}/u_j)^2=phi^2. Hence the two ratios are ±phi and ∓1/phi respectively. Exactly the six lines. Full proper icosahedral automorphism enumeration confirms a transitive 60/10=6 orbit, including the signless stabilizer D5. A5 covariance does not choose one axis. If the prior rank-five source image is an exact invariant five-dimensional subspace, multiplicity-free 3 tensor 3'=4+5 implies it equals P; exact rank and spectral isolation still require a separate proof.
+
+## Constructive vacuum hypothesis and stability
+New explicitly constrained effective model: independent normalized coherent generation triplet coordinates u,v (CP2 x CP2); the local source w=u tensor v is assumed to be a product, and the local hidden repulsive contact is E0=||Qw||²/4. The coefficient 1/4 is inherited from the stripped NOV7 quartic via Q161 isometric map, not derived identification of the full original face polynomial with a normalized product. Pure fiveplet configurations have zero hidden portal matrix element. This construction needs independent dynamical justification of the two-mode product manifold, normalization and truncation; a free fiveplet without factorization has continuous zero modes. By the completeness theorem E0 has exactly six projective global minima. Exact tangent Hessian on the local four complex coordinates is I4/3 (real I8/3), calculated using exact normalized Galois tangent bases and Q=I-AA^T/6. Thus all six minima are strict and locally attracting under dissipative negative gradient (local asymptotic stability; conservative dynamics instead supports oscillations; no physical damping derived). Phase directions are quotiented, not claimed massive.
+
+Extend to connected spatial graph by a neutral nearest-neighbor squared projector gradient: E=sum E0 + (1/2)sum_edges Tr(R_x-R_y)^2, R_x=w_x w_x^†. This term is independently motivated by the native positive squared finite-difference kinetic form, but applying it to these composite neutral projectors and using unit coefficient is a NEW hypothesis, not derived by integrating the actual NOV7 portal. It is invariant under local phase changes and global A5. Both terms nonnegative; E=0 iff every site occupies the same one of the six projective orientations. Therefore exactly six constant ground states for every finite connected graph and six corresponding pure zero-temperature ordered infinite-volume states with fixed boundary orientations (not a claim that these exhaust infinite-volume Gibbs/interface states). At a uniform minimum the local Hessian is positive definite and gradient Hessian PSD. In the restricted exact-orientation manifold, each unlike bond costs 1-1/25=24/25 in chosen units. This is a six-state Potts interaction, not the relaxed wall energy of the full continuous model. Exact 2x2 enumeration and 1D transfer spectrum confirm the prediction. In 1D restricted model finite temperature correlation eigenvalue (1-exp(-beta J))/(1+5 exp(-beta J)) is strictly below 1: no finite-temperature ordering there. Beta samples are controls only. No physical temperature or metric calibration.
+
+## Alternative constructive chiral map
+The neutral source chooses an unoriented axis, not a handed generator. Conditional additional directed orientation: select a shortest positive 72 degree rotation R around that axis from native icosahedral rotation geometry; on the conjugate triplet the same vertex permutation has eigenangles ±144 degrees and 0. Reverse orientation is symmetry-related, not derived by the source. Reuse native 24-clock r=pi/e and theta=2pi/phi², adding R to each charge-two transport link (original scalar clock has identity on triplets). Hypothesis of orientational clock transport, not silently replacing native action. Since 24 is not divisible by 5, R^24=R^-1 has nontrivial holonomy. Fourier stiffness at k=2pi n/24 is r² Z†Z, Z=I-exp(i(k-2theta))R. Eigenvalues are 2r²[1-cos(k-2theta+angle_j)]. All are strictly positive, and all three distinct within each k because theta/pi irrational whereas k/pi and angles/pi rational. For each eigenvalue there is a rank-one spectral residue P_j=|u_j><u_j|; projector idempotence and eigen-equation checked numerically. For charge-two clock, the two Galois representations give inequivalent spectra, no coefficients tuned. Reversing axis interchanges helicities and does not change unordered levels. Control R=I has triple degeneracy per k. Direct 72x72 finite differences agree with Fourier calculation. K18 levels and global gaps in output; they are dimensionless stiffnesses, not mass ratios. U(1) covariance follows from multiplying transport by the ordinary link phase and transforming endpoint fields; local U(1) acts as scalar commuting with R. No physical mapping of the two triplets to distinct Q96 fermion species; no EW Ward, nonabelian interaction, pole-mass or CKM/PMNS prediction. Charge and hidden prerequisites remain unchanged.
+
+## Next repair / handoff
+Manager please independently reproduce exact six-axis classification and local Hessian. Determine whether normalized product configurations arise from actual NOV7 quantum pair dynamics, prove exact bright cluster isolation and source-image rank, derive inter-cell neutral projector stiffness (including its sign) from integrating original propagators instead of positing it, and derive oriented transport from native current, rather than assuming R at each clock step. Compare actual Q96 chiral species couplings only after justified transport. No independent CI/manager validation, no gate closure, no user notification candidate.
+
+## Reproduce
+From original branch checkout: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Extract certificate.py from checkpoint; run OPENBLAS_NUM_THREADS=1 python -u certificate.py nov7.py. Requires Python, NumPy, SciPy, SymPy, NetworkX, mpmath. Initial run passed numerical tests; final extended run passed exact tangent and group assertions as well. Raw output follows. No experimental constants used.
+
+===== certificate.py =====
+import sys,hashlib,itertools
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh,null_space
+from scipy.spatial.transform import Rotation
+import sympy as sp
+raw=Path(sys.argv[1]).read_bytes(); sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(); assert sha=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),s);assert 'Delta' not in s and 'eta' not in s
+phi=s['phi']; pp=1-phi; pts=s['points']; faces=s['faces']; C=s['C']; N=s['N'];r=s['r'];theta=s['theta'];
+# Native physical and Galois-conjugate triplets in their own orthonormal frames.
+pts2=np.where(abs(pts)>1.1,np.sign(pts)*pp,pts); L=s['whiten'](pts); L2=s['whiten'](pts2);assert np.linalg.norm(L.T@L2)<1e-12
+S=np.einsum('ia,ib->abi',L,L2).reshape(9,12)*np.sqrt(20/3)
+P=S@S.T;Q=np.eye(9)-P
+assert np.linalg.norm(P@P-P)<1e-12 and abs(np.trace(P)-5)<1e-12
+Of=np.zeros((20,12,12));
+for i,f in enumerate(faces):
+ for a,b in zip(f,f[1:]+f[:1]): Of[i,a,b]=1;Of[i,b,a]=-1
+H=np.einsum('ia,fij,jb->abf',L,Of,L2).reshape(9,20)*np.sqrt(2/3)
+assert np.linalg.norm(H@H.T-Q)<1e-12 and np.linalg.norm(H.T@H-s['P3'])<1e-12
+idx=[a for a,b in s['pairs']]; U=pts[idx]/np.linalg.norm(pts[idx],axis=1)[:,None];V=pts2[idx]/np.linalg.norm(pts2[idx],axis=1)[:,None];W=np.einsum('ia,ib->iab',U,V).reshape(6,9)
+G=W@W.T;target=6*np.eye(6)/5-np.ones((6,6))/5
+assert np.linalg.norm(G-target)<1e-12 and np.linalg.norm(W.T@W*5/6-P)<1e-12
+print('source blob',sha,'P5 rank',np.linalg.matrix_rank(P),'P4 rank',np.linalg.matrix_rank(Q),'source isometry residual',np.linalg.norm(H@H.T-Q))
+print('simplex Gram residual',np.linalg.norm(G-target),'projector residual',np.linalg.norm(W.T@W*5/6-P))
+# exact Q(sqrt5) algebraic basis verification (unnormalized vertex matrices)
+f=(1+sp.sqrt(5))/2;fc=1-f
+A=[]
+for i in range(3):
+ for sign in (-1,1):
+  u=sp.zeros(3,1);v=sp.zeros(3,1);a=i;b=(i+1)%3;u[a]=v[a]=1;u[b]=sign*f;v[b]=sign*fc
+  M=u*v.T; assert sp.simplify(sp.trace(M))==0
+  for j in range(3):assert sp.simplify(M[j,(j+1)%3]+M[(j+1)%3,j]/f**2)==0
+  A.append(M)
+flat=[sp.Matrix(9,1,list(a)) for a in A];AA=sp.Matrix.hstack(*flat);assert AA.rank()==5
+for i,a in enumerate(A):
+ for j,b in enumerate(A): assert sp.simplify(sp.trace(a.T*b)-(5 if i==j else -1))==0
+print('exact unnormalized Gram 5 diag -1 offdiag, rank',AA.rank())
+# Exact projector from regular simplex and tangent Gram, one axis; A5 covariance.
+Pe=AA*AA.T/6; Qe=sp.eye(9)-Pe
+u=sp.Matrix([1,f,0])/sp.sqrt(1+f**2);v=sp.Matrix([1,fc,0])/sp.sqrt(1+fc**2)
+e0=sp.Matrix([0,0,1]);e1=sp.Matrix([-f,1,0])/sp.sqrt(1+f**2);f1=sp.Matrix([-fc,1,0])/sp.sqrt(1+fc**2)
+Je=sp.Matrix.hstack(*[sp.Matrix(9,1,list(m)) for m in [e0*v.T,e1*v.T,u*e0.T,u*f1.T]])
+for z in Je.T*Qe*Je/2-sp.eye(4)/3:assert sp.simplify(z)==0
+print('exact complex tangent Hessian = I4/3 (real I8/3)')
+# Local normalized coherent product penalty from isometric hidden contact. Hessian on CP2 x CP2.
+# q=1/4 ||Qw||²; real coordinates Re/Im per tangent, Hessian 1/2 J*J.
+mins=[]; evs=[]
+for u,v in zip(U,V):
+ E=null_space(u[None,:]); F=null_space(v[None,:]);J=Q@np.column_stack([np.outer(E[:,i],v).ravel() for i in range(2)]+[np.outer(u,F[:,i]).ravel() for i in range(2)])
+ h=J.T@J/2;ev=eigh(h,eigvals_only=True);assert ev.min()>0;evs.append(ev)
+ # independent finite difference curvature for real and imaginary tangent coordinates
+ def energy(x):
+  uu=u+E@(x[:2]+1j*x[4:6]);vv=v+F@(x[2:4]+1j*x[6:8]);uu/=np.linalg.norm(uu);vv/=np.linalg.norm(vv);return np.linalg.norm(Q@np.outer(uu,vv).ravel())**2/4
+ H8=np.zeros((8,8));step=1e-4;basis=np.eye(8)
+ for a in range(8):
+  for b in range(8): H8[a,b]=(energy(step*(basis[a]+basis[b]))-energy(step*(basis[a]-basis[b]))-energy(step*(-basis[a]+basis[b]))+energy(-step*(basis[a]+basis[b])))/(4*step**2)
+ HH=np.kron(np.eye(2),h);mins.append(np.linalg.norm(H8-HH));assert mins[-1]<1e-6
+print('local Hessian eigs all axes',np.array(evs),'FD max',max(mins))
+# Verify the native proper rotational group acts transitively on the six tensor axes.
+import networkx as nx
+adj=(np.linalg.norm(pts[:,None]-pts[None,:],axis=2)<2.001)&(~np.eye(12,dtype=bool));graph=nx.from_numpy_array(adj);perms=[];acts=[]
+for d in nx.algorithms.isomorphism.GraphMatcher(graph,graph).isomorphisms_iter():
+ p=np.array([d[i] for i in range(12)]);R1=L[p].T@L;R2=L2[p].T@L2
+ if np.linalg.det(R1)<0:continue
+ T=np.kron(R1,R2);images=(T@W.T).T;dist=np.linalg.norm(images[:,None]-W[None,:],axis=2);assert np.max(np.min(dist,axis=1))<1e-12
+ perms.append(p);acts.append(np.argmin(dist,axis=1))
+assert len(perms)==60 and len(set(a[0] for a in acts))==6 and sum(a[0]==0 for a in acts)==10
+print('proper group size',len(perms),'axis orbit',len(set(a[0] for a in acts)),'axis stabilizer',sum(a[0]==0 for a in acts))
+# Gauge-neutral projector gradient extension. All ground orientations exactly 6 on connected graph.
+# Exact census 2x2 open square, then 1d transfer spectrum and correlation controls.
+Jmat=1-abs(G)**2;Jmat[np.diag_indices(6)]=0; assert np.max(abs(Jmat-(24/25)*(np.ones((6,6))-np.eye(6))))<1e-12
+edges=[(0,1),(0,2),(1,3),(2,3)];spec={}
+for x in itertools.product(range(6),repeat=4):
+ n=sum(x[a]!=x[b] for a,b in edges);spec[n]=spec.get(n,0)+1
+assert spec[0]==6 and sum(spec.values())==6**4
+print('projector wall energy',24/25,'2x2 broken bond spectrum multiplicities',spec)
+for beta in [0.,.5,1.,2.,4.]:
+ T=np.exp(-beta*Jmat);eig=eigh(T,eigvals_only=True);rr=(1-np.exp(-beta*24/25))/(1+5*np.exp(-beta*24/25));assert abs(eig[-2]/eig[-1]-rr)<1e-12
+ print('1d beta',beta,'correlation eigenvalue',rr,'xi',0 if rr==0 else -1/np.log(rr))
+# Constructive alternative: native order-five rotation carried by selected axis, shortest positive angle.
+# Native golden clock covariant finite difference with this extra holonomy (not in original action).
+# Six native axial permutation representations obtained by actual geometric rotation; test action on both triplets.
+Rout=[]; err=0
+for u,v in zip(U,V):
+ R=Rotation.from_rotvec(2*np.pi/5*u).as_matrix(); p=np.argmin(np.linalg.norm((pts@R.T)[:,None,:]-pts[None,:,:],axis=2),axis=1)
+ assert len(set(p))==12 and np.max(np.linalg.norm(pts@R.T-pts[p],axis=1))<1e-12
+ R1=L[p].T@L;R2=L2[p].T@L2
+ assert np.linalg.norm(np.linalg.matrix_power(R1,5)-np.eye(3))<1e-12 and np.linalg.norm(np.linalg.matrix_power(R2,5)-np.eye(3))<1e-12
+ assert abs(np.trace(R1)-(1+2*np.cos(2*np.pi/5)))<1e-12 and abs(np.trace(R2)-(1+2*np.cos(4*np.pi/5)))<1e-12
+ assert np.linalg.norm(R1@u-u)<1e-12 and np.linalg.norm(R2@v-v)<1e-12
+ Rout.append((R1,R2))
+# 24-clock spectrum with charge-two phase; compare original scalar-clock transport R=I.
+# H(k)=r²(2I-exp(i(k-2theta))R-exp(-i(k-2theta))R^T), positive by squared link.
+clock=2*np.pi*np.arange(N)/N
+for lane in (0,1):
+ R=Rout[0][lane];vals=[];gaps=[];res=[];res2=[]
+ for k in clock:
+  Z=np.eye(3)-np.exp(1j*(k-2*theta))*R; h=r*r*Z.conj().T@Z;ev,Ue=eigh(h); vals.append(ev);gaps.extend(np.diff(ev));
+  for j in range(3):
+   Pj=np.outer(Ue[:,j],Ue[:,j].conj());res.append(np.linalg.norm(Pj@Pj-Pj));res2.append(np.linalg.norm(h@Pj-ev[j]*Pj))
+  for rr in Rout[1:]:
+   Z1=np.eye(3)-np.exp(1j*(k-2*theta))*rr[lane];err=max(err,np.max(abs(eigh(r*r*Z1.conj().T@Z1,eigvals_only=True)-ev)))
+ vals=np.array(vals);assert min(gaps)>1e-8 and min(vals.ravel())>0
+ print('twisted lane',lane,'min/max',vals.min(),vals.max(),'min within-k spacing',min(gaps),'K18',vals[18], 'rank1 residual',max(res),'eigen residue',max(res2),'axis orbit error',err)
+# full direct block finite difference diagonalization control
+for lane in (0,1):
+ R=Rout[0][lane];sh=np.roll(np.eye(N),1,axis=0); Z=np.eye(3*N)-np.exp(-2j*theta)*np.kron(sh,R); ev=eigh(r*r*Z.conj().T@Z,eigvals_only=True)
+ expected=[]
+ for k in clock:
+  z=np.eye(3)-np.exp(1j*(k-2*theta))*R;expected.extend(eigh(r*r*z.conj().T@z,eigvals_only=True))
+ assert np.max(abs(ev-np.sort(expected)))<1e-12
+ print('direct clock lane',lane,'max spectral residual',np.max(abs(ev-np.sort(expected))))
+print('untwisted min',np.min(2*r*r*(1-np.cos(clock-2*theta))),'each k triply degenerate')
+print('PASS: exact six coherent source axes; conditional neutral gradient and twisted clock, not physical SSB or masses')
+
+===== results.txt =====
+source blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 P5 rank 5 P4 rank 4 source isometry residual 5.562394622311056e-16
+simplex Gram residual 3.3074585536510505e-16 projector residual 1.8391602587359163e-16
+exact unnormalized Gram 5 diag -1 offdiag, rank 5
+exact complex tangent Hessian = I4/3 (real I8/3)
+local Hessian eigs all axes [[0.33333333 0.33333333 0.33333333 0.33333333]
+ [0.33333333 0.33333333 0.33333333 0.33333333]
+ [0.33333333 0.33333333 0.33333333 0.33333333]
+ [0.33333333 0.33333333 0.33333333 0.33333333]
+ [0.33333333 0.33333333 0.33333333 0.33333333]
+ [0.33333333 0.33333333 0.33333333 0.33333333]] FD max 3.771256852363136e-08
+proper group size 60 axis orbit 6 axis stabilizer 10
+projector wall energy 0.96 2x2 broken bond spectrum multiplicities {0: 6, 2: 180, 3: 480, 4: 630}
+1d beta 0.0 correlation eigenvalue 0.0 xi 0
+1d beta 0.5 correlation eigenvalue 0.0931178165089401 xi 0.4212495558284426
+1d beta 1.0 correlation eigenvalue 0.2117394563814378 xi 0.6441643983487998
+1d beta 2.0 correlation eigenvalue 0.4924269452779833 xi 1.411613585838527
+1d beta 4.0 correlation eigenvalue 0.8835527461855517 xi 8.077264683939603
+twisted lane 0 min/max 0.0016527168152062899 5.3411701114037875 min within-k spacing 0.05395712244706202 K18 [0.01022873 1.62694141 2.07118006] rank1 residual 6.156484632811415e-16 eigen residue 3.669273303694518e-15 axis orbit error 4.440892098500626e-15
+twisted lane 1 min/max 0.00039433150918277704 5.342428496709809 min within-k spacing 0.17871201399185743 K18 [0.01022873 4.68707614 4.96163073] rank1 residual 6.157807848658546e-16 eigen residue 5.016537015943291e-15 axis orbit error 4.440892098500626e-15
+direct clock lane 0 max spectral residual 6.217248937900877e-15
+direct clock lane 1 max spectral residual 1.0658141036401503e-14
+untwisted min 0.01022872513785791 each k triply degenerate
+PASS: exact six coherent source axes; conditional neutral gradient and twisted clock, not physical SSB or masses
