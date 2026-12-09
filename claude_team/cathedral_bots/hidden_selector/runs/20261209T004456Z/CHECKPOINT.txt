@@ -1,0 +1,162 @@
+===== REPORT.md =====
+# Exact circular quadrupole dark condensate and charge-controlled hidden excitation bound
+20261209T004456Z. Conditional candidate; manager reproduction requested; not promoted. No RH work.
+
+Provenance: original STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd read. All seven Dec8 source packages materialized and principal report openings inspected, final-two exchange discussion read. Private checkpoint search retrieved prior energy_exchange, exact_certification and redteam reports. Latest hidden-selector 233954Z bundle header f421cbcaab40e770720b6da6c51a578b44889543 read but compressed report not decoded. Sibling energy_exchange 235340Z checkpoint 6f0d639ed8895cf57529156b1e5e361c12697adc read. Exact-certification 230816Z report supplies lowest branch and diagonal quadrupole normalization. Manager directory guessed path returned 404; historical reconciliation incomplete. Original NOV7 geometry source research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py recovered from unchanged archive, verified Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Execute geometry prefix excluding frozen Delta and eta. No measured quantities or desired odds used.
+
+## Construction
+Conditional canonical complex Lorentzian oscillator action: kinetic energy (||zdot||^2+||hdot||^2)/2, native NOV7 stiffness K=(D^2+Cbridge)_vertices+r^2 L24^1, hidden A=(18 P3+16 P5)+r^2 L24^2, equal unit raw geometric cubic/contact gains, entropy term removed because it contains the frozen rail. These are explicit hypotheses, not derived physical time or coupling. h is 8 history amplitudes in the native isometric image. B(z)=Ph[(C Plinear z)^2] sitewise. Use source-active spectral subspace (cyclic span of K_vertex applied to range R^T, R=C Plinear); dark complement decouples exactly from potential. Excluding source-dark constants is a preparation restriction, not unrestricted ground state. Code retains eigenvector columns with source norm >1e-8 (31); degeneracy-basis ambiguity does not affect lower bound or exact witness. Clock is internal 24-site circle. V=.5 z* K z+.5 h* A h+.25||B||^2-Re h*B. Q=Im(z* zdot+2h* hdot) from charge U(1) invariance. E and Q conserved by zddot=-gradient_z V, hddot=-gradient_h V. Single-winding subspace z_j=z exp(2pi i m j/N), h_j=h exp(4pi i m j/N) is invariant; E,Q per site there.
+
+## Exact dark polarization and energy bound
+Dodecahedron lowest active eigenspace at stiffness 2 contains normalized real diagonal quadrupoles d0,d1. Source images a,b=(5/sqrt94)C times respective icosahedron unit-coordinate quadratic harmonics, as established by exact-certification sibling (numerical normalization independently checked here). Exact rational/radical certificate gives Ph(a^2-b^2)=0 and Ph(a b)=0. Hence d=(d0+i d1)/sqrt2 has B(d)=0, unlike real d0 with squared P3 source 0 and squared P5 source 120/2209. This cancellation requires complex polarization, not frozen amplitude. Lowest active stiffness: exact graph spectra printed in exact_results; the only nonconstant sub-2 eigenvalue is dodecahedral dipole, lifted by all-five dipole block diag(lambda+5)-11^T, lambda=(4,2,4,3-sqrt5,5-sqrt5), whose difference from 2I is positive by rank-one Schur test with slack 11852/64015-90sqrt5/1829>0. Native source-dark constants excluded. Clock minimizing m=9, omega=sqrt(2+2r^2(1-cos(theta-2pi*9/24)))=1.4151178065360037.
+Complete square (full ring sums, not just one winding):
+E-omega Q = .5||zdot-i omega z||^2 + .5||hdot-2i omega h||^2 + .5 z*(K-omega^2)z + .5 h*(A-2I-4omega^2)h + .25||B-2h||^2.
+Thus E-omega Q >= c||h||^2, c=(16-2-4omega^2)/2=2.9948831872494592>0. Solution z_j(t)=sqrt(q/omega)d exp(i(2pi*9*j/24+omega*t)), h=0 saturates bound for any positive charge density q. Exact global fixed-charge energy minimum in active sector, no hidden occupation. Bound controls hidden excitation at all times for perturbed full-ring trajectories but does not imply convergence, strict orbital stability of a single orientation or nonzero hidden thermal population. Absolute coefficient conditional on kinetic convention and stripped unit gains. Real polarization is distinct constructive source control. No ratio of vanishing norms is a physical selector.
+
+## Computations and next gap
+First attempted polarization minimization at fixed Q with analytic gradient and six random starts at each of 15 (winding,charge) combinations. E_Q=V+Q^2/(2I), I=||z||^2+4||h||^2, derived by Cauchy-Schwarz. Some local minima have small nonzero P5 fractions; other runs near exact dark state have ill-conditioned ratio. Hessian negative values near tolerance; cannot certify all local minima or attraction. This led to exact dark polarization proof rather than reporting numerical odds. Nine autonomous Hamiltonian simulations in single-winding invariant subspace, q=.1,1,10 and perturbations 0,.01,.1, integrated to t=50 using DOP853. All hidden energy bounds, gradient and conservation checks passed. Max energy error 2.85e-8, max charge error 2.01e-8. Exact dark solutions remain at hidden norm-squared <=1.55e-28 numerically. Largest perturbed hidden occupation .02057574088, bounded by .06276374964 for that energy and charge. No irreversible attraction established. No predicted finite P5/P3 odds because global ground has h=0. Pair annihilation not included as separate kinetic term; alternate coherent mechanism competes with recycling and contact-resummed bound states. Next repair: derive finite-energy excitation distribution above dark condensate, including both-sign neutral pair and inverse production kernels; compute sector-resolved spectral weight and whether physical bath can maintain excitation away from h=0. Need native kinetic/quantization and physical reservoir selection, independent manager reproduction/CI. Both gates open.
+
+Reproduce: split sections into named files; from repository root git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Put three scripts together; OPENBLAS_NUM_THREADS=1 python condensate.py nov7.py; OPENBLAS_NUM_THREADS=1 python dark.py nov7.py; OPENBLAS_NUM_THREADS=1 python exact_control.py nov7.py. Python NumPy SciPy SymPy git. All executed locally; exact stdout below. No original source redistributed.
+
+===== condensate.py =====
+import sys,subprocess
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.optimize import minimize
+p=Path(sys.argv[1]);assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(x for x in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not x.startswith(('Delta=','eta='))),s)
+ix=[j for g in s['geom'].values() for j in range(g['offset'],g['offset']+g['V'])];w,U=eigh((s['D']@s['D']+s['Cbridge'])[np.ix_(ix,ix)]);X=s['C']@s['Plinear']@U
+active=np.linalg.norm(X,axis=0)>1e-8;w=w[active];X=X[:,active];n=len(w);Q=np.column_stack([eigh(s['P'+str(k)])[1][:,-4:] for k in [3,5]]);T=np.einsum('fa,fi,fj->aij',Q,X,X);r=s['r'];theta=s['theta'];N=s['N'];print('active dimensions',n,'min stiffness',w.min())
+# E_Q per ring site in a single-winding coherent relative-equilibrium ansatz.
+def model(m,q):
+ K=w+2*r*r*(1-np.cos(theta-2*np.pi*m/N));A=np.repeat(np.array([18.,16.])+2*r*r*(1-np.cos(2*theta-4*np.pi*m/N)),4)
+ def unpack(v):return v[:n+8]+1j*v[n+8:]
+ def pack(z):return np.r_[z.real,z.imag]
+ def f(v):
+  z,h=np.split(unpack(v),[n]);I=np.vdot(z,z).real+4*np.vdot(h,h).real;om=q/I
+  J=np.einsum('aij,j->ai',T,z);b=J@z
+  E=.5*(np.vdot(z,K*z).real+np.vdot(h,A*h).real)+.25*np.vdot(b,b).real-np.vdot(h,b).real+q*q/(2*I)
+  g=np.r_[(K-om**2)*z+2*J.conj().T@(.5*b-h),(A-4*om**2)*h-b]
+  return E,pack(g)
+ return K,A,f,pack,unpack
+rng=np.random.default_rng(20261209)
+for m in [8,9,10]:
+ for q in [.01,.1,1.,10.,100.]:
+  K,A,f,pack,unpack=model(m,q);lo=np.where(abs(K-K.min())<1e-9)[0];best=[]
+  for j in range(6):
+   z=np.zeros(n+8,complex);z[lo]=rng.normal(size=len(lo))+1j*rng.normal(size=len(lo));z*=np.sqrt(q/np.sqrt(K.min()))/np.linalg.norm(z);z+=.001*np.sqrt(q)*(rng.normal(size=n+8)+1j*rng.normal(size=n+8));v=pack(z)
+   if j==0:
+    d=rng.normal(size=len(v));d/=np.linalg.norm(d);eps=1e-6*np.linalg.norm(v);fd=(f(v+eps*d)[0]-f(v-eps*d)[0])/(2*eps);assert abs(fd-f(v)[1]@d)<1e-6*(1+abs(fd))
+   a=minimize(f,v,jac=True,method='L-BFGS-B',options={'maxiter':1500,'ftol':1e-14,'gtol':1e-10});best.append(a)
+  a=min(best,key=lambda a:a.fun);z,h=np.split(unpack(a.x),[n]);I=np.vdot(z,z).real+4*np.vdot(h,h).real;om=q/I;b=np.einsum('aij,i,j->a',T,z,z);res=np.linalg.norm((A-4*om**2)*h-b);p3=np.linalg.norm(h[:4])**2;p5=np.linalg.norm(h[4:])**2
+  lower=q*min(np.sqrt(K.min()),np.sqrt(A.min()-2)/2);assert a.fun>=lower-1e-9;assert np.linalg.norm(a.jac)<1e-3
+  # Real Hessian by differentiation, test local energetic stability modulo U(1).
+  d=len(a.x);eps=1e-5*max(1,np.linalg.norm(a.x));H=np.column_stack([(f(a.x+eps*np.eye(d)[i])[1]-f(a.x-eps*np.eye(d)[i])[1])/(2*eps) for i in range(d)]);assert np.linalg.norm(H-H.T)<1e-4;ev=np.linalg.eigvalsh((H+H.T)/2)
+  print('m=%d q=%g E/Q=%.10g omega=%.10g h3=%.8g h5=%.8g p5=%.8g source=%.8g stat=%.3g Hessmin=%.3g spread=%.3g'%(m,q,a.fun/q,om,p3,p5,p5/(p3+p5),np.linalg.norm(b),res,ev[0],max(x.fun for x in best)-a.fun),flush=True)
+print('PASS: gradient, positive-energy bound, stationary residual and Hessian symmetry checks')
+===== dark.py =====
+import sys
+from pathlib import Path
+import numpy as np
+import sympy as S
+from scipy.integrate import solve_ivp
+# Reuse original geometry and source reconstruction, not optimizer loop.
+exec(Path(__file__).with_name('condensate.py').read_text().split('rng=np.random')[0])
+# Exact independent check on the two diagonal quadrupoles. Use native face ordering.
+p5=(1+S.sqrt(5))/2; pts=[]
+from itertools import product
+for a,b in product((-1,1),repeat=2):pts.append((0,a,b*p5))
+for a,b in product((-1,1),repeat=2):pts.append((a,b*p5,0))
+for a,b in product((-1,1),repeat=2):pts.append((a*p5,0,b))
+assert np.max(abs(np.array(pts,float)-s['geom']['icosahedron']['points']))<1e-12
+C=S.Matrix(s['C'].astype(int));Ph=S.eye(20)-C*(C.T*C).inv()*C.T
+u=C*S.Matrix([S.simplify((x*x-y*y)/S.sqrt(2)/(1+p5*p5)) for x,y,z in pts]);v=C*S.Matrix([S.simplify((x*x+y*y-2*z*z)/S.sqrt(6)/(1+p5*p5)) for x,y,z in pts]);
+for a in [Ph*(u.multiply_elementwise(u)-v.multiply_elementwise(v)),Ph*u.multiply_elementwise(v)]:assert all(S.simplify(x)==0 for x in a)
+print('exact diagonal quadrupole square and cross projections ZERO')
+g=s['geom']['dodecahedron'];V=np.zeros((50,5));V[g['v_offset']:g['v_offset']+g['V']]=s['whiten'](s['harmonic_moments'](g['points'])[:,3:]);Z=s['C']@s['Plinear']@V
+assert np.linalg.norm(Z[:,0]-5/np.sqrt(94)*np.array(u,float).ravel())<1e-10
+assert np.linalg.norm(Z[:,1]-5/np.sqrt(94)*np.array(v,float).ravel())<1e-10
+# Original eigenbasis (recompute, then match earlier active mask).
+ww,UU=eigh((s['D']@s['D']+s['Cbridge'])[np.ix_(ix,ix)]);d=UU[:,active].T@(V[:,0]+1j*V[:,1])/np.sqrt(2)
+assert abs(np.linalg.norm(d)-1)<1e-12 and np.linalg.norm((w-2)*d)<1e-11
+assert np.linalg.norm(np.einsum('aij,i,j->a',T,d,d))<1e-12
+m=int(np.argmin(2*r*r*(1-np.cos(theta-2*np.pi*np.arange(N)/N))));K,A,f,pack,unpack=model(m,1);omega=np.sqrt(K.min());c=(16-2-4*omega**2)/2;assert c>0
+print('winding',m,'omega',omega,'global hidden bound coefficient',c)
+def force(z,h):
+ J=np.einsum('aij,j->ai',T,z);b=J@z
+ return -(K*z+2*J.conj().T@(.5*b-h)),-(A*h-b),b
+def energy(y):
+ z,h,u,v=np.split(y,[n,n+8,2*n+8]);_,_,b=force(z,h)
+ E=.5*(np.vdot(u,u).real+np.vdot(v,v).real+np.vdot(z,K*z).real+np.vdot(h,A*h).real)+.25*np.vdot(b,b).real-np.vdot(h,b).real
+ charge=np.vdot(z,u).imag+2*np.vdot(h,v).imag
+ return E,charge,np.vdot(h,h).real
+# Rotating-wave ansatz is exact invariant for this local cubic/contact geometry.
+def rhs(t,y):
+ z,h,u,v=np.split(y,[n,n+8,2*n+8]);a,b,_=force(z,h);return np.r_[u,v,a,b]
+rng=np.random.default_rng(154);times=np.linspace(0,50,251)
+for q in [.1,1,10]:
+ for eps in [0,.01,.1]:
+  z=np.sqrt(q/omega)*d;h=np.zeros(8,complex);p=rng.normal(size=n+8)+1j*rng.normal(size=n+8);p*=eps*np.linalg.norm(z)/np.linalg.norm(p);z+=p[:n];h+=p[n:];om=q/(np.vdot(z,z).real+4*np.vdot(h,h).real);y=np.r_[z,h,1j*om*z,2j*om*h];E,Q0,_=energy(y)
+  a=solve_ivp(rhs,(0,50),y,t_eval=times,method='DOP853',rtol=2e-10,atol=1e-12);assert a.success
+  vals=np.array([energy(x) for x in a.y.T]);de=np.max(abs(vals[:,0]-E));dq=np.max(abs(vals[:,1]-q));bound=max(0,(E-omega*q)/c);mx=vals[:,2].max();assert de<1e-6 and dq<1e-6 and mx<=bound+1e-7
+  print('q=%g eps=%g excess=%.10g max_hidden=%.10g bound=%.10g max_dE=%.3g max_dQ=%.3g'%(q,eps,E-omega*q,mx,bound,de,dq))
+print('ALL DARK CERTIFICATE ASSERTIONS PASSED')
+===== exact_control.py =====
+import sys
+import sympy as S
+from pathlib import Path
+exec(Path(__file__).with_name('dark.py').read_text().split('g=s[\'geom\']')[0])
+x=S.Symbol('x')
+for k,g in s['geom'].items():
+ L=S.Matrix((g['b1']@g['b1'].T).astype(int));print(k,S.factor(L.charpoly(x).as_expr()))
+l=[S.Integer(4),S.Integer(2),S.Integer(4),3-S.sqrt(5),5-S.sqrt(5)];slack=S.simplify(1-sum(1/(a+3) for a in l));assert slack>0;print('dipole slack',slack)
+A=S.zeros(20);faces=s['geom']['icosahedron']['faces']
+for i in range(20):
+ for j in range(i):
+  if len(set(faces[i])&set(faces[j]))==2:A[i,j]=A[j,i]=1
+P3=Ph*(2*S.eye(20)+A)/2;P5=Ph-P3;src=u.multiply_elementwise(u)*S.Rational(25,94)
+assert S.simplify((src.T*P3*src)[0])==0;assert S.simplify((src.T*P5*src)[0])==S.Rational(120,2209)
+print('real diagonal control source norms squared 0,120/2209')
+===== results.txt =====
+active dimensions 31 min stiffness 1.9999999999999891
+m=8 q=0.01 E/Q=1.457309145 omega=1.457309325 h3=5.5510134e-16 h5=2.6759722e-13 p5=0.9979299 source=4.1346197e-06 stat=4.59e-08 Hessmin=-4.84e-07 spread=6.48e-09
+m=8 q=0.1 E/Q=1.457309145 omega=1.457309172 h3=6.6713648e-16 h5=1.1790869e-13 p5=0.99437376 source=2.7080481e-06 stat=2.16e-07 Hessmin=-7.47e-08 spread=5.81e-07
+m=8 q=1 E/Q=1.457309145 omega=1.45730923 h3=1.9361059e-15 h5=6.7846085e-15 p5=0.7779877 source=7.1291086e-07 stat=4.12e-07 Hessmin=-2.46e-07 spread=2.88e-05
+m=8 q=10 E/Q=1.457356169 omega=1.457359529 h3=1.6816259e-06 h5=9.2167266e-09 p5=0.0054509665 source=0.012975031 stat=3.23e-07 Hessmin=1.4e-08 spread=8.92e-05
+m=8 q=100 E/Q=1.457309145 omega=1.45730912 h3=8.1401659e-15 h5=1.0434152e-13 p5=0.92763119 source=1.431802e-06 stat=1.54e-06 Hessmin=7.35e-08 spread=0.00618
+m=9 q=0.01 E/Q=1.415118365 omega=1.415118941 h3=2.7597993e-10 h5=1.7786206e-12 p5=0.0064034774 source=0.00016647266 stat=2.63e-08 Hessmin=-5.08e-08 spread=1.29e-09
+m=9 q=0.1 E/Q=1.415117807 omega=1.415117829 h3=5.4296827e-17 h5=1.1160699e-14 p5=0.99515855 source=8.3848099e-07 stat=4.77e-08 Hessmin=-6.19e-08 spread=6.14e-07
+m=9 q=1 E/Q=1.415117807 omega=1.4151178 h3=1.7277938e-16 h5=2.1732183e-15 p5=0.92635143 source=3.8851964e-07 stat=1.11e-07 Hessmin=1.87e-08 spread=3.01e-05
+m=9 q=10 E/Q=1.415166334 omega=1.415169702 h3=1.6838994e-06 h5=9.2388253e-09 p5=0.0054566281 source=0.012998436 stat=2.6e-07 Hessmin=2.86e-08 spread=9.26e-05
+m=9 q=100 E/Q=1.415117807 omega=1.415117851 h3=3.4703319e-14 h5=3.7873768e-14 p5=0.52184194 source=1.8316232e-06 stat=2.41e-06 Hessmin=-1.26e-07 spread=0.00636
+m=10 q=0.01 E/Q=1.436400483 omega=1.436401022 h3=2.6777482e-10 h5=1.7289767e-12 p5=0.0064154078 source=0.00016393931 stat=8.19e-08 Hessmin=2.71e-08 spread=1.26e-09
+m=10 q=0.1 E/Q=1.436404977 omega=1.436409608 h3=2.3117804e-08 h5=1.5566237e-10 p5=0.0066884049 source=0.0015232759 stat=3.96e-08 Hessmin=2.75e-08 spread=9.38e-08
+m=10 q=1 E/Q=1.436429142 omega=1.436441743 h3=6.2931236e-07 h5=2.7328908e-09 p5=0.0043238847 source=0.0079411827 stat=3.49e-08 Hessmin=2.32e-08 spread=2.14e-07
+m=10 q=10 E/Q=1.436447699 omega=1.436451065 h3=1.6815359e-06 h5=9.220213e-09 p5=0.0054533075 source=0.012985824 stat=4.2e-07 Hessmin=1.55e-08 spread=9.08e-05
+m=10 q=100 E/Q=1.436399941 omega=1.436399942 h3=3.2659288e-14 h5=1.2878201e-13 p5=0.79770178 source=1.6142526e-06 stat=2.27e-06 Hessmin=-2.57e-09 spread=0.00627
+PASS: gradient, positive-energy bound, stationary residual and Hessian symmetry checks
+===== dark_results.txt =====
+active dimensions 31 min stiffness 1.9999999999999891
+exact diagonal quadrupole square and cross projections ZERO
+winding 9 omega 1.4151178065360037 global hidden bound coefficient 2.9948831872494592
+q=0.1 eps=0 excess=4.163336342e-16 max_hidden=1.949442249e-31 bound=1.390149826e-16 max_dE=3.02e-10 max_dQ=2.13e-10
+q=0.1 eps=0.01 excess=1.594060601e-05 max_hidden=1.029777124e-06 bound=5.322613608e-06 max_dE=5.44e-13 max_dQ=3.11e-13
+q=0.1 eps=0.1 excess=0.001646387404 max_hidden=0.0001896801119 bound=0.000549733429 max_dE=1.05e-11 max_dQ=4.75e-12
+q=1 eps=0 excess=4.218847494e-15 max_hidden=1.732024739e-29 bound=1.408685157e-15 max_dE=2.85e-09 max_dQ=2.01e-09
+q=1 eps=0.01 excess=0.0001831393587 max_hidden=1.91570074e-05 bound=6.115075188e-05 max_dE=2.89e-12 max_dQ=1.55e-12
+q=1 eps=0.1 excess=0.01483291585 max_hidden=0.0009194614779 bound=0.004952752721 max_dE=3.26e-11 max_dQ=1.43e-11
+q=10 eps=0 excess=4.085620731e-14 max_hidden=1.549212001e-28 bound=1.364200363e-14 max_dE=2.85e-08 max_dQ=2.01e-08
+q=10 eps=0.01 excess=0.002013586532 max_hidden=0.0002273046228 bound=0.0006723422605 max_dE=1.38e-11 max_dQ=7.12e-12
+q=10 eps=0.1 excess=0.1879700986 max_hidden=0.02057574088 bound=0.06276374964 max_dE=5.19e-10 max_dQ=2.16e-10
+ALL DARK CERTIFICATE ASSERTIONS PASSED
+===== exact_results.txt =====
+active dimensions 31 min stiffness 1.9999999999999891
+exact diagonal quadrupole square and cross projections ZERO
+tetrahedron x*(x - 4)**3
+cube x*(x - 6)*(x - 4)**3*(x - 2)**3
+octahedron x*(x - 6)**2*(x - 4)**3
+dodecahedron x*(x - 5)**4*(x - 3)**4*(x - 2)**5*(x**2 - 6*x + 4)**3
+icosahedron x*(x - 6)**5*(x**2 - 10*x + 20)**3
+dipole slack 11852/64015 - 90*sqrt(5)/1829
+real diagonal control source norms squared 0,120/2209
