@@ -1,0 +1,151 @@
+===== REPORT.md =====
+# NOV7 spectator-induced momentum recoil and reciprocal shell kinetics
+20261209T004929Z. Conditional constructive candidate; manager reproduction requested. No RH work or gate promotion.
+
+Provenance: AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd read. Seven named Dec8 packages materialized, main report openings inspected, native_exchange derivation read. Library title search returned no relevant checkpoints; prior attached 135100Z archive supplies original NOV7 source, git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Prior 145418Z finite-count shell kinetics, 224852Z contact-resummed continuum and 235340Z moving bound-quartet report read; sibling hidden_selector 204406Z continuum certificate, source_interactions 221331Z report and manager 171407Z pair.py consulted. No full historical reconciliation or fresh CI.
+
+Assume the same explicit spatial hypothesis as 235340Z: unit cubic nearest-neighbor lattice L(p)=2 sum_j(1-cos p_j), external canonical Lorentzian time, internal 24-clock, positive charge-three RWA sector. These are NOT derived original v61 spatial/temporal kinetics. Use common stripped portal normalization from prior worker benchmark (not fixed by action), g denotes formal common small cubic coefficient, no inserted relative gain. All rates quoted as leading coefficients in g^4, not controlled unit-coupling predictions. No temperature, flux, frozen rail or measured inputs. Contact interaction cannot connect one hidden plus one atom to another at order g^2 directly; it contributes to virtual dressing at higher order. Bound/dressed mass shifts of order g^2 are not included in the leading bare scattering phase space. Near-edge expansions require g sufficiently small relative to the binding gap.
+
+1. Connected recoil channel h_s(k,P)+x_a(m,-P) -> h_t(k',Q)+x_b(m',-Q).
+Total spatial momentum zero, clock K=k+m=k'+m' mod N, charge three. A_i(m)=lambda_i+2r²(1-cos(theta-2pi m/N)); H_s(k)=mu_s+2r²(1-cos(2theta-2pi k/N)); mu=(18,16). The actual native cubic tensor T_{fij}=sum_face Q_hidden(face,f) (C Plinear U)(face,i)(C Plinear U)(face,j). In the prior ordered pair convention B²=G/(2N vu), equivalent distinct-particle vertex is g*T/(sqrt(N M v u)), with external normalization per unit spatial volume. For distinct incoming/outgoing atom momentum, the connected second-order RWA term exchanges a virtual atom c with momentum P+Q and clock l=k-m'=k'-m. Intermediate energy ea+eb+ec, ec=sqrt(A_c(l)+L(P+Q)). Strip g² from the amplitude:
+ W_{f a,d b}= sum_c T_{f b c} T_{d a c}/[N sqrt(M ea M' eb) ec (E-ea-eb-ec)].
+Sum over all polarizations and active stiffness branches before squaring; no incoherent sum over virtual c. Spectator-recombined disconnected self-energy is excluded. E=M+ea=M'+eb ensures denominator is identical in reverse. For P5 below the two-atom threshold at P, M-eb-ec<0, so no real intermediate pole. This is the connected second-order Born term, not the full scattering matrix.
+
+At P=(pi,pi,pi), L(P+Q)=12-L(Q), so for each outgoing branch/clock the amplitude is angle-independent. E fixed gives M'=(E²+H_t(k')-A_b(m'))/(2E), eb=E-M', L=M'²-H_t. The integral of d³Q/(2pi)^3 delta(E-M'-eb) is rho(L)*2 M' eb/E; rho is the threefold convolution of the single-axis arcsine density 1/[pi sqrt(u(4-u))]. Multiply by 2pi and squared amplitude averaged over incoming polarizations, sum outgoing. These are binary collision rate coefficients in chosen lattice normalization, per incident atom density, not spontaneous single-particle widths. Reverse differential amplitude identical; density factors need not equal. Radiative sufficient witness: for a pair of daughter branches with positive definite quartet Gram, at atom p=0 and p=corner the pair energy straddles parent energy at fixed momentum and winding. By continuity this opens a channel (positive regular phase-space density is generic); the test certifies a kinematic crossing, not a computed outgoing decay width. Absence of witness is not proof of protection.
+
+All three protected corner windings 4,6,8 with lowest-branch atom in its minimum winding m=9 show positive connected P5->P3 radiative recoil and stronger same-sector P5 recoil into radiative shells. Fine-grid coefficients in stdout. Virtual denominators are bounded away from zero on tested channels; forward/reverse tensor sum agrees numerically. This supplies an explicit route to dislodge the previously protected moving P5, using energy and momentum of a dynamical spectator, not a prescribed flux. The outgoing radiative parent can subsequently decay in a larger kinetic system. This sequential process is only a candidate: a bare radiative parent is not an exact asymptotic scattering state, and its width, three-body continuum and interference must be treated together.
+
+2. Constructive finite-energy shell closure with correlated spectator.
+Use k=6 and choose L0=12-(threshold_corner-M5_corner)^2/pi² from the positive binding gap; not a target fit. For any momentum on that shell, distance to corner is <=pi/2 sqrt(12-L0); each atom dispersion has group speed <=1 since sum sin² <= L, so pair threshold is 1-Lipschitz in total momentum. The chosen shell is strictly protected (parent energy decreases away from corner). Retain initial channel and strongest radiative per-sector corner witnesses (both k'=19, lowest branch). These three channels share total E, total momentum and K exactly. Selection is a transparent restricted benchmark, not a derived full kinetic closure.
+
+For L>8, deficits d_i=4-u_i obey sum d_i=d=12-L<4; set d_i=d n_i² for unit sphere n. The exact density is rho(L)=2 sqrt(d)/pi² times sphere mean of product (4-d n_i²)^(-1/2), using Dirichlet(1/2,1/2,1/2) with normalization 2pi. Signed sphere directions parameterize P=pi-2 asin(sqrt(d)n/2). This gives true angular measure after normalization, without energy bin broadening. Evaluate double angular average of squared coherent exchange tensor, independently check direct amplitude vs virtual branch Gram. Omega_i=4 d_atom rho(L_i)*2 M_i ea_i/E. Conductance C_ij=2pi Omega_i Omega_j <|W|²>_{angles,polarizations}; symmetric by Hermiticity. Retain two bound-to-radiative edges (exclude radiative-to-radiative possible real intermediate poles). L_ij=C_ij/Omega_j, diagonal negative column sum. Model assumes rapid conditional angle/polarization mixing and narrow quasiparticles. Positive conductances give connected reversible graph, exact stationary pi=Omega/sum Omega, spectral gap positive by weighted Dirichlet form. KL decreases by (u_i-u_j)(log u_i-log u_j)>=0. E and charge conserved at every jump. Spectator energy is ea_i, not fixed; evolve full three-state probability and connected Cov(1_P5,ea) from three pure initial states. 32/128 sphere nodes; selected rates and stationary values converge. Fine conditional stationary P5=0.3769276224692989, nonzero covariance 0.02309889, gap coefficient 7.192941762930061e-12. This is a useful dynamical recoil/relaxation mechanism, not a physical prediction of the one-particle hidden density or selection of a universal population. Three initial states converge only in this deliberately closed, reversible narrow-resonance shell approximation. Real radiative decay and inverse three-atom creation are omitted here, so not a complete stationary theory. No fitted parameters; initial total energy and momentum are benchmark preparation data.
+
+Next: build connected charge-three Faddeev/Schur kernel including actual three-atom intermediate continuum, contact among all pairs and both dressed hidden quasiparticles; recover inclusive recoil-breakup/inverse conductance without treating unstable radiative parent as an external stable mode. Then combine with neutral pair reactions and retain finite energy and charge. Native v61 spatial dispersion, canonical clock, absolute interaction normalization, independent reproduction and CI still open. Neither physical gate closed; no original files, schedules or RH archives changed.
+
+Reproduce: extract certificate.py below, obtain original source by git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py; OPENBLAS_NUM_THREADS=1 python certificate.py. Python numpy scipy git. Executed local certificate blob 6d54a35e414dc337deb9b62314f5130fa73009ed. All final assertions executed successfully; floating tests not interval certificates.
+===== certificate.py =====
+import numpy as np
+from scipy.linalg import eigh
+from scipy.signal import fftconvolve
+from pathlib import Path
+import subprocess
+p=Path('nov7.py');assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(x for x in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not x.startswith(('Delta=','eta='))),s);assert 'Delta' not in s
+idx=[i for g in s['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];D=s['D'];w,U=eigh((D@D+s['Cbridge'])[np.ix_(idx,idx)]);X=s['C']@s['Plinear']@U
+blocks=[]
+for i,v in enumerate(w):
+ if not blocks or abs(v-w[blocks[-1][0]])>1e-8:blocks.append([i])
+ else:blocks[-1].append(i)
+blocks=[g for g in blocks if np.linalg.norm(X[:,g])>1e-8];lam=np.array([w[g[0]] for g in blocks]);N=s['N'];r=s['r'];theta=s['theta'];n=np.arange(N);Q=np.column_stack([eigh(s['P'+str(j)])[1][:,-4:] for j in (3,5)])
+T=np.einsum('fa,fi,fj->aij',Q,X,X);assert np.max(abs(T-T.swapaxes(1,2)))<1e-12
+A=lam[:,None]+2*r*r*(1-np.cos(theta-2*np.pi*n/N));H=np.array([18,16])[:,None]+2*r*r*(1-np.cos(2*theta-2*np.pi*n/N))
+# exact bin probabilities for each of three independent lattice coordinates
+# L=2 sum(1-cos q); midpoint approximation for resulting DOS.
+def dos(bins):
+ edges=np.linspace(0,4,bins+1);p=np.diff(np.arccos(1-edges/2))/np.pi;v=fftconvolve(fftconvolve(p,p),p);v=np.maximum(v,0);assert abs(v.sum()-1)<1e-12;return (np.arange(len(v))+1.5)*4/bins,v*bins/4
+# Endpoint witnesses for decay at arbitrary momentum with known L.
+# pair (i,j) at p=0 and p=corner: difference gives open crossing.
+def radiative(t,k,L):
+ M=np.sqrt(H[t,k]+L);sl=slice(4*t,4*t+4)
+ for i,j in np.ndindex(len(blocks),len(blocks)):
+  G=T[sl][:,blocks[i]][:,:,blocks[j]].reshape(4,-1);lo=np.linalg.eigvalsh(G@G.T)[0]
+  if lo<1e-10:continue
+  v=np.sqrt(A[i])+np.sqrt(A[j,(k-n)%N]+L);u=np.sqrt(A[i]+12)+np.sqrt(A[j,(k-n)%N]+12-L)
+  if np.any((v<M-1e-9)&(u>M+1e-9)):return True
+ return False
+# One bound h5 at corner and atom at opposite corner; total momentum zero.
+# External species a=lowest branch; incoming clock m is native minimum.
+def run(k,bins):
+ m=int(np.argmin(A[0]));K=(k+m)%N;aa=blocks[0];M=np.sqrt(H[1,k]+12);ea=np.sqrt(A[0,m]+12);E=M+ea
+ threshold=min(np.min(np.sqrt(A[0])+np.sqrt(A[0,(k-n)%N]+12)),np.min(np.sqrt(A[0]+12)+np.sqrt(A[0,(k-n)%N])))
+ assert M<threshold;grid,rho=dos(bins);rate=np.zeros((2,2));count=np.zeros((2,2),int);maxrec=0.;mingap=np.inf;witness=[None,None]
+ for t,kp,b in np.ndindex(2,N,len(blocks)):
+  mp=(K-kp)%N;l=(k-mp)%N;bb=blocks[b];hs=slice(4*t,4*t+4)
+  ep=(E*E+H[t,kp]-A[b,mp])/(2*E);eb=E-ep;L=ep*ep-H[t,kp]
+  if not (0<L<12-1e-10 and ep>0 and eb>0):continue
+  assert abs(np.sqrt(A[b,mp]+L)-eb)<1e-12
+  W=np.zeros((4,len(aa),4,len(bb)))
+  Wr=np.zeros_like(W)
+  for c,cc in enumerate(blocks):
+   ec=np.sqrt(A[c,l]+12-L);den=M-eb-ec;rev=ep-ea-ec;assert den<0 and abs(den-rev)<1e-12;mingap=min(mingap,-den)
+   # W[h_in,atom_in,h_out,atom_out], each T real.
+   F=T[4:8][:,bb][:,:,cc];J=T[hs][:,aa][:,:,cc]
+   fac=1/(N*np.sqrt(M*ea*ep*eb)*ec)
+   W+=np.einsum('ibc,jac->iajb',F,J)*fac/den
+   Wr+=np.einsum('jac,ibc->iajb',J,F)*fac/rev
+  maxrec=max(maxrec,np.max(abs(W-Wr)))
+  # golden-rule measure d^3q/(2pi)^3 delta(E-ep-eb), exact Jacobian
+  weight=2*np.pi*np.interp(L,grid,rho,left=0,right=0)*2*ep*eb/E
+  strength=np.sum(W*W)/(4*len(aa));z=weight*strength
+  rad=int(radiative(t,kp,L));rate[t,rad]+=z;count[t,rad]+=1
+  if rad and (witness[t] is None or z>witness[t][0]):witness[t]=(z,kp,b,L)
+ assert maxrec<1e-12 and rate[0,1]>0 and mingap>0
+ print('k,bins,m,E,binding',k,bins,m,E,threshold-M,'rates',rate.tolist(),'counts',count.tolist(),'minimum virtual gap',mingap,'reciprocity error',maxrec,'best radiative by sector',witness)
+ return rate
+if __name__=='__main__':
+ for k in (4,6,8):
+  x=run(k,256);y=run(k,1024);err=np.max(abs(x-y))/np.max(y);print('relative max grid error',err);assert err<.03
+ print('ALL ASSERTIONS PASSED')
+
+# Constructive narrow-resonance shell kinetics: three retained channels only.
+# Choose near-corner shell using the native binding gap, not an observable target.
+def shell_control(num):
+ from scipy.linalg import expm
+ k=6;m=int(np.argmin(A[0]));K=(k+m)%N;M=np.sqrt(H[1,k]+12)
+ threshold=min(np.min(np.sqrt(A[0])+np.sqrt(A[0,(k-n)%N]+12)),np.min(np.sqrt(A[0]+12)+np.sqrt(A[0,(k-n)%N])))
+ gap=threshold-M;L0=12-gap**2/np.pi**2;E=np.sqrt(H[1,k]+L0)+np.sqrt(A[0,m]+L0)
+ # |P-corner| <= pi/2 sqrt(12-L0); pair threshold is 1-Lipschitz;
+ # thus initial h5 lies below pair threshold on its entire angular shell.
+ assert gap-np.pi/2*np.sqrt(12-L0)>0
+ z=1-2*(np.arange(num)+.5)/num;ang=np.arange(num)*np.pi*(3-np.sqrt(5));u=np.array([np.sqrt(1-z*z)*np.cos(ang),np.sqrt(1-z*z)*np.sin(ang),z]).T
+ def state(t,k):
+  m=(K-k)%N;h=(E*E+H[t,k]-A[0,m])/(2*E);a=E-h;L=h*h-H[t,k];d=12-L;assert 0<d<4
+  P=np.pi-2*np.arcsin(np.sqrt(d)*u/2);w=np.prod((4-d*u*u)**(-.5),axis=1);rho=2*np.sqrt(d)*w.mean()/np.pi**2
+  assert np.max(abs(2*np.sum(1-np.cos(P),axis=1)-L))<1e-12
+  return t,k,m,h,a,L,P,w/w.sum(),rho*2*h*a/E*4*len(blocks[0])
+ states=[state(1,6),state(0,19),state(1,19)] # strongest per-sector radiative witnesses above
+ assert all(radiative(x[0],x[1],x[5]) for x in states[1:]);a0=blocks[0];Omega=np.array([x[-1] for x in states]);C=np.zeros((3,3));dg=[]
+ for j in (1,2):
+  t,k,m,h,a,L,P,w,_=states[0];tt,kk,mm,hh,aa,LL,PP,ww,_=states[j];l=(k-mm)%N;assert l==(kk-m)%N
+  Lint=2*np.sum(1-np.cos(P[:,None,:]+PP[None,:,:]),axis=2);basis=[];coef=[]
+  for c,cc in enumerate(blocks):
+   ec=np.sqrt(A[c,l]+Lint);den=h-aa-ec;assert np.max(den)<0;assert np.max(abs(den-(hh-a-ec)))<1e-12;dg.append(-den.max())
+   F=T[4*t:4*t+4][:,a0][:,:,cc];J=T[4*tt:4*tt+4][:,a0][:,:,cc]
+   basis.append(np.einsum('ibc,jac->iajb',F,J).ravel());coef.append(1/(N*np.sqrt(h*a*hh*aa)*ec*den))
+  B=np.array(basis);G=B@B.T;coef=np.array(coef);strength=np.einsum('cij,cd,dij->ij',coef,G,coef)/(4*len(a0))**2
+  direct=coef[:,0,0]@B;assert abs(np.dot(direct,direct)/(4*len(a0))**2-strength[0,0])<1e-12;assert strength.min()>-1e-15
+  C[0,j]=C[j,0]=2*np.pi*Omega[0]*Omega[j]*(w@strength@ww)
+ # rates C_ij/Omega_j; both directions use identical energy shell integral.
+ L=C/Omega[None,:];L-=np.diag(L.sum(axis=0));pi=Omega/Omega.sum();assert np.linalg.norm(L@pi)<1e-16
+ ev=np.linalg.eigvalsh(L*np.sqrt(Omega)[None,:]/np.sqrt(Omega)[:,None]);g=-ev[-2];assert g>0 and abs(ev[-1])<1e-14
+ energy=np.array([x[3]+x[4] for x in states]);atom=np.array([x[4] for x in states]);p5=np.array([1,0,1]);assert np.max(abs(energy-E))<1e-12
+ print('shell samples',num,'E',E,'Ls',[x[5] for x in states],'Omega',Omega,'C',C.tolist(),'min virtual gap',min(dg),'gap',g,'pi',pi,'P5',p5@pi)
+ for t in (0,1/g,20/g):
+  p=expm(t*L);cov=(p5*atom)@p-(p5@p)*(atom@p);assert np.max(abs(energy@p-E))<1e-9 and p.min()>-1e-10
+  print('time in gap units',t*g,'p5',p5@p,'atom energy',atom@p,'cov',cov)
+ assert np.max(abs(p-pi[:,None]))<1e-7
+ return C,pi
+if __name__=='__main__':
+ a,p=shell_control(32);b,q=shell_control(128);err=np.max(abs(a-b))/np.max(b);print('angular conductance convergence',err);assert err<.02 and np.max(abs(p-q))<.001
+ print('ALL SHELL ASSERTIONS PASSED')
+===== results.txt =====
+k,bins,m,E,binding 4 256 9 9.474301424266658 0.0024607013905075803 rates [[0.0, 6.1422091514156784e-09], [1.412748440901145e-08, 1.8002865365442329e-06]] counts [[0, 192], [6, 176]] minimum virtual gap 0.0837754128196575 reciprocity error 4.0115480381963664e-18 best radiative by sector [(np.float64(6.005767172240653e-10), 20, 0, np.float64(10.787776113252601)), (np.float64(4.5013818024633417e-07), 20, 0, np.float64(11.661382708861058))]
+k,bins,m,E,binding 4 1024 9 9.474301424266658 0.0024607013905075803 rates [[0.0, 6.143067647187326e-09], [1.4132075821702332e-08, 1.8008354693330853e-06]] counts [[0, 192], [6, 176]] minimum virtual gap 0.0837754128196575 reciprocity error 4.0115480381963664e-18 best radiative by sector [(np.float64(6.006716782635162e-10), 20, 0, np.float64(10.787776113252601)), (np.float64(4.5028080084773484e-07), 20, 0, np.float64(11.661382708861058))]
+relative max grid error 0.00030482117783683265
+k,bins,m,E,binding 6 256 9 9.51543792491237 0.039435883038345665 rates [[0.0, 5.311717078579496e-09], [8.18450095276138e-09, 1.2297547391129138e-06]] counts [[0, 192], [7, 182]] minimum virtual gap 0.20665064947695 reciprocity error 6.505213034913027e-19 best radiative by sector [(np.float64(3.681651661202413e-10), 19, 0, np.float64(10.329455393724405)), (np.float64(1.3334041181069265e-07), 19, 0, np.float64(11.220983997711706))]
+k,bins,m,E,binding 6 1024 9 9.51543792491237 0.039435883038345665 rates [[0.0, 5.313632840035922e-09], [8.194558924034067e-09, 1.229973163494897e-06]] counts [[0, 192], [7, 182]] minimum virtual gap 0.20665064947695 reciprocity error 6.505213034913027e-19 best radiative by sector [(np.float64(3.6822043991411295e-10), 19, 0, np.float64(10.329455393724405)), (np.float64(1.3336539913101876e-07), 19, 0, np.float64(11.220983997711706))]
+relative max grid error 0.00017758467295543592
+k,bins,m,E,binding 8 256 9 9.49463675779616 0.022220371694769092 rates [[0.0, 5.7229539947277696e-09], [1.2230968277291785e-08, 1.4208480484174918e-06]] counts [[0, 192], [7, 180]] minimum virtual gap 0.14477811571072308 reciprocity error 1.3010426069826053e-18 best radiative by sector [(np.float64(4.658293913786833e-10), 17, 0, np.float64(10.503783847302053)), (np.float64(2.1662344536542144e-07), 17, 0, np.float64(11.38708562167633))]
+k,bins,m,E,binding 8 1024 9 9.49463675779616 0.022220371694769092 rates [[0.0, 5.723380476338053e-09], [1.2236675836723795e-08, 1.4211725676354652e-06]] counts [[0, 192], [7, 180]] minimum virtual gap 0.14477811571072308 reciprocity error 1.3010426069826053e-18 best radiative by sector [(np.float64(4.659001027936223e-10), 17, 0, np.float64(10.503783847302053)), (np.float64(2.166694103411787e-07), 17, 0, np.float64(11.38708562167633))]
+relative max grid error 0.0002283461033260766
+ALL ASSERTIONS PASSED
+shell samples 32 E 9.515403223682359 Ls [np.float64(11.999842426422813), np.float64(10.329292653612665), np.float64(11.220820466441122)] Omega [0.0288774  3.91177779 2.33761019] C [[0.0, 1.0634253977305033e-11, 3.852200909528717e-09], [1.0634253977305033e-11, 0.0, 0.0], [3.852200909528717e-09, 0.0, 0.0]] min virtual gap 0.2004201422569194 gap 7.192833090805683e-12 pi [0.00459958 0.62306665 0.37233377] P5 0.37693334829788533
+time in gap units 0.0 p5 [1. 0. 1.] atom energy [3.7419782  4.18907693 4.29416969] cov [0. 0. 0.]
+time in gap units 1.0 p5 [0.60515842 0.23826734 0.60615894] atom energy [4.24860366 4.21250758 4.24870209] cov [0.02350363 0.01784789 0.02348284]
+time in gap units 20.0 p5 [0.37693335 0.37693335 0.37693335] atom energy [4.22615005 4.22615005 4.22615005] cov [0.02309902 0.02309902 0.02309902]
+shell samples 128 E 9.515403223682359 Ls [np.float64(11.999842426422813), np.float64(10.329292653612665), np.float64(11.220820466441122)] Omega [0.0288774  3.91189976 2.33762628] C [[0.0, 1.0634585386816158e-11, 3.852227205371276e-09], [1.0634585386816158e-11, 0.0, 0.0], [3.852227205371276e-09, 0.0, 0.0]] min virtual gap 0.20042287235820866 gap 7.192941762930061e-12 pi [0.00459948 0.62307238 0.37232814] P5 0.3769276224692989
+time in gap units 0.0 p5 [1. 0. 1.] atom energy [3.7419782  4.18907693 4.29416969] cov [0. 0. 0.]
+time in gap units 1.0 p5 [0.60515477 0.23826372 0.60615532] atom energy [4.24860333 4.21250724 4.24870176] cov [0.02350371 0.01784771 0.02348292]
+time in gap units 20.0 p5 [0.37692762 0.37692762 0.37692762] atom energy [4.2261495 4.2261495 4.2261495] cov [0.02309889 0.02309889 0.02309889]
+angular conductance convergence 6.826140089103582e-06
+ALL SHELL ASSERTIONS PASSED
