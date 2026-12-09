@@ -1,0 +1,404 @@
+===== BEGIN FILE REPORT.md =====
+# Continuum metric — Ward-complete band response, screened transverse full-spin pair, one-loop charged coframe
+20261209T123445Z; CONDITIONAL construction and local numerical certificate, not a native physical gate closure. Manager independent reproduction requested. No RH work.
+
+## Continuity and assumptions
+Read AGENTS.md blob a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Private Library search returned no ZIP hits; recovered actual archives by listing. All seven requested Dec8 packages materialized; principal report openings inspected, original v61 blob 7d34dc24a88d2d809e2bab85c1a8073bf61ff94c independently hash-verified and local-Hamiltonian source reviewed. Previous continuum 113031Z (public commit dca7345de5d8ab02541f1b1929720dba3de9c8f2 per manager receipt) and 102735Z private checkpoint read. Manager 120921Z, gauge_pole 121915Z and source_interactions 121431Z reports read from private checkpoints; manager specifically requests matched full-spin RPA, scalar and self-energy, localization. Prior queue/CI not exhaustively reconciled. Do not merge distinct compact determinant, scalar tube and canonical Clifford actions. Original native positive transfer and Higgs plus all 888 charged modes not reconstructed here. Retain preceding hypothesized canonical-time Wilson-Clifford completion, fixed prepared AP source, unit probe charge, bare Maxwell electric/magnetic coefficients 1, three rounded conditional source singulars m=(1.71813132,3.43624633,3.43627896), r=.355508034923519, two identical copies of each band (same multiplicity as previous density response). No measured inputs, target values, Delta or determinant divisor. No new adjustable parameters but the earlier hypotheses and rounded input data are not independently selected by native symmetry. Momentum mesh, twists and quadrature orders are numerical controls. All results refer to this conditional model, not the original Q161 operator. See predecessor.py for exact prior code, retained unchanged. Source archive hashes in PROVENANCE.txt.
+
+## 1. Construct the same-model dynamical photon kernel
+H(p)=d(p).Gamma, d=(sin p_i, r sum(1-cos p_i), m). E=|d|, n=d/E. Periodic gauge-covariant spatial Peierls hopping has link-midpoint current coefficient v_i=(cos(p_i+q_i/2)e_i + r sin(p_i+q_i/2)e_4). Exact finite Ward identity sum_i Q_i v_i = d(p+q)-d(p), Q_i=2 sin(q_i/2). Filled negative sea: P_-(p)=(I-n.Gamma)/2, P_+(p+q)=(I+n'.Gamma)/2. Clifford trace gives M_ij=tr(P_- J_i P_+' J_j)=(1+n.n')v_i.v_j-(n.v_i)(n'.v_j)-(n.v_j)(n'.v_i). Density trace R=1-n.n'. g=E+E'. Peierls second derivative (contact) is C_ii=4 sum_b mean(n_i sin p_i-r n_4 cos p_i), factor two copies times trace over occupied spin. Retarded below-gap kernel K_ij(q,w²)=C_ij-4 sum_b mean[g M_ij/(g²-w²)]. Density response chi=4 sum_b mean[R/g] at zero frequency, exactly same convention as previous FFT computation. No subtraction or hand-normalization. For q nonzero, longitudinal contraction of M with Q yields g²R; indeed vertex between opposite bands is matrix element of H'-H, with energy difference g. At static frequency KQ=0 follows more generally by the full discrete Ward identity: insert J_Q=(H'-H) in interband trace, divide by g, sum transitions and use shift p->p+q; the resulting difference of occupied current expectations equals the contact C Q by trig addition. For arbitrary vector potential in link basis this is also the second derivative of exact gauge invariance of the filled-band energy under infinitesimal pure gauge. At q=0 finite torus may retain toron stiffness; do not subtract it.
+
+On cubic axis transverse branches identical. Photon kernel D=Q²-w²+K_T(q,w²); for w² below the pair threshold derivative is -1-4 sum mean[g M_T/(g²-w²)²]<0, so opposite signs at endpoints imply unique simple stable positive root. Local derivatives Z_E=1+4 sum mean M_T/g³, Z_B=1+K_T(q,0)/Q². Computed N=8,12,16,24,32,48,64, first two axis modes each. N64 mode 1: chi/Q²=.06360357651411415, E correction .06359648311613113, B correction .03830066865568316, squared derivative velocity .976216718593939, pole/Q² .9761950529411767. Rest electric coefficient converges .06361561751822699, q=0 contact residual drops from .0002350745885275618 at N8 to ~4e-14. Max tested axis Ward 1.04e-13; all 14 subgap roots passed assertions. This is a stable RPA photon construction in the hypothesized model, not the native nonflat vacuum. Bare fermion tangent c²=1; corrected photon is not exactly unit.
+
+## 2. Matched transverse kernel across full Brillouin zone and full-spin neutral transfer
+N=6,8,12 all nonzero q, form P_T=I-QQ^T/Q². W_T=P_T [P_T(K+Q²I)P_T+Q²(I-P_T)]^-1 P_T. All quotient inverses numerically positive, min relative Hessian (includes auxiliary longitudinal eigenvalue) ~1, Ward max 2.88e-14. Density from direct response agrees with previous FFT <=7.78e-16. Transform midpoint to periodic bond W^b_ij=e^{i(q_i-q_j)/2} W_T, reversal W^b(-q)=conj W^b(q) including Nyquist, error <=2.89e-14. The two constituent Peierls vertices are J^b_i(p,k)=L_i+ exp(i k_i)+L_i- exp(-i p_i), L_i±=(Gamma_i ∓ i r Gamma4)/2, with the two ±K/2 shifts as in pair.py. Hole physical current is negative reversed valence current. Eliminating static canonical A gives negative current square, hence cross interaction +sum J_e W_T J_v. No unpaired transverse self terms in this static pair operator. Coulomb self-contact w0 retained as before. In pair relative-momentum spin frame X=U f V*, full operator H=E_++E_-+P(w0-w(x)+V_T)P. Positive energy bound H>=2m-||V_T||; W_L>=0 implies w0-w(x)>=0, and triangle inequality over momentum shifts and vertex norms <=max(1,r) gives ||V_T|| <= N^-3 sum_{qij}|W^b_ij(q)| max(1,r)^2. The code checks strictly positive bound on all tested grids (smallest 2.695307193265448). Thus exp(-H) is an explicit positive transfer with full projected spin and both matched static photon channels; the assumed time is not native. This does not prove local reflection positivity, dynamical scattering or full Fock-space stability.
+
+The pair transverse convolution is evaluated by 36 separable FFT terms in periodic bond gauge, exactly equivalent to explicit q sum. N6 at rest and twist tested direct vs FFT norm errors <=2.60e-17. All six random Hermitian bilinear checks <=3.51e-17. All 12 Ritz eigenpair residuals <=7.15e-10; no rigorous lowest-eigenvalue enclosure. N8,12 no-transverse energies reproduce prior 113031Z. N12 rest energy 3.6564592719983744 vs static Coulomb-only 3.656500835041028; binding relative to finite static separated reference .00031852104346139675 vs .0002769580008073039. Squared finite-twist slope 1.04166269 vs 1.04144205. N6,8,12 transverse slopes .97362343,1.01204330,1.04166269 respectively. Extent N12 5.9259: not an infinite-volume localized pole. Cross exchange alone does not repair velocity. No claim of physical masses or stable interacting vacuum of actual v61. This is static screened exchange (not a retarded Bethe-Salpeter kernel); no scalar, annihilation or higher Fock terms. q=0 omitted by neutrality as in prior.
+
+## 3. Distinct constructive repair: matching one-body Coulomb and photon terms at order charge squared
+In the same conditional canonical lattice, use perturbative expansion about filled negative sea and bare Maxwell bath, so photon polarization and fermion energy corrections are at the same order in the declared charge. Use bare propagator in these first-order coefficients (not RPA plus one-loop double counting). Coulomb Gauss energy (1/2) sum_{q!=0}rho(q)rho(-q)/Q²; for adding one positive state the difference of Slater variances is 1-2<u_+|P_-(p-q)|u_+>=n.n', averaged over spin. Therefore deltaE_C=mean[(n.n')/(2Q²)] including the self-contact; no adjustable self subtraction. Add previous transverse virtual terms and Peierls contact, now using same bare canonical coefficients. For v_i at p-q/2, A_ij=tr(P_+ J_i P_+' J_j)/2 and B_ij=tr(P_+ J_i P_-' J_j)/2. Exact Clifford formula A=[(1-n.n') v_i.v_j+(n.v_i)(n'.v_j)+(n.v_j)(n'.v_i)]/2, B=[(1+n.n') v_i.v_j-cross]/2. Contract with P_T. With omega=|Q|, deltaE_T=mean[(-A_T/(E'+omega-E)+B_T/(E'+omega+E))/(2omega)]. Positive intermediate emission lowers energy; blocked sea transitions raise it. Contact=(1/2)sum_i <A_i²>(-n_i sin p_i+r n_4 cos p_i), <A_i²>=mean P_T,ii/(2omega). Trace formulas verified directly with 4x4 matrices on N8 checks. All denominators positive and numerator contractions nonnegative in tested momenta. Same q=0 removal as prior plus uniform compensating charge for this charged energy diagnostic. It is not a gauge-invariant charged pole; massless photons may invalidate pole residue. Perturbation at unit charge is not controlled, higher orders not bounded; p half-step is a twist rather than periodic untwisted mode. Include only linearized E², not squared correction. At N64 light band p=.049087385: rest shift components (.09836227,.03233521,0), squared-slope corrections (.04287582,-.07693483,-.12287251), bare .999273170969655, corrected .8423416613791039. Two heavier bands at same p yield .8419375118171342 and .8419375101307693. This aligns the three conditional bare bands much more closely with each other numerically than the photon and fermion slopes, but does not establish common metric. Photon at order charge² should use expansion 1+(B-E) rather than the RPA ratio for like-order comparison: approx .9747 (finite q). Both results have same conditional canonical bare coefficients, not derived time/charge. Prior 102735Z had transverse-only self-energy; Coulomb Slater difference plus matched dynamical polarization and complete static screened tensor are the new work, not re-discovery of that earlier result. Scalar fluctuations and vacuum self-consistency remain required.
+
+## Reproduction and next gap
+Python NumPy SciPy. From extracted directory: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py ; same env python -u pair.py 6 8 12 ; same env python -u self_energy.py. Exact stdout in results.txt, pair_results.txt, self_energy_results.txt. All final assertions passed locally. No CI or independent manager validation. No native gate closure. No external measured inputs, no fit, no target insertion, no changes to original sources or RH archives.
+Manager: independently reproduce static Ward/contact derivation and full-spin periodic-bond convolution, and Slater variance difference including Gauss contact. Constructive next step: use actual NOV7 joint Hessian at the prepared AP source to obtain the scalar normal-mode propagator and derivative of the SAME chiral source singular matrices (including off-diagonal bands); compute scalar emission/blocking plus quadratic source contact and feed into charged and neutral sectors. Require stable vacuum/physical charge, not fitted scalar stiffness or tuned coframe. Also compute matched retarded spectral photon weight before any full interacting pole identification. Do not promote these conditional numbers or notify user. 
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE PROVENANCE.txt =====
+f2f15434fe49a6d4e8e2f84a280883cafb378fee3c15652fe643b7836f571631  Cathedral_curvature_hidden_bridge_2026-12-08.zip
+d7b9a27b0047664c4f43989705794c9041f8cfe5b5738f9a3f816d3af2eed0ea  Cathedral_hidden_exchange_and_native_charge_2026-12-08.zip
+b2ed27af5532a961053906727ad374d232512d759a55a4d2cd0275d562f7b6f7  Cathedral_logistic_rail_and_charged_action_2026-12-08.zip
+1f3718171dfd221a56dd5dfcf7f2e08a519ddefbfc6563e5d0ca5104d2ad148f  Cathedral_native_curvature_geometry_2026-12-08.zip
+1a38740cb59f71b9bf64764f9f2614e4552c3f3998fb15ff54b865e1f9b53cc9  Cathedral_native_phase_response_2026-12-08.zip
+b39ef93c836ffe4c6ea34e6f18d64648c02bc806d87f17a6df5921c3dee74dac  Cathedral_original_action_selective_transfer_2026-12-08.zip
+4d5ead62272abe36eba4ca1508acbec4f9b5f7f54161ef9bc924a28f4c53165c  Pure_URT_Gate_A_audit_2026-12-08.zip
+87fe19894d8a0b3756613669085546a82af160ecd79f4ac4100e3c4f2654a9c2  Cathedral_worker_continuum_metric_20261209T113031Z.zip
+909bcdd699256396eb37e13dc51add785385392b5d41bb7f14894ea5b6f944ca  Cathedral_worker_continuum_metric_20261209T102735Z.zip
+===== END FILE PROVENANCE.txt =====
+
+===== BEGIN FILE SHA256SUMS =====
+1788e558ede796279e05511232f7a49967414356e8ba911b5a2f239b66eb1f32  certificate.py
+529d3c35d904891fde3f044a734a4fa8bf4c61a72bb949239b7d5c1fcd71ddb6  pair.py
+e088ffeae9a7a34eeada4506e6d7d251c51b563827eb297fe62de60909414c3c  predecessor.py
+f7d7e709d5f5e37e099ad25cc1a3007a8c05b72ef17202803afe1a53901057ae  self_energy.py
+f6a16e08a980995ca2fdb632df69df642843bb5a787146550809170906ba5527  PROVENANCE.txt
+0b6990a52143b63b9d76c7770e20c60fbf15d3b0f8201844a04829b322dc9336  pair_results.txt
+0b1d81d958d8c4f8e137a2505f5a43df582d2586ae8106d2478dcf4b850189a5  results.txt
+5e9732dc88d13e478e9e9ee0b3fdfe51a9d141dc1a338c5453277138b727ee27  self_energy_results.txt
+473fdc1bccc36d18fbcda934b00fd7904bd8ef8700b185865311627327cc6e7a  REPORT.md
+===== END FILE SHA256SUMS =====
+
+===== BEGIN FILE predecessor.py =====
+import numpy as np
+from scipy.fft import fftn,ifftn
+from scipy.special import roots_laguerre
+from scipy.sparse.linalg import LinearOperator,eigsh
+import sys
+ms=np.array([1.71813132,3.43624633,3.43627896]);m=ms[0];r=.355508034923519
+sx=np.array([[0,1],[1,0]],complex);sy=np.array([[0,-1j],[1j,0]]);sz=np.diag([1.,-1.]);I=np.eye(2)
+G=np.array([np.kron(sx,sx),np.kron(sx,sy),np.kron(sx,sz),np.kron(sy,I),np.kron(sz,I)])
+assert max(np.linalg.norm(G[i]@G[j]+G[j]@G[i]-2*(i==j)*np.eye(4)) for i in range(5) for j in range(5))<1e-12
+axes=(0,1,2)
+def mesh(N,shift=0):
+ a=2*np.pi*(np.fft.fftfreq(N)+shift/N);return np.stack(np.meshgrid(a,a,a,indexing='ij'),axis=-1)
+def d(p,m):return np.concatenate([np.sin(p),r*np.sum(1-np.cos(p),axis=-1)[...,None],np.full(p.shape[:-1]+(1,),m)],axis=-1)
+def corr(f):return ifftn(abs(fftn(f,axes=axes))**2,axes=axes).real/np.prod(f.shape[:3])
+def chi_fft(N,order):
+ p=mesh(N,.5);chi=np.zeros(p.shape[:-1]);t,w=roots_laguerre(order)
+ for mass in ms:
+  D=d(p,mass);E=np.linalg.norm(D,axis=-1);n=D/E[...,None]
+  for tj,wj in zip(t,w):
+   a=np.exp(-tj*(E-mass)/(2*mass));chi+=4*wj/(2*mass)*(corr(a)-np.sum(corr(a[...,None]*n),axis=-1))
+ assert abs(chi.flat[0])<1e-12 and chi.min()>-1e-12
+ chi.flat[0]=0;return chi
+
+def direct(N,idx):
+ p=mesh(N,.5);q=mesh(N)[idx];z=0.
+ for mass in ms:
+  a=d(p,mass);b=d(p+q,mass);ea=np.linalg.norm(a,axis=-1);eb=np.linalg.norm(b,axis=-1)
+  z+=2*np.mean(np.sum((a/ea[...,None]-b/eb[...,None])**2,axis=-1)/(ea+eb))
+ return z
+
+def pair(N,chi,K,screen=True):
+ p=mesh(N);kv=np.array([K/2,0,0]);a=d(p+kv,m);b=d(p-kv,m);ea=np.linalg.norm(a,axis=-1);eb=np.linalg.norm(b,axis=-1)
+ P=(np.eye(4)+np.einsum('...a,aij->...ij',a/ea[...,None],G))/2;M=(np.eye(4)-np.einsum('...a,aij->...ij',b/eb[...,None],G))/2
+ U=P[...,:,:2];V=M[..., :,2:];U/=np.sqrt((1+a[...,4]/ea)/2)[...,None,None];V/=np.sqrt((1+b[...,4]/eb)/2)[...,None,None]
+ assert np.max(abs(U.conj().swapaxes(-1,-2)@U-np.eye(2)))<1e-12 and np.max(abs(V.conj().swapaxes(-1,-2)@V-np.eye(2)))<1e-12
+ Q2=np.sum(4*np.sin(p/2)**2,axis=-1);W=np.zeros_like(Q2);mask=Q2>0;W[mask]=1/(Q2[mask]+(chi[mask] if screen else 0));w0=W.mean();wr=ifftn(W).real;assert wr.max()<=w0+1e-13
+ kin=ea+eb-2*m;shape=(N,N,N,2,2);Ud=U.conj().swapaxes(-1,-2);Vd=V.conj().swapaxes(-1,-2)
+ def mv(x):
+  f=x.reshape(shape);z=U@f@Vd;z=fftn(ifftn(z,axes=axes)*wr[...,None,None],axes=axes);return (kin[...,None,None]*f-Ud@z@V).ravel()
+ dim=4*N**3;op=LinearOperator((dim,dim),matvec=mv,dtype=np.complex128)
+ v0=np.zeros(shape,complex);v0[...,0,0]=np.exp(-np.sum(p*p,axis=-1)/(2*.08**2));v0=v0.ravel();v0/=np.linalg.norm(v0)
+ rng=np.random.default_rng(2);x=rng.normal(size=dim)+1j*rng.normal(size=dim);y=rng.normal(size=dim)+1j*rng.normal(size=dim)
+ assert abs(np.vdot(x,mv(y))-np.vdot(mv(x),y))<1e-9*np.linalg.norm(x)*np.linalg.norm(y)
+ ev,vec=eigsh(op,k=1,which='SA',v0=v0,tol=2e-9,maxiter=1500,ncv=12);e=ev[0];f=vec[:,0];res=np.linalg.norm(mv(f)-e*f);assert res<1e-7
+ threshold=np.min(ea+eb)-2*m;assert e<threshold+1e-9
+ z=U@f.reshape(shape)@Vd;z=ifftn(z,axes=axes)*np.sqrt(N**3);prob=np.sum(abs(z)**2,axis=(-1,-2));assert abs(prob.sum()-1)<1e-10
+ coords=mesh(N)*N/(2*np.pi);rms=np.sqrt(np.sum(prob*np.sum(coords**2,axis=-1)))
+ print('pair',N,K,'screen',screen,'energy',2*m+w0+e,'binding',threshold-e,'self',w0,'rms',rms,'res',res,flush=True);return 2*m+w0+e
+if __name__=='__main__':
+ for N in map(int,sys.argv[1:] or ['8','12','16']):
+  c=chi_fft(N,20);c2=chi_fft(N,32);err=np.max(abs(c-c2));checks=[(1,0,0),(1,1,0),(N//2,0,0),(N//2,N//2,N//2),(2,1,3)];err2=max(abs(c2[idx]-direct(N,idx)) for idx in checks);print('screen',N,'order error',err,'direct error',err2,flush=True);assert max(err,err2)<1e-9
+  E=[pair(N,c2,K) for K in [0.,2*np.pi/N]];print('finite twist slope squared',N,(E[1]**2-E[0]**2)/(2*np.pi/N)**2,flush=True);pair(N,c2,0.,False)
+ print('ALL ASSERTIONS PASSED',flush=True)
+===== END FILE predecessor.py =====
+
+===== BEGIN FILE certificate.py =====
+"""Matched static/dynamic response for the preceding conditional Wilson-Clifford model."""
+import numpy as np
+from scipy.optimize import brentq
+from scipy.fft import fftn,ifftn
+from scipy.sparse.linalg import LinearOperator,eigsh
+from predecessor import mesh,d,ms,m,r,G,chi_fft
+import sys
+
+class Response:
+ def __init__(self,N):
+  self.N=N;self.p=mesh(N,.5).reshape(-1,3);self.ds=[d(self.p,x) for x in ms];self.es=[np.linalg.norm(x,axis=-1) for x in self.ds];self.ns=[x/y[:,None] for x,y in zip(self.ds,self.es)]
+  # Two identical copies, same degeneracy as predecessor density response.
+  self.contact=np.zeros(3)
+  for n in self.ns:
+   self.contact+=4*np.mean(n[:,:3]*np.sin(self.p)-r*n[:,3,None]*np.cos(self.p),axis=0)
+ def vertices(self,q):
+  p=self.p+q/2;v=np.zeros((len(p),3,5));v[:,range(3),range(3)]=np.cos(p);v[:,:,3]=r*np.sin(p);return v
+ def terms(self,q):
+  v=self.vertices(q);vv=np.einsum('pia,pja->pij',v,v);terms=[]
+  for n,e,mass in zip(self.ns,self.es,ms):
+   dp=d(self.p+q,mass);ep=np.linalg.norm(dp,axis=-1);np_=dp/ep[:,None];gap=e+ep;ndot=np.sum(n*np_,axis=-1);a=np.einsum('pa,pia->pi',n,v);b=np.einsum('pa,pia->pi',np_,v)
+   M=(1+ndot[:,None,None])*vv-a[:,:,None]*b[:,None,:]-b[:,:,None]*a[:,None,:]
+   terms.append((gap,M,1-ndot))
+  return terms
+ def kernel(self,terms,omega2=0.):
+  out=np.diag(self.contact.copy());dens=0.
+  for gap,M,rho in terms:
+   f=4*gap/(gap**2-omega2);out-=np.mean(M*f[:,None,None],axis=0);dens+=np.mean(rho*f)
+  return out,dens
+
+def axis(N):
+ R=Response(N);print('mesh',N,'contact',R.contact,flush=True)
+ for idx in [1,2]:
+  q=2*np.pi*idx/N;Q=2*np.sin(q/2);terms=R.terms(np.array([q,0,0]));K,chi=R.kernel(terms);long=abs(K[0,0]);iso=abs(K[1,1]-K[2,2]);off=np.max(abs(K-np.diag(np.diag(K))));assert max(long,iso,off)<1e-11
+  # Exact positive-frequency sub-gap root, when stable.
+  threshold=min(np.min(z[0]) for z in terms)**2
+  fun=lambda w2:Q*Q-w2+R.kernel(terms,w2)[0][1,1]
+  e=4*sum(np.mean(z[1][:,1,1]/z[0]**3) for z in terms);b=K[1,1]/Q**2
+  root=brentq(fun,0,min(threshold*(1-1e-8),Q*Q+max(K[1,1],0)+1)) if fun(0)>0 and fun(min(threshold*(1-1e-8),Q*Q+max(K[1,1],0)+1))<0 else np.nan
+  print('axis',N,idx,'Ward',long,'chi/Q²',chi/Q**2,'electric',e,'magnetic',b,'c² derivative',(1+b)/(1+e),'pole/Q²',root/Q**2,'fermion bare c²',1.,flush=True)
+  assert np.isfinite(root) and abs(fun(root))<1e-9
+ # q=0 direct electric susceptibility vs density slope above; contact residual finite torus
+ terms=R.terms(np.zeros(3));K,_=R.kernel(terms);e=4*sum(np.mean(z[1][:,0,0]/z[0]**3) for z in terms);print('zero',N,'contact residual',np.max(abs(K)),'electric',e,flush=True)
+
+def static_grid(N):
+ R=Response(N);p=mesh(N);shape=(N,)*3;WT=np.zeros(shape+(3,3),complex);chi=np.zeros(shape);ward=0.;mineig=1e9
+ for ix in np.ndindex(shape):
+  q=p[ix];Q=2*np.sin(q/2);q2=Q@Q
+  if q2==0:continue
+  K,chi[ix]=R.kernel(R.terms(q));ward=max(ward,np.linalg.norm(K@Q));P=np.eye(3)-np.outer(Q,Q)/q2
+  H=P@(K+q2*np.eye(3))@P+q2*(np.eye(3)-P)
+  mineig=min(mineig,np.linalg.eigvalsh(H)[0]/q2)
+  W=P@np.linalg.inv(H)@P
+  # Midpoint to periodic bond gauge, used with J^bond=e^-iq/2 J^mid.
+  a=np.exp(1j*q/2);WT[ix]=a[:,None]*W*a.conj()[None,:]
+ print('full static grid',N,'long Ward max',ward,'min relative Hessian',mineig,'density FFT error',np.max(abs(chi-chi_fft(N,32))),flush=True)
+ assert ward<1e-10 and mineig>0 and np.max(abs(chi-chi_fft(N,32)))<1e-10
+ # Hermitian spatial link correlators with q reversal. Nyquist included.
+ rev=np.ix_(*[(-np.arange(N))%N]*3);err=np.max(abs(WT[rev]-WT.conj()));print('bond reversal',err,flush=True);assert err<1e-10
+ return chi,WT
+
+if __name__=='__main__':
+ for N in [8,12,16,24,32,48,64]:axis(N)
+ for N in [6,8,12]:static_grid(N)
+ print('RESPONSE ASSERTIONS PASSED')
+===== END FILE certificate.py =====
+
+===== BEGIN FILE pair.py =====
+"""Static Coulomb+transverse projected no-pair model; no self-energy or scalar exchange."""
+from certificate import *
+from numpy.linalg import norm
+from scipy.fft import fftn,ifftn
+from scipy.sparse.linalg import eigsh,LinearOperator
+A=(0,1,2)
+
+def build(N,K,chi,WT):
+ p=mesh(N);kvec=np.array([K/2,0,0]);a=d(p+kvec,m);b=d(p-kvec,m);ea=norm(a,axis=-1);eb=norm(b,axis=-1)
+ P=(np.eye(4)+np.einsum('...a,aij->...ij',a/ea[...,None],G))/2;M=(np.eye(4)-np.einsum('...a,aij->...ij',b/eb[...,None],G))/2
+ U=P[...,:,:2]/np.sqrt((1+a[...,4]/ea)/2)[...,None,None];V=M[..., :,2:]/np.sqrt((1+b[...,4]/eb)/2)[...,None,None]
+ Ud=U.conj().swapaxes(-1,-2);Vd=V.conj().swapaxes(-1,-2)
+ assert np.max(abs(Ud@U-np.eye(2)))<1e-12 and np.max(abs(Vd@V-np.eye(2)))<1e-12
+ Q2=np.sum(4*np.sin(p/2)**2,axis=-1);W=np.zeros_like(Q2);mask=Q2>0;W[mask]=1/(Q2[mask]+chi[mask]);w0=W.mean();wr=ifftn(W).real
+ kin=ea+eb-2*m;shape=(N,N,N,2,2);dim=4*N**3
+ # J^bond(row,col)=L+ e^{i col}+L- e^{-i row}. Right vertex reversed.
+ L=np.array([[(G[i]-1j*r*G[3])/2,(G[i]+1j*r*G[3])/2] for i in range(3)])
+ wrT=ifftn(WT,axes=A)
+ # Upper bound on transverse exchange operator from momentum shifts and vertex norms <= max(1,r).
+ bnd=np.sum(abs(WT))/N**3*max(1,r)**2
+ print('positivity lower bound',N,K,2*m-bnd,'transverse norm bound',bnd,flush=True);assert 2*m-bnd>0
+ def mag(z):
+  out=np.zeros_like(z);cache={};one=np.ones(p.shape[:-1],complex)
+  for i in range(3):
+   for j in range(3):
+    for u in range(2):
+     for v in range(2):
+      # i left: u=0 col +, u=1 row -; j right: v=0 row +, v=1 col -.
+      key=tuple((1-u)*(np.arange(3)==i)-v*(np.arange(3)==j))
+      if key not in cache:cache[key]=ifftn(z*np.exp(1j*(p@np.array(key)))[...,None,None],axes=A)
+      c=fftn(cache[key]*wrT[...,i,j,None,None],axes=A)
+      fac=np.exp(1j*(-u*p[...,i]+(1-v)*p[...,j]+(1-2*u)*kvec[i]-(1-2*v)*kvec[j]))
+      out+=fac[...,None,None]*(L[i,u]@c@L[j,v])
+  return out
+ def magdirect(z):
+  out=np.zeros_like(z)
+  for ix in np.ndindex((N,)*3):
+   q=p[ix];Wq=WT[ix];shift=tuple(ix);zz=np.roll(z,shift,A);k=p-q
+   left=[L[i,0]*np.exp(1j*(k[...,i]+kvec[i]))[...,None,None]+L[i,1]*np.exp(-1j*(p[...,i]+kvec[i]))[...,None,None] for i in range(3)]
+   right=[L[i,0]*np.exp(1j*(p[...,i]-kvec[i]))[...,None,None]+L[i,1]*np.exp(-1j*(k[...,i]-kvec[i]))[...,None,None] for i in range(3)]
+   for i in range(3):
+    for j in range(3):out+=Wq[i,j]*(left[i]@zz@right[j])/N**3
+  return out
+ def mv(x,trans=True):
+  f=x.reshape(shape);z=U@f@Vd;zz=-fftn(ifftn(z,axes=A)*wr[...,None,None],axes=A)
+  if trans:zz+=mag(z)
+  return (kin[...,None,None]*f+Ud@zz@V).ravel()
+ rng=np.random.default_rng(4);x=rng.normal(size=dim)+1j*rng.normal(size=dim);y=rng.normal(size=dim)+1j*rng.normal(size=dim)
+ x/=norm(x);y/=norm(y);z=U@x.reshape(shape)@Vd
+ if N<=6:
+  err=norm(mag(z)-magdirect(z));print('magnetic direct check',N,K,err,flush=True);assert err<1e-12
+ err=abs(np.vdot(x,mv(y))-np.vdot(mv(x),y));print('Hermitian check',N,K,err,flush=True);assert err<1e-11
+ v0=np.zeros(shape,complex);v0[...,0,0]=np.exp(-np.sum(p*p,axis=-1)/(2*.08**2));v0=v0.ravel();v0/=norm(v0)
+ ret=[]
+ for tr in (False,True):
+  op=LinearOperator((dim,dim),matvec=lambda x:mv(x,tr),dtype=np.complex128)
+  ev,vec=eigsh(op,k=1,which='SA',v0=v0,tol=1e-8,maxiter=1000,ncv=12);e=ev[0];f=vec[:,0];res=norm(mv(f,tr)-e*f);assert res<1e-7
+  z=ifftn(U@f.reshape(shape)@Vd,axes=A)*np.sqrt(N**3);prob=np.sum(abs(z)**2,axis=(-1,-2));rms=np.sqrt(np.sum(prob*np.sum((p*N/(2*np.pi))**2,axis=-1)));assert abs(prob.sum()-1)<1e-9
+  ret.append(2*m+w0+e);print('pair',N,K,'transverse',tr,'energy',ret[-1],'binding relative static separated',kin.min()-e,'rms',rms,'res',res,flush=True)
+  v0=f
+ return ret
+if __name__=='__main__':
+ for N in map(int,sys.argv[1:] or ['6','8','12']):
+  c,W=static_grid(N);a=np.array(build(N,0,c,W));b=np.array(build(N,2*np.pi/N,c,W));print('slope squared',N,(b*b-a*a)/(2*np.pi/N)**2,'static magnetic shift rest',a[1]-a[0],flush=True)
+ print('PAIR ASSERTIONS PASSED',flush=True)
+===== END FILE pair.py =====
+
+===== BEGIN FILE self_energy.py =====
+"""One-loop charged dispersion in the same conditional canonical lattice, bare Maxwell order.
+Uniform compensating charge and zero photon mode omitted; not gauge-invariant charged pole.
+"""
+import numpy as np
+from predecessor import mesh,d,ms,r,G
+
+def correction(N,p,mass):
+ q=mesh(N).reshape(-1,3)[1:];Q=2*np.sin(q/2);omega=np.linalg.norm(Q,axis=-1);P=np.eye(3)-Q[:,:,None]*Q[:,None,:]/omega[:,None,None]**2
+ a=d(np.array(p),mass);E=np.linalg.norm(a);n=a/E;k=p-q;b=d(k,mass);Ek=np.linalg.norm(b,axis=-1);nk=b/Ek[:,None];ndot=nk@n
+ # Coulomb expectation difference (including exact Gauss self-contact) for one extra positive state.
+ coul=np.sum(ndot/(2*omega**2))/N**3
+ mid=p-q/2;v=np.zeros((len(q),3,5));v[:,range(3),range(3)]=np.cos(mid);v[:,:,3]=r*np.sin(mid)
+ vv=np.einsum('pia,pja->pij',v,v);nv=np.einsum('a,pia->pi',n,v);kv=np.einsum('pa,pia->pi',nk,v);cross=nv[:,:,None]*kv[:,None,:]+kv[:,:,None]*nv[:,None,:]
+ plus=((1-ndot[:,None,None])*vv+cross)/2;minus=((1+ndot[:,None,None])*vv-cross)/2
+ A=np.sum(P*plus,axis=(1,2));B=np.sum(P*minus,axis=(1,2));den=Ek+omega-E;assert den.min()>0 and min(A.min(),B.min())>-1e-12
+ virtual=np.sum((-A/den+B/(Ek+omega+E))/(2*omega))/N**3
+ cov=np.sum(np.diagonal(P,axis1=1,axis2=2)/(2*omega[:,None]),axis=0)/N**3
+ contact=np.dot(cov,-np.sin(p)*n[:3]+r*np.cos(p)*n[3])/2
+ if N==8:
+  # independently verify trace formula, projector and sign on several modes
+  pp=(np.eye(4)+np.einsum('a,aij->ij',n,G))/2
+  for ix in [0,1,17,99]:
+   pn=(np.eye(4)+np.einsum('a,aij->ij',nk[ix],G))/2;J=np.einsum('ia,ajk->ijk',v[ix],G)
+   for s,expected in [(pn,plus[ix]),(np.eye(4)-pn,minus[ix])]:
+    actual=np.array([[np.trace(pp@J[i]@s@J[j])/2 for j in range(3)] for i in range(3)])
+    assert np.max(abs(actual-expected))<1e-12
+ return E,np.array([coul,virtual,contact])
+if __name__=='__main__':
+ for N in [8,12,16,24,32,48,64]:
+  for mass in ms:
+   E0,C0=correction(N,[0,0,0],mass);q=2*np.pi/N;E1,C1=correction(N,[q,0,0],mass);E2,C2=correction(N,[q/2,0,0],mass)
+   slopes=[]
+   for E,C,h in [(E1,C1,q),(E2,C2,q/2)]:
+    bare=(E**2-E0**2)/h**2;corr=2*(E*C-E0*C0)/h**2;slopes.append(bare+corr.sum());
+    print('charged',N,'mass',mass,'p',h,'rest shift',C0,'bare slope²',bare,'slope² corrections',corr,'one-loop slope²',slopes[-1],flush=True)
+   assert np.isfinite(slopes).all()
+ print('ONE LOOP ASSERTIONS PASSED')
+===== END FILE self_energy.py =====
+
+===== BEGIN FILE results.txt =====
+mesh 8 contact [2.07368648 2.07368648 2.07368648]
+axis 8 1 Ward 3.774758283725532e-15 chi/Q² 0.06291316972449107 electric 0.062471824071035735 magnetic 0.03813320620568735 c² derivative 0.9770924580643551 pole/Q² 0.9757799278272641 fermion bare c² 1.0
+axis 8 2 Ward 1.5543122344752192e-15 chi/Q² 0.06139867134303641 electric 0.060193784994871186 magnetic 0.03661284322949133 c² derivative 0.9777578947366741 pole/Q² 0.9732424016972744 fermion bare c² 1.0
+zero 8 contact residual 0.0002350745885275618 electric 0.06357914223518196
+mesh 12 contact [2.07366434 2.07366434 2.07366434]
+axis 12 1 Ward 5.995204332975845e-15 chi/Q² 0.06328594027807583 electric 0.06309426893339089 magnetic 0.03804936462039072 c² derivative 0.976441501901682 pole/Q² 0.9758398286898515 fermion bare c² 1.0
+axis 12 2 Ward 5.88418203051333e-15 chi/Q² 0.06243887095669363 electric 0.06178204680063236 magnetic 0.037362272010747495 c² derivative 0.9770011417470597 pole/Q² 0.9747584426155078 fermion bare c² 1.0
+zero 12 contact residual 8.29100119781323e-07 electric 0.06361541544177662
+mesh 16 contact [2.07366428 2.07366428 2.07366428]
+axis 16 1 Ward 1.4876988529977098e-14 chi/Q² 0.06342694424981361 electric 0.06331668080308316 magnetic 0.038159427083451665 c² derivative 0.976340770182754 pole/Q² 0.9759986604299768 fermion bare c² 1.0
+axis 16 2 Ward 9.2148511043888e-15 chi/Q² 0.06290871966728612 electric 0.06250536346994365 magnetic 0.03774265223935017 c² derivative 0.9766940364896389 pole/Q² 0.9753803310927421 fermion bare c² 1.0
+zero 16 contact residual 3.1780450493457124e-09 electric 0.0636156164641552
+mesh 24 contact [2.07366428 2.07366428 2.07366428]
+axis 24 1 Ward 2.0539125955565396e-14 chi/Q² 0.06353072044654803 electric 0.06348087167197543 magnetic 0.038242447944683906 c² derivative 0.9762680980922465 pole/Q² 0.976114860802375 fermion bare c² 1.0
+axis 24 2 Ward 3.3306690738754696e-16 chi/Q² 0.06328590657282229 electric 0.06309445830181966 magnetic 0.038046333333771616 c² derivative 0.9764384765883743 pole/Q² 0.9758367989860851 fermion bare c² 1.0
+zero 24 contact residual 4.829470157119431e-14 electric 0.06361561751820013
+mesh 32 contact [2.07366428 2.07366428 2.07366428]
+axis 32 1 Ward 1.0769163338864018e-14 chi/Q² 0.06356765514396058 electric 0.06353944612590841 magnetic 0.03827197117156662 c² derivative 0.976242089518746 pole/Q² 0.976155656719652 fermion bare c² 1.0
+axis 32 2 Ward 3.3861802251067274e-14 chi/Q² 0.06342694404603626 electric 0.0633166818010837 magnetic 0.03815940657138976 c² derivative 0.976340749975744 pole/Q² 0.9759986402058067 fermion bare c² 1.0
+zero 32 contact residual 9.992007221626409e-15 electric 0.06361561751822699
+mesh 48 contact [2.07366428 2.07366428 2.07366428]
+axis 48 1 Ward 2.7422508708241367e-14 chi/Q² 0.06359423457757987 electric 0.06358164312011917 magnetic 0.038293206892789526 c² derivative 0.976223323906622 pole/Q² 0.9761848337399592 fermion bare c² 1.0
+axis 48 2 Ward 4.118927421359331e-14 chi/Q² 0.06353072044654173 electric 0.06348087167200112 magnetic 0.03824244794419028 c² derivative 0.9762680980917589 pole/Q² 0.976114860801669 fermion bare c² 1.0
+zero 48 contact residual 4.007905118896815e-14 electric 0.06361561751822699
+mesh 64 contact [2.07366428 2.07366428 2.07366428]
+axis 64 1 Ward 1.8207657603852567e-14 chi/Q² 0.06360357651411415 electric 0.06359648311613113 magnetic 0.03830066865568316 c² derivative 0.976216718593939 pole/Q² 0.9761950529411767 fermion bare c² 1.0
+axis 64 2 Ward 1.0347278589506459e-13 chi/Q² 0.06356765514396022 electric 0.06353944612590842 magnetic 0.03827197116917453 c² derivative 0.9762420895164968 pole/Q² 0.9761556567203744 fermion bare c² 1.0
+zero 64 contact residual 3.8191672047105385e-14 electric 0.06361561751822699
+full static grid 6 long Ward max 5.193895459926815e-15 min relative Hessian 0.9999999999999991 density FFT error 4.440892098500626e-16
+bond reversal 3.3306690738754696e-16
+full static grid 8 long Ward max 1.022520830207846e-14 min relative Hessian 0.9999999999999992 density FFT error 6.661338147750939e-16
+bond reversal 2.886579864025407e-15
+full static grid 12 long Ward max 2.8769413946205143e-14 min relative Hessian 0.9999999999999988 density FFT error 7.771561172376096e-16
+bond reversal 2.886579864025407e-14
+RESPONSE ASSERTIONS PASSED
+===== END FILE results.txt =====
+
+===== BEGIN FILE pair_results.txt =====
+full static grid 6 long Ward max 5.193895459926815e-15 min relative Hessian 0.9999999999999991 density FFT error 4.440892098500626e-16
+bond reversal 3.3306690738754696e-16
+positivity lower bound 6 0 2.7844740328201985 transverse norm bound 0.6517886071798012
+magnetic direct check 6 0 2.5926756533687744e-17
+Hermitian check 6 0 1.1107649934270853e-17
+pair 6 0 transverse False energy 3.6388582114598194 binding relative static separated 0.0004455340271673452 rms 3.044862949049522 res 3.105427039803e-14
+pair 6 0 transverse True energy 3.638744719940147 binding relative static separated 0.0005590255468397977 rms 3.040182685879255 res 4.29027863853682e-12
+positivity lower bound 6 1.0471975511965976 2.7844740328201985 transverse norm bound 0.6517886071798012
+magnetic direct check 6 1.0471975511965976 2.3458232374262503e-17
+Hermitian check 6 1.0471975511965976 3.508261114975577e-17
+pair 6 1.0471975511965976 transverse False energy 3.7825539313425223 binding relative static separated 0.0005674853852842832 rms 3.0325142073060176 res 2.2434988111824767e-10
+pair 6 1.0471975511965976 transverse True energy 3.782612946655975 binding relative static separated 0.0005084700718314683 rms 3.0355720739164855 res 1.7312351182855157e-10
+slope squared 6 [0.97246314 0.97362343] static magnetic shift rest -0.00011349151967232629
+full static grid 8 long Ward max 1.022520830207846e-14 min relative Hessian 0.9999999999999992 density FFT error 6.661338147750939e-16
+bond reversal 2.886579864025407e-15
+positivity lower bound 8 0 2.7396516973227345 transverse norm bound 0.6966109426772653
+Hermitian check 8 0 1.0971354589302191e-17
+pair 8 0 transverse False energy 3.647661450666023 binding relative static separated 0.00033783849001403973 rms 4.007917566306368 res 1.5764282911125823e-12
+pair 8 0 transverse True energy 3.6475858750730263 binding relative static separated 0.00041341408301075476 rms 4.002603948808032 res 4.540516620844084e-13
+positivity lower bound 8 0.7853981633974483 2.7396516973227345 transverse norm bound 0.6966109426772653
+Hermitian check 8 0.7853981633974483 3.165573288030122e-17
+pair 8 0.7853981633974483 transverse False energy 3.732232543993743 binding relative static separated 0.00038704192020294625 rms 3.9989853598642684 res 7.143103574428695e-10
+pair 8 0.7853981633974483 transverse True energy 3.7321792432714584 binding relative static separated 0.00044034264248751787 rms 3.995377325834358 res 3.803154717827747e-11
+slope squared 8 [1.01179448 1.0120433 ] static magnetic shift rest -7.557559299664618e-05
+full static grid 12 long Ward max 2.8769413946205143e-14 min relative Hessian 0.9999999999999988 density FFT error 7.771561172376096e-16
+bond reversal 2.886579864025407e-14
+positivity lower bound 12 0 2.695307193265448 transverse norm bound 0.7409554467345516
+Hermitian check 12 0 1.9022728010386233e-17
+pair 12 0 transverse False energy 3.656500835041028 binding relative static separated 0.0002769580008073338 rms 5.932273351276089 res 2.8236337672925323e-13
+pair 12 0 transverse True energy 3.6564592719983744 binding relative static separated 0.00031852104346139675 rms 5.925898601168964 res 2.406486796978366e-12
+positivity lower bound 12 0.5235987755982988 2.695307193265448 transverse norm bound 0.7409554467345516
+Hermitian check 12 0.5235987755982988 1.474514954580286e-17
+pair 12 0.5235987755982988 transverse False energy 3.6953370087924107 binding relative static separated 0.00029498902357001644 rms 5.924830545433588 res 1.807795116845633e-10
+pair 12 0.5235987755982988 transverse True energy 3.6953040671951487 binding relative static separated 0.0003279306208318275 rms 5.9201702384448955 res 1.670568476335166e-10
+slope squared 12 [1.04144205 1.04166269] static magnetic shift rest -4.1563042653791626e-05
+PAIR ASSERTIONS PASSED
+===== END FILE pair_results.txt =====
+
+===== BEGIN FILE self_energy_results.txt =====
+charged 8 mass 1.71813132 p 0.7853981633974483 rest shift [0.08624413 0.03072166 0.        ] bare slope² 0.8281461842040028 slope² corrections [ 0.0305064  -0.04770527 -0.09685679] one-loop slope² 0.7140905348241494
+charged 8 mass 1.71813132 p 0.39269908169872414 rest shift [0.08624413 0.03072166 0.        ] bare slope² 0.9543899826067987 slope² corrections [ 0.03404381 -0.06172946 -0.11465865] one-loop slope² 0.8120456891361462
+charged 8 mass 3.43624633 p 0.7853981633974483 rest shift [0.10322366 0.02573421 0.        ] bare slope² 0.828146184204005 slope² corrections [ 0.01776062 -0.03858905 -0.09685679] one-loop slope² 0.7104609698076109
+charged 8 mass 3.43624633 p 0.39269908169872414 rest shift [0.10322366 0.02573421 0.        ] bare slope² 0.9543899826068073 slope² corrections [ 0.01977192 -0.04878955 -0.11465865] one-loop slope² 0.810713701358672
+charged 8 mass 3.43627896 p 0.7853981633974483 rest shift [0.10322381 0.02573409 0.        ] bare slope² 0.8281461842040021 slope² corrections [ 0.01776047 -0.03858894 -0.09685679] one-loop slope² 0.7104609302136018
+charged 8 mass 3.43627896 p 0.39269908169872414 rest shift [0.10322381 0.02573409 0.        ] bare slope² 0.9543899826067959 slope² corrections [ 0.01977176 -0.0487894  -0.11465865] one-loop slope² 0.8107136868756442
+charged 12 mass 1.71813132 p 0.5235987755982988 rest shift [0.09078204 0.03156503 0.        ] bare slope² 0.9201652432864654 slope² corrections [ 0.03578238 -0.06050612 -0.11077462] one-loop slope² 0.7846668781236421
+charged 12 mass 1.71813132 p 0.2617993877991494 rest shift [0.09078204 0.03156503 0.        ] bare slope² 0.9795024342383536 slope² corrections [ 0.0376926  -0.0680206  -0.11923494] one-loop slope² 0.8299394922192267
+charged 12 mass 3.43624633 p 0.5235987755982988 rest shift [0.10785962 0.02621656 0.        ] bare slope² 0.9201652432864607 slope² corrections [ 0.02055274 -0.04781702 -0.11077462] one-loop slope² 0.7821263484758618
+charged 12 mass 3.43624633 p 0.2617993877991494 rest shift [0.10785962 0.02621656 0.        ] bare slope² 0.9795024342383342 slope² corrections [ 0.02158989 -0.05318064 -0.11923494] one-loop slope² 0.8286767352786106
+charged 12 mass 3.43627896 p 0.5235987755982988 rest shift [0.10785977 0.02621644 0.        ] bare slope² 0.9201652432864541 slope² corrections [ 0.02055257 -0.04781687 -0.11077462] one-loop slope² 0.7821263224892925
+charged 12 mass 3.43627896 p 0.2617993877991494 rest shift [0.10785977 0.02621644 0.        ] bare slope² 0.9795024342383601 slope² corrections [ 0.02158971 -0.05318047 -0.11923494] one-loop slope² 0.8286767238446888
+charged 16 mass 1.71813132 p 0.39269908169872414 rest shift [0.09309651 0.03189861 0.        ] bare slope² 0.9543899826067987 slope² corrections [ 0.03822462 -0.06645329 -0.11600147] one-loop slope² 0.8101598410254136
+charged 16 mass 1.71813132 p 0.19634954084936207 rest shift [0.09309651 0.03189861 0.        ] bare slope² 0.9884251701462351 slope² corrections [ 0.03938727 -0.07105613 -0.1208729 ] one-loop slope² 0.8358834087955805
+charged 16 mass 3.43624633 p 0.39269908169872414 rest shift [0.11019631 0.02639759 0.        ] bare slope² 0.9543899826068073 slope² corrections [ 0.02181833 -0.05190659 -0.11600147] one-loop slope² 0.8083002505484604
+charged 16 mass 3.43624633 p 0.19634954084936207 rest shift [0.11019631 0.02639759 0.        ] bare slope² 0.9884251701462236 slope² corrections [ 0.02243878 -0.05515315 -0.1208729 ] one-loop slope² 0.8348379037228658
+charged 16 mass 3.43627896 p 0.39269908169872414 rest shift [0.11019646 0.02639746 0.        ] bare slope² 0.9543899826067959 slope² corrections [ 0.02181814 -0.05190642 -0.11600147] one-loop slope² 0.8083002326301169
+charged 16 mass 3.43627896 p 0.19634954084936207 rest shift [0.11019646 0.02639746 0.        ] bare slope² 0.9884251701461775 slope² corrections [ 0.02243859 -0.05515297 -0.1208729 ] one-loop slope² 0.8348378951208765
+charged 24 mass 1.71813132 p 0.2617993877991494 rest shift [0.0954297 0.0321515 0.       ] bare slope² 0.9795024342383536 slope² corrections [ 0.04044189 -0.0716658  -0.11985305] one-loop slope² 0.8284254780725031
+charged 24 mass 1.71813132 p 0.1308996938995747 rest shift [0.0954297 0.0321515 0.       ] bare slope² 0.9948413094659397 slope² corrections [ 0.04099522 -0.07387456 -0.1220545 ] one-loop slope² 0.8399074636488228
+charged 24 mass 3.43624633 p 0.2617993877991494 rest shift [0.11254066 0.02653131 0.        ] bare slope² 0.9795024342383342 slope² corrections [ 0.02295375 -0.05535421 -0.11985305] one-loop slope² 0.827248931254535
+charged 24 mass 3.43624633 p 0.1308996938995747 rest shift [0.11254066 0.02653131 0.        ] bare slope² 0.9948413094658879 slope² corrections [ 0.02324479 -0.05689223 -0.1220545 ] one-loop slope² 0.8391393703387321
+charged 24 mass 3.43627896 p 0.2617993877991494 rest shift [0.11254081 0.02653119 0.        ] bare slope² 0.9795024342383601 slope² corrections [ 0.02295356 -0.05535402 -0.11985305] one-loop slope² 0.8272489211368184
+charged 24 mass 3.43627896 p 0.1308996938995747 rest shift [0.11254081 0.02653119 0.        ] bare slope² 0.9948413094658879 slope² corrections [ 0.02324459 -0.05689204 -0.1220545 ] one-loop slope² 0.8391393648825024
+charged 32 mass 1.71813132 p 0.19634954084936207 rest shift [0.09660117 0.03224371 0.        ] bare slope² 0.9884251701462351 slope² corrections [ 0.04144434 -0.07388396 -0.12122481] one-loop slope² 0.8347607375476733
+charged 32 mass 1.71813132 p 0.09817477042468103 rest shift [0.09660117 0.03224371 0.        ] bare slope² 0.9970954111975298 slope² corrections [ 0.04176522 -0.07517018 -0.12247036] one-loop slope² 0.8412200932301217
+charged 32 mass 3.43624633 p 0.19634954084936207 rest shift [0.11371482 0.02657919 0.        ] bare slope² 0.9884251701462236 slope² corrections [ 0.02346299 -0.05676645 -0.12122481] one-loop slope² 0.8338968991250897
+charged 32 mass 3.43624633 p 0.09817477042468103 rest shift [0.11371482 0.02657919 0.        ] bare slope² 0.9970954111975298 slope² corrections [ 0.02363071 -0.05765608 -0.12247036] one-loop slope² 0.8405996787999446
+charged 32 mass 3.43627896 p 0.19634954084936207 rest shift [0.11371497 0.02657907 0.        ] bare slope² 0.9884251701461775 slope² corrections [ 0.02346279 -0.05676626 -0.12122481] one-loop slope² 0.8338968924691281
+charged 32 mass 3.43627896 p 0.09817477042468103 rest shift [0.11371497 0.02657907 0.        ] bare slope² 0.997095411197714 slope² corrections [ 0.02363051 -0.05765588 -0.12247036] one-loop slope² 0.8405996749121797
+charged 48 mass 1.71813132 p 0.1308996938995747 rest shift [0.09777484 0.03231117 0.        ] bare slope² 0.9948413094659397 slope² corrections [ 0.04236499 -0.07578247 -0.12221225] one-loop slope² 0.8392115783094862
+charged 48 mass 1.71813132 p 0.06544984694978735 rest shift [0.09777484 0.03231117 0.        ] bare slope² 0.9987081738800105 slope² corrections [ 0.04251167 -0.07637265 -0.12276814] one-loop slope² 0.8420790530957983
+charged 48 mass 3.43624633 p 0.1308996938995747 rest shift [0.11488986 0.02661383 0.        ] bare slope² 0.9948413094658879 slope² corrections [ 0.02392844 -0.05793475 -0.12221225] one-loop slope² 0.8386227434218732
+charged 48 mass 3.43624633 p 0.06544984694978735 rest shift [0.11488986 0.02661383 0.        ] bare slope² 0.9987081738803215 slope² corrections [ 0.02400467 -0.05834016 -0.12276814] one-loop slope² 0.8416045440395872
+charged 48 mass 3.43627896 p 0.1308996938995747 rest shift [0.11489001 0.02661371 0.        ] bare slope² 0.9948413094658879 slope² corrections [ 0.02392824 -0.05793455 -0.12221225] one-loop slope² 0.8386227397370003
+charged 48 mass 3.43627896 p 0.06544984694978735 rest shift [0.11489001 0.02661371 0.        ] bare slope² 0.9987081738794922 slope² corrections [ 0.02400446 -0.05833995 -0.12276814] one-loop slope² 0.841604541647526
+charged 64 mass 1.71813132 p 0.09817477042468103 rest shift [0.09836227 0.03233521 0.        ] bare slope² 0.9970954111975298 slope² corrections [ 0.04279223 -0.07659789 -0.12255937] one-loop slope² 0.8407303898006401
+charged 64 mass 1.71813132 p 0.04908738521234052 rest shift [0.09836227 0.03233521 0.        ] bare slope² 0.999273170969655 slope² corrections [ 0.04287582 -0.07693483 -0.12287251] one-loop slope² 0.8423416613791039
+charged 64 mass 3.43624633 p 0.09817477042468103 rest shift [0.11547761 0.02662607 0.        ] bare slope² 0.9970954111975298 slope² corrections [ 0.0241437  -0.05841953 -0.12255937] one-loop slope² 0.840260209599959
+charged 64 mass 3.43624633 p 0.04908738521234052 rest shift [0.11547761 0.02662607 0.        ] bare slope² 0.9992731709692864 slope² corrections [ 0.02418703 -0.05865018 -0.12287251] one-loop slope² 0.8419375118171342
+charged 64 mass 3.43627896 p 0.09817477042468103 rest shift [0.11547776 0.02662595 0.        ] bare slope² 0.997095411197714 slope² corrections [ 0.02414349 -0.05841933 -0.12255937] one-loop slope² 0.8402602071687111
+charged 64 mass 3.43627896 p 0.04908738521234052 rest shift [0.11547776 0.02662595 0.        ] bare slope² 0.9992731709692864 slope² corrections [ 0.02418682 -0.05864998 -0.12287251] one-loop slope² 0.8419375101307693
+ONE LOOP ASSERTIONS PASSED
+===== END FILE self_energy_results.txt =====
+
