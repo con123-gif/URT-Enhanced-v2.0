@@ -1,0 +1,254 @@
+===== BEGIN FILE REPORT.md =====
+# Geometric transfer G2: fixed-charge branch susceptibility and resolved axial charge leakage
+Run 20261209T142753Z. Status: conditional analytic identities + local executed numerical candidates, independent audit and manager replay requested. No physical gate closure. RH remains paused.
+
+## Provenance and scope
+- Original NOV7: research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, verified by the executable. Native geometry prefix only; Delta and eta lines removed. Native signed pair-flip and J identities rechecked. No target/measurement enters the operator.
+- Read own geometric_transfer/runs/20261209T132533Z/CHECKPOINT.txt blob aa0f2fe42779c1ca20fb804d0983bdfffc420c27 and preceding 123256Z report. These introduced the conditional axial half-line, J-swapped hidden tail, core shifts (-2,+2), common equal stripped source gain, g=(pi/e)^2, native 24-clock twist, canonical second-order time. They found an unstable one-winding candidate and a nearly charge-matched lower-energy texture; a Hessian escape resolved a tiny positive angular direction. Current run retains these hypotheses, neither elevates them to native physics nor adjusts them. The source-dark modes are decoupled; the constant dark spectator is explicitly outside this restricted model. The full original joint physical action is not derived by this extension.
+- Manager OPEN_PROBLEMS.md 133500Z blob 684fe61c3156e679f01bcf4f026477f2d08875a2 and latest 141134Z REPORT.md blob a74f877dce6d9161d84ade62f80751c803f25d34, G1/G2 pickup. Sibling energy_exchange 125053Z blob 97d2c2f910ba6f1457777a19b95eb1d8358d5f71 defines a different scattering measure; do not compare its event/occupancy fraction to these classical norms. Independent_audit 134410Z blob f0846360a2b74d9c4e77822ce3ff3491837068c2 retrieved but not fully analyzed. AGENTS.md, STATE.md dd68baf057d534da9f1b36a4f01bb2ca747f2c00, RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd, PROGRAMME fdc9292ae1d6697ffff10ac0149c028e0335814f, A-F registry f777a4c9a7efccf274a2d9a72175c7632774f8fd, research log 213641f9f1696963265af95e63392cfd4b68a155, and continuity protocol retrieved (relevant excerpts examined). All gates open. Private checkpoint title search yielded no exact latest ZIP; verified repository bundle used instead. Materialized seven named Dec8 archives, read their relevant report openings and original-action and final-two sections. Read Dec9 excitation replay README and report text; its source selection rules and event/occupancy distinctions are baseline, not calibration. Full historical archive/CI replay not performed.
+- The old internal conserved charge is a replay comparison and then a charge level on which to compare different stationary states; not a physical target or a fitted coupling. No Delta, alpha or measured inputs used. The chosen initial winding, perturbation size, cutoff, observation window, seed, and integration steps are controls, not claimed fundamental constants. The new analytic susceptibility and finite-time leakage probe use the same explicitly conditional model as last run.
+
+## 1. Exact frequency derivative without rotating SVD coordinates
+Let nu be half the hidden frequency, q the 24 Fourier amplitudes of the source in a fixed real orthonormal basis L of ran(R), where R is the original all-five bright source, R0=L^T R. At each winding define positive diagonal sz=S(dz), sy=S(dy)+core shift with dz=k+cZ-nu^2 and dy=(5,3)+cY-4nu^2; S(d)=(d+sqrt(d(d+4g)))/2. Let w=1/sy-1/2, G=R0 diag(1/sz) R0^T, M=G^-1, z=IFFT(q)L^T, h=FFT(E^T z^2), with unitary transforms and entrywise square. All use fixed source coordinates, not a frequency-dependent eigenvector basis. Eliminating vertex boundary variables at prescribed source gives minimum a=diag(1/sz)R0^T M q, by solving its linear constrained positive quadratic minimization. Hidden boundary b=h/sy. Eliminating the unique decaying axial tails yields the exact reduced augmented action:
+
+    A(q,nu) = 1/2 sum_m q_m^* M_m q_m - 1/2 <h,w h>.
+
+At stationarity, Q=-partial_nu A, in agreement with the direct integrated classical charge. This follows from stationarity of the eliminated variables and differentiation of E-nu Q after completing momentum squares. For a smooth stationary branch q(nu), on the real phase quotient H=A_qq, v=A_qnu:
+
+    H q' = -v,     Q' = -A_nunu + <v,H^+ v>.
+
+Here H^+ is the inverse on the phase complement, v is orthogonal to i q by U(1) invariance; q' can be fixed to that complement. This identity is exact for a nondegenerate branch modulo phase. Explicit derivatives: S_d=(1+(d+2g)/sqrt(d(d+4g)))/2, S_dd=-2g^2/[d(d+4g)]^(3/2); G' and G'' by differentiating 1/sz; M'=-M G' M; M''=2M G' M G' M - M G'' M; w'=-sy'/sy^2; w''=2 sy'^2/sy^3 - sy''/sy^2. The real quartic gradient and Hessian are calculated by differentiating z^2 and its adjoint, not differencing the optimizer. The sphere optimizer plus analytic Newton phase-slice polishing solves the stationary equations; no experimental constants enter.
+
+If an exact branch has one negative augmented Hessian direction, a simple phase kernel and positive bulk coercivity, Q'<0 places the negative direction along the branch tangent u', since H_full u'=grad Q. H_full-orthogonal splitting with the Q-level tangent then proves constrained positivity, hence local orbital Lyapunov stability of a true relative equilibrium (not attraction). Elimination of positive vertex/hidden/axial/momentum blocks preserves inertia by Schur completion. This is the earlier conditional criterion now with a direct susceptibility formula. Infinite-dimensional nonlinear existence, coercivity including any physically retained dark modes, and numerical root/eigenvalue enclosures still need certification.
+
+## 2. Executed branch continuation
+Five points near the escaped branch and two frequency-only Newton charge matches. Initial charge 500.8962865066968 is reconstructed directly from the old single winding (F=.004307499696651321; winding 9). Stationary texture at same charge: frequency fraction .9445952531211407 of hidden threshold, relative mismatch 1.11e-15, F=.005183219176904615, energy 434.56918153812234 vs 459.2016741175572 (difference 24.63249257943488). Real phase-restricted Hessian has one negative eigenvalue, first positive 2.821630406455773e-5, Q'=-12889.003607200868, reduced stationary residual 1.48e-14. All seven points show one negative eigenvalue and negative analytic slope. Direct charge comparison within 4.45e-16 relative. Centered finite differences at the initial escaped point agree with Q' to 1.87e-6 and 4.67e-7 relative. Resolved signed Hodge overlap is zero at numerical precision; integrated P5 norm fraction .015454820445162814. No inference of a physical reverse probability, no interval proof. Lower energy at same conserved Q makes radiation-assisted capture energetically allowed, not dynamically established.
+
+## 3. Exact core continuity law and resolved transient dynamics
+For axial fields Z_l,Y_l with charges 1,2, define Q_c=-Im sum_{l<c}(Z_l^* dot Z_l+2Y_l^* dot Y_l) using all clock windings. Portal is U(1)-invariant, clock stiffness and core shifts Hermitian, internal axial links cancel in the sum. With axial coefficient g, outward current at link c-1 -> c is
+
+    J_c = g Im(<Z_{c-1},Z_c> + 2<Y_{c-1},Y_c>),  dQ_c/dt=-J_c.
+
+In velocity Verlet the drift preserves charge at each site (inner product of a velocity with itself is real); each half-kick changes charge by minus dt/2 times the same boundary flux, because the portal cancels exactly over the core. Thus the implemented step satisfies Q_c^{n+1}-Q_c^n = -dt (J_c^n+J_c^{n+1})/2, without any continuum-time approximation to this discrete charge relation. The nonnegative integrals of positive/negative trapezoidal increments are forward/return classical signed-charge amounts across a specified axial link, not event counts, transition probabilities or laboratory physical spatial exits. Core c=8 fixed before measurement; final-wall charge is monitored. No damping, external reset or fitted rate.
+
+The original one-winding state is reconstructed with multiple random sphere starts. Four random/control perturbation runs (L=128, T=96, sign zero, both signs and two steps) show little core change; this by itself does not challenge a linear instability, because a random perturbation need not overlap the growing mode sufficiently. The unperturbed control shows small step-size bias; return/out ratios for those near-zero-flux controls are not meaningful physical rates. The second, materially different route explicitly constructs the paired-sideband Hessian and sparse rotating-frame first-order generator at L=20 (same original source orientation, all bright dimensions), reproducing unstable roots .07567091987019735+.01850616955123696i (j=1), .10662474187590038+.03375384342854943i (j=2); maximum residual <1.37e-15. These match previous 123256Z infinite-tail candidates, but remain finite numerical eigenpairs. Seed the more rapidly growing complexified pair into the full 24-winding nonlinear real-time model with initial amplitude 1e-3 of old boundary norm, lab-frame momenta transformed from the eigenvalue. Replayed at L=192, T=144, dt=.04,.02. Fitted diagnostic growth over first 48 model units is .1066515123, .1066315510, agreeing with the predicted real eigenvalue; this is a post-run diagnostic, never an input or adjustable physical coefficient. Growth then saturates and exhibits two recurrent pulses (sideband amplitudes peak ~3.107); not a converged attractor. At dt=.02 net axial charge lost by core is 1.7320199, only ~0.35% of initial total charge. Out/in amounts 1.7325855491 / .0005656344, return/out .0003264684; dt=.04 gives 1.7298723503 / .0027821670, so small return amount is strongly step dependent and not resolved. Mean last-24-unit core current -0.00039788, P5 norm share .01968870; neither stationary matching nor universal chiral capture follows. Maximum all-run relative global charge error 4.33e-15, maximum relative energy error 9.24e-6, maximum discrete continuity residual 7.41e-13. Fine run final-wall charge ~5.75e-32. Finite cutoffs, finite time, one symplectic integration method, selected perturbations and no interval arithmetic. No claim that finite end-wall tails are identically zero or that all allowed orientations were tested. The old branch is dynamically unstable, with a measured finite-time radiation channel; nonlinear repeated bursts do not establish spontaneous 120-degree phase selection or approach to the new fixed-charge texture.
+
+## 4. Handoff and next ready tests
+G2 candidate for Independent Audit: replay code, confirm exact stationary phase-quotient Hessian and susceptibility, then use interval Newton plus bounds on the positive stiffnesses, Schur complements and slope near the matched state; exact root existence and spectral gap are the closure criterion for local orbital stability of this restricted model. For dynamic capture, compute outgoing energy alongside the now exact charge flux, extend domain/time and resolve other sideband eigenvectors and initial orientations. Test whether core approaches the branch at its *remaining* charge and energy (not original Q), preregister distance on phase/clock orbit and run a distinct integrator. Require decay of core sideband oscillation and convergence of both matched quantities, not one transient current. No absolute charge or clock choice resolved. Proposed manager entry G2-RAD: owner Geometric Transfer, checker Independent Audit, dependencies: common physical clock/kinetic interface from J1, conditional model already executable; next test is joint energy-charge flux and branch tracking, closure is reproduced late-time capture with matched invariants and all allowed orientations. G1 oldest ready rotation next: derive a labelled spatial belt exit law using the native graph and actual current, independently distinguish clock labels from spatial exit labels and compare leakage to competing edges. A prediction of six/twelve-site phases and ordered exit must precede independent measured trajectory test; this run did not derive those spatial observables. No physical result should be promoted or notified until independent manager validation; no original source, registry, workflow or RH files changed.
+
+## Reproduction
+Retrieve pinned NOV7 source, e.g. `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py`. Save executable section as check.py; `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u check.py nov7.py`. Local environment Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0. Final stdout follows verbatim; floating-point eigenvector phases and optimizers can vary. Earlier executed runs before flux measurement and charge matching passed; final script and stdout supersede them (no omitted failed final checks). Source hash SHA256 e6808ab84e021bd642fe7c68ff899794d68da2d626bda0595309eaba31bee6fb, final stdout SHA256 edb4eddd95efc087e0197366861f3be29b2e1a47b0e261d1d3219f1be23065e5. No CI or independent manager verification claimed.
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE check.py =====
+import sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh,null_space
+from scipy.fft import fft,ifft
+from scipy.optimize import minimize
+raw=Path(sys.argv[1]).read_bytes();assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(l for l in raw.decode().split('# All 4096 codewords')[0].splitlines() if not l.startswith(('Delta=','eta='))),ns)
+P3,P5,U,H=[ns[x] for x in ('P3','P5','Uh','Hbits')];pts,faces=ns['points'],ns['faces'];W=np.zeros((20,20));cen=np.array([pts[f].sum(axis=0) for f in faces])
+for i in range(20):
+ for j in range(i+1,20):
+  common=set(faces[i])&set(faces[j])
+  if len(common)==1: W[i,j]=np.sign(pts[next(iter(common))]@np.cross(cen[i],cen[j]));W[j,i]=-W[i,j]
+J=W/np.sqrt(15);assert np.linalg.norm(J@J+P3+P5)<1e-12;assert np.linalg.norm((15*np.eye(64)-H)*(U@J@U.T)@U-U@J/2)<1e-12
+E3=eigh(P3)[1][:,-4:];E=np.c_[E3,J@E3];idx=np.concatenate([np.arange(ns['geom'][n]['offset'],ns['geom'][n]['offset']+ns['geom'][n]['V']) for n in ns['names']]);K=(ns['D']@ns['D']+ns['Cbridge'])[np.ix_(idx,idx)];k,V=eigh(K);R=ns['C']@ns['Plinear']@V
+# Drop only dark eigenspaces (do not count an uncoupled zero mode in this restricted model).
+kr=[];rr=[]
+for val in np.unique(np.round(k,9)):
+ inds=np.where(abs(k-val)<1e-8)[0];a,s,b=np.linalg.svd(R[:,inds],full_matrices=False)
+ for j in np.where(s>1e-10)[0]:kr.append(k[inds].mean());rr.append(a[:,j]*s[j])
+k=np.array(kr);R=np.array(rr).T;L,s,_=np.linalg.svd(R,full_matrices=False);L=L[:,s>1e-10];R0=L.T@R;g=ns['r']**2;theta=ns['theta'];N=ns['N'];js=np.arange(N);cz=2*g*(1-np.cos(theta-2*np.pi*js/N));cy=2*g*(1-np.cos(2*theta-2*np.pi*js/N));threshold=np.sqrt(3+min(cy));shape=(N,L.shape[1]);d=np.prod(shape);rng=np.random.default_rng(20261209)
+print('dimensions',shape,'bright stiffness count',len(k),'threshold',threshold,flush=True)
+def pack(x):return np.r_[x.real.ravel(),x.imag.ravel()]
+def unpack(v):return (v[:d]+1j*v[d:]).reshape(shape)
+def mul(M,x):return np.einsum('mij,mj->mi',M,x)
+def tail(d,dp,dpp,shift=0):
+ root=np.sqrt(d*(d+4*g));S=(d+root)/2+shift;Sp=(1+(d+2*g)/root)/2*dp;Spp=-2*g*g/root**3*dp**2+(1+(d+2*g)/root)/2*dpp
+ assert min(S.ravel())>0 and min(d.ravel())>0
+ return S,Sp,Spp
+
+def build(frac):
+ nu=frac*threshold/2;dz=k[None,:]+cz[:,None]-nu**2;dy=np.r_[[5]*4,[3]*4][None,:]+cy[:,None]-4*nu**2
+ sz,szp,szpp=tail(dz,-2*nu,-2);sy,syp,sypp=tail(dy,-8*nu,-8,np.r_[[-2]*4,[2]*4]);w=1/sy-.5;wp=-syp/sy**2;wpp=2*syp**2/sy**3-sypp/sy**2
+ def gram(v):return np.einsum('ik,mk,jk->mij',R0,v,R0)
+ G=gram(1/sz);Gp=gram(-szp/sz**2);Gpp=gram(2*szp**2/sz**3-szpp/sz**2);M=np.linalg.inv(G);Mp=-M@Gp@M;Mpp=2*M@Gp@M@Gp@M-M@Gpp@M
+ ev,B=np.linalg.eigh(G);sqrtG=(B*np.sqrt(ev)[:,None,:])@B.transpose(0,2,1);invSqrtG=np.linalg.inv(sqrtG)
+ def fields(q,weight):
+  z=ifft(q,axis=0,norm='ortho')@L.T;h=fft(z*z@E,axis=0,norm='ortho');p=ifft(weight*h,axis=0,norm='ortho')@E.T;return z,h,p
+ def grad(q,weight):
+  z,h,p=fields(q,weight);return 4*fft(z.conj()*p,axis=0,norm='ortho')@L
+ def hv(q,v,weight):
+  z,h,p=fields(q,weight);zz=ifft(v,axis=0,norm='ortho')@L.T;pp=ifft(weight*fft(2*z*zz@E,axis=0,norm='ortho'),axis=0,norm='ortho')@E.T
+  return 4*fft(zz.conj()*p+z.conj()*pp,axis=0,norm='ortho')@L
+ def fg(x):
+  q=mul(sqrtG,x);z,h,p=fields(q,w);f=np.vdot(h,w*h).real;return f,mul(sqrtG,grad(q,w))
+ def fun(v):
+  x=unpack(v);r=np.linalg.norm(x);x=x/r;f,gr=fg(x);return -f,-pack((gr-4*f*x)/r)
+ return locals()
+
+def solve(frac,previous=None,starts=1):
+ a=build(frac);globals().update({key:a[key] for key in ['nu','dz','dy','sz','sy','w','wp','wpp','M','Mp','Mpp','sqrtG','invSqrtG','fields','grad','hv','fg','fun']});seeds=[rng.normal(size=shape)+1j*rng.normal(size=shape) for _ in range(starts)]
+ if previous is not None:seeds.insert(0,mul(invSqrtG,previous))
+ def opt(x):
+  res=minimize(fun,pack(x),jac=True,method='L-BFGS-B',options={'gtol':1e-13,'ftol':1e-16,'maxiter':4000,'maxls':40});x=unpack(res.x);x/=np.linalg.norm(x);return fg(x)[0],x
+ f,x=max([opt(x) for x in seeds],key=lambda p:p[0]);assert f>0
+ for step in range(8):
+  f,gr=fg(x);basis=null_space(np.stack([pack(x),pack(1j*x)]));q=mul(sqrtG,x)
+  def sh(v):return pack(mul(sqrtG,hv(q,mul(sqrtG,unpack(v)),w)))-4*f*v
+  mat=basis.T@np.column_stack([sh(v) for v in basis.T]);assert np.linalg.norm(mat-mat.T)<1e-9;ev,vec=eigh((mat+mat.T)/2)
+  if ev[-1]<-1e-8:break
+  if ev[-1]<1e-9:break
+  v=unpack(basis@vec[:,-1]);f,x=max([opt(x+sign*.08*v) for sign in (-1,1)],key=lambda p:p[0])
+ # Newton polish on phase slice in sphere coordinates, using analytic Hessian.
+ for it in range(6):
+  f,gr=fg(x);basis=null_space(np.stack([pack(x),pack(1j*x)]));q=mul(sqrtG,x);r=basis.T@pack(gr-4*f*x)
+  if np.linalg.norm(r)<1e-12:break
+  def sh(v):return pack(mul(sqrtG,hv(q,mul(sqrtG,unpack(v)),w)))-4*f*v
+  mat=basis.T@np.column_stack([sh(v) for v in basis.T]);v=unpack(basis@np.linalg.solve(mat,-r));
+  if np.linalg.norm(v)>.15:break
+  x+=v;x/=np.linalg.norm(x)
+ f,gr=fg(x);q=mul(sqrtG,x)/np.sqrt(2*f);z,h,p=fields(q,w);r=np.linalg.norm(mul(M,q)-grad(q,w)/2);assert r<1e-6
+ # Direct fixed-source-coordinate Hessian and derivatives of A, no optimizer finite differences.
+ phase=pack(1j*q);basis=null_space(phase[None,:]);
+ def ha(v):return pack(mul(M,unpack(v))-hv(q,unpack(v),w)/2)
+ mat=basis.T@np.column_stack([ha(v) for v in basis.T]);assert np.linalg.norm(mat-mat.T)<1e-8;ev,vec=eigh((mat+mat.T)/2);assert abs(ev[0])>1e-7
+ anup=mul(Mp,q)-grad(q,wp)/2;anunu=(np.vdot(q,mul(Mpp,q))-np.vdot(h,wpp*h)).real/2
+ Q=-(np.vdot(q,mul(Mp,q))-np.vdot(h,wp*h)).real/2;v=basis.T@pack(anup);slope=-anunu+v@np.linalg.solve(mat,v)
+ def t(dd):return 2*g/(dd+2*g+np.sqrt(dd*(dd+4*g)))
+ b=h/sy;az=np.einsum('ik,mi->mk',R0,mul(M,q))/sz;nz=np.sum(abs(az)**2/(1-t(dz)**2));ny=np.sum(abs(b)**2/(1-t(dy)**2));qdirect=nu*nz+4*nu*ny;cur=np.sum(b[:,:4].conj()*b[:,4:]/(1-t(dy[:,:4])*t(dy[:,4:]))).imag/ny;p5=np.sum(abs(b[:,4:])**2/(1-t(dy[:,4:])**2))/ny
+ assert abs(Q/qdirect-1)<1e-10
+ print('branch',frac,'F',f,'Q',Q,'energy',nu*Q+1/(8*f),'residual',r,'inertia negative',sum(ev<0),'small positive',ev[1],'Qprime',slope,'current',cur,'P5 fraction',p5,'charge check',abs(Q/qdirect-1),flush=True)
+ return q,Q,slope,ev
+
+mid=.944598388671875
+q,Q,slope,ev=solve(mid,starts=3)
+for eps in [1e-4,5e-5]:
+ _,qm,_,em=solve(mid-eps,q,starts=0);_,qp,_,ep=solve(mid+eps,q,starts=0);fd=(qp-qm)/(eps*threshold);print('slope check',eps,fd,'relative',abs(fd/slope-1),flush=True);assert abs(fd/slope-1)<.02
+print('ALL EXECUTED CHECKS PASSED')
+# Dynamical capture probe: same conditional model, no damping, full 24 windings.
+# Start on old one-winding stationary family, not on the desired final texture.
+a=build(.99);m=int(np.argmin(cz));
+def restrict(v):
+ x=np.zeros(shape,complex);x[m]=v[:shape[1]]+1j*v[shape[1]:];return x
+
+def ofun(v):
+ x=restrict(v);r=np.linalg.norm(x);x/=r;f,gr=a['fg'](x);gg=-(gr-4*f*x)[m]/r;return -f,np.r_[gg.real,gg.imag]
+opts=[minimize(ofun,rng.normal(size=2*shape[1]),jac=True,method='L-BFGS-B',options={'gtol':1e-13,'ftol':1e-16,'maxiter':3000}) for _ in range(5)]
+res=min(opts,key=lambda p:p.fun);x=restrict(res.x);x/=np.linalg.norm(x);f,gr=a['fg'](x);assert np.linalg.norm((gr-4*f*x)[m])<1e-8
+q0=mul(a['sqrtG'],x)/np.sqrt(2*f);z,h,_=a['fields'](q0,a['w']);b0=h/a['sy'];az0=np.einsum('ik,mi->mk',R0,mul(a['M'],q0))/a['sz'];nu0=a['nu']
+def tailroot(dd):return 2*g/(dd+2*g+np.sqrt(dd*(dd+4*g)))
+tz=tailroot(a['dz']);ty=tailroot(a['dy']);Q0=nu0*np.sum(abs(az0)**2/(1-tz**2))+4*nu0*np.sum(abs(b0)**2/(1-ty**2));print('old single winding',m,'F',f,'Q',Q0,flush=True)
+assert abs(Q0/500.8962866148706-1)<1e-4 # archived internal-model replay only, not a target input to solve
+# Match the charge of this independently reconstructed old orbit by its frequency only.
+# No coupling changes; charge is an internal initial-state invariant, not a measured target.
+frac=mid;qm,Qm,sm=q,Q,slope
+for it in range(4):
+ if abs(Qm/Q0-1)<1e-11:break
+ frac-=2*(Qm-Q0)/(threshold*sm);qm,Qm,sm,em=solve(frac,qm,starts=0)
+assert abs(Qm/Q0-1)<1e-10
+print('charge matched branch',frac,'Q',Qm,'relative charge mismatch',abs(Qm/Q0-1),flush=True)
+kz=k[None,:]+cz[:,None];ky=np.r_[[5]*4,[3]*4][None,:]+cy[:,None];shift=np.r_[[-2]*4,[2]*4]
+def portal(Z,Y):
+ z=ifft(Z[0],axis=0,norm='ortho')@R.T;h=fft(z*z@E,axis=0,norm='ortho');p=ifft(Y[0]-h/2,axis=0,norm='ortho')@E.T;return h,2*fft(z.conj()*p,axis=0,norm='ortho')@R
+
+def accel(Z,Y):
+ def linear(X,K):
+  F=-K*X;diff=g*(X[1:]-X[:-1]);F[:-1]+=diff;F[1:]-=diff;F[-1]-=g*X[-1];return F
+ F,G=linear(Z,kz),linear(Y,ky);h,force=portal(Z,Y);F[0]+=force;G[0]+=h-shift*Y[0];return F,G
+
+def obs(Z,Y,Vz,Vy,core=8):
+ qq=-(np.sum((Z.conj()*Vz).imag,axis=(1,2))+2*np.sum((Y.conj()*Vy).imag,axis=(1,2)))
+ h,_=portal(Z,Y);en=.5*(np.sum(abs(Vz)**2+abs(Z)**2*kz)+np.sum(abs(Vy)**2+abs(Y)**2*ky)+g*np.sum(abs(np.diff(Z,axis=0))**2)+g*np.sum(abs(np.diff(Y,axis=0))**2)+g*(np.sum(abs(Z[-1])**2)+np.sum(abs(Y[-1])**2))+np.sum(shift*abs(Y[0])**2))+.25*np.vdot(h,h).real-np.vdot(Y[0],h).real
+ n=np.sum(abs(Y[:core])**2);current=np.sum(Y[:core,:,:4].conj()*Y[:core,:,4:]).imag/n;p5=np.sum(abs(Y[:core,:,4:])**2)/n
+ return np.array([qq.sum(),en,qq[:core].sum(),current,p5,qq[-16:].sum()])
+def flux(Z,Y,c=8):
+ return g*(np.vdot(Z[c-1],Z[c])+2*np.vdot(Y[c-1],Y[c])).imag
+
+def corecharge(Z,Y,Vz,Vy,c=8):
+ return -(np.vdot(Z[:c],Vz[:c])+2*np.vdot(Y[:c],Vy[:c])).imag
+
+def fluxupdate(Z,Y,Vz,Vy,dt,lastJ,lastQ,cumulative,maxerr):
+ J=flux(Z,Y);Q=corecharge(Z,Y,Vz,Vy);dQout=dt*(lastJ+J)/2
+ cumulative+=np.array([max(dQout,0),max(-dQout,0)]);maxerr=max(maxerr,abs(Q-lastQ+dQout));return J,Q,cumulative,maxerr
+Lax=128;Tmax=96;Zbase=tz[None,:,:]**np.arange(Lax)[:,None,None]*az0[None,:,:];Ybase=ty[None,:,:]**np.arange(Lax)[:,None,None]*b0[None,:,:];rng2=np.random.default_rng(821);p=rng2.normal(size=az0.shape)+1j*rng2.normal(size=az0.shape);p[m]=0;p*=1e-3*np.linalg.norm(az0)/np.linalg.norm(p)
+for sign,dt in [(0,.04),(1,.04),(1,.02),(-1,.04)]:
+ Z=Zbase.copy();Y=Ybase.copy();Z[0]+=sign*p;Vz=-1j*nu0*Z;Vy=-2j*nu0*Y;F,G=accel(Z,Y);initial=obs(Z,Y,Vz,Vy);mx=np.zeros(2);records=[];lastJ=flux(Z,Y);lastQ=corecharge(Z,Y,Vz,Vy);cumulative=np.zeros(2);maxerr=0
+ for j in range(round(Tmax/dt)):
+  Vz+=dt/2*F;Vy+=dt/2*G;Z+=dt*Vz;Y+=dt*Vy;F,G=accel(Z,Y);Vz+=dt/2*F;Vy+=dt/2*G
+  lastJ,lastQ,cumulative,maxerr=fluxupdate(Z,Y,Vz,Vy,dt,lastJ,lastQ,cumulative,maxerr)
+  if (j+1)%round(4/dt)==0:
+   vals=obs(Z,Y,Vz,Vy);mx=np.maximum(mx,abs(vals[:2]/initial[:2]-1));records.append(vals)
+ rec=np.array(records);assert np.isfinite(rec).all();assert mx[0]<1e-10 and mx[1]<.004
+ assert maxerr<1e-10 and abs(initial[2]-rec[-1,2]-cumulative[0]+cumulative[1])<1e-8
+ print('flux check',sign,dt,'out/in',cumulative.tolist(),'return/out',cumulative[1]/max(cumulative[0],1e-100),'continuity residual',maxerr,flush=True)
+ print('capture',sign,dt,'initial',initial.tolist(),'final',rec[-1].tolist(),'last 24 time mean',rec[-6:].mean(axis=0).tolist(),'max relative Q/E errors',mx.tolist(),flush=True)
+print('ALL CAPTURE CHECKS PASSED')
+# Independent paired-sideband stability replay on the actual optimized orientation.
+from scipy.sparse import diags,eye,kron,csr_matrix,bmat
+from scipy.sparse.linalg import eigs
+nz0=len(k);nb=nz0+8;Rz=R@az0[m];h2=a['fields'](q0,a['w'])[1][(2*m)%N]
+D=2*E.T@(Rz[:,None]*R)/np.sqrt(N);p0=E@(b0[(2*m)%N]-h2/2)
+A=np.block([[D.conj().T@D/2,-D.conj().T],[-D,np.zeros((8,8))]]);B=np.zeros_like(A);B[:nz0,:nz0]=-2*R.T@(p0[:,None]*R)/np.sqrt(N);C=np.block([[A,B],[B.conj(),A.conj()]])
+assert np.linalg.norm(C-C.conj().T)<1e-10
+freq=np.r_[np.full(nz0,nu0),np.full(8,2*nu0),np.full(nz0,-nu0),np.full(8,-2*nu0)]
+Llin=20;n=2*nb*Llin;ax=diags([-np.ones(Llin-1),np.r_[1,2*np.ones(Llin-1)],-np.ones(Llin-1)],[-1,0,1],format='csr')*g
+seed=None;best=0
+for j,target in [(1,.07567091978285688+.018506169563840637j),(2,.1066247418583209+.03375384342873256j)]:
+ stiff=np.r_[kz[(m+j)%N],ky[(2*m+j)%N],kz[(m-j)%N],ky[(2*m-j)%N]];cc=C+np.diag(np.r_[np.zeros(nz0),shift,np.zeros(nz0),shift]);core=np.zeros(Llin);core[0]=1
+ stiffmat=kron(eye(Llin),diags(stiff-freq**2))+kron(ax,eye(2*nb))+kron(diags(core),csr_matrix(cc));mat=bmat([[None,eye(n)],[-stiffmat,diags(np.tile(2j*freq,Llin))]],format='csc');vals,vecs=eigs(mat,k=4,sigma=target,tol=1e-10,v0=np.ones(2*n));i=np.argmax(vals.real);lam=vals[i];vec=vecs[:,i];resid=np.linalg.norm(mat@vec-lam*vec)/np.linalg.norm(vec);print('paired sideband',j,'eigenvalues',vals.tolist(),'residual',resid,flush=True);assert resid<1e-7
+ if lam.real>best:seed=(j,lam,vec[:n].reshape(Llin,2*nb));best=lam.real
+if seed is not None and best>.005:
+ j,lam,v=seed;v*=1e-3*np.linalg.norm(az0)/np.linalg.norm(v);Tmax=144;Lax=192;Zbase=tz[None,:,:]**np.arange(Lax)[:,None,None]*az0[None,:,:];Ybase=ty[None,:,:]**np.arange(Lax)[:,None,None]*b0[None,:,:]
+ for dt in [.04,.02]:
+  Z=Zbase.copy();Y=Ybase.copy();Vz=-1j*nu0*Z;Vy=-2j*nu0*Y
+  for sign,zv,yv,eig in [(1,v[:,:nz0],v[:,nz0:nb],lam),(-1,v[:,nb:nb+nz0].conj(),v[:,nb+nz0:].conj(),lam.conjugate())]:
+   Z[:Llin,(m+sign*j)%N]+=zv;Y[:Llin,(2*m+sign*j)%N]+=yv;Vz[:Llin,(m+sign*j)%N]+=(eig-1j*nu0)*zv;Vy[:Llin,(2*m+sign*j)%N]+=(eig-2j*nu0)*yv
+  F,G=accel(Z,Y);initial=obs(Z,Y,Vz,Vy);mx=np.zeros(2);records=[];lastJ=flux(Z,Y);lastQ=corecharge(Z,Y,Vz,Vy);cumulative=np.zeros(2);maxerr=0;amps=[]
+  for ii in range(round(Tmax/dt)):
+   Vz+=dt/2*F;Vy+=dt/2*G;Z+=dt*Vz;Y+=dt*Vy;F,G=accel(Z,Y);Vz+=dt/2*F;Vy+=dt/2*G
+   lastJ,lastQ,cumulative,maxerr=fluxupdate(Z,Y,Vz,Vy,dt,lastJ,lastQ,cumulative,maxerr)
+   if (ii+1)%round(4/dt)==0:
+    vals=obs(Z,Y,Vz,Vy);mx=np.maximum(mx,abs(vals[:2]/initial[:2]-1));records.append(vals);amps.append(np.linalg.norm(Z[:8,(m+j)%N]))
+  rec=np.array(records);assert np.isfinite(rec).all();assert mx[0]<1e-10 and mx[1]<.01
+  assert maxerr<1e-10 and abs(initial[2]-rec[-1,2]-cumulative[0]+cumulative[1])<1e-8
+  print('eigen flux check',dt,'out/in',cumulative.tolist(),'return/out',cumulative[1]/max(cumulative[0],1e-100),'continuity residual',maxerr,flush=True)
+  print('eigen-seeded capture',dt,'lambda',lam,'sideband amplitudes every 4 units',amps,'final',rec[-1].tolist(),'last 24 time mean',rec[-6:].mean(axis=0).tolist(),'max relative Q/E errors',mx.tolist(),flush=True)
+print('PAIRED REPLAY COMPLETE')
+===== END FILE check.py =====
+
+===== BEGIN FILE results.txt =====
+dimensions (24, 8) bright stiffness count 28 threshold 1.735001073526428
+branch 0.944598388671875 F 0.00518351201654723 Q 500.8612288697403 energy 434.5404539694755 residual 4.165865777867085e-12 inertia negative 1 small positive 2.80889286503605e-05 Qprime -12887.799335727315 current 9.83428113332638e-16 P5 fraction 0.01545492851118645 charge check 0.0
+branch 0.944498388671875 F 0.005174178879835831 Q 501.9809140488858 energy 435.4579197645951 residual 7.601986248568594e-13 inertia negative 1 small positive 3.215197520850937e-05 Qprime -12926.276317019352 current -1.4857079136256594e-16 P5 fraction 0.015451485649347915 charge check 2.220446049250313e-16
+branch 0.944698388671875 F 0.0051928579611876195 Q 499.74487530974494 energy 433.62562124671956 residual 2.1564119948308193e-14 inertia negative 1 small positive 2.4027660011194385e-05 Qprime -12849.46659130479 current 9.329917604002984e-18 P5 fraction 0.015458378857887171 charge check 3.3306690738754696e-16
+slope check 0.0001 -12887.82337521002 relative 1.8652899598237127e-06
+branch 0.944548388671875 F 0.005178843848366794 Q 501.42065422441686 energy 434.99885712792917 residual 2.509232276387136e-13 inertia negative 1 small positive 3.0120272305484347e-05 Qprime -12907.019756168203 current -9.300839529830588e-18 P5 fraction 0.01545320614860766 charge check 4.440892098500626e-16
+branch 0.944648388671875 F 0.005188183386709287 Q 500.30263641891673 energy 434.0827090783979 residual 2.4942085283250507e-13 inertia negative 1 small positive 2.6058029498621238e-05 Qprime -12868.61497445022 current 1.024874317927152e-16 P5 fraction 0.015456652744964126 charge check 0.0
+slope check 5e-05 -12887.805345592491 relative 4.663220631861975e-07
+ALL EXECUTED CHECKS PASSED
+old single winding 9 F 0.004307499696651321 Q 500.8962865066968
+branch 0.9445952529746497 F 0.005183219163223643 Q 500.89628814464413 energy 434.56918288031625 residual 5.01260762626975e-13 inertia negative 1 small positive 2.8216310015116225e-05 Qprime -12889.003663467021 current -1.9235675496100496e-16 P5 fraction 0.015454820440115142 charge check 0.0
+branch 0.9445952531211407 F 0.005183219176904615 Q 500.8962865066974 energy 434.56918153812234 residual 1.4822599651981657e-14 inertia negative 1 small positive 2.821630406455773e-05 Qprime -12889.003607200868 current -6.221639209851759e-18 P5 fraction 0.015454820445162814 charge check 3.3306690738754696e-16
+charge matched branch 0.9445952531211407 Q 500.8962865066974 relative charge mismatch 1.1102230246251565e-15
+flux check 0 0.04 out/in [0.0007940271812880529, 0.007743002596655672] return/out 9.751558610493847 continuity residual 2.1219036422414402e-13
+capture 0 0.04 initial [500.8962865066967, 459.2016741175572, 500.4828810890269, -6.87291167075238e-05, 0.025763159456646034, 3.321053092186286e-20] final [500.8962865066968, 459.2018322456855, 500.4898300644422, -7.155794374524434e-05, 0.025693256676903437, 3.2241737022348384e-20] last 24 time mean [500.89628650669664, 459.2018292480463, 500.48865583670204, -7.053799661514281e-05, 0.025697027466671348, 3.23957046273482e-20] max relative Q/E errors [1.6653345369377348e-15, 3.74896204746733e-07]
+flux check 1 0.04 out/in [0.0008049434650576001, 0.007663364947541809] return/out 9.520376622963743 continuity residual 7.408148022163084e-13
+capture 1 0.04 initial [500.8963251183185, 459.2019128040311, 500.48291970064867, -6.87291167075238e-05, 0.025763159456646034, 3.321053092186286e-20] final [500.89632511831775, 459.20200851500067, 500.48977812213025, -7.077212272617566e-05, 0.025696992284339488, 3.2241737022348384e-20] last 24 time mean [500.89632511831763, 459.2020495763443, 500.4886442633206, -7.030335992669528e-05, 0.025698108221440242, 3.23957046273482e-20] max relative Q/E errors [1.887379141862766e-15, 3.73897275141033e-07]
+flux check 1 0.02 out/in [0.0002114807228119854, 0.0018624288673456794] return/out 8.806612927086746 continuity residual 7.117058023115683e-13
+capture 1 0.02 initial [500.8963251183185, 459.2019128040311, 500.48291970064867, -6.87291167075238e-05, 0.025763159456646034, 3.321053092186286e-20] final [500.896325118317, 459.20190722501445, 500.48457064879165, -6.865559660586547e-05, 0.025749346545573232, 3.224198053175288e-20] last 24 time mean [500.8963251183168, 459.20191793547565, 500.48431563618846, -6.89475435174997e-05, 0.025747677018195542, 3.2396234981495304e-20] max relative Q/E errors [4.3298697960381105e-15, 2.306044977196109e-08]
+flux check -1 0.04 out/in [0.0008049438918433356, 0.0076632812524262016] return/out 9.520267598872206 continuity residual 7.195868419629815e-13
+capture -1 0.04 initial [500.8963251183185, 459.2019128050205, 500.48291970064867, -6.87291167075238e-05, 0.025763159456646034, 3.321053092186286e-20] final [500.8963251183184, 459.20200845890963, 500.4897780380091, -7.076963219292861e-05, 0.025696994294410747, 3.2241737022348384e-20] last 24 time mean [500.896325118318, 459.20204955845793, 500.48864423922174, -7.03027379218381e-05, 0.025698109044364092, 3.23957046273482e-20] max relative Q/E errors [3.219646771412954e-15, 3.738972660372042e-07]
+ALL CAPTURE CHECKS PASSED
+paired sideband 1 eigenvalues [(0.07567091987019735+0.01850616955123696j), (5.268611102948739e-10+0.06052271770307205j), (2.5374098655550625e-10-0.02634255965289057j), (1.2260367721061982e-10+0.06844967144045133j)] residual 1.1598020018346328e-15
+paired sideband 2 eigenvalues [(0.10662474187590038+0.03375384342854943j), (2.753326261428768e-09+0.15556497155253526j), (-4.079822035762959e-10+0.15682565604207j), (-2.8273203223072585e-11+0.15697740179947198j)] residual 1.3693946300543765e-15
+eigen flux check 0.04 out/in [1.7298723502716307, 0.0027821669750421464] return/out 0.0016083076734565304 continuity residual 4.647518264330741e-13
+eigen-seeded capture 0.04 lambda (0.10662474187590038+0.03375384342854943j) sideband amplitudes every 4 units [np.float64(0.0030257894221223805), np.float64(0.004633082047880984), np.float64(0.007100177762320911), np.float64(0.010873412197980676), np.float64(0.01666328027947305), np.float64(0.025520397472512068), np.float64(0.03911357934555843), np.float64(0.05990667767888728), np.float64(0.0918142478782696), np.float64(0.14063306154303182), np.float64(0.21551506601889636), np.float64(0.33014159742507065), np.float64(0.5058640276030836), np.float64(0.7748321516021317), np.float64(1.1856399922287881), np.float64(1.8010188841951347), np.float64(2.611116916543105), np.float64(3.0834198430109296), np.float64(3.0026533547979404), np.float64(2.8191437694988806), np.float64(1.9734509258281796), np.float64(1.4076685949848438), np.float64(0.9526933664928545), np.float64(0.8103348250222128), np.float64(0.8383481141674287), np.float64(1.0736382937012843), np.float64(1.5502021333866836), np.float64(2.205518536008165), np.float64(2.8939038839826545), np.float64(3.1066330712581136), np.float64(2.944194249922861), np.float64(2.485450220592933), np.float64(1.6023175063265511), np.float64(1.173293332765029), np.float64(0.820791324560718), np.float64(0.6993028333901509)] final [500.8964211690599, 459.2015332815969, 498.7559255679634, 0.00028447493842427427, 0.021551221492245823, 5.753025850414838e-32] last 24 time mean [500.8964211690598, 459.2003072419768, 498.90980256698623, -0.0003951953491125033, 0.01968927289869066, 5.738401113289838e-32] max relative Q/E errors [2.886579864025407e-15, 9.23644286021652e-06]
+eigen flux check 0.02 out/in [1.7325855490958106, 0.0005656344183351104] return/out 0.00032646839206889363 continuity residual 5.186964139453076e-13
+eigen-seeded capture 0.02 lambda (0.10662474187590038+0.03375384342854943j) sideband amplitudes every 4 units [np.float64(0.0030240156714052492), np.float64(0.0046319132016464), np.float64(0.007096309327320103), np.float64(0.01086986950529871), np.float64(0.01665309630672544), np.float64(0.025509041600185526), np.float64(0.03908185463429924), np.float64(0.0598659635918812), np.float64(0.09171900503352569), np.float64(0.1404988533788532), np.float64(0.21524949183505826), np.float64(0.32973790153095117), np.float64(0.5051485255546486), np.float64(0.7737032967797652), np.float64(1.1837450251229646), np.float64(1.7980294192914161), np.float64(2.607403287485133), np.float64(3.0824852001495526), np.float64(3.002254305131531), np.float64(2.8216690122874963), np.float64(1.977824916578367), np.float64(1.4109002854522272), np.float64(0.9541969785664997), np.float64(0.8104953287520626), np.float64(0.8367605868039376), np.float64(1.069901766750909), np.float64(1.5440142429196244), np.float64(2.197817407768485), np.float64(2.887282792354737), np.float64(3.1073845942774523), np.float64(2.945282689183466), np.float64(2.4969388387016522), np.float64(1.6082418122634587), np.float64(1.179398332471732), np.float64(0.8232188106006388), np.float64(0.7001992742312183)] final [500.8964211690598, 459.2016971206018, 498.7509958365826, 0.0002821847079947409, 0.021528614789342655, 5.752970943895978e-32] last 24 time mean [500.8964211690599, 459.2013882029273, 498.9055998494061, -0.0003978825846070837, 0.01968869551264675, 5.738311770006689e-32] max relative Q/E errors [3.1086244689504383e-15, 2.3705455070022197e-06]
+PAIRED REPLAY COMPLETE
+===== END FILE results.txt =====
+
