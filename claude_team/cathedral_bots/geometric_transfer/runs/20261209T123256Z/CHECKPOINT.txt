@@ -1,0 +1,336 @@
+===== BEGIN FILE REPORT.md =====
+# Geometric transfer — full-clock modulational branch and localized texture
+Run 20261209T123256Z. Conditional constructive result; manager review/reproduction requested. No RH work.
+
+## Source and scope
+Read AGENTS blob a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and opening 100 lines RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Private title search returned no matches; recent Library listing recovered previous geometric_transfer 112309Z, manager 120921Z, energy_exchange 114841Z, hidden_selector 114335Z and source_interactions 121431Z. Read reports and materialized all seven requested Dec8 packages, principal report openings including final_two. Prior exact branch GitHub individual file paths returned 404 (not evidence of absent bundled checkpoint); use recovered prior.py in this package. Original NOV7 source research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, verified blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Prior script executes only geometry prefix stripping Delta and eta. Manager's latest fixed-charge quintet classification is complementary; do not identify a localized excited branch with global ground state. Sibling collision and Wilson screening results are different conditional extensions, not inputs. No target or measured numbers used. Retain previous explicitly hypothesized axial half-line with J-swapped hidden tail, g=(pi/e)^2, equal stripped gains, canonical time and core-localized portal. Neither physical interface, gain nor time is derived. No electromagnetic identification.
+
+## 1. Full clock sideband test of previous chiral candidate
+For one-winding periodic orbit with charges one and two and common time phase Omega/2, h=E^T(Ra)^2/sqrt(N), D=2 E^T diag(Ra)R/sqrt(N). The real derivative of the portal potential gradient at (a,b) is A v+B conj(v), where
+
+    A = [[D*D/2,-D*],[-D,0]],
+    Bzz = -2 R^T diag(E(b-h/2))R/sqrt(N), Bzy=Byz=Byy=0.
+
+Here * is adjoint, and h and b are complex. Fourier convolution couples sideband j of the carrier to the conjugate of sideband -j; the combined core Hessian C=[[A,B],[conj(B),conj(A)]] is Hermitian. Each of 13 independent pairs has stiffness k plus charge-dependent native clock eigenvalue at winding m±j (z), 2m±j (y), plus swapped hidden tail stiffness; core correction (-2,+2) per hidden quartet. In co-rotating frame each complexified component obeys q''-2 i freq q'+(K-freq²)q=0; freq=(Omega/2,Omega,-Omega/2,-Omega) on appropriate blocks. Dark source directions in each eigenspace are free and decoupled. For growing mode exp(lambda t), d=stiff+(lambda-i freq)^2. Axial free recurrence g r²-(d+2g)r+g=0. For Re lambda>0, no root lies on unit circle (if d is real, either imaginary part of lambda-i freq vanishes, then d>0, or Re lambda=0); exactly one root has modulus <1. Infinite boundary equation is det[C+diag(d+g(1-r)+core)]=0. This eliminates the entire infinite tail exactly in this conditional model. It does not certify a numerical root; complex Newton/SVD are not interval arithmetic. Return multiplier for period 4pi/Omega would be exp(lambda 4pi/Omega), if eigenpair is exact.
+
+Replayed prior branch solver, 16 finite-difference portal derivative tests, 26 independent paired-sideband finite truncation propagations (L=10,20). At fraction .99, previously chiral stationary solution reproduced. j=1,2 show late growth .0606,.1061; finite shift-invert eigenpairs at L20 converge to infinite-tail candidates lambda1=.07567091978285688+.018506169563840637i and lambda2=.1066247418583209+.03375384342873256i; max tail moduli .66139631448,.54830620205; minimum singular values ~3.47e-16,3.21e-15. Finite eigen residuals <2e-15. No complete eigen census of other sidebands; no rigorous complex root enclosure. Strong numerical evidence that old one-winding persistence concealed instability outside its invariant subspace. No fitted coefficients.
+
+## 2. Constructive repair: release the clock profile itself
+At same previously declared frequency, allow all 24 vertex and hidden Fourier windings, with sz=S(dz)>0, sy=S(dy)+core>0, W=sy^-1-I/2, S(d)=(d+sqrt(d(d+4g)))/2. At each winding let B_m be orthonormal basis of ran((R sz_m^-1/2)^T), G_m=R sz_m^-1/2 B_m. On complex unit sphere x in direct sum of 24 rank-8 spaces define z=IFFT(G_m x_m), h=FFT(E^T z^2) using unitary transforms and elementwise square. F=<h,W h>. Derivative is grad_m=4 G_m^T FFT(conj(z) E IFFT(W h))_m (real Euclidean inner product). A positive maximum exists by compactness whenever a positive witness exists; a single-winding witness is sufficient since it embeds into full sphere. At any critical point with F>0, grad F=4F x; set a_m=sz_m^-1/2 B_m x_m/sqrt(2F), b=sy^-1 FFT(E^T (IFFT(Ra))^2). Then the exact full boundary stationary equations follow by the derivative and homogeneity, and exponential tails t(d)^l satisfy free axial recurrence. This is a full nonlinear candidate construction without restricting clock orientation or amplitude ratios; fixed frequency and axial interface remain declared, no global maximizer certified. Dark modes cannot improve a positive maximum because projection onto bright subspace and renormalization increases homogeneous F.
+
+Eight random/localized optimization starts (one stalled at gradient residual ~1.1e-5; retained), other seven F=.01112841816663 versus old single-winding F=.00430749969665. Best root residual 1.735e-7. Charge 209.2310, integrated hidden classical P5 norm fraction .02112413, signed overlap -4.18e-10 (effectively zero at solver precision), real-clock IPR .19250037 versus uniform 1/24, winding IPR .21215763. Thus the full-clock solution selects a nonuniform localized clock texture in this stationary variational problem; it does not retain a resolved signed chiral current. Current is Im(sum b3* b5/(1-t3 t5))/integrated hidden norm, not physical flux. P5 fraction is a norm fraction, not a quantum reverse transition probability. New branch has different Q, so no claim that it is dynamically accessible from old orbit without radiating charge. Full-clock conservative leapfrog at L32, matched perturbation (relative 1e-5), dt .02 and .01, t120: max boundary departure 1.502e-4 and 7.753e-5, relative energy residual 2.179e-8 and 1.363e-9, relative charge residual <1.8e-15. Finite-time persistence, not spectral stability or attractor. This branch has no asymptotic physical phase selection, and a Hamiltonian flow cannot have an ordinary dissipative finite-dimensional attractor. No independent replay or proof of gate closure. Initial attempt at starting streamed command unsupported by runtime; reran synchronously, both final scripts passed.
+
+## 3. Next repair / manager handoff
+Independently reproduce both scripts, then use an interval residual or analytic argument-principle enclosure for the two unstable roots; find charge-matched full-clock solutions by continuation, compute all-winding Bogoliubov spectrum about their nonuniform profile, and seed unstable sideband from old branch in an extended charge-conserving radiative domain. Track radiated charge and actual residual core Q and current, not just stationary norm ratio. Seek a second chiral bifurcation of the full-texture branch at fixed Q via phase Hessian. If no resolved chiral attractor, investigate conditional scattering/capture rather than further selecting a prepared phase. No Delta, thermal rate, or absolute charge inserted. This is not a qualifying independently reproduced breakthrough. No original repository files or RH archives changed.
+
+Reproduce from this bundle: copy original NOV7 blob via `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py`. Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u sidebands.py nov7.py` and same for `full_texture.py`. Python NumPy SciPy, prior.py included. Exact stdout in results.txt and texture_results.txt. Numerical roots/basis signs may vary. No target values printed by new scripts. No CI claim.
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE prior.py =====
+"""Complex self-consistent bound modes, conditional half-line extension. See REPORT."""
+import numpy as np, sys,hashlib
+from pathlib import Path
+from scipy.linalg import eigh
+from scipy.optimize import minimize
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(l for l in raw.decode().split('# All 4096 codewords')[0].splitlines() if not l.startswith(('Delta=','eta='))),ns)
+P3,P5,U,H= [ns[x] for x in ('P3','P5','Uh','Hbits')]; pts,faces=ns['points'],ns['faces']; W=np.zeros((20,20));cen=np.array([pts[f].sum(axis=0) for f in faces])
+for i in range(20):
+ for j in range(i+1,20):
+  common=set(faces[i])&set(faces[j]);
+  if len(common)==1: W[i,j]=np.sign(pts[next(iter(common))]@np.cross(cen[i],cen[j]));W[j,i]=-W[i,j]
+J=W/np.sqrt(15); C2=(15*np.eye(64)-H)*(U@J@U.T)
+assert np.linalg.norm(J@J+P3+P5)<1e-12;assert np.linalg.norm(C2@U-U@J/2)<1e-12
+E3=eigh(P3)[1][:,-4:];E=np.c_[E3,J@E3];assert np.linalg.norm(E.T@E-np.eye(8))<1e-12
+idx=np.concatenate([np.arange(ns['geom'][n]['offset'],ns['geom'][n]['offset']+ns['geom'][n]['V']) for n in ns['names']]);K=(ns['D']@ns['D']+ns['Cbridge'])[np.ix_(idx,idx)]; k,V=eigh(K);R=ns['C']@ns['Plinear']@V
+# drop the exact dark direction(s) only when R row norm is zero; work with all positive shifted stiffness.
+g=ns['r']**2;theta=ns['theta'];N=ns['N'];m=np.argmin(2-2*np.cos(theta-2*np.pi*np.arange(N)/N));c1=2*g*(1-np.cos(theta-2*np.pi*m/N));c2=2*g*(1-np.cos(2*theta-4*np.pi*m/N));
+# Dark low-frequency modes: remove entire null spaces of R within each eigenspace of K.
+kr=[];rr=[]
+for val in np.unique(np.round(k,9)):
+ inds=np.where(abs(k-val)<1e-8)[0];a,s,b=np.linalg.svd(R[:,inds],full_matrices=False);good=s>1e-10
+ for j in np.where(good)[0]:kr.append(k[inds].mean());rr.append(a[:,j]*s[j])
+k=np.array(kr);R=np.array(rr).T;print('bright modes',len(k),'rank',np.linalg.matrix_rank(R,tol=1e-10),'k range',min(k),max(k));
+def S(d):return (d+np.sqrt(d*(d+4*g)))/2
+def t(d):return 2*g/(d+2*g+np.sqrt(d*(d+4*g)))
+rng=np.random.default_rng(20261209)
+# Fixed fractions of the lowest hidden continuum threshold, no target inputs.
+for frac in [.25,.5,.75,.9,.99]:
+ om=frac*np.sqrt(3+c2);dz=k+c1-om**2/4;dy=np.r_[np.repeat(5+c2-om**2,4),np.repeat(3+c2-om**2,4)];sz=S(dz);sy=S(dy)+np.r_[np.repeat(-2.,4),np.repeat(2.,4)]; assert min(sz)>0 and min(sy)>0
+ w=1/sy-.5;A=R/np.sqrt(sz);L,s,B=np.linalg.svd(A,full_matrices=False);rank=np.count_nonzero(s>1e-10);B=B[:rank].T;G=A@B; assert np.linalg.norm(A-G@B.T)<1e-10
+ def calc(x):
+  z=G@x;h=E.T@(z*z)/np.sqrt(N); f=np.vdot(h,w*h).real;grad=4*G.T@(np.conj(z)*(E@(w*h)))/np.sqrt(N);return f,grad,h
+ def solve(seed,real):
+  n=rank
+  def fg(v):
+   x=v if real else v[:n]+1j*v[n:]; r=np.linalg.norm(x);x=x/r; f,gr,_=calc(x); gr=(gr-4*f*x)/r
+   return -f,-gr.real if real else -np.r_[gr.real,gr.imag]
+  v=seed.real if real else np.r_[seed.real,seed.imag];res=minimize(fg,v,jac=True,method='BFGS',options={'gtol':1e-11,'maxiter':500});v=res.x;x=v if real else v[:n]+1j*v[n:];x=x/np.linalg.norm(x);f,grad,h=calc(x);err=np.linalg.norm(grad-4*f*x);return f,x,err
+ real=[solve(rng.normal(size=rank),True) for j in range(12)];complexes=[solve(rng.normal(size=rank)+1j*rng.normal(size=rank),False) for j in range(24)];f,x,err=max(complexes,key=lambda a:a[0]);fr,xr,er=max(real,key=lambda a:a[0]);print('fraction',frac,'W3,W5',w[0],w[-1],'F real,complex',fr,f,'err',er,err,'complex purity',abs(x@x));
+ # Real phase perturbation Hessian for best real solution, normalized sphere.
+ z=G@xr;h=calc(xr)[2];D=2*E.T@np.diag(z)@G/np.sqrt(N);Hphase=2*D.T@np.diag(w)@D-4*G.T@np.diag(E@(w*h))@G/np.sqrt(N)-4*fr*np.eye(rank);print('phase Hessian spectrum',np.linalg.eigvalsh(Hphase));
+ if f<=0:continue
+ a=(B@x)/np.sqrt(sz)/np.sqrt(2*f);h=E.T@((R@a)**2)/np.sqrt(N);b=h/sy;res=sz*a-2*R.T@(np.conj(R@a)*(E@(b-h/2)))/np.sqrt(N);print('boundary residual',np.linalg.norm(res)/np.linalg.norm(sz*a));assert np.linalg.norm(res)/np.linalg.norm(sz*a)<2e-6
+ # exact geometric series on infinite half-line, including cross-sector current.
+ tz,ty=t(dz),t(dy);nz=np.sum(abs(a)**2/(1-tz**2));ny=np.sum(abs(b)**2/(1-ty**2));cross=np.vdot(b[:4],b[4:])/(1-ty[0]*ty[4]);# J E5=-E3; i J/2 expectation = Im <b3,b5>
+ curr=cross.imag/ny;local=np.vdot(U@E@b,1j*C2@(U@E@b)).real/np.vdot(b,b).real;assert abs(local-np.vdot(b[:4],b[4:]).imag/np.vdot(b,b).real)<1e-12
+ p5=np.sum(abs(b[4:])**2/(1-ty[4:]**2))/ny
+ charge=om/2*nz+2*om*ny;print('integrated hidden current',curr,'local',local,'P5 norm fraction',p5,'charge',charge,'vertex/hidden norm',nz/ny)
+ # If maxima are degenerate, find current distribution for individually stationary roots.
+ best=[r for r in complexes if r[0]>0 and r[2]<1e-7];currs=[];pur=[]
+ for fv,xv,ee in best:
+  hv=calc(xv)[2]/(2*fv);bv=hv/sy;nv=np.sum(abs(bv)**2/(1-ty**2));currs.append((np.vdot(bv[:4],bv[4:])/(1-ty[0]*ty[4])).imag/nv);pur.append(abs(xv@xv))
+ print('stationary complex starts',len(best),'current range',min(currs,default=np.nan),max(currs,default=np.nan),'purity range',min(pur,default=np.nan),max(pur,default=np.nan))
+ if frac==.99:
+  # sphere-constrained ascent is only an algorithmic orientation selector.
+  def ascent(x):
+   x=x/np.linalg.norm(x)
+   for it in range(2500):
+    fv,gr,hv=calc(x); v=gr-4*fv*x
+    if np.linalg.norm(v)<1e-10:break
+    # backtracking, no physical timestep is assigned.
+    step=1/max(np.linalg.norm(gr),1e-10)
+    while True:
+     xx=x+step*v;xx/=np.linalg.norm(xx)
+     if calc(xx)[0]>=fv+1e-4*step*np.vdot(v,v).real-1e-16:break
+     step*=.5
+    x=xx
+   return calc(x)[0],it,abs(x@x)
+  for eps in [1e-3,1e-2]:
+   print('perturbed real stationary ascent',eps,ascent(xr+1j*eps*rng.normal(size=rank)))
+  # Nonlinear conservative evolution in invariant winding; no imposed damping.
+  def evolve(L,dt,eps):
+   l=np.arange(L)[:,None];z=a*tz**l;y=b*ty**l;zd=-1j*om/2*z;yd=-1j*om*y
+   z[0]+=eps*np.linalg.norm(a)*(rng.normal(size=len(a))+1j*rng.normal(size=len(a)))/np.sqrt(2*len(a))
+   def axial(x):
+    d=x[1:]-x[:-1];out=np.zeros_like(x);out[:-1]+=g*d;out[1:]-=g*d;return out
+   kz=k+c1;ky=np.tile(dy+om**2,(L,1));ky[0]+=np.r_[np.repeat(-2.,4),np.repeat(2.,4)]
+   def force(z,y):
+    x=R@z[0];h=E.T@(x*x)/np.sqrt(N);fz=-kz*z+axial(z);fy=-ky*y+axial(y);fz[0]+=2*R.T@(x.conj()*(E@(y[0]-h/2)))/np.sqrt(N);fy[0]+=h;return fz,fy
+   def obs():
+    h=E.T@((R@z[0])**2)/np.sqrt(N);en=.5*(np.sum(abs(zd)**2+kz*abs(z)**2)+np.sum(abs(yd)**2+ky*abs(y)**2)+g*(np.sum(abs(np.diff(z,axis=0))**2)+np.sum(abs(np.diff(y,axis=0))**2)))+.25*np.vdot(h,h).real-np.vdot(y[0],h).real
+    q=-(np.vdot(z,zd)+2*np.vdot(y,yd)).imag;cur=np.vdot(y[:,:4],y[:,4:]).imag/np.vdot(y,y).real;return en,q,cur
+   en,q,cu=obs();fz,fy=force(z,y);mxE=mxQ=mxD=0.;samples=[]
+   for i in range(round(120/dt)):
+    zd+=dt/2*fz;yd+=dt/2*fy;z+=dt*zd;y+=dt*yd;fz,fy=force(z,y);zd+=dt/2*fz;yd+=dt/2*fy
+    if (i+1)%round(10/dt)==0:
+     e0,q0,c0=obs();mxE=max(mxE,abs(e0/en-1));mxQ=max(mxQ,abs(q0/q-1));ref=a*np.exp(-1j*om*(i+1)*dt/2);ov=np.vdot(ref,z[0]);dist=np.linalg.norm(z[0]-ref*ov/abs(ov))/np.linalg.norm(a);mxD=max(mxD,dist);samples.append((round((i+1)*dt),float(dist),float(c0)))
+   print('dynamic',L,dt,eps,'energy charge err',mxE,mxQ,'max distance',mxD,'samples',samples)
+   assert mxE<.01 and mxQ<1e-10
+  for L,dt,eps in [(96,.02,0),(96,.02,1e-5),(128,.01,1e-5)]:evolve(L,dt,eps)
+print('FINAL ASSERTIONS PASSED')
+===== END FILE prior.py =====
+
+===== BEGIN FILE sidebands.py =====
+"""Paired clock sidebands of previous conditional localized orbit."""
+import sys
+from pathlib import Path
+from scipy.sparse import diags, block_diag, bmat, csr_matrix, eye, kron
+from scipy.sparse.linalg import expm_multiply, eigs
+from scipy.optimize import root
+# Replay previous stationary solver, without its trajectory loop.
+exec(Path('prior.py').read_text().split(' if frac==.99:')[0])
+assert frac==.99 and f>0
+n=len(a);D=2*E.T@np.diag(R@a)@R/np.sqrt(N)
+A=np.block([[D.conj().T@D/2,-D.conj().T],[-D,np.zeros((8,8))]])
+B=np.zeros((n+8,n+8),complex);B[:n,:n]=-2*R.T@np.diag(E@(b-h/2))@R/np.sqrt(N)
+C=np.block([[A,B],[B.conj(),A.conj()]])
+assert np.linalg.norm(C-C.conj().T)<1e-10
+# Check the actual portal gradient derivative in arbitrary complex directions.
+def grad(z,y):
+ x=R@z;hh=E.T@(x*x)/np.sqrt(N)
+ return np.r_[2*R.T@(x.conj()*(E@(hh/2-y)))/np.sqrt(N),-hh]
+rng=np.random.default_rng(20261209)
+for _ in range(16):
+ v=rng.normal(size=n+8)+1j*rng.normal(size=n+8);eps=1e-6
+ fd=(grad(a+eps*v[:n],b+eps*v[n:])-grad(a-eps*v[:n],b-eps*v[n:]))/(2*eps)
+ er=np.linalg.norm(fd-A@v-B@v.conj())/np.linalg.norm(fd);assert er<1e-7
+print('16 portal derivative checks passed',flush=True)
+tail=np.r_[k,[5]*4,[3]*4];core=np.tile(np.r_[np.zeros(n),[-2]*4,[2]*4],2);freq=np.r_[[om/2]*n,[om]*8,[-om/2]*n,[-om]*8]
+def clock(j):return np.r_[[2*g*(1-np.cos(theta-2*np.pi*(m+j)/N))]*n,[2*g*(1-np.cos(2*theta-2*np.pi*(2*m+j)/N))]*8]
+def evans(lam,stiff):
+ d=stiff+(lam-1j*freq)**2
+ r1=(d+2*g+np.sqrt(d*(d+4*g)))/(2*g);r2=1/r1;r=np.where(abs(r1)<abs(r2),r1,r2)
+ return C+np.diag(d+g*(1-r)+core),r
+for L in [10,20]:
+ for j in range(13):
+  stiff=np.r_[tail+clock(j),tail+clock(-j)];d=len(stiff);diag=np.tile(stiff-freq**2,L);diag[:d]+=core
+  axial=diags([-g*np.ones(L-1),g*np.r_[1,np.repeat(2,L-2),1],-g*np.ones(L-1)],[-1,0,1]);K=diags(diag)+kron(axial,eye(d))+block_diag((csr_matrix(C),csr_matrix(((L-1)*d,(L-1)*d))))
+  gyro=diags(2j*np.tile(freq,L));Z=csr_matrix(K.shape);I=eye(L*d);M=bmat([[Z,I],[-K,gyro]],format='csc')
+  v=np.zeros(M.shape[0],complex);rr=np.random.default_rng(123+j);v[:d]=rr.normal(size=d)+1j*rr.normal(size=d);v/=np.linalg.norm(v)
+  u=expm_multiply(M,v,start=0,stop=80,num=9,endpoint=True);norm=np.linalg.norm(u,axis=1);growth=np.log(norm[-1]/norm[-5])/40
+  ray=np.vdot(u[-1],M@u[-1])/np.vdot(u[-1],u[-1]);print('sideband',L,j,'norm80',norm[-1],'growth40to80',growth,'ray',ray,flush=True)
+  if growth>.025:
+   vals,vec=eigs(M,k=3,sigma=complex(max(.03,growth),ray.imag),tol=1e-9,maxiter=1000);ii=np.argmax(vals.real);lam=vals[ii];err=np.linalg.norm(M@vec[:,ii]-lam*vec[:,ii])/np.linalg.norm(vec[:,ii]);print('finite root',L,j,lam,err,flush=True);assert err<1e-6
+   if lam.real>1e-4:
+    def fun(x):
+     D0,_=evans(x[0]+1j*x[1],stiff);ev=np.linalg.eigvals(D0);z=ev[np.argmin(abs(ev))];return [z.real,z.imag]
+    sol=root(fun,[lam.real,lam.imag],tol=1e-10);ll=complex(*sol.x);D0,r=evans(ll,stiff);ss=np.linalg.svd(D0,compute_uv=False)[-1];print('infinite candidate',L,j,ll,'min singular',ss,'tail max',max(abs(r)),'root success',sol.success,flush=True)
+    if sol.success and ll.real>0:assert ss<1e-7 and max(abs(r))<1
+print('FINAL ASSERTIONS PASSED')
+===== END FILE sidebands.py =====
+
+===== BEGIN FILE full_texture.py =====
+"""Allow all 24 clock windings in the nonlinear source, not a prepared one-winding state."""
+import sys
+from pathlib import Path
+exec(Path('prior.py').read_text().split('rng=np.random.default_rng')[0])
+from scipy.fft import fft,ifft
+from scipy.optimize import minimize
+rng=np.random.default_rng(20261209)
+# All-winding generalization of the same conditional half-line Hamiltonian.
+om=.99*np.sqrt(3+c2); js=np.arange(N); cZ=2*g*(1-np.cos(theta-2*np.pi*js/N));cY=2*g*(1-np.cos(2*theta-2*np.pi*js/N));dz=k[None,:]+cZ[:,None]-om**2/4;dy=np.r_[[5]*4,[3]*4][None,:]+cY[:,None]-om**2
+sz=S(dz);sy=S(dy)+np.r_[[-2]*4,[2]*4];w=1/sy-.5;assert min(sz.ravel())>0 and min(sy.ravel())>0
+# x is the whitened bright boundary coordinate in each clock Fourier mode.
+Bs=[];Gs=[]
+for l in range(N):
+ A=R/np.sqrt(sz[l]);_,s,B=np.linalg.svd(A,full_matrices=False);rank=sum(s>1e-10);B=B[:rank].T;Bs.append(B);Gs.append(A@B)
+B=np.array(Bs);G=np.array(Gs);shape=(N,rank);d=N*rank
+
+def calc(x):
+ z=ifft(np.einsum('mfr,mr->mf',G,x),axis=0,norm='ortho');h=fft(z*z@E,axis=0,norm='ortho');f=np.vdot(h,w*h).real
+ p=ifft(w*h,axis=0,norm='ortho')@E.T;grad=4*np.einsum('mfr,mf->mr',G,fft(z.conj()*p,axis=0,norm='ortho'))
+ return f,grad,h
+
+def unpack(v):return (v[:d]+1j*v[d:]).reshape(shape)
+def pack(x):return np.r_[x.real.ravel(),x.imag.ravel()]
+def fun(v):
+ x=unpack(v);r=np.linalg.norm(x);x=x/r;f,gr,h=calc(x);return -f,-pack((gr-4*f*x)/r)
+x=rng.normal(size=shape)+1j*rng.normal(size=shape);x/=np.linalg.norm(x);v=rng.normal(size=shape)+1j*rng.normal(size=shape);eps=1e-6
+fd=(calc(x+eps*v)[0]-calc(x-eps*v)[0])/(2*eps);assert abs(fd-np.vdot(calc(x)[1],v).real)<1e-8
+sols=[]
+for seed in range(8):
+ if seed<4:x=rng.normal(size=shape)+1j*rng.normal(size=shape)
+ else:
+  # Spatially localized and carrier-wave clock starts, not exact branch seeds.
+  x=fft(np.exp(1j*2*np.pi*m*js/N)[:,None]*(rng.normal(size=shape)+1j*rng.normal(size=shape))*np.exp(-((js-(seed-4)*5+12)%24-12)**2/8)[:,None],axis=0,norm='ortho')
+ res=minimize(fun,pack(x),jac=True,method='L-BFGS-B',options={'gtol':1e-12,'ftol':1e-15,'maxiter':1800,'maxls':40});x=unpack(res.x);x/=np.linalg.norm(x);f,grad,h=calc(x);err=np.linalg.norm(grad-4*f*x);sols.append((f,x,err));print('seed',seed,'F',f,'err',err,'iterations',res.nit,'status',res.message,flush=True)
+f,x,err=max(sols,key=lambda q:q[0]);assert f>0 and err<2e-6
+a=np.einsum('mnr,mr->mn',B,x)/np.sqrt(sz)/np.sqrt(2*f);z=ifft(a,axis=0,norm='ortho')@R.T;h=fft((z*z)@E,axis=0,norm='ortho');b=h/sy
+p=ifft(b-h/2,axis=0,norm='ortho')@E.T;res=sz*a-2*fft(z.conj()*p,axis=0,norm='ortho')@R
+resid=np.linalg.norm(res)/np.linalg.norm(sz*a);assert resid<1e-5
+tz,ty=t(dz),t(dy);nz=np.sum(abs(a)**2/(1-tz**2));ny=np.sum(abs(b)**2/(1-ty**2));cross=np.sum(b[:,:4].conj()*b[:,4:]/(1-ty[:,:4]*ty[:,4:]));p5=np.sum(abs(b[:,4:])**2/(1-ty[:,4:]**2))/ny;Q=om/2*nz+2*om*ny
+clockpower=np.sum(abs(ifft(a,axis=0,norm='ortho'))**2,axis=1);print('full texture F, residual, Q, current, p5',f,resid,Q,cross.imag/ny,p5,'clock IPR',np.sum(clockpower**2)/sum(clockpower)**2,'winding IPR',np.sum(np.sum(abs(a)**2,axis=1)**2)/np.sum(abs(a)**2)**2,flush=True)
+# Full clock nonlinear conservative dynamics, fixed perturbation for resolution comparison.
+L=32; rr=np.random.default_rng(777);noise=rr.normal(size=a.shape)+1j*rr.normal(size=a.shape);noise*=1e-5*np.linalg.norm(a)/np.linalg.norm(noise)
+for dt in [.02,.01]:
+ l=np.arange(L)[:,None,None];Z=a*tz**l;Y=b*ty**l;Zd=-1j*om/2*Z;Yd=-1j*om*Y;Z[0]+=noise
+ kz=k[None,:]+cZ[:,None];ky=np.tile(np.r_[[5]*4,[3]*4][None,:]+cY[:,None],(L,1,1));ky[0]+=np.r_[[-2]*4,[2]*4]
+ def axial(q):
+  dd=g*np.diff(q,axis=0);out=np.zeros_like(q);out[:-1]+=dd;out[1:]-=dd;return out
+ def force(Z,Y):
+  z=ifft(Z[0],axis=0,norm='ortho')@R.T;h=fft(z*z@E,axis=0,norm='ortho');p=ifft(Y[0]-h/2,axis=0,norm='ortho')@E.T
+  Fz=-kz*Z+axial(Z);Fy=-ky*Y+axial(Y);Fz[0]+=2*fft(z.conj()*p,axis=0,norm='ortho')@R;Fy[0]+=h;return Fz,Fy,h
+ def obs(h):
+  en=.5*(np.sum(abs(Zd)**2+kz*abs(Z)**2)+np.sum(abs(Yd)**2+ky*abs(Y)**2)+g*(np.sum(abs(np.diff(Z,axis=0))**2)+np.sum(abs(np.diff(Y,axis=0))**2)))+.25*np.vdot(h,h).real-np.vdot(Y[0],h).real
+  q=-(np.vdot(Z,Zd)+2*np.vdot(Y,Yd)).imag;cur=np.vdot(Y[:,:,:4],Y[:,:,4:]).imag/np.vdot(Y,Y).real
+  return en,q,cur
+ Fz,Fy,h=force(Z,Y);en,q,cur=obs(h);me=mq=md=0
+ for it in range(round(120/dt)):
+  Zd+=dt/2*Fz;Yd+=dt/2*Fy;Z+=dt*Zd;Y+=dt*Yd;Fz,Fy,h=force(Z,Y);Zd+=dt/2*Fz;Yd+=dt/2*Fy
+  if (it+1)%round(10/dt)==0:
+   ee,qq,cc=obs(h);ref=a*np.exp(-1j*om*(it+1)*dt/2);ov=np.vdot(ref,Z[0]);dist=np.linalg.norm(Z[0]-ref*ov/abs(ov))/np.linalg.norm(a);me=max(me,abs(ee/en-1));mq=max(mq,abs(qq/q-1));md=max(md,dist);print('full dynamic',dt,(it+1)*dt,dist,cc,flush=True)
+ print('full dynamic errors',dt,me,mq,md,flush=True);assert me<1e-3 and mq<1e-10
+print('FINAL ASSERTIONS PASSED')
+===== END FILE full_texture.py =====
+
+===== BEGIN FILE results.txt =====
+bright modes 28 rank 8 k range 1.9999999999999976 8.999999999999995
+fraction 0.25 W3,W5 -0.244351460696414 -0.32791716202614607 F real,complex -2.35695451605819e-21 -7.142159597619414e-20 err 3.0397567568867145e-12 1.2780885284772796e-11 complex purity 1.8334120992928932e-09
+phase Hessian spectrum [-8.53220010e-03 -8.39917596e-03 -2.03923201e-03 -2.01666398e-03
+ -1.40477258e-05 -1.38788871e-05  7.93181992e-20  2.25646799e-19]
+fraction 0.5 W3,W5 -0.1992972391719392 -0.30769350138890916 F real,complex -6.402794686843289e-21 -1.636968461864934e-19 err 4.879718331296209e-12 1.736051325902912e-11 complex purity 0.7349108252580207
+phase Hessian spectrum [-6.26737582e-03 -6.15828282e-03 -1.29858331e-03 -1.28494134e-03
+ -8.55403833e-04 -8.39000907e-04 -1.28597522e-18 -3.21860703e-19]
+fraction 0.75 W3,W5 -0.07232825098722184 -0.25841111777547887 F real,complex -1.0809161826303629e-20 -1.1593474170651067e-19 err 7.82167168530153e-12 1.5428440612774725e-11 complex purity 0.9605304769516823
+phase Hessian spectrum [-3.34509408e-03 -3.27944216e-03 -9.53424353e-04 -9.44182528e-04
+ -1.08778738e-04 -1.06783151e-04 -8.81146401e-20  4.90576707e-19]
+fraction 0.9 W3,W5 0.14856256465516926 -0.1880465446838605 F real,complex 0.000985617303545593 0.0010387766732512446 err 1.0624265905475798e-11 9.700113122616512e-12 complex purity 0.11827461983712437
+phase Hessian spectrum [-7.84677464e-03 -5.01632986e-03 -2.95523088e-03 -1.04069686e-03
+ -7.76197281e-04 -1.68764290e-04 -1.57063843e-18  3.32519527e-04]
+boundary residual 2.3204787166705636e-09
+integrated hidden current -6.743612322437186e-11 local -6.261271802597799e-11 P5 norm fraction 0.014878912901119309 charge 2651.888717203463 vertex/hidden norm 0.24852152855512882
+stationary complex starts 24 current range -2.9545548262641758e-09 5.9968836395938255e-09 purity range 0.11827453246348302 0.11827464058057605
+fraction 0.99 W3,W5 0.5178697991144994 -0.06792251673053623 F real,complex 0.003992693508099529 0.004307499696651336 err 1.218800835356791e-10 1.3637107232678865e-10 complex purity 0.10992905806536916
+phase Hessian spectrum [-2.62414305e-02 -2.62414304e-02 -9.87404534e-03 -9.87404530e-03
+ -7.78130605e-04 -9.59518923e-18  3.13736255e-03  3.13736265e-03]
+boundary residual 8.116206633337178e-09
+integrated hidden current -6.866845261779374e-05 local -5.787519876223836e-05 P5 norm fraction 0.026645158971589013 charge 500.8962866148706 vertex/hidden norm 0.3877858231171157
+stationary complex starts 22 current range -6.866858065798852e-05 6.866886085345215e-05 purity range 0.10992902193751927 0.1099291105339512
+16 portal derivative checks passed
+sideband 10 0 norm80 2.239918778398511 growth40to80 0.004764062019743902 ray (-0.09912965282635+0.028546439228405423j)
+sideband 10 1 norm80 22.781307259435604 growth40to80 0.05982920693732776 ray (0.07525106820555712+0.02237185922859055j)
+finite root 10 1 (0.07567259470830716+0.018506090676641395j) 1.6459855836803187e-15
+infinite candidate 10 1 (0.07567091978285673+0.01850616956384039j) min singular 4.0307578149128815e-16 tail max 0.6613963144797407 root success True
+sideband 10 2 norm80 591.5484707208491 growth40to80 0.106017884475791 ray (0.10673017210483313+0.03383175826286369j)
+finite root 10 2 (0.10662475866943921+0.033753839673060594j) 1.5326777536769695e-15
+infinite candidate 10 2 (0.10662474185832141+0.03375384342873272j) min singular 4.765709361059948e-15 tail max 0.5483062020453748 root success True
+sideband 10 3 norm80 1.9068738175497868 growth40to80 0.0001762581984721223 ray (0.10252093430346157+0.06301602816823228j)
+sideband 10 4 norm80 2.0184018834287127 growth40to80 0.0005157928314632762 ray (0.220681141265972+0.05697971914808174j)
+sideband 10 5 norm80 2.1074922556207025 growth40to80 -8.566195376475785e-06 ray (-0.2045535395185056-0.12443472924282825j)
+sideband 10 6 norm80 2.0766404683278332 growth40to80 -7.315630136615617e-05 ray (0.16677931902288273+0.04634416554216302j)
+sideband 10 7 norm80 2.0875270867516527 growth40to80 -0.0006388614383695469 ray (-0.1951916248398389-0.01934543548752834j)
+sideband 10 8 norm80 2.1952912535320617 growth40to80 0.0002802952251925476 ray (0.06552420654702182+0.1525210701200949j)
+sideband 10 9 norm80 2.3277567752033517 growth40to80 0.0012251261729896825 ray (-0.1279661189789099-0.14268886447247592j)
+sideband 10 10 norm80 2.3916717044593545 growth40to80 0.00020844949437043915 ray (-0.002760714902904031+0.108042646329565j)
+sideband 10 11 norm80 2.3356342870043987 growth40to80 0.00011090277578914799 ray (-0.11307539772563079+0.008573643598877849j)
+sideband 10 12 norm80 2.388282917913289 growth40to80 -0.0006269592025703599 ray (0.0918886862852015+0.15952277229542972j)
+sideband 20 0 norm80 2.257308587039434 growth40to80 0.004754799725367297 ray (-0.0637379263910173+0.06152916504824433j)
+sideband 20 1 norm80 22.815847609896334 growth40to80 0.06056942651830487 ray (0.0759573164234272+0.015398048048077529j)
+finite root 20 1 (0.0756709196297258+0.018506169591309445j) 1.1723686654513302e-15
+infinite candidate 20 1 (0.07567091978285688+0.018506169563840637j) min singular 3.4696738919947063e-16 tail max 0.6613963144797407 root success True
+sideband 20 2 norm80 591.54001144482 growth40to80 0.10606779520815204 ray (0.10656377695256383+0.03396186364153556j)
+finite root 20 2 (0.1066247418579992+0.0337538434287768j) 1.5449078657687415e-15
+infinite candidate 20 2 (0.1066247418583209+0.03375384342873256j) min singular 3.2119538387188723e-15 tail max 0.5483062020453751 root success True
+sideband 20 3 norm80 1.8885455469593175 growth40to80 -3.2816007939927354e-05 ray (0.04754262323259521-0.011048353902800673j)
+sideband 20 4 norm80 1.9534916039601542 growth40to80 -0.0006802516979582355 ray (0.09859057899951293-0.014140855451642023j)
+sideband 20 5 norm80 2.0485311372355333 growth40to80 -0.0006168844514152265 ray (-0.1961978382724815-0.16731200076363983j)
+sideband 20 6 norm80 2.100876348918905 growth40to80 0.0006280484799261047 ray (0.06170267900156763+0.053254602857460184j)
+sideband 20 7 norm80 2.093561311992115 growth40to80 -0.00018640040548099056 ray (-0.021429963413799193+0.027180834255673855j)
+sideband 20 8 norm80 2.2494815495086193 growth40to80 0.0004856237902715108 ray (0.1594849283423059+0.07996258749091302j)
+sideband 20 9 norm80 2.3225906117560724 growth40to80 0.0003362692085788676 ray (0.02330123936999123-0.12277838142567847j)
+sideband 20 10 norm80 2.4090047523176112 growth40to80 0.0003335069250634838 ray (-0.03662085730244388+0.13608306849145116j)
+sideband 20 11 norm80 2.3852932471348405 growth40to80 8.593309749355912e-05 ray (-0.04568001453132312+0.024455360307875266j)
+sideband 20 12 norm80 2.385724034558172 growth40to80 -0.0006764803191405076 ray (-0.0061599144320587775+0.14822460200928617j)
+FINAL ASSERTIONS PASSED
+===== END FILE results.txt =====
+
+===== BEGIN FILE texture_results.txt =====
+bright modes 28 rank 8 k range 1.9999999999999976 8.999999999999995
+seed 0 F 0.011128418166630225 err 1.901046186852745e-08 iterations 150 status CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+seed 1 F 0.011128418166634436 err 5.709587653462614e-09 iterations 107 status CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+seed 2 F 0.011128418166633621 err 3.416210264975076e-09 iterations 103 status CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+seed 3 F 0.011127962239586682 err 1.0947247740253666e-05 iterations 61 status CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+seed 4 F 0.011128418166632936 err 5.5445099249359745e-09 iterations 100 status CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+seed 5 F 0.01112841816663223 err 3.2750746696396395e-09 iterations 117 status CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+seed 6 F 0.011128418166632459 err 1.3572142601766186e-08 iterations 139 status CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+seed 7 F 0.011128418166633222 err 2.4951344797962182e-09 iterations 102 status CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+full texture F, residual, Q, current, p5 0.011128418166634436 1.7349753433205908e-07 209.23102410478577 -4.1804872729980237e-10 0.021124129982957984 clock IPR 0.19250036920942884 winding IPR 0.21215763078523053
+full dynamic 0.02 10.0 9.628732394431919e-05 2.6612477684753594e-07
+full dynamic 0.02 20.0 9.715443032957338e-05 -3.5373682814754025e-08
+full dynamic 0.02 30.0 0.00010565049989342816 1.8133051740417812e-07
+full dynamic 0.02 40.0 0.00010578402702379843 1.8763243813651518e-07
+full dynamic 0.02 50.0 9.92429980114546e-05 -4.01422744968969e-09
+full dynamic 0.02 60.0 8.863595674263475e-05 -4.3732933016387904e-08
+full dynamic 0.02 70.0 0.00010509630667999384 -1.0278571923716551e-07
+full dynamic 0.02 80.0 0.00010211096975538841 -1.1545502135209053e-07
+full dynamic 0.02 90.0 8.660497581728101e-05 -2.838825619603385e-07
+full dynamic 0.02 100.0 8.963338726823334e-05 -5.751649432306723e-07
+full dynamic 0.02 110.0 0.00010829264264823682 -4.1242548609851563e-07
+full dynamic 0.02 120.0 0.00015017400266773776 9.672470874688301e-08
+full dynamic errors 0.02 2.179023739223851e-08 1.7763568394002505e-15 0.00015017400266773776
+full dynamic 0.01 10.0 2.421505557917824e-05 6.950360142904393e-08
+full dynamic 0.01 20.0 2.4424632851112333e-05 -4.671480684316097e-09
+full dynamic 0.01 30.0 2.6414857067494525e-05 4.7280367866929346e-08
+full dynamic 0.01 40.0 2.6367416236853422e-05 4.999607843777232e-08
+full dynamic 0.01 50.0 2.4788087972929286e-05 6.731554895219386e-09
+full dynamic 0.01 60.0 2.009600247702972e-05 6.047707358046263e-09
+full dynamic 0.01 70.0 3.496859569877813e-05 -3.590693968916727e-08
+full dynamic 0.01 80.0 3.3683267826461356e-05 2.5673479553986356e-08
+full dynamic 0.01 90.0 3.6909906964170035e-05 -2.2762139125782914e-08
+full dynamic 0.01 100.0 4.332181836281443e-05 -3.467355141095324e-07
+full dynamic 0.01 110.0 2.7428178519822086e-05 -2.336690702604007e-07
+full dynamic 0.01 120.0 7.753050751364958e-05 3.172726585033762e-07
+full dynamic errors 0.01 1.3631602513441976e-09 8.881784197001252e-16 7.753050751364958e-05
+FINAL ASSERTIONS PASSED
+===== END FILE texture_results.txt =====
