@@ -1,0 +1,61 @@
+# Conditional compact interacting ladder: connected current and physical Wilson susceptibility
+Manager independent reproduction requested. No physical gate closure, no RH work.
+Provenance: original NOV7 blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 verified by git hash-object. Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd, AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, compute acceleration 4107762f38fb4e83a1fdc84644a709bf345456b4 read. Seven specified Dec8 private archives retrieved and report openings inspected. Private search did not retrieve recent spectral worker ZIP; read public spectral 113653Z, gauge-pole 121915Z (compact Q161 local minima, no global measure mixing), source-interactions 121431Z (spectator screening), manager 120921Z bundle header. Full archive/CI reconciliation not performed.
+Construction: extend prior two-site ladder to five temporal slices; 49 positive native vertex modes x, 8 charge-two history modes y, H=diag(18^4,16^4), L=vertex restriction D^2+Cbridge, B=C Plinear V, b=(pi/e)^2. h=(Bx)^2 projected on both hidden quartets. Onsite U=x*Lx/2+y*Hy/2-Re(y*h)+||h||^2/4, link energy b/2(||x_v-exp(ia)x_u||^2+||y_v-exp(2ia)y_u||^2). Haar and Lebesgue, no independent bare curvature. Unit equal portal gains are hypothesis; zero is control. Completing square ||h-2y||^2/4+y*(H-2I)y/2 proves Gaussian domination, finite nonzero partition (L>=2 on retained modes). No measured inputs, target, Delta or H64 divisor. Constant vertex mode omitted (not claimed gauge), other cochains, original Q161 888 charged modes, entropy and clock holonomy omitted. Euclidean chronology, spatial extension and charge assignments hypothetical. Cannot combine sibling Q161 saddle without derived common measure; no saddle approximation used here.
+Proof: for edge a, z1=x_v* x_u, z2=y_v* y_u, conditional angular density exp(b Re(z1 exp(ia)+z2 exp(2ia))), independent edges given fields. J=S'=b Im(z1 exp(ia)+2z2 exp(2ia)), K=S''=b Re(z1 exp(ia)+4z2 exp(2ia)). Periodic integration by parts gives E[J|fields]=0, E[K|fields]=E[J^2|fields], E[exp(ina)J|fields]=in E[exp(ina)|fields]. Thus unconstrained angular-shift Hessian E[K]-Cov(J,J) exactly zero; off-diagonal terms also zero by conditional independence, NOT a photon pole. Nontrivial physical Wilson response survives: W_C=E[product_e m_e(n_e)], m_e(n)=E[exp(ina)|fields]. Mixed Ward E[W_C J_e]=in_e E[W_C], where W_C inside expectation denotes loop observable. Source s cos Phi in log weight gives physical susceptibility Var(cos Phi)=(1+Re W_2C)/2-(Re W_C)^2. Adjacent covariance uses (Re W_{C+D}+Re W_{C-D})/2-Re W_C Re W_D. This is physical source response distinct from gauge translation.
+Execution: exact conditional discrete angular heatbath 64/128 points, Metropolis-corrected HMC of all retained fields, eight chains per case, 2400 iterations, 25% burn, thin 2, 64 time/chain batches, jackknife adjacent covariance. Gradient FD and gauge checks. Initial 1600-step pilot four cases complete, private archive retains pilot code/log. Extended run timed out after three cases, fourth separately completed. CLI changed only to permit separate cases. W1 free .06040±.00251 and .06012±.00287, portal .04625±.00210 and .04386±.00214. Portal suppresses one-cell Wilson moment in both seeds. W2 imprecise, W3/W4 unresolved. Adjacent connected covariance free .00148±.00080 and .00110±.00093, portal .00082±.00071 and .00099±.00079; difference unresolved. Diagonal physical susceptibility free .49750/.49758, portal .49866/.49862. Mean K and current variance 3.48-3.50 free and 3.13-3.14 portal; cancel within 1.25e-14. Mixed Ward max 1.74e-15. HMC acceptance .843-.850. Approximate batch SE, no certified mixing or quadrature convergence, seeds and grids varied together. No alpha, continuum or physical pole. No independent CI or manager review.
+Next: conditional transfer/bridge reference to resolve longer loops rather than brute-force sampling; then matched static/dynamic conserved charge response in larger spatial graph. Coordinate with gauge-pole worker only when common normalized measure derived, not product of independently posited determinants.
+Reproduce: from repository git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Install NumPy SciPy mpmath. Decode base64 between markers to tar.gz, verify SHA256 de0615624b3223a0d20d137978eb83cf41d4521fda85fab922327fa595996a26, extract. For g in 0 1 and (seed,grid) in (61,64),(103,128), OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u run.py nov7.py 2400 g seed grid. Captured extended output.txt and final_single.txt included verbatim. Last digits platform dependent. Private backup includes pilot and fuller proof.
+BEGIN_BUNDLE
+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
+END_BUNDLE
