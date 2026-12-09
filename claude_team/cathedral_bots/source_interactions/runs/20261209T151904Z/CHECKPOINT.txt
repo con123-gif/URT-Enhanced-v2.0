@@ -1,0 +1,123 @@
+
+===== BEGIN FILE REPORT.md =====
+# B1 — minimal nonlinear Hopf charge carrier and native NOV7 spatial constraint audit
+20261209T151904Z. Conditional mathematical result, manager and Exact Certification review required. No physical gate closure, no RH work, no measured inputs, target insertion, Delta, fitted parameters or determinant divisor.
+
+## Provenance
+Read relevant excerpts of Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd, PROGRAMME, Gates registry, AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, manager OPEN_PROBLEMS blob 684fe61c3156e679f01bcf4f026477f2d08875a2 and latest manager report commit cda960dbede6126934461fe1f4fa1e39404e4297. MAP_SPEC blob c0ab67128b6463120e164f7578b47d8df79ffaaf (C10–C13). Latest own Q55 result, commit 08bc9f808250aa123184e629ee61afd5a6ae63b7, read public checkpoint and private report; previous two-edge tube 0a9caf2c136b8de626d6dfeb4c4e5bc46187cd42 and spectral normalization f06f7864696553808ac296823760e5f4c09da05a consulted. J1 flat report 5ded6e0e07d4f693615b33573d31643f2081a52c read, private archive recovered. All seven requested December 8 archives materialized; report openings and native source reviewed. December 9 PDF text and replay report excerpt inspected. Library title search did not recover ZIPs, listing did. Full historical and CI reconciliation incomplete. Original NOV7 blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 verified from the original-action package, geometry prefix only (Delta/eta assignments removed). Q55 sheet dimensions and four-dimensional eigenvalue-15 images taken from latest exact worker replay, not a new full Q55 replay here. Distinguish Q55, Q161 and NOV7 measures throughout.
+
+## 1. C11 quadratic extension: sharp carrier bound
+Take H=4+4 complexified with the native real A5 action and clock charge +2. Consider equivariant polynomial maps of total degree at most two into charge sheets +2,-2,+4,-4, with the standard positive target norm and no neutral sector. Global charge forces the +2 map to be L+ y, -2 to be conjugate(L- y), +4 to be holomorphic Q+(y), -4 to be conjugate(Q-(y)), where conjugate target representations are identified as needed. Write L=stack(L+,L-), Q=stack(Q+,Q-). On the unit sphere impose ||L y||^2+||Q(y)||^2=1, weaker than linear complex isometry C11. Homogeneity implies for all y, ||Q(y)||^2=(y*y)(y*R y), R=I-L*L. Therefore R>=0. Every holomorphic quadratic map has unique linearization B on Sym^2 H with Q(y)=B(y tensor y). Comparing independent monomials y_i y_j conjugate(y_k y_l), not merely the values on a finite set, yields B*B=(R tensor I+I tensor R)/2 restricted to Sym^2 H. Eigenvalues are (r_i+r_j)/2 for i<=j. Since L is A5 equivariant, R belongs to the commutant M2(C) tensor I4; its rank is 0,4,8. The rank of B is 36-(8-rank R)(9-rank R)/2, hence 0,26,36. The native +/-4 eigenvalue-15 spaces have dimension 8 together; even entire +/-4 sheets have total dimension 24. Both are too small for any nonzero Q. Thus within this fixed degree, norm and target family no mixed charge-four norm-preserving map exists even on the sphere. On all amplitudes the elementary radial scaling identity forces all quadratic maps to vanish even if enlarged. No restriction on arbitrary higher degrees, rational/nonpolynomial maps or additional charges claimed.
+
+Constructive minimal enlarged sphere map: with a=P3 y, b=P5 y, take a in charge+2, and (a tensor b, b tensor b) in charge+4, using the Hilbert tensor norm and symmetric square. Norm equals ||a||^2+(||a||^2+||b||^2)||b||^2=1. The 26-dimensional target consists of 4 tensor 4 plus Sym^2 4; representation 2*1+3+3prime+2*4+2*5. It is A5- and charge-equivariant, no fitted factor. This realizes the rank bound sharply, but is a new carrier, not native Q55 or v61. It does not preserve arbitrary-amplitude norm or canonical symplectic form and cannot be declared physical. It identifies exact extra representations needed rather than deleting modes. No dynamics for this added carrier selected.
+
+In the remaining linear +/-2 eigenvalue-15 family, both targets rank four, hence L is unitary between equal A5 carriers; on multiplicities L is U(2) after conjugating the negative output. This is real norm preservation only. Canonical symplectic pullback is Im(dy* (L+*L+ - L-*L-) dy') rather than Im(dy*dy'); the matrix has four +1 and four -1 eigenvalues. Likewise the charge moment is 2(||L+y||^2-||L-y||^2), not 2||y||^2. A complex-linear charge+2 map confined to a single rank-four eigenimage cannot be isometric on H8. Thus the real norm solution does not solve C11 in the Hilbert or canonical sense. Negative charges require actual antiparticle/canonical extension, not identification of the same variables. Native charge-two polynomials cannot produce an odd-charge generator: global phase alpha=pi acts trivially on the domain and by -1 on odd target. Include charge-one spectator variable if such a map is needed, or derive a new lift; no charge-unit quotient is inferred.
+
+## 2. C10/C12/C13 conditional pole calculation
+On a separately declared same-charge root source and matter line (no identification of the preceding mixed-charge map), native Q55 eigenenergy 15 gives a normalized source pole (z-15)^-1 with residue one. For an added Hermitian block [[15,g],[g,h]], h>0 source energy and g real, positivity holds if g^2<15h. Elimination yields (z-15-g^2/(z-h))^-1 with both Ward orders if both lines and g transform covariantly (tree dressing of prior run suffices on gauge orbit). Eigenpoles roots of z^2-(15+h)z+15h-g^2 and projected residues positive for g!=0. Formula follows directly from diagonalization; dependence on g persists under C11, and h and clock not derived. At g=0 the source pole has zero matter residue. C10 is compatible with many g; a pole C13 and source norm do not fix C12. This is an illustrative exact conditional source resolvent, NOT a physical photon pole. Keep Q55 energy convention separate from NOV7 and Q161.
+
+## 3. J1-flat handoff: edge gradients are not native arbitrary shifts
+Read actual geom_energy in NOV7: edge energy uses ||B2^T a||^2 (not full D^2), and the clock kinetic r^2||a_{j+1}-exp(i theta_j)a_j||^2/2 is present. Exact ranks from integer incidence for five connected spheres give sum rank B1=45 and ker B2^T=im B1^T. For a proposed shift a_j -> a_j + B1^T f_j, onsite energy unchanged. Clock difference changes by D_theta s with s_j=B1^T f_j. Equality for all configurations iff D_theta s=0 (set a=0 suffices). Thus s_{j+1}=exp(i theta_j)s_j; periodicity allows 45 complex constant-transport shifts only if holonomy exp(i sum theta)=1, otherwise none. This is a symmetry of that fixed background, not arbitrary local f_j gauge invariance. Exact seam rank checks at +1,-1 give 1035 and 1080 complex nonzero clock-gradient action directions, respectively. The angular U(1) phase symmetry is distinct, cannot change radial magnitudes. No edge-gradient gauge quotient is available in the actual action for generic holonomy.
+
+Conditional canonical-time extension: for a flat complex coordinate x+iy, regular velocity Hessian in the charged matter kinetic gives independent px,py (no primary p=0 constraint); only temporal connection has primary p_A=0 and secondary total charge G=0. The pair (x,y) may have nonzero momentum even at G=0, e.g. x=1,y=0,px=1,py=0. To gauge translations explicitly, introduce complex auxiliary shift connection b(t) in the gradient subspace, kinetic ||D_t a-b||^2/2, b transforms by D_t s under shift and as charge-one under temporal U(1). Then variation of b sets gradient momenta zero; they commute among themselves and {G,px}=py,{G,py}=-px, so the semidirect algebra is first class (including appropriate primary auxiliary momenta). Gauge fixing gradient coordinates removes 45 complex cochain amplitudes; equivalently minimize over b in the gradient subspace. But this modifies the native clock action, and leaves four complex radial flat coordinates (two cochain constants plus two history parity uniforms), as in J1. Noncompact remaining radial directions still require a physical mechanism; neither charge zero nor auxiliary projection alone gives a normalized common native state. Not a canonical quantization derived from original Euclidean action. No deletion of the Q161 charged 196 zero modes or link determinant renormalization follows.
+
+## 4. Reproduction and next gap
+From repo root: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py; OPENBLAS_NUM_THREADS=1 python certificate.py nov7.py. Python, SymPy, NumPy, SciPy. Exact symbolic/rational incidence and Gram ranks, fixed geometry obtained via original convex-hull routine (floating geometry generation, exact incidence ranks thereafter); no claim of interval certification of geometric face construction. First Schur test compared unexpanded symbolic expressions structurally and failed; corrected to exact expanded difference, all assertions passed on complete rerun. Numerical original-prefix assertions are inherited. No independent CI or manager reproduction yet.
+
+Manager gap B1-Hopf26: owner Source Interactions, checker Exact Certification; needed inputs actual charge-one spectator rep, finite C10 source dynamics and unit source gauge measure. Next test: construct charge-one odd lift using the native 2I odd sectors (not arbitrary half-angle), compute its A5/2I representation, exact Gram and nontrivial current contact before combining with charged matter. Closure requires exact equivariance, canonical norm/current and uniquely fixed kinetic/coupling, not mere rank. B2 remains open: test actual v61/Q161 larger-carrier centralizer, physical non-Abelian generators and Higgs/stress couplings. J1-flat owner Proof Integration, checker Independent Audit, B1/C1 handoff: no arbitrary shift symmetry in native clock action; derive a spatial connection or physical confinement including four remaining flats, verify constraint algebra and normalizable common state. Gauge Pole/Spectral Normalization: do not transfer the 26-dim construction or clock shift count to the Q161 determinant. No physical gate closure, no qualifying notification.
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE certificate.py =====
+#!/usr/bin/env python3
+"""Exact certificates: minimal quadratic Hopf carrier and NOV7 flat shifts."""
+import sys, pathlib, hashlib, itertools as it
+import sympy as s
+import numpy as np
+from collections import Counter
+# Character of the standard real A5 four, from all even permutations on five letters.
+perms=[p for p in it.permutations(range(5)) if sum(p[i]>p[j] for i in range(5) for j in range(i+1,5))%2==0]
+chi=lambda p:sum(i==p[i] for i in range(5))-1
+sq=lambda p:tuple(p[p[i]] for i in range(5))
+assert len(perms)==60 and sum(chi(p)**2 for p in perms)==60
+# 4+4 symmetric square: multiplicities 3 of 1, 3 of 4, 3 of 5, 1 each of 3 and 3'.
+# 4 tensor 4 = 1+3+3'+4+5; sym^2 4=1+4+5.
+classes=Counter((chi(p),chi(sq(p))) for p in perms)
+assert classes==Counter({(4,4):1,(0,4):15,(1,1):20,(-1,-1):24})
+print('A5 character class counts',sorted(classes.items()))
+for rank in (0,4,8):
+ R=s.diag(*([1]*rank+[0]*(8-rank)))
+ eig=[(R[i,i]+R[j,j])/2 for i in range(8) for j in range(i,8)]
+ count=sum(v!=0 for v in eig)
+ assert count==36-(8-rank)*(9-rank)//2
+ print('R rank',rank,'quadratic Gram rank',count,'eigenvalue counts',sorted(Counter(eig).items()))
+# Construct minimal rank-26 charge-four map from a,b in two copies of 4.
+# Tensor component weights: a_i b_j (16), b_i^2 (4), sqrt(2)b_i b_j (6).
+# Verify squared norm polynomial by coefficient comparison in independent norm variables.
+a=s.symbols('a0:4', nonnegative=True);b=s.symbols('b0:4', nonnegative=True)
+A=sum(a);B=sum(b)
+q=sum(x*y for x in a for y in b)+sum(x*x for x in b)+2*sum(b[i]*b[j] for i in range(4) for j in range(i+1,4))
+assert s.expand(q-(A+B)*B)==0
+print('rank-26 map norm identity: exact')
+# Local native NOV7 source; geometry only, no Delta or eta assignment executed.
+f=pathlib.Path(sys.argv[1]);raw=f.read_bytes();blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest();assert blob=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348',blob
+code=raw.decode().split('# The same 64 histories')[0]
+code='\n'.join(l for l in code.splitlines() if not l.startswith(('Delta=','eta=')))
+ns={'__name__':'native_geometry'};exec(compile(code,str(f),'exec'),ns)
+rs=[]
+for name,g in ns['geom'].items():
+ B1=s.Matrix(g['b1'].astype(int));B2=s.Matrix(g['b2'].astype(int));v,e,F=B1.rows,B1.cols,B2.cols
+ assert B1*B2==s.zeros(v,F)
+ r1,r2=B1.rank(),B2.rank();assert (r1,r2)==(v-1,F-1) and r1+r2==e
+ rs.append((name,v,e,F,r1,r2))
+print('exact native incidence ranks',rs);d=sum(x[4] for x in rs);assert d==45
+# Temporal covariant difference on charge-one flat coordinates, exact seam holonomies +1,-1.
+for u in (1,-1):
+ D=s.zeros(24)
+ for j in range(24):D[j,(j+1)%24]=1;D[j,j]=-1 if j!=23 else -u
+ r=D.rank();assert r==(23 if u==1 else 24)
+ assert (D.T*D).rank()==r
+ print('seam holonomy',u,'clock rank',r,'flat gradient action rank (complex)',d*r,'nullity',d*(24-r))
+# Canonical continuous-time extension: translation constraints and U(1) Gauss Poisson bracket.
+x,y,px,py=s.symbols('x y px py',real=True)
+G=x*py-y*px
+pb=lambda f,g:s.diff(f,x)*s.diff(g,px)-s.diff(f,px)*s.diff(g,x)+s.diff(f,y)*s.diff(g,py)-s.diff(f,py)*s.diff(g,y)
+assert pb(G,px)==py and pb(G,py)==-px and pb(px,py)==0
+assert pb(G,(px**2+py**2)/2)==0
+print('semidirect shift algebra {G,px}=py, {G,py}=-px; translation constraints absent unless new auxiliaries')
+print('native gradient modes 45 complex; after hypothetical complex shift quotient, 4 other complex flat modes remain')
+print('all assertions passed')
+# Norm vs symplectic pullback for +/-2 norm-preserving real-linear maps.
+P=s.diag(0,0,0,0,1,1,1,1);I=s.eye(8)
+assert (I-2*P).eigenvals()=={1:4,-1:4}
+print('mixed linear Hopf norm map symplectic signature', (I-2*P).eigenvals())
+# Conditional charge-matched source Schur complement; h and g remain symbolic.
+z,h,g=s.symbols('z h g', real=True)
+M=s.Matrix([[15,g],[g,h]])
+assert s.expand((z*s.eye(2)-M).det()-(z*z-(15+h)*z+15*h-g*g))==0
+assert s.simplify((z*s.eye(2)-M).inv()[0,0]-1/(z-15-g*g/(z-h)))==0
+print('conditional Schur polynomial',s.expand((z*s.eye(2)-M).det()))
+print('Schur and symplectic assertions passed')
+===== END FILE certificate.py =====
+
+===== BEGIN FILE results.txt =====
+A5 character class counts [((-1, -1), 24), ((0, 4), 15), ((1, 1), 20), ((4, 4), 1)]
+R rank 0 quadratic Gram rank 0 eigenvalue counts [(0, 36)]
+R rank 4 quadratic Gram rank 26 eigenvalue counts [(0, 10), (1/2, 16), (1, 10)]
+R rank 8 quadratic Gram rank 36 eigenvalue counts [(1, 36)]
+rank-26 map norm identity: exact
+exact native incidence ranks [('tetrahedron', 4, 6, 4, 3, 3), ('cube', 8, 12, 6, 7, 5), ('octahedron', 6, 12, 8, 5, 7), ('dodecahedron', 20, 30, 12, 19, 11), ('icosahedron', 12, 30, 20, 11, 19)]
+seam holonomy 1 clock rank 23 flat gradient action rank (complex) 1035 nullity 45
+seam holonomy -1 clock rank 24 flat gradient action rank (complex) 1080 nullity 0
+semidirect shift algebra {G,px}=py, {G,py}=-px; translation constraints absent unless new auxiliaries
+native gradient modes 45 complex; after hypothetical complex shift quotient, 4 other complex flat modes remain
+all assertions passed
+mixed linear Hopf norm map symplectic signature {1: 4, -1: 4}
+conditional Schur polynomial -g**2 - h*z + 15*h + z**2 - 15*z
+Schur and symplectic assertions passed
+===== END FILE results.txt =====
+
+===== BEGIN FILE SHA256SUMS =====
+1123f9b6470d3ded10272047648311ec705872a7e94355fbbfc8f71cd1ca9a73  REPORT.md
+90d838e858a8692ed454ade5848369ba7e8cd153d9a65cd297207ea93b836405  certificate.py
+4695554d3fbecada79a9841980ef1a80a08350b4e55f0b5390fbcae82bd20f7e  results.txt
+===== END FILE SHA256SUMS =====
