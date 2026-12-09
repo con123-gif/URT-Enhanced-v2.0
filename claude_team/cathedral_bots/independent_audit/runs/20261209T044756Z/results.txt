@@ -1,0 +1,42 @@
+source prefix SHA256 d03260102bf816f093a2c2c86811bc8fa751c3798cb842a94ca2ad7dc05876e5
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+g ranges [(np.float64(1.334610791089393), np.float64(3.0034819029544026)), (np.float64(1.8647004945981007), np.float64(3.0220830489085535))]
+N,beta,components 4 0 (array([  1, 210]), array([24,  2]))
+N,beta,components 4 0 (array([  1, 210]), array([24,  2]))
+diamagnetic [146.36956859 146.36956859 146.36956859]
+toron eig [22.08557194 22.08557194 22.08557194] physical nonzero k eig min,max 22.085571943649295 53.87088412292454 Ward max 5.7399991124572266e-12 axis static 31.81091142221362
+no bracket 31.810911422213564 25.303123903445723
+completed 4 0
+N,beta,components 6 0 (array([  1, 210]), array([24,  2]))
+N,beta,components 6 0 (array([  1, 210]), array([24,  2]))
+diamagnetic [139.71122113 139.71122113 139.71122113]
+toron eig [0.15236748 0.15236748 0.15236748] physical nonzero k eig min,max 5.5443216449588135 50.938699575537576 Ward max 5.587053226800348e-12 axis static 5.544321644960689
+pole direct 1.6910590836596915 residue 0.47857620043282706
+completed 6 0
+N,beta,components 4 1 (array([  1, 210]), array([24,  2]))
+N,beta,components 4 1 (array([  1, 210]), array([24,  2]))
+diamagnetic [153.528744 153.528744 153.528744]
+toron eig [20.34681552 20.34681552 20.34681552] physical nonzero k eig min,max 20.34681552266581 53.90430924903724 Ward max 5.998933522507012e-12 axis static 30.392450791187855
+no bracket 30.392450791187798 15.91456093556502
+completed 4 1
