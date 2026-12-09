@@ -1,0 +1,162 @@
+===== BEGIN REPORT.md =====
+# Independent audit: charge-one and charge-two endpoint transfer; two-site Gauss sector
+20261209T105300Z. Conditional constructive candidate and independent reproduction, for manager review only. No physical gate closure.
+
+Provenance: AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd (leading 14500 characters), manager latest 20261209T101439Z CHECKPOINT.py blob 2852d52cbae17c65b4925249a90d7fd16f62d1eb; previous independent audit 094333Z blob c05e7b335588b39cc62da4fe2948d59ca8e9c149; energy_exchange 095318Z blob ff862f82219111cda948632c2432c6603323b139. Hidden_selector latest directory read (bundle not executed). Private checkpoint search performed; all seven specified Dec8 archives materialized and principal report openings inspected. NOV7 extracted from original_action_selective_transfer package, Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 verified. Source path research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py. Manager explicitly assigned charged endpoint and local flux; no live conversation required. Historical review and CI not exhaustive. No RH work, no original files changed.
+
+## 1. Independent derivation and constructive audit
+Use manager's conditional equal-gain Euclidean transfer T=M exp(Laplacian/(2r²)) M / free ground eigenvalue, M=exp(-U/2), U=(x*Kx+y*Hy)/2 - g Re(y*h) + g²||h||²/4, h_s=P_s(Rx)^2. This strips the original unequal gains/entropy term; it is not a derivation of NOV7 physical time. H=18P3+16P5. On the original 50-dimensional vertex subspace, independently diagonalize D²+Cbridge and retain source-active singular vectors within every degenerate eigenspace, rather than using the manager's face-space covariance square roots. Exactly 28 active complex coordinates across eight bands. Omitted directions are spectators in this stripped construction, not claimed gauge directions. Delta and eta definitions removed from executed prefix. r=pi/e is native; no measured input or target comparison.
+
+For a stationary free Gaussian chain with k links, variance c_j=(r² sinh E_j)^-1 and correlation t_j=exp(-E_j), E_j=2 asinh(sqrt(lambda_j)/(2r)); hidden d_s,u_s analogous. The Gaussian precision is the tridiagonal free transfer precision; endpoint half weights w_0=w_k=1/2 and interior w=1 arise from multiplying symmetric T kernels. Integrating hidden fields is an elementary Gaussian completion: mean y_a=g d_s/2 sum_b u_s^|a-b| w_b h_b; covariance unchanged. Weight W=exp[-g² sum w_a |h_a|²/4 +(g/2) Re sum w_a h_a* y_a]. Schur sum d(1+u)/(1-u)=2/lambda_s; W<=1. Conditional charge-two endpoint contractions add u_s^k to the mean-mean term for yy only. Cross and composite endpoints have no conditional variance term. Free h covariance from circular Wick rule is 2 Tr(P_s(C_k elementwise C_k))/4 for each averaged quartet. This reproduces manager's moment derivation, with independently assembled vertex operator, independently sampled joint time Gaussian via Cholesky, not sequential AR recursion. Fixed control variates subtract a known multiple of exact free expectations; the multiples and sample seeds affect estimator variance only. Charge-one normalized endpoint x_j/sqrt(c_j) in the lowest active band (lambda=2, rank5) is an independent geometric test, averaged over the entire band. Other seven bands also calculated. For T positive, M_j=<psi,T^j psi>, Cauchy-Schwarz M3 M1>=M2² and M2>=M1², hence M3/M2>=M1 for unit psi, with strict improvement when the spectral support is not a singleton (T injective). Direct sum over band components defines the normalized trial. A filter is a variational construction, not real-time relaxation. No poles inferred from trial eigenvalues.
+
+Two independent streams of 524288 samples for each of k=1,2,3; exact zero gain controls. P3 Ritz .01389025/.01388311, P5 .01494544/.01494102, compared with manager .01381265/.01487566; consistent to roughly 2 combined sampling errors using dominant yy standard errors (not rigorous confidence bounds or full covariance). Filter P3 .01919913/.01868785, P5 .02040167/.02042252; charge-one .07890271/.07822390 vs .05466557/.05458556 unfiltered. All final 3-SE improvement assertions pass. First run used constant .15 control and 262144 draws; charge-one improvement failed 3-SE test. Changed to fixed k-dependent CV (.2,.06,.016) based on preceding neutral moment scales, doubled sample count, no relaxed threshold. Initial failure preserved. Error estimates are block sampling SE and approximate ratio propagation, no certified integration error; negative noisy higher-order composite moments possible. No interacting ground eigenvalue, no relative physical excitation energies.
+
+## 2. Local compact Gauss flux construction (new conditional model)
+Two copies of the same transfer carry integer charge N with x charge 1, y charge 2. Connect by a compact U(1) link, Hilbert L²(U(1)), E=-i d/dA with integer spectrum. Take rotor heat transfer exp(-E²/(2I)), I>0. Under site gauge rotations impose G_A=N_A-E=0 and G_B=N_B+E=0 by group average P_G. Product T_A T_B exp(-E²/(2I)) commutes with both generators, so restricted transfer is positive and trace class (local T trace class). In the charge +1/-1 endpoint trial the physical flux is exactly E=1; in neutral vacuum E=0. No arbitrary rescaling of charge. A Wilson insertion shifts E by one; the conjugate matter operators shift N_A and N_B by +1/-1 and preserve G. The exact k-step matrix element is M_1(k)^2 exp(-k/(2I)) in the normalized direct sum over endpoint band indices at both sites, where M_1(k) denotes the single-site charge-one moment (real by self-adjoint positivity and conjugate symmetry). Divide by neutral Gaussian trial M_0(k)^2 for a trial ratio, not vacuum-normalized correlator. For I=r², a new unit-inertia inheritance hypothesis, first stream gives ratios .0483418631, .00252760456, .000136320251; second .0482197651, .00262736468, .000139433739. Matter-only control printed. Exact 225 tested discrete charge-flux sectors agree with Haar projection (17 grid points, no aliasing for support tested). Formula for any I follows by diagonal rotor spectrum; no I selected by Gauss law. For chain of L links without hopping the same trial is multiplied by exp(-kL/(2I)); this is conditional 1D electric string energy, not 3D Coulomb force or Q161 Wilson normalization. Local flux construction is exact for this extension, but no spatial dynamics or charge normalization derived from NOV7. The trial ground at either site is not an eigenstate, so don't interpret normalized ratio as physical pole mass or static potential.
+
+## 3. Next repair and scope
+Test a native spatial kinetic hopping term h=||x_A-e^{iA}x_B||² and hidden charge-two analog, with coefficients independently extracted from common native 4D action rather than declaring I=r². Use symmetric multiplication sandwich to maintain positivity; its gauge covariance is automatic since each covariant difference transforms by a site phase. Recalculate projected neutral and flux-sector transfer bounds with hopping and full spatial electric/magnetic modes. Then seek rigorous ground/charged spectral enclosures and an actual conserved external unit-charge response. No stationary hidden occupation derived, no Q161 coupling computed. Neither gate closed. Manager must reproduce before any promotion.
+
+Replay: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py; OPENBLAS_NUM_THREADS=1 python -u certificate.py nov7.py. Python NumPy/SciPy. Final stdout and initial failure included. No CI run or independent manager validation of new construction. All final local assertions passed.
+
+===== END REPORT.md =====
+
+===== BEGIN certificate.py =====
+#!/usr/bin/env python3
+# Replay: OPENBLAS_NUM_THREADS=1 python certificate.py nov7.py
+import sys, hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+raw=Path(sys.argv[1]).read_bytes()
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+g={};exec('\n'.join(x for x in raw.decode().split('def hidden_source')[0].splitlines() if not x.startswith(('Delta=','eta='))),g)
+r=g['r']; inds=[]
+for v in g['geom'].values(): inds.extend(range(v['offset'],v['offset']+v['V']))
+K=(g['D']@g['D']+g['Cbridge'])[np.ix_(inds,inds)]
+lam,U=eigh(K); R=g['C']@g['Plinear']@U
+keep=np.linalg.norm(R,axis=0)>1e-9
+# Remove only source-inactive directions; degenerate eigenspaces may mix them.
+# SVD within each equal-eigenvalue band yields an orthogonal active basis.
+roots=[]; vals=[]; slices=[]; m=0
+for a in np.unique(np.round(lam,9)):
+ z=R[:,abs(lam-a)<1e-8]; l,s,v=np.linalg.svd(z,full_matrices=False); h=s>1e-9
+ if h.any():
+  roots.append(l[:,h]*s[h]); vals.extend([a]*h.sum()); slices.append(slice(m,m+h.sum()));m+=h.sum()
+B=np.concatenate(roots,axis=1); vals=np.array(vals); assert m==28
+assert np.linalg.norm(B@B.T-R@R.T)<1e-10
+P=[g['P3'],g['P5']]; Q=[eigh(p)[1][:,-4:] for p in P]
+assert all(np.linalg.norm(q@q.T-p)<1e-10 for p,q in zip(P,Q))
+def pars(l):
+ E=2*np.arcsinh(np.sqrt(l)/(2*r));return 1/(r*r*np.sinh(E)),np.exp(-E)
+c,t=pars(vals); d,u=pars(np.array([18.,16.])); C=(B*c)@B.T
+hv=np.array([2*np.sum(p*C*C)/4 for p in P]); print('bands',[(float(vals[s.start]),s.stop-s.start) for s in slices]);print('history variances',d,'source variances',hv)
+assert np.allclose(d*(1+u)/(1-u),2/np.array([18,16]))
+# Sample all endpoint times jointly with a Cholesky factor for each mode,
+# independent of manager's sequential AR sampling. All moments normalized
+# to the FREE ground state; no interacting ground eigenvalue claimed.
+def calc(k,gain,seed,blocks):
+ rng=np.random.default_rng(seed); n=4096; a=np.arange(k+1); dist=abs(a[:,None]-a[None,:]); w=np.ones(k+1);w[[0,-1]]=.5
+ L=np.linalg.cholesky(t[:,None,None]**dist*c[:,None,None]);rho=u[:,None,None]**dist
+ Ck=(B*(c*t**k))@B.T; exacthh=np.array([2*np.sum(p*Ck*Ck)/4 for p in P])/hv
+ out=[]
+ for _ in range(blocks):
+  Z=(rng.standard_normal((m,k+1,n))+1j*rng.standard_normal((m,k+1,n)))/np.sqrt(2)
+  x=(L@Z).transpose(1,2,0); f=x@B.T; h=[(f*f)@q for q in Q]; means=[]; lw=np.zeros(n)
+  for s in range(2):
+   hw=h[s]*w[:,None,None]; y=gain*d[s]/2*np.einsum('ab,bnc->anc',rho[s],hw);means.append(y)
+   lw+=(-gain**2/4*np.sum((hw.conj()*h[s]).real,axis=(0,2))+gain/2*np.sum((hw.conj()*y).real,axis=(0,2)))
+  assert lw.max()<1e-10
+  W=np.exp(lw); row=[W.mean()]; cv=1. if gain==0 else {1:.2,2:.06,3:.016}[k]
+  for s in range(2):
+   def ip(A,B):return np.mean((A.conj()*B).real,axis=1)
+   y=means[s]/np.sqrt(d[s]); H=h[s]/np.sqrt(hv[s]); yy=ip(y[0],y[-1])+u[s]**k; yh=(ip(y[0],H[-1])+ip(H[0],y[-1]))/2; hh=ip(H[0],H[-1]);row += [(W*yy).mean(),(W*yh).mean(),((W-cv)*hh).mean()+cv*exacthh[s]]
+  for s in slices:
+   xx=np.mean((x[0,:,s].conj()*x[-1,:,s]).real/c[s],axis=1)
+   row.append(((W-cv)*xx).mean()+cv*np.mean(t[s]**k))
+  out.append(row)
+ return np.array(out)
+def show(k,A):
+ print('k',k,'mean',A.mean(0).tolist());print('SE', (A.std(0,ddof=1)/np.sqrt(len(A))).tolist())
+for k in (1,2,3):
+ A=calc(k,0,800+k,2); E=A.mean(0);assert abs(E[0]-1)<1e-14
+ for s in range(2):assert abs(E[1+3*s]-u[s]**k)<1e-14 and abs(E[2+3*s])<1e-14
+ assert np.max(abs(E[7:]-np.array([np.mean(t[s]**k) for s in slices])))<1e-14
+print('free exact controls passed')
+for seed in (1200,2200):
+ A=[calc(k,1,seed+k,128) for k in (1,2,3)]
+ for k,a in enumerate(A,1): show(k,a)
+ M=np.array([a.mean(0) for a in A]); S=np.array([a.std(0,ddof=1)/np.sqrt(len(a)) for a in A]);
+ for s in range(2):
+  i=1+3*s; yy,yh,hh=M[0,i:i+3]; ev=np.linalg.eigvalsh([[yy,yh],[yh,hh]])[-1]; ratio=M[2,i]/M[1,i];err=ratio*np.hypot(S[2,i]/M[2,i],S[1,i]/M[1,i]);print('P',3+2*s,'Ritz',ev,'filter',ratio,'SE',err,'old',M[0,i]);assert ratio>M[0,i]+3*np.hypot(err,S[0,i])
+ # Charge one: use lowest active band, normalized direct-sum trial.
+ i=7; ratio=M[2,i]/M[1,i];err=ratio*np.hypot(S[2,i]/M[2,i],S[1,i]/M[1,i]);print('charge1 filter',ratio,'SE',err,'old',M[0,i]);assert ratio>M[0,i]+3*np.hypot(err,S[0,i])
+ # Two-site neutral charge-one/-one endpoints, one compact link.
+ # Rotor heat kernel with hypothesis inertia I=r^2; exact Gauss e=1.
+ # Two independent copies of local moments, so product formula is exact;
+ # numerical plug-in estimates are not unbiased finite sample estimators.
+ for k in (1,2,3):
+  q=M[k-1,i]/M[k-1,0]; print('Gauss pair k',k,'matter ratio',q*q,'with flux',q*q*np.exp(-k/(2*r*r)))
+# Discrete charge/flux projector via cyclic Haar quadrature; exact for tested
+# integer support because grid order > maximal nonzero frequency.
+N=17; a=2*np.pi*np.arange(N)/N
+for qa in range(-2,3):
+ for qb in range(-2,3):
+  for e in range(-4,5):
+   p=np.mean(np.exp(1j*(qa-e)*a))*np.mean(np.exp(1j*(qb+e)*a));assert abs(p-int(qa==e and qb==-e))<1e-13
+print('Gauss projector 225 charge-flux sectors passed; ALL ASSERTIONS PASSED')
+
+===== END certificate.py =====
+
+===== BEGIN results.txt =====
+bands [(2.0, np.int64(5)), (2.380853306, np.int64(3)), (4.0, np.int64(3)), (6.0, np.int64(5)), (6.302083262, np.int64(3)), (7.407563052, np.int64(3)), (8.437364426, np.int64(3)), (9.0, np.int64(3))]
+history variances [0.09757017 0.10822911] source variances [1.9134112  0.26550931]
+free exact controls passed
+k 1 mean [0.20618951774229524, 0.013630851755528493, 0.0014664924282935085, 0.005599639968005349, 0.014877026175499818, 0.0007443654811151736, 0.006846370414150047, 0.0546655674028953, 0.03976062084281546, 0.04033634785766141, 0.030498000891074555, 0.03139891124672645, 0.027820702119173073, 0.02503007478750114, 0.023706693658115906]
+SE [0.00022498514491040968, 1.4617783353782368e-05, 6.176724047599345e-06, 8.527826631326866e-05, 1.6194993782413977e-05, 3.445088248624266e-06, 8.142901381858737e-05, 9.011853821288816e-05, 0.00010199612539797857, 0.00010385332092846116, 8.166950433635621e-05, 0.00010676683304445315, 9.578667890088236e-05, 9.976840826382036e-05, 8.945418266973513e-05]
+k 2 mean [0.057758196900362394, 0.00025587698812821265, 3.740312626019296e-05, 1.752398475596618e-05, 0.0003017567096609197, 2.4586409127365082e-05, 7.297241949926377e-05, 0.004222205458969772, 0.0023426381281934825, 0.0023048858796001553, 0.0013537109796517082, 0.001349967720585806, 0.0010495164750311374, 0.0008306588745871885, 0.0008043631390245989]
+SE [9.328751895032317e-05, 4.6477129608304913e-07, 2.1790887012959207e-06, 2.3631748874619422e-05, 4.900850510684137e-07, 1.2082634338562994e-06, 2.969494604326509e-05, 3.1045324450676326e-05, 3.565901059866314e-05, 4.233745968813042e-05, 3.055560178310408e-05, 4.216407778159182e-05, 4.65472079025578e-05, 4.4197644896092485e-05, 4.137801346405901e-05]
+k 3 mean [0.016274000872690365, 4.912615859253616e-06, 1.3555872531672206e-06, 2.751956472462689e-06, 6.156340963538397e-06, 4.679888713100256e-07, -1.4834011707297768e-05, 0.00033314345105658953, 0.00014218301746560277, 0.00012256318863692364, 5.884863468984374e-05, 4.284344020804949e-05, 3.8219377678218385e-05, 3.389684119563482e-05, 5.8594643587213675e-05]
+SE [4.2547721897800406e-05, 8.798405179086699e-08, 7.869918674443106e-07, 8.890101062744307e-06, 2.4921923360167417e-08, 3.9904813657311576e-07, 9.04579286686537e-06, 1.2068751807716224e-05, 1.3038251522068453e-05, 1.624488174814699e-05, 1.3983718854268767e-05, 1.7134540822150195e-05, 1.907179031605023e-05, 1.7874834724194335e-05, 1.748454773695328e-05]
+P 3 Ritz 0.013890253550210868 filter 0.01919913117310903 SE 0.0003456167887626274 old 0.013630851755528493
+P 5 Ritz 0.014945438976944805 filter 0.020401670506204162 SE 8.898827414588959e-05 old 0.014877026175499818
+charge1 filter 0.07890270956588583 SE 0.0029166825886522653 old 0.0546655674028953
+Gauss pair k 1 matter ratio 0.07029016370112215 with flux 0.048341863053560606
+Gauss pair k 2 matter ratio 0.005343815704798064 with flux 0.002527604558282036
+Gauss pair k 3 matter ratio 0.0004190577633935977 with flux 0.0001363202511769587
+k 1 mean [0.20614823824520226, 0.01362804707656154, 0.0014656812812842614, 0.005460631954637268, 0.0148736778733001, 0.0007352000779997335, 0.006915101502807723, 0.05458555854237953, 0.03964923032189132, 0.04037913106728065, 0.030540497745469835, 0.03137610681636721, 0.027763205211536017, 0.024895613018121206, 0.023798445733097858]
+SE [0.00021223932191318448, 1.3817555394738446e-05, 6.423083270265699e-06, 8.53967870061514e-05, 1.5285470609217103e-05, 3.1822944717496847e-06, 8.298169982397148e-05, 8.689858933386362e-05, 0.00010353402393339436, 9.655954295190259e-05, 7.686764184636612e-05, 0.00010516350017236354, 9.234063317139054e-05, 8.828994959830119e-05, 9.379356484426994e-05]
+k 2 mean [0.05773915405763526, 0.0002561989716660669, 4.1155723645795496e-05, 0.00010618845881103842, 0.00030162047544859554, 2.368880703077424e-05, 0.00011132007236607984, 0.004303301418214315, 0.0023007064596224417, 0.0022725853870710793, 0.001335502595212067, 0.0013179526513875152, 0.0011950695453894343, 0.0008484816000318163, 0.0006976489789383196]
+SE [9.508928217528764e-05, 4.9821017900425e-07, 2.3473969860236695e-06, 2.5901224121747106e-05, 4.95578964946241e-07, 1.155109835710346e-06, 2.64892085134021e-05, 3.247318223506616e-05, 3.385961499907839e-05, 4.302867674531342e-05, 3.308970882124469e-05, 4.587335376489913e-05, 3.946629749817679e-05, 4.6381790278646555e-05, 4.058542171636921e-05]
+k 3 mean [0.016259250856963066, 4.787808537599978e-06, 3.2584717690321574e-07, -1.3373703086515352e-06, 6.159849523318482e-06, 6.716049991768652e-07, 8.530282546577936e-06, 0.00033662101430654645, 0.00013143995685791084, 0.00015244514936957486, 5.335870939980426e-05, 4.9717603213777504e-05, 6.0970864378097284e-05, 5.6937186664324996e-05, 4.72205642564137e-05]
+SE [3.972487920126093e-05, 9.557806111770287e-08, 8.730305162144508e-07, 8.025653505401788e-06, 2.2093234951361562e-08, 3.8770590175219514e-07, 9.385871471915642e-06, 1.1465721335475264e-05, 1.424899044685078e-05, 1.8363752424340326e-05, 1.3128988771014259e-05, 1.6734471048783908e-05, 1.9096999918312478e-05, 1.8377977203097924e-05, 1.7608704886096942e-05]
+P 3 Ritz 0.013883105361063571 filter 0.018687852283187423 SE 0.0003748276868990654 old 0.01362804707656154
+P 5 Ritz 0.014941024538881291 filter 0.020422517782179846 SE 8.056857891439122e-05 old 0.0148736778733001
+charge1 filter 0.07822389872151454 SE 0.0027290055425792078 old 0.05458555854237953
+Gauss pair k 1 matter ratio 0.0701126305702553 with flux 0.04821976514045391
+Gauss pair k 2 matter ratio 0.005554726750701962 with flux 0.0026273646829697325
+Gauss pair k 3 matter ratio 0.00042862883639141225 with flux 0.00013943373859818953
+Gauss projector 225 charge-flux sectors passed; ALL ASSERTIONS PASSED
+
+===== END results.txt =====
+
+===== BEGIN initial_failure.txt =====
+bands [(2.0, np.int64(5)), (2.380853306, np.int64(3)), (4.0, np.int64(3)), (6.0, np.int64(5)), (6.302083262, np.int64(3)), (7.407563052, np.int64(3)), (8.437364426, np.int64(3)), (9.0, np.int64(3))]
+history variances [0.09757017 0.10822911] source variances [1.9134112  0.26550931]
+free exact controls passed
+k 1 mean [0.2061732042304541, 0.013629011921778383, 0.00145868186439238, 0.0055326612262916715, 0.014875741934871019, 0.0007420880533240782, 0.006857478622280741, 0.05469184125160903, 0.0396664870030968, 0.040241224516977495, 0.030527864700450814, 0.03133477410934412, 0.02800373412259698, 0.025068286216320124, 0.023661277149340364]
+SE [0.0003127922977020077, 2.0414989468715477e-05, 8.881236205923734e-06, 9.286494467531444e-05, 2.2500674718164814e-05, 5.012516823443089e-06, 9.490823628646502e-05, 0.0001278151148897806, 0.00012770386721021665, 0.00013946719203815133, 0.00012310641274505517, 0.00016980802546930635, 0.00015691900679312088, 0.00013617652700046535, 0.0001500023484354886]
+k 2 mean [0.057805211886238314, 0.00025613307778128003, 3.794951927116956e-05, -2.5269077055408872e-05, 0.00030199908958598664, 2.457191912854216e-05, -3.684067861254129e-05, 0.004228549777018479, 0.002336424732553572, 0.0021849779755991334, 0.0013615521128842749, 0.001478623359588166, 0.0011027743798145636, 0.0008450555733501986, 0.0007624717904272748]
+SE [0.00012695688313394695, 6.296320808284708e-07, 2.911543328441324e-06, 7.52747751670321e-05, 6.707624347702531e-07, 1.7073582910175534e-06, 9.02301576200874e-05, 8.084207256634656e-05, 0.00011370329199776138, 0.00010715069601060138, 8.065867694013097e-05, 8.639612056277355e-05, 0.00010170537269959484, 9.01686287289259e-05, 9.586843838637563e-05]
+k 3 mean [0.016222768879660628, 4.86748973677769e-06, 9.494680448010508e-07, 0.00011524413095874214, 6.140619503363324e-06, 5.907738723829444e-07, -0.0002803548640644634, 0.0004795870917174847, 5.581062474515811e-05, 2.7285195614462048e-05, 2.303457014275229e-05, -8.030642110129432e-05, 0.0002480966612494509, 1.0222903479841774e-05, -0.00011614646408805379]
+SE [5.153433180657611e-05, 1.3406602777957995e-07, 1.2218352687721744e-06, 8.946883094218911e-05, 3.52786928836217e-08, 5.425669893521678e-07, 0.00010451866934273065, 9.79325155499228e-05, 0.00010622715306298324, 0.00011956527396628356, 8.624527628172281e-05, 9.766016398021066e-05, 9.774535508014498e-05, 0.00010658277064488762, 0.00012379699125925233]
+P 3 Ritz 0.013883797929611471 filter 0.019003752966784675 SE 0.0005255038657580072 old 0.013629011921778383
+P 5 Ritz 0.014943843570453367 filter 0.020333238460359455 SE 0.00012524310439087323 old 0.014875741934871019
+charge1 filter 0.1134164470107381 SE 0.023261116576049557 old 0.05469184125160903
+Traceback (most recent call last):
+  File "/mnt/data/audit_run/certificate.py", line 69, in <module>
+    i=7; ratio=M[2,i]/M[1,i];err=ratio*np.hypot(S[2,i]/M[2,i],S[1,i]/M[1,i]);print('charge1 filter',ratio,'SE',err,'old',M[0,i]);assert ratio>M[0,i]+3*np.hypot(err,S[0,i])
+                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+===== END initial_failure.txt =====
