@@ -1,0 +1,482 @@
+# Source interactions — 20261209T011532Z
+
+===== BEGIN FILE REPORT.md =====
+# Native induced ring exchange and charge-two collective pair response
+20261209T011532Z — source_interactions. CONDITIONAL constructive results; manager reproduction requested. No physical gate promotion.
+
+## Provenance and coordination
+Read newtons-cathedral AGENTS.md (a45bff80c17a9ffcfe344ffd61366806e726226d), claude_team/STATE.md (dd68baf057d534da9f1b36a4f01bb2ca747f2c00), relevant opening docs/RESEARCH_STATE.md (3e308e61b16e9b270f3ad036d564d14143ebaafd). Private Library search retrieved source_interactions checkpoints; materialized previous 001540Z bundle, manager 000932Z, hidden_selector 004456Z and continuum_metric 003018Z; read the prior and manager/hidden reports. Manager requests induced hexagon coefficients and mapping to conserved Wilson current. Previous 001540Z derived a one-string matched-chirality selection, not its induced long-loop coefficient. Hidden sibling derived dark circular condensate; this run instead derives a charge-two bright pair response with all 444 moving modes included. GitHub commit metadata confirmed manager 4f9a2ac28c0858d546540955f3817f76b9c8f2c3, continuum 836d9a85246db6d49df3a798eed50c93f63865fe and native computation b12de4f6a41ec87ba367cdb44c0ec69075c086f6; their full GitHub bundles not decoded here. All seven specified Dec8 packages materialized; principal report openings and final-two exchange/Wilson section inspected. No full historical queue/CI audit. Reused original native.py loader from 001540Z; Q101/Q124/Q125 actual source prefixes, exact SHA256 printed. Prior 141659Z exact rank/index proof independently rerun for R. No measured values, frozen target or Delta entered any calculation. No trace divisor or removed physical charged states. No RH work, no changes to original research.
+
+## A. Induced compact ring exchange, rather than inserting magnetic coefficients
+Use previous conditional compact history-edge extension: pair basis |x,y,f>, integer oriented electric flux f, Bf=e_x-e_y; unit positive and negative charges; native Hermitian chiral hopping X,Y (R or L); negative charge hopping is conjugate Y. Electric energy g||f||^2/2, hopping scale lambda. Both g and lambda are model diagnostics; no physical electric stiffness or kinetic unit derived. P contains all coincident endpoints, including every divergence-free circulation; Q contains separated endpoints. For energy E<0, the Feshbach operator is PHP+PHQ(E-QHQ)^(-1)QHP. For sufficiently small |lambda| (e.g. |lambda| ||QH_hop Q|| < |E|), the series converges. This inequality is sufficient for the infinite flux configuration graph as native hopping is bounded; the actual finite-cycle checks use a sharper minimum denominator. The new operator connects |a,a,0> to |b,b,-c> for an oriented simple cycle c of length L. No separate magnetic term is postulated.
+
+At least L hops are required by flux L1. In a shortest process, each oriented cycle edge is incremented exactly once with sign -c. A positive carrier moves forward, negative backward; they meet at b after respective arcs of lengths d and L-d. If a=b, either one makes the full circuit. In all minimal paths intermediate endpoints are separated (Q) and squared flux is exactly l after l hops. Every interleaving is allowed. Thus writing X_k=X[c_{k+1},c_k], Y_k=Y[c_{k+1},c_k], the exact lambda^L coefficient from a to b is
+
+  M[b,a] = sum_{0<=d<=L, b=a+d mod L} binom(L,d) * product_{k=0}^{d-1} X_{a+k} * product_{k=d}^{L-1} Y_{a+k} / product_{l=1}^{L-1}(E-g*l/2).
+
+The reverse direction is adjoint at real E off the Q spectrum. This is an operator-valued cycle creation coefficient, dependent on initial flux and energy, NOT a universal constant multiplying an unrestricted rotor translation. Negative carrier's conjugate backward amplitude equals the forward Y_k by Hermiticity. All signs retained. Paths leaving the cycle cannot contribute at minimal order. In a matched chirality X=Y, product is constant and M is proportional to (I+S)^L for cyclic shift S. In mixed chirality |X_k|=|Y_k|, define Phi=principal arg(product X/product Y), q=exp(i Phi/L). Ratios X_k/Y_k=q*u_{k+1}/u_k for unit site phases u, since total ratio=q^L. Diagonal unitary conjugation therefore turns M into (product Y / denominator)*(I+q S)^L. Fourier diagonalization gives all singular values explicitly, and in particular the exact mixed-to-matched operator norm ratio
+
+  ||M_RL|| / ||M_RR|| = cos(Phi/(2 L))^L.
+
+This ratio is independent of g, E and lambda for the leading coefficient; strictly less than one iff relative native holonomy is nontrivial. This supplies an explicit phase-selective mechanism absent from independent square-only rotor terms. The actual 444-state graph has 120 simple active 4-cycles and 160 simple active 6-cycles (both 210-vertex components). All squares have numerical relative holonomy one; all hexagons have nontrivial numerical phase. Across 840 formula/path comparisons, max relative residual 4.33e-16. The norm formula independently checked by SVD for every cycle. At E=-1,g=1 diagnostic convention: square matched coefficient norm 349.5253333, hexagon norms 1704.3521..11681.8031. Mixed/matched hexagon ratio .8593202978.. .9836950873. Exact strict inequality on native six-cycle (20,17,160,154,157,162) follows from replayed rational interval certificate Im Tr(P0...P5) in (.084,.085). Other cycle phases are numerical, not exact census certification. Exact finite-cycle Gauss cutoff f in {-1,0,1} retains all allowed one-pair configurations in that cutoff (36 and 78 dimensions). Direct resolvent tests at four diagnostic lambda values .0025,.005,.01,.02 for RR and RL, on native square and hexagon, agree with leading order and expected O(lambda^2) relative correction; at .0025 square error .00016343, hex RR .00070075, hex RL .00068665. All final assertions passed.
+
+### Physical current boundary
+History hopping in original Q125/Q161 is internal at one v61 site; the physical Wilson charge acts through v61 link factors, not the internal cycle labels. If both constituents have a common Peierls twist along hypothetical history links, M acquires the total cycle phase (independent of splitting d); on full flux Hilbert space this is conjugation by a diagonal flux phase. Induced cycles alone do not give an absolute physical transverse response; a relative twist needs separately derived flux dynamics or a physical embedding. No arbitrary probe scale inserted. Instead the second construction uses a charge-conserving LOCAL vertex at the same physical site; its gauge covariance does not require history links to be physical space. The two constructions are separate model hypotheses, not yet a common interacting action.
+
+## B. Native history-local charge-two pair conversion and contact stabilization
+Let two distinguishable unit-charge moving carriers (e.g. distinct spin components, not two identical same-spin fermions) share a physical v61 site and have independent history indices x,y in 444. Local pair annihilation into a charge-two mediator is B_mu=sum_x F[x,mu] a_x b_x, where F=f Q, f is actual Q101 squared face source and Q an orthonormal basis of P3+P5, chosen separately for each quartet. Under a physical site gauge phase theta, B and h both transform with charge 2, so h*B and B*B are invariant; Gauss charge conserved, no internal history Wilson gauge identification needed. Onsite charge in the fixed-total-charge-two sector is 2I. This is a new history-local realization of the NOV7 cubic/contact pattern, not the original NOV7 vertex portal or a derived Fock quantization. Assume squared native chiral operators as positive one-body energy in common dimensionless units, so D=H_X^2 tensor I+I tensor H_Y^2. Mediator A=18P3+16P5 uses original H64 history energies as energies in this convention, not a uniquely derived physical kinetic normalization. Conversion strength 1 and contact 1/2 are the explicit matrix analogue of twice the native .5 h*A h + .25||B||^2-Re h*B potential with unit raw gains; no proof that quantizing it fixes these coefficients. All 197136 pair basis states retained per chiral combination plus 8 mediator states. In pair eigenbasis V[mu,a,b]=sum_x F[x,mu] U_X[x,a] U_Y[x,b]; total charge conserved by both diagonal and conversion terms.
+
+Define the constructive Hamiltonian
+
+  H = [[D + V*V/2, -V*],[-V,A]].
+
+Completing the square gives quadratic energy p*D p + ||Vp-2h||^2/2 + h*(A-2I)h >=0. All exact zero states are (p,0) with Dp=0 and Vp=0. For a source-active zero pair p (Vp !=0), this contact-stabilized Hamiltonian genuinely lifts its zero-energy direction while preserving the charged states. It is not a one-body mass gap and does not exclude charged spectators. Contact-free control H0 is unstable relative to the chosen zero energy: for Dp=0 and Vp!=0 minimize over h to get -p*V*A^-1 Vp<0. Need no fitted mass to see why reciprocal conversion and its contact term must be treated together.
+
+For s>0 set G(s)=V(D+sI)^-1 V*. Exact hidden resolvent from the two successive Schur/Woodbury identities is
+
+  P_h(H+sI)^-1 P_h = [A+sI - G(s)(I+G(s)/2)^-1]^-1.
+
+No averaging action or fitting coefficients. If V restricted to ker D is surjective, G(s)>=G0/s with G0>0, so G(I+G/2)^-1 -> 2I as s↓0. Exact static hidden resolvent then (A-2I)^-1, with quartet traces 1/4 and 2/7, total 15/28. This is a static susceptibility in the specified charge-two sector; NOT a hidden population, Delta, physical electromagnetic current, or observed coupling. The null dark pair subspace is orthogonal to hidden insertion, so this limit is finite despite exact zero eigenvalues of full H. Without surjectivity, no such conclusion for all hidden directions follows.
+
+### Exact RR surjectivity from native zero modes
+Native R=iJ has real skew J over Q(sqrt5). Independently rerun exact rank of each 90x120 parity block by rational restriction-of-scalars rank 166, total field rank of full 444x444 skew matrix 332 (nullity 112). Reduce 5J modulo split prime 101 at sqrt5=45 (45^2=5 mod 101); modular rank also 332. A nonzero pivot minor mod 101 is invertible over Q(sqrt5) with denominator prime to chosen reduction; since exact rank agrees, every modular free-column null vector lifts by solving the same pivot system, and all unused rows vanish identically. Raw f projector numerator computed from Q125 integer arrays and rational Ph (common denominators invertible mod 101). Pair source images of eight products of lifted null vectors have rank 8 mod 101; free-column witness pairs (68,68),(68,90),(68,173),(68,176),(68,177),(68,189),(69,90),(69,176). Since source lies in rank-eight Ph, exact rank is eight. This avoids all numerical eigenvalue rank cutoffs for RR static limit and proves full RR zero-pair dark dimension 112^2-8=12536 under the model. The proof uses distinguishable constituents (both factors may use same null vector); identical same-spin antisymmetrization would kill onsite pair source. No exact LL/RL rank certificate claimed.
+
+### Executed predictions for conditional construction
+Original source Gram reproduced 614.4 (P3 x4),320 (P5 x4). Numerical zero-pair source Gram strictly positive in all RR,LL,RL, smallest eigs respectively 3.65196723,2.28636971,2.37867188. One-body zero-direction coverage via partial contraction is 84/84 in RR, 60/60 LL, 74/60 RL (out of respective nullities 112 and 84); these are numerical ranks, not masses. The full pair resolvent computed via 8x8 reduction includes all 444^2 modes, not a truncation to zero modes. At s=1e-5 total hidden response .53571369194 RR, .53571366654 LL, .53571365785 RL, approaching 15/28; matrix norm errors <2.47e-7. Contact-free control has eight negative energies per combination, RR -3.94612232286 x4 and -.25643924233 x4. Contact-stabilized bright zero-kinetic compression is strictly positive, minimum RR 1.572852, LL .990853, RL 1.030435; not the full positive spectral gap. Independent direct 16D compression inverses agree with Schur formula at three s. These demonstrate native zero modes CAN participate in a collective charged process despite one-body source darkness, but do not imply that single-particle zero masses or extensive determinants are removed. Rank-eight pair conversion leaves a huge dark pair sector. No direct external Q161 gauge Hessian of this interacting vacuum derived; need correct many-body vacuum and Wilson current in the same kinetic/time convention.
+
+## Manager handoff and next gap
+Please reproduce exact_rr.py and ring.py independently, audit charge-two pair normalization and the distinction between hidden static resolvent and physical photon response. A viable next construction is a full v61 spatial charge-two transfer with onsite B_mu, covariant hopping for charges 1 and 2, and explicit compact Gauss projection; determine pair creation/annihilation and current-current correlations on a common transfer, not substitute the above pair Schur susceptibility for alpha. Need actual canonical quantization, physical propagation, spin/chirality and energy normalization, independent CI and manager validation. All unit gains and time convention assumptions disclosed; neither physical gate closed. No user notification candidate. No unreviewed promotion.
+
+## Replay
+Extract native source from unchanged branch checkout ROOT or the supplied original Dec8 hidden-exchange package final_selection/charged_native. Python 3, numpy, scipy, sympy, networkx. Run in bundle directory:
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u ring.py ROOT
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u exact_cycle.py ROOT
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u pair.py ROOT
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u exact_rr.py ROOT
+All final scripts executed locally exit 0. Exact_cycle.py is replay of prior certificate, not a new independent proof. All outputs retained. No failed final assertion; first ring execution preceded added analytic-norm check and was fully rerun. No independent CI. Original archives preserved.
+
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE native.py =====
+import sys,pathlib,numpy as np,networkx as nx,hashlib,math
+from collections import Counter
+from math import lcm
+from fractions import Fraction
+from scipy.linalg import eigh
+root=pathlib.Path(sys.argv[1]).resolve(); archive=root/'research_archive'
+p=archive/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+p101=archive/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py'
+p124=archive/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py'
+for src in [p,p101,p124]:print(src.name,hashlib.sha256(src.read_bytes()).hexdigest())
+s=p101.read_text();old={};exec(s.split('# Exact enumeration:')[0],old)
+exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old)
+exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+charge={};exec(p124.read_text().split('W=words@xyz')[0],charge)
+raw=p.read_text();d={'old':old,'charge':charge,'math':math,'np':np,'sp':old['sp'],'lcm':lcm,'Counter':Counter,'Fraction':Fraction};exec(raw[raw.index('V=old["v"]'):raw.index('# Q124 U96 links')],d)
+n=len(d['masks']);assert n==444
+masks=np.array(d['masks']); assert len(d['links'])==1032
+axis=np.asarray(charge['Wcoef'],float);axis=axis[:,:,0]+float(charge['phi'])*axis[:,:,1];axis=axis[masks];axis/=np.linalg.norm(axis,axis=1)[:,None]
+sigma=np.asarray([[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]);S=np.einsum('xi,ijk->xjk',axis,sigma);u=np.linalg.eigh(S)[1][:,:,1]
+idx=np.array([(i,j) for i,j,b in d['links']]);i,j=idx.T
+J=np.array([float(a)+math.sqrt(5)*float(b) for a,b in d['jfield'].values()]);assert list(d['jfield'])==list(map(tuple,idx))
+U=np.einsum('ij,ij->i',u[i].conj(),u[j])*np.sqrt(2/(1+np.einsum('ij,ij->i',axis[i],axis[j])))
+assert np.max(abs(abs(U)-1))<1e-12
+Hs=[]
+for z in [np.ones(len(i)),U]:
+ H=np.zeros((n,n),complex);H[i,j]=1j*J*z;H[j,i]=H[i,j].conj();Hs.append(H)
+G0=nx.Graph();G0.add_nodes_from(range(n));G0.add_edges_from((int(x),int(y)) for x,y,w in zip(i,j,J) if abs(w)>1e-12)
+components=list(map(lambda c:np.array(sorted(c)),nx.connected_components(G0)))
+# Use the exact Q101 source numerator (Q125 rational denominator D**2).
+fa=np.array(d['fa'],float);fb=np.array(d['fb'],float)
+f=(fa+np.sqrt(5)*fb)/d['D']**2
+h3=f@np.array(old['P3'],float);h5=f@np.array(old['P5'],float)
+assert np.linalg.norm(f-(np.array(charge['words'])[masks]@np.array(old['Pl'],float)@np.array(old['C'],float).T)**2)<1e-10
+print('components',Counter(map(len,components)), 'nullities',[sum(abs(eigh(H,eigvals_only=True))<1e-8) for H in Hs]);print('source squared norms P3 P5',np.unique(np.round(np.sum(h3*h3,axis=1),10),return_counts=True),np.unique(np.round(np.sum(h5*h5,axis=1),10),return_counts=True))
+
+===== END FILE native.py =====
+
+===== BEGIN FILE ring.py =====
+# Python 3, numpy/scipy/sympy/networkx. Usage: python ring.py ROOT
+from native import *
+from itertools import product
+from scipy.linalg import solve
+from math import comb
+from collections import defaultdict
+# Enumerate all simple unoriented cycles of lengths 4 and 6 on both native active components.
+def cycles_of_length(G,L):
+ out=set()
+ for a in sorted(G):
+  def walk(path):
+   if len(path)==L:
+    if G.has_edge(path[-1],a):
+     q=tuple(path);out.add(min(q,(q[0],)+q[:0:-1]))
+    return
+   for b in G[path[-1]]:
+    if b>a and b not in path:walk(path+[b])
+  walk([a])
+ return sorted(out)
+# Coefficient of lambda^L in P H Q (E-QHQ)^-1 Q H P, from |a,a,0> to |b,b,-c>.
+# A full turn by either charge is possible for b=a; otherwise two arcs.
+def coefficient(c,X,Y,E,g=1):
+ L=len(c); M=np.zeros((L,L),complex)
+ den=np.prod([E-g*l/2 for l in range(1,L)])
+ for a in range(L):
+  for d in range(L+1):
+   b=(a+d)%L
+   z=np.prod([X[c[(a+k+1)%L],c[(a+k)%L]] for k in range(d)],dtype=complex)
+   z*=np.prod([Y[c[(a+k+1)%L],c[(a+k)%L]] for k in range(d,L)],dtype=complex)
+   M[b,a]+=comb(L,d)*z/den
+ return M
+# Independent shortest-path enumeration (on simple cycle), rather than formula.
+def brute(c,X,Y,E,g=1):
+ L=len(c); M=np.zeros((L,L),complex)
+ for a in range(L):
+  def rec(x,y,used,z):
+   k=len(used)
+   if k==L:
+    assert x==y;M[x,a]+=z;return
+   if k and x==y:return
+   for side,e in [(0,x),(1,(y-1)%L)]:
+    if e in used:continue
+    if side==0: xx,yy=(x+1)%L,y;v=X[c[xx],c[x]]
+    else:xx,yy=x,(y-1)%L;v=Y[c[yy],c[y]].conjugate()
+    rec(xx,yy,used|{e},z*v/(E-g*(k+1)/2) if k+1<L else z*v)
+  rec(a,a,set(),1+0j)
+ return M
+# E chosen strictly below zero; g and lambda are diagnostic extension coefficients, not physical predictions.
+E=-1.;g=1.; allcycles={L:cycles_of_length(G0,L) for L in (4,6)}
+for L,cycs in allcycles.items():
+ print('cycle length/count',L,len(cycs)); ratios=[]; phases=[]; strengths=[]; errors=[]
+ for c in cycs:
+  R,LH=Hs;rr=coefficient(c,R,R,E,g);ll=coefficient(c,LH,LH,E,g);rl=coefficient(c,R,LH,E,g)
+  prodR=np.prod([R[c[(k+1)%L],c[k]] for k in range(L)]);prodL=np.prod([LH[c[(k+1)%L],c[k]] for k in range(L)])
+  mx=2**L*abs(prodR/np.prod([E-g*l/2 for l in range(1,L)]))
+  assert np.allclose(np.linalg.svd(rr,compute_uv=False)[0],mx,rtol=1e-12)
+  assert np.allclose(np.linalg.svd(ll,compute_uv=False)[0],mx,rtol=1e-12)
+  val=np.linalg.svd(rl,compute_uv=False)[0]/mx; assert val<=1+1e-12
+  # Site-diagonal phase gauge makes X/Y constant exp(i Phi/L). DFT diagonalizes the binomial circulant.
+  Phi=np.angle(prodR/prodL);analytic=np.cos(Phi/(2*L))**L
+  assert abs(val-analytic)<1e-12
+  phases.append(abs(prodL/prodR-1));ratios.append(val);strengths.append(mx)
+  for X,Y in [(R,R),(LH,LH),(R,LH)]:
+   M=coefficient(c,X,Y,E,g);B=brute(c,X,Y,E,g);err=np.linalg.norm(M-B)/max(np.linalg.norm(M),1e-30);assert err<1e-12;errors.append(err)
+ print('matched norm min/max',min(strengths),max(strengths),'mixed norm ratio min/max',min(ratios),max(ratios),'nontrivial relative holonomy',sum(x>1e-9 for x in phases),'max path error',max(errors))
+ print('mixed strict count',sum(x<1-1e-10 for x in ratios),'phase max',max(phases))
+# Exact finite-cycle resolvent test: all integer f in [-1,1]^L compatible with one pair.
+# Keep all P onsite states and all Q separated states in this finite cutoff; signed hopping on cycle edges only.
+# This tests the virtual transition, NOT an elimination of full physical graph states.
+def resolvent_test(c,X,Y):
+ L=len(c);states=[]
+ for f in product((-1,0,1),repeat=L):
+  rho=np.array(f)-np.roll(f,1)
+  if np.all(rho==0):states.extend((a,a,f) for a in range(L))
+  elif np.sum(abs(rho))==2 and max(rho)==1 and min(rho)==-1:states.append((int(np.argmax(rho)),int(np.argmin(rho)),f))
+ idx={s:k for k,s in enumerate(states)};N=len(states);H=np.zeros((N,N),complex);D=np.zeros(N)
+ for k,(a,b,f) in enumerate(states):
+  D[k]=g*sum(z*z for z in f)/2
+  for side in (0,1):
+   x=a if side==0 else b
+   for step in (-1,1):
+    y=(x+step)%L;e=x if step==1 else y;nf=list(f);nf[e]+=(-1 if side==0 else 1)*step
+    t=(y,b,tuple(nf)) if side==0 else (a,y,tuple(nf));j=idx.get(t)
+    if j is not None:H[j,k]=X[c[y],c[x]] if side==0 else Y[c[y],c[x]].conjugate()
+ assert np.max(abs(H-H.conj().T))<1e-13
+ Q=np.array([k for k,(a,b,f) in enumerate(states) if a!=b]);P0=np.array([idx[a,a,(0,)*L] for a in range(L)]);P1=np.array([idx[a,a,(-1,)*L] for a in range(L)])
+ C=coefficient(c,X,Y,E,g); errors=[]
+ # use independently chosen diagnostic hopping scales below norm bound
+ for lam in (.0025,.005,.01,.02):
+  DQ=np.diag(E-D[Q]);V=H[np.ix_(Q,Q)];bound=lam*np.linalg.norm(V,2)/min(abs(E-D[Q]));assert bound<1
+  eff=lam**2*H[np.ix_(P1,Q)]@solve(DQ-lam*V,H[np.ix_(Q,P0)],assume_a='her')
+  err=np.linalg.norm(eff/lam**L-C)/np.linalg.norm(C);errors.append(err)
+  print('resolvent L,N,lambda,bound,error,norm',L,N,lam,bound,err,np.linalg.norm(eff))
+ # paths beyond minimum differ by even number of hops, hence O(lambda^2) relative correction
+ assert errors[0]<errors[-1] and errors[0]<0.01
+for c in [allcycles[4][0],(20,17,160,154,157,162)]:
+ assert all(G0.has_edge(a,b) for a,b in zip(c,c[1:]+c[:1]))
+ for lab,X,Y in [('RR',Hs[0],Hs[0]),('RL',Hs[0],Hs[1])]:
+  print('test',lab,c);resolvent_test(c,X,Y)
+print('All ring assertions passed')
+
+===== END FILE ring.py =====
+
+===== BEGIN FILE exact_cycle.py =====
+# Rigorous rational interval certificate for nontrivial native Berry holonomy.
+from native import *
+from fractions import Fraction as F
+from math import isqrt
+class B:
+ def __init__(self,a,b=None): self.a=F(a);self.b=F(a if b is None else b);assert self.a<=self.b
+ def __add__(self,o):
+  if not isinstance(o,B):o=B(o)
+  return B(self.a+o.a,self.b+o.b)
+ __radd__=__add__
+ def __neg__(self):return B(-self.b,-self.a)
+ def __sub__(self,o):return self+-o
+ def __mul__(self,o):
+  if not isinstance(o,B):o=B(o)
+  z=[self.a*o.a,self.a*o.b,self.b*o.a,self.b*o.b];return B(min(z),max(z))
+ __rmul__=__mul__
+ def __truediv__(self,o):
+  assert o.a>0;return self*B(1/o.b,1/o.a)
+ def sqrt(self):
+  assert self.a>=0;D=10**16
+  def floor(x):return isqrt((x.numerator*D*D)//x.denominator)
+  return B(F(floor(self.a),D),F(floor(self.b)+1,D))
+ def show(self):return (float(self.a),float(self.b))
+# previous basis search identified this actual 6-cycle. No fitted number.
+cyc=(20,17,160,154,157,162);assert all(G0.has_edge(a,b) for a,b in zip(cyc,cyc[1:]+cyc[:1]))
+phi=(B(1)+B(5).sqrt())*F(1,2);zero=B(0);one=B(1)
+def cadd(x,y):return (x[0]+y[0],x[1]+y[1])
+def cmul(x,y):return (x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0])
+T=[[(one,zero),(zero,zero)],[(zero,zero),(one,zero)]]
+for a in cyc:
+ v=[B(int(x))+phi*int(y) for x,y in charge['Wcoef'][masks[a]]];norm=sum((x*x for x in v),B(0)).sqrt();x,y,z=[q/norm for q in v]
+ P=[[(one+z,zero),(x,-y)],[(x,y),(one-z,zero)]]
+ T=[[cadd(cmul(T[u][0],P[0][v]),cmul(T[u][1],P[1][v])) for v in range(2)] for u in range(2)]
+re,im=cadd(T[0][0],T[1][1]);re=re*F(1,2**len(cyc));im=im*F(1,2**len(cyc))
+assert im.a>F(84,1000) and im.b<F(85,1000)
+print('six-cycle',cyc,'exact rational enclosure trace re/im',re.show(),im.show())
+print('certified 84/1000 < Im Tr(P0...P5) < 85/1000; no numeric eigenvalue test used')
+z=np.prod([Hs[0][a,b]*Hs[1][a,b].conjugate()/abs(Hs[0][a,b])**2 for a,b in zip(cyc,cyc[1:]+cyc[:1])]);print('mixed transport phase numerical',z)
+print('all interval assertions passed')
+
+===== END FILE exact_cycle.py =====
+
+===== BEGIN FILE pair.py =====
+# All native 444x444 two-body states, separable hidden conversion, no spectral multiplicity divisor.
+# Usage: python pair.py ROOT
+from native import *
+from scipy.optimize import brentq
+P=[np.array(old[key],float) for key in ['P3','P5']]
+Q=np.column_stack([eigh(p)[1][:,-4:] for p in P]);assert np.allclose(Q.T@Q,np.eye(8))
+F=f@Q # original Q101 history-local hidden source, 444 x 8
+A=np.diag([18]*4+[16]*4).astype(float) # original history energies, model convention as energy not stiffness
+# conditional mapping: two distinguishable unit-charge carriers at same physical site and same history x
+# B_mu=sum_x F_xmu a_x b_x, gauge charge 2. Positive pair kinetic H_X^2+H_Y^2.
+# All one-particle modes are kept; the only finite-rank compression is exact evaluation of the pair resolvent.
+E,U=zip(*[eigh(H) for H in Hs]);zero=[abs(e)<1e-8 for e in E]
+assert [sum(z) for z in zero]==[112,84]
+print('F Gram',np.linalg.eigvalsh(F.T@F))
+for lab,X,Y in [('RR',0,0),('LL',1,1),('RL',0,1)]:
+ D=(E[X][:,None]**2+E[Y][None,:]**2).ravel()
+ # V acts on pair eigenstates without conjugating their wavefunctions.
+ V=np.array([(U[X].T@(F[:,k,None]*U[Y])).ravel() for k in range(8)])
+ assert np.max(abs(V@V.conj().T-F.T@F))<1e-9
+ ix=(zero[X][:,None]&zero[Y][None,:]).ravel();D[ix]=0 # exact zero block per earlier geometric kernel + numerical residual
+ W0=V[:,ix];G0=W0@W0.conj().T;ev0=np.linalg.eigvalsh(G0);rank=sum(ev0>1e-9)
+ print('pair',lab,'full dimension',len(D)+8,'zero-pair dimension',sum(ix),'G0 eigenvalues',ev0,'rank',rank)
+ # Partial contractions: which zero one-particle directions have a nonzero partner in this source?
+ t=W0.reshape(8,sum(zero[X]),sum(zero[Y]));
+ R=np.einsum('mab,mcb->ac',t,t.conj());L=np.einsum('mab,mac->bc',t,t.conj());er=np.linalg.eigvalsh(R);el=np.linalg.eigvalsh(L)
+ print('covered one-particle zero directions (numeric ranks)',sum(er>1e-9),sum(el>1e-9),'max/min positive',er[-1],min(er[er>1e-9]),el[-1],min(el[el>1e-9]))
+ # Exact model Hamiltonian H = [[D+V*V/2,-V*],[-V,A]]; complete square yields nonnegative.
+ # Invariant dark zero pairs in ker(V) remain; hidden source is not one-particle mass.
+ def G(s):return (V/(D+s))@V.conj().T
+ def resolvent(s,c):
+  gg=G(s);gg=(gg+gg.conj().T)/2
+  # Avoid catastrophic cancellation in W=G(I+cG)^-1; evaluate via spectral function.
+  e,u=eigh(gg);assert e[0]>-1e-7;W=(u*(e/(1+c*e)))@u.conj().T
+  S=A+s*np.eye(8)-W;return S
+ for s in [1.,.1,.01,.001,1e-5]:
+  S=resolvent(s,.5);ev=np.linalg.eigvalsh(S);assert ev[0]>=14+s-1e-8
+  chi=np.linalg.inv(S);print('positive s,min S,Tr hidden resolvent,P3,P5',s,ev[0],np.trace(chi).real,np.trace(chi[:4,:4]).real,np.trace(chi[4:,4:]).real)
+ if rank==8:
+  err=np.linalg.norm(np.linalg.inv(resolvent(1e-5,.5))-np.linalg.inv(A-2*np.eye(8)))
+  print('static limit error',err,'exact limiting trace',np.trace(np.linalg.inv(A-2*np.eye(8))))
+  assert err<1e-5
+ # Contact-free control: negative energies -s at zeros of S(s,0), monotone eigenvalues. All coefficients as above.
+ # Ordered eigenvalues yield 8 roots if zero Gram full rank. No physical selection of pair energy unit.
+ roots=[]
+ if rank==8:
+  assert np.linalg.eigvalsh(resolvent(1e-7,0))[-1]<0
+  hi=1.
+  while np.linalg.eigvalsh(resolvent(hi,0))[0]<0:hi*=2
+  for k in range(8):roots.append(-brentq(lambda s:np.linalg.eigvalsh(resolvent(s,0))[k],1e-7,hi,xtol=1e-10))
+  print('contact-free negative energies',roots)
+ # Independent zero-block bright compression using SVD. Test resolvent identity against direct inverse in 16D.
+ u,sv,_=np.linalg.svd(W0,full_matrices=False);B=u*sv
+ H=np.block([[.5*B.conj().T@B,-B.conj().T],[-B,A]])
+ eh=np.linalg.eigvalsh(H);print('zero-kinetic bright compression energies',eh)
+ assert eh[0]>-1e-10
+ for s in [.01,1,10]:
+  gg=G0/s;S=A+s*np.eye(8)-np.linalg.solve(np.eye(8)+.5*gg,gg)
+  direct=np.linalg.inv(H+s*np.eye(16))[8:,8:];assert np.linalg.norm(direct-np.linalg.inv(S))<1e-9
+print('All pair conversion assertions passed')
+
+===== END FILE pair.py =====
+
+===== BEGIN FILE exact_rr.py =====
+# Exact native RR zero-pair source surjectivity. Usage python exact_rr.py ROOT
+from native import *
+from sympy.polys.matrices import DomainMatrix
+from sympy import ZZ,Matrix
+pmod=101;r5=45
+assert r5*r5%pmod==5
+# Clear native wedge denominator. Work over Q(sqrt5) then reduce at split prime.
+A=np.zeros((n,n),np.int64);B=A.copy()
+for (a,b),(v,w) in d['jfield'].items():
+ assert (5*v).denominator==(5*w).denominator==1
+ A[a,b]=int(5*v);A[b,a]=-A[a,b];B[a,b]=int(5*w);B[b,a]=-B[a,b]
+par=np.array([int(x&4095).bit_count()%2 for x in masks]);ranks=[]
+for c in components:
+ if len(c)==1:continue
+ a=c[par[c]==0];b=c[par[c]==1];X=A[np.ix_(a,b)];Y=B[np.ix_(a,b)]
+ lift=np.block([[X,5*Y],[Y,X]])
+ rank=DomainMatrix.from_Matrix(Matrix(lift.tolist())).convert_to(ZZ).rank();ranks.append(rank)
+assert ranks==[166,166];rankK=sum(ranks);print('exact RR single-particle field rank',rankK)
+def rref(M):
+ M=np.asarray(M,dtype=np.int64).copy()%pmod;h=0;piv=[]
+ for j in range(M.shape[1]):
+  k=np.flatnonzero(M[h:,j]);
+  if not len(k):continue
+  k=int(k[0])+h;M[[h,k]]=M[[k,h]];M[h]=M[h]*pow(int(M[h,j]),-1,pmod)%pmod
+  v=M[:,j].copy();v[h]=0;M=(M-v[:,None]*M[h])%pmod;piv.append(j);h+=1
+  if h==M.shape[0]:break
+ return M,piv
+M=(A+r5*B)%pmod;R,piv=rref(M);assert len(piv)==rankK
+free=[k for k in range(n) if k not in piv];N=np.zeros((n,len(free)),np.int64);N[free,np.arange(len(free))]=1;N[piv,:]=-R[:len(piv),free]%pmod
+assert not np.any(M@N%pmod)
+# Exact hidden source numerator, common denominators D^2 and projector denom invertible mod prime.
+Ph=old['Ph'];pd=lcm(*(int(x.q) for x in Ph));assert (pd*d['D'])%pmod!=0
+PN=np.array(Ph*pd,dtype=np.int64)
+F=((np.array(d['fa'],dtype=np.int64)+r5*np.array(d['fb'],dtype=np.int64))%pmod)@PN%pmod
+# Pair source columns in hidden face coordinates. Rank <=8 by projector.
+# Products of lifted real kernel vectors; distinct spin labels make all pairs admissible.
+cols=[];witness=[]
+for a in range(N.shape[1]):
+ Z=F.T@(N[:,a,None]*N%pmod)%pmod
+ for b in range(Z.shape[1]):
+  v=Z[:,b];test=np.column_stack(cols+[v]);_,q=rref(test)
+  if len(q)>len(cols):cols.append(v);witness.append((a,b))
+  if len(cols)==8:break
+ if len(cols)==8:break
+assert len(cols)==8
+print('split prime',pmod,'sqrt5',r5,'mod rank',len(piv),'pair rank',len(cols),'free-column witnesses',[(free[a],free[b]) for a,b in witness])
+print('exact RR source is surjective on hidden 8 by pivot lifting and nonzero modular minor')
+
+===== END FILE exact_rr.py =====
+
+===== BEGIN FILE results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+cycle length/count 4 120
+matched norm min/max 349.52533333333344 349.52533333333344 mixed norm ratio min/max 0.9999999999999996 1.0000000000000004 nontrivial relative holonomy 0 max path error 2.7115668380228393e-16
+mixed strict count 0 phase max 8.924035348799748e-16
+cycle length/count 6 160
+matched norm min/max 1704.3521015873027 11681.803090671312 mixed norm ratio min/max 0.8593202978147105 0.9836950873361758 nontrivial relative holonomy 160 max path error 4.324903467947299e-16
+mixed strict count 160 phase max 1.9484069486832707
+test RR (0, 18, 89, 58)
+resolvent L,N,lambda,bound,error,norm 4 36 0.0025 0.016865480854231365 0.00016342836228065976 1.4483881481445369e-08
+resolvent L,N,lambda,bound,error,norm 4 36 0.005 0.03373096170846273 0.0006540433040962594 2.3185423993669504e-07
+resolvent L,N,lambda,bound,error,norm 4 36 0.01 0.06746192341692546 0.0026214643901677935 3.716862679811133e-06
+resolvent L,N,lambda,bound,error,norm 4 36 0.02 0.13492384683385092 0.010571389358566767 5.993496227764576e-05
+test RL (0, 18, 89, 58)
+resolvent L,N,lambda,bound,error,norm 4 36 0.0025 0.016865480854231365 0.0001634283622805707 1.4483881481445374e-08
+resolvent L,N,lambda,bound,error,norm 4 36 0.005 0.03373096170846273 0.0006540433040962774 2.3185423993669514e-07
+resolvent L,N,lambda,bound,error,norm 4 36 0.01 0.06746192341692546 0.002621464390167825 3.7168626798111346e-06
+resolvent L,N,lambda,bound,error,norm 4 36 0.02 0.13492384683385092 0.010571389358566653 5.993496227764578e-05
+test RR (20, 17, 160, 154, 157, 162)
+resolvent L,N,lambda,bound,error,norm 6 78 0.0025 0.03319623847348796 0.0007007452867532614 3.3238627338778467e-12
+resolvent L,N,lambda,bound,error,norm 6 78 0.005 0.06639247694697592 0.002808313476738409 2.1315722341007347e-10
+resolvent L,N,lambda,bound,error,norm 6 78 0.01 0.13278495389395184 0.011319373126307744 1.3753176880393708e-08
+resolvent L,N,lambda,bound,error,norm 6 78 0.02 0.2655699077879037 0.04670877602042473 9.097489124277336e-07
+test RL (20, 17, 160, 154, 157, 162)
+resolvent L,N,lambda,bound,error,norm 6 78 0.0025 0.032658590441072465 0.0006866537566856542 3.317017117127239e-12
+resolvent L,N,lambda,bound,error,norm 6 78 0.005 0.06531718088214493 0.0027515938422405695 2.1271332309589179e-10
+resolvent L,N,lambda,bound,error,norm 6 78 0.01 0.13063436176428986 0.01108673911312101 1.372323714867328e-08
+resolvent L,N,lambda,bound,error,norm 6 78 0.02 0.2612687235285797 0.045679435152437296 9.073850674618263e-07
+All ring assertions passed
+
+===== END FILE results.txt =====
+
+===== BEGIN FILE exact_cycle_results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+six-cycle (20, 17, 160, 154, 157, 162) exact rational enclosure trace re/im (-0.17233944608942217, -0.172339446089422) (0.08437126459177828, 0.08437126459177843)
+certified 84/1000 < Im Tr(P0...P5) < 85/1000; no numeric eigenvalue test used
+mixed transport phase numerical (-0.8981448188386236-0.439699766196588j)
+all interval assertions passed
+
+===== END FILE exact_cycle_results.txt =====
+
+===== BEGIN FILE pair_results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+F Gram [320.  320.  320.  320.  614.4 614.4 614.4 614.4]
+pair RR full dimension 197144 zero-pair dimension 12544 G0 eigenvalues [ 3.65196723  3.65196723  3.65196723  3.65196723 63.02373623 63.02373623
+ 63.02373623 63.02373623] rank 8
+covered one-particle zero directions (numeric ranks) 84 84 max/min positive 6.612485245120987 0.15802469135802258 6.6124852451209835 0.1580246913580212
+positive s,min S,Tr hidden resolvent,P3,P5 1.0 15.52352856960499 0.49219723725728926 0.23452386215673504 0.2576733751005542
+positive s,min S,Tr hidden resolvent,P3,P5 0.1 14.19866574336441 0.5300672727146736 0.24835066128804353 0.2817166114266302
+positive s,min S,Tr hidden resolvent,P3,P5 0.01 14.020833608687273 0.5351236992370825 0.24983395744016051 0.285289741796922
+positive s,min S,Tr hidden resolvent,P3,P5 0.001 14.002094094227013 0.5356549400434949 0.2499833845545787 0.2856715554889162
+positive s,min S,Tr hidden resolvent,P3,P5 1e-05 14.000020952880062 0.535713691938354 0.24999983383322588 0.28571385810512817
+static limit error 2.2938013667574785e-07 exact limiting trace 0.5357142857142857
+contact-free negative energies [-3.9461223228635367, -3.9461223228635323, -3.946122322863529, -3.9461223228635287, -0.2564392423255837, -0.25643924232558035, -0.25643924232557785, -0.25643924232556986]
+zero-kinetic bright compression energies [ 1.572852    1.572852    1.572852    1.572852   14.33161723 14.33161723
+ 14.33161723 14.33161723 16.25313161 16.25313161 16.25313161 16.25313161
+ 35.18025088 35.18025088 35.18025088 35.18025088]
+pair LL full dimension 197144 zero-pair dimension 7056 G0 eigenvalues [ 2.28636971  3.68347641  3.82305388  4.36629307 38.47470881 43.73089898
+ 48.49636519 48.70966376] rank 8
+covered one-particle zero directions (numeric ranks) 60 60 max/min positive 5.3450346600769985 1.0202205116913605 5.345034660076996 1.0202205116913576
+positive s,min S,Tr hidden resolvent,P3,P5 1.0 15.444265817593896 0.49231827959681745 0.23427417711929466 0.25804410247752274
+positive s,min S,Tr hidden resolvent,P3,P5 0.1 14.182612709397844 0.52991096366766 0.24831143431901104 0.281599529348649
+positive s,min S,Tr hidden resolvent,P3,P5 0.01 14.019062116528499 0.5350995269692959 0.2498298337837101 0.2852696931855858
+positive s,min S,Tr hidden resolvent,P3,P5 0.001 14.00191510919679 0.535652412357736 0.24998297010030562 0.28566944225743024
+positive s,min S,Tr hidden resolvent,P3,P5 1e-05 14.000019160989053 0.5357136665365447 0.24999982968637657 0.28571383685016805
+static limit error 2.423076712844724e-07 exact limiting trace 0.5357142857142857
+contact-free negative energies [-3.4167246574233143, -3.3524879350851924, -3.029586897519347, -2.774465739137082, -0.32113985723131205, -0.2804602077859282, -0.27435989802191263, -0.1659640504768495]
+zero-kinetic bright compression energies [ 0.9908531   1.58618638  1.6452011   1.87404925 12.38510116 13.04314392
+ 13.49150906 13.50893266 16.15233176 16.25555183 16.26632584 16.30909729
+ 24.85225324 26.82230557 28.75667354 28.84589922]
+pair RL full dimension 197144 zero-pair dimension 9408 G0 eigenvalues [ 2.37867188  3.13911937  3.47199132  4.41562806 47.74132889 52.91677823
+ 55.10128676 58.58111236] rank 8
+covered one-particle zero directions (numeric ranks) 74 60 max/min positive 5.095131576710736 0.5422080291915772 6.494641376981485 1.3926475436171517
+positive s,min S,Tr hidden resolvent,P3,P5 1.0 15.448172621399165 0.49203078600813394 0.23441446423715454 0.25761632177097943
+positive s,min S,Tr hidden resolvent,P3,P5 0.1 14.181997375919044 0.5298325639777878 0.2483335130901852 0.2814990508876026
+positive s,min S,Tr hidden resolvent,P3,P5 0.01 14.01896455866478 0.5350909168667672 0.24983215582878648 0.28525876103798076
+positive s,min S,Tr hidden resolvent,P3,P5 0.001 14.001904922481634 0.5356515446590343 0.24998320349250186 0.28566834116653245
+positive s,min S,Tr hidden resolvent,P3,P5 1e-05 14.00001905863879 0.5357136578523994 0.2499998320216103 0.2857138258307891
+static limit error 2.464692563329369e-07 exact limiting trace 0.5357142857142857
+contact-free negative energies [-3.7888293409433667, -3.6347562778540974, -3.564332140008496, -3.3007629921430452, -0.32168079391953314, -0.25192282384906595, -0.22726190013160552, -0.16999702487433296]
+zero-kinetic bright compression energies [ 1.0304354   1.35520911  1.49660405  1.89476515 13.4281687  13.81475074
+ 13.94894168 14.13474303 16.15890054 16.21435058 16.23939161 16.31304889
+ 28.44249574 30.64363838 31.60170169 33.15581315]
+All pair conversion assertions passed
+
+===== END FILE pair_results.txt =====
+
+===== BEGIN FILE exact_rr_results.txt =====
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+components Counter({1: 24, 210: 2}) nullities [np.int64(112), np.int64(84)]
+source squared norms P3 P5 (array([0.        , 1.61783299, 6.4       , 9.26216701]), array([ 24, 120, 180, 120])) (array([0.        , 2.13333333, 7.46666667]), array([144, 180, 120]))
+exact RR single-particle field rank 332
+split prime 101 sqrt5 45 mod rank 332 pair rank 8 free-column witnesses [(68, 68), (68, 90), (68, 173), (68, 176), (68, 177), (68, 189), (69, 90), (69, 176)]
+exact RR source is surjective on hidden 8 by pivot lifting and nonzero modular minor
+
+===== END FILE exact_rr_results.txt =====
+
+===== BEGIN FILE SHA256SUMS =====
+d78ccc3d73d76585579add1ae60850c0a246c881bb71016868060c1c5087672b  REPORT.md
+a537256e4b15e0a5dc3ad57076fad12a248838461668c77d4140d0f0975e7ed8  native.py
+cfd1681f637a4cb18f03b43690b780d5a6c2aab3c5ceef436e358e0f426ab86e  ring.py
+6d9e7507920b4d14eb949a793050b055b693202fa0ee2cc4b1cb883f901c8b7e  exact_cycle.py
+51bd5ee7b150434f29c293179abb755280b5f4182f0b0edcd0fbaaeb7cfc633b  pair.py
+803445ba9bcf27b5552ed23e1197f88b03466ba3835041291f77b1011185fcbb  exact_rr.py
+20034599c7ba1e45df2621c87953894b0add7ce67eb1ac725b7a241c9da10158  results.txt
+8cf1d9e09ab105d86bfa9fb90780cb2421c3d245e3aa54f77cbb5c6ea565fc7c  exact_cycle_results.txt
+4178db15e79bc756a14f6ea2fa504f40dac6a3e1a438e72b9815f0420afe3550  pair_results.txt
+896491e127f355816611723054dbe933bfc0a334ae995eb331b3a7a3333b393c  exact_rr_results.txt
+
+===== END FILE SHA256SUMS =====
