@@ -1,0 +1,186 @@
+# Geometric transfer 20261209T042105Z — certified native bright-band coercivity
+
+Conditional constructive mathematical result; manager reproduction requested. No physical gate closure. No RH work. Original source is NOV7 `research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py`, Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 checked at execution. Delta and eta assignments were excluded. Read AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d, STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, relevant RESEARCH_STATE opening 3e308e61b16e9b270f3ad036d564d14143ebaafd. Read all seven Dec8 package report openings and pertinent native exchange and original action reports. Library title search twice missed ZIPs; recursive list recovered previous geometric 032848Z/022345Z and source_interactions 041140Z. Latest previous geometric GitHub CHECKPOINT.md blob 26ae6b433260cd39b243b9d7e65e1a15a67f76de and its private scripts read; source_interactions 041140Z report read (record-resolved RMS gap is a distinct Fock hypothesis); energy_exchange 034756Z certificate e9539967a142ce4171a81b87874ea7d8f715533e read (Boltzmann closure, coherent pair subspace). Manager 031600Z bundle identified (9330b10d60f576275fd49ba4e0e14948d751127e), not fully decoded here. Full historical log/CI not replayed. This extends the last geometric checkpoint's uncertified dark sphere search, not its already computed Hessian.
+
+## Construction and proof
+
+Let V be the normalized 20-by-5 dodecahedron quadrupole embedding, supported in the dodecahedron's 50-vertex block. Native harmonic moment matrix E_d gives V=E_d[:,3:]/sqrt(8/3). Direct symbolic computation verifies V^T V=I, Laplacian eigenvalue 2, and orthogonality to the dodecahedron dipole bridge. The exact full moment Gram G has diagonal (50/3 repeated three,94/15 repeated two,104/15 repeated three) and cross couplings (0,7),(1,6),(2,5) of 4sqrt(6)/9, all else zero. Thus a rotation-covariant pure 5 model would be wrong: the tetrahedral cross moment persists in full whitening and mixes odd/even components. In the original incidence ordering let P=I-C(C^TC)^-1 C^T be the hidden projector and R=C Iico G^-1/2 [0;sqrt(8/3) I5]. Exact symbolic Gram identities plus interval formula for positive inverse square root (2x2 block: sqrt(tr+2sqrt(det))*(G+sqrt(det)I)^-1) reconstruct the true source map. Numeric check against pinned original whitening is a separate control. Face/edge incidence is taken from the pinned native constructor; this proof is relative to that incidence, not a formal verification of convex hull software.
+
+Define bilinear S(a,b)=P[(Ra) elementwise (Rb)]. For real a, Q(a)=||S(a,a)||². In the degree-2 monomial vector m(a)=(a_i a_j, i<=j) of dimension 15, write Q=m^T B^T B m. Affine changes in Gram entries that sum to zero in each degree-4 coefficient group preserve Q. Alternating affine and PSD projections construct a Gram with a strictly positive numerical margin; this search itself is not proof. Round to rational matrix X, check exact rational LDL of X-(9/100000)I, and enclose each of 70 quartic coefficient residuals by 1e-8 using 45 decimal-digit mpmath outward interval arithmetic on the exact native formula. Since ||m||²>=||a||⁴/2 and each degree-4 monomial <=||a||⁴, Q(a)>=(443/10000000)||a||⁴. No selected source orientation or target enters this certificate. For z=a+ib, h=S(z,z), u=S(z,z*) real, the exact identity ||h||²+||u||²=2(Q(a)+Q(b))+4||S(a,b)||² proves the same lower bound times ||z||⁴. This does not assert h alone is bright.
+
+## Independent opposite-charge species (stronger route)
+
+For arbitrary complex z+,z- in this band, form the real 20-vector t=(Re z+, Re z-, Im z+, Im z-). Let H=||S(z+,z+)||²+||S(z-,z-)||²+||S(z+,z+*)+S(z-,z-*)||². This allows independent orientations, not merely conjugate pairing. Construct five exact real output maps (Re h+,Im h+,Re h-,Im h-,u_total) in the 210 monomials of t. Their coefficients use the same B and sparse integer matrices. Numerical Gram search converges after 56 projections. Round to rational X with denominator 1e12; take Cholesky of X-9e-5 I only as search aid, round L to denominator 1e8, then compute exact integer matrix residual with arbitrary-precision arithmetic. Max absolute row sum of residual numerator is 346673350 at denominator 1e16, less than 1e-5. Therefore X>=8e-5 I (by symmetric norm bound and LL^T>=0). Outward interval checks of all 8855 quartic coefficient residuals at <=1e-10 certify
+
+    H >= (78229/2000000000) * (||z+||²+||z-||²)^2.
+
+This bound is not a fitted coefficient or claimed sharp. PSD margin and rounding tolerance are certificate-search choices, not action parameters. Two-species proof allows independent relative phase, arbitrary amplitude imbalance, and cancellation between neutral contributions. It shows no joint dark state on this native dodecahedron band, even when the two opposite-charge species do not share a prepared orientation. Numerical rank deficiency of the homogeneous complex h-alone multiplication matrix (degrees 3,4,5) motivated retaining the neutral source; no statement about exact complex h-only roots is made.
+
+## Consequence for the preceding neutral variational mechanism
+
+In the preceding conditional two-charge model (canonical Lorentzian time, separate conserved charges, real neutral mediator, unit common cubic gain and fixed holonomy), the energy completion gave residual >=(3/16)sum||h_s||²+(7/32)||u_total||², in addition to nonnegative quadratic terms. On the lowest dodecahedron band our theorem gives a residual >=(3/16)*(78229/2000000000)*sum_j (||z+_j||²+||z-_j||²)^2. By Cauchy this is >= same coefficient/24 times (sum_j,s||z_sj||²)^2. Consequently at Q>0 the candidate equality E_Q=2Q sqrt(2) cannot occur with nonzero fields supported in this band. In the full model this rules out the hypothesized saturation if the exact lowest active eigenspace is precisely the specified band, as found numerically in previous run; here we did not certify the full active spectral gap. It makes source brightness compulsory in this sector even with independent complex orientations, rather than prepared. The bound is not a physical rate, and cannot be interpreted as the P5 population or reverse probability. It neither selects a current sign nor proves a Hamiltonian attractor. No Delta, measured data, or target used. No independent manager validation or laboratory test.
+
+## Execution and next repair
+
+Local Python NumPy/SciPy/SymPy/mpmath, original source hash checked; both rational/interval certificates passed. 24 independent-species constrained optimizations (controls only) produced values between .00278321534332631 and .03221352812660407 for unit norm per species. Sixteen independent random polynomial controls checked monomial representation. Initial exploratory attempt to import cvxpy failed (not installed); replaced by simple alternating projections, with final exact/interval verification independent of optimizer accuracy. Scope: only dodeca quadrupole band and the conditional opposite-charge/neutral extension; no derivation of mediator, physical time, actual source gains, on-shell rates, signed current or electromagnetic normalization. No gate closure. Next: use exact full active gap and Lipschitz source map to extend coercivity quantitatively off-band, then derive time-dependent neutral/bright linearized sidebands and on-shell inverse production rather than equating virtual source norm with probability. Reuse previous 032848Z paired branch solver and sibling energy-exchange on-shell selection. Manager please reproduce the certificate independently.
+
+## Reproduction
+From original branch checkout: `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py`. Extract both Python scripts in same directory, run `OPENBLAS_NUM_THREADS=1 python -u quartic.py nov7.py` and `OPENBLAS_NUM_THREADS=1 python -u two.py nov7.py`. Exact captured stdout included. `two.py` imports and reruns quartic.py. Proof-search floating results may vary in last digits; rational/interval assertions must pass. No original source republished. No original files, RH archives, schedules or protected workflows edited.
+
+## Self-contained certificate bundle
+ZIP SHA-256: 0cb6c65be962357e957380b3fe98ed458aaeb05c011538a7b31ee017c521dc93
+Decode base64 lines between BASE64_START and BASE64_END, verify SHA-256, extract into a new directory.
+
+BASE64_START
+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
+KAAAAAA=
+BASE64_END
