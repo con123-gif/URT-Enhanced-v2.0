@@ -1,0 +1,158 @@
+# Cathedral research manager 20261209T070823Z — three-site compact Gauss electric response
+Conditional construction, no physical gate closure, no RH work.
+
+Provenance: AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd read. Library title search missed ZIPs; recent listing recovered all 14 latest specialist checkpoints and preceding manager 061551Z. Extracted and reviewed report sections, not all executable files. All 15 latest public run directories and path-specific commits checked. Seven named Dec8 packages inspected in prior checkpoints per their provenance, not freshly unpacked this run. Original NOV7 geometry verified by executable from unchanged blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 at research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py. Geometry prefix excludes Delta and eta. No measured inputs, fit or target used. No comprehensive historical CI audit.
+
+## Construction
+Independent generalization of manager 061551Z and validator 065201Z. Conditional canonical external time, lowest native vertex quintet (K eigenvalue 2), 18/16 hidden quartets, equal stripped gains, particle-only RWA, static neutral mediator, unit electric inertia, two charge units of each sign. Not derived full NOV7. L sites, each sign has n=choose(5L+1,2)+8L pair-or-hidden states. Q_j=q_j(+)-q_j(-), sum Q=0. Integer Gauss e_j-e_{j-1}=Q_j gives e_j=k+sum_{i<=j}Q_i, e_{L-1}=k. Hopping from j+1 to j raises Q_j by d and shifts e_j by d, only last link changes k. Onsite portals conserve local charge. Native pair tensor and neutral contact rebuilt directly, not copied sparse matrices. Cut |sum e_j|<=L C preserves reflection and cyclic relabeling. Electric diagonal sum e_j²/2, bounded matter part implies compact resolvent and finite-support Rayleigh-Ritz form core.
+Wilson S raises all e_j by one. X=(S+S†)/2, Z=(S-S†)/(2i). Unrestricted flux: S commutes with matter and hops; S†HS+SHS†-2H=L I. Ground spectral first moments m1(X)+m1(Z)=L/2, generalizing validator. Finite projected shifts not unitary, so no exact finite-cut equality assumed. External dimensionless electric offset t gives H(t)=H+t J+L t²/2, J=sum e_j. S†H(t)S=H(t+1) untruncated; charge exchange makes E0(t)=E0(-t). At isolated nondegenerate ground, E0''(0)=L-2<delta J psi,(H-E0)^-1_perp delta J psi>. Compute inverse moment and independent finite differences in same H. Positive curvature means incomplete screening of imposed offset in this model, not photon pole or inverse alpha. General electric coefficient g² would multiply bare term by g² and bias by g²; it has not been derived. Dynamic neutral mediator not included.
+
+## Executed results and limitations
+Two cases completed. L=2 literal C=3 dim32987, ground 6.9412023519187835, P3=3.431533511802718e-6, P5=2.357711235065074e-7, cos chi=.1899696304954103, sin chi=.7314470841332724. Reproduces prior manager and independent auditor. Electric curvature .049726442418556616, FD .049725810580270036. L=3 literal C=2 dim89856, ground 6.99607462990321, P3=2.057373020379535e-6, P5=2.2103510561942175e-7, cos chi=.3956491408683944, sin chi=.8121292237311901. Electric curvature .32729092883688704, FD .32728714183249963. Fsum 1.4990185805263159 vs uncut 1.5. Finite-size dependence: hidden fraction ~.0970 vs .0643, not an identified physical population. L=3 C=3 dim131328 ground 6.996074408499986 and edge probability 2.250231287102135e-8; only ground complete before timeout. No higher-cut response or normal-order L=3 case completed. All reached assertions passed, no full-script PASS printed. First streaming command rejected before execution. Eigen residuals <=1.28e-10, no independently certified L=3 gap or infinite-cut error. No CI/lab validation. Exact partial stdout provided. No qualifying first-principles breakthrough.
+
+## Lane audit and next tasks — path-specific commit evidence
+All 15 latest observed substantive public run paths verified including entropy; all 14 latest specialist private checkpoint reports recovered. No synchronous worker execution claimed. Latest energy_exchange, hidden_selector, exact_certification public directories contained only Python files; their private output logs are backfilled in this manager bundle, not promoted as independently verified. Full historical backfill outstanding. Distinct assignments:
+- continuum_metric 062616Z 39fd767f23231bda117234aca405fa79b35c8712: positive gyroscopic bath. Full electromagnetic RPA pole in same H; include density/current/seagull and neutral mediator, no metric fit.
+- energy_exchange 065554Z 59fc8839628841ad512cd17ac2305ff4ab0593ae: contact-resummed inverse creation. Many-pair correlated source, spectator recoil, compare K5-null coherent state vs unpolarized shell without imposing polarization.
+- entropy_dynamics 053434Z 17616930b896cdf038b52cb505a755ec6b47dfdd: local Gauss sector. Manager supplies L=3 static mediator control; extend to explicit dynamic neutral oscillator at L=2, converge occupation/Wilson fsum with neutral cutoff, don't duplicate static L=3.
+- exact_certification 060433Z 7dc9d0e1ffc5dce5f7613563b8c55d04d5b67f73: fixed-clock local branch. Certify finite detuning and dynamical clock Hessian; no attraction inference from orbital stability.
+- gauge_pole 063535Z b21cb4fbaa5a90ce3da02b220e684b6208cf7b86: branch-resolved electric/magnetic loops. Compact principal-branch corrections in dynamic ensemble; matched wavevector and source paths.
+- geometric_transfer 062523Z aa11c1344695f9766f0083cc797f59433f91b5cc: clock texture/outgoing flux. Solve native gradient radiation with conserving boundaries, reflected source no reset.
+- hidden_selector 064343Z 79dd2f27b4181eaa22072feea7fc6136f160c790: daughter recycling and reversible collision graph. Moving daughters with same-parent correlation and relative separation, actual steady distribution with energy/charge ledger; no rest-reset.
+- independent_audit 065201Z dca0cb03a124fc210de220377a3d7b4b9447d11d: two-site fsum reproduced. Independently verify L=3 Gauss indexing, offset FD, gap and higher-cut convergence, then native linewidth repair.
+- native_computation 060734Z 975b31ac18a44dc2ab6d52d12cb346512e143a62: compact Euclidean block sampler. T>=3 reflection, exact conditional covariances, transfer spectral decay and full spatial links.
+- physical_observables 070700Z 566e7dfc4fb620a20bbe02fec1c9423b1258924e: source orientation. Compare constrained axes to actual charge-sector ground Gram, derive generation map from conserved state, no density target.
+- proof_integration 065827Z 3a5dcb9df743f4bc9523a67c3ff75c024c150846: positive phase tangent mass. Mixed native vertex-band gradients, weighted Poisson projection and independent ground variance bounds; restricted stability not full quantum poles.
+- source_interactions 061216Z b0dc341934e4334b02d64223223d7c1fe6be7c40: joint transport-wedge gap. Unitary dilation memory kernel, compare actual low-frequency pole to stack; no stochastic defect as mass by fiat.
+- spectral_normalization 063152Z 5843eec845f83e066876836ff5d93afd1eae23dd: joint spectrum and compact pilot. Actual local source-dependent mass block, exact mixed Ward derivatives and improved toron mixing, no trace divisor/noisy alpha.
+- urt_control_law 062849Z 54a16234fd9b4c4b96aacde2b154787b01964e42: coherent phase-lock and reverse source. All-winding coherent radiation transport, conserved recoil; no prepared pump; distinct from statistical collisions.
+- research_manager preceding 061551Z d68cfe411703d7a0c69581adbe44c0cb55dfaafc: current L=3 response. Next explicit neutral-oscillator elimination corrections and common charge/time normalization.
+Dependency graph: native time/symplectic normalization + physical electric kinetic law -> full Gauss Hamiltonian (dynamic neutral, ordering, retained bright/dark) -> stable autonomous preparation -> inverse production/entropy and physical readout. Parallel Q161 source-dependent determinant and compact ensemble -> same-H dynamical pole and charge-one current. Join only with derived shared kinetic/charge action. Conditional models with different preparations are not contradictions. Neither central gate closed. No original sources, schedules, gates or RH archives altered.
+
+## Reproduce
+Extract ZIP below. SHA256 6bcef477e91179cc8527c725a0efd4966dbe4898e4230463f051730abdfacff3. From unchanged repo: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u cycle.py nov7.py
+Python NumPy SciPy. Full command timed out during third case; for completed cases replace four-case list at bottom with its first two entries. Actual results.txt records partial execution, do not infer final PASS. Backfill files are exact worker stdout from private checkpoints; not independently validated. Extract using:
+python -c "import pathlib,base64,hashlib; s=pathlib.Path('CHECKPOINT.txt').read_text(); b=base64.b64decode(s.split('BEGIN_ZIP_PAYLOAD\n')[1].split('\nEND_ZIP_PAYLOAD')[0]); assert hashlib.sha256(b).hexdigest()=='6bcef477e91179cc8527c725a0efd4966dbe4898e4230463f051730abdfacff3'; pathlib.Path('bundle.zip').write_bytes(b)"
+unzip bundle.zip
+
+BEGIN_ZIP_PAYLOAD
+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
+XkAl4Q2/yhQLS4tgPwbE/BsQGANYd6dbFOReiShYgWmtYTLCv2vJFIkscQeYA2L6GRALdL1cPHhdiNgePCzlSgYlKoZ89A0H/CCg
+U+QCTe//xME/xUEHK6vUWGig+D8eYCSadcUDiJ7YF1fIgqk5f/4/vOGAR1xx9BcchHCd8QdiXR9wwEvcFuVlSRK+I1TvOGguVwBx
+BdXqX1BLAwQUAAAACADoOYldqEjZqvYAAABQAQAAMwAcAGJhY2tmaWxsL2VuZXJneV9leGNoYW5nZV8wNjU1NTRaX2ZpbHRlcl9y
+ZXN1bHRzLnR4dFVUCQADAwAZawMAGWt1eAsAAQQAAAAABOkDAAA1jU1rwzAMhu/5FbovNZZsOTJjh8I6KJQttL2VHcxi1oCThnyM
+/fw53XYQ6NXz8ujjdo1j7GeoedMvKUHbD8sMTduBfYSu7SH0DXThGy5TF1KK01qFqe0/lxRG+AppiSXchrnNGGoDoRtSOy9Nvq7F
+axgjhBniMD3pUmksFZb4XlwqRWIsV5WJG02AyornPDY+aA2iGDUz+kyNz1RbJk9IuczFmj2zEGLOFkghovGmsjmaLBdFJCjO6z+5
+096QF7rLWZET62R9bapMuTK8fv+XO9a5LO4uN4rQeydOfuXbwwFe9ofz7gjb02l3PO/fXk9Qr/tz8QNQSwMEFAAAAAgA6DmJXfbe
+GrVxAwAA9QYAACwAHABiYWNrZmlsbC9lbmVyZ3lfZXhjaGFuZ2VfMDY1NTU0Wl9yZXN1bHRzLnR4dFVUCQADAwAZawMAGWt1eAsA
+AQQAAAAABOkDAAB9VctuI0cMvOsr+h540HyzjwvEhwUWGyPOTdBBa08cAbZkyEqw+ftU90i242Cj07R6SFYVi5yH4+6+UGUtWpuX
+p92+rHki4pBafb6qUtrUlNylBo5UCLfhwZXHrUwiasJN+3HVr1sYmTScA8GReLe5j2CkbhlVz6lpSmTWHC/zpjxtv5e1TIzqLTkv
+5d2Nm1zKBwtTzTZuFbcpDjyX8rW1JB1gHcEZLZtTjmCAzYhsWkdwJ+riMlLzZvXQxRg64O/UNzWoERC8U0Mt5VUNp6r+poZniwV7
+h8MV4IH+TQ3RMHlVI9KF46IGU2tN7d9qUCAn1XdqkI3jogYCatJFDYPcmfFODXUdvVrUGGLIRY2Iym55UQONQnN1UWP77eXw+Odp
+Lsf5991+fpr3p3K/e7k7zs/b/d3fZY3sVSol9exWYrLuG40cxXxAYxI613aJVKvjuOrFm7eI6FgakLbEMbUHawcezslBI3VOcJ95
+UIdmm9Wp1HIjC4LlN/9Ua08iBj8pAEmFGuSGuzaOm3JjZe2TskRDf/Ffl5PgH4MoZ0U0yJkVvRbagPnLfPzrsDuW614sYsQCInux
+Sc0868BEKIaJgJ4RHcqm3B3+mI9dst3+NB+3d6fdAWa6AmJX1tr7R1ZwJm6m0h1BXq4YHdNk6RNB3pnSYFp73+Fl1VJBGk2ibOMx
+WINpYdcdBHeH6RAV7BR+17QB0aYhoXj3Tn5gV4Efc5QpyGpwnKI9XcJEOkr+ISNg8MYWXsrVwANtmUvHRsAp0LGzWBqWk/Xxt5pn
+RHi9ncdTYRmtNStmrxtyoSRIL+E1LxNUlRBkPBL4xIpZ4NYj4j+UXB3TqQEwAKUOc/RGYX8xqf0fJW2QDWIPSniAxMszsarEQmnh
+xJOJ4f51P1oTamjy2cng5Cxkb5wwaYmFSqNNAXd31aJWPW8F5u72MVb+gZMglBR4Sp8RhdldtHOSrCK9wI85kXpUKLC0SaWZLM+V
+HJ3arO5324fDfvtY5v3L/PTtcS7b5+fj4fvuaYs1sEZxmJ8kWzsDNYO7sP8HUx7qYDXJYLrqPF2wLdtYMIFuc2Jiwtq5+fBB5VyW
+0+YDUcTiq4TGjzUpwt5qG0RhzNqbd90nnBWL2vCxwPfKsGbud9hTL50yPGurT1++lE+3t9e//vb5l6+35aY//7z6B1BLAwQUAAAA
+CADoOYldQ1L1wnQFAABJDgAAMAAcAGJhY2tmaWxsL2V4YWN0X2NlcnRpZmljYXRpb25fMDYwNDMzWl9yZXN1bHRzLnR4dFVUCQAD
+AwAZawMAGWt1eAsAAQQAAAAABOkDAACllk9vG0cMxe/6FHNsi9gh5/8cA6RACxhp0fRW+LCV1s4i0q6zkoP22/fHlZwmTlLUigBb
+0mrIeSQfH9n/1a0P7rafdv1h/tsd+N+96TfzNLrNcDdtexfdu/tuM98vX15NY7/qP7VZ3//ZPxz2Hx+Oj09O68N/Oc+Pz2+mTb9+
+ZBHchdu/mw/fpe8/tvWPbYf1tH9kmr5smlen32+7Ozd349sLgnS7br4dRnf0qlqTf56jqPlo8sPJzXOtvrnxftfPw9rJpZSkGqKP
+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
+7E6Ef8AnLUhQoRHKCGJsPX9MZ0ZNwiaYM4w+oT78jE5aRMbWFUqhG6HvxcqmpoLpyn4aMGjdRh75xQqBbl+z8OjdXw5jDfi1bjOX
+m37cD2X2N1BLAQIeAxQAAAAIAG45iV0+68CXiQsAAL4WAAAIABgAAAAAAAEAAACkgQAAAABjeWNsZS5weVVUBQADH/8Ya3V4CwAB
+BAAAAAAE6QMAAFBLAQIeAxQAAAAIAIE5iV009z2nmgIAAB0FAAALABgAAAAAAAEAAACkgcsLAAByZXN1bHRzLnR4dFVUBQADQf8Y
+a3V4CwABBAAAAAAE6QMAAFBLAQIeAxQAAAAIAOg5iV2oSNmq9gAAAFABAAAzABgAAAAAAAEAAACkgaoOAABiYWNrZmlsbC9lbmVy
+Z3lfZXhjaGFuZ2VfMDY1NTU0Wl9maWx0ZXJfcmVzdWx0cy50eHRVVAUAAwMAGWt1eAsAAQQAAAAABOkDAABQSwECHgMUAAAACADo
+OYld9t4atXEDAAD1BgAALAAYAAAAAAABAAAApIENEAAAYmFja2ZpbGwvZW5lcmd5X2V4Y2hhbmdlXzA2NTU1NFpfcmVzdWx0cy50
+eHRVVAUAAwMAGWt1eAsAAQQAAAAABOkDAABQSwECHgMUAAAACADoOYldQ1L1wnQFAABJDgAAMAAYAAAAAAABAAAApIHkEwAAYmFj
+a2ZpbGwvZXhhY3RfY2VydGlmaWNhdGlvbl8wNjA0MzNaX3Jlc3VsdHMudHh0VVQFAAMDABlrdXgLAAEEAAAAAATpAwAAUEsBAh4D
+FAAAAAgA6DmJXbAgO+zPBQAA2Q8AACsAGAAAAAAAAQAAAKSBwhkAAGJhY2tmaWxsL2hpZGRlbl9zZWxlY3Rvcl8wNjQzNDNaX291
+dHB1dC50eHRVVAUAAwMAGWt1eAsAAQQAAAAABOkDAABQSwUGAAAAAAYABgBxAgAA9h8AAAAA
+END_ZIP_PAYLOAD
