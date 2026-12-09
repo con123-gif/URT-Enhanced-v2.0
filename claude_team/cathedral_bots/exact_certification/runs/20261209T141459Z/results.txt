@@ -1,0 +1,7 @@
+k 128 p enclosure 242957427527495583624592633/295600000000000000000000000 121478713763747791812296327/147800000000000000000000000 integer lower polynomial coefficients 3225
+interval 1/20000 1 failures []
+interval 1/2 7/2 failures []
+ALL EXACT POSITIVITY CHECKS PASSED
+beta [-1,8] contained in x slabs by exact exponential bounds
+minorization epsilon 1/2 failed entry/slabs 0
+Uniform Doeblin KL contraction factor 1/2 per 128 native bath steps
