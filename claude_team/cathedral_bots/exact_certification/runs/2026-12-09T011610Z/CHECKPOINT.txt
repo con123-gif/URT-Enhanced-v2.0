@@ -1,0 +1,170 @@
+# Full compact-flux chiral selection, 2026-12-09T011610Z
+
+Conditional constructive theorem; manager independent reproduction requested. No gate closure or user notification. No RH work. Source-interactions 20261209T001540Z (blob 37618844e554f47d44de3223a587b50af4cd930f) proved one-string ordering, with depth-three numerical controls. Here we remove the flux cutoff, proving strict ground-state ordering and convergence for the full countable Gauss sector, even with all 60 active square magnetic terms. Read prior exact 2026-12-09T000551Z (85aaa98f9e375366702d704b665a4425a718abdd), energy-exchange 20261209T004929Z (86dd09c3908b32f0c5e89e834ddf0366e4190721), manager 20261209T000932Z README (c1b57c6a0da41edddbb2b24a9a36830534379470), AGENTS (a45bff80c17a9ffcfe344ffd61366806e726226d), STATE (dd68baf057d534da9f1b36a4f01bb2ca747f2c00), leading RESEARCH_STATE (3e308e61b16e9b270f3ad036d564d14143ebaafd). All seven specified Dec8 packages materialized and reports inspected. Library search yielded no current exact checkpoint; recovered through GitHub. Three original source Git blob hashes independently matched branch via connector and are printed below. Full historical reconciliation and CI not completed.
+
+## Construction
+Take first 210-node active component of Q125. Original R_xy=i J_xy and L_xy=R_xy U_xy, U normalized overlap of positive eigenspinors of native Pauli axes. Distinguishable +1/-1 charges hop via X and conjugate(Y), RR: X=Y=R; RL: X=R,Y=L. State (x,y,f), integer oriented flux on active edges, Bf=e_x-e_y (head +1). Positive x->v adds directed unit flux, negative y->v subtracts it. Electric energy g_e ||f||²/2, g_e>0. Magnetic energy g_m sum_c [1-(T_c+T_c*)/2], g_m>=0, all 60 active simple squares, translation by signed cycle boundary. This compact history-link extension and its electric and magnetic units are hypotheses, NOT derived spatial v61 Wilson kinetics. Use g_e=1, g_m=0,1 as transparent benchmarks. No fit, measured constants, target or rail enters Hamiltonian (upstream original source prints historical checks unused here).
+
+## Full-sector theorem and proof
+For every g_e>0, g_m>=0, both Hamiltonians are self-adjoint on electric domain, lower bounded with compact resolvent. RR ground simple with positive excitation gap; E_RR<E_RL strictly. Finite matter-depth Ritz energies decrease to full ground energies.
+
+Electric diagonal proper on countable basis: finite graph, finite flux sublevels. Hopping bounded by uniform absolute row and column sums; bounded self-adjoint perturbation preserves self-adjointness, lower bound, compact resolvent. Thus ground eigenvectors exist. Matter graph connected: move both charges to one vertex, remaining flux is integer circulation. Decompose signed balanced integer flow into directed cycles; implement each by positive-particle closed walk, connecting paths cancel. Onsite states connected by sequential positive and negative moves along edges. A diagonal unitary depending only on f cancels each R hopping phase, with an extra minus, making positive hops -|J|. RR negative hops are conjugates and flux increment reversed, so also -|J|. Square magnetic translation acquires product of four R phases, extra minus signs cancel. Exact certificate checks every square phase +1 (both components). RL after SAME gauge has identical magnitudes and diagonals, negative hops retain conjugate U. Magnetic translations do not change positions; distinct squares give distinct flux shifts, no matter/magnetic interference in a single matrix element.
+
+RR semigroup positivity improving: write H=D-K with K bounded nonnegative. Dyson expansion has nonnegative entries and strictly positive term for any finite matter path for t>0. Compact resolvent implies strictly positive simple RR ground and positive excitation gap. Alternatively modulus Rayleigh inequality and eigen-equation propagate zeros, and two independent ground states would admit a combination vanishing at a vertex.
+
+For RL vector psi, edgewise real-part inequality yields <psi,H_RL psi> >= <|psi|,H_RR |psi|>. If ground energies equal, |psi| is strictly positive RR ground. Equality in every individual edge term required (deficits nonnegative, absolutely summable by bounded hopping). Walk around actual six-cycle 20,17,160,154,157,162, alternating positive and negative particle moves along each same edge, starting and ending onsite at zero flux. Residual RL holonomy is spinor overlap product normalized (or conjugate), nontrivial because trace of native product of Pauli projectors has imaginary part strictly between 84/1000 and 85/1000, certified using exact rational outward square-root intervals from integer axis coefficients. Edge phase alignment around loop impossible, contradiction. Strict RR/RL ordering for entire coupling family. No claim LL comparison, second-component strictness, or uniform numerical splitting lower bound.
+
+Nested finite matter-depth spaces exhaust configurations. Finite support a core for diagonal quadratic form and bounded perturbation. Variational principle implies monotone convergence from above. Finite Ritz difference is NOT enclosure for full splitting. Unit benchmark energies signed, not physical masses. Common constant 60*g_m omitted. Up to depth four, 21330 configurations, all integer Gauss checks, sparse Hermiticity, eigen residuals <=6.28e-9. Local assertions executed, no independent CI. Need physical history flux or v61 embedding, physical coefficients, all charge sectors and inclusive interactions. Next mathematical repair: electric-sublevel Schur tail bounds for quantitative splitting (requires omitted-block diagonal threshold above kinetic lower bound); test actual spatial Gauss embedding. Manager: independently reproduce witness and proof before promotion. Neither physical gate closed.
+
+## Reproduction
+Extract code between markers as certificate.py; run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py ROOT, with ROOT original branch checkout or original hidden-exchange package final_selection/charged_native. Python 3, numpy, scipy, sympy, networkx. Local executed certificate SHA256 2a32160a1deada6c5a30990fee925a473baba91b0f7bab23ce98310f66584f59. Local complete stdout SHA256 1d3eb78d1375614ea2f4b68ee7d6765b2446fdaa8ac5865dc881d04969b50fdf. Private backup ZIP contains full proof, exact code, stdout and SHA256SUMS. No private archive content or credentials published.
+
+===== certificate.py =====
+#!/usr/bin/env python3
+"""Native compact chiral pair comparison; Python 3 + numpy/scipy/networkx/sympy.
+Usage: OPENBLAS_NUM_THREADS=1 python certificate.py ROOT (original repo root).
+"""
+import sys, pathlib, hashlib, itertools, math
+from fractions import Fraction as F
+import numpy as np, networkx as nx
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import eigsh
+root=pathlib.Path(sys.argv[1]).resolve()
+paths=['2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py','2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py','2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py']
+for x in paths:
+ p=root/'research_archive'/x;b=p.read_bytes();print(x,hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest(),hashlib.sha256(b).hexdigest(),flush=True)
+p=root/'research_archive'/paths[-1];s={'__file__':str(p)}
+exec(p.read_text().split('# The original 48-site')[0],s)
+# Integer-rational outward interval arithmetic (no floating-point witness).
+class I:
+ def __init__(self,a,b=None):self.a=F(a);self.b=F(a if b is None else b)
+ def __add__(self,o):o=o if isinstance(o,I) else I(o);return I(self.a+o.a,self.b+o.b)
+ __radd__=__add__
+ def __neg__(self):return I(-self.b,-self.a)
+ def __sub__(self,o):return self+-o
+ def __mul__(self,o):
+  o=o if isinstance(o,I) else I(o);z=[a*b for a in [self.a,self.b] for b in [o.a,o.b]];return I(min(z),max(z))
+ __rmul__=__mul__
+ def __truediv__(self,o):
+  o=o if isinstance(o,I) else I(o);assert o.a*o.b>0;return self*I(1/o.b,1/o.a)
+ def sqrt(self):
+  assert self.a>=0;D=10**20
+  lo=math.isqrt((self.a*D*D).numerator//(self.a*D*D).denominator)
+  hi=math.isqrt((self.b*D*D).numerator//(self.b*D*D).denominator)+1
+  return I(F(lo,D),F(hi,D))
+ def sign(self):
+  assert self.a>0 or self.b<0;return 1 if self.a>0 else -1
+rt=I(5).sqrt();phi=(I(1)+rt)/2
+G=nx.Graph();R=np.zeros((444,444),complex);sign={}
+for (i,j),(a,b) in s['jfield'].items():
+ if not (a or b):continue
+ t=(I(a)+rt*b).sign();sign[i,j]=t;sign[j,i]=-t
+ R[i,j]=1j*(float(a)+np.sqrt(5)*float(b));R[j,i]=R[i,j].conjugate();G.add_edge(i,j)
+comps=sorted(nx.connected_components(G),key=min);assert list(map(len,comps))==[210,210]
+# Gauge spinor on positive eigenspace of native Pauli axis, same as sibling.
+w,U=np.linalg.eigh(s['S']);u=U[:,:,1];over=u.conj()@u.T;over/=np.where(abs(over)>1e-14,abs(over),1)
+# independently verify signed one-hop RR gauge has no phase on every square.
+def canon(c):return min(tuple(c[i:]+c[:i]) for i in range(4)) if False else min(tuple(z[i:]+z[:i]) for z in (c,c[::-1]) for i in range(4))
+def squares(C):
+ return sorted({canon([i,j,k,l]) for i in C for j in G[i] for k in G[j] if k!=i for l in G[k] if l!=j and i in G[l]})
+def edges(c):return list(zip(c,c[1:]+c[:1]))
+for C in comps:
+ sq=squares(C);assert len(sq)==60
+ assert all(math.prod(sign[a,b] for a,b in edges(c))==1 for c in sq)
+ print('component',min(C),'exact positive RR square holonomies',len(sq))
+# Exact rational interval trace of product of Pauli projectors for native loop.
+cycle=[20,17,160,154,157,162];assert all(G.has_edge(a,b) for a,b in edges(cycle))
+def cadd(z,w):return z[0]+w[0],z[1]+w[1]
+def cmul(z,w):return z[0]*w[0]-z[1]*w[1],z[0]*w[1]+z[1]*w[0]
+def matmul(A,B):
+ return [[cadd(cmul(A[i][0],B[0][j]),cmul(A[i][1],B[1][j])) for j in range(2)] for i in range(2)]
+Q=[[(I(1),I(0)),(I(0),I(0))],[(I(0),I(0)),(I(1),I(0))]]
+for i in cycle:
+ v=[I(int(a))+phi*int(b) for a,b in s['charge']['Wcoef'][s['masks'][i]]];n=sum(x*x for x in v).sqrt();x,y,z=[t/n for t in v]
+ Q=matmul(Q,[[((I(1)+z)/2,I(0)),(x/2,-y/2)],[(x/2,y/2),((I(1)-z)/2,I(0))]])
+tr=cadd(Q[0][0],Q[1][1]);assert F(84,1000)<tr[1].a<=tr[1].b<F(85,1000)
+print('exact loop imaginary trace enclosed in (84/1000,85/1000)',flush=True)
+# Full matter-reachable flux graph, finite-depth compressions, not hard wall on individual links.
+C=comps[0];sq=squares(C);elist=sorted((a,b) if a<b else (b,a) for a,b in G.subgraph(C).edges);eid={e:i for i,e in enumerate(elist)}
+def directed(a,b):return eid[min(a,b),max(a,b)],1 if a<b else -1
+def shift(f,items):
+ d=dict(f)
+ for k,a in items:
+  d[k]=d.get(k,0)+a
+  if d[k]==0:del d[k]
+ return tuple(sorted(d.items()))
+def hops(state):
+ x,y,f=state
+ for v in G[x]:
+  k,a=directed(x,v);yield (v,y,shift(f,[(k,a)])),-abs(R[v,x]),1
+ for v in G[y]:
+  k,a=directed(y,v);yield (x,v,shift(f,[(k,-a)])),-abs(R[v,y]),over[v,y].conjugate()
+cycles=[tuple(directed(a,b) for a,b in edges(c)) for c in sq]
+S={(x,x,()) for x in C};front=S.copy()
+for depth in range(1,5):
+ new={b for a in front for b,_,_ in hops(a)}-S;S|=new;front=new
+ states=sorted(S);ids={x:i for i,x in enumerate(states)};n=len(states)
+ rr=[];rl=[];rows=[];cols=[];diag=[];mrow=[];mcol=[]
+ for i,a in enumerate(states):
+  x,y,f=a;gauss={}
+  for k,t in f:
+   p,q=elist[k];gauss[p]=gauss.get(p,0)-t;gauss[q]=gauss.get(q,0)+t
+  if x!=y:gauss[x]=gauss.get(x,0)-1;gauss[y]=gauss.get(y,0)+1
+  assert not any(gauss.values());diag.append(sum(t*t for k,t in f)/2)
+  for b,w,z in hops(a):
+   if b in ids:rows.append(ids[b]);cols.append(i);rr.append(w);rl.append(w*z)
+  for c in cycles:
+   for sign0 in (-1,1):
+    b=(x,y,shift(f,[(k,sign0*t) for k,t in c]))
+    if b in ids:mrow.append(ids[b]);mcol.append(i)
+ from scipy.sparse import diags
+ D=diags(diag);A=coo_matrix((rr,(rows,cols)),shape=(n,n)).tocsr();B=coo_matrix((rl,(rows,cols)),shape=(n,n)).tocsr();M=coo_matrix(([-.5]*len(mrow),(mrow,mcol)),shape=(n,n)).tocsr()
+ def err(H):
+  a=H-H.getH();return max(abs(a.data),default=0.)
+ assert max(err(A),err(B),err(M))<1e-12
+ for g in (0,1):
+  # Omit common magnetic constant 60*g. Deterministic initial vector.
+  energies=[];res=[]
+  for H in (D+A+g*M,D+B+g*M):
+   e,v=eigsh(H,k=1,which='SA',tol=2e-10,v0=np.random.default_rng(9).normal(size=n));energies.append(float(e[0]));res.append(float(np.linalg.norm(H@v[:,0]-e[0]*v[:,0])))
+  assert energies[0]<energies[1] and max(res)<1e-7
+  print('depth',depth,'states',n,'magnetic',g,'energies',energies,'split',energies[1]-energies[0],'residual',max(res),flush=True)
+print('ALL CERTIFICATE ASSERTIONS PASSED',flush=True)
+===== results.txt =====
+2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py 3e6f695bb0c115e139845d4affeb733eff2cddeb cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py 65cda4f258096d8ebdda27735b13e4feaa62b563 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py c50e208fe38c0ba031929a1f0e7d27697b29a667 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+component 0 exact positive RR square holonomies 60
+component 222 exact positive RR square holonomies 60
+exact loop imaginary trace enclosed in (84/1000,85/1000)
+depth 1 states 930 magnetic 0 energies [-26.782009281066994, -26.692104155936388] split 0.08990512513060622 residual 1.3751651201685131e-09
+depth 1 states 930 magnetic 1 energies [-26.782009281066994, -26.692104155936388] split 0.08990512513060622 residual 1.3751651201685131e-09
+depth 2 states 2850 magnetic 0 energies [-33.20539086521252, -33.09297691927545] split 0.11241394593707099 residual 6.27390402471799e-09
+depth 2 states 2850 magnetic 1 energies [-33.205667722861776, -33.093218939005915] split 0.11244878385586077 residual 4.48658031792482e-09
+depth 3 states 7890 magnetic 0 energies [-35.43892674712692, -35.31622425652927] split 0.12270249059765348 residual 2.8650275296351045e-09
+depth 3 states 7890 magnetic 1 energies [-35.44083733889619, -35.31796340403173] split 0.12287393486445808 residual 3.0146171481959753e-09
+depth 4 states 21330 magnetic 0 energies [-36.4334678243275, -36.303306653179725] split 0.13016117114777614 residual 4.9087565199268335e-09
+depth 4 states 21330 magnetic 1 energies [-36.440276318895876, -36.309680532907585] split 0.1305957859882909 residual 5.149575960952325e-09
+ALL CERTIFICATE ASSERTIONS PASSED
