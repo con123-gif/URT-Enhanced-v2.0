@@ -1,0 +1,269 @@
+Reproducible research bundle. Extract each BEGIN_FILE / END_FILE section to its named relative path. Read REPORT.md first.
+
+BEGIN_FILE REPORT.md
+# Compact triangle current covariance and independent history-kinetic candidate
+Run 20261209T093230Z. Conditional candidate, manager reproduction requested. No gate closure, no RH work. No measured inputs, Delta, target, fit, or determinant divisor.
+
+## Provenance and continuity
+Read Claude STATE blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00, docs/RESEARCH_STATE blob 3e308e61b16e9b270f3ad036d564d14143ebaafd (leading sections), AGENTS blob a45bff80c17a9ffcfe344ffd61366806e726226d. Read report openings from all seven named Dec8 private packages and retrieved native charge package original archive. Private Library search and retrieval of spectral_normalization 20261209T083513Z, gauge_pole 20261209T092401Z and source_interactions 20261209T091748Z reports and executable checkpoints. Previous spectral run integrated a staggered gauge phase with one uniform history edge phase; sibling gauge worker established exact homogeneous toron stationarity and rank-eight compact link determinant conditional. Here use its original Q161 arrays with source hash fccc08219b0780a0b2185b440224e19c3faab819a247b9047c667b039f386366 and native.npz hash in logs. Sibling source worker's new eligible-edge gradient Gram extension was independently regenerated from Q101/Q124/Q125 in masses.py (source hashes and exact outputs in masses.log); only the mass-generation section of their code rerun, not their entire momentum-response calculation. Original source is research_archive/2026-11-17_q161_thermodynamic_photon/Q161_THERMODYNAMIC_PHOTON_NATIVE_CERT.py. No full historical audit or independent CI performed. Current latest sibling reports were read privately, not verified against public commits in this session.
+
+## Exact conditional construction
+At finite n^4 with antiperiodic time, use sibling toron branch A=D(3pi/(2n))(0,1,1,1). This is exactly stationary for the determinant (paired charge derivatives cancel as in gauge_pole proof); local three-link Hessian computed, not global saddle certification. Three actual vertices x0=0, x1=D5, x2=D3 obey D5+D1=D3, so form original temporal-spatial triangle. Independently fluctuate two temporal links a,b and hold third (spatial) link h as exterior source. Other links fixed at toron. At each q in {1,2/3,1/3}, multiplicity {6,18,18}, use full 888 squared history masses. For each mu, restricted free resolvent G=P(H+i mu)^(-1)P*, P projects onto the three 4-spin site spaces. Rank <=12 update U=sum_l[T_l(exp(iq x_l)-1)+adjoint] with T_l actual forward Wilson block. Then S(x)-S(0)=-sum_q c_q sum_mu log|det(I+GU)|. This is exactly the determinant lemma for native factorized Q161 action; no trace rescaling. Nine independent dense checks at n=2. Numerical mass compression uses grouping at 12 decimals and within-group mean (max spread reported); not certified interval arithmetic. R=(I+GU)^(-1)G, current J=-sum c Re tr(R U_h), contact C=-sum c Re tr(R U_hh-R U_h R U_h). For fixed domain D, F(h)=-log integral_D exp(-S) da db, differentiating gives F''=E C-Var J. Direct finite-difference check, Gaussian Schur comparator, and compact period test. Finite conditional distribution normalized, not full vertex/history ensemble. The actual unit-charge Wilson triangle is exp(i(a-b+h)), variance 1-|E W|²; its unit charge is untouched. Neither F'' nor this local loop variance is a photon pole. Full compact domain is [-3pi,3pi]^2, not a noncompact approximation; local parallelogram chosen for fast tests, then full integration via segmented Gaussian quadrature. Fixed exterior probe is not a dynamical source path, and conditioning on other links is a different object from full Gibbs marginal. No new bare action.
+
+## Constructive independent route: dynamic-history gradient Gram
+Source worker's proposal A_hist=H_ch²+B*B, (B psi)_xy=psi_x-U_xy psi_y over all 1032 eligible native links, including zero-wedge links. Gauge covariant positive Gram, no deleted modes. Unit coefficient relative to original history wedge energy is a new hypothesis, not selected by geometry or NOV7 dynamics. It can be realized by a direct-sum rectangular gradient norm but not yet derived as physical fermion kinetic mass. Rebuilt on original 444 history vertices for R and L, exact original weights, reproducing positive squared-mass gaps .2867858486821377 and 2.7221829342915846; wedge-only, contact and incidence controls regenerated, see masses.log. Use wedge-only at the same unit scale as an independent control for the effect of adding history incidence. This contrasts with the inherited unselected k=1/256 probe and zero-history control. All 888 modes retained. No source refitting or selection from a measured number.
+
+## Executed results
+n=4, compact triangle conditional; local integration N=16,24; all reached assertions passed. Native k=1/256: contact 5084.18795024, covariance 21.28527598, curvature 5062.90267426 (FD 5062.90252312), W variance .006547871229. Zero history contact 5091.64984417, covariance 21.31523896, curvature 5070.33460521, W variance .006539673084. Same-unit wedge-only: contact 1158.57377192, covariance 4.83159342, curvature 1153.74217850, W variance .02829227227. Combined history Gram at unit scale: contact 200.85031000, covariance .81972378, curvature 200.03058622 (FD 200.03057635), W variance .13279472274. Thus adding the eligible-edge Gram substantially increases the direct compact triangle fluctuation relative to wedge at same scale; paramagnetic covariance remains small in this particular two-link marginal. The contact term, not the covariance, provides most of this suppression. Local Hessian positive in all four cases. Gaussian Schur and actual Wilson variance agree approximately, with larger nonlinear correction for combined. No absolute continuum coupling is inferred.
+
+Independent full-period compact quadrature: native probe N=24,40 yields curvature 5062.90275210 and W variance .006547847596, refinement differences 5.45e-7 and 1.70e-10. Combined N=24 full-period gives curvature 200.03059399 and W variance .13279380038, agreeing with local quadrature at that order. Full-period combined N=40 timed out and no final global refinement assertion for combined executed; do not claim it passed. Quadrature is deterministic numerical, not certified bounds. No charge-one long-distance potential or photon pole; no full compact mixing, no vertex amplitude dynamics, no physical selection of unit history kinetic coefficient or k. Manager independent validation not received.
+
+## Reproduction and handoff
+Python NumPy SciPy SymPy NetworkX. Regenerate gauge/native.npz using gauge/load.py ROOT gauge/native.npz (ROOT is original branch checkout or extracted final_selection/charged_native). Then OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u source/masses.py ROOT; python -u triangle.py; python -u -c "from triangle import *; test(4,np.load('history_masses.npz')['wedge'],'wedge unit-scale control')"; python -u full_triangle.py (may take several minutes; last combined refinement was interrupted). Run all from bundle root, same thread limits. Exact logs enclosed; private zip includes array snapshots. Last digits may vary by machine. Public text bundle contains source and exact logs; regenerate arrays via instructions. No original source modifications.
+
+RESUME HERE: Gauge-pole worker: use three-link Woodbury updates as conditional block sampler, monitor nonlocal mixing and evaluate full correlated charge-one Wilson loops at low physical momentum. Source worker: derive the eligible-edge gradient coefficient from the same NOV7 vertex/clock kinetic action, not unit convention, and couple local spatially varying history fluctuations. Manager independently replay triangle construction and same-unit control. Need stable full Fourier branch for combined extension before long-distance claims. No notification threshold met.
+
+END_FILE REPORT.md
+
+BEGIN_FILE triangle.py
+"""Q161 conditional triangle connected current. Run with sibling native.npz and history_masses.npz.
+Original link directions 5,3,1 form D5+D1=D3. No physical scale selected.
+"""
+import numpy as np, hashlib, sys
+from pathlib import Path
+from itertools import product
+from scipy.special import logsumexp
+from numpy.polynomial.legendre import leggauss
+z=np.load('gauge/native.npz');D,F,B,g5,r,M,e=[z[x] for x in ('D','F','B','g5','r','M','e')]
+I=np.eye(4);I12=np.eye(12);legs=[(0,1,5),(0,2,3),(1,2,1)];sites=np.array([np.zeros(4,int),D[5],D[3]])
+assert np.array_equal(D[5]+D[1],D[3]);print('native.npz SHA256',hashlib.sha256(Path('gauge/native.npz').read_bytes()).hexdigest())
+assert len(e)==888
+
+def build(n,mm):
+ A=D@(3*np.pi/(2*n)*np.array([0,1,1,1]));p=2*np.pi*np.array(list(product(range(n),repeat=4)),float)/n;p[:,0]+=np.pi/n
+ _,ix=np.unique(np.round(mm,12),return_inverse=True);w=np.bincount(ix);m=np.bincount(ix,weights=mm)/w;mu=np.sqrt(m);print('n',n,'groups',len(m),'spread',np.max(abs(mm-m[ix])),flush=True)
+ u=p@D.T;out=[]
+ for q,c in [(1.,6),(2/3,18),(1/3,18)]:
+  ep=np.exp(1j*(u+q*A));H=g5@((3*r+1-M)*I+np.einsum('pj,jab->pab',ep,F)+np.einsum('pj,jab->pab',ep.conj(),B));E=np.einsum('pab,pba->p',H,H).real/4
+  assert E.min()>0 and np.max(abs(H@H-E[:,None,None]*I))<1e-12
+  G=np.zeros((len(m),12,12),complex)
+  for i in range(3):
+   for j in range(3):
+    phase=np.exp(1j*p@(sites[i]-sites[j])); # memory-bounded mass blocks
+    for k in range(0,len(m),32):
+     den=E[:,None]+m[None,k:k+32];G[k:k+32,4*i:4*i+4,4*j:4*j+4]=(np.einsum('pm,pab->mab',phase[:,None]/den,H,optimize=True)-1j*(phase[:,None]/den).sum(0)[:,None,None]*mu[k:k+32,None,None]*I)/len(p)
+  T=[]
+  for i,j,l in legs:
+   X=np.zeros((12,12),complex);X[4*i:4*i+4,4*j:4*j+4]=g5@F[l]*np.exp(1j*q*A[l]);T.append(X)
+  out.append((q,c,G,np.array(T),H,p,m,w))
+ return out
+
+def U(T,coef):
+ X=np.einsum('l,lij->ij',coef,T);return X+X.conj().T
+
+def score(x,arr,der=False):
+ S=0.;J=0.;C=0.
+ for q,c,G,T,_,_,m,w in arr:
+  ep=np.exp(1j*q*x);mat=I12+G@U(T,ep-1);_,lg=np.linalg.slogdet(mat);S-=c*(w@lg)
+  if der:
+   j=U(T,[0,0,1j*q*ep[2]]);k=U(T,[0,0,-q*q*ep[2]]);R=np.linalg.solve(mat,G);RJ=R@j;J-=c*(w@np.trace(RJ,axis1=1,axis2=2).real);C-=c*(w@np.trace(R@k-RJ@RJ,axis1=1,axis2=2).real)
+ return (S,J,C) if der else S
+
+def hessian(arr):
+ H=np.zeros((3,3));g=np.zeros(3)
+ for q,c,G,T,_,_,m,w in arr:
+  j=np.array([U(T,1j*q*np.eye(3)[a]) for a in range(3)]);k=np.array([U(T,-q*q*np.eye(3)[a]) for a in range(3)]);R=[G@v for v in j]
+  for a in range(3):
+   g[a]-=c*(w@np.trace(R[a],axis1=1,axis2=2).real)
+   for b in range(3):
+    H[a,b]+=c*(w@np.trace(R[a]@R[b],axis1=1,axis2=2).real)
+   H[a,a]-=c*(w@np.trace(G@k[a],axis1=1,axis2=2).real)
+ return g,H
+
+def dense_test():
+ arr=build(2,np.array([0.,.25,4.]*296));from scipy.linalg import block_diag
+ for q,c,G,T,H,p,m,w in arr:
+  lattice=np.array(list(product(range(2),repeat=4)));V=np.kron(np.exp(1j*lattice@p.T)/np.sqrt(len(p)),I);h=V@block_diag(*H)@V.conj().T;ix=np.concatenate([4*np.ravel_multi_index(tuple(s%2),(2,)*4)+np.arange(4) for s in sites]);d=U(T,np.expm1(1j*q*np.array([.21,-.37,.19])));h2=h.copy();h2[np.ix_(ix,ix)]+=d
+  for l,mu in enumerate(np.sqrt(m)):
+   mat=h+1j*mu*np.eye(len(h));mat2=h2+1j*mu*np.eye(len(h));exact=np.linalg.slogdet(mat2)[1]-np.linalg.slogdet(mat)[1];small=np.linalg.slogdet(I12+G[l]@d)[1];assert abs(exact-small)<1e-10
+ print('dense determinant comparisons 9 passed',flush=True)
+
+def integrate(arr,H,N,R=8):
+ # Fixed parallelogram centred on archived stationary branch; not full Haar.
+ L=np.linalg.cholesky(np.linalg.inv(H[:2,:2]));x,w=leggauss(N);x=x*R;w=w*R
+ xs=np.array(list(product(x,repeat=2)))@L.T;lw=np.log(np.outer(w,w).ravel());assert np.max(abs(xs))<3*np.pi
+ vals=np.array([score(np.r_[v,0.],arr,True) for v in xs]);prob=np.exp(lw-vals[:,0]-logsumexp(lw-vals[:,0]));j=vals[:,1];contact=prob@vals[:,2];cov=prob@(j-prob@j)**2;W=prob@np.exp(1j*(xs[:,0]-xs[:,1]));
+ # finite differences independent of derivative implementation, fixed domain.
+ step=1e-3;free=[]
+ for h in [-step,step]:free.append(-logsumexp(lw-np.array([score(np.r_[v,h],arr) for v in xs])))
+ fd=(sum(free)+2*logsumexp(lw-vals[:,0]))/step**2
+ return np.array([contact,cov,contact-cov,fd,1-abs(W)**2,prob@j]),xs
+
+def test(n,mm,name):
+ print('case',name,flush=True);arr=build(n,mm);g,H=hessian(arr);print('gradient',g,'triangle Hessian',H.tolist(),'eigs',np.linalg.eigvalsh(H),flush=True);assert np.max(abs(g))<1e-7
+ if np.linalg.eigvalsh(H).min()<=0:
+  print('not local stable; skip conditional integration',flush=True);return
+ x=np.array([.017,-.011,.019]);eps=1e-4;s,j,c=score(x,arr,True);sm=score(x-[0,0,eps],arr);sp=score(x+[0,0,eps],arr);assert abs(j-(sp-sm)/(2*eps))<1e-3 and abs(c-(sp+sm-2*s)/eps**2)<.03
+ b=np.array([1.,-1.]);schur=H[2,2]-H[2,:2]@np.linalg.solve(H[:2,:2],H[:2,2]);print('Gaussian Schur',schur,'Gaussian Wilson variance',-np.expm1(-b@np.linalg.solve(H[:2,:2],b)),flush=True)
+ for N in [16,24]:
+  res,xs=integrate(arr,H,N);print('N',N,'contact,cov,curvature,FD,Wvariance,meanJ',res.tolist(),flush=True);assert abs(res[2]-res[3])<max(.02,abs(res[2])*1e-4)
+  if N==16:prev=res
+  else:print('refinement absolute',abs(res-prev).tolist(),flush=True)
+ print('period check',score(np.array([6*np.pi,0,0]),arr),flush=True);assert abs(score(np.array([6*np.pi,0,0]),arr))<1e-8
+if __name__=='__main__':
+ dense_test();test(4,(e/256)**2,'native probe');test(4,np.zeros_like(e),'zero history');
+ # New source worker's independent positive history kinetic Gram extension.
+ # Unit scale is hypothetical, not derived. Combined and wedge are distinct tests.
+ hm=np.load('history_masses.npz');test(4,hm['combined'],'combined history Gram unit scale hypothesis')
+ print('all reached assertions passed')
+
+END_FILE triangle.py
+
+BEGIN_FILE full_triangle.py
+"""Global compact two-coordinate conditional triangle integration, not full gauge ensemble."""
+from triangle import *
+
+def full(arr,H,N):
+ widths=6*np.sqrt(np.diag(np.linalg.inv(H[:2,:2])));assert np.max(widths)<3*np.pi
+ nodes=[];weights=[]
+ for width in widths:
+  a=[];b=[]
+  for l,r,n in [(-3*np.pi,-width,N//2),(-width,width,N),(width,3*np.pi,N//2)]:
+   t,w=leggauss(n);a.extend((l+r)/2+(r-l)/2*t);b.extend((r-l)/2*w)
+  nodes.append(a);weights.append(b)
+ xs=np.array(list(product(*nodes)));lw=np.log(np.outer(*weights).ravel());vals=np.array([score(np.r_[v,0.],arr,True) for v in xs]);p=np.exp(lw-vals[:,0]-logsumexp(lw-vals[:,0]));j=vals[:,1];c=p@vals[:,2];cov=p@(j-p@j)**2;W=p@np.exp(1j*(xs[:,0]-xs[:,1]));outside=np.any(abs(xs)>widths,axis=1)
+ return np.array([c,cov,c-cov,1-abs(W)**2,p@j,p@outside]),xs[np.argmin(vals[:,0])],vals[:,0].min()
+for name,mm in [('native',(e/256)**2),('combined unit-scale hypothesis',np.load('history_masses.npz')['combined'])]:
+ print(name,flush=True);arr=build(4,mm);g,H=hessian(arr);old=None
+ for N in [24,40]:
+  x,loc,smin=full(arr,H,N);print('N',N,'contact,cov,Fcurv,Wvar,Jmean,tail',x.tolist(),'minloc',loc,'minS',smin,flush=True)
+  if old is not None:print('refinement',abs(x-old).tolist(),flush=True);assert abs(x[2]-old[2])<.1 and abs(x[3]-old[3])<.001
+  old=x
+print('all global quadrature refinement assertions passed',flush=True)
+
+END_FILE full_triangle.py
+
+BEGIN_FILE gauge/load.py
+import numpy as np, sys
+from pathlib import Path
+src=Path(sys.argv[1])/'research_archive/2026-11-17_q161_thermodynamic_photon/Q161_THERMODYNAMIC_PHOTON_NATIVE_CERT.py'
+raw=src.read_text().split('# Fix: source-native KMS transfer scale')[0]
+ns={'__file__':str(src),'__name__':'native_load'}
+exec(compile(raw,str(src),'exec'),ns)
+np.savez(sys.argv[2],D=ns['D'],F=ns['F'],B=ns['B'],g5=ns['g5'],r=ns['r'],M=float(ns['v'].M_EXACT),e=np.r_[ns['er'],ns['el']])
+
+END_FILE gauge/load.py
+
+BEGIN_FILE source/masses.py
+"""Native eligible-edge covariant kinetic and contact potential hypotheses. Python ROOT argument."""
+import sys, pathlib, math, hashlib, ast
+import numpy as np, networkx as nx
+from collections import Counter
+from fractions import Fraction
+from math import lcm
+from itertools import product
+from scipy.linalg import null_space
+root=pathlib.Path(sys.argv[1]); ar=root/'research_archive'
+p101=ar/'2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py'
+p124=ar/'2026-11-14_q124_charged_barrier_extension/Q124_NATIVE_CHARGED_BARRIER.py'
+p125=ar/'2026-11-15_q125_native_hidden_charged_join/Q125_NATIVE_WEDGE_CHARGED_COUPLING.py'
+vpath=ar/'2026-10-17_original_oct08_source/canonical_sources/Cathedral/Newton_Cathedral_Full_v61.py'
+for p in [p101,p124,p125,vpath]: print(p.name,hashlib.sha256(p.read_bytes()).hexdigest())
+s=p101.read_text(); old={};exec(s.split('# Exact enumeration:')[0],old)
+exec(s[s.index('# Exact native hidden face geometry.'):s.index('# All-five geometry:')],old)
+exec(s[s.index('# Exact Iico Iico^T'):s.index('Pl=sp.simplify(P3v+P5v)')+len('Pl=sp.simplify(P3v+P5v)')],old)
+charge={};exec(p124.read_text().split('Y=np.diag')[0],charge)
+s=p125.read_text();d={'old':old,'charge':charge,'math':math,'np':np,'sp':old['sp'],'lcm':lcm,'Counter':Counter,'Fraction':Fraction};exec(s[s.index('V=old["v"]'):s.index('# Q124 U96 links')],d)
+N=444; axis=charge['axis'][d['masks']];S=charge['S'];u=np.linalg.eigh(S)[1][:,:,1]
+G=nx.Graph();G.add_nodes_from(range(N));G.add_edges_from((i,j) for i,j,_ in d['links']);print('eligible components',sorted(map(len,nx.connected_components(G))))
+V=charge['H'][d['masks']];V=V-V.min(); spectra={k:[] for k in ['wedge','incidence','combined','contact']}
+for chir in ['R','L']:
+ H=np.zeros((N,N),complex);B=np.zeros((1032,N),complex); maxward=0.
+ for e,(i,j,bit) in enumerate(d['links']):
+  U=(np.eye(2)+S[i]@S[j])/math.sqrt(2*(1+axis[i]@axis[j]));z=1 if chir=='R' else np.vdot(u[i],U@u[j]);maxward=max(maxward,abs(abs(z)-1));B[e,i]=1;B[e,j]=-z
+  a,b=d['jfield'][i,j];H[i,j]=1j*(float(a)+math.sqrt(5)*float(b))*z;H[j,i]=H[i,j].conjugate()
+ assert maxward<1e-12; L=B.conj().T@B; HH=H@H
+ # Basis gauge conjugation and energy identity on deterministic field.
+ phase=np.exp(1j*np.arange(N)*.17);B2=B*phase.conj();assert np.max(abs(B2.conj().T@B2-phase[:,None]*L*phase.conj()[None,:]))<1e-12
+ x=np.cos(np.arange(N)) + 1j*np.sin(np.arange(N)*.31);assert abs(np.vdot(x,L@x).real-np.linalg.norm(B@x)**2)<1e-9
+ for k,A in [('wedge',HH),('incidence',L),('combined',HH+L),('contact',HH+np.diag(V))]:
+  vals=np.linalg.eigvalsh(A);assert vals.min()>-1e-10;vals=np.maximum(vals,0);spectra[k].extend(vals);pos=vals[vals>1e-8];print(chir,k,'zero',sum(vals<1e-8),'gap',pos.min(),'max',vals.max(),'trace',vals.sum())
+
+np.savez("history_masses.npz",**spectra)
+
+END_FILE source/masses.py
+
+BEGIN_FILE triangle.log
+native.npz SHA256 2647f3feafcc8e20bf5d50421ec1855612d9d416c1ccdd12aed2074e96d6e5e4
+n 2 groups 3 spread 0.0
+dense determinant comparisons 9 passed
+case native probe
+n 4 groups 43 spread 5.117434254131581e-17
+gradient [6.21724894e-15 1.33226763e-13 1.30739863e-12] triangle Hessian [[304.2715867414159, -1.7101779641491253, 56.70906051992789], [-1.710177964149125, 301.8091504688491, -57.24262542174398], [56.709060519927895, -57.24262542174399, 5084.223916323608]] eigs [ 300.75060017  303.97208447 5085.58196889]
+Gaussian Schur 5062.917989195885 Gaussian Wilson variance 0.006541364439104205
+N 16 contact,cov,curvature,FD,Wvariance,meanJ [5084.187610875435, 21.4880627645131, 5062.699548110922, 5062.6993979818735, 0.006609816657886403, 0.004460962902906207]
+N 24 contact,cov,curvature,FD,Wvariance,meanJ [5084.187950239619, 21.28527598222658, 5062.902674257392, 5062.90252311592, 0.00654787122934164, 0.004489517839407375]
+refinement absolute [0.00033936418367375154, 0.2027867822865197, 0.20312614647082228, 0.20312513404678612, 6.194542854476293e-05, 2.855493650116836e-05]
+period check 0.0
+case zero history
+n 4 groups 1 spread 0.0
+gradient [3.73034936e-14 8.70414851e-14 1.53477231e-12] triangle Hessian [[304.6795376442243, -1.6908521456049768, 56.7834668420652], [-1.6908521456049768, 302.20559265818764, -57.319849676998174], [56.783466842065195, -57.31984967699818, 5091.685690222783]] eigs [ 301.16032061  304.36515398 5093.04534594]
+Gaussian Schur 5070.349816814064 Gaussian Wilson variance 0.006533184154081083
+N 16 contact,cov,curvature,FD,Wvariance,meanJ [5091.649505946287, 21.518308373797847, 5070.131197572489, 5070.131049154991, 0.006601540642017678, 0.0044693158976294445]
+N 24 contact,cov,curvature,FD,Wvariance,meanJ [5091.649844167619, 21.315238956153905, 5070.334605211466, 5070.33446403371, 0.006539673083987396, 0.004497899616728113]
+refinement absolute [0.0003382213326403871, 0.20306941764394182, 0.2034076389763868, 0.20341487871883146, 6.186755803028188e-05, 2.8583719098668192e-05]
+period check 0.0
+case combined history Gram unit scale hypothesis
+n 4 groups 290 spread 5.684341886080801e-13
+gradient [2.01227923e-15 1.27120536e-14 2.45137244e-13] triangle Hessian [[13.52182352707269, -0.8807394716885022, 2.4739296840318685], [-0.8807394716885022, 13.518112931930055, -2.474549503421952], [2.4739296840318685, -2.474549503421952, 200.94509356625616]] eigs [ 12.63922671  14.33509846 201.01070486]
+Gaussian Schur 200.09487673740202 Gaussian Wilson variance 0.12966933604279482
+N 16 contact,cov,curvature,FD,Wvariance,meanJ [200.84931462235465, 0.8292265921175908, 200.02008803023708, 200.02007843844538, 0.1341386587651755, 0.0006184273711454524]
+N 24 contact,cov,curvature,FD,Wvariance,meanJ [200.85030999717313, 0.8197237761030569, 200.03058622107008, 200.03057634587762, 0.13279472273661863, 0.0006315763483779047]
+refinement absolute [0.0009953748184727829, 0.009502816014533844, 0.010498190833004628, 0.010497907432238662, 0.0013439360285568691, 1.314897723245223e-05]
+period check 0.0
+all reached assertions passed
+
+END_FILE triangle.log
+
+BEGIN_FILE full_triangle.log
+native.npz SHA256 2647f3feafcc8e20bf5d50421ec1855612d9d416c1ccdd12aed2074e96d6e5e4
+native
+n 4 groups 43 spread 5.117434254131581e-17
+N 24 contact,cov,Fcurv,Wvar,Jmean,tail [5084.187950369384, 21.285197723486228, 5062.9027526458985, 0.006547847425839914, 0.00448955605255817, 6.469130367015724e-12] minloc [-0.022034  -0.0221237] minS 0.1468633998607079
+N 40 contact,cov,Fcurv,Wvar,Jmean,tail [5084.187950368421, 21.285198267642958, 5062.902752100778, 0.006547847595665068, 0.0044895568950374595, 1.3073468325289653e-09] minloc [-0.01333676 -0.01339106] minS 0.053809665994793976
+refinement [9.63154889177531e-10, 5.44156730342138e-07, 5.451202014228329e-07, 1.698251539394846e-10, 8.424792894562438e-10, 1.3008777021619497e-09]
+combined unit-scale hypothesis
+n 4 groups 290 spread 5.684341886080801e-13
+N 24 contact,cov,Fcurv,Wvar,Jmean,tail [200.850310673785, 0.8197166879139112, 200.0305939858711, 0.13279380037951216, 0.0006316001204144759, 4.853102927463727e-08] minloc [-0.1047425  -0.10475688] minS 0.13857505234779385
+
+END_FILE full_triangle.log
+
+BEGIN_FILE wedge.log
+native.npz SHA256 2647f3feafcc8e20bf5d50421ec1855612d9d416c1ccdd12aed2074e96d6e5e4
+case wedge unit-scale control
+n 4 groups 75 spread 6.252776074688882e-13
+gradient [ 9.76996262e-15 -1.84297022e-13  1.13686838e-13] triangle Hessian [[69.6867974296078, -0.5794527311395014, 12.972347405550362], [-0.5794527311395014, 69.1408409262639, -13.09073403604739], [12.972347405550362, -13.09073403604739, 1158.6120752080988]] eigs [  68.75325913   69.76246924 1158.92398519]
+Gaussian Schur 1153.7592270221958 Gaussian Wilson variance 0.028170223530038976
+N 16 contact,cov,curvature,FD,Wvariance,meanJ [1158.5734031590337, 4.879374180936303, 1153.6940289780973, 1153.6939924639, 0.02856370499384664, 0.0043146103448304385]
+N 24 contact,cov,curvature,FD,Wvariance,meanJ [1158.573771920135, 4.831593422141377, 1153.7421784979936, 1153.7421437033402, 0.028292272265353358, 0.004342183948981074]
+refinement absolute [0.000368761101299242, 0.04778075879492594, 0.048149519896242055, 0.048151239440130666, 0.0002714327284932816, 2.7573604150635256e-05]
+period check 0.0
+
+END_FILE wedge.log
+
+BEGIN_FILE masses.log
+MOVING_ARF_DERIVATION.py cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831
+Q124_NATIVE_CHARGED_BARRIER.py 8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298
+Q125_NATIVE_WEDGE_CHARGED_COUPLING.py 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+Newton_Cathedral_Full_v61.py e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75
+eligible components [444]
+R wedge zero 112 gap 8.195522576711493 max 402.1300206719845 trace 54399.60248063807
+R incidence zero 1 gap 0.2573205961799649 max 10.14263976841498 trace 2064.0
+R combined zero 0 gap 0.2867858486821377 max 408.13002067198363 trace 56463.602480638074
+R contact zero 2 gap 1.2360679774996253 max 404.6021566269841 trace 55052.24637275797
+L wedge zero 84 gap 5.574269177189589 max 393.79938539894704 trace 54399.60248063807
+L incidence zero 0 gap 0.8054748743287696 max 9.63737105650649 trace 2064.0
+L combined zero 0 gap 2.7221829342915846 max 399.316959053722 trace 56463.60248063807
+L contact zero 0 gap 1.2360679774996057 max 396.1907653838073 trace 55052.246372757945
+
+END_FILE masses.log
