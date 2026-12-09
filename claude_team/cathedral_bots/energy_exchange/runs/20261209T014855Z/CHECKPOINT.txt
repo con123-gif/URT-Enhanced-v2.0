@@ -1,0 +1,132 @@
+===== REPORT.md =====
+# NOV7 contact-resummed charge-three collision kernel with explicit spectator correlations
+20261209T014855Z. Conditional constructive checkpoint; manager reproduction requested. No physical gate promotion. No RH work.
+
+Provenance: read AGENTS.md, Claude STATE.md, opening relevant docs/RESEARCH_STATE.md; all seven specified Dec8 private packages materialized and principal report openings inspected. Private Library title search returned no relevant results; attached 135100Z worker package contains original NOV7 source, verified git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Read prior 235340Z and 004929Z checkpoints and manager 011350Z README, source_interactions 011532Z report opening. Last worker derived bound-to-radiative recoil treating unstable radiative parent as asymptotic mode. This run eliminates that approximation in a restricted finite-mode Hamiltonian, including all three ways of annihilating or creating a pair. No full historical queue/CI reconciliation.
+
+## Construction
+Keep previous explicit assumptions: canonical Lorentzian kinetics, internal 24-clock, unit cubic lattice dispersion and stripped common cubic coefficient. Not derived native v61 kinetics or absolute gain. New Galerkin restriction: lowest *whole* fivefold vertex eigenspace (lambda=2), both hidden quartets, spatial momentum subgroup {0,(pi,pi,pi)} with L=0,12, formal volume 2 (not the physical 3D lattice volume). Retain clock labels multiples of 3, then all 24. Projection is a finite test, not a continuum limit; all retained momenta and clock windings obey exact modular conservation. The bare vertex energies are e_i=sqrt(2+2r^2(1-cos(theta-2pi*k_i/N))+L_i), hidden M_f=sqrt(mu_f+2r^2(1-cos(2theta-2pi*k_h/N))+L_h), mu=18,16. Reconstruct native T_fij = sum_face Q_f (C Plinear U)_i (C Plinear U)_j from original source; no frozen rail evaluated. Total charge=3, total momentum=0, total clock K=15. Basis states are normalized bosonic triples |abc> and |h_f,a_j> with constrained labels. Free energies E=ea+eb+ec and F=M+ea. The pair portal B maps triples to hidden+spectator:
+
+B = sum over f,i,j of T_fij/(2 sqrt(N V e_i e_j)) h_f^dag a_i a_j (restricted to specified sectors).
+
+For distinct i,j the two orderings cancel 1/2; identical i,j retain 1/2; exact occupation factors for creating pair on spectator j0 are sqrt[(1+delta_i,j0)(1+delta_j,j0+delta_j,i)]. This fixes Bose enhancement and includes all spectator assignments before squaring. d=diag(M^-1/2). Use the positive square-completed projected contact Hamiltonian H=[[F,dB],[B^*d,E+B^*B]]. This is the natural projected extension of previous charge-two stripped contact model, not a derived full normal-ordering of original nonlinear action; contact includes all three pair contributions (including overlapping triples). Positive since H quadratic form = h*(F-d^2)h+x*E x+||Bx+dh||^2; F-d^2>0. Bare hidden particle and spectator carry energy together; no radiative hidden output is assumed stable. Total energy, norm, charge, clock and momentum conserved. No bath temperature or injected flux. Unit coefficient is a diagnostic convention, not parameter-free physical identification.
+
+## Exact reciprocal collision equation and phase-space measure
+Let R=E+B^*B, V=dB. For i h'=Fh+Vx, i x'=Rx+V^*h, elimination gives
+ h'(t)=-i Fh(t)-i V exp(-iRt)x(0)-integral_0^t V exp(-iR(t-u)) V^* h(u) du.
+This exact causal, correlated creation/decay kernel retains inverse production and initial reservoir amplitude, rather than prescribing a thermal population or discarding memory. Sector currents p_s'=2 Im <d P_s h,Bx>, and p_AAA'=-sum_s p_s'. Energy includes coherent cross term, not merely bare populations. Matrix measure S(dE)=V P_R(dE) V^* is positive, includes all contact and identical-particle interference, and controls both forward and inverse transition matrix elements by Hermiticity. Its smoothed version S_eta(E)=-Im[V(E+i eta-R)^-1 V^*]/pi. Only in a continuum weak-coupling Markov limit can 2pi S(E) be called the golden-rule coefficient; inverse production depends on the same amplitude and incoming correlated reservoir occupations. Here finite volume has atomic spectral lines, so widths eta=.2,.1,.05 are diagnostics, not physical scattering rates. For each input v=V^* e_a evaluate positive spectral measure by fully reorthogonalized Lanczos (24/48 iterations), verify zeroth/first moments. Compare full R to fixed-spectator contact and free triple controls. Offdiagonal cross-sector/spectator-changing B B^* matrix element certifies connected virtual path; does not by itself prove nonzero asymptotic on-shell scattering. No claim of a full three-body continuum phase-space integration.
+
+## Executed output and interpretation
+Full 24-clock model dimension 50,525 (1920 hidden+atom, 48,605 atom triples); 8-clock model 6175. Three inequivalent pure starts with identical conserved energy expectation 9.515437924912371, namely P5 corner k=6 + corner atom k=9; mixed hidden+atom extremal energy states (relative imaginary phase); two atom-triple states at extremal diagonal energies (relative imaginary phase to cancel real cross terms). Their energy distributions are not identical; no microcanonical claim. Matrix exponential evolves exactly the projected generator numerically. At t=60 full-clock P5 populations .764010707, .0920905007, .0000235417106, with triple probabilities .23597551,.00480722,.99997536. P5-rich start shows substantial coherent breakup and reversal of current; no common attractor. Bare corner start is not a dressed bound eigenstate, so some transfer may be initial dressing or finite-grid resonance rather than genuine spectator-induced asymptotic breakup. Full-clock spectral density eta=.1 is .001121059482067653, frozen spectator .001122187244882224, free .0011850451373286658; contact changes spectral response modestly for this state. Full vs frozen second moment differs, detecting connected contact rearrangement. Clock enlargement changes quantitative probabilities, not a spatial convergence test. Maximum energy and norm errors 1.5824e-11 and 2.9410e-12. No selected hidden stationary bias; finite Hermitian model has no generic asymptotic relaxation. Signed rates are exact currents in the projected model; not closed population-only equations. All assertions passed locally, not independently reviewed. Full stdout below.
+
+## Next constructive repair
+Use exact causal kernel above with continuous three-body momentum measure, retaining active branches and spectator permutations; implement a matrix-free Faddeev/Schur solver for the dressed bound initial state, not bare h. Resolve outgoing three-atom continuum and inverse creation before coarse graining. Use energy-filtered preparations on same total shell rather than equal means. Include native dark-condensate collective dispersion/symplectic weights from manager 011350Z once physical kinetic embedding justified. No fitted coefficients, no measured inputs, no target insertion. Actual native v61 spatial dispersion, physical clock, absolute coupling, continuum convergence, autonomous neutral preparation and manager reproduction remain open. Both physical gates open. No original sources, archives, workflows or schedules changed.
+
+Reproduce: extract certificate.py and results.txt from this checkpoint; from repo checkout obtain `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py`; place next to certificate.py; `OPENBLAS_NUM_THREADS=1 python -u certificate.py`. Requires Python, NumPy, SciPy, git. Certificate blob 63cf080c51e76886e2faa57320c33d98f7dec8eb; stdout blob 7ac2252d6e41da5d667817e8838516579c8a8c62. Private package contains original source, no other private material in publication.
+===== certificate.py =====
+import numpy as np
+from scipy.linalg import eigh
+from scipy.sparse import coo_matrix, diags, bmat
+from scipy.sparse.linalg import LinearOperator, expm_multiply
+from pathlib import Path
+from itertools import combinations_with_replacement
+import subprocess
+p=Path('nov7.py'); assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(x for x in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not x.startswith(('Delta=','eta='))),s);assert 'Delta' not in s
+idx=[i for g in s['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];D=s['D'];w,U=eigh((D@D+s['Cbridge'])[np.ix_(idx,idx)]);a=np.where(abs(w-2)<1e-8)[0];assert len(a)==5
+X=s['C']@s['Plinear']@U[:,a];Q=np.column_stack([eigh(s['P'+str(j)])[1][:,-4:] for j in (3,5)]);T=np.einsum('fa,fi,fj->aij',Q,X,X);N=s['N'];r=s['r'];theta=s['theta'];K=15;V=2
+# Two spatial momenta (0, corner), lowest whole fiveplet, clock subgroup.
+def build(step):
+ ks=list(range(0,N,step)); modes=[(k,p,i) for k in ks for p in (0,1) for i in range(5)]; lookup={x:i for i,x in enumerate(modes)};n=len(modes)
+ e=np.array([np.sqrt(2+2*r*r*(1-np.cos(theta-2*np.pi*k/N))+12*p) for k,p,i in modes]); hs=[(j,f) for j in range(n) for f in range(8)]; Hmass=np.array([np.sqrt((18 if f<4 else 16)+2*r*r*(1-np.cos(2*theta-2*np.pi*((K-modes[j][0])%N)/N))+12*modes[j][1]) for j,f in hs]);F=Hmass+np.repeat(e,8);d=1/np.sqrt(Hmass)
+ pairs={}
+ for u,v in combinations_with_replacement(range(n),2):
+  k,p,i=modes[u];l,q,j=modes[v];pairs.setdefault(((k+l)%N,p^q),[]).append((u,v))
+ triples={};E=[];rows=[];cols=[];vals=[]
+ for j,(k,p,i) in enumerate(modes):
+  for u,v in pairs[((K-k)%N,p)]:
+   key=tuple(sorted((j,u,v)));c=triples.get(key)
+   if c is None:c=len(E);triples[key]=c;E.append(sum(e[x] for x in key))
+   # normalized bosonic creation on the actual spectator state
+   bos=np.sqrt((1+(u==j))*(1+(v==j)+(v==u)))/(1+(u==v));t=T[:,modes[u][2],modes[v][2]]*bos/np.sqrt(N*V*e[u]*e[v]);rows.extend(range(8*j,8*j+8));cols.extend([c]*8);vals.extend(t)
+ B=coo_matrix((vals,(rows,cols)),shape=(len(hs),len(E))).tocsr();B.eliminate_zeros();E=np.array(E);J=len(F);dim=J+len(E)
+ assert len(triples)==sum(1 for x in triples) and np.min(E)>0
+ def apply(Z):
+  h=Z[:J];x=Z[J:];b=B@x;return np.vstack((F[:,None]*h+d[:,None]*b,E[:,None]*x+B.T@(b+d[:,None]*h)))
+ def mv(z):return apply(z.reshape(dim,-1)).reshape(z.shape)
+ op=LinearOperator((dim,dim),matvec=lambda z:-1j*mv(z),rmatvec=lambda z:1j*mv(z),matmat=lambda z:-1j*apply(z),rmatmat=lambda z:1j*apply(z),dtype=complex)
+ # exact same energy expectation for three distinct preparations
+ j=lookup[(9,1,0)];i0=8*j+4;E0=F[i0];Z=np.zeros((dim,3),complex);Z[i0,0]=1
+ lo=np.argmin(F);hi=np.argmax(F);assert F[lo]<E0<F[hi];f=(E0-F[lo])/(F[hi]-F[lo]);Z[lo,1]=np.sqrt(1-f);Z[hi,1]=1j*np.sqrt(f)
+ Ed=E+np.asarray(B.power(2).sum(axis=0)).ravel();lo=np.argmin(Ed);hi=np.argmax(Ed);assert Ed[lo]<E0<Ed[hi];g=(E0-Ed[lo])/(Ed[hi]-Ed[lo]);Z[J+lo,2]=np.sqrt(1-g);Z[J+hi,2]=1j*np.sqrt(g)
+ ein=np.sum(Z.conj()*apply(Z),axis=0).real;assert np.max(abs(ein-E0))<1e-12
+ tr=-1j*(F.sum()+E.sum()+np.sum(B.data**2));P5=np.arange(J)%8>=4;atom=np.repeat(e,8)
+ print('step,dim,H+A,AAA,nnz,E0',step,dim,J,len(E),B.nnz,E0,'mix',f,g,flush=True)
+ # Positive exact spectral measures for inclusive three-body production via contact-resummed Lanczos.
+ # Cross channel amplitudes retained; finite width is a diagnostic, not a rate.
+ def reservoir(v):return E*v+B.T@(B@v)
+ def lanczos(v,order,operator=reservoir):
+  norm=np.linalg.norm(v);q=v/norm;basis=[];al=[];be=[];old=np.zeros_like(q);b=0
+  for z in range(order):
+   basis.append(q);u=operator(q)-b*old;aa=q@u;u-=aa*q
+   for x in basis:u-=x*(x@u)
+   al.append(aa);b=np.linalg.norm(u)
+   if b<1e-12 or z==order-1:break
+   be.append(b);old,q=q,u/b
+  H=np.diag(al)+np.diag(be,1)+np.diag(be,-1);ev,U=eigh(H);mass=norm**2*U[0]**2;assert abs(mass.sum()-norm**2)<1e-10;assert abs(ev@mass-v@operator(v))<1e-8
+  return ev,mass
+ v=B.getrow(i0).toarray().ravel()*d[i0];assert np.linalg.norm(v)>0
+ for o in (24,48):
+  ev,m=lanczos(v,o);print('Lanczos',o,'total',m.sum(),'mean',ev@m/m.sum(),'Lorentzian densities',[(eta,np.sum(m*eta/np.pi/((E0-ev)**2+eta**2))) for eta in (.2,.1,.05)],flush=True)
+ # Freeze spectator in all intermediate contact terms; remove connected pair rearrangement.
+ B0=B[8*j:8*j+8]
+ def frozen(v):return E*v+B0.T@(B0@v)
+ def free(v):return E*v
+ for label,operator in [('full',reservoir),('fixed spectator',frozen),('free',free)]:
+  ev,m=lanczos(v,48,operator);print('contact control',label,'second moment',np.sum(m*ev**2),'spectral density eta=.1',np.sum(m*.1/np.pi/((E0-ev)**2+.1**2)),flush=True)
+ # signed energy-conserving time evolution; includes spectator correlations and all reverse transitions in projection
+ Y=expm_multiply(op,Z,start=0,stop=60,num=7,traceA=tr);err=nr=0
+ for t,z in zip(np.linspace(0,60,7),Y):
+  h=z[:J];x=z[J:];b=B@x;ph=abs(h)**2;px=abs(x)**2;cross=(d[:,None]*h).conj()*b
+  ledger=F@ph+E@px+np.sum(abs(b)**2,axis=0)+2*cross.real.sum(axis=0);err=max(err,np.max(abs(ledger-E0)));nr=max(nr,np.max(abs(ph.sum(axis=0)+px.sum(axis=0)-1)))
+  p5=ph[P5].sum(axis=0);ha=ph.sum(axis=0);ea=atom@ph;cov=atom[P5]@ph[P5]-p5*ea/np.maximum(ha,1e-30)
+  print('t',t,'P3',ph[~P5].sum(axis=0),'P5',p5,'AAA',px.sum(axis=0),'J5',2*cross[P5].imag.sum(axis=0),'HA-weighted conditional cov',cov,flush=True)
+ print('energy error',err,'norm error',nr);assert err<1e-8 and nr<1e-9
+ # Connected off-diagonal virtual spectator exchange via shared triple. Verify reciprocity and nonzero cross-sector path.
+ W=(B@B.T).tocoo();keep=(W.row//8!=W.col//8)&((W.row%8<4)!=(W.col%8<4));assert np.any(keep);print('cross-sector spectator-changing Gram max',np.max(abs(W.data[keep])),flush=True)
+ return Y
+if __name__=='__main__':
+ for step in (3,1):build(step)
+ print('ALL ASSERTIONS PASSED')
+===== results.txt =====
+step,dim,H+A,AAA,nnz,E0 3 6175 640 5535 129600 9.515437924912371 mix 0.9049189824163304 0.6729507209933381
+Lanczos 24 total 0.0005773337804485313 mean 9.902034237607165 Lorentzian densities [(0.2, np.float64(0.0003285482618481316)), (0.1, np.float64(0.00039073362396047724)), (0.05, np.float64(0.00043677176196124033))]
+Lanczos 48 total 0.0005773337804485291 mean 9.902034237607165 Lorentzian densities [(0.2, np.float64(0.0003285486528489755)), (0.1, np.float64(0.00039072847362124413)), (0.05, np.float64(0.0004367644421012628))]
+contact control full second moment 0.056639070774377534 spectral density eta=.1 0.00039072847362124413
+contact control fixed spectator second moment 0.05663785633180514 spectral density eta=.1 0.0003910795946400168
+contact control free second moment 0.05659967425128735 spectral density eta=.1 0.00039802842773311133
+t 0.0 P3 [0.         0.90491898 0.        ] P5 [1.         0.09508102 0.        ] AAA [0. 0. 1.] J5 [0. 0. 0.] HA-weighted conditional cov [ 0.         -0.24972695  0.        ]
+t 10.0 P3 [4.78427113e-07 9.04716270e-01 7.77218720e-07] P5 [9.78566322e-01 9.35068144e-02 4.63808778e-05] AAA [0.0214332  0.00177692 0.99995284] J5 [-2.74201565e-03  1.69702923e-04 -2.18147743e-05] HA-weighted conditional cov [-4.77272297e-08 -2.45973682e-01 -5.61987415e-07]
+t 20.0 P3 [1.88342745e-06 9.04596531e-01 1.68871811e-07] P5 [9.50743974e-01 9.41396713e-02 4.06956941e-05] AAA [0.04925414 0.0012638  0.99995914] J5 [-2.43082933e-03 -5.42225356e-05  8.62470572e-06] HA-weighted conditional cov [-1.16271349e-07 -2.47478133e-01 -2.08275576e-07]
+t 30.0 P3 [1.42523293e-06 9.04653435e-01 6.49282517e-07] P5 [9.24703730e-01 9.40832065e-02 4.92730469e-05] AAA [0.07529484 0.00126336 0.99995008] J5 [-4.00602200e-03 -1.79065164e-05 -3.98919489e-05] HA-weighted conditional cov [-1.35192409e-07 -2.47344983e-01  1.97676352e-07]
+t 40.0 P3 [3.21190058e-07 9.04823745e-01 5.17621591e-07] P5 [8.82735451e-01 9.39968329e-02 7.30069941e-05] AAA [0.11726423 0.00117942 0.99992648] J5 [-4.37066782e-03 -1.10281299e-04 -5.45419081e-06] HA-weighted conditional cov [-1.33790460e-07 -2.47143392e-01 -4.23039721e-07]
+t 50.0 P3 [3.67478668e-06 9.04770356e-01 6.24752747e-07] P5 [8.44562901e-01 9.44098929e-02 2.59168670e-05] AAA [1.55433424e-01 8.19750919e-04 9.99973458e-01] J5 [-3.67400215e-03  1.51986636e-04  8.14529410e-06] HA-weighted conditional cov [-2.23282609e-07 -2.48124824e-01  1.31914087e-06]
+t 60.0 P3 [6.45456590e-06 9.04721739e-01 7.61796412e-07] P5 [8.19747660e-01 9.38620464e-02 4.97038425e-05] AAA [0.18024589 0.00141621 0.99994953] J5 [-1.50692895e-03 -1.28845895e-04  1.87536823e-06] HA-weighted conditional cov [-2.33184017e-07 -2.46818571e-01 -2.29077235e-07]
+energy error 2.7124968937641825e-12 norm error 3.821387650759789e-13
+cross-sector spectator-changing Gram max 4.7689020503661625e-05
+step,dim,H+A,AAA,nnz,E0 1 50525 1920 48605 1156800 9.515437924912371 mix 0.904084271508534 0.6742910754283393
+Lanczos 24 total 0.001707492828602893 mean 9.904401709662649 Lorentzian densities [(0.2, np.float64(0.0009706398917942938)), (0.1, np.float64(0.00112144203542003)), (0.05, np.float64(0.001099112743760513))]
+Lanczos 48 total 0.0017074928286028898 mean 9.904401709662652 Lorentzian densities [(0.2, np.float64(0.0009706694888214815)), (0.1, np.float64(0.001121059482067653)), (0.05, np.float64(0.0010966195534897819))]
+contact control full second moment 0.16759195729204623 spectral density eta=.1 0.001121059482067653
+contact control fixed spectator second moment 0.16758827273639265 spectral density eta=.1 0.001122187244882224
+contact control free second moment 0.16725431051194634 spectral density eta=.1 0.0011850451373286658
+t 0.0 P3 [0.         0.90408427 0.        ] P5 [1.         0.09591573 0.        ] AAA [0. 0. 1.] J5 [0. 0. 0.] HA-weighted conditional cov [ 0.         -0.25568173  0.        ]
+t 10.0 P3 [3.54808875e-06 9.03484011e-01 1.41612651e-06] P5 [9.38833937e-01 9.12313949e-02 4.06502425e-05] AAA [0.06116252 0.00528459 0.99995793] J5 [-7.59159363e-03  4.87493767e-04 -2.64850182e-07] HA-weighted conditional cov [-1.37656552e-07 -2.44320570e-01 -6.59304623e-07]
+t 20.0 P3 [1.36205199e-05 9.02970287e-01 1.63352385e-06] P5 [8.60374913e-01 9.32302245e-02 3.71516286e-05] AAA [0.13961147 0.00379949 0.99996121] J5 [-7.83102355e-03 -1.39581572e-04 -3.45095142e-05] HA-weighted conditional cov [-3.13583244e-07 -2.49156941e-01  7.12531720e-07]
+t 30.0 P3 [1.27522087e-05 9.02482913e-01 3.70490549e-07] P5 [7.96565034e-01 9.29380639e-02 1.78246428e-05] AAA [0.20342221 0.00457902 0.9999818 ] J5 [-5.81001645e-03 -1.98836956e-04 -1.04290461e-05] HA-weighted conditional cov [-4.61110239e-07 -2.48439970e-01  4.11671705e-07]
+t 40.0 P3 [3.05494346e-06 9.02432309e-01 8.05775520e-07] P5 [7.59401857e-01 9.28110999e-02 6.00639132e-05] AAA [0.24059509 0.00475659 0.99993913] J5 [-2.82958025e-03 -1.38665709e-05  2.36948423e-06] HA-weighted conditional cov [-5.39790360e-07 -2.48130531e-01 -2.00886726e-07]
+t 50.0 P3 [6.25674634e-06 9.02726582e-01 1.62456913e-06] P5 [7.51167838e-01 9.39356133e-02 3.46347997e-05] AAA [0.24882591 0.00333781 0.99996374] J5 [ 1.37268962e-04  6.82353868e-05 -1.16117586e-05] HA-weighted conditional cov [-6.66125738e-07 -2.50855389e-01  2.05385809e-06]
+t 60.0 P3 [1.37799235e-05 9.03102281e-01 1.09391859e-06] P5 [7.64010707e-01 9.20905007e-02 2.35417106e-05] AAA [0.23597551 0.00480722 0.99997536] J5 [2.49572197e-03 1.15599996e-04 2.46964996e-05] HA-weighted conditional cov [-6.66657962e-07 -2.46391838e-01  7.01460214e-07]
+energy error 1.582378672537743e-11 norm error 2.9409807922320397e-12
+cross-sector spectator-changing Gram max 4.7689020503661625e-05
+ALL ASSERTIONS PASSED
