@@ -1,0 +1,203 @@
+===== BEGIN FILE REPORT.md =====
+# G1 — exact six-edge belt modes and nonlinear all-five leakage
+2026-12-09T15:19:39Z; geometric_transfer. Conditional model result, local execution; manager and Independent Audit must review before promotion. RH remains paused. No physical gate closure.
+
+## Provenance and previous evidence
+Original NOV7 geometry `research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py`, Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, independently checked against the original in the Dec9 excitation replay. Geometry prefix only, omitting Delta/eta. Prior checkpoint G2 20261209T142753Z supplies fixed-charge branch/susceptibility and finite-time axial charge flux, and explicitly rotates next to G1. Current calculation is transverse spatial icosahedral vertex transport, not that axial model. Manager OPEN_PROBLEMS.md 133500Z blob 684fe61c3156e679f01bcf4f026477f2d08875a2; manager 141134Z report a74f877dce6d9161d84ade62f80751c803f25d34; 151200Z guessed report path 404. Sibling Independent Audit 3694711afbd14dcac246f609f0e3cc127a5f96f7 and Energy Exchange 06f051ee8a7381816bd23143418e48ebec84e95b commit reports read. Their compact Wilson and scattering observables are distinct; no identification here. AGENTS, STATE, RESEARCH_STATE, PROGRAMME, registry and assigned G1/G2 portions retrieved; latest log/CI not refreshed in this run. Latest private checkpoint recovered by metadata listing and materialization (prior run inspected all seven Dec8 packages, this run reread final-two exchange, original-action, native-curvature report openings). Dec9 replay geometry RESULT/ANGULAR and spatial_current README read. Angular selection is already known for pure portal dipole/quadrupole input; this run tests the different physically localized input. No claim of exhaustive historical novelty. No original source edits. No measured data or target constants used.
+
+## 1. Exact graph mechanism selecting 120-degree belt phases
+Remove a triangular face and its antipodal face from the native icosahedron; the other six vertices induce C6, each with three cap neighbours. There are ten unordered antipodal face pairs. Label each cycle by smallest vertex label then smallest available next neighbour, using original vertex ordering; either orientation is valid. Let S be its cyclic shift, B the 6x6 cap-to-belt adjacency, A_B=S+S^T. Exact integer multiplication for every axis gives B^T B=3I+2(S+S^T)+S²+(S^T)². Thus the squared singular values in Fourier mode m are (1+2cos(2πm/6))² = (9,4,0,1,0,4). The only cap-dark subspace is m=2,4. Its pure circulating states have phases (0,120,240,0,120,240) degrees or their negatives. Every cap amplitude is zero, so cap phase is undefined in the linear limit. The belt Laplacian 5I-A_B has eigenvalue 6 on this kernel; extension by zero to the full graph is an exact eigenstate. Antipodal vertices are three steps apart on the cycle; these modes are even under antipodes and sum to zero. They are orthogonal to the dipole and constant columns, so the native quadratic all-five bridge vanishes on them, and the original 50-vertex K also has eigenvalue 6. This explains why linear destructive interference can confine a six-edge circulating mode without changing adjacency. It does not imply that a random initial wave will select that subspace or either handedness.
+
+For an isolated belt, unit norm v, canonical external dynamics z(t)=a exp(-iωt)v, the charge is q_i=-Im(conj(z_i) dot z_i). The Laplacian contributes directed current J_i->j=Im(conj(z_i) z_j) on actual edges; continuity d q_i/dt=-sum_j J_i->j for this term. On belt edges J_next=a² sqrt(3)/12, J_previous=-J_next, cap currents zero. Reverse phase preparation interchanges them. Thus the only positive local edge direction in the *linear prepared pure-mode current* is next labelled belt neighbour. This is not a trajectory detector or event probability, and phase standing-wave superpositions also lie in the two-dimensional kernel. The 24 temporal labels are not these spatial labels.
+
+## 2. The full native portal does not respect isolated-belt confinement
+Write E for the actual raw 50x8 harmonic moment matrix and E_I for its 12 ico rows. Direct symbolic sums give E^T E diagonal (50/3 three times, 94/15 twice, 104/15 three times) and only off-diagonal entries (0,7),(1,6),(2,5) and their transposes, each 4sqrt(6)/9. They come from the tetrahedral nonzero odd cubic moment; other solids have inversion. E_I^T E_I=diag(4 three times,8/5 five times). Dodecahedral Gram diag(20/3 three times,8/3 five times), strictly positive. Thus the actual whitener mixes dipole with off-diagonal quadrupole columns, so an isolated ico even belt does not in general become a pure quadrupole at the whitened portal. R=C E_I (E_I^T E_I)^(-1/2)(E^T E)^(-1/2) E^T. This distinguishes the previously established pure angular input selection rules from a spatially localized native launch.
+
+Use equal stripped unit source gains as in the preceding G2 extension, original history masses 18 and 16, canonical real-coordinate kinetic energy and a fixed uniform native 24-clock link. Unlike prior axial G2, no shifts, no axial extension. Restrict to exact single-winding subspace (k=0 vertex, 2k=0 hidden), per-clock-site amplitudes. The uniform-link stiffnesses are cz=2r²(1-cos θ), cy=2r²(1-cos 2θ) with original r=π/e, θ=2π/φ². P=P3+P5, h=P(Rz)^2 (entrywise). y=P y. Energy V=.5 z* (K+cz I) z + .5 y* (18P3+16P5+cy P)y + .25||h||²-Re(y*h), plus .5(||dot z||²+||dot y||²). Equations z''=-(K+cz I)z-R^T[conj(Rz)(h-2y)], y''=-(18P3+16P5+cy P)y+h. U(1) charge Q=-Im(z*dot z+2y*dot y) and energy are conserved. The 56 orthogonal history directions decouple in this restriction. The full original action's entropy feedback is excluded because it inserts the target; neither equal gains nor canonical external time nor prepared k=0 is derived. Clock/winding is distinct from spatial phase. Unit-normalized per-site amplitude a, chosen observation time, tolerances and integration step are numerical controls.
+
+For unexcited history y=dot y=0 and belt z(0)=a v, dot z(0)=-iω a v, ω²=6+cz, define G_v=R^T[conj(Rv) P(Rv)^2]. Exact Taylor prediction off belt: z_out(t)=-(a³/2) (G_v)_out t²+O(t³). Consequently off-belt norm squared=(a^6/4)||G_v,out||² t⁴+O(t⁵). y(t)=(a²/2)P(Rv)^2 t²+O(t³). The latter is genuinely self-excitation of history from a prepared geometric mode, not spontaneous geometric launch. For any v with h≠0, v*G_v=||h||²>0; G_v lies in ran(E). Because dodecahedral restriction of E is injective, a nonzero G_v cannot vanish on all other solids. Hence an isolated icosahedral belt with zero initial history is not a nonlinear invariant subspace. The same proof holds for a statically minimized y with positive effective quartic weights 1-2/(μ_s+cy)>0. It does not exclude more complicated joint or time-dependent cancellations.
+
+The code independently evaluates the exact Gram and rational P3/P5; it uses the analytic positive 2x2 inverse square root sqrt(tr G+2sqrt(det G)) (G+sqrt(det G) I)^(-1), and 35-digit mpmath interval arithmetic from exact radicals for every axis. Interval comparisons establish ||P3(Rv)^2||²>0.0000058, ||P5(Rv)^2||²>0.0129, ||G_v outside ico||²>0.00065 and ||G_v on caps||²>0.000038 on every axis (conjugate launch same squared bounds). Max interval width upper bound 2.10e-35; this is a local library enclosure, not independent formal certification. Distinct classes of 6 and 4 axes appear numerically in source/force norms, consistent with tetrahedral embedding breaking full spatial symmetry; group classification not established. Leading cap complex phases and full ordered labels frozen from the operator before trajectory integration in the script. No real-data fit or independent detector identification. The prior pure-dipole/quadrupole result remains valid in its own input coordinates.
+
+## 3. Actual trajectory replay and constructive repair test
+40 DOP853 trajectories (10 axes x 2 initial orientations x a=.5,1), t in [0,16] model units. Energy and charge max relative error 5.61e-12, leading outside-ico t⁴ coefficient ratio .9997652–.9997685 at t=.01; leading cap complex relative error <=.010875. At sampled times positive cap edge flow / positive belt flow <=.021198, reverse-oriented belt flow zero, positive oriented belt current min .0360479. Final off-belt norm fraction 6.23e-5–.001532. Hidden norm² max .000136846. Independent velocity-Verlet integration of one trajectory with dt=.002 yields relative final state difference 9.48e-5. These are finite model times, sampled currents only (no rigorous uniform stability or return probability). In particular the finite weak leakage does not demonstrate indefinite localization. No independent worker replay or real data. Two initial certificate executions failed due mpmath interval conjugation API and numpy-int index; corrected by explicit interval conjugation and Python int index, no changed model or numerical acceptance threshold. Preliminary final execution passed, then cap phases/flux comparisons added; final output below supersedes it.
+
+A distinct route tests same-frequency linear dressing: native lambda=6 eigenspace has dimension 8, R-rank 5, dark dimension 3 in local eigensolve. Dark ico projection dimension 2; normalized chiral belt distances to this projected dark space .7071–.8165. This suggests simple portal-dark dressing cannot retain exact belt profile at same frequency; not an exact census of every nonlinear solution. Exact constructive next step: impose the nonlinear h=0 constraints (not merely R=0) on lambda=6 dressed states with exact belt projection. Cube xyz is source-dark and octahedral diagonal quadrupoles can compensate only diagonal pieces. Derive exact polynomial elimination for the two complex compensator variables, then seek coupled travelling relative equilibria including cap response rather than artificially enforcing a dark portal. This is a concrete repair path. G2 axial radiation/energy-charge tracking remains next oldest after G1, separate from this model.
+
+## 4. Manager handoff and acceptance
+G1-BELT owner Geometric Transfer, checker Independent Audit, dependencies: native NOV7 graph/whitener, common physical kinetic/current/clock J1 and A1, labelled spatial detector D1. Next executable test: replay check.py independently, derive exact dressed nonlinear polynomial constraints, then preregister current-resolved spatial lab protocol with both orientations, prepared standing and mixed controls, all twelve labels, phase reference, absolute amplitude mapping and measurement of off-belt leakage versus amplitude. Closure requires independent reproduction of geometric modes, valid physical current/exit mapping and unprepared dynamical capture across orientations; present conditional work closes none of those physical identifications. No lab record of ordered spatial exits used; ion bright/dark episodes not spatial. No derived square/triangle absolute balance, Hopf/torus lift, clock inertia, reverse odds or charge normalization. Do not promote until manager validation. Gates A–F remain open. No user-facing notification warranted.
+
+## Reproduction
+Retrieve pinned original: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Save the check.py section verbatim, run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u check.py nov7.py. Python 3.13, NumPy, SciPy, SymPy, mpmath. Exact source hash checked. Output last digits may vary. No CI or manager reproduction asserted. The checkpoint includes final executable, final stdout, and both initial failure traces.
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE check.py =====
+import sys,hashlib,itertools
+from pathlib import Path
+import numpy as np
+import sympy as s
+from scipy.integrate import solve_ivp
+from mpmath import iv
+raw=Path(sys.argv[1]).read_bytes();assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+n={};exec('\n'.join(l for l in raw.decode().split('# All 4096 codewords')[0].splitlines() if not l.startswith(('Delta=','eta='))),n)
+A=n['Aico'];p=n['points'];faces=n['faces'];C=n['C'];P3=n['P3'];P5=n['P5'];P=P3+P5;R=C@n['Plinear'];H=18*P3+16*P5
+idx=np.concatenate([np.arange(g['offset'],g['offset']+g['V']) for g in n['geom'].values()]);K=(n['D']@n['D']+n['Cbridge'])[np.ix_(idx,idx)];o=n['geom']['icosahedron']['v_offset'];Blist=[]
+# Antipodal triangular caps and induced ordered cycles, fixed from the graph.
+for f in faces:
+ a=sorted(f);b=sorted(np.argmin(np.linalg.norm(p[:,None,:]+p[None,:,:],axis=2),axis=1)[a]);
+ if a>b:continue
+ cap=sorted(a+b);belt=sorted(set(range(12))-set(cap));cycle=[belt[0]]
+ while len(cycle)<6:cycle.append(min(i for i in belt if A[cycle[-1],i] and i not in cycle))
+ B=A[np.ix_(cap,cycle)];D=A[np.ix_(cycle,cycle)];I=np.eye(6,dtype=int);S=np.roll(I,1,axis=0);assert np.array_equal(D,S+S.T)
+ assert np.array_equal(B.T@B,3*I+2*(S+S.T)+S@S+(S@S).T)
+ # Independent exact characteristic check using integer polynomial roots of C6.
+ assert s.Matrix(B.T@B).charpoly().as_expr().factor()==s.Symbol('lambda')**2*(s.Symbol('lambda')-9)*(s.Symbol('lambda')-4)**2*(s.Symbol('lambda')-1)
+ assert all(np.sum(row)==3 for row in B);assert all(np.linalg.norm(p[cycle[i]]+p[cycle[i+3]])<1e-12 for i in range(3));Blist.append((cycle,list(map(int,cap))))
+assert len(Blist)==10
+# Exact global moment Gram from independent symbolic coordinate sums.
+phi=(1+s.sqrt(5))/2; rt=s.sqrt; signs=list(itertools.product((-1,1),repeat=2))
+coords=[[(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)],list(itertools.product((-1,1),repeat=3)),[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)],list(itertools.product((-1,1),repeat=3))+[(0,a/phi,b*phi) for a,b in signs]+[(a/phi,b*phi,0) for a,b in signs]+[(a*phi,0,b/phi) for a,b in signs],[(0,a,b*phi) for a,b in signs]+[(a,b*phi,0) for a,b in signs]+[(a*phi,0,b) for a,b in signs]]
+E=[]
+for block in coords:
+ for point in block:
+  x,y,z=[s.simplify(t/rt(sum(v*v for v in point))) for t in point];E.append([x,y,z,(x*x-y*y)/rt(2),(x*x+y*y-2*z*z)/rt(6),rt(2)*x*y,rt(2)*x*z,rt(2)*y*z])
+E=s.Matrix(E);G=s.diag(*([s.Rational(50,3)]*3+[s.Rational(94,15)]*2+[s.Rational(104,15)]*3));
+for i,j in [(0,7),(1,6),(2,5)]:G[i,j]=G[j,i]=4*rt(6)/9
+for i in range(8):
+ for j in range(i,8):assert s.simplify((E[:,i].T*E[:,j])[0]-G[i,j])==0,(i,j)
+assert (E[18:38,:].T*E[18:38,:]-s.diag(*([s.Rational(20,3)]*3+[s.Rational(8,3)]*5))).applyfunc(s.simplify)==s.zeros(8)
+assert (E[38:,:].T*E[38:,:]-s.diag(*([4]*3+[s.Rational(8,5)]*5))).applyfunc(s.simplify)==s.zeros(8)
+# Interval enclosure using exact symbolic expressions with only +,* and rational powers.
+iv.dps=35
+def conv(x):
+ if x.is_Rational:return iv.mpf(int(x.p))/int(x.q)
+ if x.is_Add:return sum((conv(v) for v in x.args),iv.mpf(0))
+ if x.is_Mul:
+  out=iv.mpf(1)
+  for v in x.args:out*=conv(v)
+  return out
+ if x.is_Pow and x.exp.is_Rational:return conv(x.base)**(iv.mpf(int(x.exp.p))/int(x.exp.q))
+ raise ValueError(str(x))
+def imat(M):return iv.matrix([[conv(M[i,j]) for j in range(M.cols)] for i in range(M.rows)])
+W=iv.matrix(8);Gi=imat(G)
+for i,j in [(0,7),(1,6),(2,5)]:
+ a,b,c=Gi[i,i],Gi[i,j],Gi[j,j];d=iv.sqrt(a*c-b*b);f=iv.sqrt(a+c+2*d);det=(a+d)*(c+d)-b*b;W[i,i]=f*(c+d)/det;W[j,j]=f*(a+d)/det;W[i,j]=W[j,i]=-f*b/det
+for i in [3,4]:W[i,i]=1/iv.sqrt(Gi[i,i])
+Cs=s.Matrix(C.astype(int));Lf=s.Matrix((3*np.eye(20)-n['face_adj']).astype(int));Ph=s.eye(20)-Cs*(Cs.T*Cs).inv()*Cs.T;P3s=Ph*(5*s.eye(20)-Lf)/2;P5s=Ph*(Lf-3*s.eye(20))/2
+Ri=imat(Cs)*imat(E[38:,:])*iv.diag([iv.mpf(1)/2]*3+[iv.sqrt(iv.mpf(5)/8)]*5)*W*imat(E.T)
+Pi=[imat(P3s),imat(P5s)]
+def norm2(x):return sum((v.real*v.real+v.imag*v.imag for v in x),iv.mpf(0))
+def low(x):return float(x.a)
+def high(x):return float(x.b)
+# Freeze predictions before trajectories: per unit norm, positive charge sign
+# and cyclic phase +120 degrees, cap/belt currents and leakage acceleration.
+kclock=0;N=n['N'];g=n['r']**2;theta=n['theta'];cz=2*g*(1-np.cos(theta));cy=2*g*(1-np.cos(2*theta));K1=K+cz*np.eye(50);H1=H+cy*P;omega=np.sqrt(6+cz);vlist=[];rows=[];gradlist=[];bounds=[]
+for j,(cyc,cap) in enumerate(Blist):
+ v=np.zeros(50,complex);v[o+np.array(cyc)]=np.exp(2j*np.pi*np.arange(6)/3)/np.sqrt(6);assert np.linalg.norm(K@v-6*v)<1e-12
+ vi=iv.matrix(50,1);w=iv.mpc(-iv.mpf(1)/2,iv.sqrt(3)/2)
+ for l,k in enumerate(cyc):vi[o+k]=w**(l%3)/iv.sqrt(6)
+ zi=Ri*vi;hi=[Q*iv.matrix([t*t for t in zi]) for Q in Pi];a,b=map(norm2,hi)
+ grad=Ri.T*iv.matrix([iv.mpc(zi[l].real,-zi[l].imag)*(hi[0][l]+hi[1][l]) for l in range(20)])
+ ext=norm2([grad[l] for l in range(o)]);capg=norm2([grad[int(o+l)] for l in cap]);assert a.a>iv.mpf("0.0000058") and b.a>iv.mpf("0.0129") and ext.a>iv.mpf("0.00065") and capg.a>iv.mpf("0.000038")
+ bounds.extend([a,b,ext,capg])
+ z=R@v;h=P@(z*z);gn=R.T@(z.conj()*h);assert low(ext)-1e-12<=np.linalg.norm(gn[:o])**2<=high(ext)+1e-12
+ rows.append([j,cyc,cap,low(a),low(b),low(ext),low(capg)]);vlist.append(v);gradlist.append(gn)
+print('FROZEN model: k=0, spatial next exit cycle[j+1] for positive local current; conjugation reverses. 6-site phases 0,120,240,0,120,240; other 6 zero in linear model. unit edge J=sqrt(3)/12.')
+for row in rows:print('axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2',row)
+print('interval widths upper bound across 10 axes',max(float((t.b-t.a).b) for t in bounds));assert all(t.delta<iv.mpf('1e-25') for t in bounds)
+for j,(_,cap) in enumerate(Blist):
+ print('leading cap phases degrees axis',j,np.round(np.angle(-gradlist[j][o+np.array(cap)],deg=True),9).tolist())
+# Equal stripped portal; exact invariant single winding of 24-clock dynamics.
+def accel(z,y):
+ f=R@z;h=P@(f*f);return -K1@z-R.T@(f.conj()*(h-2*y)), -H1@y+h
+# Complex coordinates with canonical real kinetic energy.
+def energy(z,y,u,w):
+ f=R@z;h=P@(f*f);return .5*(np.vdot(u,u)+np.vdot(w,w)+np.vdot(z,K1@z)+np.vdot(y,H1@y)).real+.25*np.vdot(h,h).real-np.vdot(y,h).real
+def charge(z,y,u,w):return -np.imag(np.vdot(z,u)+2*np.vdot(y,w))
+def rhs(t,state):
+ z,y,u,w=np.split(state,[50,70,120]);az,ay=accel(z,y);return np.r_[u,w,az,ay]
+errs=[];leads=[];late=[];controls=[];caperrors=[];capflux=[];reversals=[]
+for j,base in enumerate(vlist):
+ cyc,cap=Blist[j]
+ for direction in [1,-1]:
+  for amp in [0.5,1.0]:
+   v=amp*(base if direction==1 else base.conj());zero=np.zeros(20,complex);u=-1j*omega*v;state=np.r_[v,zero,u,zero];t=np.array([.01,.02,.04,1,2,4,8,16]);sol=solve_ivp(rhs,(0,16),state,t_eval=t,method='DOP853',rtol=2e-11,atol=2e-13);assert sol.success
+   z,y,u,w=np.split(sol.y,[50,70,120],axis=0);e0=energy(v,zero,-1j*omega*v,zero);q0=charge(v,zero,-1j*omega*v,zero);err=max(max(abs(energy(*x)-e0)/e0,abs(charge(*x)-q0)/q0) for x in zip(z.T,y.T,u.T,w.T));errs.append(err)
+   pred=amp**6*rows[j][5]/4;ratio=np.sum(abs(z[:o,0])**2)/t[0]**4/pred;leads.append(ratio);assert abs(ratio-1)<.005
+   # Signed edge currents on all 30 actual icosahedron edges, not detection events.
+   ix=o+np.array(cyc);J=np.imag(z[ix,:].conj()*z[np.roll(ix,-1),:]);assert np.all(direction*J[:,0]>0)
+   # Short-time leading complex cap amplitudes, and outward cap flow relative to positive belt flow.
+   cp=o+np.array(cap);gg=gradlist[j] if direction==1 else gradlist[j].conj();cap_pred=-amp**3*t[0]**2*gg[cp]/2;caperrors.append(np.linalg.norm(z[cp,0]-cap_pred)/np.linalg.norm(cap_pred));assert caperrors[-1]<.04
+   cb=A[np.ix_(cyc,cap)].astype(bool);cross=np.imag(z[ix,None,:].conj()*z[None,cp,:])[cb,:];forward=np.maximum(direction*J,0).sum(axis=0);rev=np.maximum(-direction*J,0).sum(axis=0);capflux.append(float(np.max(np.maximum(cross,0).sum(axis=0)/forward)));reversals.append(float(np.max(rev/forward)))
+   outside=sorted(set(range(50))-set(ix));leak=np.sum(abs(z[outside,:])**2,axis=0)/np.sum(abs(z)**2,axis=0);late.append([j,direction,amp,float(leak[-1]),float(np.min(direction*J)),float(np.max(np.sum(abs(y)**2,axis=0)))]);
+   if j==0 and amp==1 and direction==1:
+    # independent Verlet replay, not an alternate physics model
+    a,b,c,d=np.split(state,[50,70,120]);dt=.002
+    for step in range(round(16/dt)):
+     az,ay=accel(a,b);c+=dt/2*az;d+=dt/2*ay;a+=dt*c;b+=dt*d;az,ay=accel(a,b);c+=dt/2*az;d+=dt/2*ay
+    vver=np.r_[a,b,c,d];err2=np.linalg.norm(vver-sol.y[:,-1])/np.linalg.norm(sol.y[:,-1]);assert err2<.001;controls.append(('Verlet relative final state error',err2))
+print('40 trajectories: normalized conservation max',max(errs),'leading leakage ratio min/max',min(leads),max(leads));print('late leak min/max',min(x[3] for x in late),max(x[3] for x in late),'minimum oriented belt J',min(x[4] for x in late),'hidden norm squared max',max(x[5] for x in late));print('controls',controls);print('max leading cap complex error',max(caperrors),'max sampled outward-cap/belt positive flux',max(capflux),'max reverse/forward belt flux',max(reversals));assert max(errs)<1e-8
+# Same-frequency portal-dark dressing test. A real source-dark compensation can
+# only use cube xyz (dark) and octahedron diagonal quadrupoles. Test all axes.
+eval,V=np.linalg.eigh(K);sel=V[:,abs(eval-6)<1e-8];U,S,Vh=np.linalg.svd(R@sel,full_matrices=True);dark=sel@Vh[5:].T;assert sel.shape[1]==8 and np.linalg.norm(R@dark)<1e-12
+# Project dark to the belt's own icosahedral coordinates. Check distance to the
+# span, not to the orthonormal full-carrier projection.
+D=dark[o:];U,S,Vh=np.linalg.svd(D,full_matrices=False);U=U[:,S>1e-9];res=[np.linalg.norm(v[o:]-U@(U.T@v[o:])) for v in vlist];print('lambda6 dark dim',dark.shape[1],'ico projected dark dim',U.shape[1],'belt-to-dark distance range',min(res),max(res));assert min(res)>0.1
+print('all assertions passed')
+===== END FILE check.py =====
+
+===== BEGIN FILE results.txt =====
+FROZEN model: k=0, spatial next exit cycle[j+1] for positive local current; conjugation reverses. 6-site phases 0,120,240,0,120,240; other 6 zero in linear model. unit edge J=sqrt(3)/12.
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [0, [4, 6, 10, 7, 5, 9], [0, 1, 2, 3, 8, 11], 0.00016270005562462226, 0.013030750043588354, 0.0006960122539236556, 5.4533396693405326e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [1, [4, 6, 11, 7, 5, 8], [0, 1, 2, 3, 9, 10], 0.00016270005562462226, 0.013030750043588354, 0.0006960122539236556, 5.4533396693405326e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [2, [1, 9, 8, 2, 10, 11], [0, 3, 4, 5, 6, 7], 0.00016270005562462226, 0.013030750043588354, 0.0006960122539236556, 5.4533396693405326e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [3, [1, 6, 10, 2, 5, 9], [0, 3, 4, 7, 8, 11], 5.880227226852562e-06, 0.01291672101616948, 0.0006524763677212337, 3.887680197380357e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [4, [1, 4, 8, 2, 7, 11], [0, 3, 5, 6, 9, 10], 5.880227226852562e-06, 0.01291672101616948, 0.0006524763677212337, 3.887680197380357e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [5, [0, 8, 9, 3, 11, 10], [1, 2, 4, 5, 6, 7], 0.00016270005562462226, 0.013030750043588354, 0.0006960122539236556, 5.4533396693405326e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [6, [0, 6, 11, 3, 5, 8], [1, 2, 4, 7, 9, 10], 5.880227226852562e-06, 0.01291672101616948, 0.0006524763677212337, 3.887680197380357e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [7, [0, 4, 9, 3, 7, 10], [1, 2, 5, 6, 8, 11], 5.880227226852562e-06, 0.01291672101616948, 0.0006524763677212337, 3.887680197380357e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [8, [0, 2, 5, 3, 1, 6], [4, 7, 8, 9, 10, 11], 0.00016270005562462226, 0.013030750043588354, 0.0006960122539236556, 5.4533396693405326e-05]
+axis, cycle, cap, P3power, P5power, external_acc2, cap_acc2 [9, [0, 2, 7, 3, 1, 4], [5, 6, 8, 9, 10, 11], 0.00016270005562462226, 0.013030750043588354, 0.0006960122539236556, 5.4533396693405326e-05]
+interval widths upper bound across 10 axes 2.0982574162177832e-35
+leading cap phases degrees axis 0 [-91.51812025, -148.48187975, 167.967576129, -47.967576129, 84.549232537, 35.450767463]
+leading cap phases degrees axis 1 [167.967576129, -47.967576129, -91.51812025, -148.48187975, 35.450767463, 84.549232537]
+leading cap phases degrees axis 2 [155.450767463, -155.450767463, -28.48187975, 28.48187975, 72.032423871, -72.032423871]
+leading cap phases degrees axis 3 [65.02202726, 57.459425707, -174.97797274, 177.459425707, -54.97797274, -62.540574293]
+leading cap phases degrees axis 4 [57.459425707, 65.02202726, -174.97797274, 177.459425707, -54.97797274, -62.540574293]
+leading cap phases degrees axis 5 [-155.450767463, 155.450767463, -72.032423871, 72.032423871, 28.48187975, -28.48187975]
+leading cap phases degrees axis 6 [57.459425707, 65.02202726, 177.459425707, -174.97797274, -62.540574293, -54.97797274]
+leading cap phases degrees axis 7 [65.02202726, 57.459425707, 177.459425707, -174.97797274, -62.540574293, -54.97797274]
+leading cap phases degrees axis 8 [84.549232537, 35.450767463, -91.51812025, 167.967576129, -148.48187975, -47.967576129]
+leading cap phases degrees axis 9 [84.549232537, 35.450767463, 167.967576129, -91.51812025, -47.967576129, -148.48187975]
+40 trajectories: normalized conservation max 5.604627340923392e-12 leading leakage ratio min/max 0.9997651975111882 0.999768423462904
+late leak min/max 6.231451519772441e-05 0.001531668736869385 minimum oriented belt J 0.0360479232292968 hidden norm squared max 0.00013684513002682654
+controls [('Verlet relative final state error', np.float64(9.47098146331764e-05))]
+max leading cap complex error 0.0108743658283563 max sampled outward-cap/belt positive flux 0.021197184494879038 max reverse/forward belt flux 0.0
+lambda6 dark dim 3 ico projected dark dim 2 belt-to-dark distance range 0.707106781186547 0.8164965809277265
+all assertions passed
+===== END FILE results.txt =====
+
+===== BEGIN FILE initial_failed.txt =====
+Traceback (most recent call last):
+  File "/mnt/data/catg_20261209T151939Z/check.py", line 66, in <module>
+    grad=Ri.T*iv.matrix([zi[l].conjugate()*(hi[0][l]+hi[1][l]) for l in range(20)])
+                         ~~~~~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/mpmath/ctx_iv.py", line 205, in conjugate
+    return s.ctx.make_mpc((a, mpf_neg(b)))
+                              ~~~~~~~^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/mpmath/libmp/libmpf.py", line 667, in mpf_neg
+    sign, man, exp, bc = s
+    ^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 2)
+===== END FILE initial_failed.txt =====
+
+===== BEGIN FILE second_failed.txt =====
+Traceback (most recent call last):
+  File "/mnt/data/catg_20261209T151939Z/check.py", line 67, in <module>
+    ext=norm2([grad[l] for l in range(o)]);capg=norm2([grad[o+l] for l in cap]);assert a.a>0 and b.a>0 and ext.a>0
+                                                       ~~~~^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/mpmath/matrices/matrices.py", line 449, in __getitem__
+    if isinstance(key[0],slice) or isinstance(key[1],slice):
+                  ~~~^^^
+IndexError: invalid index to scalar variable.
+===== END FILE second_failed.txt =====
