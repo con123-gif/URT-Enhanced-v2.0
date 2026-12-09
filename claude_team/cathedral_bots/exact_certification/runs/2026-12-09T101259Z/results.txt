@@ -1,0 +1,12 @@
+NOV7 blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348
+exact sector tensor norms squared [24*sqrt(5)/5 + 12, 4]
+all five exact native Laplacians and dipole bound checked
+single modes 1 contact [0.16393519 0.02414944] lowering [0.01013576 0.00157761] trial energy 0.1763712587548451
+single hidden trial number [0.00133548 0.0002079 ] P5 share 0.1347046021102309 displacement variance [0.00062937 0.00010392]
+all modes 576 contact [52.89161767  8.16724033] lowering [2.59671582 0.41974996] trial energy 58.0423922185851
+all hidden trial number [0.29108266 0.04687915] P5 share 0.13871137248889073 displacement variance [0.12934467 0.02195184]
+exact single-mode neutral gap > 2.54; true P5 source square > 1/5000
+single-mode numerical Temple lower 0.1448746832733192 bare variance 0.11416720107746095
+all-clock bound on exact total hidden number 16.5835406338815
+scalar Monte Carlo energy 0.042236385271521286 analytic 0.042187499999999996 absolute discrepancy 4.8885271521290075e-05
+ALL ASSERTIONS PASSED
