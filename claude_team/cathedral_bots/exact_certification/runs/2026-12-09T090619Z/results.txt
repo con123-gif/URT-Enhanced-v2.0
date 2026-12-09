@@ -1,0 +1,13 @@
+NOV7 blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348
+tetrahedron x*(x - 4)**3
+cube x*(x - 6)*(x - 4)**3*(x - 2)**3
+octahedron x*(x - 6)**2*(x - 4)**3
+dodecahedron x*(x - 5)**4*(x - 3)**4*(x - 2)**5*(x**2 - 6*x + 4)**3
+icosahedron x*(x - 6)**5*(x**2 - 10*x + 20)**3
+tensor norm squared 24*sqrt(5)/5 + 16 contact upper 67/240 second eigen lower 41/50 gap lower 649/1200
+vertex count clock parent 45 9 18 min vertex frequency 1.4151178065360066 parent masses [4.24384598 4.00127839]
+contact energy 0.18808462917469154 cubic norm squared 0.08932870314294243 vacuum variance 0.11416720107746095
+numerical second eigen lower 0.8269477145098425 Temple lower 0.009380923015854331 Ritz upper 0.1766436798877063
+Ritz occupations P3 P5 [0.00126546 0.00019772] Ritz P5 share 0.1351285769424805
+Wick rotation residual 4.336808689942018e-18
+ALL ASSERTIONS PASSED
