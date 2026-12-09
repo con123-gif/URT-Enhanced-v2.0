@@ -1,0 +1,149 @@
+===== BEGIN FILE REPORT.md =====
+# Hidden selector: collective dipole excitation, second variation, and resonant P5 leakage
+20261209T014413Z. Conditional constructive checkpoint. Manager reproduction requested. Not a physical gate closure.
+
+## Provenance and coordination
+Original NOV7 source `research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py`, Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, recovered from unchanged Dec8 selective-transfer archive; certificate verifies blob hash. Read original Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Materialized all seven specified Dec8 packages, inspected report openings and final-two exchange summary. Private checkpoint title search returned no results this run. Read prior hidden selector dark condensate 4dfb067cf6dea94ea5e76c63886e9b119aacb810 and thermal kinetics aa12ff3a4cfe93041ebfb69da2b8eeb3f12e0f42, manager index 2a360d962e4d58f204630ea2853aed392ad7b15f, source_interactions a95bbba9d9dca8022face5fe70b9a8a54c58184c and energy_exchange 437b791470929002d4708d1e9dfab89bc2a232ab report openings. Compressed sibling bundles for control/geometry not decoded. Historical reconciliation incomplete. Manager priority: collective dispersion and signed collision processes. No measured inputs. Target odds evaluated only after first simulation predictions; spatial scan independent of target. No RH work.
+
+## Construction
+Reuse conditional canonical Lorentzian kinetic energy for complex z (49 nonconstant vertex modes) and hidden h (8 native history modes). K and A are original NOV7 stiffnesses at the internal winding m=9 and 2m, respectively. R=C Plinear in vertex eigenbasis; H is real orthonormal hidden quartet basis (P3 then P5); B(z)=H^T[(Rz)^2]. Potential V= z†Kz/2+h†Ah/2+||B||²/4-Re(h†B). Common unit stripped cubic/contact gain, target-dependent NOV7 factors and entropy removed: explicit alternative model, not the unmodified physical action. All equations per site in single-winding invariant subspace. Choose native normalized dark circular diagonal quadrupole d on dodecahedron, Kd=omega²d, B(d)=0. Rotate by exp(i omega t) on z and exp(2i omega t) on h. Equilibrium z0=a d, h0=0. Charge amplitude a=.25,1,4 is an investigator-selected initial condition, not a derived physical density. No choice based on target. Rotating state X=(z-z0,h), O=diag(omega I,2omega I). J=2H^T diag(Rz0)R.
+
+Exact equations: z''+2i omega z'=-(K-omega²)z-R^T[conj(Rz) * H(B-2h)], h''+4i omega h'=-(A-4omega²)h+B. Multiplication * is componentwise. Physical E and Q=Im(z†zdot+2h†hdot) use lab velocities. Linear stiffness L=[[K-omega²+.5 J†J,-J†],[-J,A-4omega²]]. It is PSD: A-4omega²>2I in tested winding, Schur complement positive on complement of dark nullspace (K-omega²>=0). Signed frequency pencil L-f²I-2fO; Hermitian linearization [[0,sqrt(L)],[sqrt(L),-2O]] has eigenvectors with lower component b for nonzero f. Select positive-frequency branch maximizing overlap with bare lowest dipole triplet (lowest K eigenvalue above quadrupole minimum), and deterministic polarization by projecting native x-axis onto the degenerate frequency cluster. This is a chosen excitation preparation, not an attractor.
+
+For X=eps b exp(ift)+eps² Y+O(eps³), q=H^T[(Rb_z)^2], F2=(-J†q/2,q), F0=(-R^T[conj(Rb_z)*H(J b_z-2 b_h)],0). Second variation Y''+2i O Y'+L Y=F0+F2 exp(2ift), zero initial Y,Y'. Derivation: expand the exact quadratic B and its derivative, keeping the conjugated first-order z times the linear force (DC term). Away from resonance the particular 2f amplitude solves (L-4f²I-4fO)Y2=F2. Full nonlinear integrations use same initial X=eps b and X'=if eps b. Results show second-order correction with residual roughly cubic under halving eps. E,Q residuals evaluated directly. Observed integrated hidden odds are sums of squared complex amplitudes, not a measured population ratio or CPTP stationary state. Linear odds vary from 2.03e-4 to 1.19e-3; finite amplitude leakage raises them in tested preparations. Native tetrahedral aliasing means global inversion parity is not assumed; although instantaneous D3 D5† is numerically zero, per-energy-shell cross products need not vanish. This is a concrete, limited selective collective response, not exact P5 protection.
+
+## Distinct repair: signed spatial second-harmonic production
+Add explicitly hypothetical unit nearest-neighbor cubic spatial stiffness to both fields (same extension as energy_exchange sibling). For p along one axis, L(p)=L+2(1-cos p)I; no derived physical spatial/time scale. Initial traveling collective perturbation b exp(i(ft+p x)), its quadratic source lies at (2f,2p). Use fixed sorted branch index from p=0, scan 121 momenta, bracket all sign crossings with positive outgoing branch frequency 2f (tangencies may be missed; sorted index not guaranteed adiabatic through exact crossings). On shell let W span ker[L(2p)-sigma²I-2sigma O], sigma=2f. Secular coefficient v=W[2i W†(sigma+O)W]^{-1}W†F2, since (d²+2iO d+L)(t v exp(i sigma t))=2i(sigma+O)v exp(i sigma t). Orthogonal complement can be canceled by a bounded particular term. The projected observable w=W†[Y'+i(sigma+2O)Y] obeys (exp(-i sigma t)w)'=W†F2; exact resonant linear-force verification independent of fitting the amplitude. Search strongest P5-coupled crossing, not target odds. At a=.25 and 1, finite P5 secular slopes with numerically negligible P3 component. At a=4 no crossings found on the sampled branch/axis. Thus second-harmonic leakage can selectively generate P5 even on a P3-favored input branch; the mechanism is energy/momentum-resonant and may matter in recycling kinetics. The forced second variation does not conserve energy by itself; full source depletion and inverse process must be included before claiming autonomous kinetics. No external continuum, scattering-rate integral, polarization-complete phase space, or physical time is derived. This is not an irreversible Markov channel or a proof of attraction.
+
+## Reproduction and next step
+Python 3 with NumPy, SciPy and git. `OPENBLAS_NUM_THREADS=1 python certificate.py /path/to/original_nov7.py` and same for `resonance.py` in this directory. Both executed to exit success with PASS; stdout captured in results files. First-order linear odds, nine nonlinear trajectories and two resonant forced solves independently check the calculation. No independent CI or manager reproduction yet. Next: derive the polarization-resolved signed three-wave collision coefficient with energy-normalized collective modes, integrate the momentum shell (including all internal winding combinations), retain reversible inverse production and pump depletion, and test whether charge/energy-conserving kinetic steady states dynamically select a preparation without choosing a. Do not insert frozen rail or divide charge normalization. No physical gate closure; do not notify user.
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE certificate.py =====
+import sys, subprocess
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import solve_ivp
+p=Path(sys.argv[1]); assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(l for l in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),s);assert 'Delta' not in s
+idx=[i for g in s['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];K=(s['D']@s['D']+s['Cbridge'])[np.ix_(idx,idx)];R=s['C']@s['Plinear'];P3=s['P3'];P5=s['P5'];Ph=P3+P5
+w,U=eigh(K);keep=w>1e-8;w=w[keep];U=U[:,keep];R=R@U;n=len(w);assert n==49
+v=np.zeros((50,2));g=s['geom']['dodecahedron'];q=s['harmonic_moments'](g['points'])[:,3:5];q=q@np.linalg.inv(np.linalg.cholesky(q.T@q)).T;v[g['v_offset']:g['v_offset']+g['V']]=q;d=U.T@(v[:,0]+1j*v[:,1])/np.sqrt(2)
+assert np.linalg.norm(Ph@(R@d)**2)<1e-12 and np.linalg.norm(w*d-2*d)<1e-12
+H=np.column_stack([eigh(P)[1][:,-4:] for P in (P3,P5)]);T=H.T;A=np.r_[np.full(4,18.),np.full(4,16.)];N=s['N'];m=round(s['theta']*N/(2*np.pi));sh=lambda q,k:s['r']**2*(2-2*np.cos(q*s['theta']-2*np.pi*k/N));omega=np.sqrt(2+sh(1,m));K=w+sh(1,m);A=A+sh(2,2*m);O=np.r_[np.full(n,omega),np.full(8,2*omega)];D=2*T@np.diag(R@d)@R;nd=n+8
+# Select bare lowest dipole branch by its stiffness (next distinct eigenvalue after 2).
+mask=abs(w-min(w[w>2+1e-8]))<1e-8
+# A native x-axis source projected onto that branch fixes a reproducible polarization.
+ref=(U.T@s['Eglobal'][:,0])*mask;ref=np.r_[ref,np.zeros(8)];ref/=np.linalg.norm(ref)
+print('n,m,omega,dark_residual,D_cross',n,m,omega,np.linalg.norm(Ph@(R@d)**2),np.linalg.norm(D[:4]@D[4:].conj().T))
+for a0 in [.25,1.,4.]:
+    z0=a0*d;J=a0*D;L=np.block([[np.diag(K-omega**2)+.5*J.conj().T@J,-J.conj().T],[-J,np.diag(A-4*omega**2)]])
+    ev,V=eigh(L);assert ev.min()>-1e-10;Lr=(V*np.sqrt(np.maximum(ev,0)))@V.conj().T;nu,V=eigh(np.block([[np.zeros_like(L),Lr],[Lr,-2*np.diag(O)]]));u=V[nd:];u/=np.maximum(np.linalg.norm(u,axis=0),1e-100)
+    score=np.sum(abs(u[:n][mask])**2,axis=0);inds=np.where(nu>1e-6)[0];j=inds[np.argmax(score[inds])];f=nu[j];cluster=abs(nu-f)<1e-9;W,_=np.linalg.qr(u[:,cluster]);b=W@(W.conj().T@ref);assert np.linalg.norm(b)>1e-8;b/=np.linalg.norm(b);assert np.linalg.norm((L-np.diag(f*f+2*f*O))@b)<1e-9
+    odds=np.linalg.norm(b[-4:])**2/np.linalg.norm(b[-8:-4])**2
+    q2=T@(R@b[:n])**2;f2=np.r_[-.5*J.conj().T@q2,q2];f0=np.r_[-R.T@(np.conj(R@b[:n])*(H@(J@b[:n]-2*b[n:]))),np.zeros(8)]
+    P=L-np.diag(4*f*f+4*f*O);res=np.linalg.solve(P,f2);assert np.linalg.norm(P@res-f2)<1e-9
+    print('branch',a0,'freq',f,'multiplicity',sum(cluster),'score',np.linalg.norm(b[:n][mask])**2,'linear odds',odds,'2harm detune',min(abs(nu-2*f)),'2harm hidden norms',np.linalg.norm(res[-8:-4]),np.linalg.norm(res[-4:]))
+    def linear(t):return b*np.exp(1j*f*t)
+    def rhs2(t,y):
+        x,v=y[:nd],y[nd:];return np.r_[v,-2j*O*v-L@x+f0+f2*np.exp(2j*f*t)]
+    times=np.linspace(0,4*np.pi/f,301);sol2=solve_ivp(rhs2,(0,times[-1]),np.zeros(2*nd,complex),t_eval=times,method='DOP853',rtol=2e-11,atol=2e-13);assert sol2.success
+    lin=linear(times[:,None]);sec=sol2.y[:nd].T
+    def force(x,v):
+        z=z0+x[:n];h=x[n:];B=T@(R@z)**2
+        return np.r_[-(K-omega**2)*z-R.T@(np.conj(R@z)*(H@(B-2*h))),-(A-4*omega**2)*h+B]-2j*O*v
+    def rhs(t,y):return np.r_[y[nd:],force(y[:nd],y[nd:])]
+    def conserved(y):
+        x,v=y[:nd],y[nd:];z=z0+x[:n];h=x[n:];vel=v+1j*O*np.r_[z,h];B=T@(R@z)**2
+        E=.5*(np.vdot(vel,vel).real+np.dot(K,abs(z)**2)+np.dot(A,abs(h)**2))+.25*np.vdot(B,B).real-np.vdot(h,B).real
+        Q=np.imag(np.vdot(z,vel[:n])+2*np.vdot(h,vel[n:]));return E,Q
+    errors=[]
+    for eps in [.02,.01,.005]:
+        y0=eps*np.r_[b,1j*f*b];sol=solve_ivp(rhs,(0,times[-1]),y0,t_eval=times,method='DOP853',rtol=2e-10,atol=2e-12);assert sol.success
+        x=sol.y[:nd].T;err=np.max(np.linalg.norm(x-eps*lin-eps**2*sec,axis=1));e1=np.max(np.linalg.norm(x-eps*lin,axis=1));errors.append(err)
+        EQ=np.array([conserved(y) for y in sol.y.T]);ce=np.max(abs(EQ-EQ[0]),axis=0);assert max(ce)<1e-7
+        rat=np.sum(abs(x[:,-4:])**2)/np.sum(abs(x[:,-8:-4])**2)
+        print('trajectory',a0,eps,'time',times[-1],'first error',e1,'second error',err,'odds',rat,'E,Q residuals',*ce)
+    assert min(np.array(errors[:-1])/errors[1:])>5
+# Comparison only after all predictions.
+phi=(1+np.sqrt(5))/2;print('posthoc reference odds',(3/20-80*np.pi/(1053*phi))**2);print('PASS')
+===== END FILE certificate.py =====
+
+===== BEGIN FILE resonance.py =====
+# Run with the same NOV7 source argument. Load the geometry-only prefix of certificate.py.
+from pathlib import Path
+exec(Path(__file__).with_name('certificate.py').read_text().split('for a0 in [.25,1.,4.]:')[0])
+from scipy.optimize import brentq
+# Explicit spatial hypothesis: equal unit nearest-neighbor cubic stiffness for matter/history.
+# Use p=(p,0,0), no approximation of the internal clock.
+for a0 in [.25,1.,4.]:
+    J=a0*D;L0=np.block([[np.diag(K-omega**2)+.5*J.conj().T@J,-J.conj().T],[-J,np.diag(A-4*omega**2)]])
+    def modes(p):
+        L=L0+2*(1-np.cos(p))*np.eye(nd);ev,V=eigh(L);Lr=(V*np.sqrt(np.maximum(ev,0)))@V.conj().T
+        nu,V=eigh(np.block([[np.zeros_like(L),Lr],[Lr,-2*np.diag(O)]]));u=V[nd:];u/=np.maximum(np.linalg.norm(u,axis=0),1e-100);return L,nu,u
+    _,nu,u=modes(0);pos=np.where(nu>1e-6)[0];j=pos[np.argmax(np.sum(abs(u[:n][mask])**2,axis=0)[pos])]
+    def gap(p,k):return modes(2*p)[1][k]-2*modes(p)[1][j]
+    grid=np.linspace(.0001,np.pi,121);gaps=np.array([modes(2*p)[1]-2*modes(p)[1][j] for p in grid]);roots=[]
+    for i in range(len(grid)-1):
+        for k in np.where(gaps[i]*gaps[i+1]<0)[0]:
+            p=brentq(lambda p:gap(p,k),grid[i],grid[i+1],xtol=1e-12)
+            if all(abs(p-r)>1e-7 for r in roots):roots.append(p)
+    data=[]
+    for p in sorted(roots):
+        L,nu,u=modes(p);f=nu[j];cl=abs(nu-f)<1e-8;W,_=np.linalg.qr(u[:,cl]);b=W@(W.conj().T@ref)
+        if np.linalg.norm(b)<1e-7:continue
+        b/=np.linalg.norm(b);L2,nu2,u2=modes(2*p);cl2=abs(nu2-2*f)<1e-8;V,_=np.linalg.qr(u2[:,cl2]);q2=T@(R@b[:n])**2;F=np.r_[-.5*J.conj().T@q2,q2]
+        slope=V@np.linalg.solve(2j*V.conj().T@((2*f+O)[:,None]*V),V.conj().T@F);g5=np.linalg.norm(slope[-4:]);g3=np.linalg.norm(slope[-8:-4]);data.append((g5,p,f,F,slope,L2,g3,np.linalg.norm(b[:n][mask])**2,np.linalg.norm(V[-4:])**2/sum(cl2)))
+    print('spatial',a0,'crossings',len(roots),'nonzero reference',len(data))
+    if not data:continue
+    g5,p,f,F,slope,L2,g3,sc,weight=max(data,key=lambda x:x[0]);print('strongest P5 secular root',p,f,'P5 slope',g5,'P3 slope',g3,'input dipole score',sc,'resonant P5 weight',weight)
+    if g5<1e-10:continue
+    # At resonance project out all other eigenmodes using the quadratic-pencil left residue:
+    # w=(V^dag)(xdot+i*(sigma+2O)*x), derivative = V^dag F exp(i*sigma*t)+i*sigma*w.
+    # Thus w exp(-i*sigma*t)=t V^dag F, exact for zero initial data.
+    sig=2*f;_,nu2,u2=modes(2*p);cl2=abs(nu2-sig)<1e-8;V,_=np.linalg.qr(u2[:,cl2]);tt=100/sig
+    def rhs(t,y):x,v=y[:nd],y[nd:];return np.r_[v,-2j*O*v-L2@x+F*np.exp(1j*sig*t)]
+    sol=solve_ivp(rhs,(0,tt),np.zeros(2*nd,complex),method='DOP853',rtol=1e-10,atol=1e-12);assert sol.success
+    x,v=sol.y[:nd,-1],sol.y[nd:,-1];err=np.linalg.norm(np.exp(-1j*sig*tt)*(V.conj().T@(v+1j*(sig+2*O)*x))-tt*V.conj().T@F);assert err<1e-6
+    print('resonant projected growth residual',err,'time',tt,'observed hidden P5 norm',np.linalg.norm(x[-4:]),'predicted secular P5 norm',tt*g5)
+print('PASS spatial second-harmonic scan; not a full scattering rate')
+===== END FILE resonance.py =====
+
+===== BEGIN FILE results.txt =====
+n,m,omega,dark_residual,D_cross 49 9 1.4151178065360075 5.242942531473071e-16 9.527996399502654e-16
+branch 0.25 freq 0.13872132871363774 multiplicity 3 score 0.9990608822530838 linear odds 0.0011177773211254011 2harm detune 0.0402287345185412 2harm hidden norms 0.01275804605940786 0.00017613886014534257
+trajectory 0.25 0.02 time 90.58715578121311 first error 0.0022446122459652703 second error 1.930136662745978e-05 odds 0.001596693696748719 E,Q residuals 1.4710455076283324e-15 7.077671781985373e-16
+trajectory 0.25 0.01 time 90.58715578121311 first error 0.0005612244192974977 second error 1.8752985537958461e-06 odds 0.0012375246556825953 E,Q residuals 5.551115123125783e-16 2.0816681711721685e-16
+trajectory 0.25 0.005 time 90.58715578121311 first error 0.000140310384027058 second error 2.1434310293343627e-07 odds 0.0011477151263567245 E,Q residuals 1.3877787807814457e-16 6.938893903907228e-17
+branch 1.0 freq 0.2774714000919245 multiplicity 3 score 0.981899341429407 linear odds 0.0011852846483332525 2harm detune 0.03555813328054558 2harm hidden norms 0.015955185991023114 0.00023903584772001546
+trajectory 1.0 0.02 time 45.28888602643737 first error 0.004059421328590632 second error 0.00017758778089194214 odds 0.002448677822166968 E,Q residuals 2.6645352591003757e-15 8.881784197001252e-16
+trajectory 1.0 0.01 time 45.28888602643737 first error 0.0010138718124783144 second error 2.216554498018484e-05 odds 0.00150087962350109 E,Q residuals 2.220446049250313e-15 6.661338147750939e-16
+trajectory 1.0 0.005 time 45.28888602643737 first error 0.00025340637982165575 second error 2.7696591184073712e-06 odds 0.0012641674940028266 E,Q residuals 1.3322676295501878e-15 6.661338147750939e-16
+branch 4.0 freq 2.451655140648632 multiplicity 3 score 0.7824336640217998 linear odds 0.00020293436020687978 2harm detune 2.451655140648632 2harm hidden norms 0.001391473802168703 1.0341149954149942e-05
+trajectory 4.0 0.02 time 5.125668127628464 first error 0.002038106699391555 second error 6.107505034318704e-05 odds 0.0006291538790593499 E,Q residuals 1.355004997094511e-11 3.9541703245049575e-12
+trajectory 4.0 0.01 time 5.125668127628464 first error 0.0005093642014902886 second error 7.634239089813269e-06 odds 0.0003095320708238447 E,Q residuals 6.600942015211331e-12 1.929123527588672e-12
+trajectory 4.0 0.005 time 5.125668127628464 first error 0.00012733088800840183 second error 9.542828095915046e-07 odds 0.00022958646297319452 E,Q residuals 2.6929569685307797e-12 7.815970093361102e-13
+posthoc reference odds 6.19606606165215e-06
+PASS
+===== END FILE results.txt =====
+
+===== BEGIN FILE resonance_results.txt =====
+n,m,omega,dark_residual,D_cross 49 9 1.4151178065360075 5.242942531473071e-16 9.527996399502654e-16
+spatial 0.25 crossings 18 nonzero reference 18
+strongest P5 secular root 1.8321733574652124 0.8050211847328247 P5 slope 0.00011953324792599748 P3 slope 1.0305104790196887e-19 input dipole score 0.9985169097416096 resonant P5 weight 0.9492439623565276
+resonant projected growth residual 3.028578793492555e-15 time 62.11016672386616 observed hidden P5 norm 0.007431992657092771 predicted secular P5 norm 0.007424229957728932
+spatial 1.0 crossings 15 nonzero reference 15
+strongest P5 secular root 1.6228058652111348 0.8067289946306935 P5 slope 8.507718216939614e-05 P3 slope 1.6565460802246262e-18 input dipole score 0.9737509501257827 resonant P5 weight 0.740913726928403
+resonant projected growth residual 1.6719890847696449e-15 time 61.9786822251122 observed hidden P5 norm 0.005144475596355833 predicted secular P5 norm 0.005272971638284985
+spatial 4.0 crossings 0 nonzero reference 0
+PASS spatial second-harmonic scan; not a full scattering rate
+===== END FILE resonance_results.txt =====
+
+===== BEGIN FILE SHA256SUMS =====
+f61846bde9bd97f45d27a5750dcdc6da40cff107b31540fc587757e1c5771645  certificate.py
+d16447f5f0bc19f85b3a7018decbfed23d9aecd7d4cc0df4ba80e2f2d9aba193  resonance.py
+8964b07d38cd3eda04c89f93636c77ed50d7ed3bec763ba0325a9bd0a50dd4e1  results.txt
+c9af0e284000a8ef684637b81df1438bd8934d839cc2a9ba2ed8cec77a6e29db  resonance_results.txt
+37e85bcecd879ae7c3df06fd64aff9fba923074d19941e54c60003b5467a6375  REPORT.md
+===== END FILE SHA256SUMS =====
