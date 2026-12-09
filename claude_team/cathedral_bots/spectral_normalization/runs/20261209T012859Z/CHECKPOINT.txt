@@ -1,0 +1,164 @@
+# Q161 charge-one rectangle response and native history backreaction
+20261209T012859Z. Conditional computational checkpoint. No RH work. Manager independent replay requested, not a promoted physical result.
+
+## Source provenance and continuity
+Read branch newtons-cathedral claude_team/STATE.md dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading docs/RESEARCH_STATE.md 3e308e61b16e9b270f3ad036d564d14143ebaafd, AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d. Recovered via private Library search prior spectral 003044Z, gauge_pole 012122Z and source_interactions 011532Z; read reports and code. All seven original December 8 packages materialized and opening reports inspected, including hidden_exchange_and_native_charge and original_action. Full historic audit and fresh CI not done. Q161 action is the original Q125 888 chiral squared masses and v61 link operator with Q96 charges/multiplicities, as recovered from gauge_pole 012122Z. Native input SHA256 in SHA256SUMS. No spectral reweighting, experimental inputs, targets, or division by H64. History scales 0 and .005 are inherited diagnostic controls, not native selections; same seeds for both. Sibling public hmc.py at b480f9d99bf1f747f1145ee50919bef05412949f (blob c51c11ca10cb46f06369fac9a72b0b23e189d24c) and earlier dependency bundle e4e3c00424ab64ecfe605f3b7f365ab2c9661002 (claude_team/cathedral_bots/gauge_pole/runs/20261208T232053Z/certificate_bundle.py). Source sibling published CHECKPOINT.txt blob dcb89820ac222a51a5975688d3f9b7b53d98f70e. Its native induced internal ring exchange does not yet supply a unique spacetime history amplitude.
+
+## Construction
+Normalized compact finite gauge measure dP_t=exp(-S_t(A))dHaar/Z_t, t=kappa^2, S_t=-sum_q c_q/2 sum_{m=1}^{888} Tr log(h_q(A)^2+t mu_m). Minimum registry charge 1/3, so physical unit-charge angle A has period 6pi. No bare gauge term added. This is a conditional gauge marginal of the factorized action, not the full OCT28/NOV7 matter measure. Gauge quotient is handled by sibling's projection and four toron proposals. The compact determinant density is periodic, bounded and nonnegative; at determinant zero use density derivative (even charge multiplicities). Z>0 since archived stable saddle has all eigenvalues nonzero. Exact HMC correction gives invariant measure; finite sampling does not prove global mixing. On 6x2^3 stable nonflat saddle, all seven uniform optical modes retained, four torons updated independently. This run uses the actual six-link charge-one rectangle instead of sibling's Fourier curl surrogate.
+
+Write W_b(x)=exp(i[A_b(x)+A_c(x+D_b)+A_i(x+d)-A_b(x+e_i)-A_c(x+e_i+D_b)-A_i(x)]), where d=(2,-1,-1,-1), D_b+D_c=d, i=x spatial. W is gauge and compact-period invariant. X=sum_x exp(-ikx)/sqrt(V) times mean_b W_b(x)/4, k=(pi,pi,pi,0) in oblique coordinates. The factor 4 = temporal length 2 times spatial finite difference 2 at this static parity mode, not a charge renormalization. No linearization in sampled W. Translation invariance gives E X=0, hence P=|X|² is connected variance and is exact sum of second derivatives of log Z with respect to independent real external sources for Re X and Im X. Its linear gradient at saddle is exactly the sibling's charge-one conserved temporal source, with numerical agreement <1e-12. Define U=Im X, j=grad U at saddle, v=H^+j (fixed per control). Compact integration by parts E[U d_v S-d_v U]=0, so Y=P-U d_v S+d_v U estimates the same connected variance. Identity is exact on full compact gauge orbit space, not just Gaussian (use smooth periodic density). In linear Gaussian limit Y=j^T H^+j; actual nonlinear W remains intact.
+
+Native history backreaction: S_t derivative = -sum_q c_q/2 sum_{a,m} mu_m/(e_qa²+t mu_m). Differentiating its gradient gives mixed current/history score, with no phenomenological screening coefficient. For fixed v, Y_t=-U d_v(partial_t S); d_t E_t P=E_t Y_t-Cov_t(Y,partial_t S) = -Cov_t(P,partial_t S). At t=0 use right derivative. On regular finite compact determinant density identities hold via differentiation of polynomial density, with score moments integrable for these multiplicities. Independently reweight every sample by exp[-S(t1)+S(t0)], and change the Stein score to t1. Ratio estimator not exactly unbiased finite sample, but target equality is exact. All history sums for score and reweight are uncompressed, while HMC uses sibling's tiny numerical mass degeneracy compression, tested on each retained point against full uncompressed action and gradient. Thus invariant measure claim is exact for the compressed numerical model; compression deviations checked, not interval bounded. Derivatives of exact full model evaluated on approximate samples.
+
+## Results
+Four chains, 64 updates each, discard first 16 each, 192 retained observations across controls. All programmed assertions passed. Both model controls' full exact output in run005.log/run0.log. Stable Hessian smallest metric eigenvalue .07536/.07598. Normalized rectangle connected variance at .005 is .00023884941894210913 (block-8 internal SE 6.82e-7), at 0 .00023843690776615236 (6.31e-7). Raw .000246978586/.000246476031, variance reduction factors 4051.92/4600.33. Matched seeded controls not independent; no mixing/ESS certification. Derivative at .005 (with respect to t) .017190828066747342, independent score-reweight secant .01709778106324944; at 0 .017491826878474056 and .017601123255054068. Block internal derivative SE about .0036; raw estimator SE .06. Reweight effective weight sample sizes 95.92/96, not Markov chain ESS. Relative finite screening between controls about .173%, not resolution of absolute coupling. Diagnostic inverse 2665.3603562748517/2669.971601007122 using finite k^2; not alpha. Gauge/winding, leapfrog reversibility, mixed current derivative, full uncompressed action/force agreement and source linear identity checks executed. The independent route was full nonlinear exponential tilting/reweighting rather than relying on local derivative; both show modest change, no free coefficient fixed. No measured quantities or frozen target comparison.
+
+## Next repair / limitations
+History scale still unselected, no full vertex dynamics, no controlled continuum extrapolation, no manager reproduction. Need combine with source worker's induced history interactions via a normalized common-action measure and independent source strength; cannot treat sensitivity as derivation of physical coupling. Gauge-pole worker: extend actual charge-one rectangle estimator to NS4 low static momenta and repeat with independent seeds, test scale dependence and autocorrelation. For each stable branch use exact mixed current score and external Wilson-source susceptibility; compare low momentum physical coefficients with direct Wilson potential rather than finite parity response. Source worker: derive local spacetime amplitude and normalized joint measure from native interactions before using history derivative as dynamical feedback. No source/action edits. User-facing gate not met.
+
+## Reproduction
+From private ZIP run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py 6 64 .005 .18 5` and repeat with 0. For public reproduction extract gauge_pole certificate_bundle.py at commit e4e3c00424ab64ecfe605f3b7f365ab2c9661002 into empty working directory; use its vacuum.py/volume.py/native.npz/results.json and latest hmc.py from b480f9d99bf1f747f1145ee50919bef05412949f. If any dependency differs from SHA256SUMS, use exact prior private bundle or regenerate native.npz with spectrum.py from original archive, and compare saddle data. Dependencies NumPy SciPy; Python 3. First two attempts to launch with unsupported streaming/arguments failed before executing; normal command succeeded. No failed numerical assertions. Exact logs and raw observation arrays archived privately; no independent CI/manager verification. 
+
+BEGIN_FILE certificate.py
+"""Connected charge-one rectangle susceptibility and native history mass derivative.
+Usage OPENBLAS_NUM_THREADS=1 python -u certificate.py 6 64 .005 .18 5
+Dependencies: sibling hmc.py, volume.py, vacuum.py, native.npz, results.json.
+"""
+from pathlib import Path
+p=Path(__file__).with_name('hmc.py')
+exec(compile(p.read_text().split('# Exact compact Stein control')[0],str(p),'exec'))
+ph=np.exp(-1j*ids@obs[0][3]).real/np.sqrt(V)
+assert np.max(abs(np.exp(-1j*ids@obs[0][3]).imag))<1e-12
+es=dst[:,0]; endt=walk
+# charge-one rectangle, normalized by geometric path length and spatial difference.
+def angles(a):
+ path=a[:,3:]+a[dst[:,3:],comp]
+ return path+a[endt,0,None]-path[es]-a[:,0,None]
+def X(a):return ph@np.exp(1j*angles(a)).mean(axis=1)/4
+j=np.zeros_like(a0)
+for x in range(V):
+ for b,c in zip(range(3,11),comp):
+  f=ph[x]/32
+  j[x,b]+=f;j[dst[x,b],c]+=f;j[endt[x],0]+=f
+  j[es[x],b]-=f;j[dst[es[x],b],c]-=f;j[x,0]-=f
+assert np.linalg.norm(j-project(j))<1e-10
+v=apply(np.linalg.inv(K),j);gvar=np.sum(j*v);av=angles(v)
+assert abs(gvar-obs[0][2])<1e-12
+a=a0+.013*rng.normal(size=a0.shape);f=rng.normal(size=V)
+assert abs(X(a)-X(a+f[:,None]-f[dst]+period*rng.integers(-2,3,size=a.shape)))<1e-12
+assert abs((X(a+1e-4*v).imag-X(a-1e-4*v).imag)/2e-4-ph@(np.cos(angles(a))*av).mean(axis=1)/4)<1e-10
+mu=np.load(base/'native.npz')['mu'];t0=kap**2;dt=.005**2;t1=dt if t0==0 else 0.
+# uncompressed original masses for history derivative and reweighting
+
+def extra(a):
+ s=np.zeros(2);st=0.;grad=np.zeros((2,*a.shape));gt=np.zeros_like(a)
+ for q,c in pairs:
+  H=H0.copy();hop=signs[:,:,None,None]*np.exp(1j*q*a)[:,:,None,None]*F
+  np.add.at(H,(ix,iy),hop);np.add.at(H,(iy,ix),hop.conj())
+  e,U=eigh(H,check_finite=False,overwrite_a=True,driver='evd');sq=e[:,None]**2
+  def proj(wt):
+   W=(U*(e*wt))@U.conj().T
+   return -2*c*np.real(np.sum(W[iy,ix]*(1j*q*hop),axis=(2,3)))
+  for i,t in enumerate((t0,t1)):
+   den=sq+t*mu;assert np.min(den)>0
+   s[i]-=c*.5*np.sum(np.log(den));grad[i]+=proj(np.sum(1/den,axis=1))
+   if i==0:st-=c*.5*np.sum(mu/den);gt+=proj(-np.sum(mu/den**2,axis=1))
+ return s,grad,st,gt
+s,gs,st,gt=extra(a);err=abs(s[0]-action(a));assert err<1e-6
+sp,_,stp,_=extra(a+1e-4*v);sm,_,stm,_=extra(a-1e-4*v)
+assert abs((stp-stm)/2e-4-np.sum(gt*v))<.03
+print('Gaussian rectangle normalized variance',gvar,'action compression error',err,'history mixed FD error',abs((stp-stm)/2e-4-np.sum(gt*v)),flush=True)
+# E[Z]=0 with Z=ImX*d_v S-d_v ImX. E P=E Y=P-Z.
+# d_t E Y=E Y_t-Cov(Y,S_t), with Y_t=-ImX*d_v S_t.
+def record(a,s,g):
+ ss,gg,st,gt=extra(a);assert abs(ss[0]-s)<1e-6 and np.max(abs(gg[0]-g))<1e-5
+ x=X(a);d=ph@(np.cos(angles(a))*av).mean(axis=1)/4
+ y=abs(x)**2-x.imag*np.sum(gg*v,axis=(1,2))+d
+ return [abs(x)**2,x.real**2,x.imag**2,*y,st,-x.imag*np.sum(gt*v),ss[1]-ss[0]]
+rows=[]
+for chain in range(2):
+ rng=np.random.default_rng(920261209+100000*chain);center=(-1)**chain*a0;a=center.copy();s,g=force(a);rr=[];acc=[]
+ for it in range(N):
+  if it%5==4:
+   d=(it//5)%4;x=chart(a-center);t=coord(x,d);new=(t+(rng.uniform(-Ls[d]/2,Ls[d]/2) if rng.random()<1/16 else rng.normal(scale=sig[d])))%Ls[d];b=chart(x+(new-t)*directions[d])+center;sb,gb=force(b);delta=sb-s
+  else:
+   mom=apply(massroot,rng.normal(size=a.shape));b,p1,sb,gb=leap(a,mom,g,eps);delta=sb-s+kin(p1)-kin(mom)
+  ok=np.log(rng.random())<-delta;acc.append(ok)
+  if ok:a,s,g=b,sb,gb
+  if it>=N//4:rr.append(record(a,s,g))
+  if it%16==15:print('chain',chain,'step',it+1,'acceptance',np.mean(acc),'elapsed',time.monotonic()-start,flush=True)
+ rows.append(rr)
+raw=np.array(rows);np.save(base/f'rectangle_{kap}.npy',raw)
+print('columns P,cos2,sin2,Y0,Y1,St,Yt,deltaS; shape',raw.shape,flush=True)
+print('means',raw.mean(axis=(0,1)).tolist(),'chain means',raw.mean(axis=1).tolist(),flush=True)
+def stats(r):
+ P,co,si,Y,Y1,St,Yt,dS=r.T;w=np.exp(-(dS-dS.min()));w/=w.sum()
+ cv=lambda x,z:np.mean((x-x.mean())*(z-z.mean()))
+ return np.array([P.mean(),Y.mean(),Yt.mean()-cv(Y,St),-cv(P,St),(w@Y1-Y.mean())/(t1-t0),(w@P-P.mean())/(t1-t0),1/(w@w),np.var(P)/np.var(Y)])
+r=raw.reshape(-1,8);res=stats(r);print('stats raw corrected derivative corrected/raw reweighted secant corrected/raw ESS variance_ratio',res.tolist(),flush=True)
+b=np.array([stats(z)[:6] for z in raw.reshape(2,-1,8,8).reshape(-1,8,8)])
+print('block8 internal standard errors',(b.std(axis=0,ddof=1)/np.sqrt(len(b))).tolist(),flush=True)
+assert np.all(np.isfinite(res)) and res[1]>0
+print('finite diagnostic inverse (not IR alpha)',4*np.pi/(sum(obs[0][3][1:]**2)*res[1]),flush=True)
+print('ALL PROGRAMMED CHECKS PASSED',flush=True)
+
+END_FILE
+BEGIN_FILE SHA256SUMS
+d3d43ec72f1e643345752f016840497b839cf59cf806de61f33a1b3416841ab3  certificate.py
+944bc2ee2cf1ce7fc0996ff94ed90335528112f2e000c4f34f26f4112aee7d58  hmc.py
+0f7975a3fc2d9e0bb0ca701be28b08d8d2c9fb867b3cccb50ebd5198fdec7eac  volume.py
+2712595a5f377147eeda9a47c6bcc2bd495d1878a3e6d3559d6eb36dd07c96d6  vacuum.py
+645a2054d05b628f9077c83b7c7ddb558f3a023741f2a379a98f8ea217a69f5a  native.npz
+f851a7494f4c0d2956943ef85887493ee9e02135d01a50dbd5e2028e365cd3c9  results.json
+748b675f7e7f5add3ae1daae4751ea520818b8308be55be4ba1ffd97bfacf016  spectrum.py
+
+END_FILE
+BEGIN_FILE run005.log
+setup 6 2 native 888 S0/V -100212.10543323332 min_metric 0.07536404816007893 quotient_dimension 481
+full action gauge residual -9.313225746154785e-10
+mode [3, 1, 1, 0] linear variance 0.00024231746561740518
+Gaussian Wilson loop means [0.9913166925818553, 0.991316692591145, 0.9913166925855568, 0.9828705881034585, 0.9828705881212534, 0.9828705881105488]
+four toron circles [3.141592653589793, 9.42477796076938, 9.42477796076938, 9.42477796076938] bins 64 local scales [0.18538858297018315, 0.001649613456711615, 0.0016496134496503457, 0.0016496134533364863]
+force fd max 3.426747253243434e-05 Ward relative 6.4784771067666485e-15 leapfrog reversal 5.284661597215745e-12
+Gaussian rectangle normalized variance 0.00024231746561740518 action compression error 9.313225746154785e-10 history mixed FD error 8.159562487580763e-05
+chain 0 step 16 acceptance 0.9375 elapsed 2.5522778300000084
+chain 0 step 32 acceptance 0.90625 elapsed 4.901485375000021
+chain 0 step 48 acceptance 0.8958333333333334 elapsed 7.283116688000007
+chain 0 step 64 acceptance 0.90625 elapsed 9.69730811300002
+chain 1 step 16 acceptance 0.75 elapsed 11.400133411000013
+chain 1 step 32 acceptance 0.8125 elapsed 13.761575755000024
+chain 1 step 48 acceptance 0.8125 elapsed 16.05086622600001
+chain 1 step 64 acceptance 0.828125 elapsed 18.470767789000007
+columns P,cos2,sin2,Y0,Y1,St,Yt,deltaS; shape (2, 48, 8)
+means [0.0002469785860043353, 2.8433535103066167e-08, 0.0002469501524692322, 0.00023884941894210905, 0.00023837407654446203, -119928620.03147952, 0.018950340362376254, 3001.2000350362214] chain means [[0.0002271356965148978, 2.4683223890382573e-08, 0.0002271110132910075, 0.00023788067610163444, 0.00023744156069227594, -119928792.34767091, 0.01750608945981188, 3001.2043503200985], [0.0002668214754937727, 3.218384631574975e-08, 0.000266789291647457, 0.0002398181617825838, 0.00023930659239664823, -119928447.71528816, 0.020394591264940625, 3001.1957197523443]]
+stats raw corrected derivative corrected/raw reweighted secant corrected/raw ESS variance_ratio [0.0002469785860043353, 0.00023884941894210913, 0.017190828066747342, 0.10934041671033713, 0.01709778106324944, 0.10640796481200349, 95.92312750090592, 4051.921234334527]
+block8 internal standard errors [5.52490930553697e-05, 6.822525348670546e-07, 0.0035768157509762986, 0.06208158530552425, 0.003524276758903495, 0.06212698880916699]
+finite diagnostic inverse (not IR alpha) 2665.3603562748517
+ALL PROGRAMMED CHECKS PASSED
+
+END_FILE
+BEGIN_FILE run0.log
+setup 6 2 native 888 S0/V -100149.5893994809 min_metric 0.07598332149814399 quotient_dimension 481
+full action gauge residual -9.313225746154785e-10
+mode [3, 1, 1, 0] linear variance 0.0002418546505165557
+Gaussian Wilson loop means [0.9913329035276398, 0.9913329035267675, 0.9913329035275534, 0.982902554416051, 0.9829025544143799, 0.9829025544158855]
+four toron circles [3.141592653589793, 9.42477796076938, 9.42477796076938, 9.42477796076938] bins 64 local scales [0.18463255211004295, 0.0016486461037745134, 0.0016486849551564729, 0.0016486461034944174]
+force fd max 0.00010722003126062418 Ward relative 4.777259767210677e-15 leapfrog reversal 4.007461029686965e-12
+Gaussian rectangle normalized variance 0.00024185465051655572 action compression error 9.313225746154785e-10 history mixed FD error 5.0756697156290054e-05
+chain 0 step 16 acceptance 0.9375 elapsed 2.538610887999994
+chain 0 step 32 acceptance 0.9375 elapsed 4.9680601809999985
+chain 0 step 48 acceptance 0.9166666666666666 elapsed 7.346963162999998
+chain 0 step 64 acceptance 0.921875 elapsed 9.75471600199998
+chain 1 step 16 acceptance 0.75 elapsed 11.552577749999983
+chain 1 step 32 acceptance 0.8125 elapsed 13.965521412999976
+chain 1 step 48 acceptance 0.8125 elapsed 16.450543884999973
+chain 1 step 64 acceptance 0.828125 elapsed 18.750236539999975
+columns P,cos2,sin2,Y0,Y1,St,Yt,deltaS; shape (2, 48, 8)
+means [0.0002464760305123303, 3.013071661083907e-08, 0.00024644589979571946, 0.00023843690776615236, 0.00023891023321601077, -120167620.78123863, 0.01899633039771373, -3001.200809785747] chain means [[0.00022665435137671195, 2.665433099861492e-08, 0.00022662769704571333, 0.0002375503113193351, 0.00023798727830248799, -120167755.4362848, 0.01753710823795454, -3001.2041764579285], [0.00026629770964794845, 3.3607102223063225e-08, 0.0002662641025457256, 0.0002393235042129696, 0.00023983318812953358, -120167486.1261924, 0.02045555255747292, -3001.1974431135654]]
+stats raw corrected derivative corrected/raw reweighted secant corrected/raw ESS variance_ratio [0.00024647603051233027, 0.00023843690776615236, 0.017491826878474056, 0.11101449828431736, 0.017601123255054068, 0.11403827074447231, 95.92179974564377, 4600.3295070708555]
+block8 internal standard errors [5.5159252387806575e-05, 6.305673598372562e-07, 0.003661459470393536, 0.061334849666008315, 0.003718328205754381, 0.06125098036636545]
+finite diagnostic inverse (not IR alpha) 2669.971601007122
+ALL PROGRAMMED CHECKS PASSED
+
+END_FILE
