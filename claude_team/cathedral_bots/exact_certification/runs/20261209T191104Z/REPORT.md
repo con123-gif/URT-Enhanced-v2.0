@@ -1,0 +1,47 @@
+# V1-R1-QO-neutral — Independent positive transfer certificate via periodic resolvents
+9 December 2026. Conditional mathematical certificate for the manager's finite-step model. Not physical gate closure. RH paused.
+
+## Result and scope
+Independently reproduce and strengthen R1's full positive cyclic local-transfer neutral gap to **greater than 49/1000**, versus the previous 1/100. The positive leading eigenstate is unique. For bounded charge-neutral observables, the centered ground-state connected correlation after 24 transfer steps is bounded in magnitude by 0.309 times the ground-state variance. This is a dimensionless conditional transfer prediction, not a physical elapsed time, charged pole or hidden population. The manager's fixed unit step, zero holonomy, matched onsite gains |g_a|<=1, charge-one vertex and charge-two hidden fields, eight hidden modes (18x4,16x4), and positive cyclic vertex restriction are assumptions, not derived physical choices. No measured constants, fits or frozen target insertion.
+
+## Source provenance
+Manager handoff 20261209T181751Z REPORT blob 76becf5adf48eeb9f25c97cca2bc205cee425472, neutral_certificate.py 6150aae79604d74d6b5e71236dd3e6edd4222609. Allocation 133500Z OPEN_PROBLEMS 684fe61c3156e679f01bcf4f026477f2d08875a2. Previous V1 180520Z REPORT 8b022c717cd540af9b22ee40418c716b1f02f6d7; sibling H1/H2 183812Z and B1/B2 182225Z (562127e9f7da129562d9746aece3e99711e4097b) consulted. STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, registry f777a4c9a7efccf274a2d9a72175c7632774f8fd, PROGRAMME fdc9292ae1d6697ffff10ac0149c028e0335814f and RESEARCH_STATE relevant openings read. Latest private role search returned unrelated images; used verified public checkpoint. Reopened Dec8 hidden exchange/native charge report and Dec9 excitation replay README/native geometry; earlier checkpoints document other package inspections, not all reread. No private identifiers or unrelated material in public replay.
+
+Native path research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, SHA256 5577557613a77796a38f8be7f2615feb4714a8494259f5b253cbcaae60f72fcd. Verified bytes against Dec9 replay. Source execution restricted to geometry/history prefix with Delta, eta and theta assignments removed.
+
+## Proof
+Use native vertex stiffness K on positive cyclic support, portal R=C Iico Eglobal^T, h_a(z) the eight components of P_h(Rz)^2 in an orthonormal hidden frame, squares componentwise. C is face incidence; P_h=I-C(C^T C)^-1 C^T. Let r=pi/e, G normalized Gaussian convolution precision r^2, A_g=exp(-V_g/2)G exp(-V_g/2), K_g=G^(1/2)exp(-V_g)G^(1/2), V_g=z* K z/2 + sum mu_a |y_a|^2/2 - Re sum y_a* g_a h_a(z) + sum |g_a h_a(z)|^2/4. Their nonzero spectra agree with charge labels. Completing the square in g_a h_a gives V_g >= V_c, with free comparator hidden stiffness mu_a-2; hence K_g<=K_c. Strictly positive Gaussian kernel and confining quadratic bound give positive trace-class A_g and simple positive leading eigenstate. Charge symmetry places it in the neutral sector.
+
+Free Mehler width b(k)=sqrt(k(r^2+k/4)), energy increment e(k)=2 asinh(sqrt(k)/(2r)). Relative to original free ground energy E0, comparator vacuum drops by D=4(e(18)-e(14)), telescoping both hidden quartets. Every neutral excitation requires at least two quanta, each costing >=v=e(1.999) because hidden comparator stiffness >=14. Min-max lower bounds the second neutral energy relative to E0 by 2v-D. Neutral unit trial u=G^(1/2)exp(-V0/2) f0/sqrt(t0) where f0 is normalized free ground of A0 (eigenvalue t0). Its Rayleigh ratio to t0 is E exp(-(V_g-V0)) under |f0|^2. Proper complex Gaussian variance is 1/b(k). Exact hidden Gaussian integration gives E exp(-W) with W=sum(1-1/b(mu_a)) |g_a h_a(z)|^2/4. Whiten the at-most-eight complex portal coordinates, pad to eight if necessary. Their squared radial coordinate U is Gamma(8,1). Homogeneity yields E(W|U)=m U^2/72, m=E W. Conditional Jensen gives overlap >= integral_0^infinity u^7 exp(-u-m u^2/72) du/5040. Thus log gap >=2v-D+log(overlap lower bound).
+
+### Independent interval method
+Construct five Platonic coordinate sets, graph Laplacians and native constant/dipole bridges. Exact edge distances checked in Z[phi] (phi^2=phi+1) for every pair. Raw spherical moment whitening has exactly three 2x2 blocks (x,yz),(y,xz),(z,xy), two singleton diagonal harmonics: independent sign changes and cyclic coordinate permutations annihilate mixed moments on four solids; tetrahedron xyz constant gives only the three stated cross-block terms. The two diagonal trace-free harmonics are mutually orthogonal by equality of diagonal fourth and mixed even moments. On each positive 2x2 Gram G, inverse square root = sqrt(tr G+2sqrt(det G))(G+sqrt(det G)I)^-1. Ico Gram diagonal. Constant null v0 killed by moment map (all first and trace-free second moments zero); lift Kp=K+2v0 v0^T without affecting portal covariance. Interval LDL Schur pivots of Kp-1.999I are strictly positive; this proves positive stiffness >1.999.
+
+Instead of manager's square-root congruence method, use rlo=231/200 < r <289/250=rhi and the five-resolvent (eight periodic nodes, repeated cosines combined) upper covariance:
+S=(1/4) sum_{j=0}^7 [Kp+2 rlo^2(1-cos(2pi j/8))I]^-1.
+For scalar k>0 put a=k+2rlo^2, b=2rlo^2, q=b/(a+sqrt(a^2-b^2)) in (0,1). The convergent Poisson expansion of 1/(a-b cos t) is (a^2-b^2)^-1/2 (1+2 sum_{n>=1}q^n cos nt). Discrete averaging retains exactly positive multiples of eight. S(k)=2/sqrt(k(k+4rlo^2))*(1+q^8)/(1-q^8) >= b(k;r)^-1. Hence Q=R S R^T is a PSD upper covariance, with no quadrature remainder estimate. Inverses proposed numerically then certified by infinity norm eps=||I-AX||<1 and Neumann bound ||A^-1-X|| <= ||X|| eps/(1-eps). All required arithmetic outward via mpmath.iv 40 digits. Wick gives bare quartic mean <=(1/2)sum_ij (P_h)_ij Q_ij^2 because PSD covariance tensor product is Loewner-monotone and quadratic tensor contraction is PSD. Multiply by maximum hidden factor 1-1/b(18;rhi) to bound m uniformly |g|<=1.
+
+For the radial integral use independent direct log-concave integrand endpoint minima on 4096 bins width 1/128 in [0,32], dropping positive tail. Its log =7 log u-u-1.97u^2/72, concave; smaller endpoint is a rigorous lower bound on entire bin. Comparator uses closed-form interval log: 2e(1.999;rhi)-4(e(18;rlo)-e(14;rlo)); D decreases in r because e'(k)=1/sqrt(k(k+4r^2)). Spectral theorem gives variance times exp(-49n/1000) for neutral connected correlation. None of this identifies a physical time or coupling.
+
+## Executed results
+- LDL minimum pivot lower 0.00399315638369963849049577...
+- Max inverse residual upper 1.6546480780350631757e-15.
+- Bare quartic **upper covariance evaluation** <2.181161680605; effective mean <1.968356859118<1.97. These are bounds, not actual occupancy.
+- Radial lower >0.24758189160685; comparator lower >1.44526645204268.
+- Gap lower >0.04925257552140; strict rational 49/1000 certified. exp(-24*49/1000)<309/1000.
+- Exact Z[phi] edge classes matched; original source K,R,Ph numerical max errors 8.881784197001252e-16,4.996003610813204e-16,2.498001805406602e-16 respectively (auxiliary, not proof tolerance).
+All final assertions passed. Initial SymPy Integer to interval conversion failed and was corrected with explicit int conversion; no threshold weakened. No external CI or manager review of the strengthened result yet.
+
+## Reproduction
+REPLAY.b64 commit fe53ece92f565369f8f3cb6ff4c5df1592607fca, blob fe08d23773be450169b3facbea9adca6228cece1, exact readback and FNV-1a64 33f24c6fd21f9ad6 matched local 6789-byte encoded text.
+    base64 -d REPLAY.b64 > replay.tgz
+    echo '843d63ea12d19cf5c75dcd5b79f3ef5255220636ffa2230967402acfe46047f1  replay.tgz' | sha256sum -c -
+    tar xzf replay.tgz
+    grep -v '  REPORT.md$' SHA256SUMS | sha256sum -c -
+    git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py
+    OPENBLAS_NUM_THREADS=1 python certificate.py
+    OPENBLAS_NUM_THREADS=1 python crosscheck.py nov7.py
+Python 3, numpy, scipy, sympy, mpmath. The omitted REPORT.md manifest entry refers to the longer private checkpoint version; public proof is above. Executed code and full stdout hashes: certificate.py 950bc6a772b6d05871f287098b2931ad2d2033c021e4573aa7ebc421419c8867; crosscheck.py 955a6b1f092f73e0edbfaa3aafb02558a3d4cdec14dcfbba87b8de144cff07c0; results.txt c0cf6c23379e639f68ff1665668507fc7952b2f57a4847715eb9ac9f3aaf4b93; crosscheck_results.txt 9fb981787a4c593946fecdaf89667b77ba35d31cd37a6f9ff935ed0c117e8302. Private checkpoint saved successfully.
+
+## Manager register
+R1-QO-charge: owner J1, V1/D2 checkers. Inputs this certified neutral bound and actual charge-projected Gaussian comparator. Next executable test sector-sensitive bound beyond crude global completion; measurable closure strictly positive quantitative charge-one gap in same full positive cyclic transfer with controlled N=24 trace remainder. Then flat-mode measure, physical clock and normalized spatial source. Rotate V1 to A1 integer census / KL slab next ready item, not repeat neutral estimate. B1 chronology commutant, H1 reset collisions and H2 canonical dense-graph survival operate in distinct models/measures; do not convert between them without derivation. No physical mechanism selected, charged quantitative gap, gauge normalization or hidden population solved. No original files, RH archive or schedules changed. Manager review requested; no qualifying notification.
