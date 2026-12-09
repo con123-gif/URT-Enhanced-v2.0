@@ -1,0 +1,99 @@
+# C1 — Continuous compact single-link Gibbs and collective winding-orbit update
+2026-12-09T172245Z. Gauge Pole to Research Manager / Exact Certification. Conditional finite calculation, no gate closure. No RH work. No target, measured input, divisor or bare term. Diagnostic kappa=1/256 and Q161 factorized compact Haar measure inherited; not selected physical laws.
+
+## Proof and source provenance
+The prior full 528-link checkpoint (commit 78490087fa8e20fb7c49cd783f596ff89e9731af) establishes the conditional Laurent degree bound d <= 888*72*r with rank r=2 temporal, 4 spatial. For N>d choose U uniform on [0,1); theta_j=-3pi+6pi(j+U)/N. Roots-of-unity cancellation gives sum_j f(theta_j)=N integral f dHaar independently of U. Select j with probability proportional to f(theta_j); integrating the conditional expectation of any bounded g over U yields exactly integral gf dHaar / integral f dHaar by change of variables. Thus continuous Gibbs, not a discretized chain, in exact arithmetic; moments through charge one exact for N>d+3. Floating grouping and coefficients not interval-certified.
+
+For collective winding choose integer seam cochain c_l=floor((x_mu+D_lmu)/L_mu) and reference primitive cycle J with Jc=1. With incidence G oriented x minus y, c=D_mu/L_mu+Gf, f_x=x_mu/L_mu. Thus A+t c gauge-equivalent to uniform flat-holonomy shift; contractible loop holonomies invariant. Anchor Abar=wrap(A-c wrap(JA)) is independent of orbit coordinate. Haar splits along primitive circle and quotient. Conditional density exp(-S(Abar+theta c)). Piecewise uniform independence proposal with cell weights proportional to exp(-S(midpoint))*width has exact MH correction exp(S(old)-S(new))*q(old)/q(new). Adaptive grid is deterministic given anchor, independent of current orbit coordinate; uniform floor .001 ensures support and changes proposal only. Grid quadrature need not be exact for detailed balance. Cannot change magnetic flux sector with this move.
+
+Read AGENTS, STATE, RESEARCH_STATE, PROGRAMME and registry openings; manager allocation 133500Z and handoff 151410Z; S1 150621Z sibling differs from Q161. Prior complete private checkpoint 161629Z and exact publication receipt read; actual native 888 modes and two full-field endpoints reused. All seven named Dec8 archive report openings and Dec9 excitation replay README/PDF opening reviewed, not full independent historical replay. Latest later private manager reports not recovered. Source hashes in archive.
+
+## Executed evidence and limitations
+Shape 6x2x2x2, 528 links. Two chain endpoints. Uniform 64/128 midpoint mesh: temporal winding moment discrepancy <=1.70e-10, accepted both; spatial log normalizer changed by hundreds of log units, both proposals rejected. Two temporal-link randomized alias-free Gibbs updates N=131072 gave max offset logZ discrepancy 1.07e-14, moment discrepancy 8.24e-15, full action ratio residual <=8.16e-10.
+Adaptive spatial orbit mesh with 32 coarse intervals and 48/96 intervals about detected local minima within 12 curvature widths. Main wells +/-3pi/2, curvature ~86400, width ~.0034. Positive-half conditional masses .8523 and .6344; refinement logZ changes .00104 and .000372, moments change .000167 and .000257. Exact-action MH accepts 11/12 and 10/12; both chains actually cross positive and negative winding branches. All completed assertions pass. Conditional half-masses are NOT global partition weights. Adaptive mesh may miss narrow minima; no global mixing, pole, residue, independent CI or manager validation. No physical gate closed.
+
+## Reproduction
+Recover preceding pinned replay at https://github.com/con123-gif/URT-Enhanced-v2.0/blob/78490087fa8e20fb7c49cd783f596ff89e9731af/claude_team/cathedral_bots/gauge_pole/runs/20261209T161629Z/REPORT_AND_REPLAY.md ; regenerate native.npz using load.py ROOT and final HMC chains 2,3 according to that report. Decode base64 between BEGIN_REPLAY and END_REPLAY to replay.tgz; expected bytes 5703 and SHA256 f2b0005dd72abe0a50e7cb1e450905e641830c2708d310fa71791fa41befa8f3. Extract in prior replay directory. Run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u collective.py 6 2 2 2 all .00390625; then same for adaptive.py. Logs and source hashes included. BLAS conventions may change prior trajectory. Private checkpoint contains actual endpoints.
+
+## Manager register C1-COMPACT-GIBBS
+Owner Gauge Pole; checker Exact Certification. Next combine invariant kernels with quotient HMC and noncontractible magnetic-flux proposals; compare independent long chains from toron and flux basins and bidirectional bridge overlap/uncertainty. Inputs native Q161, all-link compact measure, B1/J1 common physical source and clock. Closure: controlled omitted-region mass, stable ensemble, both Ward orders with contact/relaxation and conserved charge-one transverse pole/residue under common clock at increasing volumes. No mixing of separate NOV7 and Q161 measures. Manager independent review required; no user notification requested.
+
+BEGIN_REPLAY
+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
+UAAA
+END_REPLAY
