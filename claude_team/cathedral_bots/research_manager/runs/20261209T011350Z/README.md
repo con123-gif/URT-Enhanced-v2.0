@@ -1,0 +1,7 @@
+# Manager — 20261209T011350Z
+
+Conditional research checkpoint, not a physical gate closure. Extract `certificate_bundle.py` into a new directory and follow REPORT.md. The bundle contains proof, executable code, exact stdout, dependency board, all 15 observed publication commits, and selected worker stdout backfill. Bundle commit af179fe900473706d6fe2470380d9d36eb8201ce, exact content readback verified.
+
+Independently reproduced the circular dark source on all 49 nonconstant native vertex modes. Derived the collective charged-history sideband frequency pencil, positive rotating-energy Hessian and exact protected matter branch. Executed 96 companion solves, 92 Hermitian cross-checks, hidden response Schur comparisons and 36 potential finite-difference tests. All assertions passed. Also derived and checked the twist stiffness on the dark branch. These are conditional on canonical unit Lorentzian kinetics and stripped common cubic gain; neither the prepared charge density nor conserved Q161 photon identification follows. No fitted inputs, RH work or original-file changes. Entropy worker recovered. No qualifying notification candidate.
+
+Priority: derive physical kinetics and neutral preparation, then use collective dispersion and symplectic norms in signed on-shell collision and inverse-production calculations. Keep the Euclidean transfer and Lorentzian hypotheses separate pending a common physical identification. All lane tasks in REPORT.md; schedules unchanged. Historical backfill is incomplete.
