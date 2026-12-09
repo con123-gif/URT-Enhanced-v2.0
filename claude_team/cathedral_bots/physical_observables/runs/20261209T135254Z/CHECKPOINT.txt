@@ -1,0 +1,196 @@
+===== BEGIN FILE REPORT.md =====
+# Physical observables M1/M2: exact continuous vacuum census and discrete wall completion
+Run 20261209T135254Z. Candidate finite-model results; independent audit and manager reproduction requested. No physical gate closure, no experimental fitting, no RH work.
+
+## Provenance and allocation
+Manager 9 December OPEN_PROBLEMS.md blob 684fe61c3156e679f01bcf4f026477f2d08875a2, STATE.md dd68baf057d534da9f1b36a4f01bb2ca747f2c00, PROGRAMME.md fdc9292ae1d6697ffff10ac0149c028e0335814f, registry.toml f777a4c9a7efccf274a2d9a72175c7632774f8fd and leading relevant RESEARCH_STATE excerpts read from newtons-cathedral. Full historical audit not performed. All seven named Dec8 source archives materialized and principal report excerpts inspected. Original NOV7 blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 (SHA256 5577557613a77796a38f8be7f2615feb4714a8494259f5b253cbcaae60f72fcd) and Q101 SHA256 cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831 verified in code. Previous lane checkpoints 115848Z (commit c1c3441bd156f408d826a7cc034cf45a9c1d6cea) and 125133Z (f3672a32570f6d6cbb295325880cddc7d310275e), manager 131559Z, sibling source_interactions 0a9caf2c136b8de626d6dfeb4c4e5bc46187cd42 and hidden_selector 12c256b4a198cbc2607abc0db6bdc6cf47419591 inspected. Previous ZIP title search missed relevant files; recent library listing recovered them. The Dec9 excitation/clocks four-page report and geometry replay were read; no new laboratory record claims. Follow manager's request to test discrete contact reduction or continuous alternative; cover older M2 readout item in parallel.
+
+## 1. Exact continuous fixed-charge minimizing orientation census (M1)
+Prior 115848Z result: restricted mean-free vertex/hidden-8 canonical NOV7 fixed Noether charge Q=||z||^2+2||y||^2, E-mu Q/2 has nonnegative quadratic and Schur-square terms. Here mu=2+min charge-one clock stiffness; charge-two minimum occurs at twice the same winding (9,18). The positive hidden Schur coefficient is I/4-(H_hidden+clock2-2mu)^(-1)/2. For both nonzero finite channel gains, equality requires z in the geometric eigenvalue-2 dodecahedral quintet, in its unique minimizing clock winding, and both hidden sources zero; y=0. These premises are the previous restricted canonical model (not the original unrestricted continuum or proof of prepared nonzero Q). No Delta, eta or target used in new calculations. The new certificate independently verifies the exact geometric eigenspace and solves the previously unresolved full source-zero variety, including mixed odd/even portal rather than a pure-quadrupole approximation.
+
+The five exact graph Laplacian characteristic polynomials appear in output.txt. All mean-free nondipoles have stiffness >=2 with equality only in the dodecahedral quintet. The coupled 15 dipoles have K-2I = diag(d_i+3)-11^T per coordinate; exact positive criterion 1-sum(1/(d_i+3))=11852/64015-90 sqrt(5)/1829. The dodecahedron quintet is spanned by unnormalized diagonal harmonics x²-z²,y²-z² and off-diagonals yz,zx,xy; rank five and exact eigen-equations checked. In the all-five Gram of normalized harmonic moments the diagonals are (50/3)^3,(94/15)^2,(104/15)^3; cross entries 4 sqrt(6)/9 in the pairs x/yz,y/zx,z/xy, zero otherwise. Ico Gram diag(4,4,4,8/5,8/5,8/5,8/5,8/5). Exact symbolic calculation of all solid moments verifies these. The dodecahedron quintet raw lift has rank-two diagonal block and nonzero scalar off-diagonal projection. Each paired block of G has positive inverse square root sqrt(tr B+2 sqrt(det B)) (B+sqrt(det B) I)^(-1). Its off-diagonal entry is nonzero. After the independently diagonal Iico normalization, the interface vector on the quintet is exactly q+c d, q=a(x²-z²)+b(y²-z²)+u yz+v zx+w xy and d=u x+v y+w z on actual 12 vertices; c=-0.03384630541349... is fixed by the displayed Gram, not an adjustable parameter. The coordinate change from the dodecahedron quintet to (a,b,u,v,w) is invertible. Direct whitening check residual 3.02e-15. In particular this is not the pure-even ideal previously attempted.
+
+On actual face incidence C, Ph=I-C(C^T C)^(-1)C^T, P3/P5 have opposite inversion parity, sum Ph. Dipole square is killed exactly by Ph. Consequently for c nonzero the two hidden sources vanish iff for every l in ker C^T, l·((Cd)⊙(Cq))=0 and l·(Cq)²=0. These are quadratic polynomial equations over Q(sqrt5) in five complex coordinates. Scale projectively: cover by charts with first nonzero coordinate a,b,u,v,w set to one. Exact Groebner basis on a-chart [b²+b+1,u,v,w]; b,u,v charts [1]; w chart has a nonzero constant. Thus precisely two complex projective rays (a,b,u,v,w)=(1,omega^±1,0,0,0), omega=e^(2pi i/3), for every nonzero c of this structure. No omitted projective solutions or real amplitude minima within the constrained ground space. Combined with the prior square identity this exhausts the fixed-Q minima in the invariant restricted continuous model for both nonzero gains. If a gain is zero, the ideal need not be the same. Global phase and specified conserved charge remain; no proof of finite-volume quantum SSB or dissipative attraction. The two conjugate rays are invariant projectively under common A4, not 30 A5 orientations. They select chirality only, not a gauge-neutral orientation for three generations. They have zero hidden source and y=0. Hence this branch cannot supply hidden reverse amplitude or heavy history mass mediation. The local Q161 direct Y singulars on either normalized ray are all 0.1427277432446676 (numerical check); the exact degeneracy also follows if the equivariant family triplets are used, since a projectively invariant ray gives an A4-invariant Gram and the triplet is irreducible. A species-dependent scalar factor does not split that Gram. This argument applies to local covariant source, not an interacting chiral pole or arbitrary symmetry-breaking extension. Native nonzero charge density and source-blind modes remain unaddressed by this constrained minimizer. The result gives a fully classified continuous alternative to the discrete contact model, not their identification. It rules out invoking the existing constrained ground branch as a three-mass origin.
+
+## 2. All 8192 discrete contact labels (M1 alternative)
+Complete prior conditional neutral bond model E= sum_i (H_i-H_min)+sum_edges ||G_i-G_j||²/4, H=outer spin energy+phi s_center sum outer spins. This is the prior declared neutral mediator penalty, NOT derived from NOV7. Full G squared-distance metric K=C P5_vertex C^T+P3+P5, exact source f=(C Pl s)^2. Global spin flip leaves H and f invariant; choose centre-positive 4096 representatives of all 8192 contact labels. Exact arithmetic over Q(sqrt5) gives 30 distinct ground source classes and direct ground-ground min 32/5. Any path with cost <= this upper bound cannot include a site of onsite excess greater than 32/5. Exact sign pruning keeps 737 of the 4096 representatives (1474 original labels). On the complete spatial-neighbour cost graph w_ij=(H_i+H_j-2H_min)/2+||G_i-G_j||²/4, use floating Dijkstra only to propose paths; reconstruct distances exactly and certify all 542432 directed Bellman inequalities by integer sign tests. Exact smallest relaxed wall cost is still 32/5, path [975,3135]. Native A5 transitivity on ground centre-positive labels extends result to any starting class; no imposed Q124 allowed-state barrier needed. This proves the wall minimum for the declared full discrete spin model, not that native continuous amplitudes cannot soften or that physical spatial links have this mediator. The complete spatial graph here allows every contact label to neighbour every other label; it is not a single-spin temporal path assumption. First attempt to run all of Q101 timed out during an unrelated original moving-network computation; retained wall_timeout.txt, then used the pinned geometry prefix only and executed the actual wall test without relaxing any assertion. The earlier fixed-density wall versus continuous depletion distinction still stands. No heavy Dirac mass or species-dependent gauge current has been justified by these calculations.
+
+## 3. Two-channel M2 missing measurement with discriminating controls
+The Dec9 report already proves the sign and amplitude scaling; the ion record measures none of the required face channels. A mere face-square nonlinearity will also pass the parity/sign/halving test. Add a preregistered discriminator from the original fixed-clock Gaussian history equations with unknown but constant nonzero gains. Define independently calibrated input 12-site complex phasors d and q from known coordinate-weighted drives; independently verify dipole odd and quadrupole even under inversion. Define a 20-face response field from separately calibrated face-sensitive measurements of the history output, NOT from numerically squaring the measured drive. In an instrument that instead has 64 coherent history readouts, apply the pinned isometry U_h^T, with sensor gains/phase reference calibrated independently; test that invisible components and cross talk are measured rather than silently discarded. Projection matrices are fixed from actual C, Lface, not fitted to output. No current real material or instrument dataset establishing these assignments is available in the supplied replay. A possible controlled analog instrument is a 12-node driven shell with 20 independent face probes and 24 indexed coherent samples; this would test a circuit realization only, not identify a hidden vacuum in nature. Without a physical clock calibration, k is an index on the assumed 24-cycle, not a frequency in Hz.
+
+For each shot measure all 20 complex outputs with common reference, and cycle (d,q) signs (++,+-,-+,--). The signed average sd sq isolates the mixed DQ component; the even average minus the symmetric dipole-only reference isolates QQ (also subtract a zero-input baseline as needed to test electronics). This cancels linear feedthrough but not general even nonlinear backgrounds. Compare full vectors P3 Y and P5 Y, not intensities alone. The 180-degree P3 dipole reversal, unchanged P5, and halved/quartered amplitudes are fixed. At fixed links, diagonalizing native history response gives normalized complex channel coefficient R_s(k)/R_s(0)=(mu_s+ell(0))/(mu_s+ell(k)), ell(k)=2(pi/e)^2(1-cos(2pi k/24-2 theta)), mu3=18, mu5=16. Estimate each R from <projected source bin, projected measured output bin>/||projected source bin||²; require the independently calibrated source nonzero in each tested bin and record orthogonal residuals. Overall gain cancels. Conditional clock predictions at k=18 are 1.1347918812 and 1.1516301017, versus 1 for instantaneous local square null; k=9 gives 0.8996212044 and 0.8899313349 (odd k in QQ requires a pair of quadrupole modes with summed index 9, isolate their cross term, not single-tone second harmonic). Each bin uses the same channel gain and phase calibration. Code verifies all 24 bins by independent matrix inversion, plus full 24-sample four-sign phase cycle, with leakage <=1.56e-15. The ratios have no relative phase lag in the pinned static inverse, so a measured causal dispersive phase law would require a separate physical-clock model. Do not infer a retarded or irreversible transfer from this calculation. Other frequency-dependent instrument responses could pass it; explicit independent calibration/control circuit needed.
+
+For empirical closure, preregister raw sensor map, temporal phase reference, calibrated input/output units, independently identified clock and held-out bins, random interleaved drive signs/levels, zero-drive records, input-only feedthrough control and repeated shots. Preserve complete shot-level complex vectors, uncertainties from repeat covariance and calibration cross-talk, and report confidence intervals for all real/imaginary ratios and residuals. Reject conditional model if prediction outside the predeclared joint uncertainty region; reject instantaneous null if normalization differs from one beyond calibration/statistical uncertainty. To distinguish a spontaneous signal, compare no applied drive with matched noise controls and monitor actual internal d,q (not set them to zero merely because drive disconnected); require reproducible connected three-point phase correlations E[Y3* DQ], E[Y5* Q²] with independently calibrated internal coordinates. A random phase between runs may erase a mean, so absence of mean alone is not decisive; an external phase-locked mean with drive on is not spontaneous preparation. No measurement claimed. Manager/Audit closure criterion: obtain actual independently calibrated phase-resolved multichannel records with nonzero source bins, uncertainty and a physical link to P3/P5, then execute the predeclared analysis and instantaneous/drive nulls. No absolute gain or time scale inferred here.
+
+## 4. Reproduction, gaps and handoff
+Python 3, NumPy, SciPy, SymPy, original source dependencies. From pinned checkout `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py`; `OPENBLAS_NUM_THREADS=1 python -u certificate.py nov7.py`; `OPENBLAS_NUM_THREADS=1 python -u wall.py research_archive/2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py`. Exact stdout output.txt and wall_output.txt. No external CI or independent manager replay yet. Both tests passed locally. No changed source/archive files or physical normalization. The scalar inverse coupling and hidden amplitude blockers are unchanged; the prior failed joint charge/mass relation remains a constraint, not an optimization target. M1 next (owner physical_observables; checker independent_audit): derive an actual covariant charge-current/heavy interaction in the Q96/Q161 kernel, test its symmetry on the continuous two-ray branch and on independently justified non-projectively invariant excited states; closure is a joint blind normalized pole spectrum with species-specific rank-one charged-current residues, not Schur singular-vector overlaps. If the full action stays A4-projective, derive a different stable state with observable orientation rather than alter species coefficients. M2 next (owner physical_observables, empirical checker independent_audit): source-pin a multichannel measurement or build protocol above; no application of the ion bright/dark proxy to P3/P5. Manager should record the exact continuous census and full discrete wall as separate conditional results, retain unresolved density/charge/clock prerequisites. No user notification until manager independently certifies a physical breakthrough.
+===== END FILE REPORT.md =====
+===== BEGIN FILE certificate.py =====
+#!/usr/bin/env python3
+"""M1: exact common source-zero variety of native NOV7 fixed-charge quintet.
+M2: preregistered phase-resolved conditional clock/readout control.
+Run OPENBLAS_NUM_THREADS=1 python certificate.py nov7.py
+"""
+import sys,hashlib,itertools
+from pathlib import Path
+import numpy as np
+import sympy as S
+from scipy.linalg import eigvalsh
+raw=Path(sys.argv[1]).read_bytes(); blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest();assert blob=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348';print('NOV7 blob',blob)
+s={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),s);assert 'Delta' not in s
+phi=(1+S.sqrt(5))/2; signs=list(itertools.product((-1,1),repeat=2)); signs3=list(itertools.product((-1,1),repeat=3))
+verts={'tetrahedron':[(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)],'cube':signs3,'octahedron':[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)],'dodecahedron':signs3+[(0,a/phi,b*phi) for a,b in signs]+[(a/phi,b*phi,0) for a,b in signs]+[(a*phi,0,b/phi) for a,b in signs],'icosahedron':[(0,a,b*phi) for a,b in signs]+[(a,b*phi,0) for a,b in signs]+[(a*phi,0,b) for a,b in signs]}
+def harm(p):
+ x,y,z=map(S.sympify,p); n=S.simplify(x*x+y*y+z*z); x,y,z=[t/S.sqrt(n) for t in (x,y,z)];return [x,y,z,(x*x-y*y)/S.sqrt(2),(x*x+y*y-2*z*z)/S.sqrt(6),S.sqrt(2)*x*y,S.sqrt(2)*x*z,S.sqrt(2)*y*z]
+H={};grams={}
+for name,v in verts.items():
+ assert np.max(abs(np.array(v,float)-s['verts'][name]))<1e-12
+ H[name]=S.Matrix([harm(p) for p in v]).applyfunc(S.simplify);grams[name]=(H[name].T*H[name]).applyfunc(S.simplify)
+G=sum(grams.values(),S.zeros(8)); exp=S.diag(*([S.Rational(50,3)]*3+[S.Rational(94,15)]*2+[S.Rational(104,15)]*3));
+for i,j in ((0,7),(1,6),(2,5)):exp[i,j]=exp[j,i]=4*S.sqrt(6)/9
+assert G==exp;assert grams['icosahedron']==S.diag(*([4]*3+[S.Rational(8,5)]*5));print('exact all-five Gram diagonal',list(G.diagonal()),'mixed',G[0,7])
+# Full stiffness lower bound on mean-free vertex sector. Laplacians come from original boundary matrices.
+lam=S.symbols('l'); ds=[]; dd=S.Matrix([[x*x-z*z,y*y-z*z,y*z,z*x,x*y] for x,y,z in verts['dodecahedron']]).applyfunc(S.simplify)
+for name in verts:
+ g=s['geom'][name];L=S.Matrix((g['b1']@g['b1'].T).astype(int));D=H[name][:,:3]; d=S.simplify((D.T*L*D).trace()/(D.T*D).trace());assert (L*D-d*D).applyfunc(S.simplify)==S.zeros(len(verts[name]),3);ds.append(d);print('lap',name,S.factor(L.charpoly(lam).as_expr()))
+ if name=='dodecahedron': assert (L*dd-2*dd).applyfunc(S.simplify)==S.zeros(20,5) and dd.rank()==5
+crit=S.simplify(1-sum(1/(a+3) for a in ds));assert crit>0; print('dipole criterion',crit)
+# Verify portal structure exactly before eliminating the quintet ideal.
+# Dodecahedral quadrupole input has no dipole projection; full Gram whitening
+# gives identical nonzero dipole/offdiag ratios in three 2x2 mixed blocks.
+Hd=H['dodecahedron']; Td=(Hd.T*dd).applyfunc(S.simplify);assert Td[:3,:]==S.zeros(3,5);assert Td[3:5,2:]==S.zeros(2,3) and Td[5:,:2]==S.zeros(3,2);assert Td[3:5,:2].det()!=0
+assert Td[5:,:][:,2:]==Td[7,2]*S.Matrix([[0,0,1],[0,1,0],[1,0,0]]) and Td[7,2]!=0
+B=G.extract([0,7],[0,7]); t=S.sqrt(B.det()); M=(S.sqrt(B.trace()+2*t)*(B+t*S.eye(2)).inv()).applyfunc(S.simplify);assert (M*B*M-S.eye(2)).applyfunc(S.simplify)==S.zeros(2); assert M[0,1]!=0 and M[1,1]>0
+c=S.simplify(M[0,1]/M[1,1]*S.sqrt(S.Rational(8,5))/2*S.sqrt(1+phi**2)/S.sqrt(2));print('nonzero dipole/offdiag ratio',float(c))
+v=np.zeros((50,5));g=s['geom']['dodecahedron'];v[g['v_offset']:g['v_offset']+20]=np.array(dd,float)
+pts=verts['icosahedron'];basis=S.Matrix([[x*x-z*z,y*y-z*z,y*z,z*x,x*y,x,y,z] for x,y,z in pts]);bn=np.array(basis,float); portal=s['Plinear']@v; mm=np.linalg.lstsq(bn,portal,rcond=None)[0];assert np.linalg.norm(bn@mm-portal)<1e-12 and np.linalg.matrix_rank(mm[:5])==5;assert np.max(abs(mm[5:]-float(c)*mm[2:5]))<1e-12;print('portal residual',np.linalg.norm(bn@mm-portal),'dipole link residual',np.max(abs(mm[5:]-float(c)*mm[2:5])))
+# Exact face incidence and antipodal map. Check all 20 exact triangular cliques.
+C=S.Matrix(s['C'].astype(int)); triangles=[]
+for i,j,k in itertools.combinations(range(12),3):
+ if all(S.simplify(sum((a-b)**2 for a,b in zip(pts[x],pts[y]))-4)==0 for x,y in ((i,j),(i,k),(j,k))):triangles.append((i,j,k))
+assert set(triangles)=={tuple(j for j in range(12) if C[i,j]) for i in range(20)}
+Lface=S.Matrix(s['Lface'].astype(int));Ph=S.eye(20)-C*(C.T*C).inv()*C.T;P3ex=Ph*(5*S.eye(20)-Lface)/2;P5ex=Ph*(Lface-3*S.eye(20))/2;opp=[next(j for j,q in enumerate(pts) if all(S.simplify(a+b)==0 for a,b in zip(p,q))) for p in pts];faces=[tuple(j for j in range(12) if C[i,j]) for i in range(20)];fp=[faces.index(tuple(sorted(opp[j] for j in f))) for f in faces];J=S.eye(20)[:,fp];assert J*P3ex==-P3ex and J*P5ex==P5ex and P3ex.rank()==P5ex.rank()==4 and P3ex+P5ex==Ph
+null=C.T.nullspace();a,b,u,vv,w=S.symbols('a b u v w');vs=(a,b,u,vv,w)
+q=S.Matrix([a*(x*x-z*z)+b*(y*y-z*z)+u*y*z+vv*z*x+w*x*y for x,y,z in pts]);d=S.Matrix([u*x+vv*y+w*z for x,y,z in pts]);D=C*d;Q=C*q
+assert all(S.expand(l.dot(D.multiply_elementwise(D)))==0 for l in null)
+# DQ odd and QQ even under antipodal face exchange; no interference between sectors.
+polys=[S.expand(l.dot(X)) for X in (D.multiply_elementwise(Q),Q.multiply_elementwise(Q)) for l in null]
+for j,t in enumerate(vs):
+ rem=vs[j+1:];f=[S.expand(p.subs(dict([(z,0) for z in vs[:j]]+[(t,1)]))) for p in polys]
+ if rem:
+  gb=list(S.groebner(f,*rem,extension=S.sqrt(5))); expected=[b*b+b+1,u,vv,w] if j==0 else [S.Integer(1)];assert gb==expected;print('projective chart',t,gb)
+ else:assert any(z!=0 for z in f);print('projective chart',t,'empty by nonzero constant')
+print('exact common zero variety: two conjugate projective rays only (both gains nonzero)')
+# Numerical null rays and phase-fixed static generation readout.
+roots=[complex(-.5,np.sqrt(3)/2),complex(-.5,-np.sqrt(3)/2)];P3=s['P3'];P5=s['P5'];F=s['C']@s['Plinear'];
+for z in roots:
+ x=np.linalg.lstsq(mm[:5],np.array([1,z,0,0,0]),rcond=None)[0]; # input coefficients in dodecahedron quintet
+ # construct normalized dodecahedron state in original 50-space
+ V=np.zeros((50,5));g=s['geom']['dodecahedron'];V[g['v_offset']:g['v_offset']+20]=np.array(dd,float); X=V@x;X/=np.linalg.norm(X);h=(F@X)**2;assert np.linalg.norm(P3@h)+np.linalg.norm(P5@h)<1e-12;print('ray hidden residual',np.linalg.norm(P3@h)+np.linalg.norm(P5@h)); L=s['whiten'](s['points']);Lp=s['whiten'](np.where(abs(s['points'])>1.1,np.sign(s['points'])*(1-s['phi']),s['points']));Y=L.T@np.diag(s['C'].T@h)@Lp;sv=np.linalg.svd(Y,compute_uv=False);assert np.ptp(sv)<1e-12;print('unit-charge local generation singulars',sv.tolist())
+# M2: transfer discrimination using measured complex projected response per calibrated source bin.
+# Equal gains used only to simulate, not to derive g3/g5. For each channel,
+# normalization by DC bin removes unknown gain, and native clock gives exact curve.
+N=s['N'];r=s['r'];theta=s['theta'];k=2*np.pi*np.arange(N)/N;ell=r*r*(2-2*np.cos(k-2*theta));Four=np.exp(1j*np.arange(N)[:,None]*k[None,:])/np.sqrt(N)
+for mu,P in ((18,P3),(16,P5)):
+ A=mu*np.eye(N)+(Four*ell)@Four.conj().T;T=mu+ell[0]; ratios=T/(mu+ell);assert max(abs(np.diag(Four.conj().T@np.linalg.inv(A)@Four)*T-ratios))<1e-12
+ print('M2 channel',mu,'normalized k=0,9,18,23',ratios[[0,9,18,23]].tolist(),'min,max',min(ratios),max(ratios),'instantaneous null=1')
+# Four-sign phase cycle suppresses linear feedthrough and isolates DQ; even cycle minus D-only & zero isolates QQ.
+ptsN=np.array(pts,float);xx,yy,zz=ptsN.T;d=s['C']@xx;q=s['C']@(xx*yy+yy*zz+zz*xx);D=d[None,:]*np.exp(1j*k[2]*np.arange(N)[:,None]);Q=q[None,:]*np.exp(1j*k[5]*np.arange(N)[:,None]);
+responses={};
+for sd,sq in itertools.product((-1,0,1),repeat=2):
+ h=(sd*D+sq*Q)**2;responses[sd,sq]=np.linalg.solve(18*np.eye(N)+(Four*ell)@Four.conj().T,h@P3)+np.linalg.solve(16*np.eye(N)+(Four*ell)@Four.conj().T,h@P5)
+mixed=sum(sd*sq*responses[sd,sq] for sd,sq in itertools.product((-1,1),repeat=2))/4;even=sum(responses[sd,sq] for sd,sq in itertools.product((-1,1),repeat=2))/4-(responses[1,0]+responses[-1,0])/2
+print('M2 phase cycle leakage',np.linalg.norm(mixed@P5),np.linalg.norm(even@P3),'mixed/even norms',np.linalg.norm(mixed),np.linalg.norm(even));assert min(np.linalg.norm(mixed),np.linalg.norm(even))>1e-4 and np.linalg.norm(mixed@P5)+np.linalg.norm(even@P3)<1e-12
+print('PASS (conditional model, no physical identification)')
+===== END FILE certificate.py =====
+===== BEGIN FILE wall.py =====
+#!/usr/bin/env python3
+"""All 8192 contact labels in the conditional neutral bond mediator model.
+Use global spin flip quotient and exact onsite pruning, no Q124 barrier restriction.
+Run: OPENBLAS_NUM_THREADS=1 python wall.py PATH_TO_Q101_SCRIPT
+"""
+import sys,runpy,hashlib,itertools
+from pathlib import Path
+import sympy as S,numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
+p=Path(sys.argv[1]);assert hashlib.sha256(p.read_bytes()).hexdigest()=='cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831'; d={};exec(compile(p.read_text().split('# Original 64-history partial isometry')[0],str(p),'exec'),d);rt=S.sqrt(5)
+C=d['C'];Pl=d['Pl'];K=C*d['P5v']*C.T+d['P3']+d['P5']; den=int(S.ilcm(*[x.q for x in K]));Ki=np.array(K*den,dtype=np.int64);D0=den*60**4
+A=np.array((60*Pl).applyfunc(lambda x:S.expand(x).coeff(rt,0)),dtype=np.int64);B=np.array((60*Pl).applyfunc(lambda x:S.expand(x).coeff(rt,1)),dtype=np.int64);assert 60*Pl==S.Matrix(A)+rt*S.Matrix(B)
+C=np.array(C,dtype=np.int64);masks=np.arange(4096);words=1-2*((masks[:,None]>>np.arange(12))&1);ee=sum(words[:,i]*words[:,j] for i,j in d['edges']);mm=words.sum(axis=1)
+# Site energy excess = (ga+gb sqrt5)/2. Centre spin +1 representatives.
+ga=2*ee+mm+16;gb=mm+4
+# Exact sign with integers, no tolerance.
+def pos(a,b):
+ a=int(a);b=int(b)
+ if a>=0 and b>=0:return a+b>0
+ if a<=0 and b<=0:return False
+ return a*a>5*b*b if a>0 else 5*b*b>a*a
+assert all((a==b==0) or pos(a,b) for a,b in zip(ga,gb));g=np.where((ga==0)&(gb==0))[0];assert len(g)==30
+# Independent direct ground upper bound.
+x=words@A.T@C.T;y=words@B.T@C.T;fa=x*x+5*y*y;fb=2*x*y
+
+def metric(i,j):
+ a=fa[i]-fa[j];b=fb[i]-fb[j];return int(a@Ki@a+5*(b@Ki@b)),int(2*(a@Ki@b))
+def value(pair):return (pair[0]+np.sqrt(5)*pair[1])/(4*D0)
+pairs=[metric(i,j) for i,j in itertools.combinations(g,2)];assert all(pos(a,b) for a,b in pairs);upper=min(pairs,key=value);assert all(z==upper or pos(z[0]-upper[0],z[1]-upper[1]) for z in pairs);assert upper[1]==0;U=S.Rational(upper[0],4*D0);assert U==S.Rational(32,5)
+# Any path of cost <= U visits only vertices with onsite excess <= U;
+# all bond/onsite terms nonnegative. Compare using exact common integer denominator.
+keep=np.array([not pos(5*a-64,5*b) for a,b in zip(ga,gb)]); ids=np.where(keep)[0];print('all physical spin labels',8192,'flip quotient',4096,'eligible quotient states',len(ids),'direct upper',U)
+fa=fa[ids];fb=fb[ids];ga=ga[ids];gb=gb[ids];g=np.where((ga==0)&(gb==0))[0]
+assert 12*20*20*int(np.max(abs(Ki)))*int(max(np.max(abs(fa)),np.max(abs(fb))))**2+4*D0*int(max(np.max(abs(ga)),np.max(abs(gb))))<2**63
+A=fa@Ki@fa.T+5*fb@Ki@fb.T; B=fa@Ki@fb.T
+WA=A.diagonal()[:,None]+A.diagonal()[None,:]-2*A+D0*(ga[:,None]+ga[None,:]);WB=2*(B.diagonal()[:,None]+B.diagonal()[None,:]-B-B.T)+D0*(gb[:,None]+gb[None,:])
+n=len(ids);rr,cc=np.where(~np.eye(n,dtype=bool));assert all((a==b==0) or pos(a,b) for a,b in zip(WA[rr,cc],WB[rr,cc]));weights=(WA+np.sqrt(5)*WB)/(4*D0)
+# One source suffices by native A5 transitivity on centre-positive ground labels (Q101).
+start=g[0];dist,pred=dijkstra(csr_matrix((weights[rr,cc],(rr,cc)),shape=(n,n)),indices=start,return_predecessors=True,directed=False);cache={int(start):(0,0)}
+def pp(j):
+ j=int(j)
+ if j not in cache:
+  k=int(pred[j]);a,b=pp(k);cache[j]=(a+int(WA[k,j]),b+int(WB[k,j]))
+ return cache[j]
+ps=[pp(j) for j in range(n)]
+for i,j in zip(rr,cc):
+ a=ps[i][0]+int(WA[i,j])-ps[j][0];b=ps[i][1]+int(WB[i,j])-ps[j][1];assert (a==b==0) or pos(a,b)
+ends=[j for j in g if j!=start];end=min(ends,key=lambda j:dist[j]);best=ps[end];assert all(ps[j]==best or pos(ps[j][0]-best[0],ps[j][1]-best[1]) for j in ends);path=[end]
+while path[-1]!=start:path.append(int(pred[path[-1]]))
+print('Bellman inequalities',len(rr),'exact global min relaxed wall',S.simplify((S.Integer(best[0])+rt*S.Integer(best[1]))/(4*D0)),'path',ids[path[::-1]].tolist());print('PASS (conditional discrete mediator only)')
+===== END FILE wall.py =====
+===== BEGIN FILE output.txt =====
+NOV7 blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348
+exact all-five Gram diagonal [50/3, 50/3, 50/3, 94/15, 94/15, 104/15, 104/15, 104/15] mixed 4*sqrt(6)/9
+lap tetrahedron l*(l - 4)**3
+lap cube l*(l - 6)*(l - 4)**3*(l - 2)**3
+lap octahedron l*(l - 6)**2*(l - 4)**3
+lap dodecahedron l*(l - 5)**4*(l - 3)**4*(l - 2)**5*(l**2 - 6*l + 4)**3
+lap icosahedron l*(l - 6)**5*(l**2 - 10*l + 20)**3
+dipole criterion 11852/64015 - 90*sqrt(5)/1829
+nonzero dipole/offdiag ratio -0.033846305413493996
+portal residual 3.0122153233122537e-15 dipole link residual 2.9245867425388043e-16
+projective chart a [b**2 + b + 1, u, v, w]
+projective chart b [1]
+projective chart u [1]
+projective chart v [1]
+projective chart w empty by nonzero constant
+exact common zero variety: two conjugate projective rays only (both gains nonzero)
+ray hidden residual 6.126420280817025e-16
+unit-charge local generation singulars [0.1427277432446676, 0.14272774324466758, 0.14272774324466753]
+ray hidden residual 6.126420280817025e-16
+unit-charge local generation singulars [0.1427277432446676, 0.14272774324466758, 0.14272774324466753]
+M2 channel 18 normalized k=0,9,18,23 [1.0, 0.8996212044179186, 1.1347918811651503, 1.0344589186126414] min,max 0.8759360937288555 1.1347918811651503 instantaneous null=1
+M2 channel 16 normalized k=0,9,18,23 [1.0, 0.8899313348695078, 1.1516301017151804, 1.0383400711338517] min,max 0.8643046994716305 1.1516301017151804 instantaneous null=1
+M2 phase cycle leakage 1.3115630204308167e-15 1.5523660890060149e-15 mixed/even norms 7.804573501523619 4.542269180152969
+PASS (conditional model, no physical identification)
+===== END FILE output.txt =====
+===== BEGIN FILE wall_output.txt =====
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+all physical spin labels 8192 flip quotient 4096 eligible quotient states 737 direct upper 32/5
+Bellman inequalities 542432 exact global min relaxed wall 32/5 path [975, 3135]
+PASS (conditional discrete mediator only)
+===== END FILE wall_output.txt =====
+===== BEGIN FILE wall_timeout.txt =====
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+===== END FILE wall_timeout.txt =====
