@@ -634,3 +634,4 @@
 {"time": "2026-12-09T18:50:11Z", "run_id": "48378411472", "sha": "a0db33d1780591bf1b8dc692629fabb929426678", "verdict": "FAIL", "ran": ["infra.team_structure"], "failing": ["redteam.review_s2_gate_a_ledger"]}
 {"time": "2026-12-09T18:57:34Z", "run_id": "48379895128", "sha": "16d9845de6f3115227f9a9d9dcfbf8cac3835c21", "verdict": "FAIL", "ran": ["infra.team_structure"], "failing": ["redteam.review_s2_gate_a_ledger"]}
 {"time": "2026-12-09T19:04:15Z", "run_id": "48381293058", "sha": "1d1dabf6c149c0788ad9af252fc2e9a076fe385d", "verdict": "FAIL", "ran": ["infra.team_structure"], "failing": ["redteam.review_s2_gate_a_ledger"]}
+{"time": "2026-12-09T19:06:15Z", "run_id": "48381687595", "sha": "b9ecd6afb23ac1623f19e02cf9946de46e983040", "verdict": "FAIL", "ran": ["infra.team_structure"], "failing": ["redteam.review_s2_gate_a_ledger"]}
