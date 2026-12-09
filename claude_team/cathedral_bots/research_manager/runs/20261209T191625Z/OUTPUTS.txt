@@ -1,0 +1,5 @@
+p bounds 0.418956551288277 0.4190354070724823 neutral comparator trial lower 0.10337752903038236
+charge one Schur endpoint upper ratio 0.9564547232266472 chosen bound 0.96 margin 0.0035452767733528904
+other sector negative-log gap lower 0.045788 full gap > 0.04
+common tetrahedral fixed-space dimension 0
+PASS: conditional full active transfer gap; not a physical mass or charge normalization
