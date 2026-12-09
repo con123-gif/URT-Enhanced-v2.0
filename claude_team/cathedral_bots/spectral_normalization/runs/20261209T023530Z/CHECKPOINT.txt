@@ -1,0 +1,155 @@
+# Q161 normalized conditional current covariance and direct Wilson marginal
+
+Conditional local computational result. Manager replay requested. No RH work, no gate closure.
+
+Provenance: read newtons-cathedral claude_team/STATE.md dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and opening docs/RESEARCH_STATE.md 3e308e61b16e9b270f3ad036d564d14143ebaafd. Inspected seven Dec 8 source-package reports and prior worker checkpoints (spectral_normalization/runs/20261209T012859Z/CHECKPOINT.txt blob 268967c815948c834f961e14ccaa1ce905122780; gauge_pole/runs/20261209T021609Z/CHECKPOINT.txt blob b05cb61d10924cb4eb4c6090ff77aa96d3254582; source_interactions/runs/20261209T021153Z/REPORT_AND_CERTIFICATE.md). Manager 020947Z bundle header inspected, not replayed. Private title search returned none; recent checkpoint metadata listing and materialization succeeded. No comprehensive historical audit. Original spectrum and saddle reused, no new source import or CI.
+
+## Proof and construction
+Native Q161 action S=-sum_q c_q/2 sum_m log det(h_q(A)^2+kappa^2 mu_m), q=1,2/3,1/3 and c=6,18,18, all 888 masses and 11 links on 6x2^3 antiperiodic time. No bare action, fitted parameters, target or Delta. kappa=0 and .005 inherited sensitivity controls, not selected. Unit-charge six-link Wilson rectangle X uses physical time displacement (2,-1,-1,-1), averages eight paths, k=(pi,pi,pi,0), geometrical factor 1/4. j=gradient Im X at stable saddle; v=H^+j/sqrt(j^TH^+j), v^THv=1. In lifted gauge quotient A=A0+b+zv with b^THv=0. Fix b-domain D to the centered maximal-tree principal chart intersection. Free toron control includes all torons; fixed toron control eliminates four uniform toron directions but retains every nonstatic mode. Draw b from projected Gaussian with covariance H^+ and retain inside D. The exact density ratio at z=0 is exp[-S(A0+b)+S(A0)+b^THb/2]; constant Jacobian cancels. This defines normalized conditional integral Z(z)=int_D exp[-S(A0+b+zv)] db, with the domain fixed in z. Differentiation yields F''=E S_vv-Var(S_v) with F=-log Z, where integrable; even multiplicities give smooth polynomial density even at isolated determinant zeros. Directional Hessian from force difference h=.025, independent second difference of F by log reweight at z=+/- .25. Coordinate z is Gaussian normalized, not charge normalization. No moving-boundary term for this chosen local measure; it is NOT the exact global compact marginal. The shifted slices may leave the principal chart. Native history appears as fixed factorized mass term, not independently fluctuating vertices. Inherited numerical 43-class mass compression is not interval certified.
+
+Second route: integrate bounded product D x [-r,r], with r=6 or 8 numerical controls, z by Gauss-Legendre 24/40 nodes. Weight b by exact conditional partition times previous importance ratio. Total variance E_b Var_z X + Var_b E_z X = E|X|²-|EX|² exactly in this local normalized model. X is nonlinear unit-charge exponential. 4pi/(|k_spatial|² Var X) is only a finite parity-mode diagnostic, NOT physical alpha. Reciprocal local curvature is not identical to nonlinear Wilson variance. No physical selection of cutoff, kappa or chart.
+
+## Exact principal output lines
+Screen columns ESS,current,seagull,covariance,F'',F_fd,conditional Wilson,max_tree,finite diagnostic inverse:
+.005 free [63.24702658930634,0.0005976654944934059,0.9970575857477707,7.849527150297993e-05,0.9969790904762678,0.9969788498086416,4.029057227727026e-08,1.5428381081446108,2619.277153700352]
+.005 fixed [94.8066604250101,-0.00034716708560640896,0.9950227856349669,8.00619699008586e-05,0.9949427236650661,0.9949422875143341,4.9592853164366395e-08,0.5575305616831674,2613.927182857346]
+0 free [103.97734600758788,0.0018812247133923614,0.9967461920205245,8.212266019818086e-05,0.9966640693603264,0.9966638287431806,5.4592748671524005e-08,1.164467450945663,2623.460213016185]
+0 fixed [90.56861212096533,-0.0007237885360800095,0.9955045706515973,0.00010012585499931344,0.995404444796598,0.9954039310896974,4.054449935913439e-08,0.5249200181856915,2620.144577359328]
+
+512 independent Gaussian nuisance draws retained (4x128). 12 local force/Hessian difference checks passed, max error below 3e-6. Native Ward and HMC reversibility setup checks passed. Covariance is positive but only ~0.008-0.010% of reference curvature; seagull accounts for most of the ~0.3-0.5% change. No global coverage or certified numerical uncertainty.
+
+Marginal configs (r,n)=(6,24),(8,24),(8,40), columns ESS,within,between,total,direct,absmean,zvar,finite diagnostic inverse:
+.005
+[[14.277086742129216,0.00023846416251703268,6.810722924157646e-08,0.00023853226974627427,0.0002385322697462743,6.96339707260487e-05,1.00299605173023,2668.9041824183832],
+[14.277086725141796,0.00023846496820288494,6.810741089435377e-08,0.0002385330756137793,0.0002385330756137793,6.963401899558887e-05,1.0029994321929614,2668.895165710117],
+[14.277086741775259,0.0002384641806295131,6.81072340532338e-08,0.00023853228786356633,0.00023853228786356636,6.963397102674266e-05,1.0029961282236441,2668.903979706553]]
+0
+[[8.877427289642728,0.00023834839054672383,6.085355081849583e-08,0.00023840924409754234,0.00023840924409754236,8.332926951406009e-05,1.0040210441474862,2670.2814095040535],
+[8.877427260706945,0.00023834918565533692,6.08537047296952e-08,0.00023841003936006663,0.00023841003936006665,8.332951389644631e-05,1.0040243853153368,2670.2725022670097],
+[8.877427287439888,0.00023834840897884205,6.085355480937689e-08,0.00023840926253365142,0.00023840926253365148,8.332927419340664e-05,1.0040211221075235,2670.281203012079]]
+Relative 24/40 errors 3.3024888161925503e-06 and 3.2583734665969644e-06; cutoff 6/8 differences 7.595320627995505e-08 and 7.732966789131268e-08. All variance identities passed. 16 independent backgrounds per control, 2816 determinant quadratures. Split variability exceeds difference between kappa controls; no statistically established history screening. Initial marginal run failed because quadrature weight w shadowed spectral weights; renamed qw, discarded failed run. Corrected 48-background attempt timed out after 32; reran 16. No acceptance criteria relaxed. Private checkpoint contains all exact logs, splits and raw arrays. Public code has only comment/docstring edits relative to executed scripts. No independent validation.
+
+## Replay
+Copy screen.py and marginal.py into prior dependency bundle. Python 3 NumPy SciPy, OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1. Run python -u screen.py 6 128 .005 .18 5 and repeat with 0; python -u marginal.py 6 16 .005 .18 5 and repeat with 0. Dependencies from gauge_pole certificate_bundle.py at commit e4e3c00424ab64ecfe605f3b7f365ab2c9661002 and hmc.py from b480f9d99bf1f747f1145ee50919bef05412949f; prior spectral checkpoint 012859Z supplies detailed provenance. Check SHA256:
+944bc2ee2cf1ce7fc0996ff94ed90335528112f2e000c4f34f26f4112aee7d58 hmc.py
+0f7975a3fc2d9e0bb0ca701be28b08d8d2c9fb867b3cccb50ebd5198fdec7eac volume.py
+2712595a5f377147eeda9a47c6bcc2bd495d1878a3e6d3559d6eb36dd07c96d6 vacuum.py
+645a2054d05b628f9077c83b7c7ddb558f3a023741f2a379a98f8ea217a69f5a native.npz
+f851a7494f4c0d2956943ef85887493ee9e02135d01a50dbd5e2028e365cd3c9 results.json
+748b675f7e7f5add3ae1daae4751ea520818b8308be55be4ba1ffd97bfacf016 spectrum.py
+spectrum.py REPO_ROOT regenerates native inputs from original source. Exact private bundle includes dependencies.
+
+## Next repair and manager handoff
+Use importance resampling to initialize exact full compact HMC, then derive periodic source-coordinate conditional updates including correct boundaries. Static time block reduction from gauge-pole worker must not discard nonstatic b. Source worker: derive local history pair/antipair amplitude with compact Gauss projection and normalized common action, expose actual current operator; replace fixed spectral history with genuine joint fluctuation covariance. No conclusion about full physical coupling from this conditional gauge-only test. No notification candidate. Preserve original sources and RH archives.
+
+BEGIN_FILE screen.py
+"""Q161 connected-current screening, conditional local chart only."""
+from pathlib import Path
+p=Path(__file__).with_name('hmc.py')
+exec(compile(p.read_text().split('# Exact compact Stein control')[0],str(p),'exec'))
+ph=np.exp(-1j*ids@obs[0][3]).real/np.sqrt(V)
+es=dst[:,0]; endt=walk
+
+def angles(a):
+ path=a[:,3:]+a[dst[:,3:],comp]
+ return path+a[endt,0,None]-path[es]-a[:,0,None]
+
+def X(a):return ph@np.exp(1j*angles(a)).mean(axis=1)/4
+j=np.zeros_like(a0)
+for x in range(V):
+ for b,c in zip(range(3,11),comp):
+  f=ph[x]/32
+  j[x,b]+=f;j[dst[x,b],c]+=f;j[endt[x],0]+=f
+  j[es[x],b]-=f;j[dst[es[x],b],c]-=f;j[x,0]-=f
+v=apply(np.linalg.inv(K),j);var=np.sum(j*v);v/=np.sqrt(var)
+assert abs(np.sum(v*apply(H,v))-1)<1e-10 and abs(var-obs[0][2])<1e-12
+hv=apply(H,v)
+perp=lambda b:b-v*np.sum(b*hv)
+for free in [True,False]:
+ rng=np.random.default_rng(202612090235+(0 if free else 100000)+int(kap*1000))
+ center=a0.copy();s0,g0=force(center);print('source derivative',np.sum(g0*v),'Gaussian variance',var,'torons free',free,flush=True)
+ arr=[]; h=.025; t=.25
+ for it in range(N):
+  b=apply(noise,rng.normal(size=center.shape))
+  if not free:b=move(b)
+  b=perp(b)
+  assert abs(np.sum(b*hv))<1e-10
+  if not in_chart(b):continue
+  a=center+b;s,g=force(a);jp=np.sum(g*v)
+  sp,gp=force(a+h*v);sm,gm=force(a-h*v)
+  cur=np.sum((gp-gm)*v)/(2*h)
+  pp=action(a+t*v)-s;pm=action(a-t*v)-s
+  logw=-(s-s0-quad(b));arr.append([logw,jp,cur,pp,pm,abs(X(a))**2,np.max(abs(tree(b)))])
+  if it%32==31:print('draw',it+1,'kept',len(arr),'elapsed',time.monotonic()-start,flush=True)
+ r=np.array(arr);np.save(base/f'screen_{kap}_{free}.npy',r)
+ from scipy.special import logsumexp
+ def stats(r):
+  w=np.exp(r[:,0]-logsumexp(r[:,0]));jj=r[:,1];avg=w@jj; cv=w@((jj-avg)**2);hess=w@r[:,2]; eff=hess-cv
+  fd=-(logsumexp(r[:,0]-r[:,3])+logsumexp(r[:,0]-r[:,4])-2*logsumexp(r[:,0]))/t**2
+  return np.array([1/(w@w),avg,hess,cv,eff,fd,w@r[:,5],w@r[:,6],4*np.pi*eff/(sum(obs[0][3][1:]**2)*var)])
+ print('columns ESS current seagull covariance effective F_fd conditional Wilson max_tree diagnostic inverse',flush=True)
+ print('stats',stats(r).tolist(),'n',len(r),'max weight fraction',float(np.exp(r[:,0].max()-logsumexp(r[:,0]))),flush=True)
+ for rr in np.array_split(r,4): print('split',stats(rr).tolist(),flush=True)
+ assert np.all(np.isfinite(stats(r)))
+ for i in range(3):
+  b=perp(apply(noise,rng.normal(size=center.shape)));a=center+b
+  s,g=force(a);sp,gp=force(a+h*v);sm,gm=force(a-h*v);cur=np.sum((gp-gm)*v)/(2*h)
+  fd=(sp+sm-2*s)/h**2
+  print('local directional Hessian FD',cur,fd,flush=True);assert abs(fd-cur)<.003
+ print('local identities passed; importance overlap and stability assessed separately',flush=True)
+
+END_FILE
+BEGIN_FILE marginal.py
+"""Q161 connected-current screening, conditional local chart only."""
+from pathlib import Path
+p=Path(__file__).with_name('hmc.py')
+exec(compile(p.read_text().split('# Exact compact Stein control')[0],str(p),'exec'))
+ph=np.exp(-1j*ids@obs[0][3]).real/np.sqrt(V)
+es=dst[:,0]; endt=walk
+
+def angles(a):
+ path=a[:,3:]+a[dst[:,3:],comp]
+ return path+a[endt,0,None]-path[es]-a[:,0,None]
+
+def X(a):return ph@np.exp(1j*angles(a)).mean(axis=1)/4
+j=np.zeros_like(a0)
+for x in range(V):
+ for b,c in zip(range(3,11),comp):
+  f=ph[x]/32
+  j[x,b]+=f;j[dst[x,b],c]+=f;j[endt[x],0]+=f
+  j[es[x],b]-=f;j[dst[es[x],b],c]-=f;j[x,0]-=f
+v=apply(np.linalg.inv(K),j);var=np.sum(j*v);v/=np.sqrt(var)
+assert abs(np.sum(v*apply(H,v))-1)<1e-10 and abs(var-obs[0][2])<1e-12
+hv=apply(H,v)
+from scipy.special import logsumexp
+from numpy.polynomial.legendre import leggauss
+perp=lambda b:b-v*np.sum(b*hv)
+rng=np.random.default_rng(202612090240+int(kap*1000));rows=[]
+configs=[(6.,24),(8.,24),(8.,40)]
+quadratures=[(r*leggauss(n)[0],r*leggauss(n)[1]) for r,n in configs]
+for it in range(N):
+ b=perp(apply(noise,rng.normal(size=a0.shape)))
+ if not in_chart(b):continue
+ a=a0+b;s=action(a);logwb=-(s-S0-quad(b));out=[]
+ for zz,ww in quadratures:
+  da=np.array([action(a+z*v)-s for z in zz]);xx=np.array([X(a+z*v) for z in zz]);lw=np.log(ww)-da;L=logsumexp(lw);qw=np.exp(lw-L);mx=qw@xx;vv=qw@(abs(xx-mx)**2)
+  out.append([logwb+L,mx.real,mx.imag,vv,qw@(abs(xx)**2),qw@zz,qw@(zz**2)])
+ rows.append(out)
+ if it%8==7:print('background',it+1,'kept',len(rows),'elapsed',time.monotonic()-start,flush=True)
+r=np.array(rows);np.save(base/f'marginal_{kap}.npy',r)
+def stats(r):
+ out=[]
+ for data in r.transpose(1,0,2):
+  w=np.exp(data[:,0]-logsumexp(data[:,0]));x=data[:,1]+1j*data[:,2];mean=w@x;within=w@data[:,3];between=w@(abs(x-mean)**2);tot=within+between;direct=w@data[:,4]-abs(mean)**2
+  assert abs(direct-tot)<1e-12
+  zvar=w@data[:,6]-(w@data[:,5])**2
+  out.append([1/(w@w),within,between,tot,direct,abs(mean),zvar,4*np.pi/(sum(obs[0][3][1:]**2)*tot)])
+ return np.array(out)
+print('configs',configs,'columns ESS within between total direct absmean zvar diagnostic inverse',flush=True)
+print('stats',stats(r).tolist(),flush=True)
+for s in np.array_split(r,4):print('split',stats(s).tolist(),flush=True)
+assert np.all(np.isfinite(stats(r)))
+print('relative 24/40 order total difference',abs(stats(r)[1,3]/stats(r)[2,3]-1),'6/8 cutoff difference',abs(stats(r)[0,3]/stats(r)[2,3]-1),flush=True)
+print('ALL variance identities passed; finite local domain only',flush=True)
+
+END_FILE
