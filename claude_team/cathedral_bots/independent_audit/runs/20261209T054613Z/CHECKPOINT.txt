@@ -1,0 +1,305 @@
+===== BEGIN FILE REPORT.md =====
+# Winding-resolved NOV7 decay recycling: near-threshold selection and linewidth audit
+Run 20261209T054613Z. Manager independent review requested. CONDITIONAL construction; no physical gate closure, no RH work.
+
+## Source and coordination
+Read `claude_team/STATE.md` blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and the first 80 lines of `docs/RESEARCH_STATE.md` (native H64 and Q161 statements). Read all seven Dec8 source package report openings (Gate A, curvature bridge, phase response, original selective transfer, logistic rail, native curvature, exchange/charge); recovered `cathedral_constructed_joint_dynamics_2026_11_07.py` from the original-action package and independently verified Git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Prior private worker search returned hidden selector 054029Z and others. Read sibling hidden_selector/runs/20261209T054029Z/CHECKPOINT.txt (2dba4cde836d4cc6e8faea8f99100ccba82ecbdd), source_interactions/runs/20261209T052020Z/CHECKPOINT.md (f896e91b67c98c71f56f4491a7aa099f2b01df51), previous audit 044756Z report (ab1dedb73704ae8374780af8e320ba876dbe4cb4), and manager 052146Z bundle header (4eea48b532107dc48032a2bdac575f9967969e2a; compressed report not decoded). Followed hidden-selector requested repair rather than duplicate previous stability/charge audits. No claim of synchronous manager approval. No measured inputs or target values used in calculation. The numerical code tests the sibling reported outputs only after constructing the underlying operators, not as targets for choosing parameters.
+
+## Derivation and repair
+Canonical external Lorentzian particles, unpolarized P3/P5 parents at rest, equal stripped cubic gains, charge-2 -> two charge-1 decays. These are explicit hypotheses, not native real-time identifications. In particular original NOV7 has Delta-weighted terms which are deliberately not read/executed. The original Hbits eigenvalues of P3/P5 are 18,16 (NOT complementary face eigenvalues 3,5). The geometry vertex kernel is the original D^2+Cbridge vertex restriction; project into all portal-active whole eigenspaces via C Plinear. The charge-q clock contribution is r^2|1-exp(i(q theta-2pi m/24))|^2. The cubic tensor T_aij from the hidden eigenspace and two portal eigenspaces is contracted independently by square-root polarization density matrices. Ordered decay channel weights are norm(T)^2/4 times the two-body momentum, normalized per parent event. A daughter is drawn from each of two independent decays; same-event entanglement and correlations not modeled.
+
+For a pair of daughters with masses a,b, lab energies e,f and momenta q,p, invariant mass squared s(z)=a^2+b^2+2(ef-qp z), relative cosine z uniform in [-1,1] in mixed control. For fixed W=(m+h) mod 24, parent sector s has squared mass d=M_s(W)^2. Let l=s(1), h=s(-1). On-shell angular integral of an even normalized Lorentzian rho_eps(u)=eps/[pi(u^2+eps^2)] is
+  (1/2) integral_{-1}^1 rho_eps(s(z)-d) dz
+  = [atan((h-d)/eps)-atan((l-d)/eps)]/(4 pi qp).
+Thus strict interior weight is 1/(4qp), exact endpoint half that, outside zero. A daughter pair taken from matching decay shells is algebraically at the upper endpoint: e+f=M, p=q, s(-1)=M^2. Raw floating strict comparisons cannot reliably exclude it. Endpoints are not generic continuum events here because momenta are discrete shells. A symmetric line shape provides an explicit prescription; a different physical spectral model could select a different limiting value. The first independent assertion against the sibling mixed odds failed. Robust endpoint exclusion makes the P3-P3 kernel .0012276759707535 rather than .00130453, while cross and P5-P5 strict entries agree to printed digits. This is consistent with floating treatment of exact thresholds (not claiming bitwise reconstruction of sibling code). Physical symmetric endpoint prescription recovers the finite-width limit to 1.53e-8 relative error at eps=1e-9 for the cross pool. Do not equate strict-exclusion result with the physical width limit.
+
+For convex cavity with vacuum inflow, stationary collisionless density along a ray equals uniform emission times L/v; common volume and overall radius factors cancel from normalized events. G(z)=E[L(x,u)L(x,v)|u.v=z] computed with independent 65536 scrambled Sobol points, seed 7027, 101 cosine nodes, exact planar ray intersections. Sphere control validates known mean 3/4 and endpoint means 2/5,4/5. Combine polarization squared norm, flux 1/(ef), and ray residence e f/(qp) to get cavity kernel G(z)/(4q^2 p^2) times event weights and the endpoint prescription. This is the sibling construction, independently implemented.
+
+New construction: retain all 48 parent types (2 sectors x 24 windings) and exact modular winding at inverse production; do NOT reset winding to the lowest mode. Define tensor K_ab,c from two independent daughter pools a,b, output c=(sector,W), and normalized map F_c(x)=sum_ab x_a x_b K_ab,c / sum_ab,c x_a x_b K_ab,c. Positive kernel implies map preserves simplex wherever denominator positive; fixed point obtained by iteration. At an interior numerical fixed point derivative J=(D-x 1^T D)/sum w, D_ci=2 sum_j K_ij,c x_j; spectral radius <1 gives local asymptotic stability if fixed point exact, numerical evidence only here. Event composition is not number composition: for rest parents with balance J_c=Gamma_c n_c, n_c proportional x_c/Gamma_c. We also compute production kinetic energy E=e+f-M_c, a direct measure of cost of imposing rest reset. No claim of conservation under rest reset; a physical reservoir must take this kinetic energy. All 48 parent types have nonzero open-channel widths. Charge and internal winding conserved at vertices; external four-momentum exactly on-shell for sharp events. Particle number not conserved by decay/inverse decay. Emission strengths, spatial confinement, optical thickness and rest reset not native.
+
+## Results and why this is a useful constructive candidate
+8 active spatial branch eigenvalues as sibling, rest widths .00754474562254337 and .000598791177944396, ratio 12.5999612226. Independent cavity G(-1,0,1)=(.28504337,.40196219,.57058925). Fixed-input two-pool strict odds .11008705 mixed and .04017638 ico; half endpoint odds .09295971 and .03150397 respectively. With half endpoint, only 22.0% mixed /24.8% cavity outputs retain lowest winding; mean output kinetic energy .21487/.19650. Lowest winding reset therefore discards most outputs, independently of the hidden ratio.
+
+Full 48-state map, four distinct initial distributions, convergence residual <1e-12 and agreement <1e-9. Mixed event odds .06091278261806, number odds .79591722046570, local derivative radius .68069232812707. Cavity event odds .000958814312457, number odds .01325664958726, local derivative radius .04491747556237. About 98.02% of cavity events select winding 9, not 18; mean KE .00420 and 97.97% endpoint contributions. Sphere full control nearly identical (.0009648413 event odds, .0133400826 number odds, .980097 winding9 mass). This reveals a concrete residence-time-driven near-threshold selection mechanism rather than a special polyhedron shape effect. No Delta or experimental values were used. No proof of universal attraction, interval-certified fixed point or physical identity.
+
+Key competing effect: P3 winding 9 has a very slow decay branch q=.00630481881, v=.00247753848, angular squared-mass range 4q^2=.000159002961. The original conditional on-shell approximation creates a strong enhancement ~1/q^2 in cavity inverse rates, after the two forward branching weights ~q^2 are combined with q^-4. For upper endpoint with equal q, exact Lorentzian fraction relative to half-limit is (2/pi) atan(4q^2/eps); this is independent of target and explains why line broadening is decisive. For illustration only, choosing canonical unit stripped cubic gain gives M Gamma=.03888699, not a native prediction of linewidth. Its slow-channel fraction is .00260303. Independent 12-node angular quadrature in arctan coordinates for the local winding9 pair kernel yields at that width total .02959 and dominant winding9 .01034 of sharp result, sector odds .03884 rather than .00092168. The narrow control eps=1e-9 reproduces the sharp local tensor at ~8e-6 relative total. Thus there is a feasible dynamical mechanism to explore (threshold and residence enhancement), but the extreme selection relies on a linewidth much narrower than the kinematic angular range. Finite-width controls are not fitted, and the constant Lorentzian spectral model is only a diagnostic; it does not supply an off-shell energy-conserving field theory. The original full 48-state broadened cavity run timed out; only sphere full and local width controls are complete, no extrapolated result asserted.
+
+## Reproduction / next
+Python 3 NumPy/SciPy/git. `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py`; `OPENBLAS_NUM_THREADS=1 python -u audit.py nov7.py`; same with diagnose.py. Both final runs passed. initial_failure.txt records the failed cross-check; diagnose_partial.txt records incomplete broad attempt. The final diagnostic code replaces that incomplete broad sweep with local controls; no tolerance relaxed to claim agreement. Numerical thresholds 2e-10 for endpoint classification and 1e-12 for portal Gram are computational, not physical constants. No independent CI review or manager validation. Next manager/hidden selector: independently replay sharp kernel, derive linewidth from native canonical self-energy (including gain and wave spectral normalization, without Delta), and solve finite-age, finite-opacity transport with winding/momentum retained. One explicit finite-age repair is F(x,u,t)=j min(t,L(x,-u)/v), which regularizes the q->0 residence enhancement without ad hoc clipping; a full calculation still requires age/escape and injection dynamics from physical geometry. Do not equate event odds with hidden KMS odds. Neither physical gate closed; no user-facing notification. All old archives unchanged.
+
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE audit.py =====
+#!/usr/bin/env python3
+"""Independent extension of native NOV7 decay recycling: winding-resolved transfer.
+Usage: OPENBLAS_NUM_THREADS=1 python audit.py nov7.py
+Hypotheses: equal stripped gains, Lorentzian scalar particles, unpolarized rest
+parents, independent daughter collisions, same geometry all windings. No target input.
+"""
+import sys,subprocess
+from pathlib import Path
+import numpy as np
+from scipy.spatial import ConvexHull
+from scipy.stats import qmc
+from scipy.optimize import brentq
+src=Path(sys.argv[1]);assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(l for l in src.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),ns);assert 'Delta' not in ns
+N=ns['N'];ind=np.concatenate([np.arange(g['offset'],g['offset']+g['V']) for g in ns['geom'].values()]);L=(ns['D']@ns['D']+ns['Cbridge'])[np.ix_(ind,ind)];R=ns['C']@ns['Plinear'];ev,U=np.linalg.eigh(L);groups=np.split(np.arange(len(ev)),np.flatnonzero(np.diff(ev)>1e-8)+1);groups=[g for g in groups if np.linalg.norm(R@U[:,g])>1e-9];B=[R@U[:,g] for g in groups];l=np.array([ev[g[0]] for g in groups]);nB=len(B);shift=lambda charge:ns['r']**2*abs(1-np.exp(1j*(charge*ns['theta']-2*np.pi*np.arange(N)/N)))**2
+x=np.sqrt(l[:,None]+shift(1));y=np.sqrt(np.array([18,16])[:,None]+shift(2));k0=np.argmin(y[0]);assert k0==np.argmin(y[1]);print('branches',l,'dimensions',[b.shape[1] for b in B],'k0',k0,flush=True)
+# Daughter polarization: reduce tensor over parent and other daughter.
+V=[np.linalg.eigh(ns[k])[1][:,-4:] for k in ['P3','P5']];T=[[[np.einsum('fa,fi,fj->aij',v,b,c,optimize=True) for c in B] for b in B] for v in V]
+pol=[];types={};G=np.zeros((2,nB,nB))
+for s in range(2):
+ for i in range(nB):
+  for j in range(nB):
+   t=T[s][i][j];g=np.sum(t*t)/4;G[s,i,j]=g
+   if g>1e-12:
+    a=t.transpose(1,0,2).reshape(t.shape[1],-1);d=a@a.T;d/=np.trace(d);assert np.linalg.eigvalsh(d).min()>-1e-12
+    types[s,i,j]=len(pol);pol.append((i,d))
+H=np.zeros((2,len(pol),len(pol)))
+for i,(a,d) in enumerate(pol):
+ for j,(b,f) in enumerate(pol):
+  for s in range(2):
+   # Contract with square roots, independent of sibling einsum.
+   ed,ud=np.linalg.eigh(d);ef,uf=np.linalg.eigh(f);sd=(ud*np.sqrt(np.maximum(ed,0)))@ud.T;sf=(uf*np.sqrt(np.maximum(ef,0)))@uf.T
+   H[s,i,j]=sum(np.linalg.norm(sd@t@sf,'fro')**2 for t in T[s][a][b])
+assert np.max(abs(H-H.transpose(0,2,1)))<1e-11
+# each row: branch, winding, polarization label, q,E,weight
+pools=[];width=[]
+for s in range(2):
+ for k in range(N):
+  M=y[s,k];rows=[]
+  for (ss,i,j),t in types.items():
+   if ss!=s:continue
+   for m in range(N):
+    a=x[i,m];b=x[j,(k-m)%N];
+    if a+b>=M:continue
+    q=np.sqrt((M*M-(a+b)**2)*(M*M-(a-b)**2))/(2*M);rows.append((i,m,t,q,np.hypot(a,q),G[s,i,j]*q))
+  z=np.array(rows);width.append(z[:,-1].sum()/(4*np.pi*N*M*M));z[:,-1]/=z[:,-1].sum();pools.append(z)
+width=np.array(width);ix=[k0,N+k0];print('lowest rest widths',width[ix], 'ratio',width[ix[0]]/width[ix[1]],'channels',[len(pools[i]) for i in ix], 'all range',width.min(),width.max(),flush=True)
+# independent scrambled Sobol cubature for transparent convex cavity: L(x,u)L(x,v).
+# Distances all in unit circumradius units. Controls sphere and opposite endpoints.
+def cavity(power,kind):
+ a=qmc.Sobol(6,scramble=True,seed=7027).random_base2(power);pos=2*a[:,:3]-1;v=ns['verts']['icosahedron'];v=v/np.linalg.norm(v[0]);eq=ConvexHull(v).equations
+ keep=(np.max(pos@eq[:,:3].T+eq[:,3],axis=1)<0) if kind=='ico' else (np.sum(pos*pos,axis=1)<1);pos=pos[keep];a=a[keep];mu=2*a[:,3]-1;phi=2*np.pi*a[:,4];az=2*np.pi*a[:,5];sin=np.sqrt(1-mu*mu)
+ u=np.c_[sin*np.cos(phi),sin*np.sin(phi),mu];b=np.c_[-mu*np.cos(phi),-mu*np.sin(phi),sin]*np.cos(az[:,None])+np.c_[-np.sin(phi),np.cos(phi),np.zeros(len(phi))]*np.sin(az[:,None]);assert np.max(abs(np.sum(u*b,axis=1)))<1e-12
+ if kind=='ico':
+  dist=-(pos@eq[:,:3].T+eq[:,3])
+  def ray(d):
+   den=d@eq[:,:3].T;return np.min(np.divide(dist,den,out=np.full_like(den,np.inf),where=den>0),axis=1)
+ else:
+  def ray(d):
+   z=np.sum(pos*d,axis=1);return -z+np.sqrt(z*z+1-np.sum(pos*pos,axis=1))
+ t=ray(u);zz=np.linspace(-1,1,101);g=np.array([np.mean(t*ray(z*u+np.sqrt(1-z*z)*b)) for z in zz]);print('cavity',kind,power,len(t),t.mean(),g[[0,50,100]],flush=True)
+ if kind=='sphere':assert abs(t.mean()-.75)<.006 and abs(g[0]-.4)<.006 and abs(g[-1]-.8)<.008
+ return zz,g
+geo=cavity(16,'ico');sphere=cavity(16,'sphere');
+# exact angular delta factor, strict interior vs half endpoint from even delta regularization.
+# Winding W is conserved in the forward and inverse event. Returned parent is NOT reset.
+# Reconstruct parent lab energy and momentum from sum of daughter four-momenta.
+def kernel(A,B,geo=None,half=False,epsilon=0):
+ i,m,t=A[:,:3].astype(int).T;j,h,u=B[:,:3].astype(int).T;q,e,r=A[:,3:].T;p,f,v=B[:,3:].T
+ W=(m[:,None]+h)%N;qp=q[:,None]*p;ef=e[:,None]*f;Q=r[:,None]*v;E=e[:,None]+f
+ lo=x[i,m,None]**2+x[j,h]**2+2*(ef-qp);hi=lo+4*qp
+ out=np.zeros((2,N));ke=np.zeros_like(out);edge=np.zeros_like(out)
+ for s in range(2):
+  M=y[s,W];d=M*M;tol=2e-10
+  interior=(d>lo+tol)&(d<hi-tol);endpoint=(abs(d-lo)<=tol)|(abs(d-hi)<=tol)
+  if epsilon:
+   # Lorentzian normalized in invariant mass squared, integrated over z.
+   fac=(np.arctan((hi-d)/epsilon)-np.arctan((lo-d)/epsilon))/np.pi
+  else:fac=interior.astype(float)+(.5 if half else 0)*endpoint
+  amp=H[s,t[:,None],u];weight=Q*amp*fac/(4*qp*ef)
+  if geo is not None:
+   assert not epsilon
+   z=np.clip(1-2*(d-lo)/(hi-lo),-1,1);weight*=np.interp(z,geo[0],geo[1])*ef/qp
+  # exact s=E^2-|P|^2; KE nonnegative on support.
+  if not epsilon:assert np.all((E-M)[weight>1e-15]>-1e-10)
+  out[s]=np.bincount(W.ravel(),weight.ravel(),minlength=N);ke[s]=np.bincount(W.ravel(),(weight*(E-M)).ravel(),minlength=N);edge[s]=np.bincount(W.ravel(),(weight*endpoint).ravel(),minlength=N)
+ return out.ravel(),ke.ravel(),edge.ravel()
+
+def tensor(pools,geo=None,half=False):
+ n=len(pools);K=np.zeros((n,n,2*N));J=np.zeros_like(K);D=np.zeros_like(K)
+ for a in range(n):
+  for b in range(a,n):
+   K[a,b],J[a,b],D[a,b]=kernel(pools[a],pools[b],geo,half);K[b,a]=K[a,b];J[b,a]=J[a,b];D[b,a]=D[a,b]
+ return K,J,D
+
+def mix(K,z):return np.einsum('i,j,ijk->k',z,z,K,optimize=True)
+def scalar_root(K):
+ KK=K.reshape(2,2,2,N).sum(axis=-1)
+ def step(z):
+  v=mix(KK,np.array([1-z,z]));return v[1]/v.sum()
+ z=brentq(lambda z:step(z)-z,0,1);return z,z/(1-z),KK
+# Reproduce two fixed-winding pools with independent code. Then compare endpoint convention.
+for name,g in [('mixed',None),('ico',geo),('sphere',sphere)]:
+ for half in [False,True]:
+  K,J,D=tensor([pools[i] for i in ix],g,half);z,odds,KK=scalar_root(K);a=np.array([1-z,z]);w=mix(K,a);j=mix(J,a);d=mix(D,a)
+  print('fixed input',name,'half',half,'odds',odds,'matrix',KK.tolist(),'output k0 fraction',w[ix].sum()/w.sum(),'endpoint fraction',d.sum()/w.sum(),'mean KE',j.sum()/w.sum(),flush=True)
+  if name=='mixed' and not half:print('strict robust versus sibling raw float odds difference',odds-.10306400242273808)
+  if name=='ico' and not half:print('strict robust versus sibling raw float odds difference',odds-.03649633267109444)
+# finite symmetric linewidth -> half-weight limit. Compare absolute K not just normalized odds.
+a,b=[pools[i] for i in ix];kh=kernel(a,b,None,True)[0];kz=kernel(a,b,None,False)[0]
+for eps in [1e-3,1e-5,1e-7,1e-9]:
+ k=kernel(a,b,None,False,eps)[0];err=np.linalg.norm(k-kh)/np.linalg.norm(kh);print('Lorentzian epsilon',eps,'relative half limit error',err,flush=True)
+assert err<1e-4
+# Full winding model. Still conditional rest thermalization; no re-injection at k0.
+for name,g in [('mixed',None),('ico',geo)]:
+ K,J,D=tensor(pools,g,True);sol=[]
+ for start in [np.ones(2*N)/(2*N),np.eye(2*N)[ix[0]],np.eye(2*N)[ix[1]],np.random.default_rng(792).dirichlet(np.ones(2*N))]:
+  a=start.copy()
+  for it in range(1000):
+   w=mix(K,a);b=w/w.sum()
+   if np.linalg.norm(b-a,1)<1e-12:break
+   a=b
+  sol.append(b)
+  print('full',name,'iterations',it,'residual',np.linalg.norm(b-a,1),'odds',b[N:].sum()/b[:N].sum(),'k0 fraction',b[ix].sum(),flush=True)
+  assert it<999
+ a=sol[0];assert max(np.linalg.norm(b-a,1) for b in sol)<1e-9
+ w=mix(K,a);j=mix(J,a);d=mix(D,a);num=a/width;num/=num.sum()
+ # tangent derivative on normalization simplex: derivative formula, stability locally.
+ M=2*np.einsum('j,ijk->ki',a,K);jac=(M-np.outer(a,M.sum(axis=0)))/w.sum();rho=max(abs(np.linalg.eigvals(jac)));assert rho<1
+ print('full stationary',name,'event odds',a[N:].sum()/a[:N].sum(),'number odds',num[N:].sum()/num[:N].sum(),'local rho',rho,'mean KE',j.sum()/w.sum(),'endpoint fraction',d.sum()/w.sum(),'winding event marginal',a.reshape(2,N).sum(axis=0).tolist(),flush=True)
+ # Optional finite-volume driven linear generation approximation: normalized derivative verifies tangent stability only.
+print('PASS',flush=True)
+
+===== END FILE audit.py =====
+
+===== BEGIN FILE diagnose.py =====
+# Reuse definitions only, no previous output fitting.
+from pathlib import Path
+exec(Path(__file__).with_name('audit.py').read_text().split('# Reproduce two fixed-winding pools')[0])
+for i,A in enumerate(pools):
+ k=np.argmin(A[:,3]);a=A[k];
+ if i in [9,18,33,42] or a[3]<.04:print('slow',i,'M',y.ravel()[i],'row',a.tolist(),'v',a[3]/a[4], 'width',width[i])
+# Geometry-independent alternative: exact finite Lorentzian smearing control for mixed;
+# cavity smearing via Gauss-Legendre in Cauchy CDF variable, integrating G(z).
+# x = arctan((s-M^2)/eps), ds Lorentzian = dx/pi. 8 nodes resolves G well
+# for narrow peak but not uniform-error claim at large width.
+from numpy.polynomial.legendre import leggauss
+nodes,weights=leggauss(12)
+def broad(A,B,geo,eps):
+ i,m,t=A[:,:3].astype(int).T;j,h,u=B[:,:3].astype(int).T;q,e,r=A[:,3:].T;p,f,v=B[:,3:].T
+ W=(m[:,None]+h)%N;qp=q[:,None]*p;ef=e[:,None]*f;Q=r[:,None]*v
+ lo=x[i,m,None]**2+x[j,h]**2+2*(ef-qp);hi=lo+4*qp
+ out=np.zeros((2,N))
+ for s in range(2):
+  d=y[s,W]**2;L=np.arctan((lo-d)/eps);U=np.arctan((hi-d)/eps);mid=(U+L)/2;rad=(U-L)/2
+  if geo is None:g=(U-L)/np.pi;den=4*qp*ef
+  else:
+   g=np.zeros_like(qp)
+   for z,w in zip(nodes,weights):
+    ss=d+eps*np.tan(mid+rad*z);ang=np.clip(1-2*(ss-lo)/(hi-lo),-1,1);g+=w*np.interp(ang,*geo)
+   g*=rad/np.pi;den=4*qp*qp
+  weight=Q*H[s,t[:,None],u]*g/den;out[s]=np.bincount(W.ravel(),weight.ravel(),minlength=N)
+ return out.ravel()
+def run(K):
+ a=np.ones(2*N)/(2*N)
+ for it in range(1000):
+  w=mix(K,a);b=w/w.sum()
+  if np.linalg.norm(a-b,1)<1e-12:break
+  a=b
+ num=b/width
+ return b[N:].sum()/b[:N].sum(),num[N:].sum()/num[:N].sum(),b[9]+b[33],it
+K,J,D=tensor(pools,sphere,True);print('sphere full',run(K),flush=True)
+# near-threshold behavior: linewidth is a diagnostic control, NOT a fit or physical input.
+# finite width changes the off-shell model, no physical gate claim.
+# Local kernel at dominant parent winding, finite-width correction; 12-node
+# geometric integration compared with exact angle-integrated mixed control.
+A=pools[9];q=A[:,3].min();M=y.ravel()[9];print('slow angular interval',4*q*q,'unit gain M*width',M*width[9],flush=True)
+K0=kernel(A,A,geo,True)[0];print('local sharp',K0.sum(),K0[9],K0[N:].sum()/K0[:N].sum(),flush=True)
+for eps in [1e-9,1e-5,1e-3,.01,M*width[9],.1]:
+ K=broad(A,A,geo,eps);print('local broad',eps,'relative total',K.sum()/K0.sum(),'relative dominant',K[9]/K0[9],'sector odds',K[N:].sum()/K[:N].sum(),'slow channel half-limit fraction',2*np.arctan(4*q*q/eps)/np.pi,flush=True)
+assert np.max(abs(broad(A,A,geo,1e-9)-K0))/K0.max()<1e-3
+print('PASS local width controls')
+
+===== END FILE diagnose.py =====
+
+===== BEGIN FILE results.txt =====
+branches [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] dimensions [5, 3, 3, 8, 3, 3, 3, 3] k0 18
+lowest rest widths [0.00754475 0.00059879] ratio 12.59996122261505 channels [131, 80] all range 0.0005531041208868627 0.00919201748777556
+cavity ico 16 20779 0.6307994388769276 [0.28504337 0.40196219 0.57058925]
+cavity sphere 16 34320 0.7504535220716757 [0.39992544 0.56804942 0.80155717]
+fixed input mixed half False odds 0.11008705452136824 matrix [[[0.0012276759707535135, 0.00010651564598773663], [0.000859875350951868, 0.0002155500285093323]], [[0.000859875350951868, 0.0002155500285093323], [1.686608740112745e-05, 0.00016845106550850868]]] output k0 fraction 0.11409891879848855 endpoint fraction 0.0 mean KE 0.2430651866001787
+strict robust versus sibling raw float odds difference 0.0070230520986301614
+fixed input mixed half True odds 0.0929597095441034 matrix [[[0.0014369350802714241, 0.00010651564598773663], [0.000859875350951868, 0.0002155500285093323]], [[0.000859875350951868, 0.0002155500285093323], [1.686608740112745e-05, 0.0002153875456298116]]] output k0 fraction 0.22029660030564469 endpoint fraction 0.12012414706519597 mean KE 0.2148718023242065
+fixed input ico half False odds 0.04017637707768323 matrix [[[0.004492414242039847, 0.0001515134975250201], [0.0035968105589352026, 0.0004944110695663489]], [[0.0035968105589352026, 0.0004944110695663489], [7.862377139273641e-05, 0.0005357396429896766]]] output k0 fraction 0.0783822005028908 endpoint fraction 0.0 mean KE 0.2404759491689284
+strict robust versus sibling raw float odds difference 0.003680044406588784
+fixed input ico half True odds 0.03150397072136974 matrix [[[0.005600224219778757, 0.0001515134975250201], [0.0035968105589352026, 0.0004944110695663489]], [[0.0035968105589352026, 0.0004944110695663489], [7.862377139273641e-05, 0.0009129541835195511]]] output k0 fraction 0.2481996526290309 endpoint fraction 0.18437469785334362 mean KE 0.1965048775220023
+fixed input sphere half False odds 0.040114544695550744 matrix [[[0.006345762044201448, 0.0002137388309336859], [0.005080019990455053, 0.0006974717084662321]], [[0.005080019990455053, 0.0006974717084662321], [0.00011103726790590883, 0.0007565802757886018]]] output k0 fraction 0.07842036776279031 endpoint fraction 0.0 mean KE 0.2405585686594229
+fixed input sphere half True odds 0.0315026684504065 matrix [[[0.007900056722945883, 0.0002137388309336859], [0.005080019990455053, 0.0006974717084662321]], [[0.005080019990455053, 0.0006974717084662321], [0.00011103726790590883, 0.0012858249701605397]]] output k0 fraction 0.2473046821901202 endpoint fraction 0.18336881950197215 mean KE 0.1968123025601042
+Lorentzian epsilon 0.001 relative half limit error 0.01045350378254885
+Lorentzian epsilon 1e-05 relative half limit error 0.00015282691124350842
+Lorentzian epsilon 1e-07 relative half limit error 1.5283740363282112e-06
+Lorentzian epsilon 1e-09 relative half limit error 1.5283740632871605e-08
+full mixed iterations 64 residual 8.643339950015205e-13 odds 0.06091278261806035 k0 fraction 0.07454595336100722
+full mixed iterations 68 residual 7.10929145414374e-13 odds 0.060912782618074424 k0 fraction 0.07454595336124317
+full mixed iterations 68 residual 7.587611094983515e-13 odds 0.06091278261807498 k0 fraction 0.07454595336125909
+full mixed iterations 66 residual 8.276357030267967e-13 odds 0.060912782618061274 k0 fraction 0.0745459533610308
+full stationary mixed event odds 0.06091278261806035 number odds 0.7959172204656995 local rho 0.6806923281270739 mean KE 0.19377127076694892 endpoint fraction 0.004181621507851378 winding event marginal [0.03393191904802182, 0.028886610960432622, 0.0247988854707187, 0.02262601852879608, 0.0259244327992471, 0.026766189069801796, 0.026049711996300993, 0.026128533049926364, 0.026590992378077015, 0.024042292002342577, 0.023881840496349126, 0.026931611834269002, 0.032210675521409125, 0.0401421448828022, 0.04983976003807233, 0.05741629985555983, 0.06581126438809232, 0.0696153356818527, 0.07454595336100722, 0.06845597539060115, 0.06898770710895451, 0.06206765473107094, 0.05214278230359168, 0.042205409102702804]
+full ico iterations 13 residual 1.6544113175757648e-13 odds 0.0009588143124571464 k0 fraction 0.0006728557613611598
+full ico iterations 18 residual 2.7853132614153104e-13 odds 0.0009588143124572598 k0 fraction 0.0006728557613612632
+full ico iterations 19 residual 5.031807643730458e-13 odds 0.0009588143124574859 k0 fraction 0.0006728557613614693
+full ico iterations 13 residual 2.6136076371395626e-13 odds 0.0009588143124572427 k0 fraction 0.0006728557613612474
+full stationary ico event odds 0.0009588143124571464 number odds 0.013256649587258128 local rho 0.04491747556236942 mean KE 0.004202583323855527 endpoint fraction 0.9796806106938498 winding event marginal [2.367604247695929e-05, 0.0006291897453105693, 0.0007349211601925037, 0.0008629724718427753, 0.001661202634043236, 0.0015262611147873017, 0.0015235443572158387, 0.0015207337886749912, 0.0011856561912128663, 0.9802243567222302, 0.0014953210741613333, 0.0014580915790497124, 0.0014854805477472943, 0.001135011292104333, 0.000913521105327139, 0.0006861848076916648, 0.0006120862372636071, 0.0004701673611962307, 0.0006728557613611598, 0.0004041001031701114, 0.0005990090890146136, 0.00012578394888961732, 1.7003589552916366e-05, 3.2869275483116475e-05]
+PASS
+
+===== END FILE results.txt =====
+
+===== BEGIN FILE diagnose.txt =====
+branches [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] dimensions [5, 3, 3, 8, 3, 3, 3, 3] k0 18
+lowest rest widths [0.00754475 0.00059879] ratio 12.59996122261505 channels [131, 80] all range 0.0005531041208868627 0.00919201748777556
+cavity ico 16 20779 0.6307994388769276 [0.28504337 0.40196219 0.57058925]
+cavity sphere 16 34320 0.7504535220716757 [0.39992544 0.56804942 0.80155717]
+slow 9 M 4.766371427405903 row [0.0, 18.0, 1.0, 0.0063048188098599675, 2.54479147418018, 0.00012670478063124378] v 0.002477538483537675 width 0.008158614810079422
+slow 18 M 4.243845982730506 row [1.0, 7.0, 12.0, 0.04326737353947412, 1.673704207040153, 5.090449146155129e-06] v 0.02585126652456106 width 0.0075447456225433696
+slow 33 M 4.551735557344186 row [1.0, 12.0, 73.0, 0.1934719021448208, 1.76631833466306, 1.8526938892831917e-07] v 0.1095339941549818 width 0.0005684859986255583
+slow 42 M 4.001278386358272 row [1.0, 9.0, 75.0, 0.11874804775034747, 1.5483903935588053, 2.8820609817018058e-05] v 0.07669128421639075 width 0.0005987911779443953
+slow 43 M 4.005054196631427 row [0.0, 13.0, 66.0, 0.015929736715498032, 1.7988917619020846, 0.00034165926840016246] v 0.00885530583488497 width 0.0006037240966363483
+slow 47 M 4.213912030259923 row [0.0, 12.0, 68.0, 0.03106494593794102, 1.6439467167971356, 6.81543206574947e-06] v 0.018896564968032634 width 0.0006046278936703982
+sphere full (np.float64(0.0009648412995123841), np.float64(0.01334008262012496), np.float64(0.9800971409149887), 13)
+slow angular interval 0.00015900296090065624 unit gain M*width 0.038886988517973196
+local sharp 0.22331432491053352 0.21906465730697286 0.0009216766151526448
+local broad 1e-09 relative total 1.0000081232708167 relative dominant 1.0000082807349766 sector odds 0.0009216692293262525 slow channel half-limit fraction 0.9999959961766199
+local broad 1e-05 relative total 1.0427317971323842 relative dominant 1.0435599997439438 sector odds 0.0008844882632737441 slow channel half-limit fraction 0.9600144302461305
+local broad 0.001 relative total 0.1670160534075952 relative dominant 0.15083113860299094 sector odds 0.005637752688226208 slow channel half-limit fraction 0.10038408962309618
+local broad 0.01 relative total 0.04119290048899772 relative dominant 0.022377713004971652 sector odds 0.0263239474317886 slow channel half-limit fraction 0.010121589956780506
+local broad 0.038886988517973196 relative total 0.02959493543379126 relative dominant 0.010342311211287236 sector odds 0.03883582789819655 slow channel half-limit fraction 0.0026030265784278486
+local broad 0.1 relative total 0.0257349063696933 relative dominant 0.006262397783257932 sector odds 0.042643722177177476 slow channel half-limit fraction 0.0010122434346947348
+PASS local width controls
+
+===== END FILE diagnose.txt =====
+
+===== BEGIN FILE initial_failure.txt =====
+branches [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] dimensions [5, 3, 3, 8, 3, 3, 3, 3] k0 18
+lowest rest widths [0.00754475 0.00059879] ratio 12.59996122261505 channels [131, 80] all range 0.0005531041208868627 0.00919201748777556
+cavity ico 16 20779 0.6307994388769276 [0.28504337 0.40196219 0.57058925]
+cavity sphere 16 34320 0.7504535220716757 [0.39992544 0.56804942 0.80155717]
+fixed input mixed half False odds 0.11008705452136824 matrix [[[0.0012276759707535135, 0.00010651564598773663], [0.000859875350951868, 0.0002155500285093323]], [[0.000859875350951868, 0.0002155500285093323], [1.686608740112745e-05, 0.00016845106550850868]]] output k0 fraction 0.11409891879848855 endpoint fraction 0.0 mean KE 0.2430651866001787
+Traceback (most recent call last):
+  File "/mnt/data/audit_0546/audit.py", line 107, in <module>
+    if name=='mixed' and not half:assert abs(odds-.10306400242273808)<1e-8
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+===== END FILE initial_failure.txt =====
+
+===== BEGIN FILE diagnose_partial.txt =====
+branches [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] dimensions [5, 3, 3, 8, 3, 3, 3, 3] k0 18
+lowest rest widths [0.00754475 0.00059879] ratio 12.59996122261505 channels [131, 80] all range 0.0005531041208868627 0.00919201748777556
+cavity ico 16 20779 0.6307994388769276 [0.28504337 0.40196219 0.57058925]
+cavity sphere 16 34320 0.7504535220716757 [0.39992544 0.56804942 0.80155717]
+slow 9 M 4.766371427405903 row [0.0, 18.0, 1.0, 0.0063048188098599675, 2.54479147418018, 0.00012670478063124378] v 0.002477538483537675 width 0.008158614810079422
+slow 18 M 4.243845982730506 row [1.0, 7.0, 12.0, 0.04326737353947412, 1.673704207040153, 5.090449146155129e-06] v 0.02585126652456106 width 0.0075447456225433696
+slow 33 M 4.551735557344186 row [1.0, 12.0, 73.0, 0.1934719021448208, 1.76631833466306, 1.8526938892831917e-07] v 0.1095339941549818 width 0.0005684859986255583
+slow 42 M 4.001278386358272 row [1.0, 9.0, 75.0, 0.11874804775034747, 1.5483903935588053, 2.8820609817018058e-05] v 0.07669128421639075 width 0.0005987911779443953
+slow 43 M 4.005054196631427 row [0.0, 13.0, 66.0, 0.015929736715498032, 1.7988917619020846, 0.00034165926840016246] v 0.00885530583488497 width 0.0006037240966363483
+slow 47 M 4.213912030259923 row [0.0, 12.0, 68.0, 0.03106494593794102, 1.6439467167971356, 6.81543206574947e-06] v 0.018896564968032634 width 0.0006046278936703982
+sphere full (np.float64(0.0009648412995123841), np.float64(0.01334008262012496), np.float64(0.9800971409149887), 13)
+
+===== END FILE diagnose_partial.txt =====
+
