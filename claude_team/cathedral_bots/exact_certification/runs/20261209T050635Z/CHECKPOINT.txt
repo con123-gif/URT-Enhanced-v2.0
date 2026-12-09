@@ -1,0 +1,177 @@
+# NOV7 portal-active rotating coherent relative equilibrium
+Conditional constructive checkpoint; manager independent replay required; no promotion or notification candidate. Original and RH files unchanged.
+Source: research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348. Read AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Seven specified Dec8 archive report openings inspected. Prior collision and charge-three certificates, collective vacuum, sibling source_interactions 041140Z, continuum_metric 043040Z, physical_observables 045244Z handoffs reviewed. Historical review incomplete.
+Model: actual active vertex K=(D^2+Cbridge)_vertices, R=C Plinear, native P3/P5, fixed 24-ring covariant charge 1/2 clock. Explicit conditional canonical real-component kinetic terms; remove inserted entropy and use equal cubic gains and both original quartic contact terms; no target or measured input. Active invariant W=span{K^j range R^T}, 28 numerically detected dimensions, not a derived physical quotient. Other modes excluded. V=.5 z*Kclock z+.5 y*Aclock y+.25 sum||h_s||²-Re sum y_s*h_s; h_s=P_s(Rz)^2. Q=Im<z,zdot>+2 Im<y,ydot>. Positive Schur completion bounds potential. Fixed holonomy, no external 3D dispersion or gauge dynamics. No physical time/gain identification.
+Construct rotating coherent relative equilibrium z_j=e^{i omega t+2pi i mj/24}z, y_j=e^{2i omega t+4pi i mj/24}y. m=9 minimizes native dispersion, 2m=18 also charge-two minimum. E-omega Q is velocity squares plus rotating potential. y_s=h_s/[A_s(2m)-4omega²], A_s(k)=mu_s+2r²(1-cos(2theta-2pi k/24)), mu=18,16. Reduced F=.5 z*(Kclock(m)-omega²)z+sum c_s||h_s||², c_s=1/4-1/[2(A_s-4omega²)]. Nonzero real and complex strict local quartic minima identified by multistart; dark competitor means not global vacuum. Frequency detunings are boundary/charge controls, not physically selected. At 1e-5 real branch P5 amplitude-norm fraction .00311426808885817, Noether charge per site .02673207509016152; not KMS odds. Other branches/detunings differ; no target comparison.
+Exact sufficient stability theorem: if gradient zero, all hidden Schur blocks positive and reduced Hessian strictly positive transverse to global phase, E-omega Q is a strict local minimum modulo U(1). Conservation and compact orbit imply orbital Lyapunov stability via positive energy barrier on sufficiently small tubular boundary. Not attraction. Real root existence sufficient test: x->x-H0^-1 grad F(x) contraction on ball radius R if beta L R<1/2 and beta||grad F(x0)||<R/2, beta=||H0^-1||. Hessian Lipschitz bound L=24 sum c_s||T_s||_F²(||x0||+R) from differentiating quartic. Computed margins numerical, NOT interval-certified original radicals. For real z and Fourier offset q, D_s=2P_s diag(Xz)X, X=RB, T_s(a,i,j)=sum_f P_s(a,f)X_fi X_fj, W=sum c_s(2m) sum_a h_sa T_sa. D(q)=diag(lambda_i+clock1(m+q)-omega²)+2 sum c_s(2m+q) D_s^T D_s. Pair q,-q real Hessian [[D(q),4W],[4W,D(-q)]], imaginary sign flip is isospectral. Self q=0,12 D(q)±4W. Comes from second-order expansion of h and Fourier pairing; independently checked finite differences. Active internal sidebands stable numerically. Omitted lower free dark modes would spoil grand-canonical positivity; full physical sector selection necessary. At 1e-3 root searches found unstable P5-rich branches, not proof all stable branches disappear. Direct nonlinear ring flow includes both reversible sources; energy/charge conserved to numerical accuracy and small perturbation stays close to orbit for t=100. Not independent manager or CI replay.
+Next: manager independently reproduce, interval-certify radical spectral projectors and dodecahedron lowest fivefold quartic critical point; extend charge-constrained stability to actual spatial/gauge dynamics and derive sector, charge preparation, generator/gain and holonomy from native action. Neither central physical gate closed. No Lean or CI executed. User restriction prevents changes outside bot directory.
+Reproduction: save code between CODE markers as experiment.py; git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > /tmp/nov7.py; OPENBLAS_NUM_THREADS=1 python -u experiment.py /tmp/nov7.py. NumPy, SciPy, git. The private full report/experiment/results ZIP SHA256 1d272abc1bfac0f54155ec223b1e8192c42ff2755e7b0db5c37cb535655ca753. Below is the transcribed executed script and captured stdout excerpt (one exploratory line omitted; original exact stdout in private ZIP).
+
+CODE_START
+import numpy as np
+from scipy.optimize import minimize
+from scipy.linalg import eigh, null_space
+from pathlib import Path
+import sys,subprocess
+p=Path(sys.argv[1]);assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s=p.read_text().split('def hidden_source')[0];s='\n'.join(l for l in s.splitlines() if not l.startswith(('Delta=','eta=')));d={};exec(s,d)
+ix=np.concatenate([np.arange(g['offset'],g['offset']+g['V']) for g in d['geom'].values()]);K=(d['D']@d['D']+d['Cbridge'])[np.ix_(ix,ix)];w,U=eigh(K);R=d['C']@d['Plinear'];P=[d['P3'],d['P5']];N=d['N'];r=d['r'];theta=d['theta'];m=int(np.argmin(1-np.cos(theta-2*np.pi*np.arange(N)/N)));k=2*m%N
+A=np.array([18,16])+2*r*r*(1-np.cos(2*theta-2*np.pi*k/N));lam=2+2*r*r*(1-np.cos(theta-2*np.pi*m/N));c=.25-.5/(A-4*lam)
+# active vertex subspace is spectral closure of range R^T; invariance and no lower active modes
+B=[];L=[]
+for l in np.unique(w.round(8)):
+ Q=U[:,abs(w-l)<1e-7];Z,S,Vh=np.linalg.svd(Q.T@R.T,full_matrices=False);n=sum(S>1e-9)
+ if n:B.append(Q@Z[:,:n]);L.extend([np.mean(w[abs(w-l)<1e-7])]*n)
+B=np.concatenate(B,axis=1);L=np.array(L)+lam-2;X=R@B;assert abs(L.min()-lam)<1e-9;assert sum(abs(L-lam)<1e-8)==5;assert np.linalg.norm(R-R@B@B.T)<1e-10;assert np.linalg.norm(K@B-B*(L-lam+2))<1e-10
+print('active dim',len(L),'winding',m,k,'mass squared',lam,A,'quartic weights',c)
+# sphere quartic in lowest space; real stationary branches vs full complex stability
+T=np.stack([np.einsum('af,fi,fj->aij',q,X[:,:5],X[:,:5]) for q in P]);rng=np.random.default_rng(20261209)
+def fgrad(z,T,c):
+ h=np.einsum('saij,i,j->sa',T,z,z);v=np.sum(c[:,None]*abs(h)**2);g=4*np.einsum('s,sa,saij,j->i',c,h,T,z.conj());return v,g,h
+
+def solve_sphere(T,c,complex_,n=30):
+ n0=T.shape[-1];res=[]
+ def fg(x):
+  z=x[:n0]+(1j*x[n0:] if complex_ else 0);rho=np.linalg.norm(z);z=z/rho;v,g,h=fgrad(z,T,c);g=(g-z*np.vdot(z,g).real)/rho;return v,np.r_[g.real,g.imag] if complex_ else g.real
+ for i in range(n):
+  sol=minimize(fg,rng.normal(size=n0*(1+complex_)),jac=True,method='BFGS',options={'gtol':1e-11,'maxiter':1000});z=sol.x[:n0]+(1j*sol.x[n0:] if complex_ else 0);z=z/np.linalg.norm(z);v,g,h=fgrad(z,T,c);assert np.linalg.norm((g-z*np.vdot(z,g).real).real if not complex_ else g-z*np.vdot(z,g).real)<2e-7;res.append((v,z))
+ return sorted(res,key=lambda a:a[0])
+
+def hess_sphere(z,T,c):
+ z=z.astype(complex);n=len(z);v,g,h=fgrad(z,T,c);grad=lambda t:fgrad(t,T,c)[1];H=[]
+ for b in np.eye(2*n):
+  b=b[:n]+1j*b[n:];a=(grad(z+1e-5*b)-grad(z-1e-5*b))/2e-5;H.append(np.r_[a.real,a.imag])
+ H=np.array(H).T-4*v*np.eye(2*n);x=np.r_[z.real,z.imag];phase=np.r_[-z.imag,z.real];Q=null_space(np.stack([x,phase]));return np.linalg.eigvalsh(Q.T@((H+H.T)/2)@Q)
+for cm in [False,True]:
+ results=solve_sphere(T,c,cm,50)
+ groups=[]
+ for v,z in results:
+  if any(abs(v-w)<1e-8 for w,_ in groups):continue
+  groups.append((v,z));h=fgrad(z,T,c)[2];h2=np.sum(abs(h)**2,axis=1);print('complex',cm,'quartic',v,'h2',h2,'conditional history norm fraction', (h2/(A-4*lam)**2)[1]/sum(h2/(A-4*lam)**2),'full tangent Hessian',hess_sphere(z,T,c))
+# Exact stationary model on full active space (equal-gain benchmark). The Schur-reduced rotating functional
+# at frequency omega is .5 z*(Kclock-omega^2)z + c_s(omega)||P_s(Rz)^2||^2.
+Tfull=np.stack([np.einsum('af,fi,fj->aij',q,X,X) for q in P]);n=len(L)
+# fixed amplitude controls; minimize reduced energy on fixed norm while omega is solved self-consistently by stationarity.
+# Instead solve direct full fixed-norm energy at prescribed omega and look for local minima from nonzero sphere branches.
+# choose small detunings independent of target; finite-difference Hessian of grand potential and full Schur stability.
+seeds=solve_sphere(T,c,False,16)+solve_sphere(T,c,True,24)
+for det in [1e-5,1e-4,1e-3]:
+ omega2=lam+det;cs=.25-.5/(A-4*omega2);assert min(cs)>0
+ def fun(v):
+  z=v[:n]+1j*v[n:];f,g,h=fgrad(z,Tfull,cs);g=g+(L-omega2)*z;return f+.5*np.sum((L-omega2)*abs(z)**2),np.r_[g.real,g.imag]
+ out=[]
+ for f,z0 in seeds:
+  if f<1e-7:continue
+  z=np.zeros(n,complex);z[:5]=z0*np.sqrt(det/(4*f));v=np.r_[z.real,z.imag]
+  # solve gradient root, not minimization along unbounded dark directions
+  from scipy.optimize import root
+  sol=root(lambda a:fun(a)[1],v,tol=1e-10);z=sol.x[:n]+1j*sol.x[n:];res=np.linalg.norm(fun(sol.x)[1]);
+  if res>1e-9 or np.linalg.norm(z)<1e-5:continue
+  h=fgrad(z,Tfull,cs)[2];h2=np.sum(abs(h)**2,axis=1);p5=(h2/(A-4*omega2)**2)[1]/sum(h2/(A-4*omega2)**2);a=np.r_[z.real,z.imag];H=[]
+  for b in np.eye(2*n):H.append((fun(a+1e-6*b)[1]-fun(a-1e-6*b)[1])/2e-6)
+  H=np.array(H).T;ev=np.linalg.eigvalsh((H+H.T)/2);record=(p5,ev[0],res,np.linalg.norm(z),h2)
+  if not any(abs(p5-o[0])<1e-5 for o in out):out.append(record)
+ print('detuning',det,'nonzero stationary branches',out)
+# Focus first positive real branch. Analytic Hessian in every spatial clock sideband,
+# including the nonlocal Schur complement at charge-two sideband 2m+q.
+f,z0=solve_sphere(T,c,False,10)[0];det=1e-5;omega2=lam+det;cs=.25-.5/(A-4*omega2)
+from scipy.optimize import root
+z=np.zeros(n);z[:5]=z0*np.sqrt(det/(4*f))
+def rg(z):return (L-omega2)*z+fgrad(z,Tfull,cs)[1].real
+sol=root(rg,z,tol=1e-11);z=sol.x;assert np.linalg.norm(rg(z))<1e-12
+h=fgrad(z,Tfull,cs)[2];y=h/(A-4*omega2)[:,None];print('focus real branch norm',np.linalg.norm(z),'gradient',np.linalg.norm(rg(z)),'history fraction',np.linalg.norm(y[1])**2/np.linalg.norm(y)**2,'Noether charge per site',np.sqrt(omega2)*(np.linalg.norm(z)**2+4*np.linalg.norm(y)**2))
+# Hessian q=0 real block from portal bilinear form; formula independently checked by finite differences.
+D1=np.stack([2*q@np.diag(X@z)@X for q in P]);W=np.einsum('s,sa,saij->ij',cs,h,Tfull).real
+Hreal=np.diag(L-omega2)+2*np.einsum('s,sai,saj->ij',cs,D1,D1)+4*W
+Himag=np.diag(L-omega2)+2*np.einsum('s,sai,saj->ij',cs,D1,D1)-4*W
+assert np.linalg.norm(Himag@z)<1e-12
+Q=null_space(z[None,:]);e0=np.linalg.eigvalsh(Hreal);e1=np.linalg.eigvalsh(Q.T@Himag@Q);print('q=0 radial-real min',e0[0],'phase-removed imaginary min',e1[0]);assert min(e0[0],e1[0])>1e-7
+# For real base z, pair of complex Fourier perturbations has real and imaginary blocks
+# with off-diagonal +/-4W. q=12 is a self-conjugate momentum; treat as q=0.
+mins=[]
+for q in range(1,N//2+1):
+ def diag(q):
+  shift=2*r*r*(1-np.cos(theta-2*np.pi*(m+q)/N));Lq=L-lam+2+shift
+  Aq=np.array([18,16])+2*r*r*(1-np.cos(2*theta-2*np.pi*(2*m+q)/N));cq=.25-.5/(Aq-4*omega2);assert min(cq)>0
+  return np.diag(Lq-omega2)+2*np.einsum('s,sai,saj->ij',cq,D1,D1)
+ Dp,Dm=diag(q),diag(-q)
+ if q==N//2:gap=min(np.linalg.eigvalsh(Dp+4*W)[0],np.linalg.eigvalsh(Dp-4*W)[0])
+ else:gap=np.linalg.eigvalsh(np.block([[Dp,4*W],[4*W,Dm]]))[0]
+ mins.append(gap)
+print('q=1..12 full clock sideband gaps',mins);assert min(mins)>0
+# A posteriori local root radius for the real block for the represented operators.
+# Hessian Lipschitz <=24 sum c ||T_s||_F^2 (||z||+radius) for quartic.
+# Spectral floor verified numerically; margins are not interval certificates for original geometry.
+rad=1e-7;beta=1/e0[0];lip=24*np.sum(cs*np.sum(Tfull*Tfull,axis=(1,2,3)))*(np.linalg.norm(z)+rad);res=np.linalg.norm(rg(z));print('Newton ball radius',rad,'inverse bound numeric',beta,'Lipschitz bound',lip,'contraction bound',beta*lip*rad,'center step bound',beta*res);assert beta*lip*rad<.5 and beta*res<rad/2
+# Conservative perturbation test against finite differences (whole clock ring).
+qidx=np.arange(N);clock1=L[:,None]-lam+2+2*r*r*(1-np.cos(theta-2*np.pi*qidx/N));clock2=np.array([18,16])[:,None]+2*r*r*(1-np.cos(2*theta-2*np.pi*qidx/N));cc=.25-.5/(clock2-4*omega2)
+base=np.exp(2j*np.pi*m*qidx/N)[:,None]*z
+fft=lambda a:np.fft.fft(a,axis=0,norm='ortho');ifft=lambda a:np.fft.ifft(a,axis=0,norm='ortho')
+def fullfun(zj):
+ zz=fft(zj);h=np.stack([(X@zj.T).T**2@q.T for q in P],axis=1);hh=fft(h);return .5*np.sum((clock1.T-omega2)*abs(zz)**2)+np.sum(cc.T[:,:,None]*abs(hh)**2)
+for q in (0,1,5,12):
+ a=rng.normal(size=n)+1j*rng.normal(size=n);a/=np.linalg.norm(a);dz=np.exp(2j*np.pi*(m+q)*qidx/N)[:,None]*a/np.sqrt(N)
+ shift=2*r*r*(1-np.cos(theta-2*np.pi*(m+q)/N));Aq=np.array([18,16])+2*r*r*(1-np.cos(2*theta-2*np.pi*(2*m+q)/N));cq=.25-.5/(Aq-4*omega2)
+ pred=np.sum((L-lam+2+shift-omega2)*abs(a)**2)+2*np.sum(cq[:,None]*abs(np.einsum('sai,i->sa',D1,a))**2)
+ if 2*q%N==0:pred+=4*np.real(a.T@W@a)
+ eps=1e-4;fd=(fullfun(base+eps*dz)+fullfun(base-eps*dz)-2*fullfun(base))/eps**2;print('sideband check',q,pred,fd,abs(fd-pred));assert abs(fd-pred)<2e-6
+print('ALL FOCUSED ASSERTIONS PASSED')
+# Independent full-ring nonlinear Hamiltonian flow around the branch, in rotating coordinates.
+# This is a canonical finite-dimensional extension, not a native physical-time claim.
+from scipy.integrate import solve_ivp
+om=np.sqrt(omega2);L0=L-lam+2;rot=np.exp(2j*np.pi*m*qidx/N);rot2=rot**2
+frames=[eigh(q)[1][:,-4:] for q in P];Y=np.concatenate(frames,axis=1);mu=np.repeat([18.,16.],4)
+zz0=rot[:,None]*z;yy0=rot2[:,None]*np.concatenate([frames[i].T@y[i] for i in range(2)])
+shapes=[(N,n),(N,8),(N,n),(N,8)];cuts=np.cumsum([0]+[np.prod(sh) for sh in shapes]);pack=lambda a:np.concatenate([v.ravel() for v in a]);unpack=lambda a:[a[cuts[i]:cuts[i+1]].reshape(sh) for i,sh in enumerate(shapes)]
+def clock(a,c):return r*r*(2*a-np.exp(1j*c*theta)*np.roll(a,1,axis=0)-np.exp(-1j*c*theta)*np.roll(a,-1,axis=0))
+def sources(z):
+ x=z@X.T;return x,(x*x)@Y
+
+def rhs(t,v):
+ z,y,u,vv=unpack(v);x,h=sources(z);gz=z*L0+clock(z,1)+2*((.5*h-y)@Y.T*x.conj())@X;gy=y*mu+clock(y,2)-h
+ return pack([u,vv,-2j*om*u+omega2*z-gz,-4j*om*vv+4*omega2*y-gy])
+def conserved(v):
+ z,y,u,vv=unpack(v);u=u+1j*om*z;vv=vv+2j*om*y;_,h=sources(z)
+ E=.5*(np.linalg.norm(u)**2+np.linalg.norm(vv)**2+np.vdot(z,z*L0+clock(z,1)).real+np.vdot(y,y*mu+clock(y,2)).real)+.25*np.linalg.norm(h)**2-np.vdot(y,h).real
+ Q=(np.vdot(z,u)+2*np.vdot(y,vv)).imag
+ return E,Q
+basev=pack([zz0,yy0,np.zeros_like(zz0),np.zeros_like(yy0)]);print('full ring equilibrium rhs norm',np.linalg.norm(rhs(0,basev)));assert np.linalg.norm(rhs(0,basev))<1e-10
+pert=rng.normal(size=basev.size)+1j*rng.normal(size=basev.size);pert/=np.linalg.norm(pert);initial=basev+1e-4*pert
+for tol in [1e-8,1e-10]:
+ sol=solve_ivp(rhs,(0,100),initial,method='DOP853',rtol=tol,atol=tol*1e-2,t_eval=np.linspace(0,100,101));assert sol.success
+ cq0=np.array(conserved(initial));errs=np.max(abs(np.array([conserved(v) for v in sol.y.T])-cq0),axis=0)
+ distances=[]
+ for v in sol.y.T:
+  zt,yt,_,_=unpack(v);ph=np.angle(np.vdot(zz0,zt));distances.append(np.linalg.norm(zt-np.exp(1j*ph)*zz0)+np.linalg.norm(yt-np.exp(2j*ph)*yy0))
+ print('flow tol',tol,'energy charge absolute drift',errs,'max orbit displacement',max(distances),'nfev',sol.nfev);assert max(errs)<1e-7;assert max(distances)<.01
+print('ALL FLOW ASSERTIONS PASSED')
+
+CODE_END
+
+CAPTURED_STDOUT_START
+active dim 28 winding 9 18 mass squared 2.002558406375281 [18.01022873 16.01022873] quartic weights [0.19999998 0.18749996]
+complex False quartic 0.00013945701225630272 h2 [6.96005189e-04 1.36528844e-06] conditional history norm fraction 0.0030556456341806646 full tangent Hessian [0.04575908 0.04712689 0.04712689 0.04716838 0.04945806 0.04953022
+ 0.05037926 0.05075961]
+complex True quartic 9.685570184519795e-22 h2 [3.57964586e-23 5.12745559e-21] conditional history norm fraction 0.9955518246880078 full tangent Hessian [0.04159209 0.04159209 0.04159209 0.04159209 0.04159209 0.04159209
+ 0.08148482 0.08148482]
+complex True quartic 0.00011278369420381335 h2 [5.61344849e-04 2.74527090e-06] conditional history norm fraction 0.007583497956129661 full tangent Hessian [0.03824558 0.03824558 0.04072648 0.0410028 0.04151826 0.04151826
+ 0.07147435 0.07147435]
+complex True quartic 0.00013945701225630272 h2 [6.96005189e-04 1.36528861e-06] conditional history norm fraction 0.0030556460100119418 full tangent Hessian [0.04575908 0.04712689 0.04712689 0.04716838 0.04945806 0.04953022
+ 0.05037926 0.05075961]
+detuning 1e-05 nonzero stationary branches [(np.float64(0.0031142680888642128), np.float64(2.996372435445083e-14), np.float64(7.662474181086404e-19), np.float64(0.13744197566994915), array([2.31561979e-07, 4.62974282e-10])), (np.float64(0.007247415613598469), np.float64(2.882957929967124e-14), np.float64(4.079717625959645e-19), np.float64(0.1520284955933332), array([2.83629994e-07, 1.32517519e-09]))]
+detuning 0.0001 nonzero stationary branches [(np.float64(0.0039615031582711695), np.float64(3.014807559281707e-14), np.float64(3.9887266283258695e-17), np.float64(0.6342175628695156), array([3.63480458e-05, 9.25201078e-08])), (np.float64(0.004360882021391504), np.float64(2.96635097060227e-14), np.float64(5.0128528351127e-16), np.float64(0.627105291441877), array([3.94441090e-05, 1.10567049e-07]))]
+detuning 0.001 [full exploratory line omitted here; rerun code or consult private original stdout. Searches found unstable P5-rich branches.]
+focus real branch norm 0.13744197566994917 gradient 2.8853237525582416e-20 history fraction 0.0031142680888581716 Noether charge per site 0.02673207509016152
+q=0 radial-real min 1.8973814406708693e-05 phase-removed imaginary min 0.000864614492667863
+q=1..12 full clock sideband gaps [np.float64(0.060695906165203276), np.float64(0.2991246491041231), np.float64(0.6990471815273748), np.float64(1.233209433217584), np.float64(1.8652091197423377), np.float64(2.55197650163358), np.float64(3.246709516704148), np.float64(3.902063262026068), np.float64(4.473376468821787), np.float64(4.921715092140964), np.float64(5.216525599888297), np.float64(5.337707718418249)]
+Newton ball radius 1e-07 inverse bound numeric 52704.215323536824 Lipschitz bound 17.47147860606956 contraction bound 0.0920820570474857 center step bound 1.5206872433294486e-15
+sideband check 0 4.430793775757652 4.430793775762146 4.4932946252629336e-12
+sideband check 1 3.1843814084794366 3.1843814084988074 1.937072724444988e-11
+sideband check 5 4.684952362086361 4.6849523621133375 2.6976643141551904e-11
+sideband check 12 8.92033897746269 8.920338977473513 1.0823342222465726e-11
+ALL FOCUSED ASSERTIONS PASSED
+full ring equilibrium rhs norm 5.818643409877846e-15
+flow tol 1e-08 energy charge absolute drift [4.76230166e-12 2.07189821e-12] max orbit displacement 9.593679026768458e-05 nfev 5537
+flow tol 1e-10 energy charge absolute drift [2.78665979e-14 1.26565425e-14] max orbit displacement 9.593679026768458e-05 nfev 9473
+ALL FLOW ASSERTIONS PASSED
+CAPTURED_STDOUT_END
