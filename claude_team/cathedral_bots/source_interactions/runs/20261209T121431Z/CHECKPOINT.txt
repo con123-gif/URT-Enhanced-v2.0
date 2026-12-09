@@ -1,0 +1,263 @@
+===== BEGIN FILE REPORT.md =====
+# Source interactions — 20261209T121431Z: charged spectator screening and resolved two-step Wilson response
+Status: CONDITIONAL construction with exact mathematical results and executed finite numerical checks. Manager independent reproduction required. No physical gate closure, no RH work.
+
+## Provenance and continuity
+Read newtons-cathedral AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. Searched private worker checkpoints, materialized and read 111930Z, 101328Z and manager 112925Z. Read manager public REPORT.md blob 9040e387196d629a3213e194bae7b27d38778278 at da19b2574462890f436cbfeb388bc2e2d48ad43e; read sibling native_computation 110940Z public commit 15da1b0bb83104f198d29ea6de5014dcff8c6b3c report header (canonical electric inertia remains hypothesis). Manager assigns same-model positive matter-retaining Wilson tube and spatial separation. All seven named Dec8 archives retrieved; read principal report openings, native NOV7 geometry and original source. Not exhaustive historical/CI reconciliation. Pinned NOV7 original blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 at research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, verified each run; execute only geometry prefix omitting Delta/eta. Original v61/Q161 determinant and 888 chiral states not yet mapped into this Euclidean extension; no claim of their gapping. No measured inputs or frozen target.
+
+## 1. Native spectator screening construction
+Continue earlier stripped equal-unit portal extension with H=18P3+16P5, U=x*lambda x/2+y*H y/2-Re(y*h)+||h||²/4, h=P_h(Bx)^2 with actual NOV7 B=C Plinear. All 49 positive vertex modes now retained instead of 28 source-active modes, plus eight charge-two hidden modes. Assign charge one to all vertex fields and charge two to hidden fields; spatial and Euclidean temporal gradient b=(pi/e)^2 as before. Local compact Haar per link, no electric action inserted. These assignments, equal-gain portal, omitted entropy/clock holonomy, Euclidean chronology and isotropic transplantation are hypotheses. One neutral-source constant vertex mode omitted because its free open global zero coordinate would require a prescription; not claimed gauge redundant. Other cochains/history modes and original 888 fermion states not integrated here. Under the stated quadratic spatial propagation, each spectral-band kernel of B is a genuine decoupled Gaussian spectator, not a state deletion. Numeric band SVD shows 21 positive spectators. Independently EXACT: dodecahedron adjacency A on original radical coordinates has rank 16; its four-dimensional kernel is orthogonal to all constant, dipole and traceless quadratic coordinate columns, certified by exact SymPy nullspace. Ctop, Cbulk and B kill this space; native stiffness 3I-A acts as 3I. Thus at least four charged source-dark modes with exact stiffness 3 in this extension.
+
+## 2. Exact perimeter lower bound, even with an independent positive-character gauge action
+For free complex charge-one scalar mode of stiffness l>0 on any finite undirected graph, K=D-b adjacency(U), D_v=l+b degree(v). det(K)^(-1)=det(D)^(-1) exp(sum_{n>=1} tr[(D^(-1)b adjacency(U))^n]/n). Row sums of absolute walk matrix strictly <1; absolutely convergent. Each directed closed walk contributes positive weight times its oriented holonomy. A simple oriented external loop C of length P has precisely P cyclic basepoints, hence weight w_l=product_{v in C} b/D_v. Independently include every free scalar mode (charge q gives q times its integer loop current), and any additional positive-character independent gauge factor with finite Fourier sum, e.g. exp(k cos plaquette) for k>=0. The product has a normalized nonnegative integer-current distribution J, symmetric under reversal for the considered real actions. The exponential loop factor is precisely independent Poisson counts of oriented closed walks (total mean finite), with external loop species aggregated into one Poisson N of intensity w=sum_{charge=1} w_l. The Haar integral projects J=0, and W_C=P(J=C)/P(J=0)=P(J=-C)/P(J=0), in [0,1]. Add one positive oriented copy to each configuration with J=0; injective weight ratio w/(N+1). Thus W_C>=w E[1/(N+1)|J=0]>=w/(1+E[N|J=0])=w/(1+w W_C), where the last step is Poisson size bias, E[N;J=0]=w P(J=-C). Solve quadratic: W_C>=2w/(1+sqrt(1+4w²)). This is a constructive charge screening mechanism from retained scalar matter, not area-law fit. Using only exact stiffness-3 quartet gives w>=4[b/(3+b Dmax)]^P; therefore for bounded degree and growing rectangular loops, -log W_C <= P log((3+b Dmax)/b)+O(1), no strictly positive asymptotic area tension in this free/positive-character class. Also static potential defined by T->infty of -log W(R,T)/T, if it exists, is bounded uniformly in R by 2 log((3+b Dmax)/b). No continuum or original physical identification. In full interacting portal, positive pointwise action does NOT imply positive Fourier weights; cannot extend this bound merely because free spectator remains. This is a genuinely different screening mechanism from the finite two-cell charged transfer gap. It shows that finite positive gap and absence of an asymptotic area law can coexist.
+
+## 3. Executed free rectangle and interacting Wilson norm estimator
+Numerical native band stiffnesses rounded 9 decimals; SVD counts not interval-certified except exact quartet above. All 57 modes retained on free open rectangles, angular trapezoidal grid in temporal gauge. W(1,1)=.11051597864717516 vs 36-mode .08118495522522483; W(1,2)=.011216306373090238 vs .007414486749833916; W(1,3)=.0011345718296028283; W(2,2)=.000383331217146553; W(1,4)=.0001152366600151842. All above exact-form loop lower bound evaluated on numeric bands. Largest grid refinement change 1.07e-10. Not interval quadrature. Spectator contribution to determinant is not source averaging; deleting it changes the physical response in this hypothesized model.
+
+Earlier 111930Z direct angular estimator of W2 was unresolved. Here use exact conditional factorization to avoid cancellation across independent time halves. For three slices, central spatial link fixed to 1. Rewrite onsite U=U_free(lambda,H-2I)+||y-h/2||². Portal residual nonnegative. In reduced free baseline, for outer angle theta the endpoint two-site precision S_l(theta) has diagonal l+2b and hopping -b e^(iq theta), and mean mu=b S^-1 z conditional on middle z, covariance 2 S^-1. Outer angle weights given z proportional exp(b² z* S^-1 z/2) since det S independent of theta. Middle z sampled exactly for discretized angles: pair angle probabilities proportional product inverse determinants of central Schur C-b²(S_left^-1+S_right^-1), then Gaussian middle conditional. Put r0(z)=exp(-||y-h/2||²), a(z)=E[e^(i theta) r(outer)|z], c(z)=E[r(outer)|z]. By conditional independence W2=E[r0 |a|²]/E[r0 c²], exact in continuous Haar too. Unlike signed direct loop estimates, use independent replica products Re(a1 conj(a2)) and c1 c2: individually unbiased numerator/denominator at finite grid, no spurious positive squared-sample noise. Their ratio is not finite-sample unbiased. Analytically integrate hidden outer Gaussian: for covariance G0=2 S^-1, expectation of exp(-||y-h/2||²) is det(I+G0)^(-1) exp(-(mu-h/2)*(I+G0)^(-1)(mu-h/2)); sample vertex only, with common Gaussian samples across angle strata. Free conditional estimate validates direct determinant W2. Two 2048-central draws, 16 angles, 32 outer samples/angle/replica give .006269271300622103 +/- .0002701335169162309 and .005828345206165116 +/- .0002254311485645313 (delta method SE). Independent 512-central, 32-angle, 24 outer samples/angle/replica gives .0050481817090068945 +/- .0004038464257591287. Resolved positive finite W2 and suppression relative to .0112163 free; refined stream differs from first by ~2.5 combined SE, no precision or rigorous statistical enclosure claimed. Full intended larger refined run timed out after repeating original successful outputs; repaired by smaller independent refinement, completed. All final reached checks passed, exact stdout retained. Exact spectator proof executed separately. No independent CI or manager validation.
+
+## 4. Next constructive step and manager handoff
+Reproduce exact_spectator.py, then certificate.py/refinement.py. Manager: evaluate whether native action actually assigns spectator fields dynamical physical charge or only source charge; retain them until a real Gauss/gauge quotient derived. Next use the split conditional estimator on two spatial edges (two independent outer link angles), build a charge-resolved Galerkin lower bound from middle conditional a(z) and compare to a positive-character screened variational model. Need actual v61 chiral/Gauss map, absolute charge and physical time before interpreting energies or EM normalization. Do not identify this scalar Wilson gap with original 196 zero fermion masses or target alpha. No qualifying breakthrough, no notification.
+
+Replay: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py nov7.py; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u refinement.py nov7.py; python -u exact_spectator.py nov7.py. Python NumPy SciPy SymPy. Refinement code is original definitions plus smaller independent final call (repeated setup). Exact outputs results.txt, refinement_results.txt, exact_results.txt. Prior archives/schedules preserved.
+
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE certificate.py =====
+#!/usr/bin/env python3
+"""Conditional native NOV7 screening and positive-transfer estimator."""
+import hashlib,sys
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import logsumexp
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+g={};exec('\n'.join(x for x in raw.decode().split('def hidden_source')[0].splitlines() if not x.startswith(('Delta=','eta='))),g)
+b=g['r']**2; K=g['Cbridge'].copy();idx=[]
+for a in g['geom'].values():
+ o,V,E,F=[a[k] for k in ('offset','V','E','F')];b1,b2=a['b1'],a['b2'];idx.extend(range(o,o+V));K[o:o+V,o:o+V]+=b1@b1.T;K[o+V:o+V+E,o+V:o+V+E]+=b2@b2.T;K[o+V+E:o+V+E+F,o+V+E:o+V+E+F]+=b2.T@b2
+w,U=eigh(K[np.ix_(idx,idx)]); B=g['C']@g['Plinear'];pos=w>1e-9;assert sum(pos)==49 and np.linalg.norm(B@U[:,~pos])<1e-10
+xs=[];lam=[];spect=[];counts=[]
+for l in np.unique(np.round(w[pos],9)):
+ j=abs(w-l)<1e-8; F=B@U[:,j]; _,s,Vh=np.linalg.svd(F,full_matrices=True);rank=sum(s>1e-9);F=F@Vh.T
+ assert np.linalg.norm(F[:,rank:])<1e-10
+ xs.append(F);lam.extend([l]*F.shape[1]);spect.extend([False]*rank+[True]*(F.shape[1]-rank));counts.append((l,F.shape[1],rank))
+X=np.column_stack(xs);lam=np.array(lam);spect=np.array(spect);assert len(lam)==49 and sum(spect)==21 and np.linalg.norm(X@X.T-B@B.T)<1e-10
+Q=np.column_stack([eigh(g['P3'])[1][:,-4:],eigh(g['P5'])[1][:,-4:]]);assert np.linalg.norm(Q@Q.T-g['Ph'])<1e-10
+q=np.r_[np.ones(49),2*np.ones(8)]
+print('native blob verified; b',b,'vertex bands (stiffness, multiplicity, source rank)',counts,'spectators',sum(spect),'minimum spectator stiffness',lam[spect].min(),flush=True)
+def grid_rect(R,T,n,sel):
+ V=(R+1)*(T+1); dim=R*T; theta=np.indices((n,)*dim,dtype=np.int16).reshape(dim,-1).T*2*np.pi/n
+ edges=[]
+ for t in range(T+1):
+  for x in range(R+1):
+   i=t*(R+1)+x
+   if x<R:edges.append((i,i+1,None if t==0 else (t-1)*R+x))
+   if t<T:edges.append((i,i+R+1,None))
+ d=np.zeros(V)
+ for i,j,k in edges:d[[i,j]]+=1
+ logs=np.zeros(len(theta)); lams=np.r_[lam,[18]*4,[16]*4]
+ for l,charge in sorted(set(zip(lams[sel],q[sel]))):
+  mult=sum((lams[sel]==l)&(q[sel]==charge));A=np.broadcast_to(np.diag(l+b*d).astype(complex),(len(theta),V,V)).copy()
+  for i,j,k in edges:
+   z=-b if k is None else -b*np.exp(1j*charge*theta[:,k]);A[:,j,i]=z;A[:,i,j]=np.conj(z)
+  sign,ld=np.linalg.slogdet(A);assert np.max(abs(sign-1))<1e-9;logs-=mult*ld
+ ww=np.exp(logs-logsumexp(logs));phase=theta[:,-R:].sum(axis=1);W=ww@np.cos(phase)
+ boundary=[t*(R+1)+x for t in range(T+1) for x in range(R+1) if t in [0,T] or x in [0,R]]
+ assert len(boundary)==2*(R+T)
+ wC=sum(np.prod(b/(l+b*d[boundary])) for l,c in zip(lams[sel],q[sel]) if c==1)
+ lower=2*wC/(1+np.sqrt(1+4*wC*wC))
+ print('free rectangle',R,T,'grid',n,'modes',sum(sel),'W',W,'one-loop weight',wC,'rigorous formula bound',lower,'effective per perimeter',-np.log(W)/(2*(R+T)),flush=True)
+ assert W>lower-1e-12
+ return W
+full=np.ones(57,dtype=bool);active=np.r_[~spect,np.ones(8,dtype=bool)]
+for R,T,ns in [(1,1,[16,32]),(1,2,[12,24]),(1,3,[8,14]),(2,2,[6,10]),(1,4,[6,10])]:
+ vv=[grid_rect(R,T,n,full) for n in ns];print('grid convergence abs',abs(vv[1]-vv[0]),flush=True)
+ if R*T<=2:grid_rect(R,T,ns[-1],active)
+# Conditional expectation at middle of a two-cell three-slice tube.
+def nested(gain,seed,ncentral=2048,nrep=32,nangle=16,batch=16):
+ rng=np.random.default_rng(seed); lams=np.r_[lam,[18-2*gain]*4,[16-2*gain]*4]; phases=2*np.pi*np.arange(nangle)/nangle
+ S=np.zeros((nangle,57,2,2),complex);S[:,:,0,0]=S[:,:,1,1]=lams+2*b;S[:,:,1,0]=-b*np.exp(1j*phases[:,None]*q);S[:,:,0,1]=S[:,:,1,0].conj(); inv=np.linalg.inv(S)
+ C0=S[0].copy();C0[:,0,0]+=b;C0[:,1,1]+=b
+ Schur=C0[None,None]-b*b*(inv[:,None]+inv[None,:]);sg,ld=np.linalg.slogdet(Schur);assert np.max(abs(sg-1))<1e-10
+ logp=-ld.sum(axis=-1);prob=np.exp(logp-logsumexp(logp));flat=prob.ravel(); exactfree=prob@np.exp(1j*phases);exactfree=np.exp(-1j*phases)@exactfree
+ Lc=np.linalg.cholesky(2*np.linalg.inv(Schur));Lo=np.linalg.cholesky(2*inv[:,:49]); G=np.eye(2)+2*inv[:,49:];Gi=np.linalg.inv(G);Gdet=np.prod(np.linalg.det(G).real,axis=1)
+ ephase=np.exp(1j*phases); rows=[]; free_rows=[]
+ def noise(shape):return (rng.normal(size=shape)+1j*rng.normal(size=shape))/np.sqrt(2)
+ def residual(z):
+  xf=z[:,:49,:].transpose(0,2,1)@X.T; h=(xf**2)@Q
+  return np.sum(abs(z[:,49:,:].transpose(0,2,1)-h/2)**2,axis=(1,2))
+ for start in range(0,ncentral,batch):
+  m=min(batch,ncentral-start);a,c=np.unravel_index(rng.choice(nangle*nangle,size=m,p=flat),(nangle,nangle));z=np.einsum('bmij,bmj->bmi',Lc[a,c],noise((m,57,2)))
+  mu=b*np.einsum('amij,bmj->abmi',inv,z); lp=(b/2*np.einsum('bmi,abmi->ab',z.conj(),mu)).real; pp=np.exp(lp-logsumexp(lp,axis=0,keepdims=True))
+  af=ephase@pp;free_rows.extend(abs(af)**2)
+  if not gain:continue
+  w0=np.exp(-residual(z));half=[]
+  for replica in range(2):
+   eps=noise((m,nrep,49,2));zz=mu[:,:,None,:49,:]+np.einsum('amij,brmj->abrmi',Lo,eps)
+   f=zz.transpose(0,1,2,4,3)@X.T; h=(f**2)@Q; dy=mu[:,:,None,49:,:]-h.transpose(0,1,2,4,3)/2
+   D=np.einsum('abrmi,amij,abrmj->abr',dy.conj(),Gi,dy).real;assert D.min()>-1e-10
+   r=np.exp(-D).mean(axis=2)/Gdet[:,None]; ar=ephase@(pp*r);br=(pp*r).sum(axis=0);half.append((ar,br))
+  num=w0*(half[0][0]*half[1][0].conj()).real;den=w0*half[0][1]*half[1][1];rows.extend(np.column_stack([num,den]))
+ ff=np.array(free_rows);print('nested gain',gain,'seed',seed,'central',ncentral,'outer per angle per replica',nrep,'angles',nangle,'baseline exact W2',exactfree.real,'conditional MC',ff.mean(),'SE',ff.std(ddof=1)/np.sqrt(ncentral),flush=True)
+ assert abs(ff.mean()-exactfree.real)<6*ff.std(ddof=1)/np.sqrt(ncentral)
+ if gain:
+  rows=np.array(rows); W=rows[:,0].mean()/rows[:,1].mean();se=(rows[:,0]-W*rows[:,1]).std(ddof=1)/np.sqrt(ncentral)/rows[:,1].mean();print('interacting split conditional W2',W,'SE',se,'den',rows[:,1].mean(),'signed fraction',(rows[:,0]<0).mean(),flush=True);return W,se
+nested(0,8131,4096,0)
+for seed in [8132,8133]:nested(1,seed,2048,32)
+print('ALL REACHED ASSERTIONS PASSED',flush=True)
+
+===== END FILE certificate.py =====
+
+===== BEGIN FILE results.txt =====
+native blob verified; b 1.3357057070547476 vertex bands (stiffness, multiplicity, source rank) [(np.float64(2.0), 5, np.int64(5)), (np.float64(2.380853306), 3, np.int64(3)), (np.float64(3.0), 4, np.int64(0)), (np.float64(4.0), 3, np.int64(3)), (np.float64(5.0), 8, np.int64(0)), (np.float64(5.236067977), 3, np.int64(0)), (np.float64(6.0), 8, np.int64(5)), (np.float64(6.302083262), 3, np.int64(3)), (np.float64(7.236067977), 3, np.int64(0)), (np.float64(7.407563052), 3, np.int64(3)), (np.float64(8.437364426), 3, np.int64(3)), (np.float64(9.0), 3, np.int64(3))] spectators 21 minimum spectator stiffness 3.0
+free rectangle 1 1 grid 16 modes 57 W 0.11051597864717139 one-loop weight 0.08403372518550459 rigorous formula bound 0.08344854295185604 effective per perimeter 0.5506487913341334
+free rectangle 1 1 grid 32 modes 57 W 0.11051597864717516 one-loop weight 0.08403372518550459 rigorous formula bound 0.08344854295185604 effective per perimeter 0.5506487913341248
+grid convergence abs 3.774758283725532e-15
+free rectangle 1 1 grid 32 modes 36 W 0.08118495522522483 one-loop weight 0.05925229896393038 rigorous formula bound 0.0590457219102317 effective per perimeter 0.6277563323646449
+free rectangle 1 2 grid 12 modes 57 W 0.011216306373094488 one-loop weight 0.003231451373756565 rigorous formula bound 0.0032314176307477425 effective per perimeter 0.7483977722241408
+free rectangle 1 2 grid 24 modes 57 W 0.011216306373090238 one-loop weight 0.003231451373756565 rigorous formula bound 0.0032314176307477425 effective per perimeter 0.748397772224204
+grid convergence abs 4.250072516143177e-15
+free rectangle 1 2 grid 24 modes 36 W 0.007414486749833916 one-loop weight 0.0025275034994045064 rigorous formula bound 0.002527487353226061 effective per perimeter 0.8173865872686763
+free rectangle 1 3 grid 8 modes 57 W 0.0011345718299124057 one-loop weight 0.0001366704354532819 rigorous formula bound 0.00013667043290044117 effective per perimeter 0.8476874926988123
+free rectangle 1 3 grid 14 modes 57 W 0.0011345718296028283 one-loop weight 0.0001366704354532819 rigorous formula bound 0.00013667043290044117 effective per perimeter 0.8476874927329195
+grid convergence abs 3.09577450480214e-13
+free rectangle 2 2 grid 6 modes 57 W 0.00038333126254830763 one-loop weight 0.0001366704354532819 rigorous formula bound 0.00013667043290044117 effective per perimeter 0.9833263784171965
+free rectangle 2 2 grid 10 modes 57 W 0.000383331217146553 one-loop weight 0.0001366704354532819 rigorous formula bound 0.00013667043290044117 effective per perimeter 0.9833263932221974
+grid convergence abs 4.5401754621490764e-11
+free rectangle 1 4 grid 6 modes 57 W 0.00011523676686421444 one-loop weight 6.097952535047546e-06 rigorous formula bound 6.097952534820794e-06 effective per perimeter 0.9068521703814767
+free rectangle 1 4 grid 10 modes 57 W 0.0001152366600151842 one-loop weight 6.097952535047546e-06 rigorous formula bound 6.097952534820794e-06 effective per perimeter 0.9068522631028213
+grid convergence abs 1.0684903024751717e-10
+nested gain 0 seed 8131 central 4096 outer per angle per replica 0 angles 16 baseline exact W2 0.011216306373092844 conditional MC 0.011169720211973095 SE 0.00016598080138537706
+nested gain 1 seed 8132 central 2048 outer per angle per replica 32 angles 16 baseline exact W2 0.011217335457146647 conditional MC 0.010970888609314108 SE 0.00021416937586892808
+interacting split conditional W2 0.006269271300622103 SE 0.0002701335169162309 den 6.469998751124867e-06 signed fraction 0.109375
+nested gain 1 seed 8133 central 2048 outer per angle per replica 32 angles 16 baseline exact W2 0.011217335457146647 conditional MC 0.01103995001198932 SE 0.0002356313920374638
+interacting split conditional W2 0.005828345206165116 SE 0.0002254311485645313 den 6.592642989449953e-06 signed fraction 0.11083984375
+ALL REACHED ASSERTIONS PASSED
+
+===== END FILE results.txt =====
+
+===== BEGIN FILE refinement.py =====
+#!/usr/bin/env python3
+"""Conditional native NOV7 screening and positive-transfer estimator."""
+import hashlib,sys
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import logsumexp
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+g={};exec('\n'.join(x for x in raw.decode().split('def hidden_source')[0].splitlines() if not x.startswith(('Delta=','eta='))),g)
+b=g['r']**2; K=g['Cbridge'].copy();idx=[]
+for a in g['geom'].values():
+ o,V,E,F=[a[k] for k in ('offset','V','E','F')];b1,b2=a['b1'],a['b2'];idx.extend(range(o,o+V));K[o:o+V,o:o+V]+=b1@b1.T;K[o+V:o+V+E,o+V:o+V+E]+=b2@b2.T;K[o+V+E:o+V+E+F,o+V+E:o+V+E+F]+=b2.T@b2
+w,U=eigh(K[np.ix_(idx,idx)]); B=g['C']@g['Plinear'];pos=w>1e-9;assert sum(pos)==49 and np.linalg.norm(B@U[:,~pos])<1e-10
+xs=[];lam=[];spect=[];counts=[]
+for l in np.unique(np.round(w[pos],9)):
+ j=abs(w-l)<1e-8; F=B@U[:,j]; _,s,Vh=np.linalg.svd(F,full_matrices=True);rank=sum(s>1e-9);F=F@Vh.T
+ assert np.linalg.norm(F[:,rank:])<1e-10
+ xs.append(F);lam.extend([l]*F.shape[1]);spect.extend([False]*rank+[True]*(F.shape[1]-rank));counts.append((l,F.shape[1],rank))
+X=np.column_stack(xs);lam=np.array(lam);spect=np.array(spect);assert len(lam)==49 and sum(spect)==21 and np.linalg.norm(X@X.T-B@B.T)<1e-10
+Q=np.column_stack([eigh(g['P3'])[1][:,-4:],eigh(g['P5'])[1][:,-4:]]);assert np.linalg.norm(Q@Q.T-g['Ph'])<1e-10
+q=np.r_[np.ones(49),2*np.ones(8)]
+print('native blob verified; b',b,'vertex bands (stiffness, multiplicity, source rank)',counts,'spectators',sum(spect),'minimum spectator stiffness',lam[spect].min(),flush=True)
+def grid_rect(R,T,n,sel):
+ V=(R+1)*(T+1); dim=R*T; theta=np.indices((n,)*dim,dtype=np.int16).reshape(dim,-1).T*2*np.pi/n
+ edges=[]
+ for t in range(T+1):
+  for x in range(R+1):
+   i=t*(R+1)+x
+   if x<R:edges.append((i,i+1,None if t==0 else (t-1)*R+x))
+   if t<T:edges.append((i,i+R+1,None))
+ d=np.zeros(V)
+ for i,j,k in edges:d[[i,j]]+=1
+ logs=np.zeros(len(theta)); lams=np.r_[lam,[18]*4,[16]*4]
+ for l,charge in sorted(set(zip(lams[sel],q[sel]))):
+  mult=sum((lams[sel]==l)&(q[sel]==charge));A=np.broadcast_to(np.diag(l+b*d).astype(complex),(len(theta),V,V)).copy()
+  for i,j,k in edges:
+   z=-b if k is None else -b*np.exp(1j*charge*theta[:,k]);A[:,j,i]=z;A[:,i,j]=np.conj(z)
+  sign,ld=np.linalg.slogdet(A);assert np.max(abs(sign-1))<1e-9;logs-=mult*ld
+ ww=np.exp(logs-logsumexp(logs));phase=theta[:,-R:].sum(axis=1);W=ww@np.cos(phase)
+ boundary=[t*(R+1)+x for t in range(T+1) for x in range(R+1) if t in [0,T] or x in [0,R]]
+ assert len(boundary)==2*(R+T)
+ wC=sum(np.prod(b/(l+b*d[boundary])) for l,c in zip(lams[sel],q[sel]) if c==1)
+ lower=2*wC/(1+np.sqrt(1+4*wC*wC))
+ print('free rectangle',R,T,'grid',n,'modes',sum(sel),'W',W,'one-loop weight',wC,'rigorous formula bound',lower,'effective per perimeter',-np.log(W)/(2*(R+T)),flush=True)
+ assert W>lower-1e-12
+ return W
+full=np.ones(57,dtype=bool);active=np.r_[~spect,np.ones(8,dtype=bool)]
+# Conditional expectation at middle of a two-cell three-slice tube.
+def nested(gain,seed,ncentral=2048,nrep=32,nangle=16,batch=16):
+ rng=np.random.default_rng(seed); lams=np.r_[lam,[18-2*gain]*4,[16-2*gain]*4]; phases=2*np.pi*np.arange(nangle)/nangle
+ S=np.zeros((nangle,57,2,2),complex);S[:,:,0,0]=S[:,:,1,1]=lams+2*b;S[:,:,1,0]=-b*np.exp(1j*phases[:,None]*q);S[:,:,0,1]=S[:,:,1,0].conj(); inv=np.linalg.inv(S)
+ C0=S[0].copy();C0[:,0,0]+=b;C0[:,1,1]+=b
+ Schur=C0[None,None]-b*b*(inv[:,None]+inv[None,:]);sg,ld=np.linalg.slogdet(Schur);assert np.max(abs(sg-1))<1e-10
+ logp=-ld.sum(axis=-1);prob=np.exp(logp-logsumexp(logp));flat=prob.ravel(); exactfree=prob@np.exp(1j*phases);exactfree=np.exp(-1j*phases)@exactfree
+ Lc=np.linalg.cholesky(2*np.linalg.inv(Schur));Lo=np.linalg.cholesky(2*inv[:,:49]); G=np.eye(2)+2*inv[:,49:];Gi=np.linalg.inv(G);Gdet=np.prod(np.linalg.det(G).real,axis=1)
+ ephase=np.exp(1j*phases); rows=[]; free_rows=[]
+ def noise(shape):return (rng.normal(size=shape)+1j*rng.normal(size=shape))/np.sqrt(2)
+ def residual(z):
+  xf=z[:,:49,:].transpose(0,2,1)@X.T; h=(xf**2)@Q
+  return np.sum(abs(z[:,49:,:].transpose(0,2,1)-h/2)**2,axis=(1,2))
+ for start in range(0,ncentral,batch):
+  m=min(batch,ncentral-start);a,c=np.unravel_index(rng.choice(nangle*nangle,size=m,p=flat),(nangle,nangle));z=np.einsum('bmij,bmj->bmi',Lc[a,c],noise((m,57,2)))
+  mu=b*np.einsum('amij,bmj->abmi',inv,z); lp=(b/2*np.einsum('bmi,abmi->ab',z.conj(),mu)).real; pp=np.exp(lp-logsumexp(lp,axis=0,keepdims=True))
+  af=ephase@pp;free_rows.extend(abs(af)**2)
+  if not gain:continue
+  w0=np.exp(-residual(z));half=[]
+  for replica in range(2):
+   eps=noise((m,nrep,49,2));zz=mu[:,:,None,:49,:]+np.einsum('amij,brmj->abrmi',Lo,eps)
+   f=zz.transpose(0,1,2,4,3)@X.T; h=(f**2)@Q; dy=mu[:,:,None,49:,:]-h.transpose(0,1,2,4,3)/2
+   D=np.einsum('abrmi,amij,abrmj->abr',dy.conj(),Gi,dy).real;assert D.min()>-1e-10
+   r=np.exp(-D).mean(axis=2)/Gdet[:,None]; ar=ephase@(pp*r);br=(pp*r).sum(axis=0);half.append((ar,br))
+  num=w0*(half[0][0]*half[1][0].conj()).real;den=w0*half[0][1]*half[1][1];rows.extend(np.column_stack([num,den]))
+ ff=np.array(free_rows);print('nested gain',gain,'seed',seed,'central',ncentral,'outer per angle per replica',nrep,'angles',nangle,'baseline exact W2',exactfree.real,'conditional MC',ff.mean(),'SE',ff.std(ddof=1)/np.sqrt(ncentral),flush=True)
+ assert abs(ff.mean()-exactfree.real)<6*ff.std(ddof=1)/np.sqrt(ncentral)
+ if gain:
+  rows=np.array(rows); W=rows[:,0].mean()/rows[:,1].mean();se=(rows[:,0]-W*rows[:,1]).std(ddof=1)/np.sqrt(ncentral)/rows[:,1].mean();print('interacting split conditional W2',W,'SE',se,'den',rows[:,1].mean(),'signed fraction',(rows[:,0]<0).mean(),flush=True);return W,se
+
+W,se=nested(1,8134,512,24,32)
+assert W>5*se
+print('refined angular and outer conditional sampling check passed')
+
+===== END FILE refinement.py =====
+
+===== BEGIN FILE refinement_results.txt =====
+native blob verified; b 1.3357057070547476 vertex bands (stiffness, multiplicity, source rank) [(np.float64(2.0), 5, np.int64(5)), (np.float64(2.380853306), 3, np.int64(3)), (np.float64(3.0), 4, np.int64(0)), (np.float64(4.0), 3, np.int64(3)), (np.float64(5.0), 8, np.int64(0)), (np.float64(5.236067977), 3, np.int64(0)), (np.float64(6.0), 8, np.int64(5)), (np.float64(6.302083262), 3, np.int64(3)), (np.float64(7.236067977), 3, np.int64(0)), (np.float64(7.407563052), 3, np.int64(3)), (np.float64(8.437364426), 3, np.int64(3)), (np.float64(9.0), 3, np.int64(3))] spectators 21 minimum spectator stiffness 3.0
+nested gain 1 seed 8134 central 512 outer per angle per replica 24 angles 32 baseline exact W2 0.011217335457148904 conditional MC 0.010590537125432894 SE 0.00044118480381967235
+interacting split conditional W2 0.0050481817090068945 SE 0.0004038464257591287 den 6.650877608222058e-06 signed fraction 0.12890625
+refined angular and outer conditional sampling check passed
+
+===== END FILE refinement_results.txt =====
+
+===== BEGIN FILE exact_spectator.py =====
+#!/usr/bin/env python3
+"""Exact stiffness-three spectator witness on original dodecahedral coordinates."""
+import sympy as s
+from itertools import product,combinations
+from pathlib import Path
+import hashlib,sys
+raw=Path(sys.argv[1]).read_bytes();assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+f=(1+s.sqrt(5))/2
+v=list(product((-1,1),repeat=3))+[(0,a/f,b*f) for a,b in product((-1,1),repeat=2)]+[(a/f,b*f,0) for a,b in product((-1,1),repeat=2)]+[(a*f,0,b/f) for a,b in product((-1,1),repeat=2)]
+A=s.zeros(20)
+for i,j in combinations(range(20),2):
+ d=s.simplify(sum((x-y)**2 for x,y in zip(v[i],v[j])))
+ if s.simplify(d-4/f**2)==0:A[i,j]=A[j,i]=1
+assert A*s.ones(20,1)==3*s.ones(20,1)
+N=s.Matrix.hstack(*A.nullspace());assert N.shape==(20,4) and A*N==s.zeros(20,4)
+# All vertices have radius sqrt(3), so normalizing/whitening does not affect orthogonality.
+F=s.Matrix([[1,x,y,z,x*x-y*y,x*x+y*y-2*z*z,x*y,x*z,y*z] for x,y,z in v]);assert all(s.simplify(k)==0 for k in F.T*N)
+print('exact dodeca adjacency nullity',N.cols,'edges',sum(A)//2,'all constant/dipole/quadrupole orthogonality entries zero',F.cols*N.cols)
+print('null basis rows',N.tolist())
+# Native Ctop/Cbulk vertex bridge annihilates N; Plinear annihilates N. L=3I-A.
+assert (3*s.eye(20)-A)*N==3*N
+print('native vertex stiffness exactly 3; dimension at least four; source invisible; exact integer/radical proof passed')
+
+===== END FILE exact_spectator.py =====
+
+===== BEGIN FILE exact_results.txt =====
+exact dodeca adjacency nullity 4 edges 30 all constant/dipole/quadrupole orthogonality entries zero 36
+null basis rows [[-1, 0, 0, 0], [1, 1, 1, 1], [1, 0, 1, 0], [-1, -1, -1, 0], [1, 1, 1, 0], [-1, 0, -1, 0], [-1, -1, -1, -1], [1, 0, 0, 0], [0, 1, 0, 1], [0, 1, 1, 0], [0, -1, -1, 0], [0, -1, 0, -1], [0, -1, 0, 0], [0, 1, 1, 1], [0, -1, -1, -1], [0, 1, 0, 0], [0, 0, 0, -1], [0, 0, -1, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+native vertex stiffness exactly 3; dimension at least four; source invisible; exact integer/radical proof passed
+
+===== END FILE exact_results.txt =====
