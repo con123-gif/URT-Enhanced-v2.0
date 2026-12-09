@@ -1,0 +1,161 @@
+===== BEGIN FILE REPORT.md =====
+# Source interactions — two-edge interacting Wilson tube and charge-resolved transfer (20261209T131637Z)
+Conditional constructive model only. Manager reproduction required. No physical gate closure.
+
+## Provenance
+Read the branch newtons-cathedral Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd, AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d; all seven named Dec8 packages materialized and report openings inspected. Source original NOV7 pinned blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, file research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py. Execute geometry prefix with Delta/eta assignments removed. Private previous 121431Z, manager 120921Z and gauge-pole 121915Z ZIPs read; public previous checkpoint ff185720ddee099bb4d045e4c2c861bb6e278e37 confirmed; manager and gauge-pole README read, guessed CHECKPOINT.txt paths gave 404, so substantive latest sibling reports taken from their private ZIPs. Historical records not exhaustively reconciled.
+
+Same conditional NOV7 scalar portal as preceding run: 49 positive vertex modes x (charge one), eight hidden y (charge two), h=P_h(Bx)^2 with actual B=C Plinear, onsite U=x*lambda x/2+y*H y/2-Re(y*h)+||h||²/4, H=18P3+16P5. b=(pi/e)^2 native declaration used for both external spatial and Euclidean temporal gradients. Equal stripped gain, charge assignment, chronology, omission of constant coordinate and entropy/clock terms, and Euclidean extension are hypotheses. All 21 positive source-dark spectators retained (one exact stiffness-three quartet certified in previous run). No connection yet to the original Q161 888 chiral states or physical charge normalization. No measured inputs, frozen targets, fitted coefficients, or inserted Delta.
+
+## 1. Two spatial edges, two time steps
+Three time slices of R+1 spatial sites; open boundaries, Haar compact links, temporal gauge and middle tree fixed to unity. Set U=U_free(lambda,H-2I)+||y-h/2||². In each outer half, the precision S_l(theta) is the tridiagonal spatial chain with one extra temporal bond diagonal; outer conditional mean b S^-1 z and covariance 2 S^-1 given middle fields z. The pair of outer angle configurations has Gaussian baseline weight proportional to product det[C-b²(S_left^-1+S_right^-1)]^-1, since det S independent of angles on a tree. Left/right outer angle grids are independent conditional on z. Let a(z)=E[exp(i sum theta_j) exp(-R_outer)|z], c(z)=E[exp(-R_outer)|z], R=||y-h/2||² summed on slice. W(R,2)=E[r0 |a|²]/E[r0 c²], r0=exp(-R_middle); exact for continuous Haar and for chosen angle grids. Integrate all outer hidden Gaussian modes analytically, retain every vertex mode. Independent replica products avoid positive sample-square bias. Exact variational inequality W>=|E[r0 a conj(f)]|²/(E[r0|f|²] E[r0 c²]); choose f as free conditional outer phase, and use real part only for a weaker bound. The numerical plug-in ratio is NOT an unbiased or certified bound.
+
+Executed R=1 with 12 angle nodes and R=2 with 6 or 8 nodes per edge, 512 central samples, 16 outer samples per angle per replica. Free reference W2 at R2 .00038334302. Interacting R2 estimates .00018970945 +/- .00002973215 and .00017316472 +/- .00003020703 (delta-method one SE); R1 .00721834 +/- .00071673. Both R2 streams resolve positive signal at finite grid; not continuum or rigorous confidence. Galerkin functional estimates .00015382558 and .00017721666; the latter exceeds the corresponding noisy direct estimate, allowed because neither is an enclosure. Free control within six SE in all runs. No extraction of large-time potential from T=2.
+
+## 2. A positive Gauss-sector operator and certified-form truncation (different constructive route)
+Let M(z)>0 be spatial Haar average of exp[-sum U-b/2 spatial covariant squared differences] on one open chain. The Euclidean temporal kernel before Gauss averaging is K(z,w)=exp[-b||z-w||²/2]. T=M^(1/2) K M^(1/2) on complex Lebesgue L2. Both commute with independent site U(1) rotations of charges q=1,2; compact Haar Fourier projector P_Q selects local charge Q, and T_Q=P_Q T P_Q. A pair of opposite external test charges changes Q at endpoints, not the dimension of matter. On each bond the current from differentiation of the hopping action -b Re sum conj(z_j) exp(iq A) w_j is b Im sum q conj(z_j) exp(iq A) w_j; local phase covariance yields the lattice Ward identity with any inserted endpoint charge sources. This is the exact conserved-current construction for this extension, not the original v61 dictionary.
+
+Expand exp[b Re(z* w)] in monomials indexed by nonnegative multi-indices m,n with total degree d. Each rank-one PSD term has coefficient (b/2)^d/(m! n!) and vector M^(1/2) exp(-b||z||²/2) z^m conj(z)^n (orientation of Q can be reversed by convention). P_Q retains precisely terms whose site charge sum q(m-n)=Q. All are genuine charged matter functions, no determinant multiplicity division. Trace is finite since unprojected diagonal T(z,z)=M(z) and U>=U_free. Thus norm convergence and positive compact T_Q. Strictly positive full kernel implies simple positive top eigenvector by the positivity-improving compact operator theorem (or replace a maximizing eigenfunction by its absolute value; equality forces constant phase). Invariance forces the positive top eigenvector into neutral Q=0. Every nonzero sector has strictly lower top eigenvalue. Select charge +1 at left, -1 at right via two distinct source-dark stiffness-three species; degree-two monomial gives a strictly positive rank-one lower bound to charged top eigenvalue. Therefore for all finite widths the static sector energy in transfer-step units, log(lambda0/lambdaQ), is positive and finite. This is not a mass for any of the 196 original fermion zero modes.
+
+Let D_l=l I+b L_chain with l=lambda or H-2I, Z_free=prod_l (2pi)^V/det D_l. Let D'_l=D_l+2b I, G_l=2(D'_l)^-1, Z'=analogous shifted partition. Tree gauge fixing is exact for gauge-invariant norm integrals. Choose distinct spectator species a,b with l=3; their independence from portal gives norm moment G_a(0,0)G_b(R,R), exactly. Jensen E' exp(-sum R) >= exp(-E' sum R); E' R from Gaussian Wick contraction: E||y||²+(1/2) sum_{f,g} (P_h)_{fg} Cov(Bx_f,Bx_g)^2, zero mean cross term. Thus lambdaQ/Z_free >= (b/2)^2 (Z'/Z_free) G_a(0,0)G_b(R,R) exp(-E' sum R). lambda0<=Tr T<=Z_free. Computed log ratio lower bounds widths 1,2,4,8 = -47.33895,-65.96613,-103.37813,-178.21772. Loose and volume-dependent: does not prove confinement or screening at infinite width, but is a finite constructive physical charge sector with controlled norm.
+
+Truncation: keep d<=N. The omitted trace is <= integral M(z) exp(-b||z||²) sum_{d>N}(b||z||²)^d/d!. For t>1, bound by t^(-N-1) integral M exp[b(t-1)||z||²], then upper bound M by free spatial Haar Gaussian, and gauge-fix the tree. Hence tail/Z_free <= t^(-N-1) prod_l det(D_l)/det(D_l-2b(t-1)I), 1<t<1+min(l)/(2b). Positive remainder implies operator norm error <= this trace tail. This gives a computable rigorous-form occupation cutoff, not an ad hoc sector deletion. Floating evaluation (not interval certified) chooses a cutoff making log tail smaller than log lower bound minus 20: 225,294,434,716 for widths 1,2,4,8. Exact inequality, but enormous polynomial basis; the current implementation computes bounds only, not matrix diagonalization. Use per-site refinements and tensor factorization for a practical eigensolver. All reached numerical assertions passed.
+
+## 3. Reproduction and next step
+Get original source via git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Python NumPy SciPy. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py nov7.py; OPENBLAS_NUM_THREADS=1 python transfer.py nov7.py. Actual stdout results.txt and transfer_results.txt. A duplicate unused residual definition was removed after execution (effective function unchanged). All graph widths and Monte Carlo settings computational choices, not physical scales. No external CI or independent manager replay, no new RH work. Manager: independently reconstruct positivity/sector proof and use rank-one/tensor transfer for T>2, retaining charge-one spectators. Need genuine native Q161-to-scalar/fermion map, physical current normalization and time. No gate closure or qualifying notification.
+
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE certificate.py =====
+#!/usr/bin/env python3
+"""Conditional native NOV7 screening and positive-transfer estimator."""
+import hashlib,sys
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import logsumexp
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+g={};exec('\n'.join(x for x in raw.decode().split('def hidden_source')[0].splitlines() if not x.startswith(('Delta=','eta='))),g)
+b=g['r']**2; K=g['Cbridge'].copy();idx=[]
+for a in g['geom'].values():
+ o,V,E,F=[a[k] for k in ('offset','V','E','F')];b1,b2=a['b1'],a['b2'];idx.extend(range(o,o+V));K[o:o+V,o:o+V]+=b1@b1.T;K[o+V:o+V+E,o+V:o+V+E]+=b2@b2.T;K[o+V+E:o+V+E+F,o+V+E:o+V+E+F]+=b2.T@b2
+w,U=eigh(K[np.ix_(idx,idx)]); B=g['C']@g['Plinear'];pos=w>1e-9;assert sum(pos)==49 and np.linalg.norm(B@U[:,~pos])<1e-10
+xs=[];lam=[];spect=[];counts=[]
+for l in np.unique(np.round(w[pos],9)):
+ j=abs(w-l)<1e-8; F=B@U[:,j]; _,s,Vh=np.linalg.svd(F,full_matrices=True);rank=sum(s>1e-9);F=F@Vh.T
+ assert np.linalg.norm(F[:,rank:])<1e-10
+ xs.append(F);lam.extend([l]*F.shape[1]);spect.extend([False]*rank+[True]*(F.shape[1]-rank));counts.append((l,F.shape[1],rank))
+X=np.column_stack(xs);lam=np.array(lam);spect=np.array(spect);assert len(lam)==49 and sum(spect)==21 and np.linalg.norm(X@X.T-B@B.T)<1e-10
+Q=np.column_stack([eigh(g['P3'])[1][:,-4:],eigh(g['P5'])[1][:,-4:]]);assert np.linalg.norm(Q@Q.T-g['Ph'])<1e-10
+q=np.r_[np.ones(49),2*np.ones(8)]
+print('native blob verified; b',b,'vertex bands (stiffness, multiplicity, source rank)',counts,'spectators',sum(spect),'minimum spectator stiffness',lam[spect].min(),flush=True)
+# Width R, two time steps; free reference after completing portal square.
+from itertools import product
+
+def experiment(R,n,seed,N,rep,batch=8):
+ rng=np.random.default_rng(seed); V=R+1; lams=np.r_[lam,[16]*4,[14]*4]; angles=np.array(list(product(2*np.pi*np.arange(n)/n,repeat=R))); A=len(angles)
+ phase=np.exp(1j*angles.sum(axis=1)); S=np.zeros((A,57,V,V),complex); deg=1+np.r_[1,np.full(V-2,2),1]
+ for i in range(V): S[:,:,i,i]=lams+b*deg[i]
+ for i in range(R):S[:,:,i+1,i]=-b*np.exp(1j*angles[:,i,None]*q);S[:,:,i,i+1]=S[:,:,i+1,i].conj()
+ inv=np.linalg.inv(S); C=S[0].copy(); C+=b*np.eye(V); sch=C[None,None]-b*b*(inv[:,None]+inv[None,:]); sg,ld=np.linalg.slogdet(sch);assert np.max(abs(sg-1))<1e-9
+ lp=-ld.sum(axis=-1); prob=np.exp(lp-logsumexp(lp)); free=(phase.conj()@prob@phase).real
+ LC=np.linalg.cholesky(2*np.linalg.inv(sch)); LO=np.linalg.cholesky(2*inv[:,:49]); G=np.eye(V)+2*inv[:,49:]; GI=np.linalg.inv(G); GD=np.prod(np.linalg.det(G).real,axis=1)
+ def noise(shape):return (rng.normal(size=shape)+1j*rng.normal(size=shape))/np.sqrt(2)
+ def residual(z):
+  h=((z[:,:49,:].transpose(0,2,1)@X.T)**2)@Q
+  return np.sum(abs(z[:,49:,:].transpose(0,2,1)-h/2)**2,axis=(1,2))
+ rows=[]
+ for j in range(0,N,batch):
+  m=min(batch,N-j); aa,cc=np.unravel_index(rng.choice(A*A,m,p=prob.ravel()),(A,A)); z=np.einsum('bmij,bmj->bmi',LC[aa,cc],noise((m,57,V))); mu=b*np.einsum('amij,bmj->abmi',inv,z); logp=(b/2*np.einsum('bmi,abmi->ab',z.conj(),mu)).real; pp=np.exp(logp-logsumexp(logp,axis=0,keepdims=True)); f=phase@pp; w0=np.exp(-residual(z)); half=[]
+  for r in range(2):
+   eps=noise((m,rep,49,V)); zz=mu[:,:,None,:49,:]+np.einsum('amij,brmj->abrmi',LO,eps); h=((zz.transpose(0,1,2,4,3)@X.T)**2)@Q; dy=mu[:,:,None,49:,:]-h.transpose(0,1,2,4,3)/2; D=np.einsum('abrmi,amij,abrmj->abr',dy.conj(),GI,dy).real; assert D.min()>-1e-9
+   rr=np.exp(-D).mean(axis=2)/GD[:,None]; a=phase@(pp*rr); c=(pp*rr).sum(axis=0); half.append((a,c))
+  a1,c1=half[0]; a2,c2=half[1]; rows.extend(np.column_stack([abs(f)**2,w0*(a1*a2.conj()).real,w0*c1*c2,w0*((a1+a2)/2*f.conj()).real,w0*abs(f)**2]))
+ rows=np.array(rows); avg=rows.mean(axis=0); se=rows.std(axis=0,ddof=1)/np.sqrt(N); W=avg[1]/avg[2]; err=np.std(rows[:,1]-W*rows[:,2],ddof=1)/np.sqrt(N)/avg[2]; gal=avg[3]**2/(avg[4]*avg[2]); print('R,n,seed,N,rep',R,n,seed,N,rep,'free exact',free,'free estimate',avg[0],'SE',se[0], 'W2',W,'SE',err,'Galerkin real lower functional estimate',gal,'raw means',avg.tolist(),'raw SE',se.tolist(),flush=True);assert abs(avg[0]-free)<6*se[0]
+ return W,err
+for a in [(1,12,9231,512,16),(2,6,9232,512,16),(2,8,9233,512,16)]:experiment(*a)
+print('ALL REACHED ASSERTIONS PASSED')
+
+===== END FILE certificate.py =====
+
+===== BEGIN FILE transfer.py =====
+#!/usr/bin/env python3
+"""Conditional native NOV7 screening and positive-transfer estimator."""
+import hashlib,sys
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.special import logsumexp
+raw=Path(sys.argv[1]).read_bytes(); assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+g={};exec('\n'.join(x for x in raw.decode().split('def hidden_source')[0].splitlines() if not x.startswith(('Delta=','eta='))),g)
+b=g['r']**2; K=g['Cbridge'].copy();idx=[]
+for a in g['geom'].values():
+ o,V,E,F=[a[k] for k in ('offset','V','E','F')];b1,b2=a['b1'],a['b2'];idx.extend(range(o,o+V));K[o:o+V,o:o+V]+=b1@b1.T;K[o+V:o+V+E,o+V:o+V+E]+=b2@b2.T;K[o+V+E:o+V+E+F,o+V+E:o+V+E+F]+=b2.T@b2
+w,U=eigh(K[np.ix_(idx,idx)]); B=g['C']@g['Plinear'];pos=w>1e-9;assert sum(pos)==49 and np.linalg.norm(B@U[:,~pos])<1e-10
+xs=[];lam=[];spect=[];counts=[]
+for l in np.unique(np.round(w[pos],9)):
+ j=abs(w-l)<1e-8; F=B@U[:,j]; _,s,Vh=np.linalg.svd(F,full_matrices=True);rank=sum(s>1e-9);F=F@Vh.T
+ assert np.linalg.norm(F[:,rank:])<1e-10
+ xs.append(F);lam.extend([l]*F.shape[1]);spect.extend([False]*rank+[True]*(F.shape[1]-rank));counts.append((l,F.shape[1],rank))
+X=np.column_stack(xs);lam=np.array(lam);spect=np.array(spect);assert len(lam)==49 and sum(spect)==21 and np.linalg.norm(X@X.T-B@B.T)<1e-10
+Q=np.column_stack([eigh(g['P3'])[1][:,-4:],eigh(g['P5'])[1][:,-4:]]);assert np.linalg.norm(Q@Q.T-g['Ph'])<1e-10
+q=np.r_[np.ones(49),2*np.ones(8)]
+print('native blob verified; b',b,'vertex bands (stiffness, multiplicity, source rank)',counts,'spectators',sum(spect),'minimum spectator stiffness',lam[spect].min(),flush=True)
+from scipy.optimize import minimize_scalar
+# M(z)=integrated spatial links exp[-U(z)-b/2 gradients]; positive trace bound.
+# Flat gauge on each spatial tree gives exact integral for local gauge-invariant moments.
+# 2*inv is E z z* for real-component precision. Circular complex E[h]=0.
+for R in [1,2,4,8]:
+ V=R+1; L=np.zeros((V,V))
+ for i in range(R):L[i,i]+=1; L[i+1,i+1]+=1; L[i,i+1]-=1;L[i+1,i]-=1
+ lams=np.r_[lam,[16]*4,[14]*4]; D=lams[:,None,None]*np.eye(V)+b*L
+ Dp=D+2*b*np.eye(V); G=2*np.linalg.inv(Dp); # measure with extra exp(-b||z||^2)
+ # exact Gaussian residual mean: E|y-h/2|² = E|y|²+ E|h|²/4
+ # proper Gaussian z: E f_i² conjugate(f_j²)=2 Cov(f_i,f_j)^2, real covariance here.
+ res=0.
+ for j in range(V):
+  C=(X*G[:49,j,j])@X.T; Eh2=2*np.sum((Q@Q.T)*C*C); res+=G[49:,j,j].sum()+Eh2/4
+ # spectator at left and right (distinct species of equal stiffness 3)
+ ids=np.flatnonzero(spect & (abs(lam-3)<1e-8)); assert len(ids)==4
+ mom=G[ids[0],0,0]*G[ids[1],-1,-1]; # independent modes
+ logratio=np.linalg.slogdet(D)[1].sum()-np.linalg.slogdet(Dp)[1].sum()
+ lowerlog=2*np.log(b/2)+np.log(mom)+logratio-res
+ # trace expansion tail bound relative to free partition Z_free (not actual Z): use shifted D
+ # q sector omitted total occupation > M. exact Gaussian upper bound (spatial gradients retained after Haar).
+ def tail_log(t,M):
+  Dt=D-2*b*(t-1)*np.eye(V); return -(M+1)*np.log(t)+np.linalg.slogdet(D)[1].sum()-np.linalg.slogdet(Dt)[1].sum()
+ # choose minimum cutoff for certified trace tail < e^-20 times lower bound, a priori.
+ hi=1+min(lams)/(2*b)
+ def opt(M):return minimize_scalar(lambda t:tail_log(t,M),bounds=(1+1e-9,hi-1e-8),method='bounded').fun
+ M=1
+ while opt(M)>lowerlog-20:M*=2
+ lo=M//2
+ while M-lo>1:
+  k=(M+lo)//2
+  if opt(k)<=lowerlog-20:M=k
+  else:lo=k
+ print('width',R,'residual mean',res,'log Zshift/Zfree',logratio,'spectator moment',mom,'log lower charged eigenvalue / neutral upper',lowerlog,'occupation cutoff',M,'log tail / Zfree',opt(M),flush=True)
+ assert opt(M)<=lowerlog-20
+print('ALL ASSERTIONS PASSED')
+
+===== END FILE transfer.py =====
+
+===== BEGIN FILE results.txt =====
+native blob verified; b 1.3357057070547476 vertex bands (stiffness, multiplicity, source rank) [(np.float64(2.0), 5, np.int64(5)), (np.float64(2.380853306), 3, np.int64(3)), (np.float64(3.0), 4, np.int64(0)), (np.float64(4.0), 3, np.int64(3)), (np.float64(5.0), 8, np.int64(0)), (np.float64(5.236067977), 3, np.int64(0)), (np.float64(6.0), 8, np.int64(5)), (np.float64(6.302083262), 3, np.int64(3)), (np.float64(7.236067977), 3, np.int64(0)), (np.float64(7.407563052), 3, np.int64(3)), (np.float64(8.437364426), 3, np.int64(3)), (np.float64(9.0), 3, np.int64(3))] spectators 21 minimum spectator stiffness 3.0
+R,n,seed,N,rep 1 12 9231 512 16 free exact 0.011217335457148052 free estimate 0.011566061347961884 SE 0.0005250185836545756 W2 0.007218343295307933 SE 0.0007167299645776226 Galerkin real lower functional estimate 0.0069329832834911 raw means [0.011566061347961884, 4.4877810442768804e-08, 6.2171898186028745e-06, 3.3569045438437584e-06, 0.0002614349847834871] raw SE [0.0005250185836545756, 5.309914979556292e-09, 4.2782358106304773e-07, 3.3435006464280843e-07, 2.408568969665654e-05]
+R,n,seed,N,rep 2 6 9232 512 16 free exact 0.0003833430726594795 free estimate 0.0003829848885206967 SE 2.3731796281113187e-05 W2 0.00018970945157862558 SE 2.973214794628026e-05 Galerkin real lower functional estimate 0.0001538255785896847 raw means [0.0003829848885206967, 1.0230742775908226e-11, 5.392848216456979e-08, 3.937854841490413e-09, 1.8692726495383712e-06] raw SE [2.3731796281113187e-05, 1.732104193799213e-12, 4.108567972216446e-09, 4.2676723116483365e-10, 1.5533948296632768e-07]
+R,n,seed,N,rep 2 8 9233 512 16 free exact 0.0003833430168809792 free estimate 0.0004094338855145442 SE 2.0460748626523766e-05 W2 0.00017316471691968848 SE 3.020702974117828e-05 Galerkin real lower functional estimate 0.0001772166560500916 raw means [0.0004094338855145442, 7.633262806435325e-12, 4.4080936014093056e-08, 4.03451425364628e-09, 2.0836614795943403e-06] raw SE [2.0460748626523766e-05, 1.364105056893027e-12, 3.5227202584895623e-09, 4.3953992083397504e-10, 2.1093751441059903e-07]
+ALL REACHED ASSERTIONS PASSED
+
+===== END FILE results.txt =====
+
+===== BEGIN FILE transfer_results.txt =====
+native blob verified; b 1.3357057070547476 vertex bands (stiffness, multiplicity, source rank) [(np.float64(2.0), 5, np.int64(5)), (np.float64(2.380853306), 3, np.int64(3)), (np.float64(3.0), 4, np.int64(0)), (np.float64(4.0), 3, np.int64(3)), (np.float64(5.0), 8, np.int64(0)), (np.float64(5.236067977), 3, np.int64(0)), (np.float64(6.0), 8, np.int64(5)), (np.float64(6.302083262), 3, np.int64(3)), (np.float64(7.236067977), 3, np.int64(0)), (np.float64(7.407563052), 3, np.int64(3)), (np.float64(8.437364426), 3, np.int64(3)), (np.float64(9.0), 3, np.int64(3))] spectators 21 minimum spectator stiffness 3.0
+width 1 residual mean 3.963959649835342 log Zshift/Zfree -40.13408591582524 spectator moment 0.08772641805404148 log lower charged eigenvalue / neutral upper -47.33895257626101 occupation cutoff 225 log tail / Zfree -67.66233307502195
+width 2 residual mean 5.573568729490323 log Zshift/Zfree -57.14160006639537 spectator moment 0.08684878220335333 log lower charged eigenvalue / neutral upper -65.9661304218395 occupation cutoff 294 log tail / Zfree -86.41595594912107
+width 4 residual mean 8.810739136801628 log Zshift/Zfree -91.3161504089353 spectator moment 0.08682449218108397 log lower charged eigenvalue / neutral upper -103.37813089259211 occupation cutoff 434 log tail / Zfree -123.72987645997222
+width 8 residual mean 15.285955817303595 log Zshift/Zfree -159.68051938340977 spectator moment 0.08682447441291288 log lower charged eigenvalue / neutral upper -178.21771675221328 occupation cutoff 716 log tail / Zfree -198.54783039201448
+ALL ASSERTIONS PASSED
+
+===== END FILE transfer_results.txt =====
+
