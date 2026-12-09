@@ -1,0 +1,140 @@
+# Cathedral manager 20261209T081615Z — native resonant shell extension
+Conditional construction; no gate closure. No RH work, experimental inputs, fitted constants or target insertion.
+
+Provenance: AGENTS blob a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE read. All seven requested Dec8 research packages materialized and main reports inspected. All 14 specialist latest private checkpoints plus previous manager 070823Z recovered and principal report portions reviewed; path-specific public commit evidence below. NOV7 original source research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348; execute only geometry prefix excluding Delta and eta. No exhaustive historical or CI reconciliation.
+
+## Constructive combined mechanism
+Combine energy_exchange's resonance-prepared Q2 box with hidden_selector's noncommuting native Gram. Same conditional canonical Lorentzian time, continuum spatial dispersion, positive-charge RWA, stripped common unit portal gains, contact. Extend axial two-band case to all eight portal-active bands, all periodic spatial momenta within q or 2q cutoff, total momentum zero, internal clock m=9,k=18. Base q from two lowest bands and P3 parent mass; side 2pi*scale/q, scale 1,2,3. Resonance-prepared diagnostics, not selected volume/density/time. Antiparticles and other clock windings omitted.
+For band source G_i=X_i X_i^T, W_ij=Q^T(G_i elementwise G_j)Q PSD by Schur product. For a shell with C_n lattice vectors the ordered-pair Gram after grouping i<=j is C_n(1+1_{i!=j})W_ij/(2VN omega_i omega_j), including identical-boson sqrt(2) amplitude. Factor each block F_e F_e^T=Gram. Degenerate dark complement uncoupled; parent propagation exact in retained bright space. H=[M,-M^-1/2 F; -F^T M^-1/2,E+F^TF], positive by completing ||F p-M^-1/2 h||^2 leaving positive M-M^-1 and E. Charge, momentum, norm and energy conserved. For spectral projectors Pi_z, dephased transfer from P3/4 to P_s is sum_z ||P_s Pi_z P3||_F^2/4. Degenerate grouping 1e-10 numerical tolerance, not exact classification. Finite-time sample 401 points 0..200. Exact reciprocity means small leakage is not directional rate or equilibrium.
+Six calculations completed, dim 27..3563. Axial compressed extrema reproduce 72-state uncompressed worker Q2 extrema; not full spectral comparison. Full shell surviving P5 shares 1.0611260184702224e-7 to 1.1021414263289333e-6, with strong P3 survival volume dependence. No selected stationary probability. No cutoff bound or continuum/long-time interchange. No claim of physical transfer. Next Q4 fixed-density sparse Feshbach and spectator recoil (energy lane).
+
+## Independent validation
+Replayed exact_certification 081025Z and energy_exchange 075438Z original private scripts with source blob verified. Reproduced geometric weight exactly and neutral Gaussian minimum. Checked validator Hessian: for fM with D=O^2+T0>=16,M=1/2-1/D>=7/16, complete S-square gives negative bound f*(2/D^3+1/(MD^4))*T0 D''. Coefficient (15/7)*T0^2/(O^2+T0)^3<=5/252. Incident sum <=27, free Hessian >=sqrt2, giving >=8/25 I on x>=w. Coercivity, stationary boundary signs and inward gradient give unique global trial minimum and exponential attraction in optimization time only. Accepted scoped theorem, no exact quantum vacuum identification.
+Energy replay confirms Q4 2484 states, Feshbach gap .15280905228641295, coupling .004415479382132987, residual 4.522004728410242e-15, mixed rest P3 dephased surviving share .000015742596340450775. Different same-mean-energy initial states give different distributions. Rerun same code not independent assembly; new shell assembly independent. No contradiction between neutral Gaussian and RWA prepared energy sectors. No notification-qualified discovery.
+
+## Dependency graph, per-lane public commit evidence and handoff
+Native time/symplectic + physical compact electric action -> common charge-normalized Hamiltonian -> stable physical state + energy-conserving preparation -> joint neutral inverse production and connected conserved charge-one response -> observable identification. Do not equate conditional models. All 15 lanes have public path-specific commits, fetched commit file lists checked. Public exact, energy, audit and hidden latest scripts lack standalone output; excerpts below backfill selected results (full logs privately preserved). Source and gauge consolidated certificates include outputs; other lanes bundles/text. Complete historical backfill outstanding. No synchronous delegation claimed.
+
+exact_certification 8cf0d38a377e689a47096f7e090306a70f78ba29: uniform optimized-envelope holonomy curvature using certified Hessian and mixed derivative bounds; distinguish optimization flow from physical time.
+native_computation 9694841f5f41fe1f538db3bd28119b3231153b81: converge neutral virtual-pair Gauss square cut6 M2/3 via occupation adjacency; two adjacent squares and connected temporal Wilson loop.
+physical_observables ee16371b8e4814fb1e0712ef57dcb6f87c286aa1: actual neutral eigenstate source two-point Gram and collective orientations, no selected density.
+energy_exchange 36418e5f54c7b75400b718a0af9bdf95a4668116: transverse/nearby Q4 shells, sparse Feshbach spectator recoil and box-size bound; manager supplies Q2 control.
+proof_integration f2008abdb33f56499362f31077bd79a5cef3655d: 72 mixed-band phase modes, add covariance-amplitude tangent, independently constrained energy and spectral variance.
+independent_audit 25aee11e3ae68d517e6ad24c8465e2476b1d936f: certify L3 infinite flux-cut tail and odd gap, independently assemble explicit Fock Q2 shell Gram.
+hidden_selector 2136eccdd276619587cd4ce874fc702e8c159c74: neutral +2/-2 dynamic mediator, parity-resolved pair annihilation and inverse at fixed energy, no reset.
+continuum_metric 4365e8882a1b191a1b191b720ad1b499a7a37b2d (handoff d119a69afb75f31edd4668f07fd74f0d582dc2ab): same-H screened bath, optimize combined neutral and EM zero-point functional and neutral pair threshold, derivative of subtraction.
+spectral_normalization 0f70d1c778699d18f339540be319a3de73de87f5: extensive constrained compact history correlator, derive measure and field-dependent quotient determinant.
+urt_control_law 356bc38523bcddaa451eccff6ae9033e40d9bdbe (handoff 2b565fd34750083bb5e0f43a732891602843974f): retarded continuum Gram contact and autonomous rotor Berry correction, test finite recurrence.
+geometric_transfer 5ec4a3dc89377db37dc045216993f0e0725958c7: half-line parity surface spectral density coupled to native nonlinear source and returning waves; exact charge/energy flux and face/history embedding.
+gauge_pole b371c0962a02a36385f89219d1aa0149948e592f: quotient trust-region descent of nonuniform candidate, compact ensemble and matched Wilson probe; blind k sensitivity not physical scale.
+source_interactions 22854bd2b13b70f8821d8c8d7ef3baae1e62ddf0: derive coherent clock sign and phase-space record measure, account auxiliary charges and Jacobian.
+entropy_dynamics 17616930b896cdf038b52cb505a755ec6b47dfdd: converge dynamic neutral oscillator two-site cutoff; neutral collision entropy from invariant state. Latest recovered 053434Z; no newer evidence.
+research_manager preceding aa86d08a211303b4ddafe02847acef533d989001: compare neutral virtual-pair dynamic mediator and common kinetic normalization, derive time action reduction or controlled correction from native conjugate variables; do not duplicate Q4 lane.
+
+## Reproduction
+git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py
+Save code between BEGIN_SHELL and END_SHELL as shell.py.
+OPENBLAS_NUM_THREADS=1 python -u shell.py nov7.py
+Python NumPy SciPy git and original source dependencies. Independent replays use exact_certification and energy_exchange public certificates at pinned commits above, run OPENBLAS_NUM_THREADS=1 python -u certificate.py nov7.py. No original edits or schedule changes.
+
+BEGIN_SHELL
+import numpy as np,sys,subprocess
+from scipy.linalg import eigh
+from pathlib import Path
+from itertools import product
+p=Path(sys.argv[1]);assert subprocess.check_output(['git','hash-object',str(p)],text=True).strip()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(x for x in p.read_text().split('# For any 50-component complex vertex scalar')[0].splitlines() if not x.startswith(('Delta=','eta='))),s)
+idx=[i for g in s['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];w,U=eigh((s['D']@s['D']+s['Cbridge'])[np.ix_(idx,idx)]);X=s['C']@s['Plinear']@U
+blocks=[]
+for i,x in enumerate(w):
+ if not blocks or abs(x-w[blocks[-1][0]])>1e-8:blocks.append([i])
+ else:blocks[-1].append(i)
+blocks=[b for b in blocks if np.linalg.norm(X[:,b])>1e-8]
+Q=np.column_stack([eigh(s['P'+str(j)])[1][:,-4:] for j in [3,5]])
+# Full ordered-pair Gram is computed in band basis, without choosing polarization.
+G=[X[:,b]@X[:,b].T for b in blocks];W=np.array([[Q.T@(a*b)@Q for b in G] for a in G]);lam=np.array([w[b[0]] for b in blocks]);print('bands',lam,'ranks',[len(b) for b in blocks],'portal weight',np.trace(W.sum((0,1))))
+assert abs(np.trace(W.sum((0,1)))-(16+24*np.sqrt(5)/5))<1e-10
+N=s['N'];r=s['r'];theta=s['theta'];clock=2*r*r*(1-np.cos(theta-2*np.pi*np.arange(N)/N));m=clock.argmin();k=2*m%N;M=np.repeat(np.sqrt(np.array([18,16])+2*r*r*(1-np.cos(2*theta-2*np.pi*k/N))),4);A=lam+clock[m];q=np.sqrt(((M[0]**2-A[0]-A[1])**2-4*A[0]*A[1])/(4*M[0]**2));print('m,k,q,M',m,k,q,M[[0,4]])
+# Sum ordered mode pairs with factor 1/(2 V N omega_i omega_j): same-momentum identical bosons included correctly.
+# Keep all momenta within fixed physical cutoff, all active bands and fixed internal clock m.
+# No selection of energies or polarizations using hidden targets.
+def solve(scale,mode,nb,cut):
+ h=q/scale;V=(2*np.pi/h)**3;R=int(np.floor(cut*scale+1e-9));cnt={}
+ for z in product(range(-R,R+1),repeat=3):
+  n=sum(t*t for t in z)
+  if n>(cut*scale)**2+1e-9:continue
+  if mode=='axial' and (z[1] or z[2] or n!=scale**2):continue
+  cnt[n]=cnt.get(n,0)+1
+ energies=[];Fs=[];total=np.zeros((8,8))
+ for n,count in sorted(cnt.items()):
+  a=np.sqrt(A[:nb]+n*h*h)
+  for i in range(nb):
+   for j in range(i,nb):
+    g=W[i,j]*count*(1+(i!=j))/(2*V*N*a[i]*a[j]);ev,U=eigh(g);assert ev.min()>-1e-11;sel=ev>1e-14
+    F=U[:,sel]*np.sqrt(ev[sel]);Fs.append(F);energies.extend([a[i]+a[j]]*F.shape[1]);total+=g
+ F=np.concatenate(Fs,axis=1);e=np.array(energies);assert np.linalg.norm(F@F.T-total)<1e-11
+ B=F/np.sqrt(M[:,None]);H=np.block([[np.diag(M),-B],[-B.T,np.diag(e)+F.T@F]])
+ ev,U=eigh(H);assert ev.min()>0;assert np.linalg.norm(H@U-U*ev)<1e-8
+ # Dephased propagation of uniformly mixed rest P3. Group degenerate eigenspaces, not eigenvector products within degenerate multiplets.
+ pop=np.zeros(2);maxres=0;groups=[]
+ for i,x in enumerate(ev):
+  if not groups or abs(x-ev[groups[-1][0]])>1e-10:groups.append([i])
+  else:groups[-1].append(i)
+ for g in groups:
+  v=U[:8,g];p=v@v[:4].T;pop+=np.array([np.linalg.norm(p[:4])**2,np.linalg.norm(p[4:])**2])/4
+ # Spectral gap for block with P5 included (Q=2 implies H55 = M5 exactly); coupling is to pair sector, measure finite-time transfer.
+ t=np.linspace(0,200,401);amp=np.einsum('ai,ti,bi->tab',U[:8],np.exp(-1j*t[:,None]*ev),U[:4],optimize=True);avg=np.mean(np.sum(abs(amp[:,4:])**2,axis=(1,2))/4)
+ print(mode,scale,nb,cut,'shells',len(cnt),'vectors',sum(cnt.values()),'dim',len(ev),'P3,P5 dephased',pop,'P5 share',pop[1]/pop.sum(),'finite P5',avg,'energy range',ev[[0,-1]])
+ return pop
+solve(1,'axial',2,1)
+for scale in [1,2,3]:solve(scale,'full',len(A),1)
+for scale in [1,2]:solve(scale,'full',len(A),2)
+print('ALL ASSERTIONS PASSED')
+END_SHELL
+
+## Exact executed shell stdout
+bands [2.         2.38085331 4.         6.         6.30208326 7.40756305
+ 8.43736443 9.        ] ranks [5, 3, 3, 8, 3, 3, 3, 3] portal weight 26.733126291998975
+m,k,q,M 9 18 1.520389933771637 [4.24384598 4.00127839]
+axial 1 2 1 shells 1 vectors 2 dim 27 P3,P5 dephased [5.00091809e-01 8.79585646e-08] P5 share 1.7588480282840755e-07 finite P5 9.225241191088807e-08 energy range [4.00124048 4.33360453]
+full 1 8 1 shells 2 vectors 7 dim 482 P3,P5 dephased [4.97905102e-01 3.89892301e-07] P5 share 7.830648731394178e-07 finite P5 3.0495361583482876e-07 energy range [2.8302358  6.72730147]
+full 2 8 1 shells 5 vectors 33 dim 1193 P3,P5 dephased [4.83268612e-01 5.32139069e-08] P5 share 1.1011247089480836e-07 finite P5 2.6158133186875467e-08 energy range [2.83023564 6.72730087]
+full 3 8 1 shells 9 vectors 123 dim 2141 P3,P5 dephased [3.67847937e-01 4.05420897e-07] P5 share 1.1021414263289333e-06 finite P5 2.0902155857113808e-08 energy range [2.83023562 6.72730091]
+full 1 8 2 shells 5 vectors 33 dim 1193 P3,P5 dephased [4.98735661e-01 3.91854640e-07] P5 share 7.856954341486869e-07 finite P5 3.0601488408325075e-07 energy range [2.8302358  8.54374681]
+full 2 8 2 shells 15 vectors 257 dim 3563 P3,P5 dephased [4.92981356e-01 5.23115399e-08] P5 share 1.0611260184702224e-07 finite P5 2.4290681308474904e-08 energy range [2.83023564 8.54374645]
+ALL ASSERTIONS PASSED
+
+## Validator replay stdout (complete)
+source blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348
+tetrahedron dipole 4 remaining poly 1
+cube dipole 2 remaining poly (t - 6)*(t - 4)**3
+octahedron dipole 4 remaining poly (t - 6)**2
+dodecahedron dipole 3 - sqrt(5) remaining poly (t - 5)**4*(t - 3)**4*(t - 2)**5*(t - 3 - sqrt(5))**3
+icosahedron dipole 5 - sqrt(5) remaining poly (t - 6)**5*(t - 5 - sqrt(5))**3
+dipole rank-one test sum 90*sqrt(5)/1829 + 52163/64015 = 0.924886575476440483
+exact total W 24*sqrt(5)/5 + 16 = 26.7331262919989905
+phase 1.0504497488713938 energy 49.48223593323 grad L2 1.9200871122116093e-07 distance estimate 6.000272225661279e-07 energy error estimate 5.760522685126745e-14 numbers [0.17745002 0.03698101] P5 fraction 0.17246110194420203
+phase 1.5707963267948966 energy 49.48223593323 grad L2 1.919045772008643e-07 distance estimate 5.997018037527009e-07 energy error estimate 5.754276054787889e-14 numbers [0.17745002 0.03698101] P5 fraction 0.17246110194427988
+exact geometric assumptions and independent numerical replay PASS; trial uniqueness theorem, not exact physical vacuum
+
+## Energy replay selected stdout (full output privately preserved)
+native clock, momenta, box volume 9 18 1.5203899337716325 70.57886148156913 masses 4.243845982730506 4.001278386358272 resonance residual 0.0
+charge dimension energy range 2 72 [4.0012404825 4.3336045264] offdiag nnz 5056
+all atom polarization 0 parent curvature [0.0000000451 0.0000008378] P5 share 0.9489354210953445
+all atom polarization 7 parent curvature [0.0000008847 0.0000000001] P5 share 0.00016530846443535625
+charge dimension energy range 4 2484 [ 8.0024809603 10.4416240822] offdiag nnz 468256
+all atom polarization 0 parent curvature [0.000000217  0.0000040182] P5 share 0.9487667786505324
+all atom polarization 7 parent curvature [0.000004258  0.0000000007] P5 share 0.000164735137810759
+diagonal ensemble n [[0.9118582772 0.0000001111 0.0002138326]
+ [0.0000135327 1.9992717049 0.0000201768]] P5 share [0.0000148406 0.9999999444 0.0862221678] cov35 [-0.0000123034 -0.0000001111 -0.0000043] cov5R [-0.0000040182 -0.0030252933 -0.0000874181]
+max entropy beta 1.1875390020618064 n [0.1794330519 0.2368758664] P5 share 0.5689906124827577 ground state n [0.0000000004 1.9995048214]
+rest P3 all ten dephased shares range 1.2254511432877639e-05 2.4464616845396327e-05 mixed 1.5742596340450775e-05
+P5 block size 618 diagonal gap 0.15282281566055644 interacting block gap 0.15280905228641295 coupling norm 0.004415479382132987
+Feshbach residual max 4.522004728410242e-15 norm bound max 0.028895402862825086 P5 norm max 0.0005864491629737856
+ALL ASSERTIONS PASSED
+
+## Missing standalone sibling output records: scoped excerpts from private reports, not independent replays
+Independent audit 075214Z: C4 dimension 172800, K(0)=.32725733017199454, a2=3.344831271824689, fsum=1.5000000000000007, edge probability 5.8831315932740184e-15; C3->4 static difference 2.82e-11; no certified infinite-cut error. C4 cos/sin susceptibilities .3960568237497766/.8124353938740368. Ground residual <=4.76e-14, susceptibility residual <=9.31e-11. Full original outputs privately preserved.
+Hidden selector 074357Z: native k=18 776 groups,5248 bright; cross Gram fraction .013121759032605467, stacked cross rank four, zero protected dimensions. Restored parity control fraction 1.4985867200881072e-15, four protected dims. Native time-avg cross 1.1071008114884832e-5, max 1.726815061674432e-5, reciprocal. Reset stationary (.00076103500761035,.00076103500761035,.9984779299847792), conditional hidden odds 1. Finite time, measurement/reset not native. Full original logs privately preserved.
+
+Both physical gates remain open. No change to prior sources or RH.
