@@ -1,0 +1,174 @@
+===== BEGIN FILE REPORT.md =====
+# Geometric transfer: fixed-charge texture continuation and constrained stability criterion
+Run 20261209T132533Z. Conditional construction; manager independent replay requested. No RH work. No fitted or experimental constants or Delta used. No physical gate closure.
+
+## Provenance
+Read branch STATE blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00, opening RESEARCH_STATE blob 3e308e61b16e9b270f3ad036d564d14143ebaafd, AGENTS.md, materialized seven specified Dec8 packages and inspected principal report openings. Private search for previous worker ZIPs returned no relevant exact matches; recovered own 123256Z GitHub CHECKPOINT.txt and 112309Z listing. Read sibling hidden_selector 123511Z (daughter correlations), source_interactions 131637Z (Wilson tube), manager directory lookup returned 404, previous manager result reported in own 123256Z. Full historical queue not reconciled. Original NOV7 source from original-action ZIP: git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py. Code checks hash and executes geometry only, removes Delta and eta. The same conditional half-line model as 123256Z is used, including J-swapped tail, core corrections, equal stripped gain, g=(pi/e)^2, canonical second-order time, charge weights 1 and 2. Neither axial interface, equal stripped gains, chronology nor physical Q normalization is derived. The previously unstable one-winding orbit Q=500.8962866148706 and F=.00430749969665 are internal model values, not measured targets; used only to compare candidate solutions on a conserved-charge level. The frequency is solved for this charge, not fitted as a coupling. Dark modes with no source within a stiffness eigenspace are decoupled and have positive rotating stiffness on the stated range (constant zero spectator excluded as in prior construction).
+
+## Exact conditional construction
+Let nu=Omega/2, Q=-Im(<z,zdot>+2<y,ydot>), E conserved Hamiltonian. Complete momentum squares in E-nu Q: kinetic terms become ||zdot+i nu z||²/2 and ||ydot+2i nu y||²/2. For localized periodic profiles, eliminate positive linear axial tails by their exact decaying root t(d)=2g/(d+2g+sqrt(d(d+4g))). Boundary stiffness S(d)=g(1-t)+d. Hidden boundary stiffness includes the (-2,+2) core shifts. Eliminate the hidden coordinate by b=sy^-1 h, where h is native projected vertex square. Reduced augmented action is
+ A(a)=1/2 <a,sz a>-1/2 <h,(sy^-1-I/2)h>.
+In bright whitened coordinates a=sz^-1/2 B x, where B is an orthonormal basis of the source row space at each clock Fourier winding, A=||x||²/2-F(x)/2, F homogeneous of real degree four. At a unit-sphere critical point x0 with F=f>0, radial stationarity gives x=x0/sqrt(2f) and A=1/(8f). Thus Q=-dA/dnu=f'(nu)/(8f²), E=nu Q+1/(8f). This identity independently checks the exact integrated geometric-series charge. Initial script used 1/(16f) in the derivative, failed by factor two, corrected from radial action; initial failed stdout preserved.
+
+Analytical constrained-stability criterion: Suppose exact stationary branch smooth modulo global U(1), all eliminated stiffnesses strictly positive including dark modes retained in model, and sphere Hessian strictly negative on radial/phase complement. Schur completion in axial/hidden/momentum variables preserves inertia. Radial second derivative of reduced A is -2; angular Hessian of A positive, phase zero. Thus full augmented Hessian H has precisely one negative and one symmetry zero, with coercivity on complement if there is a positive bulk gap. Differentiate stationarity grad(E-nu Q)=0 to obtain H u'=grad Q, hence <grad Q,H^-1 grad Q>=Q'(nu). If Q'<0, decompose any variation into a multiple of u' and a vector tangent to Q level; H-orthogonality follows from identity. The negative direction lies in u', so H restricted to fixed-Q phase quotient is positive. With exact nondegenerate solution, smoothness and local coercivity, constrained energy minimum implies orbital Lyapunov stability, not attraction. This is conditional analytic criterion, not interval certification of computed branches.
+
+## Executed continuation and repair
+Seven frequencies .99 through .88 of native lower continuum threshold, all 24 windings, multi-start initial solver plus continuation. The .86 attempt failed an assertion (not discarded as a pass); no extrapolation. Sphere Hessian tested at .99 and .90, negative apart from excluded phase/radial. All seven finite secant charge slopes negative, and exact envelope-derivative charge consistency relative error <1.2e-10. Near old conserved Q, bisection finds frequency fraction .944598388671875, charge 500.9098233443615 (relative mismatch 2.70e-5), E=434.5803031293 versus old E=459.2016742105. Energy release ~24.62 model units suggests radiation-enabled access is energetically possible but no dynamical capture theorem. Near match, exact analytic angular Hessian confirms tiny positive eigenvalue 1.185e-6 missed by the plain optimizer. Perturb along that eigenvector, reoptimize both signs: after one escape, best F increases from .0051835057996458 to .005183512016546283, projected maximum eigenvalue becomes -1.18377e-6. New Q=500.8612237533 (relative offset -7.0e-5), E=434.5404497769, current 7.75e-9, P5 norm fraction .01545492952. No resolved chirality. The nearby pre-escape charge slopes -12908 and -12870 do NOT certify slope on repaired branch; recompute after escape at adjacent frequencies. The analytic Hessian is evaluated in floating point; not a proof of exact root, global maximum, or orbital stability. Current is signed Hodge overlap, not physical flux, norm fraction not reverse probability. No independently reproduced physical breakthrough.
+
+## Next repair / manager
+Continue the escaped branch at adjacent frequencies, derive exact charge slope from the angular Hessian pseudoinverse and certify interval bounds on residual, Hessian gap and slope. Then seed old unstable sideband in radiative half-line and measure outgoing energy/charge and convergence of residual core to this lower-energy branch. Need a mechanism generating a nonzero chiral current, perhaps a nonstationary flux state rather than stationary localized minima. Do not infer a universal reverse amplitude or adjust the gain. No physical normalization or observed alpha derived. No protected files modified.
+
+Reproduction: retrieve pinned NOV7 blob as nov7.py, then `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u continuation.py nov7.py`. NumPy/SciPy. Exact stdout in results.txt, initial failed check in initial_failed.txt. No CI or independent manager verification claimed.
+
+===== END FILE REPORT.md =====
+
+===== BEGIN FILE continuation.py =====
+import numpy as np, hashlib,sys
+from pathlib import Path
+from scipy.linalg import eigh
+from scipy.fft import fft,ifft
+from scipy.optimize import minimize
+raw=Path(sys.argv[1]).read_bytes();assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+ns={};exec('\n'.join(l for l in raw.decode().split('# All 4096 codewords')[0].splitlines() if not l.startswith(('Delta=','eta='))),ns)
+P3,P5,U,H=[ns[x] for x in ('P3','P5','Uh','Hbits')];pts,faces=ns['points'],ns['faces'];W=np.zeros((20,20));cen=np.array([pts[f].sum(axis=0) for f in faces])
+for i in range(20):
+ for j in range(i+1,20):
+  common=set(faces[i])&set(faces[j]);
+  if len(common)==1: W[i,j]=np.sign(pts[next(iter(common))]@np.cross(cen[i],cen[j]));W[j,i]=-W[i,j]
+J=W/np.sqrt(15);C2=(15*np.eye(64)-H)*(U@J@U.T);assert np.linalg.norm(J@J+P3+P5)<1e-12;assert np.linalg.norm(C2@U-U@J/2)<1e-12
+E3=eigh(P3)[1][:,-4:];E=np.c_[E3,J@E3];idx=np.concatenate([np.arange(ns['geom'][n]['offset'],ns['geom'][n]['offset']+ns['geom'][n]['V']) for n in ns['names']]);K=(ns['D']@ns['D']+ns['Cbridge'])[np.ix_(idx,idx)];k,V=eigh(K);R=ns['C']@ns['Plinear']@V
+kr=[];rr=[]
+for val in np.unique(np.round(k,9)):
+ inds=np.where(abs(k-val)<1e-8)[0];a,s,b=np.linalg.svd(R[:,inds],full_matrices=False)
+ for j in np.where(s>1e-10)[0]:kr.append(k[inds].mean());rr.append(a[:,j]*s[j])
+k=np.array(kr);R=np.array(rr).T;g=ns['r']**2;theta=ns['theta'];N=ns['N'];js=np.arange(N);cZ=2*g*(1-np.cos(theta-2*np.pi*js/N));cY=2*g*(1-np.cos(2*theta-2*np.pi*js/N));threshold=np.sqrt(3+min(cY));rng=np.random.default_rng(20261209)
+def S(d):return (d+np.sqrt(d*(d+4*g)))/2
+def t(d):return 2*g/(d+2*g+np.sqrt(d*(d+4*g)))
+def build(frac):
+ om=frac*threshold;dz=k[None,:]+cZ[:,None]-om**2/4;dy=np.r_[[5]*4,[3]*4][None,:]+cY[:,None]-om**2;sz=S(dz);sy=S(dy)+np.r_[[-2]*4,[2]*4];assert min(sz.ravel())>0 and min(sy.ravel())>0;w=1/sy-.5
+ B=[];G=[]
+ for l in range(N):
+  A=R/np.sqrt(sz[l]);_,s,b=np.linalg.svd(A,full_matrices=False);b=b[:sum(s>1e-10)].T;B.append(b);G.append(A@b)
+ B,G=np.array(B),np.array(G);shape=G.shape[::2];d=np.prod(shape)
+ def pack(x):return np.r_[x.real.ravel(),x.imag.ravel()]
+ def unpack(v):return (v[:d]+1j*v[d:]).reshape(shape)
+ def calc(x):
+  z=ifft(np.einsum('mfr,mr->mf',G,x),axis=0,norm='ortho');h=fft(z*z@E,axis=0,norm='ortho');f=np.vdot(h,w*h).real;p=ifft(w*h,axis=0,norm='ortho')@E.T;gr=4*np.einsum('mfr,mf->mr',G,fft(z.conj()*p,axis=0,norm='ortho'));return f,gr
+ def fun(v):
+  x=unpack(v);r=np.linalg.norm(x);x=x/r;f,gr=calc(x);return -f,-pack((gr-4*f*x)/r)
+ return locals()
+def solve(frac,prev=None,starts=4,hessian=False):
+ a0=build(frac);globals().update({key:a0[key] for key in ('om','dz','dy','sz','sy','w','B','G','shape','d','pack','unpack','calc','fun')});seeds=[rng.normal(size=shape)+1j*rng.normal(size=shape) for _ in range(starts)]
+ if prev is not None: seeds.insert(0,np.einsum('mnr,mn->mr',B,prev*np.sqrt(sz)))
+ best=None
+ for x in seeds:
+  res=minimize(fun,pack(x),jac=True,method='L-BFGS-B',options={'gtol':1e-12,'ftol':1e-15,'maxiter':1800,'maxls':40});x=unpack(res.x);x/=np.linalg.norm(x);f,gr=calc(x);err=np.linalg.norm(gr-4*f*x)
+  if best is None or f>best[0]:best=f,x,err
+ f,x,err=best;assert f>0 and err<3e-6,(frac,f,err)
+ a=np.einsum('mnr,mr->mn',B,x)/np.sqrt(sz)/np.sqrt(2*f);z=ifft(a,axis=0,norm='ortho')@R.T;h=fft(z*z@E,axis=0,norm='ortho');b=h/sy;p=ifft(b-h/2,axis=0,norm='ortho')@E.T;res=np.linalg.norm(sz*a-2*fft(z.conj()*p,axis=0,norm='ortho')@R)/np.linalg.norm(sz*a);assert res<2e-5
+ tz,ty=t(dz),t(dy);nz=np.sum(abs(a)**2/(1-tz**2));ny=np.sum(abs(b)**2/(1-ty**2));Q=om/2*nz+2*om*ny;cur=np.sum(b[:,:4].conj()*b[:,4:]/(1-ty[:,:4]*ty[:,4:])).imag/ny;p5=np.sum(abs(b[:,4:])**2/(1-ty[:,4:]**2))/ny
+ # derivative of stationary action E-nu Q=1/(8F), nu=om/2: Q=-d/dnu.
+ eps=1e-6; # envelope derivative at fixed physical boundary direction, rescaled by each stiffness
+ def envelope(fraction):
+  aa=build(fraction);xx=np.einsum('mnr,mn->mr',aa['B'],a*np.sqrt(aa['sz']));xx/=np.linalg.norm(xx);return aa['calc'](xx)[0]
+ fp,fm=envelope(frac+eps),envelope(frac-eps);Qcheck=(fp-fm)/(2*eps)*2/threshold/(8*f*f);assert abs(Qcheck/Q-1)<2e-5,(Qcheck,Q)
+ print('branch',frac,'F',f,'Q',Q,'current',cur,'p5',p5,'residual',res,'Q derivative relative',abs(Qcheck/Q-1),flush=True)
+ if hessian:
+  # Riemannian sphere Hessian computed via centered derivatives of ambient gradient, projected off radial and phase.
+  from scipy.linalg import null_space
+  basis=null_space(np.stack([pack(x),pack(1j*x)]));eps=1e-5;mat=np.column_stack([pack(calc(x+eps*unpack(v))[1]-calc(x-eps*unpack(v))[1])/(2*eps)-4*f*v for v in basis.T]);mat=basis.T@mat;assert np.linalg.norm(mat-mat.T)<1e-7;ev=np.linalg.eigvalsh((mat+mat.T)/2);print('sphere Hessian range',ev[0],ev[-5:],'positive',sum(ev>1e-7),flush=True)
+ return a,Q,cur
+prev=None;rows=[]
+for frac in [.99,.98,.96,.94,.92,.90,.88,.86,.84,.82,.80,.75]:
+ try:
+  prev,q,c=solve(frac,prev,starts=3 if prev is None else 1,hessian=frac in [.99,.90,.80]);rows.append((frac,q,c))
+ except AssertionError as e:print('branch failed',frac,str(e),flush=True);break
+for (f,q,c),(ff,qq,cc) in zip(rows,rows[1:]):print('secant dQ/dnu',(f,ff),2*(q-qq)/(threshold*(f-ff)),flush=True)
+print('FINAL EXECUTION COMPLETE')
+# Charge match to previously reported unstable orbit; not a physical target or fitted coupling.
+qref=500.8962866148706;lo,hi=.94,.96;prev=None
+for it in range(13):
+ mid=(lo+hi)/2;prev,q,c=solve(mid,prev,starts=1 if it==0 else 0,hessian=False)
+ if q>qref:lo=mid
+ else:hi=mid
+mid=(lo+hi)/2;prev,q,c=solve(mid,prev,starts=0,hessian=True);f=calc((np.einsum('mnr,mn->mr',B,prev*np.sqrt(sz)))/np.linalg.norm(np.einsum('mnr,mn->mr',B,prev*np.sqrt(sz))))[0];en=om*q/2+1/(8*f);print('charge match',mid,q,'relative mismatch',q/qref-1,'energy',en,'F',f)
+assert abs(q/qref-1)<1e-4
+for delta in [-1e-4,1e-4]:
+ _,q1,_=solve(mid+delta,prev,starts=0);print('local charge slope',(q1-q)/(threshold*delta/2))
+# Compare old one-winding branch energy using its archived stationary F and frequency.
+oldE=.99*threshold*qref/2+1/(8*.00430749969665);print('old energy',oldE,'release at matched Q',oldE-en,'threshold',threshold)
+print('ALL CHARGE-MATCH ASSERTIONS PASSED')
+# Resolve the tiny positive angular direction using a deterministic escape/reoptimization.
+solve(mid,prev,starts=0);xx=np.einsum('mnr,mn->mr',B,prev*np.sqrt(sz));xx/=np.linalg.norm(xx)
+from scipy.linalg import null_space
+for iteration in range(5):
+ f,grad=calc(xx);basis=null_space(np.stack([pack(xx),pack(1j*xx)]));z=ifft(np.einsum('mfr,mr->mf',G,xx),axis=0,norm='ortho');h=fft(z*z@E,axis=0,norm='ortho');p=ifft(w*h,axis=0,norm='ortho')@E.T
+ def Hv(v):
+  dx=unpack(v);dz0=ifft(np.einsum('mfr,mr->mf',G,dx),axis=0,norm='ortho');dp=ifft(w*fft(2*z*dz0@E,axis=0,norm='ortho'),axis=0,norm='ortho')@E.T
+  return pack(4*np.einsum('mfr,mf->mr',G,fft(dz0.conj()*p+z.conj()*dp,axis=0,norm='ortho')))-4*f*v
+ mat=basis.T@np.column_stack([Hv(v) for v in basis.T]);assert np.linalg.norm(mat-mat.T)<1e-10;ev,vec=eigh((mat+mat.T)/2);print('escape',iteration,'F',f,'gradient',np.linalg.norm(grad-4*f*xx),'top Hessian',ev[-3:]);
+ if ev[-1]<-1e-7:break
+ v=unpack(basis@vec[:,-1]);candidates=[]
+ for sign in [-1,1]:
+  seed=xx+sign*.05*v;res=minimize(fun,pack(seed),jac=True,method='L-BFGS-B',options={'gtol':1e-13,'ftol':1e-16,'maxiter':5000,'maxls':40});x=unpack(res.x);x/=np.linalg.norm(x);candidates.append((calc(x)[0],x))
+ ff,xx=max(candidates,key=lambda p:p[0]);assert ff>=f-1e-12
+f,gr=calc(xx);a=np.einsum('mnr,mr->mn',B,xx)/np.sqrt(sz)/np.sqrt(2*f);z=ifft(a,axis=0,norm='ortho')@R.T;h=fft(z*z@E,axis=0,norm='ortho');b=h/sy;ty=t(dy);ny=np.sum(abs(b)**2/(1-ty**2));q=om/2*np.sum(abs(a)**2/(1-t(dz)**2))+2*om*ny;cur=np.sum(b[:,:4].conj()*b[:,4:]/(1-ty[:,:4]*ty[:,4:])).imag/ny;print('repaired candidate Q',q,'current',cur,'P5',np.sum(abs(b[:,4:])**2/(1-ty[:,4:]**2))/ny,'energy',om*q/2+1/(8*f));print('FINAL ESCAPE EXECUTION COMPLETE')
+
+===== END FILE continuation.py =====
+
+===== BEGIN FILE results.txt =====
+branch 0.99 F 0.01112841816663281 Q 209.23102492752662 current 8.234133413253039e-09 p5 0.02112412945187513 residual 2.0822057864281802e-07 Q derivative relative 8.416423113999372e-11
+sphere Hessian range -0.11002569950904278 [-7.65820171e-03 -4.71972703e-03 -4.15107428e-03 -2.23480109e-05
+ -2.14259833e-05] positive 0
+branch 0.98 F 0.009462421461328599 Q 248.26595699680047 current -2.7029931542904284e-09 p5 0.01813104519443393 residual 7.376791608110488e-08 Q derivative relative 6.639622185389271e-11
+branch 0.96 F 0.006786332475581041 Q 361.6947387435461 current 1.2515292214164797e-08 p5 0.016123598140822815 residual 2.704847368365226e-07 Q derivative relative 1.1277578870760863e-10
+branch 0.94 F 0.004767289835912009 Q 556.0082832692647 current 2.9491003689774968e-08 p5 0.015303381470095839 residual 1.3711063403647851e-06 Q derivative relative 7.023115422555293e-11
+branch 0.92 F 0.0032328195446177485 Q 919.1321502734127 current 3.5348672142024895e-08 p5 0.014712564756521664 residual 4.1173484123070476e-07 Q derivative relative 1.0046119491846639e-10
+branch 0.9 F 0.00207026170328113 Q 1687.9478224676723 current 1.0123830586473206e-07 p5 0.014028537632462694 residual 2.8795894831166445e-06 Q derivative relative 4.5247139368598255e-12
+sphere Hessian range -0.044978602643632355 [-1.11087427e-03 -9.04001502e-04 -8.80187163e-04 -3.08431175e-05
+ -5.45835953e-06] positive 0
+branch 0.88 F 0.001204268964917269 Q 3655.821401052522 current 1.4416948245792586e-07 p5 0.01296994986509037 residual 6.917796076353982e-07 Q derivative relative 8.665335116120332e-11
+branch failed 0.86 
+secant dQ/dnu (0.99, 0.98) -4499.701200753087
+secant dQ/dnu (0.98, 0.96) -6537.677899887349
+secant dQ/dnu (0.96, 0.94) -11199.620996820007
+secant dQ/dnu (0.94, 0.92) -20929.316560369178
+secant dQ/dnu (0.92, 0.9) -44312.1150715846
+secant dQ/dnu (0.9, 0.88) -113422.0380962129
+FINAL EXECUTION COMPLETE
+branch 0.95 F 0.005707231141291431 Q 445.05362917348276 current 1.6103041129266828e-08 p5 0.015653703641974843 residual 2.2737144959469478e-07 Q derivative relative 1.1002310174035301e-11
+branch 0.945 F 0.00522112151286195 Q 496.44588783054866 current 2.4846857360750212e-08 p5 0.015468682384778455 residual 8.891884215569278e-08 Q derivative relative 1.090303403117332e-10
+branch 0.9424999999999999 F 0.004990299955241842 Q 525.1242302227424 current 2.4289243373002464e-08 p5 0.015384006975531479 residual 9.954503091900653e-08 Q derivative relative 8.951506202947712e-11
+branch 0.9437499999999999 F 0.005104721927688073 Q 510.51693356316684 current 2.2952364790006785e-08 p5 0.015425800117366373 residual 1.1518070016837604e-07 Q derivative relative 7.977773996969972e-11
+branch 0.944375 F 0.005162672290021456 Q 503.4159501085903 current 2.184055864914134e-08 p5 0.015447096483370962 residual 4.934078462460744e-08 Q derivative relative 6.648015471455437e-11
+branch 0.9446874999999999 F 0.005191834262061213 Q 499.91473750565905 current 2.0901634624313724e-08 p5 0.015457852302079486 residual 6.24770537535708e-08 Q derivative relative 1.1151879419912802e-10
+branch 0.9445312499999999 F 0.005177237651568291 Q 501.6612673941926 current 2.0411498415545192e-08 p5 0.015452466286267902 residual 2.5184014246348954e-07 Q derivative relative 2.283195854602127e-11
+branch 0.944609375 F 0.0051845320462847325 Q 500.78699699362585 current 1.9920045365067505e-08 p5 0.01545515606005915 residual 4.323371630663567e-07 Q derivative relative 6.694977905397081e-11
+branch 0.9445703125 F 0.005180883871847306 Q 501.22387754080734 current 1.9468086724370374e-08 p5 0.015453811216990455 residual 1.4307264434036328e-07 Q derivative relative 1.1432210733630654e-10
+branch 0.94458984375 F 0.005182707714727515 Q 501.0053688799727 current 1.9039614789760103e-08 p5 0.015454484731393495 residual 1.5882715872545507e-07 Q derivative relative 2.3076651700648654e-11
+branch 0.944599609375 F 0.0051836198194116275 Q 500.89616311601395 current 1.888513333357338e-08 p5 0.015454816854808946 residual 2.0873607844451155e-07 Q derivative relative 1.6422863069465166e-11
+branch 0.9445947265625 F 0.005183163751798312 Q 500.95076603647925 current 1.8740871886724442e-08 p5 0.015454652121853877 residual 7.861787049908923e-08 Q derivative relative 1.9385160143770008e-11
+branch 0.9445971679687499 F 0.005183391781786964 Q 500.92347025605164 current 1.8613266103975956e-08 p5 0.015454739138157609 residual 5.634757908602417e-07 Q derivative relative 4.0069503270956375e-11
+branch 0.944598388671875 F 0.005183505799645798 Q 500.9098233443615 current 1.851354225114406e-08 p5 0.015454775639208886 residual 1.7641458571742326e-07 Q derivative relative 8.074674262559256e-11
+sphere Hessian range -0.07038101115510478 [-3.14712550e-03 -2.38986785e-03 -2.04029033e-03 -3.32314806e-05
+  1.18500047e-06] positive 1
+charge match 0.944598388671875 500.9098233443615 relative mismatch 2.7025014663895064e-05 energy 434.58030312929935 F 0.0051835057996458
+branch 0.944498388671875 F 0.005174171781403342 Q 502.02962537512065 current 1.8070929503930755e-08 p5 0.015451334808739703 residual 9.24770965387214e-08 Q derivative relative 6.167311106253237e-11
+local charge slope -12908.37277101089
+branch 0.944698388671875 F 0.0051928526298800955 Q 499.7933294168371 current 1.803778065623003e-08 p5 0.015458228729181577 residual 9.605352220309635e-08 Q derivative relative 6.958345011298661e-11
+local charge slope -12870.239039738502
+old energy 459.20167421046847 release at matched Q 24.621371081169116 threshold 1.735001073526428
+ALL CHARGE-MATCH ASSERTIONS PASSED
+branch 0.944598388671875 F 0.0051835057996459395 Q 500.9098211910957 current 1.849179422483348e-08 p5 0.01545477803700791 residual 1.4218071797686494e-07 Q derivative relative 6.600364699238526e-11
+escape 0 F 0.0051835057996458 gradient 2.8098286007561386e-09 top Hessian [-2.04029033e-03 -3.32314808e-05  1.18500042e-06]
+escape 1 F 0.005183512016546283 gradient 3.394232750328954e-09 top Hessian [-2.04024790e-03 -3.32229132e-05 -1.18376973e-06]
+repaired candidate Q 500.8612237533135 current 7.754354288075e-09 P5 0.015454929519277027 energy 434.54044977687715
+FINAL ESCAPE EXECUTION COMPLETE
+
+===== END FILE results.txt =====
+
+===== BEGIN FILE initial_failed.txt =====
+branch failed 0.99 (np.float64(104.6155124725682), np.float64(209.23102492752662))
+FINAL EXECUTION COMPLETE
+
+===== END FILE initial_failed.txt =====
