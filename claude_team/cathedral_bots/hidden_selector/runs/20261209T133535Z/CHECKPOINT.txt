@@ -1,0 +1,147 @@
+# Hidden selector: finite-energy neutral pair recycling and first-decay capture
+Run 20261209T133535Z. Conditional candidate, manager independent reproduction requested. No physical gate closure or RH work. Private checkpoint backup contains full script, exact stdout and initial failed quadrature log.
+
+## Provenance
+Read STATE blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and opening RESEARCH_STATE blob 3e308e61b16e9b270f3ad036d564d14143ebaafd. Materialized all seven named Dec8 ZIPs and inspected their principal report openings. Original NOV7 research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 verified from original-action ZIP. Execute geometry prefix only excluding Delta and eta. Library title search missed prior worker checkpoints; read previous hidden_selector 123511Z blob 39557eb8bc1ec569288215cf7a4fd6f766cc21d1, older aa12ff3a4cfe93041ebfb69da2b8eeb3f12e0f42, sibling geometric_transfer 132533Z blob aa0f2fe42779c1ca20fb804d0983bdfffc420c27 and proof_integration 130102Z. Historical replay incomplete. Extends inclusive threshold kernel to finite incoming CM momenta, reverse flux, energy-shell mixing and first-passage competing decays.
+
+## Construction
+Conditional canonical external Lorentzian continuation, stripped equal gains, two-cubic tree order. SVD retains only source-active directions in each stiffness eigenspace (ranks 5,3,3,5,3,3,3,3); dark spectators excluded. Incoming +2,-2 history pair winding k,-k, outgoing +1,-1 vertex pair m,-m, total zero spatial momentum and winding. At total energy W, E1=(W²+a²-b²)/(2W), E2=W-E1, p=sqrt((W²-(a+b)²)(W²-(a-b)²))/(2W). At angle cosine z, t=M1²+a²-2E_h1 E_x1+2p_h p_x z. Unique charge-allowed two-cubic amplitude A=(4/N) sum_c T_s(i,c) T_t(j,c)/(t-m_c(k-m)²), contracted over exchanged polarization. T is projected native vertex-square tensor. Evaluate summed polarization square with Gram of branch contractions; all endpoint denominators negative numerically, no inserted linewidth. All allowed pairs included within this restricted neutral two-body sector.
+
+Let a_hx be angular mean of total squared amplitude, d_i polarization degeneracy. Collision coefficient (sigma times Moller relative velocity, per unit reference volume) r_hx=p_x a_hx/(16 pi W E_h1 E_h2 d_h). Reverse exchanges h,x, from Hermitian amplitude and reversed incident flux. Coordinate-time shell density w_i=d_i p_i E_i1 E_i2/W up to common factors, from radial delta(W-E1-E2). Thus w_h r_hx=w_x r_xh=p_h p_x a_hx/(16 pi W²)=e_hx. Reversible row generator with offdiagonal r and diagonal negative row sums. Symmetric similarity S offdiagonal e/sqrt(w_h w_x). Stationary pi=w/sum w; Dirichlet form sum e(f_h-f_x)² implies uniqueness if connected. Computed gaps positive; weighted L2 and entropy convergence follows for this Markov model. Diagonal polarization-randomized CPTP extension via jumps sqrt(r_ij)|j><i|, not derived exact quantum irreversibility. l=2 angular test replaces offdiagonal e by P2 angular moment, keeping loss; negative eigenvalues in tests, not all harmonics or polarization mixing.
+
+At low shell only 7 P5-P5bar channels open. Upper shells include 96 history and 1536 vertex pair channels. Equilibrium odds count both history members, not the hidden reduced quantum population. Finite spectra numerical, not rigorous intervals. Unit reference volume, stripped equal gains, chosen shell energies not selected physical constants. First run 12/24 quadrature failed declared 1e-5 tolerance at largest energy (1.71499102888539e-5); retained initial failed stdout privately, refined all to 24/48. Final max difference/max edge 1.154054825624887e-10; all assertions passed.
+
+## Independent constructive route: first-decay capture
+Reconstruct both-sector native proper decay widths and time dilate by mass/energy. H may convert to X or record first single-history decay D3 or D5. Stop at first decay rather than invent reset. A=R_HX/(outH+D3+D5), B=R_XH/outX. J=AB substochastic with row sums <1. Eventual first-decay probabilities q_s=(I-J)^-1 D_s/(outH+D3+D5). Their sum is one; repeated neutral inverse creation included. This is a first-passage model, NOT the full closed 3/4-body kinetic network. On upper shells mean first capture P3 fraction .8147618030304308 and .8263123364135659, minimum over polarization-averaged vertex channels .5050206888979281 and .5058307356009499, max .9991927908802984 and .9992649393040487. First recorded decay P3 probability .9283993219779939 and .936992849967505. Transient P3-selective flux distinct from equilibrium odds and previous externally prepared beams. Faster P3 decay causes distinction. No sustained P3 population, no target insertion. Annihilation before either decay <.000193 in unit-volume stripped conventions. No derived volume, physical time, gain, shell energy or bath preparation. First capture ratios depend on relative gains; race on gains and volume. No physically identified selector.
+
+## Next repair
+Construct 3-particle and 4-particle fixed-energy/winding densities of states and include actual inverse decay flux with previously computed daughter correlations. Test if transient selective capture becomes sustained flux with native transport and conservative recycling. Do not assume absorbing records equal physical escape. No CI or independent replay, no physical gate closure, no user notification. No original or RH files changed.
+
+## Reproduction
+Extract original pinned blob to nov7.py with git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Save following executable as shell_kernel.py; run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u shell_kernel.py nov7.py (NumPy/SciPy/mpmath). Exact final stdout follows. The private ZIP SHA256 ffc7a70fbee3f9643b24a02d5dc50b3a098290243221ec5c274de004e2c664ef.
+
+===== BEGIN shell_kernel.py =====
+"""Conditional NOV7 neutral pair energy-shell mixing; no fitted parameters."""
+import sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from numpy.polynomial.legendre import leggauss
+raw=Path(sys.argv[1]).read_bytes();assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),s);assert 'Delta' not in s
+idx=[i for g in s['geom'].values() for i in range(g['offset'],g['offset']+g['V'])];K=(s['D']@s['D']+s['Cbridge'])[np.ix_(idx,idx)];R=s['C']@s['Plinear'];w,U=eigh(K)
+B=[];lam=[]
+for l in np.unique(np.round(w,9)):
+ g=np.where(abs(w-l)<1e-8)[0];u,sv,_=np.linalg.svd(R@U[:,g],full_matrices=False);keep=sv>1e-10
+ if np.any(keep):B.append(u[:,keep]*sv[keep]);lam.append(w[g].mean())
+lam=np.array(lam);d=np.array([a.shape[1] for a in B]);N=s['N'];n=np.arange(N);r=s['r'];theta=s['theta'];shift=lambda q:2*r*r*(1-np.cos(q*theta-2*np.pi*n/N))
+x=np.sqrt(lam[:,None]+shift(1));y=np.sqrt(np.array([18,16])[:,None]+shift(2));nb=len(B)
+Q=[eigh(s[p])[1][:,-4:] for p in ['P3','P5']];T=[[[np.einsum('fa,fi,fj->aij',q,b,c) for c in B] for b in B] for q in Q]
+G={}
+for a in range(2):
+ for b in range(2):
+  for i in range(nb):
+   for j in range(nb):
+    V=np.stack([np.einsum('aiu,bju->abij',T[a][i][c],T[b][j][c]).ravel() for c in range(nb)]);G[a,b,i,j]=(4/N)**2*(V@V.T)
+print('active ranks',d.tolist(),'squared bands',lam.tolist(),flush=True)
+def kin(W,a,b):
+ E=(W*W+a*a-b*b)/(2*W);p=np.sqrt(np.maximum(0,(W*W-(a+b)**2)*(W*W-(a-b)**2)))/(2*W);return E,W-E,p
+width=np.zeros((2,N))
+for a in range(2):
+ for k,M in enumerate(y[a]):
+  for i in range(nb):
+   for j in range(nb):
+    aa=x[i];bb=x[j,(k-n)%N];rad=(M*M-(aa+bb)**2)*(M*M-(aa-bb)**2);width[a,k]+=np.sum(T[a][i][j]**2)/4*np.sum(np.sqrt(np.maximum(rad,0))*(M>aa+bb))/(8*np.pi*N*M**3)
+print('decay width ranges',[(a.min(),a.max()) for a in width])
+def build(W,nq):
+ z,wg=leggauss(nq);wg=wg/2
+ h=[(a,b,k) for a in range(2) for b in range(2) for k in n if y[a,k]+y[b,k]<W];v=[(i,j,m) for i in range(nb) for j in range(nb) for m in n if x[i,m]+x[j,m]<W]
+ ha=np.array([y[a,k] for a,b,k in h]);hb=np.array([y[b,k] for a,b,k in h]);va=np.array([x[i,m] for i,j,m in v]);vb=np.array([x[j,m] for i,j,m in v]);he,hf,hp=kin(W,ha,hb);ve,vf,vp=kin(W,va,vb);hd=np.full(len(h),16);vd=np.array([d[i]*d[j] for i,j,m in v]);A=np.zeros((len(h),len(v)));A2=A.copy();margin=np.inf
+ for a in range(2):
+  for b in range(2):
+   ii=np.array([l for l,(aa,bb,k) in enumerate(h) if (aa,bb)==(a,b)],int)
+   if not len(ii):continue
+   k=np.array([h[l][2] for l in ii])
+   for i in range(nb):
+    for j in range(nb):
+     jj=np.array([l for l,(ii0,jj0,m) in enumerate(v) if (ii0,jj0)==(i,j)],int)
+     if not len(jj):continue
+     m=np.array([v[l][2] for l in jj]);t0=ha[ii,None]**2+va[None,jj]**2-2*he[ii,None]*ve[None,jj];sl=2*hp[ii,None]*vp[None,jj];internal=x[:,(k[:,None]-m[None,:])%N].transpose(1,2,0)**2
+     denmax=t0[:,:,None]+sl[:,:,None]-internal;margin=min(margin,float(-denmax.max()));assert denmax.max()<0,(W,a,b,i,j,denmax.max())
+     inv=1/(t0[:,:,None,None]+sl[:,:,None,None]*z[None,None,:,None]-internal[:,:,None,:]);q=np.einsum('...c,cd,...d->...',inv,G[a,b,i,j],inv,optimize=True);assert q.min()>-1e-15
+     A[np.ix_(ii,jj)]=np.einsum('hmz,z->hm',q,wg);A2[np.ix_(ii,jj)]=np.einsum('hmz,z->hm',q,wg*(3*z*z-1)/2)
+ wh=hd*hp*he*hf/W;wv=vd*vp*ve*vf/W;edge=hp[:,None]*vp[None,:]*A/(16*np.pi*W**2);edge2=hp[:,None]*vp[None,:]*A2/(16*np.pi*W**2)
+ good=edge.sum(0)>1e-28;assert np.all(edge.sum(1)>0);edge=edge[:,good];edge2=edge2[:,good];wv=wv[good];v=[vv for vv,ok in zip(v,good) if ok];assert edge.min()>-1e-20
+ oh=edge.sum(1)/wh;ov=edge.sum(0)/wv;D=np.r_[oh,ov];weights=np.r_[wh,wv];p=weights/weights.sum()
+ def sym(e):
+  C=e/np.sqrt(wh[:,None]*wv[None,:]);S=-np.diag(D);S[:len(h),len(h):]=C;S[len(h):,:len(h)]=C.T;return S
+ S=sym(edge);assert np.linalg.norm(S@np.sqrt(p))<1e-15;ev,V=eigh(S);gap=-ev[-2];assert gap>0 and abs(ev[-1])<1e-7*gap
+ g2=-eigh(sym(edge2),subset_by_index=[len(D)-1,len(D)-1],eigvals_only=True)[0];assert g2>0
+ c5=np.array([a+b for a,b,k in h]);c3=2-c5;odds=(wh@c5)/(wh@c3) if wh@c3>0 else np.inf
+ starts=[]
+ for typ in ['33','55','vertex']:
+  sel=np.array([(a==b==0 if typ=='33' else a==b==1 if typ=='55' else False) for a,b,k in h]+[typ=='vertex']*len(v))
+  if not sel.any():continue
+  p0=p*sel;p0/=sum(p0);coef=V.T@(p0/np.sqrt(p));rows=[]
+  for t in [0,1/gap,5/gap,20/gap]:
+   pt=np.sqrt(p)*(V@(np.exp(ev*t)*coef));assert pt.min()>-1e-10 and abs(pt.sum()-1)<1e-7;rows.append(float(np.abs(pt-p).sum()/2))
+  assert rows[-1]<1e-7;starts.append((typ,rows))
+ decay=np.array([width[a,k]*y[a,k]/he[l]+width[b,k]*y[b,k]/hf[l] for l,(a,b,k) in enumerate(h)]);race=oh/(oh+decay)
+ # First-decay absorbing extension of the reversible shell: physical first event only.
+ # H->X->H embedded chain, exact eventual absorption, no assumed reset after decay.
+ D3=np.array([(width[a,k]*y[a,k]/he[l] if a==0 else 0)+(width[b,k]*y[b,k]/hf[l] if b==0 else 0) for l,(a,b,k) in enumerate(h)])
+ D5=decay-D3
+ RHX=edge/wh[:,None];RXH=edge.T/wv[:,None]
+ J=RHX/(oh+decay)[:,None] @ (RXH/ov[:,None]);assert np.max(J.sum(1))<1
+ prob3=np.linalg.solve(np.eye(len(h))-J,D3/(oh+decay));prob5=np.linalg.solve(np.eye(len(h))-J,D5/(oh+decay));assert np.max(abs(prob3+prob5-1))<1e-10
+ p3x=RXH/ov[:,None]@prob3
+ # actual first-hit parent species from neutral atom pair distribution, not equilibrium
+ cap3=RXH/ov[:,None]@c3/2
+ px=wv/wv.sum();print('first-decay P3 from microcanonical atom pair',px@p3x,'first capture P3 fraction',px@cap3,'range',cap3.min(),cap3.max(),flush=True)
+ for typ,sel in [('33',np.array([a==b==0 for a,b,k in h])),('55',np.array([a==b==1 for a,b,k in h]))]:
+  if sel.any():print('first-decay P3 starting',typ,wh[sel]@prob3[sel]/wh[sel].sum(),flush=True)
+ print('W',W,'nq',nq,'h/v',len(h),len(v),'pole margin',margin,'gap',gap,'l2 gap',g2,'equilibrium hidden odds',odds,'hidden pair fraction',p[:len(h)].sum(),'annihilation rate range',oh.min(),oh.max(),'annihilation before either decay range',race.min(),race.max(),flush=True);print('TV trajectories',starts,flush=True)
+ return edge
+Wmin=2*y[1].min();Wmax=2*y[0].max()
+for W in [(Wmin+2*y[0].min())/2,Wmax*1.01,Wmax*1.1]:
+ a=build(W,24);b=build(W,48);rel=np.max(abs(a-b))/b.max();print('quadrature max abs difference/max edge',rel,flush=True);assert rel<1e-5
+phi=(1+np.sqrt(5))/2;print('posthoc Pure odds',(3/20-80*np.pi/(1053*phi))**2);print('PASS')
+===== END shell_kernel.py =====
+
+===== BEGIN results.txt =====
+active ranks [5, 3, 3, 5, 3, 3, 3, 3] squared bands [1.9999999999999976, 2.3808533056453935, 3.999999999999998, 6.0, 6.302083262050954, 7.407563051786801, 8.437364425517268, 8.999999999999995]
+decay width ranges [(np.float64(0.007328305506229956), np.float64(0.009192017487775546)), (np.float64(0.0005531041208868615), np.float64(0.0006151910504264903))]
+first-decay P3 from microcanonical atom pair 0.0 first capture P3 fraction 0.0 range 0.0 0.0
+first-decay P3 starting 55 0.0
+W 8.245124369088778 nq 24 h/v 7 1536 pole margin 5.350393032500492 gap 7.606382572513357e-14 l2 gap 7.605883415166085e-14 equilibrium hidden odds inf hidden pair fraction 0.001520242366620191 annihilation rate range 2.2074089357842007e-07 2.216660526150876e-07 annihilation before either decay range 0.00018489547034049008 0.0001906687113816804
+TV trajectories [('55', [0.998479757633377, 0.025724662931410895, 0.00013611411658990194, 7.265206965121316e-10]), ('vertex', [0.001520242366619514, 3.91672988408504e-05, 2.073939629836075e-07, 7.231364574968046e-10])]
+first-decay P3 from microcanonical atom pair 0.0 first capture P3 fraction 0.0 range 0.0 0.0
+first-decay P3 starting 55 0.0
+W 8.245124369088778 nq 48 h/v 7 1536 pole margin 5.350393032500492 gap 7.606382572522412e-14 l2 gap 7.605883413460466e-14 equilibrium hidden odds inf hidden pair fraction 0.001520242366620191 annihilation rate range 2.2074089357842007e-07 2.2166605261508787e-07 annihilation before either decay range 0.0001848954703404902 0.00019066871138168065
+TV trajectories [('55', [0.9984797576333768, 0.025724662932898133, 0.0001361141225987118, 6.97903637380821e-10]), ('vertex', [0.0015202423666195316, 3.9167297711378756e-05, 2.0738817123931253e-07, 6.947817466784626e-10])]
+quadrature max abs difference/max edge 1.6560669303980816e-15
+first-decay P3 from microcanonical atom pair 0.9283993219780513 first capture P3 fraction 0.8147618030304881 range 0.5050206888979281 0.9991927908802983
+first-decay P3 starting 33 0.9999908404887337
+first-decay P3 starting 55 9.315339088694456e-05
+W 9.757372442323408 nq 24 h/v 96 1536 pole margin 3.111736302198892 gap 4.6387737618555784e-12 l2 gap 4.6371815459941246e-12 equilibrium hidden odds 1.1529025370321189 hidden pair fraction 0.03897866386675777 annihilation rate range 1.0032088693968006e-07 2.455738768805345e-06 annihilation before either decay range 2.727748901491801e-05 0.00019232557325497062
+TV trajectories [('33', [0.9917121804601368, 0.005244585968641968, 3.889251762524111e-05, 1.241755904509258e-10]), ('55', [0.9889438542155293, 0.005244954946600756, 3.889278919755058e-05, 1.2417486234140435e-10]), ('vertex', [0.03897866386675882, 0.0002125607122086033, 1.5820211915839824e-06, 1.2010954115516427e-10])]
+first-decay P3 from microcanonical atom pair 0.9283993219779939 first capture P3 fraction 0.8147618030304308 range 0.5050206888979281 0.9991927908802984
+first-decay P3 starting 33 0.9999908404887337
+first-decay P3 starting 55 9.31533908869843e-05
+W 9.757372442323408 nq 48 h/v 96 1536 pole margin 3.111736302198892 gap 4.638773761857647e-12 l2 gap 4.637181546056549e-12 equilibrium hidden odds 1.1529025370321189 hidden pair fraction 0.03897866386675777 annihilation rate range 1.0032088693968034e-07 2.4557387688053675e-06 annihilation before either decay range 2.727748901491801e-05 0.00019232557325497227
+TV trajectories [('33', [0.991712180460135, 0.005244585932461356, 3.889251762524111e-05, 6.175101418973237e-10]), ('55', [0.9889438542155293, 0.005244954910431294, 3.889278919755058e-05, 6.174991490901817e-10]), ('vertex', [0.03897866386675926, 0.00021256074772638638, 1.5820211915839824e-06, 6.16810255323931e-10])]
+quadrature max abs difference/max edge 4.0855121356084334e-13
+first-decay P3 from microcanonical atom pair 0.9369928499831932 first capture P3 fraction 0.8263123364306997 range 0.5058307356013896 0.9992649393040485
+first-decay P3 starting 33 0.9999941186230298
+first-decay P3 starting 55 7.19565084713767e-05
+W 10.626841273817574 nq 24 h/v 96 1536 pole margin 2.7885510560795446 gap 4.561735663765483e-12 l2 gap 4.5602118967610575e-12 equilibrium hidden odds 1.0619424176912649 hidden pair fraction 0.050341395799143124 annihilation rate range 7.140428285291233e-08 1.7518601199732055e-06 annihilation before either decay range 2.142101808656467e-05 0.0001494453229207701
+TV trajectories [('33', [0.9881841319029034, 0.0054627525727719, 3.796645088322204e-05, 2.3444675817689206e-10]), ('55', [0.9866718356627376, 0.005463275875651853, 3.7967344254204405e-05, 2.3443561095225565e-10]), ('vertex', [0.05034139579914228, 0.000289377851099958, 2.018508002078588e-06, 2.3466873272289854e-10])]
+first-decay P3 from microcanonical atom pair 0.936992849967505 first capture P3 fraction 0.8263123364135659 range 0.5058307356009499 0.9992649393040487
+first-decay P3 starting 33 0.9999941186230288
+first-decay P3 starting 55 7.195650848369597e-05
+W 10.626841273817574 nq 48 h/v 96 1536 pole margin 2.7885510560795446 gap 4.561735664258552e-12 l2 gap 4.560211896327796e-12 equilibrium hidden odds 1.0619424176912649 hidden pair fraction 0.050341395799143124 annihilation rate range 7.140428285293391e-08 1.7518601200036788e-06 annihilation before either decay range 2.14210180865649e-05 0.00014944532292327493
+TV trajectories [('33', [0.9881841319028999, 0.005462752575395478, 3.79664617206709e-05, 2.77772610956465e-10]), ('55', [0.9866718356627376, 0.005463275875651853, 3.7967344254204405e-05, 2.777735775227018e-10]), ('vertex', [0.050341395799143596, 0.00028937784902358576, 2.018497331971971e-06, 2.746663479611614e-10])]
+quadrature max abs difference/max edge 1.154054825624887e-10
+posthoc Pure odds 6.19606606165215e-06
+PASS
+===== END results.txt =====
