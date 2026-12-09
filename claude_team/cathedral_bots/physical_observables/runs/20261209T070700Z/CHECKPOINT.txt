@@ -1,0 +1,110 @@
+# Native five-solid anisotropy selects coherent complex generation sources at fixed collective norm
+20261209T070700Z — physical_observables. Conditional candidate; manager replay required. No physical gate closure, no experimental input or target fitting.
+
+Provenance: original NOV7 geometry blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, verified in executable, recovered from unchanged Dec8 original-action archive. All seven Dec8 packages materialized and report openings inspected, including hidden exchange/Wilson charge. Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd read. Private prior-checkpoint search incomplete; previous own 060143Z GitHub report read (six product lines and conditional projector-gradient), sibling native_computation 060734Z read; source_interactions 061216Z and manager 061551Z bundles partly inspected. No comprehensive CI audit.
+
+Native reduction: actual 50 vertex block K_v of D^2+Cbridge, E whitened collective harmonic frame, I its icosahedral counterpart, F=C I. Restrict to single charge-one Fourier mode n=9 (lowest free clock stiffness); new constraint E^T v=sqrt(rho) x with x†x=1, uniform per-site amplitude. Eliminate all orthogonal vertex coordinates exactly via A=K_v+lambda1 I, H=(E^T A^-1 E)^-1, T=A^-1 E H. Actual Gaussian history elimination yields reduced energy divided by 24 rho:
+  1/2 x† H x + rho sum_s c_s |g_s|^2 ||P_s(Fx)^2||^2
+  c_s=1/4-1/[2(E_s+lambda2)], E_s=18,16, lambda2 charge-two stiffness at 2n.
+Use g3=1, g5=1 as declared new unit-gain hypothesis, vary g5 as controls, remove frozen KMS feedback and Delta/eta. Not equivalent to full NOV7. Fixed collective norm is not derived conservation; unconstrained positive energy has zero-field minimum. No multimode stability. Exact common A4 (cyclic axes/even sign flips) not full A5 on five-solid carrier. All 12 actions checked on actual vertices, compressed H. Lowest triplet 2.4064269, next triplet 3.21296396, doublet 3.24466732. H mixes dipole and quadrupole.
+
+Projected quartic on lowest triplet in projected Cartesian frame V: real form a||z||^4+b sum z_i^4; complex form A||z||^4+B sum|z_i|^4+D |z dot z|^2. Follows from real polynomial coefficients, even sign flips, cyclic permutations, common phase invariance. Numeric coefficients and random polynomial tests in output; signs not interval certified. Since 2 sum|z_i|^4 <=1+|z dot z|^2 for unit z (bound cross terms below by negative products), B<0 and D+B/2>0 imply min A+B/2 attained exactly on six complex lines (e_i +/- i e_j)/sqrt2, modulo common phase. Equality requires pairwise opposite squared amplitudes, hence exactly two equal magnitudes. Real restriction instead chooses Cartesian axes. Higher-mode corrections at finite density not covered by projected proof.
+
+Full 8-complex-coordinate optimization at four density controls (19 starts each). Initial SLSQP real and complex attempts failed convergence; replaced with sphere-normalized BFGS, objective preconditioned by subtracting lowest quadratic constant and dividing by rho. Tangent Hessian numerical finite differences exclude radial and global phase directions. Positive tangent Hessian in lowest found states, no certified global search or interval stability. Exact symmetry gives orbit degeneracy; numerical projective sizes six at .01,.1 and four at 1,10. Density-dependent reorientation from circular planes to body-diagonal complex amplitudes. Constrained gradient stability conditional, no physical conservative evolution derived.
+
+Q161 declared source Y=L^T diag(C^T(Fx)^2)Lprime. Actual source amplitude rho Y. Three distinct positive singular values and rank-one source residues verified at every density. Conjugate-channel eigenvector overlaps nontrivial but NOT CKM/PMNS; conjugation alone preserves singular values. No derived assignment to distinct Q96 species, source residues not physical propagator poles. No hidden-transfer or charge-normalization closure. All density/gain samples are investigator-selected controls, not fitted values.
+
+Manager next: replay signs and tangent tests independently, derive nonzero density from actual conserved real-time dynamics or genuine instability; include all clock modes and actual species-dependent chiral transport; no average before oriented interaction test. No notification, no RH work, no original source modifications. Reproduce from checkout: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py; extract construct.py below; OPENBLAS_NUM_THREADS=1 python -u construct.py nov7.py. NumPy SciPy mpmath. Two completed runs byte-identical stdout.
+
+===== construct.py =====
+import numpy as np, hashlib, sys
+from pathlib import Path
+from scipy.linalg import eigh
+from scipy.optimize import minimize
+raw=Path(sys.argv[1]).read_bytes(); sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest();assert sha=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),s); assert 'Delta' not in s
+C=s['C']; P=[s['P3'],s['P5']]; I=s['Iico'];E=s['Eglobal'];pts=s['points'];L=s['whiten'](pts);Lp=s['whiten'](np.where(abs(pts)>1.1,np.sign(pts)*(1-s['phi']),pts)); F=C@I
+K=s['D']@s['D']+s['Cbridge']; ids=np.concatenate([np.arange(g['offset'],g['offset']+g['V']) for g in s['geom'].values()]); Kv=K[np.ix_(ids,ids)]
+N=s['N'];r=s['r'];theta=s['theta']; n=int(np.argmin(1-np.cos(2*np.pi*np.arange(N)/N-theta)));lam=2*r*r*(1-np.cos(2*np.pi*n/N-theta));lam2=2*r*r*(1-np.cos(4*np.pi*n/N-2*theta)); A=Kv+lam*np.eye(50); B=np.linalg.solve(A,E); H=np.linalg.inv(E.T@B); print('source blob',sha,'clock n',n,'lambda1,2',lam,lam2)
+c=np.array([.25-.5/(18+lam2),.25-.5/(16+lam2)]);print('contact coefficients',c)
+T=B@H; assert np.linalg.norm(E.T@T-np.eye(8))<1e-12;assert np.linalg.norm(T.T@A@T-H)<1e-12
+w,U=eigh(H); print('effective quadratic spectrum',w)
+G=U[:,:3]@U[:,:3].T; V=s['whiten'](G[:,:3]);assert np.linalg.norm(H@V-w[0]*V)<1e-12
+rng=np.random.default_rng(725)
+def hs(x):return [p@(F@x)**2 for p in P]
+def potential(x,g=1):
+ h=hs(x);return sum(a*np.vdot(b,b).real for a,b in zip(c*[1,g*g],h))
+axis=np.eye(3)[0];diag=np.ones(3)/np.sqrt(3)
+for g in [.5,1,2]:
+ qa=potential(V@axis,g);qd=potential(V@diag,g);b=1.5*(qa-qd);a=qa-b
+ err=max(abs(potential(V@z,g)-(a*np.dot(z,z)**2+b*np.sum(z**4))) for z in rng.normal(size=(100,3)))
+ print('gain control',g,'quartic a,b',a,b,'poly residual',err);assert err<1e-11
+axis=np.eye(3)[0];diag=np.ones(3)/np.sqrt(3);circle=(np.eye(3)[0]+1j*np.eye(3)[1])/np.sqrt(2)
+for g in [.5,1,2]:
+ qa,qd,qc=[potential(V@z,g) for z in [axis,diag,circle]]
+ b=1.5*(qa-qd);a=qc-b/2;d=qa-a-b
+ err=max(abs(potential(V@z,g)-(a*np.vdot(z,z).real**2+b*np.sum(abs(z)**4)+d*abs(z@z)**2)) for z in rng.normal(size=(100,3))+1j*rng.normal(size=(100,3)))
+ print('complex invariant coefficients',g,a,b,d,'residual',err);assert err<1e-11
+ assert b<0 and d>-b/2
+ assert abs(qc-(a+b/2))<1e-12
+def grad(x,g=1):
+ h=hs(x);return 4*F.T@(np.conj(F@x)*sum(a*b for a,b in zip(c*[1,g*g],h)))
+def unpack(z):return z[:8]+1j*z[8:]
+def pack(x):return np.r_[x.real,x.imag]
+def fungrad(z,rho,g):
+ x=unpack(z);return .5*np.vdot(x,H@x).real+rho*potential(x,g),pack(H@x+rho*grad(x,g))
+def solve(rho,g,z):
+ def normalized(q):
+  norm=np.linalg.norm(q);u=q/norm;f,j=fungrad(u,rho,g);return (f-.5*w[0])/rho,(j-u*(u@j))/(rho*norm)
+ res=minimize(normalized,pack(z),jac=True,method='BFGS',options={'gtol':1e-9,'maxiter':1000})
+ q=res.x/np.linalg.norm(res.x);f,j=fungrad(q,rho,g);resi=np.linalg.norm(j-q*(q@j));assert resi<2e-6,(res.message,resi)
+ return unpack(q),f,resi
+from scipy.linalg import null_space
+for rho in [.01,.1,1,10]:
+ starts=[V@axis,V@diag,V@circle]+[z/np.linalg.norm(z) for z in rng.normal(size=(16,8))+1j*rng.normal(size=(16,8))]
+ results=sorted([solve(rho,1,z) for z in starts],key=lambda t:t[1]);x,energy,res=results[0];y=L.T@np.diag(C.T@(F@x)**2)@Lp;sing=np.linalg.svd(y,compute_uv=False)
+ print('rho',rho,'min/max energy',energy,results[-1][1],'stationarity',res,'dipole abs',abs(x[:3]),'source singulars per rho',sing,'norm5',np.linalg.norm(x[3:]))
+ sv,R=eigh(y.conj().T@y); projectors=[np.outer(v,v.conj()) for v in R.T];err=max(np.linalg.norm(y.conj().T@y@p-l*p) for l,p in zip(sv,projectors));assert err<1e-12 and np.min(np.diff(sv))>1e-6
+ mix=abs(R.conj().T@R.conj())**2
+ assert np.linalg.norm(mix.sum(0)-1)<1e-12
+ orbit=[];rho0=np.outer(x,x.conj());energyerr=0.
+ from itertools import product
+ for cyc in range(3):
+  for signs in product([-1,1],repeat=3):
+   if np.prod(signs)!=1:continue
+   perm=[]
+   for geom in s['geom'].values():
+    pts0=geom['points'];rot=np.roll(pts0,cyc,axis=1)*signs; idx=np.argmin(np.linalg.norm(rot[:,None]-pts0[None,:],axis=2),axis=1); assert np.max(np.linalg.norm(rot-pts0[idx],axis=1))<1e-12
+    perm.extend(geom['v_offset']+idx)
+   U=E[np.array(perm)].T@E;assert np.linalg.norm(U.T@U-np.eye(8))<1e-12 and np.linalg.norm(U.T@H@U-H)<1e-12
+   xx=U@x;pp=np.outer(xx,xx.conj());energyerr=max(energyerr,abs(fungrad(pack(xx),rho,1)[0]-energy))
+   if all(np.linalg.norm(pp-old)>1e-6 for old in orbit):orbit.append(pp)
+ assert energyerr<1e-12
+ print('source residue residual',err,'A4 projective orbit size',len(orbit),'energy symmetry error',energyerr,'conjugate overlap',np.round(mix,6).tolist())
+ q=pack(x);Q=null_space(np.stack([q,pack(1j*x)])); eps=1e-5; J=np.column_stack([(fungrad(q+eps*u,rho,1)[1]-fungrad(q-eps*u,rho,1)[1])/(2*eps) for u in Q.T]); Hess=Q.T@J-(q@fungrad(q,rho,1)[1])*np.eye(14);ev=eigh((Hess+Hess.T)/2,eigvals_only=True); print('physical tangent min/max',ev[0],ev[-1],'asym',np.linalg.norm(Hess-Hess.T));assert ev[0]>-1e-6
+print('all completed checks pass; finite fixed-norm single-clock-mode model only')
+
+===== output.txt =====
+source blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 clock n 9 lambda1,2 0.0025584063752810988 0.01022872513785791
+contact coefficients [0.222238   0.21876997]
+effective quadratic spectrum [2.4064269  2.4064269  2.4064269  3.21296396 3.21296396 3.21296396
+ 3.24466732 3.24466732]
+gain control 0.5 quartic a,b 0.012292888828746618 -0.0058233154895844744 poly residual 8.992806499463768e-15
+gain control 1 quartic a,b 0.012297479194717707 -0.005826594322420965 poly residual 1.2434497875801753e-14
+gain control 2 quartic a,b 0.012315840658602056 -0.00583970965376693 poly residual 1.0325074129013956e-14
+complex invariant coefficients 0.5 0.005823315489584429 -0.0058233154895844744 0.00646957333916219 residual 2.6645352591003757e-14
+complex invariant coefficients 1 0.005826594322420921 -0.005826594322420965 0.006470884872296786 residual 3.3084646133829665e-14
+complex invariant coefficients 2 0.0058397096537668855 -0.00583970965376693 0.006476131004835172 residual 3.3306690738754696e-14
+rho 0.01 min/max energy 1.2032421697546642 1.2033137450251106 stationarity 1.0512927631635298e-10 dipole abs [7.01977665e-01 5.86169071e-09 7.06840857e-01] source singulars per rho [1.32276072 0.70719127 0.37414209] norm5 0.08719724717134046
+source residue residual 9.23078694001314e-16 A4 projective orbit size 6 energy symmetry error 1.1102230246251565e-15 conjugate overlap [[0.936239, 0.0, 0.063761], [0.0, 1.0, 0.0], [0.063761, 0.0, 0.936239]]
+physical tangent min/max 0.00010883500133826698 0.8616986764570723 asym 9.035733767555413e-11
+rho 0.1 min/max energy 1.203469119684553 1.2039940783804237 stationarity 4.224794553449194e-10 dipole abs [6.82784134e-01 4.26246600e-09 7.26113316e-01] source singulars per rho [1.31841497 0.72518601 0.35680135] norm5 0.08102641103017559
+source residue residual 4.874844106747455e-16 A4 projective orbit size 6 energy symmetry error 1.1102230246251565e-15 conjugate overlap [[0.920271, 0.0, 0.079729], [0.0, 1.0, 0.0], [0.079729, 0.0, 0.920271]]
+physical tangent min/max 0.0005768981822876117 1.1194442849153483 asym 6.413752778106914e-11
+rho 1 min/max energy 1.2042277659184668 1.2056196378657702 stationarity 3.794682823124917e-09 dipole abs [0.57603628 0.57603629 0.5760363 ] source singulars per rho [1.33443291 0.66758409 0.42175247] norm5 0.06742833638643923
+source residue residual 6.659614474201012e-16 A4 projective orbit size 4 energy symmetry error 6.661338147750939e-16 conjugate overlap [[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
+physical tangent min/max 0.003616900126711851 3.7290175797499163 asym 1.0798927457041433e-10
+rho 10 min/max energy 1.204546726383556 1.6223336582993027 stationarity 1.021679253887101e-08 dipole abs [0.57613892 0.57613896 0.57613892] source singulars per rho [1.33481208 0.66777659 0.4218703 ] norm5 0.06474402287107593
+source residue residual 9.343637317488435e-16 A4 projective orbit size 4 energy symmetry error 8.881784197001252e-16 conjugate overlap [[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]
+physical tangent min/max 0.011799581305730271 30.058354968302865 asym 8.136870050712837e-10
+all completed checks pass; finite fixed-norm single-clock-mode model only
