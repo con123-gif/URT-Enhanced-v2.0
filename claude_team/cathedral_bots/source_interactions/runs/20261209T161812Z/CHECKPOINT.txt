@@ -1,0 +1,150 @@
+# B2: H64 parity-resolved compact colour test and explicit H51 colour carrier
+20261209T161812Z — locally executed, conditional model classification/construction; review requested. No gate closure.
+
+## Provenance and allocation
+The manager's 20261209T133500Z OPEN_PROBLEMS.md assigns B1 and B2. Rotate to B2 after the last located lane commit 0a9caf2c136b8de626d6dfeb4c4e5bc46187cd42 (20261209T131637Z, conditional positive Gauss-sector transfer). Retain B1's spectators, truncation and current construction, not a physical H64-to-Q161 identification. Reviewed AGENTS blob a45bff80c17a9ffcfe344ffd61366806e726226d, STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd opening, PROGRAMME fdc9292ae1d6697ffff10ac0149c028e0335814f P4, registry f777a4c9a7efccf274a2d9a72175c7632774f8fd gates, original engine histories.py a6c5a9595677fd79ce4b1794e0573dbd70e8cc07. Critical comparison is established census claude_team/results/2026-12-06_s4_a5_stable_su3_census/RESULT.md blob 97f738bb4ca61b108c36f8d90624485a2f167551 (388 orthogonal commutant orbits on unrestricted codes64; not a dynamical symmetry selection). Q55 native certificate blob 5d15ab91f9b41e9148d3fe76aafa5002e36cc4e4 checked source description. Seven named Dec8 packages were materialized and report openings read; Dec9 excitation report text and replay continuum-metric report opening inspected; those files identify source/pole baselines, not selection of colour. Library title search did not return relevant ZIP hits, previous lane checkpoint recovered from GitHub. Historical records not exhaustively recovered. No private source copied into public results.
+
+## Native calculation
+H=15I-sum_{i<j} X_i X_j on 64 code words. Its integer Walsh eigenvalue at weight w is 2w(6-w), giving 0,10,16,18. P=(-1)^{sum bits} diagonal is the conserved word parity of this pair-flip Hamiltonian (not global code inversion). The eigenspaces P=+/- are the two connected components of the pair-flip graph. Independently generate the 60 proper rotations by exact Z[phi] geometry on vertices (0,+/-1,+/-phi) and cyclic permutations; enumerate graph automorphisms and select orientation via a nonzero oriented volume. Exact 64x64 H,P and rotations checked; character of each joint projector computed by integer trace, no rounding. In either parity the A5 multiplicities (1,3,3',4,5) at energies 0,10,16,18 are respectively (1,0,0,0,0), (0,1,1,0,0), (1,0,0,1,2), (0,1,1,1,0). Their sum over both parities gives the established unrestricted carrier 4 of each irrep.
+
+### Theorem (conditional on preserving BOTH H and P)
+There is no nonzero compact A5-stable su(3) subalgebra of so(64) commuting with H and P. Each joint block is A5-invariant, dimension <=15. Any nonzero representation of the simple su(3) on one block is faithful as a Lie algebra. By A5-stability its normalizer action on su(3) is inner (A5 perfect, outer group order 2), lifts uniquely to SU(3) (Schur multiplier of A5 is Z2 and H^2(A5,Z3)=0). The resulting homomorphism sigma is trivial, 3 or 3'. Factoring the A5 action as colour action composed with commuting multiplicity action is exactly the proven census criterion. The only nontrivial real su(3) irreducibles of dimension <=15 are realified fundamental dimension 6, adjoint 8, and realified symmetric square 12 (conjugate irreps give the same real modules). This follows from dim(p,q)=(p+1)(q+1)(p+q+2)/2, with complex-type modules realified; self-conjugate next is 27. For sigma trivial, a nontrivial colour block requires at least six copies of some real A5 irrep; no block has this. For sigma=3/3', multiplicity dimensions <=2 and A5 has no nontrivial 2-dimensional linear rep, hence all multiplicity actions trivial. Required subcharacters are 2sigma, sigma+5, 2(1+5), respectively (Sym² sigma=1+5). None fits any of the eight joint blocks. This rules out all 388 unrestricted candidates *if* exact word parity is retained as a commuting internal symmetry. It does not establish that parity is a physical superselection rule.
+
+### Constructive alternative: colour in the H51 complement with parity mixing
+If P need not commute, E18 contains two copies of the geometric triplet, one in each parity. Build maps T_±:R³→E18∩P± by summing rank-one seeds over the actual rotation group: T_±=sum_g rho(g) N_± e_j (g v0)^T, with N_±=128 times the joint projector. Choose first nonzero seed in canonical lexicographic code order, a computational basis choice not a physical selector. Exact Grams T_+^T T_+=81920(1+phi) I, T_-^T T_-=81920 I. Orthogonalize by positive scalar square roots, assemble U=[U+,U-]. The standard realification R(A) of traceless skew-Hermitian 3x3 matrices acts on this real6 via X_A=U R(A) U^T. Orthogonal U makes commutator preservation exact. A5 acts geometrically on each triplet, so conjugation preserves this algebra. The eigenspace E18 consists only of Walsh degree3; native H13 (degrees0,6,1 and a degree2 fiveplet) is orthogonal, so X_A kills H13 and preserves H51. It also annihilates every A5 quartet because its support consists only of two triplets. Thus it is a concrete compact colour fundamental candidate compatible with H and H13, without a fitted input, but its 5 imaginary symmetric generators change word parity (commutator Frobenius norm 4 for the chosen unit entries); 3 real antisymmetric generators preserve it. The whole su(3) is not derived from the native action. No chiral fermion embedding follows. Numerical checks use normalized U and all 60 rotations, exact derivation uses group averaging and Gram. Independent replay pending.
+
+## Distinction and next test
+Native Q2 in its history-bit frame crosses parity on 64 of 128 directed edges; a signed dictionary preserves or globally exchanges word parity, so cannot cure this. Hbits parity is therefore not automatically a redundancy of the full chronology. The construction proves a conditional alternative, not a choice of physical gauge group. B2 next: take the original dictionary candidates and complete interacting source including hidden quadratics/24 clock, compute commutators or covariance with the explicit eight generators, and derive whether parity-changing generators correspond to genuine local gauge transformations and whether an independent weak doublet can share a colour fundamental. B1 remains open: C10/C12/C13, Q161-to-physical space, native conserved current and no arbitrary determinant divisor. Owner Source Interactions; independent checker Exact Certification; manager reproduction requested. Needed inputs original Q96/v61 dictionary, complete joint chronology and charged field map; measurable closure is an explicit Lie action respecting actual native operators and Ward identities with normalized unit source, not mere algebra containment. No measured inputs, target insertion or fitting. No RH work, no original file modifications. Run `OPENBLAS_NUM_THREADS=1 python cert.py` (Python, NumPy, NetworkX); actual stdout results.txt. No CI or independent review completed.
+
+===== cert.py =====
+import itertools as it
+import numpy as np
+import networkx as nx
+from collections import Counter
+from fractions import Fraction as F
+# Exact Z[phi], phi^2=phi+1. Construct icosa vertices, proper graph rotations.
+z=(0,0);one=(1,0);phi=(0,1)
+def neg(a): return (-a[0],-a[1])
+def add(a,b):return (a[0]+b[0],a[1]+b[1])
+def mul(a,b):return (a[0]*b[0]+a[1]*b[1],a[0]*b[1]+a[1]*b[0]+a[1]*b[1])
+def summ(a):return tuple(map(sum,zip(*a)))
+def dot(a,b):return summ([mul(x,y) for x,y in zip(a,b)])
+def det(a,b,c):return summ([mul(a[0],add(mul(b[1],c[2]),neg(mul(b[2],c[1])))),mul(a[1],add(mul(b[2],c[0]),neg(mul(b[0],c[2])))),mul(a[2],add(mul(b[0],c[1]),neg(mul(b[1],c[0]))))])
+v=sorted({tuple(t[i:]+t[:i]) for s,t0 in it.product([1,-1],repeat=2) for t in [[z,(s,0),(0,t0)]] for i in range(3)})
+g=nx.Graph();g.add_nodes_from(range(12));g.add_edges_from((i,j) for i,j in it.combinations(range(12),2) if dot(v[i],v[j])==phi)
+assert len(g.edges)==30
+tri=next(t for t in it.combinations(range(12),3) if det(*(v[i] for i in t))!=z)
+actions=[]
+for d in nx.algorithms.isomorphism.GraphMatcher(g,g).isomorphisms_iter():
+ if det(*(v[d[i]] for i in tri))==det(*(v[i] for i in tri)):actions.append(tuple(d[i] for i in range(12)))
+assert len(actions)==60
+pairs=sorted({tuple(sorted((i,v.index(tuple(map(neg,p)))))) for i,p in enumerate(v)})
+words=[frozenset(p[(s>>i)&1] for i,p in enumerate(pairs)) for s in range(64)]; lookup={x:i for i,x in enumerate(words)}
+perms=[np.array([lookup[frozenset(p[i] for i in w)] for w in words]) for p in actions]
+W=np.array([[(-1)**((m&s).bit_count()%2) for m in range(64)] for s in range(64)],dtype=np.int64)
+H=15*np.eye(64,dtype=np.int64)
+for s in range(64):
+ for i,j in it.combinations(range(6),2):H[s,s^(1<<i)^(1<<j)]-=1
+lam=[2*m.bit_count()*(6-m.bit_count()) for m in range(64)]
+assert np.array_equal(H@W,W*np.array(lam))
+P=np.diag([(-1)**s.bit_count() for s in range(64)])
+assert np.array_equal(P@H,H@P)
+# classify rotations by trace on native vertices (geometric triplet trace from fixed frame via exact Gram)
+# order 5 class split by trace on vertex coordinate functions, using sum_v v dot gv / sum_v norm²/3.
+classes=[]
+for p in actions:
+ pp=np.array(p);cur=pp.copy();order=1
+ while not np.array_equal(cur,np.arange(12)):cur=pp[cur];order+=1
+ trnum=summ([dot(v[i],v[p[i]]) for i in range(12)])
+ # denominator sum norm²/3 = 4*(2+phi)
+ tr=next(t for t in [(3,0),(-1,0),(0,0),(0,1),(1,-1)] if mul(t,(8,4))==trnum)
+ classes.append({1:0,2:1,3:2}.get(order,3 if tr==phi else 4))
+assert Counter(classes)=={0:1,1:15,2:20,3:12,4:12}
+# rational character traces on simultaneous H,P blocks, using integer numerator projectors
+blocks={}
+for e in sorted(set(lam)):
+ Q=W[:,np.array(lam)==e];num=Q@Q.T
+ for sign in [1,-1]:
+  N=num@(np.eye(64,dtype=np.int64)+sign*P); den=128
+  assert np.array_equal(N@N,den*N)
+  if not np.trace(N):continue
+  vals=[set() for _ in range(5)]
+  for p,c in zip(perms,classes):
+   assert np.array_equal(N[np.ix_(p,p)],N)
+   x=np.trace(N[:,p]);assert x%den==0;vals[c].add(int(x//den))
+  assert all(len(x)==1 for x in vals)
+  chi=tuple(next(iter(x)) for x in vals);blocks[e,sign]=chi
+# A5 exact char rows: 1,3,3prime,4,5
+chars=[[(1,0)]*5,[(3,0),(-1,0),z,phi,(1,-1)],[(3,0),(-1,0),z,(1,-1),phi],[(4,0),z,(1,0),(-1,0),(-1,0)],[(5,0),(1,0),(-1,0),z,z]]
+sizes=[1,15,20,12,12]
+def decomp(ch):
+ out=[]
+ for row in chars:
+  val=summ([mul(mul(x,y),(s,0)) for x,y,s in zip(ch,row,sizes)]);assert val[1]==0 and val[0]%60==0;out.append(val[0]//60)
+ return tuple(out)
+for k,c in blocks.items():print('BLOCK',k,'character',c,'multiplicities',decomp([(x,0) for x in c]))
+assert tuple(map(sum,zip(*(decomp([(x,0) for x in c]) for c in blocks.values()))))==(4,4,4,4,4)
+# No parity-preserving SU(3) action: exhaust allowed real irreps and A5 multiplicities.
+# For dim<=15: 3_R=6, adj=8, Sym²3_R=12; for sigma trivial all need >=6 trivial copies.
+# For nontrivial sigma, multiplicity space dim <=2 for 6, <=1 otherwise.
+# A5 has no nontrivial representation of dimension 2; all such multiplicities trivial.
+for k,c in blocks.items():
+ n=decomp([(x,0) for x in c]);
+ for sigma in (1,2):
+  f=[0]*5;f[sigma]=2;a=[0]*5;a[sigma]=1;a[4]=1;s=[2,0,0,0,2]
+  for b in (f,a,s,[6,0,0,0,0]):assert not all(x<=y for x,y in zip(b,n)),(k,b,n)
+print('All eight parity-energy blocks exclude nontrivial A5-stable compact su3')
+# Construct explicit A5-equivariant triplet maps into the E18 parity halves.
+# Use exact Q(phi) integer group average of rank-one seed: T=sum_g (rho(g)u) (g v0)^T.
+# u is an integer column of the scaled energy-parity projector. Irreducibility ensures T^T T=c I.
+E=W[:,np.array(lam)==18];N0=E@E.T
+Ts=[]
+for sign in (1,-1):
+ N=N0@(np.eye(64,dtype=np.int64)+sign*P)
+ for j in range(64):
+  T=np.zeros((64,3,2),dtype=np.int64)
+  for p,rot in zip(perms,actions):
+   T[p]+=N[:,j,None,None]*np.array(v[rot[0]])[None,:,:]
+  if np.any(T):break
+ assert np.any(T)
+ # exact Gram
+ G=[[summ([mul(tuple(T[k,i]),tuple(T[k,j])) for k in range(64)]) for j in range(3)] for i in range(3)]
+ assert all(G[i][j]==(G[0][0] if i==j else z) for i in range(3) for j in range(3))
+ assert np.array_equal(H@T.reshape(64,6),18*T.reshape(64,6));assert np.array_equal(P@T.reshape(64,6),sign*T.reshape(64,6))
+ Tf=T[:,:,0]+(1+np.sqrt(5))/2*T[:,:,1];Tf/=np.linalg.norm(Tf[:,0]);Ts.append(Tf)
+ print('E18 triplet',sign,'seed',j,'exact Gram',G[0][0])
+# verify explicit su3 realification, exact structure via standard fundamental matrices.
+U=np.column_stack(Ts);assert np.linalg.norm(U.T@U-np.eye(6))<1e-12
+As=[]
+for i,j in it.combinations(range(3),2):
+ a=np.zeros((3,3),complex);a[i,j]=1;a[j,i]=-1;As.append(a)
+ a=np.zeros((3,3),complex);a[i,j]=a[j,i]=1j;As.append(a)
+As.extend([1j*np.diag([1,-1,0]),1j*np.diag([0,1,-1])])
+def real(a):return np.block([[a.real,-a.imag],[a.imag,a.real]])
+X=[U@real(a)@U.T for a in As];assert np.linalg.matrix_rank(np.stack(X).reshape(8,-1))==8
+err=max(np.linalg.norm(x@y-y@x-U@real(a@b-b@a)@U.T) for x,a in zip(X,As) for y,b in zip(X,As))
+assert err<1e-12 and max(np.linalg.norm(H@x-x@H) for x in X)<1e-12
+# all 60 rotations normalize Lie algebra (check projection residual)
+B=np.stack(X).reshape(8,-1).T;Q=np.linalg.qr(B)[0];r=max(np.linalg.norm((y:=x[np.ix_(p,p)].ravel())-Q@(Q.T@y)) for p in perms for x in X);assert r<1e-12
+print('E18 compact su3 rank 8; commutator residual',err,'A5 residual',r,'parity residuals',[round(np.linalg.norm(P@x-x@P),12) for x in X])
+Q2=np.zeros((64,64),int)
+for h in range(64):Q2[h,2*h%64]=Q2[h,2*h%64+1]=1
+assert np.count_nonzero(P@Q2-Q2@P)==64
+print('Q2 crosses parity on 64 of 128 edges; parity not automatically physical gauge redundancy')
+print('ALL ASSERTIONS PASSED')
+
+===== results.txt =====
+BLOCK (0, 1) character (1, 1, 1, 1, 1) multiplicities (1, 0, 0, 0, 0)
+BLOCK (0, -1) character (1, 1, 1, 1, 1) multiplicities (1, 0, 0, 0, 0)
+BLOCK (10, 1) character (6, -2, 0, 1, 1) multiplicities (0, 1, 1, 0, 0)
+BLOCK (10, -1) character (6, -2, 0, 1, 1) multiplicities (0, 1, 1, 0, 0)
+BLOCK (16, 1) character (15, 3, 0, 0, 0) multiplicities (1, 0, 0, 1, 2)
+BLOCK (16, -1) character (15, 3, 0, 0, 0) multiplicities (1, 0, 0, 1, 2)
+BLOCK (18, 1) character (10, -2, 1, 0, 0) multiplicities (0, 1, 1, 1, 0)
+BLOCK (18, -1) character (10, -2, 1, 0, 0) multiplicities (0, 1, 1, 1, 0)
+All eight parity-energy blocks exclude nontrivial A5-stable compact su3
+E18 triplet 1 seed 0 exact Gram (np.int64(81920), np.int64(81920))
+E18 triplet -1 seed 1 exact Gram (np.int64(81920), np.int64(0))
+E18 compact su3 rank 8; commutator residual 1.1876169742166338e-15 A5 residual 5.309409407427524e-15 parity residuals [np.float64(0.0), np.float64(4.0), np.float64(0.0), np.float64(4.0), np.float64(0.0), np.float64(4.0), np.float64(4.0), np.float64(4.0)]
+Q2 crosses parity on 64 of 128 edges; parity not automatically physical gauge redundancy
+ALL ASSERTIONS PASSED
