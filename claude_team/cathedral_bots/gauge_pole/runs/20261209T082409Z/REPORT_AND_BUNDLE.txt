@@ -1,0 +1,157 @@
+# Native compact Q161 homogeneous toron continuation and full momentum stability
+Manager independent replay requested. Conditional computational result; not a physical gate closure. No RH work, measured values, target insertion or determinant divisor.
+
+Continuity: read AGENTS a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd. All seven requested Dec8 packages extracted; inspected principal reports. Previous gauge certificate 9a6b9b6f7d27214a6f85273e482c5a8e11f10520 (real-space 48-site curved minimum) and manager 081615Z and source_interactions 081401Z read; earlier compressed checkpoint headers read but not exhaustively decoded. Private Library title search returned unrelated earlier notes, not latest gauge checkpoint. Novelty relative to all historical archives not guaranteed. November 17 already found stable homogeneous branches: the new computation searches the complete uniform 11-angle torus at 4^4,6^4,8^4 and compares direct matched two-step unit-charge currents, then checks all 256 momentum blocks at the 4^4 candidate. No original files edited.
+
+Construction: with periodic spatial and antiperiodic temporal momentum p, native gamma5 Wilson symbol squares to E_q I4, E_q=a^2+|b|^2, a=3r+1-M-r sum spatial cos(p.D+qA) -(1/8)sum temporal cos(p.D+qA); b_t=(1/8)sum temporal sin, b_i=sin spatial. S/V=-2 sum_q mult(q) mean_p sum_m log(E_q+(k e_m)^2). All 888 original Q125 modes; compression to 43 classes spread 5.117434254131581e-17, explicit uncompressed objective checked. k=1/256 is the preceding run's rational sensitivity probe, not a derived scale. No bare term. H(K) uses original current-seagull formula with phases shifted by A; zero block cross-checked against directional gradient differences. H(K) annihilates exact lattice gradient. At nonzero momentum restrict to its orthogonal complement. Homogeneous first derivatives imply full stationary equations by translation invariance (numerical near-stationary, not interval-certified). Full Hessian positivity of all Fourier blocks tests unrestricted infinitesimal perturbations on the finite periodic volume, not global minimum. Native triangular holonomies are calculated with minimal charge 1/3. The lowest candidates found are locally flat to numerical tolerance but need not have trivial torons; no claim of exact flatness or proof of unique global minimum. Curved seed at n=6 stays stationary but is higher action than the best found. Thus the 48-site curved branch need not be the preferred homogeneous finite-volume candidate on larger lattices.
+
+Physical probe: for coordinate K=(k0,k0,k0,0) with k0=2pi/n, physical momentum under oblique coframe is (0,k0,k0,0). Equal weights on the eight two-step temporal paths produce conserved normalized charge-one current c, checked c^*g=0. R=c^*H^+c; diagnostic 4pi/(2k0^2 R). This is finite-momentum Gaussian response, not physical continuum coupling. Earlier coordinate-only static labels below are not physical static in oblique frame; use matched static outputs. No charge rescaling. No compact Haar average, interacting vacuum or continuum pole proven. Optimization stopped with small but nonzero gradients; exact stationary existence not certified. Full stability checked only at n=4; larger volumes sampled at four momenta. Manager should independently reproduce and attempt rigorous toron branch stationarity and thermodynamic limit before assigning physical meaning.
+
+Exact reached outputs from local NumPy/SciPy computation (source import logs omitted here, full logs in private backup; last digits platform-dependent):
+mass groups 43 spread 5.117434254131581e-17
+4 curved S0 -83559.60764665648 S -87533.76031936416 grad 3.060675121241337e-05 it 22
+4 continuation S0 -83559.60764665648 S -87533.76031936416 grad 3.060675121241337e-05 it 22
+4 random1 S0 -85330.12215179323 S -86521.90526592688 grad 0.0009932193708067588 it 65
+4 random2 S0 -84344.25033256112 S -86147.0231593803 grad 0.0001753548944515876 it 102
+4 flat S0 -84926.82974903064 S -87532.4416120513 grad 0.0003428290147569437 it 49
+best angles 4 [-1.178097252, -1.178097237, -1.178097253, 5.890485952, 7.068583265, 7.06858313, 8.246680363, 7.068583248, 8.246680478, 8.246680347, 9.424777695]
+H0 check 1.1346615146742855e-10
+mode 4 (0, 1, 0, 0) eigmin 152.91744874633923 ward 6.064565379963011e-17 schur eig [9.038953091367797e-13, 397.2331619341605, 823.5229127355016, 1556.0885863930203]
+coordinate static response 0.0019359206600035098 4pi/k_spatial^2R 2630.768028960142
+mode 4 (1, 0, 0, 0) eigmin 130.40432310077432 ward 2.5945503732287152e-17 schur eig [2.3327384548737284e-13, 501.1237000913114, 504.5194232974379, 504.51942334531174]
+mode 4 (1, 1, 1, 0) eigmin 233.10797528277035 ward 7.459629063375601e-17 schur eig [6.337153024560394e-13, 876.5292084423497, 926.7889980855757, 3208.349248323045]
+mode 4 (0, 2, 0, 0) eigmin 245.08761735735715 ward 1.657490032566355e-16 schur eig [1.4259941621823716e-12, 521.7101335655664, 1016.6782685851085, 2183.8632825365935]
+6 curved S0 -84318.30323410776 S -84318.30323410776 grad 1.0503722813271407e-12 it 0
+6 continuation S0 -86832.24552373332 S -86865.01287707282 grad 0.0001194994570614959 it 27
+6 random1 S0 -84660.06801357385 S -85545.0405047109 grad 0.00012711935606987253 it 59
+6 random2 S0 -84786.6490071245 S -85839.88376487745 grad 0.0005403524443668222 it 62
+6 flat S0 -86652.77465822498 S -86865.04338282914 grad 0.00010515552565807975 it 49
+best angles 6 [0.785398085, 0.785398311, -0.785398427, -9.955e-06, 0.785388419, -0.785408355, -9.562e-06, -0.785408026, -9.331e-06, -1.570806315, -0.785407649]
+H0 check 1.6795350136113498e-10
+mode 6 (0, 1, 0, 0) eigmin 103.60711079881933 ward 9.434856705746622e-16 schur eig [-6.254710373190271e-12, 300.9734013111521, 672.8203504902181, 1129.906543679252]
+coordinate static response 0.002723125835766126 4pi/k_spatial^2R 4208.089010103546
+mode 6 (1, 0, 0, 0) eigmin 119.471374562144 ward 6.942731281874797e-17 schur eig [2.5869464012795102e-14, 414.1734007274356, 414.17343490709334, 414.6906965775605]
+mode 6 (1, 1, 1, 0) eigmin 142.77223912428587 ward 3.2319707058137963e-16 schur eig [-1.3589129821411916e-12, 683.2857190107524, 794.7513710928977, 2109.100323848109]
+mode 6 (0, 3, 0, 0) eigmin 267.49105397545253 ward 3.361554404635406e-16 schur eig [-2.454475608676618e-12, 557.6779097724801, 1068.2019968226873, 2352.5321395464675]
+8 curved S0 -84073.94811300634 S -86281.16369850637 grad 5.374560073241789e-05 it 31
+8 continuation S0 -86807.83240370825 S -86810.07288574486 grad 0.0005465949449545019 it 9
+8 random1 S0 -84859.87228960567 S -86280.67749308833 grad 0.00017580058112791322 it 85
+8 random2 S0 -85113.87653995187 S -85847.56167436519 grad 0.00027694819562947 it 50
+8 flat S0 -86783.32043781981 S -86810.07331864643 grad 0.00017521273719791591 it 31
+best angles 8 [-1.767160268, 0.589033615, -0.589033928, -0.899152101, -0.310118266, -1.488185446, -0.899151642, 0.868008368, 1.457042501, 0.278974694, 0.868008816]
+H0 check 3.7520786673302506e-10
+mode 8 (0, 1, 0, 0) eigmin 69.24759251705748 ward 1.463177637981817e-16 schur eig [-1.011749828289952e-13, 218.3019691247839, 532.9057157044114, 816.0215390517974]
+coordinate static response 0.003929735412822451 4pi/k_spatial^2R 5184.0214609082195
+mode 8 (1, 0, 0, 0) eigmin 90.80174954114096 ward 2.3001999633727557e-16 schur eig [-1.830564629354089e-12, 288.93240676854623, 288.93244665045387, 289.29733792284185]
+mode 8 (1, 1, 1, 0) eigmin 90.48296685555296 ward 6.55299794361968e-16 schur eig [-2.177813485104707e-12, 530.4252090503245, 662.2941753389126, 1412.6655332559887]
+mode 8 (0, 4, 0, 0) eigmin 272.2694579300951 ward 1.111438290422672e-15 schur eig [8.066370676887804e-12, 563.1432816465937, 1075.696852151366, 2386.9390657728377]
+ALL REACHED ASSERTIONS PASSED
+candidate 4 action -87533.76031936414 grad 3.0054598213007166e-05 triangle max deviation from 1 3.402809145569563e-08
+matched static 4 R 0.00039412584834548007 inverse diagnostic 6461.081149993874 min eig 233.10797487058792
+ALL 256 BLOCKS minimum (0.5112726922873178, (0, 0, 0, 0)) negative blocks 0 zero blocks 0
+candidate 6 action -86865.04338282917 grad 5.661121018458028e-05 triangle max deviation from 1 9.077283068205739e-08
+matched static 6 R 0.0007621875942951513 inverse diagnostic 7517.280514919399 min eig 142.77223819862706
+candidate 8 action -86810.0733186465 grad 4.6571551496313445e-05 triangle max deviation from 1 1.7260278251107742e-07
+matched static 8 R 0.001277785751408357 inverse diagnostic 7971.536970618534 min eig 90.48296711680018
+
+Original source SHA256 (same as preceding real-space run):
+cd8b0fc2e70f9305142839c0fe098f80de1452b75383fac21c7c8aa6d6323831 MOVING_ARF_DERIVATION.py
+8877d2bfe9ee7a3a72967b921fdbf47b75ceea59ce4ff74702b430610afd2298 Q124_NATIVE_CHARGED_BARRIER.py
+3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943 Q125_NATIVE_WEDGE_CHARGED_COUPLING.py
+fccc08219b0780a0b2185b440224e19c3faab819a247b9047c667b039f386366 Q161_THERMODYNAMIC_PHOTON_NATIVE_CERT.py
+e6bd037ffd706150dd9fe8eeeca8908a7c1a88c71a21f589b7eb05ce93128d75 Newton_Cathedral_Full_v61.py
+
+Reproduction: save each section to certificate.py and validate.py respectively. Use ROOT pointing to checkout or original extracted charged_native root. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py ROOT; same command for validate.py. Requires numpy scipy sympy. No CI or independent validation yet. Next: certify exact toron minimum via periodic winding symmetry, uniform transverse positivity at larger volumes; derive native compact interacting ensemble response without using a fitted scale.
+
+BEGIN_CERTIFICATE.PY
+import numpy as np,sys
+from pathlib import Path
+from itertools import product
+from scipy.optimize import minimize
+from scipy.linalg import null_space
+src=Path(sys.argv[1])/'research_archive/2026-11-17_q161_thermodynamic_photon/Q161_THERMODYNAMIC_PHOTON_NATIVE_CERT.py'
+s={'__file__':str(src),'__name__':'native_load'}
+exec(compile(src.read_text().split('# Fix: source-native KMS transfer scale')[0],str(src),'exec'),s)
+D,F,B,g5,r,M,e=s['D'],s['F'],s['B'],s['g5'],s['r'],float(s['v'].M_EXACT),np.r_[s['er'],s['el']]
+assert len(e)==888
+qms=[(1.,6),(2/3,18),(1/3,18)]
+k=1/256
+mm=(k*e)**2; _,ix=np.unique(np.round(mm,13),return_inverse=True); w=np.bincount(ix); m=np.bincount(ix,weights=mm)/w
+print('mass groups',len(m),'spread',np.max(abs(mm-m[ix])),flush=True)
+old=np.r_[np.full(3,3*np.pi/4),[-np.pi/4,np.pi/2,np.pi/2,5*np.pi/4,np.pi/2,5*np.pi/4,5*np.pi/4,2*np.pi]]
+C=np.zeros((5,11)); C[0,:3]=-r;C[0,3:]=-1/8; C[1,3:]=1/8; C[2:,:3]=np.eye(3)
+def grid(n):
+ p=2*np.pi*np.array(list(product(range(n),repeat=4)),float)/n;p[:,0]+=np.pi/n;return p
+
+def vg(A,p,m,w):
+ total=0.; grad=np.zeros(11); u=p@D.T
+ for q,c in qms:
+  t=u+q*A; co=np.cos(t);si=np.sin(t)
+  a=3*r+1-M+co@C[0]; b=si@C[1:].T
+  E=a*a+np.sum(b*b,axis=1); den=E[:,None]+m
+  total-=2*c*np.mean(np.log(den)@w)
+  dE=2*q*(-a[:,None]*si*C[0]+co*(b@C[1:]))
+  grad-=2*c*np.mean(dE*((1/den)@w)[:,None],axis=0)
+ return total,grad
+
+def hess(A,p,K,m,w):
+ H=np.zeros((11,11),complex);u=p@D.T; v=u+D@K
+ for q,c in qms:
+  eu=np.exp(1j*(u+q*A));ev=np.exp(1j*(v+q*A));I=np.eye(4)
+  X=(3*r+1-M)*I+np.einsum('jab,pj->pab',F,eu)+np.einsum('jab,pj->pab',B,eu.conj());Y=(3*r+1-M)*I+np.einsum('jab,pj->pab',F,ev)+np.einsum('jab,pj->pab',B,ev.conj());X=g5@X;Y=g5@Y
+  ex=np.einsum('pab,pba->p',X,X).real/4;ey=np.einsum('pab,pba->p',Y,Y).real/4
+  dx=ex[:,None]+m;dy=ey[:,None]+m;z=1/(dx*dy);al=z@w;be=z@(w*m);ga=(1/dx)@w
+  J=1j*q*(g5@(F[None]*eu[:,:,None,None]-B[None]*ev.conj()[:,:,None,None]));W=-q*q*(g5@(F[None]*eu[:,:,None,None]+B[None]*eu.conj()[:,:,None,None]))
+  T=Y[:,None]@J@X[:,None]
+  H+=c*(np.einsum('p,pjab,pkab->jk',al,T,J.conj(),optimize=True)-np.einsum('p,pjab,pkab->jk',be,J,J.conj(),optimize=True))
+  H[np.diag_indices(11)]-=c*np.einsum('p,pab,pjba->j',ga,X,W,optimize=True)
+ H/=len(p);return (H+H.conj().T)/2
+
+def run():
+ rng=np.random.default_rng(71);last=old
+ for n in (4,6,8):
+  p=grid(n); a=rng.normal(size=11);d=rng.normal(size=11);d/=np.linalg.norm(d);eps=1e-5
+  f,g=vg(a,p,m,w); assert abs((vg(a+eps*d,p,m,w)[0]-vg(a-eps*d,p,m,w)[0])/(2*eps)-g@d)<1e-4
+  assert abs(f-vg(a,p,mm,np.ones(888))[0])<1e-7
+  sols=[]
+  for label,a in [('curved',old),('continuation',last),('random1',rng.uniform(-3*np.pi,3*np.pi,11)),('random2',rng.uniform(-3*np.pi,3*np.pi,11)),('flat',rng.normal(0,.2,11))]:
+   f0=vg(a,p,m,w)[0];res=minimize(vg,a,args=(p,m,w),jac=True,method='L-BFGS-B',options={'maxiter':180,'gtol':1e-7,'ftol':1e-14});sols.append(res)
+   print(n,label,'S0',f0,'S',res.fun,'grad',np.linalg.norm(res.jac),'it',res.nit,flush=True)
+  best=min(sols,key=lambda s:s.fun);last=best.x;print('best angles',n,np.round(last,9).tolist(),flush=True)
+  H=hess(last,p,np.zeros(4),m,w);fd=(vg(last+eps*d,p,m,w)[1]-vg(last-eps*d,p,m,w)[1])/(2*eps);print('H0 check',np.linalg.norm(H@d-fd)/np.linalg.norm(fd),flush=True);assert np.linalg.norm(H@d-fd)/np.linalg.norm(fd)<1e-6
+  for mode in [(0,1,0,0),(1,0,0,0),(1,1,1,0),(0,n//2,0,0)]:
+   K=2*np.pi*np.array(mode)/n;H=hess(last,p,K,m,w);g=1-np.exp(-1j*D@K);U=null_space(g.conj()[None]);ev=np.linalg.eigvalsh(U.conj().T@H@U);ward=np.linalg.norm(H@g)/(np.linalg.norm(H)*np.linalg.norm(g));assert ward<1e-9
+   u=D@K;E=np.exp(-.5j*u)[:,None]*np.sinc(u/(2*np.pi))[:,None]*D;N=null_space(E.conj().T);S=N.conj().T@H@N;Q=N.conj().T@H@E
+   K4=E.conj().T@H@E-Q.conj().T@np.linalg.solve(S,Q)
+   print('mode',n,mode,'eigmin',ev[0],'ward',ward,'schur eig',np.linalg.eigvalsh(K4).tolist(),flush=True)
+   if ev[0]>0 and mode==(0,1,0,0):
+    j=np.array([1.,0,0,0]);response=np.vdot(j,np.linalg.pinv(K4,rcond=1e-10)@j).real;print('coordinate static response',response,'4pi/k_spatial^2R',4*np.pi/(K[1]**2*response),flush=True)
+ print('ALL REACHED ASSERTIONS PASSED',flush=True)
+if __name__=='__main__':run()
+END_CERTIFICATE.PY
+BEGIN_VALIDATE.PY
+from certificate import *
+# Candidate seeds from the first search, not external targets.
+seeds={4:np.array([-1.178097252,-1.178097237,-1.178097253,5.890485952,7.068583265,7.06858313,8.246680363,7.068583248,8.246680478,8.246680347,9.424777695]),6:np.array([.785398085,.785398311,-.785398427,-9.955e-6,.785388419,-.785408355,-9.562e-6,-.785408026,-9.331e-6,-1.570806315,-.785407649]),8:np.array([-1.767160268,.589033615,-.589033928,-.899152101,-.310118266,-1.488185446,-.899151642,.868008368,1.457042501,.278974694,.868008816])}
+lookup={tuple(d):i for i,d in enumerate(D)}
+tri=[(i,j,lookup[tuple(D[i]+D[j])]) for i in range(3) for j in range(3,11) if tuple(D[i]+D[j]) in lookup]
+assert len(tri)==12
+for n,A in seeds.items():
+ p=grid(n);res=minimize(vg,A,args=(p,m,w),jac=True,method='BFGS',options={'gtol':1e-8});A=res.x
+ print('candidate',n,'action',res.fun,'grad',np.linalg.norm(res.jac),'triangle max deviation from 1',max(abs(np.exp(1j*(A[i]+A[j]-A[l])/3)-1) for i,j,l in tri),flush=True)
+ K=2*np.pi*np.array([1,1,1,0])/n;H=hess(A,p,K,m,w);g=1-np.exp(-1j*D@K);U=null_space(g.conj()[None]);Q=U.conj().T@H@U
+ c=np.zeros(11,complex)
+ for i in range(3,11):
+  j=lookup[tuple(np.r_[1,-1-D[i,1:]])];c[i]+=1/16;c[j]+=np.exp(-1j*D[i]@K)/16
+ c=c.conj();assert abs(np.vdot(g,c))<1e-12
+ u=U.conj().T@c;R=np.vdot(u,np.linalg.solve(Q,u)).real;print('matched static',n,'R',R,'inverse diagnostic',4*np.pi/(2*K[1]**2*R),'min eig',np.linalg.eigvalsh(Q)[0],flush=True)
+ if n==4:
+  minima=[]
+  for mode in product(range(n),repeat=4):
+   K=2*np.pi*np.array(mode)/n;H=hess(A,p,K,m,w);g=1-np.exp(-1j*D@K)
+   if any(mode):
+    assert np.linalg.norm(H@g)/max(1,np.linalg.norm(H)*np.linalg.norm(g))<1e-9
+    U=null_space(g.conj()[None]);H=U.conj().T@H@U
+   minima.append((float(np.linalg.eigvalsh(H)[0]),mode))
+  print('ALL 256 BLOCKS', 'minimum',min(minima),'negative blocks',sum(v<-1e-7 for v,k in minima),'zero blocks',sum(abs(v)<=1e-7 for v,k in minima),flush=True)
+END_VALIDATE.PY
