@@ -1,0 +1,151 @@
+# Source-resolved NOV7 quantum pair poles and coherent generation polarization
+Run 20261209T045244Z — physical_observables. Conditional construction only, local numerical execution; manager independent review requested. No gate closure, no RH work, no measured values or target insertion.
+
+## Provenance and distinction
+Read Claude STATE blob dd68baf057d534da9f1b36a4f01bb2ca747f2c00, opening and gate section of RESEARCH_STATE blob 3e308e61b16e9b270f3ad036d564d14143ebaafd, AGENTS.md, own preceding run 20261209T035631Z/bundle.py (8e54c0d70b5a43ca7e30acc069e1cbb9cc7f58f0). All seven specified Dec8 Library packages materialized and report openings inspected, especially hidden-exchange/Wilson charge. Library checkpoint search recovered earlier own and sibling source_interactions reports, including 20261209T021153Z (history-local spatial pair model); inspected manager 041945Z, native 040848Z and integration 040145Z bundle headers but did not unpack these compressed bundles. Historical queue/CI not fully reconciled. Prior own Gaussian split and mixed basis calculations gave invariant reduced equal-time covariances. This run uses a distinct dynamical positive-charge-two sector of the NOV7 vertex modes, rather than the sibling's 444-history pair model or another static Gaussian orientation search. Actual native NOV7 geometry prefix recovered from specified original-action package, Git blob verified in code. Q161 fiveplet/hidden source map as in prior own certificate; source map normalization is conditional as a physical probe. No changes to original archives.
+
+## Derivation
+New hypothesis: canonical complex-coordinate quantization of the stripped NOV7 vertex plus hidden oscillator potential, unit kinetic mass, hbar=1, with fixed clock holonomy; remove the unselected Delta and eta feedback, retain bare contact .25||P_h f^2||^2 and reciprocal portal -Re<h,P_h f^2>, unit raw gains. Project to the normal-ordered number-conserving resonant terms on the positive charge-two subspace (two positive vertex quanta or one positive hidden quantum, no antiparticles). This is a declared effective model, not exact quantization of the original action or proof of an RWA error bound. With z=x+iy and kinetic .5(p_x^2+p_y^2), z=(a+b^dagger)/sqrt(w), and likewise h=(c+d^dagger)/sqrt(O). Native stiffness gives w_i(k)=sqrt(lambda_i+2r^2[1-cos(k-theta)]); O_s(K)=sqrt(mu_s+2r^2[1-cos(K-2theta)]), mu=(18,16). Use all 28 source-active eigenvectors of native vertex stiffness. Dark vertex modes decouple from this portal and probe; they have not been shown absent physically. At total clock momentum K each unordered pair i,j (including clock indices) has d=w_i+w_j. Matrix column of the ordered quadratic annihilator is b_ij=(F_i*F_j)*c_ij/sqrt(N w_i w_j), c_ii=sqrt(2), c_ij=2 for i!=j, from normalized symmetric Fock basis. V=Pb^T b, Z=M b, G=-diag(1/sqrt(O))V/2. Pb is native hidden orthonormal basis; M is Q161 normalized fiveplet applied to face incidence transpose.
+
+H=[[diag(d)+V^T V/4,G^T],[G,diag(O)]]. Hermitian; Schur complement diag(d)+V^T diag((1-O^-2)/4)V positive because d>0 and O>1. This establishes finite-sector stability without a fitted coupling. Opposite charge sector related by conjugation and K->-K with reversed twist; the two Q161 source contractions are conjugate maps in the real uniform-clock Hamiltonian, not physical species assignments. Probe B=[Z^T;(Ap diag(O^-1/2))^dagger] with full complex hidden map Ap. Spectral measure B^dagger delta(E-H) B, static susceptibility B^dagger H^-1 B. Woodbury formula with Q=V diag(d)^-1 and C=diag((1-O^-2)/4) solves the whole system via eight-dimensional Schur inversion; directly checked H X=B. Contact-only, portal-only, free controls. In the projected charge sector the portal-only Schur solve was numerically well-defined; no full-action stability conclusion for that control.
+
+## Executed result
+All 24 momenta, 4 coupling variants per momentum; 9-channel inverse residual at most 1.31e-16. At K=0 and 18, two eigensolver subspace sizes 48 and 80 recover first three bright clusters, with residual below 4e-10 and first cluster energies/weights/multiplicities agreeing within stated tolerances. Source-resolved pole energies, multiplicities, bright ranks and exact captured numerical outputs in results.txt. At K=18 bright clusters near 2.830235613, 2.830243382, 2.830244622 have ranks 5,3,1 in 9D. Complete cluster reduced generation density remains I/3 within numerical error. These are clock-lattice dimensionless excitation energies, not masses.
+
+Constructive second route: in each energy-degenerate cluster, alternate orthogonal projection to image(B^dagger E_cluster) and normalized best rank-one 3x3 approximation, then lift by pseudoinverse to actual normalized eigenstate. This finds a coherent, almost exactly separable generation polarization at the lowest bright pole at both tested momenta (subleading normalized singular values <3.5e-11, eigenstate residual <3.4e-14, nonzero weights). The rank-three and rank-one bright clusters are controls; best found separability errors ~0.359 and ~0.919 respectively, not global lower bounds. The singleton is nearly maximally entangled, illustrating the difference between a rank-one spectral residue in 9D and a rank-one generation density in 3D. These coherent preparations do not alter the native sector Hamiltonian. They are numerical candidates for product polarizations, not exact algebraic product-state proofs or spontaneous vacuum orientation selection; degeneracy completeness checked numerically only. No arbitrary physical field magnitude, no species map, no observed mass or coupling. Alternating projection initial vectors are random numerical search seeds, not Hamiltonian parameters.
+
+## Next repair / manager handoff
+Independently reproduce the sector, then extend exact product-polarization construction by solving the 2x2 minors on the exact low-energy source representation and computing orbit stabilizers. Derive a neutral collective interaction from the same portal between such locally prepared polarizations at distinct physical spatial cells; verify its sign, thermodynamic limit, orbit selection and Gauss-neutral correlator before claiming vacuum SSB. Compare conjugate and genuinely inequivalent Q96 chiral contractions only after deriving physical coupling. Neither hidden reverse amplitude nor Wilson charge normalization closed. No continuum, weak/strong, mass or cosmology identification. No CI or manager independent reproduction yet. No user notification candidate.
+
+## Reproduction
+From authorized branch checkout: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Extract certificate.py from checkpoint below (or ZIP). Run OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u certificate.py nov7.py. Dependencies Python 3, NumPy, SciPy, mpmath. Numerical tolerances and seeds explicit. First run before coherent-polarization extension passed; final complete run passed. No unexecuted tests presented as passed.
+
+===== certificate.py =====
+import sys, hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh, cho_factor, cho_solve
+from scipy.sparse.linalg import LinearOperator, eigsh
+raw=Path(sys.argv[1]).read_bytes()
+sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+assert sha=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),s)
+assert 'Delta' not in s and 'eta' not in s
+ix=[i for g in s['geom'].values() for i in range(g['offset'],g['offset']+g['V'])]
+K=(s['D']@s['D']+s['Cbridge'])[np.ix_(ix,ix)]; lam,U=eigh(K); X=s['C']@s['Plinear']; P=np.array([s['P3'],s['P5']]); Pb=np.column_stack([eigh(p)[1][:,-4:] for p in P]); N=s['N']; r=s['r']; theta=s['theta']; clock=2*np.pi*np.arange(N)/N
+F=[];ls=[]
+for v in np.unique(lam.round(9)):
+ u=U[:,abs(lam-v)<1e-7];_,sv,vt=np.linalg.svd(X@u,full_matrices=False);a=u@vt[sv>1e-8].T
+ if a.shape[1]: F.append(X@a);ls.extend([v]*a.shape[1])
+F=np.column_stack(F);ls=np.array(ls);n=len(ls);assert np.linalg.norm(F@F.T-X@X.T)<1e-10
+# Original Q161 normalized fiveplet and hidden complex source maps.
+pts=s['points'];faces=s['faces'];C=s['C'];cent=C@pts
+opp=np.argmin(np.linalg.norm(pts[:,None,:]+pts[None,:,:],axis=2),axis=1);L=s['whiten'](pts);L2=eigh((np.eye(12)-np.eye(12)[opp])/2-L@L.T)[1][:,-3:]
+S=np.einsum('ia,ib->abi',L,L2).reshape(9,12)*np.sqrt(20/3);Of=np.zeros((20,12,12));J=np.zeros((20,20))
+for i,f in enumerate(faces):
+ for a,b in zip(f,f[1:]+f[:1]):Of[i,a,b]=1;Of[i,b,a]=-1
+ for j,h in enumerate(faces):J[i,j]=sum(pts[t]@np.cross(cent[i],cent[j]) for t in set(f)&set(h))
+J=np.where(abs(J)<1e-8,0,np.sign(J));H=np.einsum('ia,fij,jb->abf',L,Of,L2).reshape(9,20)*np.sqrt(2/3);Ap=H@(P[0]-1j*J/np.sqrt(15)@P[1])@Pb; M=S@C.T
+assert np.linalg.norm(Pb.T@Pb-np.eye(8))<1e-10
+# Conditional canonical complex-coordinate quantization and normal-ordered RWA.
+# z=(a+b^dag)/sqrt(w), h=(c+d^dag)/sqrt(O); sector positive charge 2.
+# B is exact ordered quadratic annihilator in normalized symmetric pair basis.
+# Native stripped coefficients: .25 B^dag B and -.5(c^dag B/sqrt(O)+h.c.).
+T=np.einsum('fi,fj->fij',F,F)
+idx=np.arange(n*N).reshape(n,N); ii,jj=np.triu_indices(n*N); ia,ik=ii//N,ii%N; ja,jk=jj//N,jj%N
+maskK=(ik+jk)%N; rng=np.random.default_rng(20261209)
+
+def build(k,shift=0.):
+ w=np.sqrt(ls[:,None]+2*r*r*(1-np.cos(clock-theta-shift))); O=np.repeat(np.sqrt(np.array([18.,16.])+2*r*r*(1-np.cos(clock[k]-2*(theta+shift)))),4)
+ m=maskK==k; a,b,p,q=ia[m],ja[m],ik[m],jk[m];fac=np.where(ii[m]==jj[m],np.sqrt(2.),2.)/np.sqrt(N*w[a,p]*w[b,q]);d=w[a,p]+w[b,q]; bf=T[:,a,b]*fac
+ V=Pb.T@bf;Z=M@bf; G=-V/(2*np.sqrt(O[:,None]));
+ # all pair basis states retained; dark combinations have exactly zero source overlap.
+ return d,O,V,Z,G
+
+def solve(d,O,V,G,B,mode=1):
+ # H=[diag(d)+mode V^T V/4, G^T; G, diag(O)], exact inverse via two small Schur solves.
+ # eliminate hidden block, then use V rank-eight Woodbury.
+ C=mode/4-1/(4*O**2); Q=V/d; Bp=B[:-8];Bh=B[-8:]; Dp=Bp-G.T@(Bh/O[:,None]); Y=Dp/d[:,None]; W=np.eye(8)+C[:,None]*(Q@V.T); Y-=Q.T@np.linalg.solve(W,C[:,None]*(V@Y)); Yh=(Bh-G@Y)/O[:,None];return np.vstack((Y,Yh))
+def act(d,O,V,G,B,mode=1):
+ p=B[:-8];h=B[-8:];return np.vstack((d[:,None]*p+mode*V.T@(V@p)/4+G.T@h,O[:,None]*h+G@p))
+def reduce(C):return np.einsum('abcb->ac',C.reshape(3,3,3,3))
+def response(d,O,V,Z,G,mode=1,portal=True):
+ if not portal: G=np.zeros_like(G)
+ B=np.vstack((Z.T, (Ap/np.sqrt(O)).conj().T));
+ # use general C if conversion removed
+ if portal: Y=solve(d,O,V,G,B,mode)
+ else:
+  Q=V/d;Yp=B[:-8]/d[:,None];Yp-=Q.T@np.linalg.solve(np.eye(8)+mode*(Q@V.T)/4,mode*V@Yp/4);Y=np.vstack((Yp,B[-8:]/O[:,None]))
+ C=B.conj().T@Y;err=np.linalg.norm(act(d,O,V,G,Y,mode)-B)/np.linalg.norm(B);assert err<1e-10;assert np.linalg.eigvalsh(C).min()>-1e-10
+ return C,B,err
+print('geometry blob',sha,'active modes',n,'clock modes',N,'stiffness multiplicities',np.unique(ls,return_counts=True)[1])
+tr=[];err=[];ratio=[];red=[];contrast=[]
+for k in range(N):
+ d,O,V,Z,G=build(k);C,B,e=response(d,O,V,Z,G);C0,_,e0=response(d,O,V,Z,G,portal=False);Cfree,_,ef=response(d,O,V,Z,G,mode=0,portal=False);Cf,_,en=response(d,O,V,Z,G,mode=0)
+ # Contact-free remains positive in this restricted sector; compare only this sector, not full action stability.
+ err.extend([e,e0,ef,en]);tr.append(np.trace(C).real);ratio.append(np.trace(C).real/np.trace(Cfree).real);red.append(np.linalg.eigvalsh(reduce(C))/np.trace(C).real);contrast.append(np.linalg.norm(C-C.conj())/np.linalg.norm(C))
+ if k in (0,18):print('K',k,'pair states',len(d),'free/contact/contact+portal/portal-only trace',*[float(np.trace(a).real) for a in (Cfree,C0,C,Cf)],'source eig',np.linalg.eigvalsh(C))
+print('all K trace min max',min(tr),max(tr),'interacting/free range',min(ratio),max(ratio),'max inverse residual',max(err),'reduced eigen ranges',np.min(red,axis=0),np.max(red,axis=0),'source conjugate contrast max',max(contrast))
+# Low spectral poles with exact inverse as shift-invert. Eigenspace residue requires complete cluster;
+# k=48 and 80 independently compare first complete groups. Dark states retained in spectrum.
+for k in (0,18):
+ d,O,V,Z,G=build(k);C,B,e=response(d,O,V,Z,G);m=len(d)+8
+ def mv(x):return act(d,O,V,G,x.reshape(m,-1)).ravel()
+ def inv(x):return solve(d,O,V,G,x.reshape(m,-1)).ravel()
+ A=LinearOperator((m,m),matvec=mv,dtype=float);Ai=LinearOperator((m,m),matvec=inv,dtype=float)
+ # Direct matrix action and positivity checked with random samples and exact Schur lower bound.
+ assert np.min(O)>1;assert np.min(d)>0
+ spectra=[]
+ for nev in (48,80):
+  ev,vec=eigsh(A,k=nev,sigma=0,which='LM',OPinv=Ai,tol=2e-10,v0=rng.normal(size=m),ncv=2*nev+1);ix=np.argsort(ev);ev=ev[ix];vec=vec[:,ix];res=np.linalg.norm(act(d,O,V,G,vec)-vec*ev,axis=0);assert max(res)<1e-7
+  cuts=np.r_[0,np.where(np.diff(ev)>1e-7)[0]+1,len(ev)];bright=[]
+  for a,b in zip(cuts[:-2],cuts[1:-1]):
+   R=B.conj().T@vec[:,a:b];RR=R@R.conj().T;wt=np.trace(RR).real
+   if wt>1e-8:
+    lred=np.linalg.eigvalsh(reduce(RR))/wt;rank=np.sum(np.linalg.eigvalsh(RR)>1e-8);bright.append((float(ev[a]),int(b-a),float(wt),int(rank),lred.tolist()))
+  spectra.append(bright);print('K',k,'nev',nev,'eig residual',max(res),'first bright',bright[:3])
+ # numerical independent ncv control. Do not assert completeness if no shared bright peak.
+ if spectra[0] and spectra[1]:
+  aa,bb=spectra[0][0],spectra[1][0];assert abs(aa[0]-bb[0])<1e-7 and abs(aa[2]-bb[2])<1e-6 and aa[1]==bb[1]
+  print('first bright replay agreed K',k)
+ else:print('no resolved common bright peak K',k)
+ # Second route: prepare a coherent state in an energy-degenerate bright pole,
+ # and seek a separable generation polarization without modifying H. Alternating
+ # projection uses only the measured source subspace and rank-one matrix variety.
+ for a,b in zip(cuts[:-2],cuts[1:-1]):
+  R=B.conj().T@vec[:,a:b];u,sv,vh=np.linalg.svd(R,full_matrices=False);rank=int(np.sum(sv>1e-4))
+  if not rank:continue
+  Q=u[:,:rank]; best=None
+  for trial in range(12):
+   x=rng.normal(size=9)+1j*rng.normal(size=9);x/=np.linalg.norm(x)
+   for step in range(2000):
+    y=Q@(Q.conj().T@x);y/=np.linalg.norm(y);aa,ss,bb=np.linalg.svd(y.reshape(3,3));x=(aa[:,:1]@bb[:1,:]).ravel()
+    gap=np.linalg.norm(x-y)
+    if gap<1e-10:break
+   if best is None or gap<best[0]:best=(gap,y,step+1)
+  gap,y,steps=best;c=vh[:rank,:].conj().T@((Q.conj().T@y)/sv[:rank]);state=vec[:,a:b]@c;state/=np.linalg.norm(state);image=B.conj().T@state;ss=np.linalg.svd(image.reshape(3,3),compute_uv=False);ss/=np.linalg.norm(ss)
+  state_err=np.linalg.norm(mv(state)-ev[a]*state);assert state_err<1e-7
+  print('K',k,'polarization at',ev[a],'rank',rank,'best gap',gap,'iterations',steps,'normalized singulars',ss,'state residual',state_err,'weight',np.linalg.norm(image)**2)
+  if rank==1:break
+print('PASS: conditional projected charge-two response; not physical poles or selected vacuum')
+
+===== results.txt =====
+geometry blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 active modes 28 clock modes 24 stiffness multiplicities [5 3 3 5 3 3 3 3]
+K 0 pair states 9436 free/contact/contact+portal/portal-only trace 10.099756069861341 10.099577743663845 10.1008641411176 10.101182537030702 source eig [0.10348428 0.10348428 0.10348428 0.10348563 1.93535443 1.93535443
+ 1.93873893 1.93873893 1.93873893]
+K 18 pair states 9436 free/contact/contact+portal/portal-only trace 11.167597852094334 11.167357179892303 11.169159111805358 11.169613788391661 source eig [0.11843103 0.11843103 0.11843103 0.11843296 2.13679639 2.13679639
+ 2.14061343 2.14061343 2.14061343]
+all K trace min max 9.115394647295384 11.169159111805358 interacting/free range 1.000085094436463 1.0001398026443737 max inverse residual 1.3066404472293383e-16 reduced eigen ranges [0.33333333 0.33333333 0.33333333] [0.33333333 0.33333333 0.33333333] source conjugate contrast max 2.7143210037305962e-05
+K 0 nev 48 eig residual 2.0786772514654792e-10 first bright [(3.2873063604123685, 7, 0.053449968172605014, 5, [0.33333333329118026, 0.333333333349193, 0.33333333335962695]), (3.2873117000848078, 3, 0.021966615002459413, 3, [0.333333333268982, 0.3333333332943913, 0.3333333334366266]), (3.2873125556380534, 1, 1.3784057552111705e-07, 1, [0.3333331740484715, 0.33333329592401834, 0.3333335300275099])]
+K 0 nev 80 eig residual 3.9144057285333466e-10 first bright [(3.2873063604123707, 7, 0.05344996817165481, 5, [0.33333333323916126, 0.3333333332929407, 0.3333333334678983]), (3.2873117000848207, 3, 0.02196661500342071, 3, [0.3333333330078493, 0.33333333342631566, 0.3333333335658352]), (3.287312555638045, 1, 1.378405755224895e-07, 1, [0.33333248407228566, 0.3333331050224826, 0.3333344109052315])]
+first bright replay agreed K 0
+K 0 polarization at 3.2873063604123707 rank 5 best gap 3.445600940577437e-11 iterations 24 normalized singulars [1.00000000e+00 3.38911124e-11 6.21444574e-12] state residual 3.3364664662888195e-14 weight 0.009171450191671628
+K 0 polarization at 3.2873117000848207 rank 3 best gap 0.35890335788823435 iterations 2000 normalized singulars [9.35594190e-01 3.53077204e-01 1.85568231e-10] state residual 1.2180724176991634e-14 weight 0.007322204993569126
+K 0 polarization at 3.287312555638045 rank 1 best gap 0.9194006717492542 iterations 2000 normalized singulars [0.5773512  0.57735007 0.57734953] state residual 1.7933906002892e-14 weight 1.3784057552248903e-07
+K 18 nev 48 eig residual 5.430916135159845e-14 first bright [(2.8302356130719972, 7, 0.0721078635324392, 5, [0.3333333332891905, 0.3333333333330697, 0.3333333333777397]), (2.830243381524459, 3, 0.02963710848393656, 3, [0.3333333332254401, 0.3333333333334664, 0.33333333344109384]), (2.8302446221933426, 1, 1.8102164256829885e-07, 1, [0.333332952450406, 0.33333336069607444, 0.33333368685351944])]
+K 18 nev 80 eig residual 2.7992254428074363e-13 first bright [(2.830235613072015, 7, 0.07210786352820166, 5, [0.3333333333176614, 0.3333333333400656, 0.333333333342273]), (2.8302433815244488, 3, 0.029637108488178254, 3, [0.33333333331230414, 0.33333333331526205, 0.3333333333724339]), (2.830244622193327, 1, 1.8102164256723096e-07, 1, [0.33333294429352833, 0.33333332803636506, 0.3333337276701068])]
+first bright replay agreed K 18
+K 18 polarization at 2.830235613072015 rank 5 best gap 3.499774089087905e-11 iterations 28 normalized singulars [1.00000000e+00 3.49973007e-11 1.81204405e-13] state residual 8.424905290322754e-15 weight 0.012372948040620984
+K 18 polarization at 2.8302433815244488 rank 3 best gap 0.35895378897972474 iterations 2000 normalized singulars [9.35576089e-01 3.53125165e-01 5.30523397e-11] state residual 2.0372021703156754e-14 weight 0.009879036161925111
+K 18 polarization at 2.830244622193327 rank 1 best gap 0.9194013153186278 iterations 2000 normalized singulars [0.57735061 0.57735026 0.57734993] state residual 1.2525033928022858e-14 weight 1.8102164256724647e-07
+PASS: conditional projected charge-two response; not physical poles or selected vacuum
