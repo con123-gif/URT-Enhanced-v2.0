@@ -1,0 +1,212 @@
+# A1/A2 — Matter-powered holonomy dynamics and a clock-instability control
+20261209T152440Z. Conditional research result for manager and Exact Certification. No RH work, no physical gate closure.
+
+## Provenance, model and coordination
+Original NOV7 `research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py` git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, recovered from Dec9 excitation replay, hash checked. Execute only geometry prefix, dropping Delta and eta lines. Read manager assignment 133500Z (684fe61c3156e679f01bcf4f026477f2d08875a2), latest manager 151410Z (51cb3b6e9d7dac66cff7059115951949c14a153d), own 142835Z (842b6cb134cf98b4d0e5612ae1dd1eb17bafd757), latest G2 142753Z (385743c610a92b32d187e6a57ed5350a64591582) and E1/E2 145630Z (6fcb8a7821502772103958cff103dbfeac0b1c7a), and relevant STATE/RESEARCH_STATE/PROGRAMME/registry excerpts. Prior private lane ZIP materialized and edge code reviewed; prior run documented inspections of all seven Dec8 archives. Those packages and the Dec9 PDF were not reread this cycle. Dec9 replay README and contact README inspected. E1's exact three-dimensional dark subspace of E6 enables the same-energy same-U(1)-charge null control below. No data entered these simulations. Earlier continuum edge exclusion still awaits exact Gram/rank verification; manager's new handoff prioritized clock/preparation and energy balance, so rotate to A1/A2. No real time calibration or laboratory readout.
+
+The native NOV7 action is static in link variables; it supplies the potential and torque, but no temporal derivative of theta. It has no canonical momenta for independent link angles. Thus it cannot itself predict an inertial clock or a waiting law. Its original q is fixed, not a dynamical coordinate. In this explicit **extension**, give the common link q(t)=r exp(i theta(t)), r=pi/e, the Euclidean kinetic metric |dq/dt|^2/2 per link and keep radius fixed. This gives I=r^2 per link with a unit kinetic coefficient, rather than choosing an independently fitted inertia. The decision to use that metric, canonical time and unit kinetic coefficient is additional and not selected by primitive q. Indeed a positive multiple c of this same metric is equally gauge compatible under time-independent transformations, and the pullback of a sum of metrics on the charge-one and charge-two link embeddings yields r^2(c1+4c2) if both embeddings are given radius r. Relative masses and scale remain unfixed; no unique inertia follows. In a fully time-dependent local gauge theory one needs a temporal connection and constraints; the uniform link angle here is a global holonomy coordinate in a fixed gauge, not a complete dynamical gauge action. The original fast-cycle phase identity does not identify a full return phase with a per-link phase. N=24 and primitive phase are retained as given for initial controls; neither 80/81 nor the 3/20 source normalization is dynamically selected in this experiment.
+
+## Autonomous update and conserved energy
+Use the equal stripped gain NOV7 vertex/hidden portal, same K,T,mu as the manager 151410Z. Restrict to the invariant single winding z_j=e^(ikj)z, y_j=e^(2ikj)y, k=2pi m/N; select the m=9 representative nearest the fixed primitive phase for one initial preparation only. All single windings have the same equations after translation of theta, hence no selection of m. Let d=theta-k and h_a=z^T T_a z. Energy per clock site:
+
+ E = (||zdot||^2+||ydot||^2+r^2 d_dot^2+z* K z+sum mu_a|y_a|^2)/2
+     + r^2[(1-cos d)||z||^2+(1-cos 2d)||y||^2] + ||h||^2/4-Re(y*h).
+
+Vary the real and imaginary field coordinates and d. The rotor law is
+ d_ddot = -sin d (||z||^2+4 cos d ||y||^2).
+The field forces are -Kz-2r^2(1-cos d)z-sum T_a conj(z)(h_a-2y_a) and h-(mu+2r^2(1-cos 2d))y. Differentiating E gives cancellation of the torque work against field work. U(1) charge Im(z*zdot+2y*ydot) is conserved. The potential is nonnegative by square completion with mu>=16 and K>=0. Dynamics uses no external power, fixed-point feedback or imposed resets. This supplies a conditional internally powered clock, not an irreversible controller. It is time reversible and Hamiltonian; Liouville volume preservation excludes a compact lower-dimensional asymptotic attractor with a positive-volume basin in this finite-dimensional model (on bounded orbits). The static curvature at d=0 is positive for nonzero fields, but a time-varying stiffness can destabilize it. At the golden residual d=0.04376873953630822 (in m=9), sin d>0 and cos d>0; the torque is strictly negative whenever a field is nonzero. A static golden lock is therefore not a solution in this single-winding extension. Other stationary angles d=pi or cos d=-||z||^2/(4||y||^2) are possible at fixed fields; the nontrivial interior stationary point is a maximum of the angular potential (second derivative -4r^2||y||^2 sin^2 d). This says nothing about dynamical selection in the full multi-winding action.
+
+## Distinguishing prediction: same energy and charge, different clock stability
+Exact dark cube xyz normalized mode D has K D=6D and R D=0: each cube vertex sign flip changes xyz sign so the cube graph Laplacian is 6 there; its constant, dipole and degree-two harmonic moments vanish by sign orthogonality. Therefore h=0 identically on its span, and the single-winding equations restrict exactly to x_ddot=-(6+2r^2(1-cos d))x and d_ddot=-|x|^2 sin d. At d=0, x=A cos(wt), w=sqrt(6), is an exact real standing solution. Linear perturbations of d decouple (derivative of cos d vanishes). With tau=w t and a=A/w,
+
+    d'' + a^2 cos^2(tau) d = 0.
+
+This Hill equation (Mathieu) predicts instability via |tr M|>2 for the pi-period monodromy (det M=1 by zero trace of first-order generator), growth w arcosh(|tr M|/2)/pi. Contrast with x=A exp(iwt)/sqrt(2): same unperturbed energy, constant norm, stable rotor, but different U(1) charge. Stronger null uses a second real orthogonal dark direction D2 in E6 (existence from sibling E1 dimension 3; reconstructed numerically here). Take z=A(D cos wt + D2 sin wt)/sqrt(2), y=0, real; this has identical energy AND zero U(1) charge as standing z=A D cos wt. Constant norm gives oscillator d''+(a^2/2)d=0 and exact trace 2 cos(pi a/sqrt(2)). Internal dark-plane angular momentum is different and conserved, so the energy and U(1) charge are insufficient to determine clock stability. For nonzero initial d, initial real-plane amplitude B is chosen solely to match total initial energy, B=sqrt(2 E0/(c+6)), c=6+2r^2(1-cos d), E0=c A^2/2; no experimental value used. No hidden source exists in either exact dark trajectory. This demonstrates a preparation-dependent internal energy reservoir for clock acceleration, not a hidden-sector return amplitude. A physical test would prepare equal-energy standing and orthogonal quadrature dark modes, and read calibrated holonomy motion. Physical existence of such modes as actual matter and the kinetic metric remain unproved.
+
+## Execution and limitations
+Ten amplitude Floquet points, two independent integrators for standing trace, constant-norm analytic control; 13 dark scalar nonlinear trajectories (including early growth test), six full bright restricted-ring Verlet trajectories, and four full real 50+8 adaptive trajectories with matched perturbed energy and zero U(1) charge. All final assertions passed. Standing a=1.5 trace -2.66708501705, growth 0.620328803119; a=3 trace 2.68240108036, growth 0.627052879458; phase-plane constant-norm controls stable. Small-perturbation nonlinear vs linear early relative discrepancy 8.73e-8. Full real matched energy 40.5000000009: standing max rotor kinetic fraction 0.8695643675 vs plane rotation 1.11308784e-11; at initial golden residual matched energy 40.5172692430: 0.5515155913 vs 0.0002130922. Finite observation horizon only; sensitive nonlinear winding totals are not convergence-certified. Bright trajectories show nonzero late wrapped phase RMS 0.133--0.445 radians, and hidden squared-norm readouts depend on input modes; no probability, stationary state, reverse amplitude or phase-lock basin inferred. The dipole/quadrupole pure real preparations are diagnostic initial states, not derived. Bright energy drift <6.24e-5 at a single Verlet step; numerical trajectories need step refinement. Dark scalar relative energy drift <5e-10; full-real drift <8e-9. Floquet traces are numerical, not interval-certified. All runs retain conditional canonical Lorentzian time and the extra rotor metric, no Delta, alpha target, or experimental constants. Independent review, real data and full clock/gauge/continuum construction missing.
+
+## Manager register / next steps
+A1-clock-metric: owner URT Control Law, checker Exact Certification; J1/B1 inputs: native moving-contact derivative action and temporal connection. Derive induced metric on physical holonomy after constraint quotient (including radius and scale), not just postulate Euclidean link mass. Test whether any metric chosen by the microscopic action gives the same transverse stability across energy-matched dark preparations; closure = unique physical kinetic coefficient and measurable phase trajectory. A2-clock-radiation: owner URT Control Law, checker Exact Certification; G2 and E1/J1 input: spatial conserved energy and phase flux. Extend the explicit rotor to a local spatial core coupled to a continuum reservoir with no external drive; derive phase response/memory and radiated energy, compare standing and real-plane rotation at equal E and U(1) charge; determine if the holonomy is stable and whether selection survives internal angular-momentum differences. First certify previous continuum Gram/rank/external pole margins for all 24 windings before claiming irreversible decay. G2 flux is charge amount, E1 event rates and M2 amplitudes are distinct; no mixing of observables. Continue A1 chronology/frame selection in parallel with P2. No change to gates, original research or RH archives.
+
+## Reproduction
+Python 3, numpy, scipy, mpmath. `git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py`; extract clock.py below; `OPENBLAS_NUM_THREADS=1 python -u clock.py nov7.py`. Exact stdout below, final digits/platform-dependent. No independent CI or manager validation yet.
+
+===== BEGIN FILE clock.py =====
+"""A1/A2 conditional autonomous clock: primitive q circle kinetic extension.
+OPENBLAS_NUM_THREADS=1 python clock.py nov7.py
+No Delta, eta, measured or fitted constants. Kinetic premise is not native.
+"""
+import sys,hashlib
+from pathlib import Path
+import numpy as np
+from scipy.linalg import eigh
+from scipy.integrate import solve_ivp
+raw=Path(sys.argv[1]).read_bytes()
+assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),s)
+r=s['r']; g=r*r; theta=s['theta']; N=s['N']; m=int(np.argmin(abs(np.angle(np.exp(1j*(theta-2*np.pi*np.arange(N)/N)))))); k=2*np.pi*m/N
+ix=[i for a in s['geom'].values() for i in range(a['offset'],a['offset']+a['V'])]
+K=(s['D']@s['D']+s['Cbridge'])[np.ix_(ix,ix)]
+P=np.column_stack([eigh(s['P'+str(j)])[1][:,-4:] for j in (3,5)])
+R=s['C']@s['Plinear']; T=np.einsum('fa,fi,fj->aij',P,R,R); mu=np.repeat([18.,16.],4)
+# Native exact dark cube xyz mode, no chosen portal coefficient.
+D=np.zeros(50); a=s['geom']['cube']; D[a['v_offset']:a['v_offset']+a['V']]=np.prod(a['points'],axis=1); D/=np.linalg.norm(D)
+assert np.linalg.norm(K@D-6*D)<1e-12 and np.linalg.norm(R@D)<1e-12
+w=np.sqrt(6.); print('native dark residual',np.linalg.norm(K@D-6*D),np.linalg.norm(R@D),'winding',m,'golden residual',theta-k)
+# Exact rotor linearization about standing and rotating dark mode; period pi/w.
+# x(t)=A cos(w t), or A exp(i w t)/sqrt(2) with same energy.
+# In tau=w*t, delta''+(A/w)^2 cos^2(tau) delta=0.
+def floquet(a,circular=False,method='DOP853',tol=2e-11):
+ def f(t,M):
+  B=np.array([[0.,1.],[-a*a*(.5 if circular else np.cos(t)**2),0.]])
+  return (B@M.reshape(2,2)).ravel()
+ M=solve_ivp(f,(0,np.pi),np.eye(2).ravel(),method=method,rtol=tol,atol=tol/10).y[:,-1].reshape(2,2)
+ tr=np.trace(M); rate=np.arccosh(max(1.,abs(tr)/2))*w/np.pi
+ assert abs(np.linalg.det(M)-1)<3e-8
+ return tr,rate
+print('Floquet dimensionless amplitude, trace standing, growth/time, trace circular, algorithm trace error')
+for a in [.25,.5,1.,1.25,1.5,2.,2.5,3.,3.5,4.]:
+ t,rate=floquet(a);tc,rc=floquet(a,True);tb,_=floquet(a,method='RK45',tol=3e-11)
+ assert abs(tc-2*np.cos(np.pi*a/np.sqrt(2)))<1e-8 and abs(t-tb)<1e-7
+ print(a, t,rate,tc,abs(t-tb))
+# Exact reduced Hamiltonian dark scalar (complex), uniform link circle.
+# Energy per clock site = |xdot|²/2 + [6+2g(1-cos d)]|x|²/2 + g*d_dot²/2.
+# Use complex x via real coordinates; report exchange of initial field energy.
+def dark(a,circular,d0,v0,method='DOP853',tol=2e-11):
+ A=a*w; x=A/np.sqrt(2) if circular else A; v=1j*w*x if circular else 0j
+ z0=np.array([x.real,0.,v.real,v.imag,d0,v0]); times=np.linspace(0,100,4001)
+ def f(t,z):
+  x=z[:2];p=z[2:4];d,v=z[4:];return np.r_[p,-(6+2*g*(1-np.cos(d)))*x,v,-np.sin(d)*(x@x)]
+ out=solve_ivp(f,(0,times[-1]),z0,t_eval=times,method=method,rtol=tol,atol=tol/10).y
+ x=out[:2];p=out[2:4];d,v=out[4:]; x2=np.sum(x*x,axis=0)
+ E=.5*np.sum(p*p,axis=0)+.5*(6+2*g*(1-np.cos(d)))*x2+.5*g*v*v
+ Q=x[0]*p[1]-x[1]*p[0]; err=np.max(abs(E/E[0]-1));qe=np.max(abs(Q-Q[0]))/E[0]
+ assert err<3e-7 and qe<3e-7
+ return out,err,qe,E[0],np.max(.5*g*v*v/E[0])
+print('dark nonlinear: amplitude, circular, d0, v0, E0, max|d|, end RMS wrapped, max rotor kinetic fraction, energy/charge errors')
+for a in [.5,1.5,2.,3.]:
+ for c in [False,True]:
+  d0=1e-5; o,err,qe,E,f=dark(a,c,d0,0.)
+  print(a,c,d0,0.,E,np.max(abs(o[4])),np.sqrt(np.mean(np.angle(np.exp(1j*o[4,-801:]))**2)),f,err,qe)
+# phase and kinetic energy controls for an unstable standing amplitude, including golden preparation.
+for d0,v0 in [(theta-k,0.),(-.4,0.),(.4,0.),(.4,.5)]:
+ o,err,qe,E,f=dark(1.5,False,d0,v0);print(1.5,False,d0,v0,E,np.max(abs(o[4])),np.sqrt(np.mean(np.angle(np.exp(1j*o[4,-801:]))**2)),f,err,qe)
+# Independent finite-time growth rate at early times from small perturbation.
+a=1.5; t,rate=floquet(a); o,err,qe,E,f=dark(a,False,1e-9,0.)
+# compare early nonlinear vs exact linear perturbation (physical time).
+times=np.linspace(0,100,4001); mask=times<=10
+lin=solve_ivp(lambda t,u:[u[1],-(a*w)**2*np.cos(w*t)**2*u[0]],(0,10),[1e-9,0.],t_eval=times[mask],rtol=1e-11,atol=1e-15,method='DOP853').y
+rel=np.linalg.norm(o[4:6,mask]-lin)/np.linalg.norm(lin);print('early nonlinear/linear rel discrepancy',rel,'predicted growth',rate);assert rel<.01
+# Full bright single-winding invariant submanifold, native 50+8 portal.
+# All fields are complex, each site z_j=e^(ikj)z, y_j=e^(2ikj)y.
+# The proposed per-link kinetic metric |qdot|² gives inertia g per site.
+# No external power. Initial field and rotor kinetic energy supply the motion.
+Tflat=T.reshape(8,-1); n=58
+rng=np.random.default_rng(81209)
+def eval_fields(z,y,d):
+ h=Tflat@np.outer(z,z).ravel(); hz=np.einsum('aij,a,j->i',T,h-2*y,z.conj(),optimize=False)
+ fz=-(K@z+2*g*(1-np.cos(d))*z+hz)
+ fy=h-(mu+2*g*(1-np.cos(2*d)))*y
+ fd=-np.sin(d)*(np.vdot(z,z).real+4*np.cos(d)*np.vdot(y,y).real)
+ return fz,fy,fd,h
+# Check gradient independently at random complex fields including charge torque.
+def pot(z,y,d):
+ h=Tflat@np.outer(z,z).ravel()
+ return .5*np.vdot(z,K@z).real+.5*np.sum(mu*abs(y)**2)+g*((1-np.cos(d))*np.vdot(z,z).real+(1-np.cos(2*d))*np.vdot(y,y).real)+.25*np.vdot(h,h).real-np.vdot(y,h).real
+z=rng.normal(size=50)+1j*rng.normal(size=50);z*=.1;y=(rng.normal(size=8)+1j*rng.normal(size=8))*.1;d=.31
+u=rng.normal(size=50)+1j*rng.normal(size=50);v=rng.normal(size=8)+1j*rng.normal(size=8);b=.71
+fz,fy,fd,h=eval_fields(z,y,d); eps=1e-6
+fdcheck=(pot(z+eps*u,y+eps*v,d+eps*b)-pot(z-eps*u,y-eps*v,d-eps*b))/(2*eps)
+assert abs(fdcheck+np.vdot(u,fz).real+np.vdot(v,fy).real+b*g*fd)<1e-7
+# Bright mode normalized collective quadrupole and dipole controls: arbitrary initial data, not target fit.
+for mode in [0,3]:
+ base=s['Eglobal'][:,mode];base/=np.linalg.norm(base)
+ for d0,v0 in [(theta-k,0.),(.4,0.),(-.4,.5)]:
+  z=2*base.astype(complex);y=np.zeros(8,complex);p=np.zeros(50,complex);v=np.zeros(8,complex);d=d0;b=v0
+  # Symplectic kick-drift-kick, independent of adaptive dark integrator.
+  dt=.005; steps=12000; fz,fy,fd,h=eval_fields(z,y,d);E0=pot(z,y,d)+.5*g*b*b;emax=0.;qmax=0.;fmax=0.;ds=[];p5=[]
+  for j in range(steps):
+   p+=dt/2*fz;v+=dt/2*fy;b+=dt/2*fd
+   z+=dt*p;y+=dt*v;d+=dt*b
+   fz,fy,fd,h=eval_fields(z,y,d)
+   p+=dt/2*fz;v+=dt/2*fy;b+=dt/2*fd
+   if j%20==0:
+    E=pot(z,y,d)+.5*(np.vdot(p,p).real+np.vdot(v,v).real+g*b*b)
+    Q=np.imag(np.vdot(z,p)+2*np.vdot(y,v));emax=max(emax,abs(E/E0-1));qmax=max(qmax,abs(Q)/E0);fmax=max(fmax,.5*g*b*b/E0);ds.append(np.angle(np.exp(1j*d)))
+    p5.append(np.linalg.norm(y[4:])**2/(np.linalg.norm(y)**2+1e-300))
+  assert emax<.001 and qmax<1e-10
+  print('bright',mode,d0,v0,'E0',E0,'wrapped d final rms',np.sqrt(np.mean(np.array(ds[-200:])**2)),'max kinetic fraction',fmax,'hidden norm fraction final window mean',np.mean(p5[-200:]),'energy/charge errors',emax,qmax)
+print('all assertions passed')
+# Same-energy, same U(1)-charge null: use a second real dark spatial direction.
+# The scalar circular trajectory above is then a *real* two-mode rotation,
+# and its scalar Q is the dark-plane angular momentum, not U(1) charge.
+ww,UU=eigh(K); U6=UU[:,abs(ww-6)<1e-9]
+_,ss,Vh=np.linalg.svd(R@U6,full_matrices=True); null=U6@Vh[sum(ss>1e-9):].T
+assert null.shape[1]==3
+D2=(null@null.T-np.outer(D,D))@np.eye(50)[:,np.argmax(np.diag(null@null.T-np.outer(D,D)))];D2/=np.linalg.norm(D2)
+assert abs(D@D2)<1e-12 and np.linalg.norm(K@D2-6*D2)<1e-12 and np.linalg.norm(R@D2)<1e-12
+print('second real dark mode residuals',D@D2,np.linalg.norm(K@D2-6*D2),np.linalg.norm(R@D2))
+# Direct full 50+8 real field propagation; fix the same perturbed total energy
+# for standing and plane-rotation launches at each detuning, no target used.
+for d0 in [1e-5,theta-k]:
+ for rotating in [False,True]:
+  A=1.5*w; c=6+2*g*(1-np.cos(d0)); E0=.5*c*A*A
+  if rotating:
+   B=np.sqrt(2*E0/(c+6));z=B*D;p=w*B*D2
+  else:z=A*D;p=np.zeros(50)
+  y=np.zeros(8);v=y.copy(); state=np.r_[z,y,p,v,d0,0.]
+  def f(t,s0):
+   z,y,p,v=s0[:50],s0[50:58],s0[58:108],s0[108:116];d,b=s0[-2:]
+   fz,fy,fd,h=eval_fields(z,y,d);return np.r_[p,v,fz,fy,b,fd]
+  out=solve_ivp(f,(0,60),state,t_eval=np.linspace(0,60,1201),rtol=2e-10,atol=2e-12,method='DOP853').y
+  err=0.;hmax=0.
+  for row in out.T:
+   z,y,p,v=row[:50],row[50:58],row[58:108],row[108:116];d,b=row[-2:]
+   err=max(err,abs((pot(z,y,d)+.5*(p@p+v@v+g*b*b))/E0-1));hmax=max(hmax,np.linalg.norm(y))
+  assert err<1e-7 and hmax<1e-12
+  print('full-real same-energy Q_U1=0',d0,rotating,'E',E0,'max |delta|',np.max(abs(out[-2])),'max kinetic fraction',np.max(.5*g*out[-1]**2/E0),'hidden max',hmax,'energy error',err)
+print('all added assertions passed')
+===== END FILE clock.py =====
+
+===== BEGIN FILE results.txt =====
+native dark residual 1.2624090212123574e-15 1.062332249547122e-16 winding 9 golden residual 0.04376873953630822
+Floquet dimensionless amplitude, trace standing, growth/time, trace circular, algorithm trace error
+0.25 1.6982402903406224 0.0 1.6994209839397194 1.1339817973521349e-12
+0.5 0.8702612581033272 0.0 0.8880316806552876 5.426437077460378e-12
+1.0 -1.4320155385789555 0.0 -1.2113997341520126 2.3379076452556546e-12
+1.25 -2.3088554355436774 0.4279236321168832 -1.868396816726201 3.913758206408602e-12
+1.5 -2.6670850170502582 0.6203288031193092 -1.9637930225192999 1.411581962429409e-11
+2.0 -1.5546493541846755 0.0 -0.5325106840965154 2.683298028216541e-11
+2.5 0.9936339239186908 0.0 1.4909066647535159 7.094547171959675e-12
+3.0 2.682401080361883 0.6270528794580433 1.856483035297809 3.986144747614162e-11
+3.5 1.949104267626839 0.0 0.15770908519142895 5.7380544760121666e-11
+4.0 -0.56798187773425 0.0 -1.716432371319655 1.6683321391042227e-11
+dark nonlinear: amplitude, circular, d0, v0, E0, max|d|, end RMS wrapped, max rotor kinetic fraction, energy/charge errors
+0.5 False 1e-05 0.0 4.500000000100177 1e-05 6.636702577365266e-06 1.1308447608198836e-11 2.6040047895747875e-10 0.0
+0.5 True 1e-05 0.0 4.500000000050086 1e-05 6.9960024487377005e-06 1.1130880616172626e-11 1.8551660208032672e-10 7.573694757680826e-11
+1.5 False 1e-05 0.0 40.50000000090159 76.73547851774708 2.0688533033242353 0.9098501962262724 4.805026376786259e-10 0.0
+1.5 True 1e-05 0.0 40.50000000045078 1e-05 7.010493348234088e-06 1.1130880835073186e-11 1.7792090023505125e-10 7.263588907220828e-11
+2.0 False 1e-05 0.0 72.00000000160283 3.891832091918972e-05 2.3447147226608872e-05 2.52031034386414e-10 2.423095057935143e-10 0.0
+2.0 True 1e-05 0.0 72.00000000080138 1e-05 7.071935780599962e-06 1.1130880603652092e-11 1.7623291714841116e-10 7.194689288700786e-11
+3.0 False 1e-05 0.0 162.00000000360637 39.81741502602409 1.5978210339863668 0.5779280910903553 3.6162606242839956e-10 0.0
+3.0 True 1e-05 0.0 162.00000000180313 1e-05 7.0630720770029845e-06 1.113087761996997e-11 1.742042066155136e-10 7.111857330673846e-11
+1.5 False 0.04376873953630822 0.0 40.51726924303315 388.9893169371648 1.8566513527576243 0.9043031563770063 4.735435377156705e-10 0.0
+1.5 False -0.4 0.0 41.92343029106426 106.82661530357383 1.8909438356010864 0.8631878724625247 4.94961960306739e-10 0.0
+1.5 False 0.4 0.0 41.92343029106426 106.82661530357383 1.8909438356010864 0.8631878724625247 4.94961960306739e-10 0.0
+1.5 False 0.4 0.5 42.0903935044461 14.80985904624155 0.7643166631869761 0.3870028743778858 2.945701460532746e-10 0.0
+early nonlinear/linear rel discrepancy 8.732609433649611e-08 predicted growth 0.6203288031193092
+bright 0 0.04376873953630822 0.0 E0 4.94702844167803 wrapped d final rms 0.32056113629755345 max kinetic fraction 0.10185630534731287 hidden norm fraction final window mean 0.12297487205772628 energy/charge errors 1.8063738616236336e-05 0.0
+bright 0 0.4 0.0 E0 5.363668752205769 wrapped d final rms 0.3281443519747058 max kinetic fraction 0.10642741668811996 hidden norm fraction final window mean 0.15196853907827484 energy/charge errors 1.854487504893143e-05 0.0
+bright 0 -0.4 0.5 E0 5.530631965587613 wrapped d final rms 0.2840444394214922 max kinetic fraction 0.139882853349591 hidden norm fraction final window mean 0.15929749571980595 energy/charge errors 1.9033409171531623e-05 0.0
+bright 3 0.04376873953630822 0.0 E0 9.800861493601634 wrapped d final rms 0.1331202066418952 max kinetic fraction 0.007587353241271466 hidden norm fraction final window mean 1.0 energy/charge errors 5.9379999936659544e-05 0.0
+bright 3 0.4 0.0 E0 10.217501804129371 wrapped d final rms 0.24351235711426772 max kinetic fraction 0.032391202690869085 hidden norm fraction final window mean 1.0 energy/charge errors 6.124389240902417e-05 0.0
+bright 3 -0.4 0.5 E0 10.384465017511214 wrapped d final rms 0.4445421744946567 max kinetic fraction 0.08412739988554704 hidden norm fraction final window mean 1.0 energy/charge errors 6.237345940340866e-05 0.0
+all assertions passed
+second real dark mode residuals 2.7721124923380736e-15 4.507437972181584e-15 1.0181275186919466e-15
+full-real same-energy Q_U1=0 1e-05 False E 40.50000000090159 max |delta| 125.68958451001103 max kinetic fraction 0.86956436750395 hidden max 8.134243914155813e-16 energy error 7.2357635438891066e-09
+full-real same-energy Q_U1=0 1e-05 True E 40.50000000090159 max |delta| 1e-05 max kinetic fraction 1.1130878412349438e-11 hidden max 1.6572032410599547e-15 energy error 1.929221449259444e-09
+full-real same-energy Q_U1=0 0.04376873953630822 False E 40.51726924303315 max |delta| 65.44194317916484 max kinetic fraction 0.551515591323272 hidden max 6.45600527840745e-16 energy error 7.898425025132383e-09
+full-real same-energy Q_U1=0 0.04376873953630822 True E 40.51726924303315 max |delta| 0.04376873953630822 max kinetic fraction 0.00021309223170684822 hidden max 1.58847244897985e-15 energy error 1.7842661792499825e-09
+all added assertions passed
+===== END FILE results.txt =====
