@@ -1,0 +1,23 @@
+root -8/3 + sqrt(5) norm squared (1584*sqrt(5) + 17712/5)*(c - sqrt(5) + 8/3)**2
+root 2/3 + sqrt(5)/3 norm squared (48*sqrt(5) + 144)*(c - sqrt(5)/3 - 2/3)**2
+G multiplicities in 3x5, Sym^2(5), wedge^2(5): 1 1 1
+normalized null slope (fraction of active amplitude per unit c): 1.1494678440936947
+  shape error 0.001 leakage ratio 0.0011504220642020026
+  shape error -0.001 leakage ratio 0.0011485137841518599
+  shape error 0.01 leakage ratio 0.011590161311342252
+  shape error -0.01 leakage ratio 0.011399355393292454
+normalized null slope (fraction of active amplitude per unit c): 0.2562305898749054
+  shape error 0.001 leakage ratio 0.0002560752051043005
+  shape error -0.001 leakage ratio 0.00025638614754260053
+  shape error 0.01 leakage ratio 0.0025468448025691122
+  shape error -0.01 leakage ratio 0.002577939895518984
+maximum even imaginary, odd real, odd intensity derivatives: 6.629366302613262e-16 5.46135857043398e-16 5.6353256493563455e-14
+complex rank 180 retained condition 26.895931454336683
+intensity rank 90 retained condition 50.147210586149484
+even real rank 90 retained condition 20.705903443992828
+odd imaginary rank 90 retained condition 26.895931454336647
+odd displacement intensity reversal relative difference 2.3010518414446525e-16
+native launch x and yz whitened coefficients -0.05521330915384576 0.25707710798749944
+native shape 1.4120226591665965 P3,P5 [8.58636671e-02 1.11238932e-16]
+native shape -0.430598689166877 P3,P5 [1.08479182e-16 1.87492751e-01]
+PASS (symmetry-level protocol and synthetic instrument only)
