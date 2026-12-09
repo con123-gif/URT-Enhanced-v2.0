@@ -1,0 +1,29 @@
+grid 342 dimensionless qR range 1.0 5.196152422706632 equilibrium amplitude imaginary max 1.4802973661668754e-17
+bare intensity ranks full/hidden/odd/even (30, 0.007525493481845029, 110.31996500232259) (4, 0.17245850737144927, 1.0291560665469826) (0, 0, None) (4, 0.17245850737144924, 1.029156066546982)
+complex amplitude ranks full/hidden (60, 0.019577089968756393, 93.86633390288844) (8, 0.5111081800700445, 1.184216526281776)
+bare odd Jacobian Frobenius 8.977963157427634e-16
+shape 1.4120226591665965 injected bare mixed amplitudes [np.float64(0.08586366707487104), np.float64(1.1218413609574703e-16)]
+dose 0.01 bare sign-difference norm 1.9762313721845732e-14 phase retrieval residual 1.2010403093752055e-13 recovered channel norms [np.float64(0.08586366376482228), np.float64(3.023700874342423e-14)] full error 6.753736783990863e-09
+dose 0.02 bare sign-difference norm 1.577826807440007e-14 phase retrieval residual 6.753994409040737e-14 recovered channel norms [np.float64(0.08586365383487941), np.float64(1.5908826549671682e-14)] full error 2.7017500643602467e-08
+dose 0.04 bare sign-difference norm 8.808072918673436e-15 phase retrieval residual 3.774645451546044e-14 recovered channel norms [np.float64(0.08586361411472779), np.float64(3.561812637276771e-15)] full error 1.0806926201262838e-07
+shape -0.4305986891668767 injected bare mixed amplitudes [np.float64(9.405231585368068e-17), np.float64(0.18749275085449987)]
+dose 0.01 bare sign-difference norm 0.03233469760638495 phase retrieval residual 6.635105799592027e-14 recovered channel norms [np.float64(1.4795929023424327e-16), np.float64(0.18749273179985917)] full error 1.2069211886487396e-07
+dose 0.02 bare sign-difference norm 0.03233463055961139 phase retrieval residual 2.924943625554594e-14 recovered channel norms [np.float64(1.2622953518745363e-16), np.float64(0.1874926746362717)] full error 4.827714015610928e-07
+dose 0.04 bare sign-difference norm 0.032334362373484395 phase retrieval residual 1.452038568689312e-14 recovered channel norms [np.float64(1.2840253031773978e-16), np.float64(0.1874924459816086)] full error 1.9310839295928736e-06
+shape 0.0 injected bare mixed amplitudes [np.float64(0.053017353342393596), np.float64(0.1792376040224222)]
+dose 0.01 bare sign-difference norm 0.030911027461107705 phase retrieval residual 1.4473814609697626e-13 recovered channel norms [np.float64(0.05301734134769909), np.float64(0.1792375863965078)] full error 1.3308437721299905e-07
+dose 0.02 bare sign-difference norm 0.030910960880884252 phase retrieval residual 7.548343085587148e-14 recovered channel norms [np.float64(0.05301730536352166), np.float64(0.17923753351872598)] full error 5.323371623671403e-07
+dose 0.04 bare sign-difference norm 0.030910694561071136 phase retrieval residual 3.2970741732950145e-14 recovered channel norms [np.float64(0.053017161427018906), np.float64(0.17923732200764386)] full error 2.129342608320179e-06
+powder rank (1, 0.12960794874060055, 1.0) hidden Jacobian norm 1.1844599379201053e-16
+128 parity controls, max intensity discrepancy 4.996003610813204e-16 max complex separation 0.2326333055913481
+PASS: inversion symmetric intensity cannot read signed odd channel; powder loses both to first order; calibrated complex amplitude locally identifies all 60 radial coordinates in ideal 3D grid.
+truncation 0.25 short-vs-other unscaled bond ratio 2.0 full complex (60, 0.016918052695435122, 110.24797730004431) hidden complex (8, 0.39202238379030546, 1.2297719355395336) intensity hidden (4, 0.1224959754636379, 1.0337907776303827)
+truncation 0.3333333333333333 short-vs-other unscaled bond ratio 1.0000000000000002 full complex (60, 0.019577089968756345, 93.86633390288867) hidden complex (8, 0.5111081800700442, 1.1842165262817768) intensity hidden (4, 0.1724585073714492, 1.0291560665469828)
+truncation 0.4 short-vs-other unscaled bond ratio 0.4999999999999999 full complex (60, 0.0153235900625693, 119.18065900290338) hidden complex (8, 0.5714489150823135, 1.1786691698369731) intensity hidden (4, 0.20497919186471802, 1.0249025104556273)
+equal-edge null difference (angstrom, no scale needed) 0 measured difference and reported 2sigma interval 0.057 (0.051000000000000004, 0.063)
+Ewald kR 1.0 axes 1 full (60, 4.3220996082836544e-07, 1736128.2845010683) eight with 52 nuisances (8, 4.6137986612059414e-05, 4.480488338872309) detector count 384
+Ewald kR 1.0 axes 3 full (60, 3.0888833025290385e-06, 420123.3515331171) eight with 52 nuisances (8, 0.00020044888779737288, 4.161758960275516) detector count 1152
+Ewald kR 3.0 axes 1 full (60, 0.002137038995033394, 869.3878599167882) eight with 52 nuisances (8, 0.03168549300637181, 4.719449394544737) detector count 384
+Ewald kR 3.0 axes 3 full (60, 0.013191805304935335, 239.92132211937437) eight with 52 nuisances (8, 0.18478201442185563, 2.407662847256453) detector count 1152
+Ewald kR 5.0 axes 1 full (60, 0.04338818693585837, 44.31669360412462) eight with 52 nuisances (8, 0.21723433586005794, 2.5404100507175835) detector count 384
+Ewald kR 5.0 axes 3 full (60, 0.26322040143774084, 12.550794130728853) eight with 52 nuisances (8, 0.9100307956599267, 2.563946604563206) detector count 1152
