@@ -1,0 +1,142 @@
+# Noether-charge vacuum orientation and collective-mode source residues
+Physical observables — 20261209T075734Z. Conditional new Hamiltonian completion, manager replay requested; no physical gate closure.
+
+Provenance: original NOV7 geometry blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py; executable verifies blob and excludes Delta and eta declarations. All seven specified Dec8 packages materialized and main report openings inspected, especially hidden exchange and conserved Wilson charge. STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE 3e308e61b16e9b270f3ad036d564d14143ebaafd read. Prior private search located 060143Z; own 070700Z public checkpoint read. Manager 070823Z and source_interactions 071657Z header inspected. No comprehensive historical or independent CI audit. No measured quantities or frozen targets used.
+
+## Constructive route 1: canonical charge rather than imposed collective projection
+Take actual NOV7 vertex block K=(D^2+Cbridge)_v, actual B=C Plinear, two face projectors and Hbits bright energies 18 and 16. Remove Delta-dependent factors and semiclassical entropy feedback; assume unit gains for both portals as new hypothesis, not the original full action. Retain 24 clock covariant nearest-neighbor stiffness with charges 1 and 2. Introduce an independent canonical evolution parameter (not derived physical time). For vertex v and bright history b, per-site energy is 1/2 v^* K v + 1/2 b^* H b + 1/4 ||h||^2 - Re b^* h, h=P Bv squared in the sense h=P^T((Bv) elementwise squared), plus both clock energies. Here P is the 20x8 orthonormal hidden frame. The tested model uses b=w/sqrt(2). The total Noether charge is Q=sum(||v||^2+2||b||^2)=sum(||v||^2+||w||^2). Use real gradients with flow vdot=-i grad_v E and wdot=-2i grad_w E. Phase invariance (v,w)->(e^{ia}v,e^{2ia}w) proves exact Q conservation; skew canonical structure proves energy conservation. This is a new Hamiltonian completion of a stripped energy, not original time dynamics. No claim that Q is physically selected or absolute density fixed.
+
+Invariant initial sector: vertex constant mode omitted because B kills it and K preserves it, edge/face and dark history modes initialized zero (linear decoupling). This excludes lower free spectator modes, and is not a proof of full vacuum selection. On 24 sites n=9 minimizes the charge-one clock cost. In the rotating frame v_j=e^{2pi i n j/24}x, w_j=e^{4pi i n j/24}w. Unlike preceding collective-coordinate norm, Q is an exact conserved quantity in this canonical completion, including conversion to hidden history. Uniform plane wave ansatz is dynamically invariant, and all 24 Fourier Hessian blocks are checked for perturbations around its stationary solutions. Five density/gain controls, eight complex starts each. Spherical BFGS; no global assertion from optimization. Density and gain controls selected by investigator, no fits.
+
+## Symmetry construction and energy bound
+Numerical native vertex spectrum on constant complement starts with quintet 2 then triplet 2.38085331. Exact common tetrahedral A4 subgroup acts on every solid; the quintet has nontrivial 1' and 1'' characters, the native hidden 4 restricts as 1+3. In particular character projector (1/12) sum_g conjugate(chi(g)) R_g produces a nonzero vector in quintet. If z transforms by chi, its squared face source transforms by chi^2, which is absent in either hidden quartet. Thus h=0 exactly by equivariance; both conjugate lines satisfy this. Code numerically checks character projector, commutation, eigenvalue, and both zero sources. For rigor, exact quintet character and spectral minimum still require independent exact replay (numerical spectrum not interval certified); representation argument is exact given those premises.
+
+Let mu0 be lowest active charge-one stiffness, measured numerically 2.00255840637528. At fixed Q complete the square in b in E-mu0 Q/2. The bright operator D=H+charge-two clock stiffness-2mu0 I is positive with minimum at least 16-2mu0>2. The remaining vertex quadratic is PSD by definition, and quartic coefficient operator is I/4-D^{-1}/2, bounded below by 0.2083155590434. Therefore any dark minimum eigenvector realizes the global bound E=mu0 Q/2 for every Q in this active sector (conditional on exact premises). This is stronger than one-mode local minimization: inequality includes all 24 clock modes, any charge, all active vertex modes, both bright quartets. Does not prove uniqueness of projective minimizers. At least two symmetry-related chiral characters, different from prior imposed collective-norm circular branches. The static Q161 source Y=L^T diag(C^T(Bv)^2)L' transforms by the squared character with left/right triplets. Both triplets are irreducible on A4; twisting by a character keeps them irreducible, so Y^*Y is scalar by Schur's lemma. Numerically all three singulars per rho=0.14272774. Thus the charge-conserving ground does select nonzero oriented matter but not a mass hierarchy. Hidden amplitude zero, not a numerical small population; fractions of tiny numerical residuals in stdout are meaningless. At rho=.01,.1,1 positive constrained Hessians including sidebands numerically support energetic stability. The phase zero and charge radial direction are removed for k=0; the other modes are unconstrained. No asymptotic attraction for Hamiltonian flow. Full spectra beyond active sector, exact orbit exhaustion and canonical time identification remain open.
+
+## Constructive route 2: dynamical source modes instead of static singular values
+At rho=.1, compute uniform rotating-frame constrained Hessian A and tangent basis T orthogonal to charge radial and phase generator. Reduced Hamiltonian matrix J_r H_r (J_r=T^T J T, H_r=T^T A T) is similar to skew H_r^(1/2) J_r H_r^(1/2), hence real oscillation frequencies. Linearize full complex Q161 source Y on this fixed phase slice. The output covariance residue diagnostic is G H_r^(-1/2) u u^* H_r^(-1/2) G^T for normalized eigenvector u; sum over degenerate cluster. This is not a fermionic pole residue and not a gauge-invariant observable without deriving source transport/dressing. Numerically ten bright clusters; lowest frequency .00460671045948 with rank 3, one rank-one output cluster at frequency 4 (four degenerate internal modes), all others rank 3. No distinct three rank-one generations. This is a concrete collective oscillation spectrum with nontrivial source selection in the same charge-conserving Hamiltonian, without insertion of Yukawa masses. Zero gain control allows static splitting but fails strict local stability; gain=2 keeps scalar singulars. The original physical species interactions are not derived here.
+
+## Next repair and handoff
+Manager independently reproduce exact A4 character on native quintet, lower spectral bound and full symmetry orbit; test neutral two-sign paired condensate (the manager compact Gauss sector), whose local charge neutrality permits cross-character terms that break A4 projective invariance. Derive relative-sign coupling by integrating actual native charge current, rather than imposing an oriented rank-one field. Compute source residues of that common interacting state with actual Q96 charge projectors and Ward completion. Do not treat rho, unit gain, canonical time or source amplitude as derived physical constants. Electromagnetic normalization and hidden population transfer remain open. No RH work, no original archive edits, no qualifying notification.
+
+Reproduction: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py; extract code between markers to charge_orientation.py; OPENBLAS_NUM_THREADS=1 python -u charge_orientation.py nov7.py. Python NumPy SciPy mpmath. The final extended run completed all reached assertions; previous versions completed before the added exact-character diagnostics. No independent replay or CI. Exact final stdout below.
+
+===== charge_orientation.py =====
+import sys, hashlib, numpy as np
+from pathlib import Path
+from scipy.linalg import eigh, null_space
+from scipy.optimize import minimize
+raw=Path(sys.argv[1]).read_bytes(); sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest();assert sha=='7f21bb5e0dc44ab0ba6a7b84106e344f8c092348'
+s={};exec('\n'.join(l for l in raw.decode().split('# For any 50-component complex vertex scalar')[0].splitlines() if not l.startswith(('Delta=','eta='))),s)
+assert 'Delta' not in s and 'eta' not in s
+ids=np.concatenate([np.arange(g['offset'],g['offset']+g['V']) for g in s['geom'].values()]);K=(s['D']@s['D']+s['Cbridge'])[np.ix_(ids,ids)];ev,U=eigh(K);assert abs(ev[0])<1e-12 and np.sum(abs(ev)<1e-9)==1
+B0=s['C']@s['Plinear'];assert np.linalg.norm(B0@U[:,0])<1e-12
+V=U[:,1:];K=V.T@K@V;B=B0@V
+P=np.column_stack([eigh(s[p])[1][:,-4:] for p in ('P3','P5')]);H=np.diag([18.]*4+[16.]*4); assert np.linalg.norm(P.T@P-np.eye(8))<1e-12
+N=s['N'];r=s['r'];th=s['theta'];n=int(np.argmin(1-np.cos(2*np.pi*np.arange(N)/N-th)));d=2*np.pi*n/N-th
+L=s['whiten'](s['points']);Lp=s['whiten'](np.where(abs(s['points'])>1.1,np.sign(s['points'])*(1-s['phi']),s['points']))
+a=49;m=57
+pack=lambda z:np.r_[z.real,z.imag]; unpack=lambda z:z[:m]+1j*z[m:]
+weights=np.r_[np.ones(a),np.full(8,.5)]; charges=np.r_[np.ones(a),np.full(8,2.)]
+clock=2*r*r*weights*(1-np.cos(charges*d))
+print('source',sha,'n',n,'clock',clock[[0,-1]],'vertex low',ev[1:9])
+def fg(q,withclock=True,gain=1.):
+ z=unpack(q);x,w=z[:a],z[a:];f=B@x;h=(P.T@(f*f))*np.r_[np.ones(4),np.full(4,gain)]
+ gP=P*np.r_[np.ones(4),np.full(4,gain)]
+ val=.5*np.vdot(x,K@x).real+.25*np.vdot(w,H@w).real+.25*np.vdot(h,h).real-np.vdot(w,h).real/np.sqrt(2)
+ j=np.r_[K@x+B.T@(f.conj()*(gP@(h-np.sqrt(2)*w))),H@w/2-h/np.sqrt(2)]
+ if withclock:val+=.5*np.vdot(z,clock*z).real;j+=clock*z
+ return val,pack(j)
+rng=np.random.default_rng(1209);u=rng.normal(size=2*m)*.1;p=rng.normal(size=2*m);eps=1e-6;fd=(fg(u+eps*p)[0]-fg(u-eps*p)[0])/(2*eps);assert abs(fd-fg(u)[1]@p)<1e-8
+print('gradient FD residual',abs(fd-fg(u)[1]@p))
+def solve(rho,z,gain):
+ def obj(t):
+  norm=np.linalg.norm(t);q=t/norm*np.sqrt(rho);e,j=fg(q,gain=gain);return (e-.5*rho*(ev[1]+clock[0]))/rho**2, (j-q*(q@j)/rho)*np.sqrt(rho)/(norm*rho**2)
+ res=minimize(obj,pack(z),jac=True,method='BFGS',options={'gtol':1e-8,'maxiter':500});q=res.x/np.linalg.norm(res.x)*np.sqrt(rho);e,j=fg(q,gain=gain);mu=q@j/rho;return e,q,mu,np.linalg.norm(j-mu*q)
+def modes(q,mu,gain):
+ eps=1e-5;J=np.column_stack([(fg(q+eps*u,False,gain)[1]-fg(q-eps*u,False,gain)[1])/(2*eps) for u in np.eye(2*m)]);assert np.linalg.norm(J-J.T)<1e-7;J=(J+J.T)/2-mu*np.eye(2*m)
+ # complex Fourier transform of the real-space Hessian, with charged phase twists
+ D=np.diag(r*r*weights);ang=charges*d;C=np.diag(r*r*weights*np.cos(ang));S=np.diag(r*r*weights*np.sin(ang));R=np.block([[C,-S],[S,C]]);W=np.diag(np.tile(r*r*weights,2));es=[]
+ phase=pack(1j*charges*unpack(q));T=null_space(np.stack([q,phase]));
+ for k in 2*np.pi*np.arange(N)/N:
+  A=J+2*W-R*np.exp(-1j*k)-R.T*np.exp(1j*k)
+  if k==0:A=T.T@A@T
+  es.append(eigh(A,eigvals_only=True)[0]);
+ return np.array(es),T, J+np.diag(np.tile(clock,2))
+# same conserved charge, different initial polarization; no fitted density
+for rho,g in [(0.01,1.),(.1,1.),(1.,1.),(.1,0.),(.1,2.)]:
+ starts=[]
+ for i in range(8):
+  z=np.zeros(m,complex);z[:5]=rng.normal(size=5)+1j*rng.normal(size=5);starts.append(z)
+ res=sorted([solve(rho,z,g) for z in starts],key=lambda y:y[0]);E,q,mu,err=res[0];assert err<1e-6,(rho,g,err)
+ z=unpack(q);x,w=z[:a],z[a:];h=P.T@(B@x)**2
+ y=L.T@np.diag(s['C'].T@(B@x)**2)@Lp;sv,vec=eigh(y.conj().T@y);sp=np.sqrt(np.maximum(0,sv));rr=max(np.linalg.norm(y.conj().T@y@np.outer(u,u.conj())-v*np.outer(u,u.conj())) for u,v in zip(vec.T,sv));es,T,A=modes(q,mu,g)
+ # all-site energy and Noether derivatives for single-mode solutions
+ e,j=fg(q,gain=g);flow=pack(-1j*charges*unpack(j));assert abs(q@flow)<1e-10 and abs(j@flow)<1e-10
+ print('rho gain',rho,g,'E/rho',E/rho,'max-min start',res[-1][0]-E,'mu',mu,'res',err,'hidden charge fraction',np.vdot(w,w).real/rho,'hidden5 fraction',np.vdot(w[4:],w[4:]).real/max(np.vdot(w,w).real,1e-30),'singulars/rho',sp/rho,'residue error',rr,'mode0 min',es[0],'sideband min',es[1:].min(),'sideband index',1+np.argmin(es[1:]))
+ if rho==.1 and g==1.:
+  # Symplectic reduction at fixed Noether charge; positive Hessian yields real frequencies.
+  Hred=T.T@A@T; hh,O=eigh(Hred);assert hh[0]>0
+  root=(O*np.sqrt(hh))@O.T; inv=(O/np.sqrt(hh))@O.T
+  Z=np.diag(charges); Jcan=np.block([[0*Z,Z],[-Z,0*Z]]); Jr=T.T@Jcan@T
+  skew=root@Jr@root; assert np.linalg.norm(skew+skew.T)<1e-10
+  freq,F=eigh(1j*skew); assert np.max(abs(freq+freq[::-1]))<1e-10
+  # Real differential of complex matrix-valued nonlinear source, not fermion propagator.
+  def dy(v):
+   dx=unpack(v)[:a]; Y=L.T@np.diag(s['C'].T@(2*(B@x)*(B@dx)))@Lp
+   return np.r_[Y.real.ravel(),Y.imag.ravel()]
+  G=np.column_stack([dy(v) for v in T.T]); response=G@inv@F
+  # Output covariance residues in real 18-channel coordinates; group equal frequencies.
+  groups=[]
+  for k in np.flatnonzero(freq>1e-7):
+   if not groups or abs(freq[k]-freq[groups[-1][-1]])>1e-6:groups.append([])
+   groups[-1].append(k)
+  active=[]
+  for gg in groups:
+   R=response[:,gg]@response[:,gg].conj().T; tr=np.trace(R).real
+   if tr>1e-8: active.append((float(freq[gg[0]]),len(gg),int(np.linalg.matrix_rank(R,tol=1e-8)),float(tr)))
+  print('charge-reduced response active groups (frequency,multiplicity,rank,weight)',active)
+  print('symplectic spectrum pair residual',np.max(abs(freq+freq[::-1])),'active groups',len(active),'minimum reduced frequency',freq[freq>1e-7][0])
+print('PASS conditional charge-constrained stationary and sideband checks; sign not asserted')
+# Symmetry construction independent of minimizer; A4 one-dimensional complex characters.
+from itertools import product
+om=np.exp(2j*np.pi/3);project=np.zeros((50,50),complex);actions=[]
+for cyc in range(3):
+ for sig in product([-1,1],repeat=3):
+  if np.prod(sig)!=1:continue
+  perm=[]
+  for geom in s['geom'].values():
+   pts=geom['points'];rot=np.roll(pts,cyc,axis=1)*sig; ix=np.argmin(np.linalg.norm(rot[:,None]-pts[None,:],axis=2),axis=1);assert np.max(np.linalg.norm(rot-pts[ix],axis=1))<1e-12
+   perm.extend(geom['v_offset']+ix)
+  R=np.eye(50)[perm];assert np.linalg.norm(R.T@(V@K@V.T)@R-V@K@V.T)<1e-11
+  project+=om**(-cyc)*R/12;actions.append(R)
+assert np.linalg.norm(project@project-project)<1e-12 and np.linalg.norm(project-project.conj().T)<1e-12
+A=U[:,1:6]; e,Z=eigh(A.T@project@A);print('quintet character projector spectrum',e);assert np.sum(e>.5)==1
+chi=A@Z[:,-1];assert abs(np.vdot(chi,chi)-1)<1e-12
+mu0=ev[1]+clock[0]; margin=16-2*mu0; assert margin>2
+print('global square-completion contact lower bound',.25-.5/margin)
+for z in (chi,chi.conj()):
+ f=B0@z;h=P.T@f**2;Y=L.T@np.diag(s['C'].T@f**2)@Lp;sing=np.linalg.svd(Y,compute_uv=False);assert np.linalg.norm(h)<1e-12 and np.ptp(sing)<1e-12
+ assert np.linalg.norm((V@K@V.T)@z-2*z)<1e-12
+ print('character ground source norm',np.linalg.norm(h),'singulars',sing,'Y Gram scalar residual',np.linalg.norm(Y.conj().T@Y-np.eye(3)*np.mean(sing**2)))
+ assert abs(fg(pack(np.r_[V.T@z,np.zeros(8)]))[0]-.5*mu0)<1e-12
+print('character lower bound attained for every charge in active sector; computational symmetry checks PASS')
+
+===== output.txt =====
+source 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 n 9 clock [0.00255841 0.00511436] vertex low [2.         2.         2.         2.         2.         2.38085331
+ 2.38085331 2.38085331]
+gradient FD residual 4.037843392978857e-10
+rho gain 0.01 1.0 E/rho 1.00127920318764 max-min start 1.4647717514609804e-08 mu 2.0025584063752806 res 1.6991228046777704e-09 hidden charge fraction 5.401394300524903e-18 hidden5 fraction 0.9597856150276358 singulars/rho [0.1427277  0.14272775 0.14272778] residue error 4.509724476171195e-22 mode0 min 0.00046190364056865595 sideband min 0.060686383952534846 sideband index 1
+rho gain 0.1 1.0 E/rho 1.001279203187649 max-min start 1.2430741940239187e-06 mu 2.002558406375316 res 7.827151685547156e-09 hidden charge fraction 6.294166563471085e-16 hidden5 fraction 0.9958495662852139 singulars/rho [0.14272762 0.14272775 0.14272786] residue error 8.9117230486108e-20 mode0 min 0.004606351552547156 sideband min 0.060686383952106314 sideband index 1
+charge-reduced response active groups (frequency,multiplicity,rank,weight) [(0.004606710459478032, 3, 3, 1.6053736533224097), (0.43490369018453356, 3, 3, 0.00013301522261543628), (2.0029593457867874, 3, 3, 0.0024752784382738344), (3.9999999999998734, 4, 1, 0.008250339520395795), (4.002500505340683, 3, 3, 0.00111769187944768), (4.302127107162776, 3, 3, 1.3321736339575597e-05), (5.408110000664705, 3, 3, 9.561568186898434e-06), (6.437897544116046, 3, 3, 0.00013621399719211663), (7.000705750652428, 3, 3, 0.00018164108934336188), (12.008228405546717, 3, 3, 5.457543929860717e-07)]
+symplectic spectrum pair residual 2.5757174171303632e-14 active groups 10 minimum reduced frequency 0.004606710459478032
+rho gain 1.0 1.0 E/rho 1.0012792031876627 max-min start 5.2036285731027476e-05 mu 2.002558406375366 res 1.2762060351819482e-07 hidden charge fraction 1.5437842543570668e-15 hidden5 fraction 0.9306461366799025 singulars/rho [0.14272769 0.14272774 0.14272779] residue error 9.951749400970271e-18 mode0 min 0.04491687911014138 sideband min 0.0606863839500841 sideband index 1
+rho gain 0.1 0.0 E/rho 1.0012792031876399 max-min start 9.688208568725543e-12 mu 2.0025584063752797 res 6.235698734422668e-09 hidden charge fraction 7.238890306616299e-18 hidden5 fraction 0.0 singulars/rho [0.04077052 0.1054191  0.13684269] residue error 1.4910678101466477e-19 mode0 min 1.632449068362046e-13 sideband min 0.06068638394922434 sideband index 1
+rho gain 0.1 2.0 E/rho 1.00127920318764 max-min start 1.244581557119373e-06 mu 2.00255840637528 res 1.558632451694278e-09 hidden charge fraction 1.8706974069543017e-19 hidden5 fraction 0.5621584447616812 singulars/rho [0.14272774 0.14272774 0.14272774] residue error 6.306731860176094e-20 mode0 min 0.018190447271113977 sideband min 0.060686383961668415 sideband index 1
+PASS conditional charge-constrained stationary and sideband checks; sign not asserted
+quintet character projector spectrum [1.87029989e-17 4.25206117e-17 6.36764796e-17 4.44089210e-16
+ 1.00000000e+00]
+global square-completion contact lower bound 0.20831555904341786
+character ground source norm 1.803428104144543e-15 singulars [0.14272774 0.14272774 0.14272774] Y Gram scalar residual 3.5956467090918334e-17
+character ground source norm 1.803428104144543e-15 singulars [0.14272774 0.14272774 0.14272774] Y Gram scalar residual 3.5956467090918334e-17
+character lower bound attained for every charge in active sector; computational symmetry checks PASS
