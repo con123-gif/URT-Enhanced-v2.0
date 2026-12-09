@@ -1,0 +1,92 @@
+# Independent compact Wilson spectral audit — 20261209T065201Z
+Manager 061551Z requested replay of symmetric cutoff and Wilson response. Local conditional construction, no physical gate closed, no RH work. All seven Dec8 packages materialized and principal reports inspected. AGENTS.md a45bff80c17a9ffcfe344ffd61366806e726226d, Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00 and leading RESEARCH_STATE read. Library title search missed ZIPs; recent listing recovered previous audit 054613Z and manager 061551Z bundle. Read manager REPORT, ring.py, symmetric.py and exact results; hidden selector 064343Z, energy exchange 055531Z, native computation 060734Z reports; gauge pole 063535Z encoded header only. Historical full CI not reconciled. Followed explicit manager request, not synchronous approval. Original NOV7 geometry checked against git blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348; no Delta or eta executed. No measured inputs, fits or targets.
+
+Assumptions: canonical external time, particle-only RWA, lowest native vertex quintet, equal stripped gains, two-site two-link oriented cycle, static neutral mediator, unit electric inertia, two charges of each sign. Not derived from complete NOV7/Q161. Matter block reused from manager make(); pair annihilation independently rebuilt by literal boson action and checked within 1e-12. Independent assembly enumerates (m,e0,e1), Gauss e0-e1=Q(m); hopping raising Q by d maps to (e0+d,e1) or (e0,e1-d). Wilson S increments both. Cut |e0+e1|<=2C; reflection (e0,e1)->(-e1,-e0). Independent state ordering, sparse Hermiticity, reflection, numerical start. Reproduces manager cut2/3 ground energies, occupations, cos susceptibility; cut4 newly tested.
+
+Define X=(S+S†)/2 and Z=(S-S†)/(2i). A=H-E0, b_O=(O-<O>)|0>. Spectral measure dnu_O=sum_exc |<exc|O|0>|² delta(omega-(E_exc-E0)), exact reflection parity selection. m0=||b||², m1=<b,Ab>, chi=2<b,A^-1_perp b>. Euclidean correlation integral exp(-tau omega)dnu_O; causal response (source -f O, hbar=1) integral 2 omega/(omega²-(z+i0)²)dnu_O. Positive measures imply lowest visible gap <= m0/m_-1 <= m1/m0, neither average is pole. 60-step twice-reorthogonalized Lanczos quadrature compared to direct sparse moments and CG inverse moment; separate cos FD. Ritz nodes represent quadrature only, not certified eigenvalues or absence of weak low poles. Cut4 cos chi .18997474481348697, sin .7314491985623351; largest normalized quadrature weights .8077655 at 1.9087241 and .8514195 at 1.0484540. These are parity-resolved same-H gauge dynamics, much above manager's low matter gap (~.00187), not a proof that gap is exactly dark. Normal vs literal ordering strongly changes hidden norm but little change of response. Cut3->4 cos chi changes 5.1143e-6, sin 2.1144e-6, no certified infinite cutoff convergence.
+
+Exact infinite-flux f-sum identity: electric E=(e0²+e1²)/2; unrestricted S commutes with matter terms and both charged hoppings. S†HS+SHS†-2H=2I by quadratic electric term, hence 2(m1(X)+m1(Z))=2 in normalized ground. Individually m1(X)=<sin² Phi> and m1(Z)=<cos² Phi> by double commutators. For electric coefficient g² this sum is g², not a derivation of g². Projected S is not unitary; equality not assumed at finite cut. Cut4 sum 1.0000000035572671, cos m1 .4248074207 vs sin variance .4248074211. Operational check on future compact Wilson spectra; NOT physical inverse alpha. No preparation/thermalization or full physical time/charge derivation. Next: N>=3 same-H signed response with actual dynamic neutral fields and independently derived electric inertia. Separate ballistic linewidth study remains pending.
+
+Reproduce: git cat-file blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348 > nov7.py. Fetch claude_team/cathedral_bots/research_manager/runs/20261209T061551Z/certificate_bundle.py (blob 0358427ba0299f4a460673fcd471360d05ed222f), extract via documented command into manager/. ring.py SHA256 f67a3b938b0a4dfc1b4cbb17620efe8d8eb995c6ecf56823a9ab8bd7b10e30e2. Save code between markers as audit.py. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u audit.py nov7.py. Python NumPy SciPy git. All final assertions passed locally. First larger command was rejected by unavailable streaming executor, not executed. No CI or manager reproduction of new results; no user notification candidate. Old archives and schedules preserved.
+
+===== BEGIN audit.py =====
+"""Reproduce manager's conditional signed Gauss ring, independently assemble link action.
+Requires manager/ring.py (pinned source below); run OPENBLAS_NUM_THREADS=1 python -u audit.py nov7.py.
+No target or measured inputs. Matter block reused and independently checked below.
+"""
+from pathlib import Path
+import hashlib
+src=Path(__file__).with_name('manager')/'ring.py'
+print('manager ring SHA256',hashlib.sha256(src.read_bytes()).hexdigest(),flush=True)
+exec(src.read_text().split("for order in ('literal','normal'):")[0])
+from scipy.sparse.linalg import cg,LinearOperator
+# Independent bosonic annihilation action on occupation vectors validates native tensor factors.
+om=np.sqrt(2+2*r*r); O=np.sqrt(mu+2*r*r)
+BB=np.zeros((16,n))
+for j,v in enumerate(occ):
+ for site in range(2):
+  for a in range(5):
+   for b in range(5):
+    aa=site*5+a;bb=site*5+b
+    if v[bb] and v[aa]-(aa==bb)>0:BB[site*8:site*8+8,j]+=T[:,a,b]*np.sqrt(v[bb]*(v[aa]-(aa==bb)))/om
+# Gauss labels use actual electric fields (m,e0,e1), not tensor Kronecker flux blocks.
+def assemble(order,cut):
+ H,M,B=make(2,order);assert np.max(abs(B-BB))<1e-12
+ states=[(m,k+Q[m],k) for m in range(N) for k in range(-cut-2,cut+3) if abs(2*k+Q[m])<=2*cut];idx={v:i for i,v in enumerate(states)};nn=len(states);mm=np.array([v[0] for v in states]);ee=np.array([v[1:] for v in states]);assert np.array_equal(ee[:,0]-ee[:,1],Q[mm]);E=(ee**2).sum(1)/2
+ H=H.tocsc();M=M.tocsc();rows=[];cols=[];vals=[];wr=[];wc=[]
+ for j,(m,e0,e1) in enumerate(states):
+  for a,v in zip(H.indices[H.indptr[m]:H.indptr[m+1]],H.data[H.indptr[m]:H.indptr[m+1]]):
+   i=idx[(a,e0,e1)];rows.append(i);cols.append(j);vals.append(v)
+  for a,v in zip(M.indices[M.indptr[m]:M.indptr[m+1]],M.data[M.indptr[m]:M.indptr[m+1]]):
+   d=Q[a]-Q[m];assert d in (1,2)
+   for st in [(a,e0+d,e1),(a,e0,e1-d)]:
+    if st in idx:
+     i=idx[st];rows.extend([i,j]);cols.extend([j,i]);vals.extend([v,v])
+  st=(m,e0+1,e1+1)
+  if st in idx:wr.append(idx[st]);wc.append(j)
+ H=coo_matrix((vals,(rows,cols)),shape=(nn,nn)).tocsr()+diags(E);S=coo_matrix((np.ones(len(wr)),(wr,wc)),shape=H.shape).tocsr();perm=np.array([idx[(m,-e1,-e0)] for m,e0,e1 in states]);assert np.array_equal(perm[perm],np.arange(nn));assert np.max(abs((H-H.T).data),initial=0)<1e-12;assert np.max(abs((H-H[perm,:][:,perm]).data),initial=0)<1e-12
+ return H,S,perm,mm,ee
+# Real spectral quadrature. sin operator differs from real antisymmetric by -i, same weights.
+def lanczos(A,b,n=60):
+ norm=np.linalg.norm(b);q=b/norm;basis=[];alpha=[];beta=[];prev=np.zeros_like(q);bb=0.
+ for j in range(n):
+  v=A(q)-bb*prev;a=q@v;v-=a*q;basis.append(q);alpha.append(a)
+  for _ in range(2):
+   for w in basis:v-=(w@v)*w
+  bb=np.linalg.norm(v)
+  if bb<1e-12 or j==n-1:break
+  beta.append(bb);prev,q=q,v/bb
+ J=np.diag(alpha)+np.diag(beta,1)+np.diag(beta,-1);lam,V=eigh(J);return lam,norm**2*V[0]**2
+rng=np.random.default_rng(652)
+for order,cut in [('literal',2),('literal',3),('normal',3),('literal',4)]:
+ H,S,perm,mm,ee=assemble(order,cut);nn=H.shape[0];W=(S+S.T)/2;Y=(S-S.T)/2
+ es,x=eigsh(H,k=1,which='SA',tol=1e-11,v0=rng.normal(size=nn),ncv=50);e=es[0];x=x[:,0];res=np.linalg.norm(H@x-e*x);assert res<2e-8 and np.linalg.norm(x-x[perm])<1e-6
+ A=lambda v:H@v-e*v;op=LinearOperator(H.shape,matvec=lambda v:A(v)+x*(x@v));probs=x*x
+ print('ground',order,cut,nn,repr(e),[float(f[mm]@probs) for f in F],'Wilson',x@(W@x),'res',res,'edge',probs[abs(ee.sum(1))>=2*cut-1].sum(),flush=True)
+ for name,Bop in [('cos',W),('sin',Y)]:
+  b=Bop@x;b-=x*(x@b);m0=b@b;m1=b@A(b);y,info=cg(op,b,rtol=1e-10,maxiter=4000);assert info==0;chi=2*b@y;assert chi>0;lam,wt=lanczos(A,b);assert lam.min()>0 and abs(wt.sum()-m0)<1e-10 and abs(wt@lam-m1)<1e-9
+  qchi=2*np.sum(wt/lam);assert qchi<=chi+1e-8;dom=np.argsort(wt)[-3:][::-1]
+  print(name,'m0,m1,chi',m0,m1,chi,'harmonic',2*m0/chi,'arithmetic',m1/m0,'LanczosChi',qchi,'dominant Ritz gaps/weights',[(float(lam[i]),float(wt[i]/m0)) for i in dom],flush=True)
+  if name=='cos' and cut<=3:
+   dt=.001;em=[eigsh(H-t*W,k=1,which='SA',tol=1e-12,v0=x,return_eigenvectors=False)[0] for t in (-dt,dt)];fd=(2*e-sum(em))/dt**2;assert abs(fd-chi)<3e-5;print('FD',fd,flush=True)
+print('PASS independent compact ring and moments')
+===== END audit.py =====
+===== BEGIN output.txt =====
+manager ring SHA256 f67a3b938b0a4dfc1b4cbb17620efe8d8eb995c6ecf56823a9ab8bd7b10e30e2
+ground literal 2 22905 np.float64(6.9412940890040655) [3.4315213588348626e-06, 2.3576286868244385e-07] Wilson 0.6151429714042234 res 3.685964323702228e-11 edge 0.011294640255898627
+cos m0,m1,chi 0.1922938260696771 0.4212274453873686 0.18575976936470734 harmonic 2.070349535072271 arithmetic 2.1905406637170874 LanczosChi 0.1857597693637919 dominant Ritz gaps/weights [(1.9131588578105747, 0.8062283690666134), (2.539788309931736, 0.08530478873632104), (3.776953830133313, 0.0653427797355067)]
+FD 0.1857597666798938
+sin m0,m1,chi 0.4236579785343541 0.57739237186334 0.7285980657743012 harmonic 1.162940168072286 arithmetic 1.3628738301136933 LanczosChi 0.7285980657743005 dominant Ritz gaps/weights [(1.049530318435252, 0.8522122191767112), (2.913339186320089, 0.11848962874996977), (3.491216346251432, 0.014435107539181063)]
+ground literal 3 32987 np.float64(6.941202351918816) [3.4315335133398724e-06, 2.3577112921359213e-07] Wilson 0.6159362484561148 res 3.6288783251467126e-11 edge 1.1903509077482139e-05
+cos m0,m1,chi 0.19580938867169403 0.42480355742299136 0.1899696304954532 harmonic 2.0614809657839555 arithmetic 2.1694749179532087 LanczosChi 0.1899696304838309 dominant Ritz gaps/weights [(1.9087262310944888, 0.807774372256576), (2.5377516937167726, 0.08467752582125823), (3.739805957912816, 0.06292019081552302)]
+FD 0.18996967199313985
+sin m0,m1,chi 0.4248071974115784 0.5752081434474584 0.7314470841333959 harmonic 1.161552781128061 arithmetic 1.3540451926245558 LanczosChi 0.7314470841333948 dominant Ritz gaps/weights [(1.0484542604610723, 0.8514190949422068), (2.8956009620687837, 0.12189487393365493), (3.4796825625804004, 0.013572857595270105)]
+ground normal 3 32987 np.float64(6.916594570313983) [3.231411866735469e-06, 8.756230429869548e-08] Wilson 0.6159360059630377 res 5.892212291486434e-11 edge 1.1903476294038714e-05
+cos m0,m1,chi 0.19580961985099513 0.42480362500116153 0.18997009676840107 harmonic 2.0614783398222216 arithmetic 2.1694727017213125 LanczosChi 0.18997009675643153 dominant Ritz gaps/weights [(1.9087255857302179, 0.8077894327420467), (2.537767634497746, 0.08468040654682027), (3.739815643343568, 0.06292580102521986)]
+FD 0.189970101871495
+sin m0,m1,chi 0.4248072649691559 0.5752080758536137 0.7314472207298042 harmonic 1.1615527489332802 arithmetic 1.3540448181727258 LanczosChi 0.7314472207298024 dominant Ritz gaps/weights [(1.0484545570271813, 0.8514199874649134), (2.8956197417665592, 0.12205591686589373), (3.4796818652595594, 0.013574469286970288)]
+ground literal 4 43069 np.float64(6.941202335577526) [3.4315337426160207e-06, 2.3577115345404476e-07] Wilson 0.6159365907752006 res 4.225249760825562e-11 edge 1.1733755880685318e-09
+cos m0,m1,chi 0.19581469440979438 0.42480742072771627 0.18997474481348697 harmonic 2.061481325868246 arithmetic 2.1694358638820725 LanczosChi 0.18997474478462775 dominant Ritz gaps/weights [(1.908724086861499, 0.807765506849663), (2.5377443655159553, 0.08468128537024346), (3.739808816387943, 0.06293703541921905)]
+sin m0,m1,chi 0.42480742114774067 0.5751925828295508 0.7314491985623351 harmonic 1.1615500351431118 arithmetic 1.3540078496639745 LanczosChi 0.7314491985623376 dominant Ritz gaps/weights [(1.0484539547321376, 0.8514195308199399), (2.8956050015609223, 0.12205990926944231), (3.4796628782478645, 0.013576901298023468)]
+PASS independent compact ring and moments
+===== END output.txt =====
