@@ -25,12 +25,12 @@
 | missing_file | `research_archive/2026-11-10_urt_arf_forward/aux_tests/cathedral_native_spatial_vacuum_audit_2026-11-09.py` | sandbox path /mnt/data/cathedral_native_spatial_vacuum_audit_2026-11-09.json | 0.43s | 2026-12-10T11:34:56Z |
 | missing_file | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_ORIGINAL_190X64_DIAGONAL_CHARGE_AND_FIVE_SOLID_SECTORS_2026_11_10.py` | sandbox path /mnt/data/cathedral_audit/cathedral_constructed_joint_dynamics_2026_11_07.py | 0.08s | 2026-12-10T10:59:16Z |
 | missing_file | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_TRANSFER_ITERATES_KMS_TEST_2026_11_10.py` | sandbox path /mnt/data/urt_arf_forward_2026_11_09/URT_NATIVE_FIVE_SOLIDS_SOURCE_PULLBACK_2026-11-09.py | 0.07s | 2026-12-10T11:00:42Z |
-| timeout | `research_archive/2026-11-11_q31_rational_similarity/q31_rational_similarity.py` |  | 120.11s | 2026-12-10T04:38:39Z |
+| timeout | `research_archive/2026-11-11_q31_rational_similarity/q31_rational_similarity.py` |  | 120.07s | 2026-12-10T20:06:08Z |
 | missing_file | `research_archive/2026-11-12_hopf_time_and_axis_order/hopf_time_and_axis_order.py` | research_archive/2026-11-12_hopf_time_and_axis_order/research_archive/2026-11-12_hopf_charged_carrier/hopf_charged_carrier.py | 0.1s | 2026-12-10T11:11:08Z |
 | timeout | `research_archive/2026-11-15_q152_native_physical_hessian/Q152_PHYSICAL_HESSIAN_AND_NEWTON.py` |  | 120.1s | 2026-12-10T10:31:49Z |
 | assertion_failed | `research_archive/2026-11-16_ci_research_partition/CI_PARTITION_CERT.py` | [67, 46, 47, 42] | 0.05s | 2026-12-10T10:47:40Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/audit/2026-11-27_B2_NATIVE_RECEIPT_AND_SKEW_CALLER_PATCH.py` | 2026-11-27_B2_NATIVE_RECEIPT_AND_SKEW_CALLER_PATCH.py: error: the following arguments are required: compact | 0.03s | 2026-12-10T10:54:31Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/audit/2026-11-29_RUN133_FIVE_ROOT_POST_AUDIT.py` | RuntimeError: artifact, SHA256 and output required | 0.04s | 2026-12-10T10:24:41Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/audit/2026-11-29_RUN133_FIVE_ROOT_POST_AUDIT.py` | RuntimeError: artifact, SHA256 and output required | 0.06s | 2026-12-10T20:06:12Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/audit/RUN117_LEVEL_SCALAR_DIAGNOSTIC_REPLAY.py` | RUN117_LEVEL_SCALAR_DIAGNOSTIC_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:32:24Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/compact/RUN100_RELATIVE_TERMINAL_ZPOW_REPLAY.py` | RUN100_RELATIVE_TERMINAL_ZPOW_REPLAY.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T11:37:38Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/compact/RUN104_UNGRADED_TRIANGLE_REPLAY.py` | RUN104_UNGRADED_TRIANGLE_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:46:02Z |
@@ -71,7 +71,7 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN128_CANONICAL_EXPONENT_REPLAY.py` | RUN128_CANONICAL_EXPONENT_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:36:34Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_BOUNDED_LEVEL_REPAIR.py` | RUN132_BOUNDED_LEVEL_REPAIR.py: error: the following arguments are required: --out | 0.08s | 2026-12-10T11:12:14Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_FIXED_INSTANCE_REPLAY.py` | RUN132_FIXED_INSTANCE_REPLAY.py: error: the following arguments are required: --out | 0.07s | 2026-12-10T11:33:57Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_NESTED_BINDER_REPAIR.py` | RUN132_NESTED_BINDER_REPAIR.py: error: the following arguments are required: --out | 0.07s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_NESTED_BINDER_REPAIR.py` | RUN132_NESTED_BINDER_REPAIR.py: error: the following arguments are required: --out | 0.08s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_NESTED_UNIVERSE_REPAIR.py` | RUN132_NESTED_UNIVERSE_REPAIR.py: error: the following arguments are required: --out | 0.08s | 2026-12-10T11:39:11Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_Q_MARGIN_PRIME_CONTEXT.py` | RUN132_Q_MARGIN_PRIME_CONTEXT.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T10:34:21Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_Q_MARGIN_REPAIR.py` | RUN132_Q_MARGIN_REPAIR.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T10:33:51Z |
@@ -81,25 +81,25 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_SAME_Q_CALLER_STAGE.py` | RUN132_SAME_Q_CALLER_STAGE.py: error: the following arguments are required: --out | 0.02s | 2026-12-10T10:31:51Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_SAME_Q_SPAN_TRANSPORT.py` | RUN132_SAME_Q_SPAN_TRANSPORT.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T10:40:33Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_SHARED_REPLAY.py` | RUN132_SHARED_REPLAY.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T10:31:51Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_TAIL_BRANCH_REPAIR.py` | RUN132_TAIL_BRANCH_REPAIR.py: error: the following arguments are required: --out | 0.07s | 2026-12-10T04:36:38Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN132_TAIL_BRANCH_REPAIR.py` | RUN132_TAIL_BRANCH_REPAIR.py: error: the following arguments are required: --out | 0.08s | 2026-12-10T20:04:07Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN133_SUBTRACTIVE_SOURCE.py` | RuntimeError: --out required | 0.04s | 2026-12-10T10:32:41Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/RUN156_LITERAL_MAIN_CACHED_QUEUE.py` | RUN156_LITERAL_MAIN_CACHED_QUEUE.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:36:43Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/audit_active_b2_graph.py` | audit_active_b2_graph.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:56:13Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/audit_c2_callers_graph.py` | audit_c2_callers_graph.py: error: the following arguments are required: --module-dir, --out | 0.08s | 2026-12-10T11:19:09Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/audit_c2_interface_graph.py` | audit_c2_interface_graph.py: error: the following arguments are required: --compact-root, --lean-bin, --base-module-dir, --proof-receipt, --native-exporter-dir, --out, --scope | 0.06s | 2026-12-10T10:46:03Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/audit_c2_single_witness.py` | e_witness.py: error: the following arguments are required: --compact-root, --lean-bin, --base-module-dir, --original-cache, --proof-receipt, --exporter-dir, --exporter-archive, --memory-control, --out | 0.06s | 2026-12-10T10:36:19Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/audit_c2_standard_exchange.py` | audit_c2_standard_exchange.py: error: the following arguments are required: --compact-root, --lean-bin, --base-module-dir, --module-dir, --native-exporter-dir, --out | 0.06s | 2026-12-10T04:29:46Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/build_b2_sequential.py` | build_b2_sequential.py: error: the following arguments are required: --compact-root, --lean-bin, --out | 0.04s | 2026-12-10T10:27:37Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/audit_c2_standard_exchange.py` | audit_c2_standard_exchange.py: error: the following arguments are required: --compact-root, --lean-bin, --base-module-dir, --module-dir, --native-exporter-dir, --out | 0.08s | 2026-12-10T19:55:22Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/build_b2_sequential.py` | build_b2_sequential.py: error: the following arguments are required: --compact-root, --lean-bin, --out | 0.05s | 2026-12-10T20:10:17Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/check_siegel_weil_polarization.py` | check_siegel_weil_polarization.py: error: the following arguments are required: --source-root, --out | 0.39s | 2026-12-10T11:13:28Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/compare_complete_graph_exports.py` | compare_complete_graph_exports.py: error: the following arguments are required: --interpreted-execution, --native-execution | 0.03s | 2026-12-10T10:41:40Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/fuse_b2_checked_proofs.py` | fuse_b2_checked_proofs.py: error: the following arguments are required: --compact-root, --module-dir, --out | 0.05s | 2026-12-10T10:36:34Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/prepare_native_graph_exporter.py` | prepare_native_graph_exporter.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T11:26:36Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/replay_c2_built_workspace.py` | replay_c2_built_workspace.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:56:13Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/replay_c2_combined_built.py` | replay_c2_combined_built.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/replay_c2_combined_built.py` | replay_c2_combined_built.py: error: the following arguments are required: --out | 0.07s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/replay_c2_signed_height_root.py` | replay_c2_signed_height_root.py: error: the following arguments are required: --compact-root, --lean-bin, --base-module-dir, --build-cache, --out | 0.05s | 2026-12-10T10:36:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/replay_c2_standard_exchange.py` | replay_c2_standard_exchange.py: error: the following arguments are required: --compact-root, --lean-bin, --module-dir, --out | 0.04s | 2026-12-10T11:00:08Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/replay_full_b2_built.py` | replay_full_b2_built.py: error: the following arguments are required: --compact-root, --lean-bin, --cache-receipt, --out | 0.04s | 2026-12-10T10:56:30Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/restore_native_b2_cache.py` | restore_native_b2_cache.py: error: the following arguments are required: --artifact, --artifact-sha256, --compact-root, --out | 0.04s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/restore_native_b2_cache.py` | restore_native_b2_cache.py: error: the following arguments are required: --artifact, --artifact-sha256, --compact-root, --out | 0.06s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_active_b2_callers.py` | run_active_b2_callers.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:54:31Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_active_b2_energy.py` | run_active_b2_energy.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:56:30Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_c1_retained_cache.py` | run_c1_retained_cache.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T11:13:28Z |
@@ -108,11 +108,11 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_c2_value_family_from_built.py` | run_c2_value_family_from_built.py: error: the following arguments are required: --out | 0.08s | 2026-12-10T11:13:28Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_compact_b2_native_replay.py` | run_compact_b2_native_replay.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T11:01:30Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_full_b2_shared_graph.py` | run_full_b2_shared_graph.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T10:49:38Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_lean435_transport_controls.py` | run_lean435_transport_controls.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/run_lean435_transport_controls.py` | run_lean435_transport_controls.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/test_checked_retarget_kernel.py` | test_checked_retarget_kernel.py: error: the following arguments are required: --lean, --out | 0.04s | 2026-12-10T10:36:34Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/verify_compact_primitive_receipt.py` | verify_compact_primitive_receipt.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:59:40Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/verify_memory_graph_io.py` | verify_memory_graph_io.py: error: the following arguments are required: --compact-root, --lean-bin, --base-module-dir, --exporter-dir, --exporter-archive, --out | 0.04s | 2026-12-10T10:36:19Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/measure_run140_fitting_routes.py` | measure_run140_fitting_routes.py: error: the following arguments are required: --repo, --compact-src | 0.02s | 2026-12-10T10:24:41Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/measure_run140_fitting_routes.py` | measure_run140_fitting_routes.py: error: the following arguments are required: --repo, --compact-src | 0.03s | 2026-12-10T20:06:12Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_aggregate_bad_block.py` | /home/runner/work/URT-Enhanced-v2.0/rh_upstream | 0.02s | 2026-12-10T10:51:17Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_direct_restriction_prune.py` | /home/runner/work/URT-Enhanced-v2.0/rh_upstream | 0.02s | 2026-12-10T10:56:13Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_levelf_input_weakening.py` | /home/runner/work/URT-Enhanced-v2.0/rh_upstream | 0.02s | 2026-12-10T10:35:08Z |
@@ -124,7 +124,7 @@
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_log_gap_no_go.py` | /home/runner/work/URT-Enhanced-v2.0/rh_upstream | 0.02s | 2026-12-10T10:35:35Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_positive_mean_square_terminal.py` | /home/runner/work/URT-Enhanced-v2.0/rh_upstream | 0.03s | 2026-12-10T11:19:09Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_prime_shell_equivalence.py` | /home/runner/work/URT-Enhanced-v2.0/rh_upstream | 0.02s | 2026-12-10T10:48:09Z |
-| missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_prime_terminal_reduction.py` | /home/runner/work/URT-Enhanced-v2.0/rh_upstream | 0.03s | 2026-12-10T04:31:25Z |
+| missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_prime_terminal_reduction.py` | /home/runner/work/URT-Enhanced-v2.0/rh_upstream | 0.05s | 2026-12-10T19:57:42Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run138_fitting_duality_bridge.py` | grh_compact_src/grh-compact/src/Lib/General/Algebra/FittingDuality.lean | 0.02s | 2026-12-10T10:31:52Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run139_scalar_torsion_duality.py` | verify_run139_scalar_torsion_duality.py: error: the following arguments are required: --source-root | 0.02s | 2026-12-10T10:32:42Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run141_fitting_flag_triangle.py` | verify_run141_fitting_flag_triangle.py: error: the following arguments are required: --compact-src | 0.02s | 2026-12-10T10:56:13Z |
@@ -134,38 +134,38 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run145_c1_blockloss_oddsha.py` | verify_run145_c1_blockloss_oddsha.py: error: the following arguments are required: --compact-src | 0.02s | 2026-12-10T11:01:30Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run146_c1_oddsha_uniform_witness.py` | verify_run146_c1_oddsha_uniform_witness.py: error: the following arguments are required: --compact-src | 0.03s | 2026-12-10T10:45:24Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run147_c1_bounded_stickelberger.py` | verify_run147_c1_bounded_stickelberger.py: error: the following arguments are required: --compact-src | 0.03s | 2026-12-10T10:36:51Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run148_c1_bernoulli_trivialzero_fourier.py` | verify_run148_c1_bernoulli_trivialzero_fourier.py: error: the following arguments are required: --source-root | 0.02s | 2026-12-10T10:24:41Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run149_c1_oddsha_annihilator.py` | verify_run149_c1_oddsha_annihilator.py: error: the following arguments are required: --source-root | 0.02s | 2026-12-10T10:28:39Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run148_c1_bernoulli_trivialzero_fourier.py` | verify_run148_c1_bernoulli_trivialzero_fourier.py: error: the following arguments are required: --source-root | 0.04s | 2026-12-10T20:06:12Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run149_c1_oddsha_annihilator.py` | verify_run149_c1_oddsha_annihilator.py: error: the following arguments are required: --source-root | 0.03s | 2026-12-10T20:11:53Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run150_c1_component_annihilator.py` | verify_run150_c1_component_annihilator.py: error: the following arguments are required: --source-root | 0.04s | 2026-12-10T11:19:09Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run151_c1_stickelberger_order.py` | verify_run151_c1_stickelberger_order.py: error: the following arguments are required: --source-root | 0.02s | 2026-12-10T10:59:03Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run152_c1_inertia_integrality.py` | verify_run152_c1_inertia_integrality.py: error: the following arguments are required: --source-root | 0.03s | 2026-12-10T10:47:41Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run153_c1_local_extension_ef.py` | /workspace/scratch/fd93126e52da/grh_compact_src/grh-compact/src/Lib/ClassField/Places/LocalExtension.lean | 0.02s | 2026-12-10T10:40:34Z |
-| missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run154_c1_artin_component_descent.py` | /workspace/scratch/fd93126e52da/grh_compact_src/grh-compact/src/Lib/Cyclotomic/Kolyvagin/ComponentBound.lean | 0.02s | 2026-12-10T10:24:41Z |
+| missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run154_c1_artin_component_descent.py` | /workspace/scratch/fd93126e52da/grh_compact_src/grh-compact/src/Lib/Cyclotomic/Kolyvagin/ComponentBound.lean | 0.09s | 2026-12-10T20:06:12Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run155_c1_inertia_cyclotomic_twist.py` | /workspace/scratch/fd93126e52da/grh_compact_src/grh-compact/src/Lib/Cyclotomic/Kolyvagin/ComponentBound.lean | 0.03s | 2026-12-10T11:39:12Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run156_c1_floordiff_conductor_descent.py` | /scratch/fd93126e52da/grh_compact_src/grh-compact', 'show', '72fead102f663d5c7a407964a13dc0cf9d977207:grh-compact/src/Lib/Cyclotomic/Kolyvagin/ComponentBound.lean']' returned non-zero exit status 128. | 0.06s | 2026-12-10T11:04:40Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run157_c1_large_ell_unit_gate.py` | /scratch/fd93126e52da/grh_compact_src/grh-compact', 'show', '72fead102f663d5c7a407964a13dc0cf9d977207:grh-compact/src/Lib/Cyclotomic/Kolyvagin/ComponentBound.lean']' returned non-zero exit status 128. | 0.03s | 2026-12-10T10:49:39Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run158_c1_detector_length_receiver.py` | kspace/scratch/fd93126e52da/grh_compact_src/grh-compact', 'show', '72fead102f663d5c7a407964a13dc0cf9d977207:grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean']' returned non-zero exit status 128. | 0.02s | 2026-12-10T10:40:34Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run159_c1_small_prime_common_receiver.py` | kspace/scratch/fd93126e52da/grh_compact_src/grh-compact', 'show', '72fead102f663d5c7a407964a13dc0cf9d977207:grh-compact/src/Lib/Cyclotomic/OddSha/OddShaBound.lean']' returned non-zero exit status 128. | 0.02s | 2026-12-10T10:31:52Z |
-| missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run160_c1_affine_finite_reservoir.py` | /home/runner/work/URT-Enhanced-v2.0/grh_compact_src/grh-compact | 0.03s | 2026-12-10T10:27:34Z |
+| missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run160_c1_affine_finite_reservoir.py` | /home/runner/work/URT-Enhanced-v2.0/grh_compact_src/grh-compact | 0.03s | 2026-12-10T20:10:13Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run161_c1_bdr_monic_completion.py` | /home/runner/work/URT-Enhanced-v2.0/grh_compact_src | 0.03s | 2026-12-10T11:39:51Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run162_denominator_prime_triangle_diag.py` | /home/runner/work/URT-Enhanced-v2.0/grh_compact_src | 0.03s | 2026-12-10T11:37:12Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run163_comparison_forms_receiver.py` | /home/runner/work/URT-Enhanced-v2.0/grh_compact_src | 0.03s | 2026-12-10T10:47:41Z |
-| missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run164_hecke_value_k.py` | /home/runner/work/URT-Enhanced-v2.0/grh_compact_src | 0.03s | 2026-12-10T10:24:42Z |
+| missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run164_hecke_value_k.py` | /home/runner/work/URT-Enhanced-v2.0/grh_compact_src | 0.04s | 2026-12-10T20:06:12Z |
 | missing_file | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run165_hecke_value_k_19_line.py` | /home/runner/work/URT-Enhanced-v2.0/grh_compact_src | 0.03s | 2026-12-10T11:33:53Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run166_c2_same_j_fibre_transport.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run166_c2_same_j_fibre_transport.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.04s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run167_c2_unscaled_isogeny.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.09s | 2026-12-10T11:24:50Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run168_c2_basehom_frobenius.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.04s | 2026-12-10T11:18:14Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run169_c2_rigidity_bundle.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.02s | 2026-12-10T10:59:03Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run170_c2_proportional_orbit.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T10:58:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run171_c2_theta_multiplicity.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T10:49:39Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run172_c2_uniform_gaussian.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T10:39:02Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run173_c2_model_along_arc.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.02s | 2026-12-10T10:24:42Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run173_c2_model_along_arc.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.04s | 2026-12-10T20:06:12Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run174_c2_poincare_seed.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T11:25:24Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run175_c2_theta_line_generator.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T10:54:31Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run176_c2_model_along_arc_combined.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T10:33:51Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run177_c2_projective_holomorphy.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T10:27:46Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run177_c2_projective_holomorphy.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T20:10:30Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run178_c2_universal_family_holomorphic.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.05s | 2026-12-10T10:44:35Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run179_c2_fibre_power_joint_holomorphy.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run179_c2_fibre_power_joint_holomorphy.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.04s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run180_c2_datum_point_jet_injectivity.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T11:33:53Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run181_c2_tangent_poly_injective_caller.py` | subprocess.CalledProcessError: Command '['git', '-C', '/workspace/scratch/fd93126e52da/grh_compact_src', 'rev-parse', 'HEAD']' returned non-zero exit status 128. | 0.03s | 2026-12-10T11:01:42Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_supply_of_admissible_hosts.py` | verify_supply_of_admissible_hosts.py: error: select at least one check | 0.04s | 2026-12-10T11:32:52Z |
@@ -179,10 +179,10 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN112_URT_LEVEL_SCALAR_CAP.py` | RUN112_URT_LEVEL_SCALAR_CAP.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T11:18:17Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN113_FINITE_TERMINAL_REPLAY.py` | RUN113_FINITE_TERMINAL_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:39:49Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN113_URT_HYBRID_INDEX_JUNCTION.py` | RUN113_URT_HYBRID_INDEX_JUNCTION.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T11:18:17Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN115_URT_TWO_STAGE_WEIGHTED_BUDGET.py` | RUN115_URT_TWO_STAGE_WEIGHTED_BUDGET.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T04:30:42Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN115_URT_TWO_STAGE_WEIGHTED_BUDGET.py` | RUN115_URT_TWO_STAGE_WEIGHTED_BUDGET.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T19:56:43Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN116_URT_HYBRID_INDEX_DIAGNOSTIC_REPAIR.py` | RUN116_URT_HYBRID_INDEX_DIAGNOSTIC_REPAIR.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:32:24Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py` | RUN118_URT_LEVEL_SCALAR_NORM_REPAIR.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:49:49Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN119_URT_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.py` | RUN119_URT_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN119_URT_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.py` | RUN119_URT_UNIFORM_SCALAR_BUDGET_OBSTRUCTION.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN120_URT_NORMALIZED_TAIL_ROUNDING_CORRECTION.py` | RUN120_URT_NORMALIZED_TAIL_ROUNDING_CORRECTION.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:26:36Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN121_URT_NORMALIZED_TAIL_WEIGHTED_DOMINATION.py` | RUN121_URT_NORMALIZED_TAIL_WEIGHTED_DOMINATION.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T11:15:34Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/character_boxes/RUN81_COMPACT_SINGLE_CLASS_COMPARISON.py` | RUN81_COMPACT_SINGLE_CLASS_COMPARISON.py: error: the following arguments are required: compact | 0.02s | 2026-12-10T10:56:15Z |
@@ -200,13 +200,13 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN119_DIFFERENT_ORBIT_REPLAY.py` | RUN119_DIFFERENT_ORBIT_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T11:01:30Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN84_COMPACT_C1_NATIVE_REPLAY.py` | RUN84_COMPACT_C1_NATIVE_REPLAY.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:31:52Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN93_C1_FINITE_NATIVE_REPLAY.py` | RuntimeError: four paths required | 0.04s | 2026-12-10T10:53:46Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py` | RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T04:30:42Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN99_C1_CACHE_PATH_REPAIR.py` | RUN99_C1_CACHE_PATH_REPAIR.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:26:26Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py` | RUN95_C1_AUTHENTICATED_CACHE_QUEUE.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T19:56:43Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN99_C1_CACHE_PATH_REPAIR.py` | RUN99_C1_CACHE_PATH_REPAIR.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T20:08:29Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/RUN25_SHARED_REPLAY.py` | RUN25_SHARED_REPLAY.py: error: the following arguments are required: --source, --mathlib, --out, --build | 0.03s | 2026-12-10T10:37:21Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/RUN26_COMPACT_GRAPH.py` | RUN26_COMPACT_GRAPH.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:29:46Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/RUN28_COMPACT_TARGETED.py` | RUN28_COMPACT_TARGETED.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:58:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/RUN29_COMPACT_PRIMITIVES.py` | RUN29_COMPACT_PRIMITIVES.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:36:43Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN103_SPRINT_STAGE_ROLE_POSTCHECK.py` | RUN103_SPRINT_STAGE_ROLE_POSTCHECK.py: error: the following arguments are required: stage, --out | 0.02s | 2026-12-10T04:36:39Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN103_SPRINT_STAGE_ROLE_POSTCHECK.py` | RUN103_SPRINT_STAGE_ROLE_POSTCHECK.py: error: the following arguments are required: stage, --out | 0.03s | 2026-12-10T20:04:08Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN104_SPRINT_NESTED_ROLE_POSTCHECK.py` | RUN104_SPRINT_NESTED_ROLE_POSTCHECK.py: error: the following arguments are required: stage, --out | 0.03s | 2026-12-10T11:39:12Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN108_SPRINT_PREFIX_HOOK.py` | Use --render NEW_PATH or import patch_driver/prefix_role_postcheck | 0.04s | 2026-12-10T11:04:40Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN110_SUBTRACTIVE_GATE.py` | RuntimeError: graph, expected SHA256 and out required | 0.04s | 2026-12-10T10:40:34Z |
@@ -219,7 +219,7 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN126_C1_ARTIN_TERMINAL_GATE.py` | IndexError: list index out of range | 0.03s | 2026-12-10T11:37:15Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN127_MODULE_CENSUS.py` | IndexError: list index out of range | 0.04s | 2026-12-10T11:15:34Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN57_SHARED_MARKED_TRANSPORT.py` | RUN57_SHARED_MARKED_TRANSPORT.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:26:43Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN58_A1_GRAPH_AND_PRUNE.py` | RuntimeError: Require pinned workspace, actual receipt and output | 0.03s | 2026-12-10T04:29:46Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN58_A1_GRAPH_AND_PRUNE.py` | RuntimeError: Require pinned workspace, actual receipt and output | 0.04s | 2026-12-10T19:55:22Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN61_A1_REPLAY.py` | RUN61_A1_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T11:13:28Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN65_A1_HEADER_CACHE_REPLAY.py` | RUN65_A1_HEADER_CACHE_REPLAY.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:47:41Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN66_A1_ARTIFACT_INTAKE.py` | RUN66_A1_ARTIFACT_INTAKE.py: error: the following arguments are required: --artifact-zip, --out | 0.03s | 2026-12-10T10:37:47Z |
@@ -227,7 +227,7 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN70_A1_SINGLE_PASS.py` | RUN70_A1_SINGLE_PASS.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:13:28Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN71_A1_CACHED_NATIVE_QUEUE.py` | RUN71_A1_CACHED_NATIVE_QUEUE.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:13:28Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN75_A1_REPAIRED_CACHE_QUEUE.py` | RUN75_A1_REPAIRED_CACHE_QUEUE.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:26:36Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN79_A1_EXACT_TYPE_QUEUE.py` | RUN79_A1_EXACT_TYPE_QUEUE.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:27:38Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN79_A1_EXACT_TYPE_QUEUE.py` | RUN79_A1_EXACT_TYPE_QUEUE.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T20:10:18Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN81_A1_EXPLICIT_COMPLEMENT_QUEUE.py` | RUN81_A1_EXPLICIT_COMPLEMENT_QUEUE.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:39:12Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN84_A1_EXACT_CONTEXT_QUEUE.py` | RUN84_A1_EXACT_CONTEXT_QUEUE.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:58:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN85_A1_DIAGNOSTIC_BRANCHES.py` | RUN85_A1_DIAGNOSTIC_BRANCHES.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:49:39Z |
@@ -247,14 +247,14 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN86_DIRECT_CHART_REPLAY.py` | RUN86_DIRECT_CHART_REPLAY.py: error: --out required | 0.04s | 2026-12-10T11:36:07Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN87_SHARED_B3_REPLAY.py` | RUN87_SHARED_B3_REPLAY.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T11:25:24Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN89_DIRECT_TERM_REPLAY.py` | RUN89_DIRECT_TERM_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:47:41Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN91_SHELL_NATIVE_REPLAY.py` | RUN91_SHELL_NATIVE_REPLAY.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T04:30:56Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN91_SHELL_NATIVE_REPLAY.py` | RUN91_SHELL_NATIVE_REPLAY.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T19:56:58Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN93_FIVE_CALLER_NATIVE_REPLAY.py` | RUN93_FIVE_CALLER_NATIVE_REPLAY.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T10:36:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN95_CALLER_LAYOUT_REPAIR.py` | RUN95_CALLER_LAYOUT_REPAIR.py: error: the following arguments are required: --out | 0.07s | 2026-12-10T11:13:28Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/literature_provenance/RUN78_COMPACT_A3_NATIVE_REPLAY.py` | RUN78_COMPACT_A3_NATIVE_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:41:36Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/CATHEDRAL_URT_RH_SPEED_2026_11_24.py` | CATHEDRAL_URT_RH_SPEED_2026_11_24.py: error: the following arguments are required: src | 0.04s | 2026-12-10T11:19:09Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RUN145_JACOBI_DISTRIBUTION_PROPAGATION.py` | IndexError: list index out of range | 0.03s | 2026-12-10T10:27:34Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RUN145_JACOBI_DISTRIBUTION_PROPAGATION.py` | IndexError: list index out of range | 0.03s | 2026-12-10T20:10:13Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RUN42_MODEL_LENGTH_LOCAL_PRUNE.py` | RUN42_MODEL_LENGTH_LOCAL_PRUNE.py: error: the following arguments are required: source, out | 0.04s | 2026-12-10T11:24:25Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RUN49_SHARED_NATIVE_BATCH.py` | RUN49_SHARED_NATIVE_BATCH.py: error: the following arguments are required: --source, --mathlib, --out | 0.03s | 2026-12-10T04:35:06Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RUN49_SHARED_NATIVE_BATCH.py` | RUN49_SHARED_NATIVE_BATCH.py: error: the following arguments are required: --source, --mathlib, --out | 0.04s | 2026-12-10T20:01:53Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/build_csr.py` | TypeError: build() missing 3 required positional arguments: 'src', 'dst', and 'expected' | 0.04s | 2026-12-10T11:27:54Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN111_ZERO_POWER_A2_REPLAY.py` | RUN111_ZERO_POWER_A2_REPLAY.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T10:49:49Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN112_ZERO_POWER_A2_REPLAY.py` | RUN112_ZERO_POWER_A2_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:41:40Z |
@@ -264,8 +264,8 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN118_B4_GRAPH_VISIBILITY_REPLAY.py` | RUN118_B4_GRAPH_VISIBILITY_REPLAY.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T10:46:03Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN120_CONFLUENT_REPLAY.py` | RUN120_CONFLUENT_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:39:14Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN128_SPRINT_WARM_PROBE_PREFLIGHT.py` | IndexError: list index out of range | 0.03s | 2026-12-10T11:39:12Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN129_SPRINT_WARM_DELTA.py` | TypeError: main() missing 2 required positional arguments: 'old' and 'new' | 0.03s | 2026-12-10T04:32:01Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN130_SPRINT_WARM_DELTA.py` | ValueError: three archives required | 0.02s | 2026-12-10T10:24:42Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN129_SPRINT_WARM_DELTA.py` | TypeError: main() missing 2 required positional arguments: 'old' and 'new' | 0.04s | 2026-12-10T19:58:26Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN130_SPRINT_WARM_DELTA.py` | ValueError: three archives required | 0.03s | 2026-12-10T20:06:12Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN131_SPRINT_RANK_WARM_CONTEXT.py` | TypeError: main() missing 2 required positional arguments: 'a' and 'b' | 0.04s | 2026-12-10T11:10:25Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN132_SPRINT_SCALAR_PREFIX.py` | TypeError: main() missing 2 required positional arguments: 'a' and 'b' | 0.04s | 2026-12-10T11:04:40Z |
 | missing_dependency | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN133_MODULE_FRONTIER.py` | orjson | 0.03s | 2026-12-10T10:57:07Z |
@@ -275,15 +275,15 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN136_ROOT_CONDITIONED_SCOPE.py` | IndexError: list index out of range | 0.04s | 2026-12-10T11:12:14Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN137_JOINED_SCOPE.py` | IndexError: list index out of range | 0.02s | 2026-12-10T10:51:17Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN79_A2_CALLER_REPLAY.py` | RUN79_A2_CALLER_REPLAY.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:56:30Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN82_A2_STRICT_STAGE_GRAPH.py` | RUN82_A2_STRICT_STAGE_GRAPH.py: error: the following arguments are required: --phase, --out | 0.05s | 2026-12-10T04:29:46Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN82_A2_STRICT_STAGE_GRAPH.py` | RUN82_A2_STRICT_STAGE_GRAPH.py: error: the following arguments are required: --phase, --out | 0.05s | 2026-12-10T19:55:22Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN85_A2_PAIRED_IMMUTABLE_GRAPH.py` | RUN85_A2_PAIRED_IMMUTABLE_GRAPH.py: error: the following arguments are required: --phase, --workspace, --out | 0.06s | 2026-12-10T11:13:28Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact/RUN87_A2_CACHE_GATE.py` | RUN87_A2_CACHE_GATE.py: error: provide --receipt or --self-test | 0.03s | 2026-12-10T11:00:47Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact_run20.py` | ValueError: not enough values to unpack (expected 4, got 0) | 0.04s | 2026-12-10T04:29:46Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/compact_run20.py` | ValueError: not enough values to unpack (expected 4, got 0) | 0.18s | 2026-12-10T19:55:22Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/durable_roles.py` | usage: durable_roles.py test | ingest DB JSON GIT_BLOB_SHA [before|after] | 0.04s | 2026-12-10T10:44:11Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/frontier_join_run19.py` | IndexError: list index out of range | 0.04s | 2026-12-10T10:28:39Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/frontier_join_run19.py` | IndexError: list index out of range | 0.06s | 2026-12-10T20:11:53Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/git_context_cache.py` | git_context_cache.py: error: the following arguments are required: repo, revision, cache, --environment, --out | 0.05s | 2026-12-10T11:27:06Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/manifest_index_run19.py` | TypeError: main() missing 2 required positional arguments: 'p' and 'db' | 0.04s | 2026-12-10T10:28:39Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/run18_native_certificate.py` | RuntimeError: exactly four input files required | 0.18s | 2026-12-10T10:27:38Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/manifest_index_run19.py` | TypeError: main() missing 2 required positional arguments: 'p' and 'db' | 0.05s | 2026-12-10T20:11:53Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/run18_native_certificate.py` | RuntimeError: exactly four input files required | 0.06s | 2026-12-10T20:10:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/run22_reuse.py` | ValueError: need db and request JSON array | 0.12s | 2026-12-10T11:03:20Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/run23_batch.py` | TypeError: main() missing 4 required positional arguments: 'p', 'req', 'db', and 'out' | 0.03s | 2026-12-10T10:54:10Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/run24_receipt.py` | TypeError: main() missing 2 required positional arguments: 'p' and 'dest' | 0.03s | 2026-12-10T10:59:34Z |
@@ -292,12 +292,12 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/staged_run21.py` | ValueError: not enough values to unpack (expected at least 2, got 0) | 0.1s | 2026-12-10T11:23:37Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/stream_reverse.py` | ValueError: --db and --out required | 0.03s | 2026-12-10T10:40:58Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/RUN76_finite_dual_datum_audit.py` | RUN76_finite_dual_datum_audit.py: error: the following arguments are required: compact | 0.03s | 2026-12-10T11:00:46Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/RUN81_absolute_pair_integrability.py` | RUN81_absolute_pair_integrability.py: error: the following arguments are required: compact | 0.03s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/RUN81_absolute_pair_integrability.py` | RUN81_absolute_pair_integrability.py: error: the following arguments are required: compact | 0.04s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN100_CONVEX_LEAF_REPLAY.py` | RUN100_CONVEX_LEAF_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:40:34Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN103_CONVEX_DIAGNOSTIC_REPLAY.py` | RUN103_CONVEX_DIAGNOSTIC_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:27:38Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN103_CONVEX_DIAGNOSTIC_REPLAY.py` | RUN103_CONVEX_DIAGNOSTIC_REPLAY.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T20:10:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN110_RAW_TO_FITS_REPLAY.py` | RUN110_RAW_TO_FITS_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:35:08Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN118_RAW_TO_FITS_REPLAY.py` | RUN118_RAW_TO_FITS_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:32:24Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN121_RAW_TO_FITS_REPLAY.py` | RUN121_RAW_TO_FITS_REPLAY.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T04:32:01Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN121_RAW_TO_FITS_REPLAY.py` | RUN121_RAW_TO_FITS_REPLAY.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T19:58:26Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN123_B4_ENOUGH_REPLAY.py` | RUN123_B4_ENOUGH_REPLAY.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T11:15:34Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN125_B4_STAR_REPLAY.py` | RUN125_B4_STAR_REPLAY.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:56:15Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/positivity_geometry/compact/RUN127_B4_A2_RELATIVE_REPLAY.py` | RUN127_B4_A2_RELATIVE_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:31:54Z |
@@ -307,8 +307,8 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN91_QUEUE_ENDPOINT.py` | COMPACT_RUN91_QUEUE_ENDPOINT.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:47:41Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN92_QUEUE_REPAIR.py` | COMPACT_RUN92_QUEUE_REPAIR.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:37:47Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN92_REPLAY_ANALYTIC.py` | COMPACT_RUN92_REPLAY_ANALYTIC.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:37:47Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN93_QUEUE_REPAIR.py` | COMPACT_RUN93_QUEUE_REPAIR.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T04:30:56Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN93_REPLAY_ANALYTIC.py` | COMPACT_RUN93_REPLAY_ANALYTIC.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T04:30:58Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN93_QUEUE_REPAIR.py` | COMPACT_RUN93_QUEUE_REPAIR.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T19:56:59Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN93_REPLAY_ANALYTIC.py` | COMPACT_RUN93_REPLAY_ANALYTIC.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T19:57:01Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN95_STAR_GRID_REPLAY.py` | COMPACT_RUN95_STAR_GRID_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:36:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/COMPACT_RUN99_COUNT_BUDGET_REPLAY.py` | COMPACT_RUN99_COUNT_BUDGET_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:39:49Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_REPLAY.py` | RUN115_UNIT_COLLISION_REPLAY.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:49:41Z |
@@ -340,14 +340,14 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN119_SPREAD_SYNTHESIS_BUDGET_QUEUE.py` | RUN119_SPREAD_SYNTHESIS_BUDGET_QUEUE.py: error: the following arguments are required: --out | 0.06s | 2026-12-10T11:15:42Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN121_JOINED_ENOUGH_REPLAY.py` | RUN121_JOINED_ENOUGH_REPLAY.py: error: the following arguments are required: --out | 0.07s | 2026-12-10T11:17:47Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN122_JOINED_NATIVE_OPTIONS_REPLAY.py` | RUN122_JOINED_NATIVE_OPTIONS_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T11:01:30Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN88_A2_QUOTATION_REPAIR.py` | RUN88_A2_QUOTATION_REPAIR.py: error: the following arguments are required: root, out | 0.03s | 2026-12-10T04:30:42Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN88_A2_QUOTATION_REPAIR.py` | RUN88_A2_QUOTATION_REPAIR.py: error: the following arguments are required: root, out | 0.04s | 2026-12-10T19:56:43Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN89_A2_LEAF_ONLY_REPLAY.py` | RUN89_A2_LEAF_ONLY_REPLAY.py: error: the following arguments are required: root, out | 0.04s | 2026-12-10T11:36:07Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN90_A2_RESIDUE_CARD_REUSE.py` | RUN90_A2_RESIDUE_CARD_REUSE.py: error: the following arguments are required: root, out | 0.03s | 2026-12-10T10:29:46Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN91_A2_GL_COMPOSITION_REPLAY.py` | RUN91_A2_GL_COMPOSITION_REPLAY.py: error: the following arguments are required: root, out | 0.05s | 2026-12-10T11:08:46Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN92_A2_CACHE_LEAF_GRAPH.py` | RUN92_A2_CACHE_LEAF_GRAPH.py: error: the following arguments are required: --compact-root, --intake, --out | 0.06s | 2026-12-10T11:22:20Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN96_A2_ACTUAL_CACHE_FRONTIER.py` | ValueError: not enough values to unpack (expected 2, got 0) | 0.03s | 2026-12-10T10:36:19Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN97_A2_CACHED_NATIVE_QUEUE.py` | RUN97_A2_CACHED_NATIVE_QUEUE.py: error: the following arguments are required: --out | 0.03s | 2026-12-10T10:39:27Z |
-| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN98_A2_ACTUAL_DIAGNOSTIC_REPAIR.py` | RUN98_A2_ACTUAL_DIAGNOSTIC_REPAIR.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T04:30:42Z |
+| error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN98_A2_ACTUAL_DIAGNOSTIC_REPAIR.py` | RUN98_A2_ACTUAL_DIAGNOSTIC_REPAIR.py: error: the following arguments are required: --out | 0.05s | 2026-12-10T19:56:43Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/theta_lifts/RUN99_A2_SHORT_SPAN_GRAPH.py` | RUN99_A2_SHORT_SPAN_GRAPH.py: error: the following arguments are required: --compact-root, --intake, --out | 0.06s | 2026-12-10T11:26:43Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/structure/2026-11-25_0424_native_300_benchmark.py` | IndexError: list index out of range | 0.05s | 2026-12-10T11:27:55Z |
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/structure/2026-11-25_0524_bare_kahn_benchmark.py` | IndexError: list index out of range | 0.05s | 2026-12-10T11:27:41Z |
@@ -357,22 +357,23 @@
 | error | `research_archive/2026-11-24_lean_rh_translation_swarm/structure/2026-11-29_RUN121_FINITE_MEAN_REPAIR_REPLAY.py` | 2026-11-29_RUN121_FINITE_MEAN_REPAIR_REPLAY.py: error: the following arguments are required: --out | 0.04s | 2026-12-10T10:57:51Z |
 | missing_file | `research_archive/2026-11-27_left_to_solve/A181674_FINITE_SANITY.py` | research_archive/2026-11-27_left_to_solve/A181674_newscreen_source.html | 0.48s | 2026-12-10T11:36:08Z |
 | error | `research_archive/2026-12-01_rh_light_cone_prime_spirals/pct24.py` | ValueError: operands could not be broadcast together with shapes (6,) (161,) | 2.49s | 2026-12-10T11:36:54Z |
+| timeout | `research_archive/2026-12-02_q168_p8_second_law_beta3/Q168_P8_SECOND_LAW.py` |  | 120.11s | 2026-12-10T20:08:13Z |
 | timeout | `research_archive/2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py` |  | 120.11s | 2026-12-10T11:06:40Z |
 | timeout | `research_archive/2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py` |  | 120.11s | 2026-12-10T10:53:18Z |
 | timeout | `research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py` |  | 120.11s | 2026-12-10T11:31:05Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/chen/check.py` | check.py: error: the following arguments are required: figure1, figure2 | 0.4s | 2026-12-10T04:32:41Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/chen/link_frames.py` | IndexError: list index out of range | 0.42s | 2026-12-10T04:32:42Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/chen/nearest_twelve.py` | IndexError: list index out of range | 0.4s | 2026-12-10T04:32:42Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/stroke_control/check_strokes.py` | check_strokes.py: error: the following arguments are required: data, output | 0.09s | 2026-12-10T04:33:04Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/stroke_control/shuffle_expectation.py` | IndexError: list index out of range | 0.02s | 2026-12-10T04:33:04Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/stroke_control/verify_strokes.py` | verify_strokes.py: error: the following arguments are required: data, output | 0.08s | 2026-12-10T04:33:04Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/check_shells.py` | IndexError: list index out of range | 0.4s | 2026-12-10T04:33:05Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/mobile.py` | mobile.py: error: the following arguments are required: source, seeds | 0.08s | 2026-12-10T04:33:05Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/relaxed_pairs.py` | relaxed_pairs.py: error: the following arguments are required: work, --output | 0.19s | 2026-12-10T04:33:05Z |
-| timeout | `research_archive/2026-12-08_icosahedral_cage_data/weeks/replay.py` |  | 120.1s | 2026-12-10T04:35:05Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/strict_interior_series.py` | IndexError: list index out of range | 0.3s | 2026-12-10T04:35:05Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/turning/check_turning.py` | check_turning.py: error: the following arguments are required: data, output | 0.08s | 2026-12-10T04:35:05Z |
-| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/validate_interior.py` | IndexError: list index out of range | 0.3s | 2026-12-10T04:35:06Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/chen/check.py` | check.py: error: the following arguments are required: figure1, figure2 | 0.51s | 2026-12-10T19:59:21Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/chen/link_frames.py` | IndexError: list index out of range | 0.48s | 2026-12-10T19:59:21Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/chen/nearest_twelve.py` | IndexError: list index out of range | 0.5s | 2026-12-10T19:59:21Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/stroke_control/check_strokes.py` | check_strokes.py: error: the following arguments are required: data, output | 0.1s | 2026-12-10T19:59:51Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/stroke_control/shuffle_expectation.py` | IndexError: list index out of range | 0.03s | 2026-12-10T19:59:51Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/stroke_control/verify_strokes.py` | verify_strokes.py: error: the following arguments are required: data, output | 0.1s | 2026-12-10T19:59:51Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/check_shells.py` | IndexError: list index out of range | 0.49s | 2026-12-10T19:59:51Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/mobile.py` | mobile.py: error: the following arguments are required: source, seeds | 0.1s | 2026-12-10T19:59:51Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/relaxed_pairs.py` | relaxed_pairs.py: error: the following arguments are required: work, --output | 0.23s | 2026-12-10T19:59:52Z |
+| timeout | `research_archive/2026-12-08_icosahedral_cage_data/weeks/replay.py` |  | 120.02s | 2026-12-10T20:01:52Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/strict_interior_series.py` | IndexError: list index out of range | 0.38s | 2026-12-10T20:01:52Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/turning/check_turning.py` | check_turning.py: error: the following arguments are required: data, output | 0.1s | 2026-12-10T20:01:52Z |
+| error | `research_archive/2026-12-08_icosahedral_cage_data/weeks/validate_interior.py` | IndexError: list index out of range | 0.4s | 2026-12-10T20:01:53Z |
 | missing_file | `research_archive/Cathedral_v129_Universe_Fallout_2026-09-12/cathedral_v129_universe_fallout_verify.py` | sandbox path /mnt/data/Cathedral_v129_Universe_Fallout_Symbiotic_Theorem_results.json | 0.07s | 2026-12-10T11:00:47Z |
 | missing_file | `research_archive/URT_Nature_Checkpoint_2026-08-25/urt_blocked_numpy_compat.py` | research_archive/URT_Nature_Checkpoint_2026-08-25/full_library/run_endpoint_test.py | 0.32s | 2026-12-10T11:00:48Z |
 | pass | `research_archive/2026-10-13_entropy_gravity/cathedral_13cell_stress_representation_2026_10_13.py` |  | 0.07s | 2026-12-10T10:59:35Z |
@@ -486,7 +487,7 @@
 | pass | `research_archive/2026-11-08_curvature_response/cathedral_response_duality_verify.py` |  | 0.4s | 2026-12-10T11:28:36Z |
 | pass | `research_archive/2026-11-08_native_h64_diffusion/cathedral_4d_wick_stability_counterterm_2026_11_08.py` |  | 0.88s | 2026-12-10T11:28:37Z |
 | pass | `research_archive/2026-11-08_native_h64_diffusion/cathedral_a5_two_covariance_rg_2026_11_08.py` |  | 6.97s | 2026-12-10T11:28:45Z |
-| pass | `research_archive/2026-11-08_native_h64_diffusion/cathedral_constructed_joint_dynamics_2026_11_07.py` |  | 0.41s | 2026-12-10T04:31:28Z |
+| pass | `research_archive/2026-11-08_native_h64_diffusion/cathedral_constructed_joint_dynamics_2026_11_07.py` |  | 0.54s | 2026-12-10T19:57:42Z |
 | pass | `research_archive/2026-11-08_native_h64_diffusion/cathedral_full50_complex_wick_2026_11_08.py` |  | 13.67s | 2026-12-10T11:28:59Z |
 | pass | `research_archive/2026-11-08_native_h64_diffusion/cathedral_hidden_4d_subtracted_response_2026_11_08.py` |  | 0.65s | 2026-12-10T11:28:59Z |
 | pass | `research_archive/2026-11-08_native_h64_diffusion/cathedral_hidden_wick_exact_2026_11_08.py` |  | 0.61s | 2026-12-10T11:29:00Z |
@@ -555,9 +556,9 @@
 | pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_A5_TWIRLED_CHRONOLOGY_SPECTRUM_2026_11_10.py` |  | 0.87s | 2026-12-10T11:37:38Z |
 | pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_ANTIPODAL_C3_CLOCK_MATTER_2026_11_10.py` |  | 82.7s | 2026-12-10T11:39:08Z |
 | pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_ARF_CANONICAL_RECURSION_GATE_2026_11_10.py` |  | 0.65s | 2026-12-10T11:39:08Z |
-| pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_BERRY_24FOLD_MONODROMY_2026_11_10.py` |  | 5.38s | 2026-12-10T04:30:15Z |
-| pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_BERRY_A5_FRAME_SENSITIVITY_2026_11_10.py` |  | 6.12s | 2026-12-10T04:31:19Z |
-| pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_BERRY_GOLDEN_BASEPOINT_CONJUGACY_2026_11_10.py` |  | 6.14s | 2026-12-10T04:31:25Z |
+| pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_BERRY_24FOLD_MONODROMY_2026_11_10.py` |  | 8.38s | 2026-12-10T19:56:08Z |
+| pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_BERRY_A5_FRAME_SENSITIVITY_2026_11_10.py` |  | 9.53s | 2026-12-10T19:57:32Z |
+| pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_BERRY_GOLDEN_BASEPOINT_CONJUGACY_2026_11_10.py` |  | 9.61s | 2026-12-10T19:57:42Z |
 | pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_BERRY_KMS_ENTROPIC_STIFFNESS_2026_11_10.py` |  | 5.29s | 2026-12-10T10:41:03Z |
 | pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_C3_SCHUR_DRESSED_CLOCK_2026_11_10.py` |  | 44.32s | 2026-12-10T10:45:19Z |
 | pass | `research_archive/2026-11-10_urt_arf_forward/new_gate/URT_CANONICAL_HAAR_GREEN_KUBO_2026_11_10.py` |  | 0.75s | 2026-12-10T10:45:20Z |
@@ -628,7 +629,7 @@
 | pass | `research_archive/2026-11-11_q29_twirled_fourth_trace/q29_twirled_fourth_trace.py` |  | 2.4s | 2026-12-10T10:54:34Z |
 | pass | `research_archive/2026-11-11_q30_twirled_all_order_spectrum/q30_twirled_all_order_spectrum.py` |  | 64.71s | 2026-12-10T10:33:46Z |
 | pass | `research_archive/2026-11-11_q32_mixed_trace_meaning/q32_mixed_trace_meaning.py` |  | 30.88s | 2026-12-10T11:02:13Z |
-| pass | `research_archive/2026-11-11_q33_singular_spectrum/q33_singular_spectrum.py` |  | 31.11s | 2026-12-10T04:31:59Z |
+| pass | `research_archive/2026-11-11_q33_singular_spectrum/q33_singular_spectrum.py` |  | 38.35s | 2026-12-10T19:58:24Z |
 | pass | `research_archive/2026-11-11_q34_seventh_mixed_words/q34_seventh_mixed_words.py` |  | 8.02s | 2026-12-10T11:34:12Z |
 | pass | `research_archive/2026-11-11_q35_eighth_mixed_words/q35_eighth_mixed_words.py` |  | 16.47s | 2026-12-10T11:31:22Z |
 | pass | `research_archive/2026-11-11_q36_star_intertwiner/q36_exact_star_intertwiners.py` |  | 81.03s | 2026-12-10T10:49:36Z |
@@ -636,7 +637,7 @@
 | pass | `research_archive/2026-11-11_q38_primitive_q2_allpairs/q38_primitive_q2_allpairs.py` |  | 3.66s | 2026-12-10T11:18:45Z |
 | pass | `research_archive/2026-11-11_q39_eight_image_q2/q39_eight_image_q2.py` |  | 3.13s | 2026-12-10T10:56:30Z |
 | pass | `research_archive/2026-11-11_q3_twirled_chronology_classes/Q3_TWIRLED_CHRONOLOGY_CLASSES_2026_11_11.py` |  | 38.75s | 2026-12-10T11:01:29Z |
-| pass | `research_archive/2026-11-11_q40_cross_orbit_q2/q40_cross_orbit_q2.py` |  | 1.18s | 2026-12-10T04:29:21Z |
+| pass | `research_archive/2026-11-11_q40_cross_orbit_q2/q40_cross_orbit_q2.py` |  | 1.62s | 2026-12-10T19:54:43Z |
 | pass | `research_archive/2026-11-11_q40_review_operator_equality/q40_review_operator_equality.py` |  | 3.21s | 2026-12-10T11:18:41Z |
 | pass | `research_archive/2026-11-11_q42_middle_flip/q42_mask_orbitals.py` |  | 2.14s | 2026-12-10T11:18:38Z |
 | pass | `research_archive/2026-11-11_q43_character_criterion/q43_character_certificate.py` |  | 2.46s | 2026-12-10T11:08:35Z |
@@ -649,12 +650,12 @@
 | pass | `research_archive/2026-11-12_gate_b_v61_internal_symmetry/gate_b_v61_internal_symmetry.py` |  | 7.1s | 2026-12-10T11:26:59Z |
 | pass | `research_archive/2026-11-12_hopf_charged_carrier/hopf_charged_carrier.py` |  | 0.96s | 2026-12-10T11:26:35Z |
 | pass | `research_archive/2026-11-12_native_clock_rate/NATIVE_CLOCK_RATE_AND_FLUX_QUADRATURE_VERIFY.py` |  | 8.53s | 2026-12-10T11:24:48Z |
-| pass | `research_archive/2026-11-12_native_emergent_time/NATIVE_TIME_INTERFACE_VERIFY.py` |  | 5.35s | 2026-12-10T04:30:10Z |
+| pass | `research_archive/2026-11-12_native_emergent_time/NATIVE_TIME_INTERFACE_VERIFY.py` |  | 8.57s | 2026-12-10T19:55:59Z |
 | pass | `research_archive/2026-11-12_q45_zero_coset_orders/q45_zero_coset_orders.py` |  | 8.84s | 2026-12-10T11:36:42Z |
 | pass | `research_archive/2026-11-12_q46_rotation_mechanism/q46_rotation_mechanism.py` |  | 1.89s | 2026-12-10T10:58:21Z |
 | pass | `research_archive/2026-11-12_q49_fixed_source_gauge/q49_fixed_source_gauge_obstruction.py` |  | 2.78s | 2026-12-10T11:24:39Z |
 | pass | `research_archive/2026-11-12_q49_haar_diagonal_transport/q49_haar_diagonal_transport.py` |  | 0.72s | 2026-12-10T10:57:07Z |
-| pass | `research_archive/2026-11-12_q49_native_ward_history_map/q49_native_ward_history_map.py` |  | 2.38s | 2026-12-10T04:31:28Z |
+| pass | `research_archive/2026-11-12_q49_native_ward_history_map/q49_native_ward_history_map.py` |  | 3.11s | 2026-12-10T19:57:46Z |
 | pass | `research_archive/2026-11-12_q50_history_gauge/q50_uniform_history_obstruction.py` |  | 0.94s | 2026-12-10T11:27:00Z |
 | pass | `research_archive/2026-11-12_q52_source_unitary/Q52_NATIVE_SOURCE_UNITARY_CLOCK.py` |  | 0.56s | 2026-12-10T11:26:36Z |
 | pass | `research_archive/2026-11-12_q53_native_ward_current/Q53_NATIVE_ONSHELL_WARD_CLOCK.py` |  | 0.71s | 2026-12-10T11:11:08Z |
@@ -663,16 +664,16 @@
 | pass | `research_archive/2026-11-12_q57_geometric_clock/Q57_NATIVE_CLOCK_GEOMETRY_VERIFY.py` |  | 0.39s | 2026-12-10T10:58:33Z |
 | pass | `research_archive/2026-11-12_q58_native_geometric_coupling/Q58_NATIVE_COUPLING_CURVATURE_VERIFY.py` |  | 0.37s | 2026-12-10T10:58:34Z |
 | pass | `research_archive/2026-11-12_q59_time_generator/Q59_TIME_GENERATOR_CERTIFICATE.py` |  | 0.81s | 2026-12-10T11:35:06Z |
-| pass | `research_archive/2026-11-12_q60_coordinate_selection/Q60_NATIVE_COORDINATE_SELECTION.py` |  | 18.15s | 2026-12-10T04:30:04Z |
+| pass | `research_archive/2026-11-12_q60_coordinate_selection/Q60_NATIVE_COORDINATE_SELECTION.py` |  | 27.41s | 2026-12-10T19:55:50Z |
 | pass | `research_archive/2026-11-12_q60_hopf_h64_frame/Q60_HOPF_H64_ALL_FIVE_FRAME_INTERFACE_VERIFY.py` |  | 1.42s | 2026-12-10T11:35:07Z |
 | pass | `research_archive/2026-11-12_q61_inverse_limit_lifts/Q61_INVERSE_LIMIT_LIFTS_CERTIFICATE.py` |  | 10.27s | 2026-12-10T10:59:26Z |
 | pass | `research_archive/2026-11-12_q62_lift_carrier/Q62_LIFT_CARRIER_CERTIFICATE.py` |  | 43.48s | 2026-12-10T10:36:18Z |
-| pass | `research_archive/2026-11-12_q64_a2_native_conditioning/Q64_A2_NATIVE_CONDITIONING.py` |  | 0.02s | 2026-12-10T04:30:04Z |
-| pass | `research_archive/2026-11-12_q64_a2b_native_path/Q64_A2B_NATIVE_PATH_LIKELIHOOD.py` |  | 0.02s | 2026-12-10T04:30:04Z |
+| pass | `research_archive/2026-11-12_q64_a2_native_conditioning/Q64_A2_NATIVE_CONDITIONING.py` |  | 0.02s | 2026-12-10T19:55:50Z |
+| pass | `research_archive/2026-11-12_q64_a2b_native_path/Q64_A2B_NATIVE_PATH_LIKELIHOOD.py` |  | 0.02s | 2026-12-10T19:55:50Z |
 | pass | `research_archive/2026-11-12_q64_a2c_native_lift_partition/Q64_A2C_NATIVE_LIFT_PARTITION.py` |  | 0.37s | 2026-12-10T11:19:08Z |
 | pass | `research_archive/2026-11-12_q64_conditioned_selection/Q64_CONDITIONED_SELECTION_CERTIFICATE.py` |  | 10.99s | 2026-12-10T11:01:41Z |
-| pass | `research_archive/2026-11-13_cross_archive_photon_join/CROSS_ARCHIVE_PHOTON_JOIN_AUDIT.py` |  | 0.35s | 2026-12-10T04:30:04Z |
-| pass | `research_archive/2026-11-13_q60_charge_tensor_ward/Q60_CHARGE_TENSOR_WARD.py` |  | 0.28s | 2026-12-10T04:30:05Z |
+| pass | `research_archive/2026-11-13_cross_archive_photon_join/CROSS_ARCHIVE_PHOTON_JOIN_AUDIT.py` |  | 0.46s | 2026-12-10T19:55:50Z |
+| pass | `research_archive/2026-11-13_q60_charge_tensor_ward/Q60_CHARGE_TENSOR_WARD.py` |  | 0.34s | 2026-12-10T19:55:51Z |
 | pass | `research_archive/2026-11-13_q64_a2d/Q64_A2D_REVERSIBLE_NORMALIZER.py` |  | 0.38s | 2026-12-10T11:19:08Z |
 | pass | `research_archive/2026-11-13_q65_horizon_conditioned_selection/Q65_HORIZON_SELECTION_CERTIFICATE.py` |  | 16.01s | 2026-12-10T10:32:40Z |
 | pass | `research_archive/2026-11-13_q68_native_bridge/Q68_NATIVE_BRIDGE_POLYTOPE.py` |  | 0.52s | 2026-12-10T11:19:09Z |
@@ -698,7 +699,7 @@
 | pass | `research_archive/2026-11-13_q90_exact_fourier/Q90_EXACT_FOURIER.py` |  | 20.29s | 2026-12-10T10:40:57Z |
 | pass | `research_archive/2026-11-13_q90_source_clock_energies/Q90_SOURCE_CLOCK_ENERGIES.py` |  | 3.59s | 2026-12-10T11:34:01Z |
 | pass | `research_archive/2026-11-14_q101_moving_arf/MAGNETIC_ARF_FACTOR_CERTIFICATE.py` |  | 38.32s | 2026-12-10T11:40:46Z |
-| pass | `research_archive/2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py` |  | 23.77s | 2026-12-10T04:29:46Z |
+| pass | `research_archive/2026-11-14_q101_moving_arf/MOVING_ARF_DERIVATION.py` |  | 37.93s | 2026-12-10T19:55:22Z |
 | pass | `research_archive/2026-11-14_q102_born_chiral_arf/Q102_BORN_CHIRAL_ARF.py` |  | 39.69s | 2026-12-10T11:12:14Z |
 | pass | `research_archive/2026-11-14_q103_exact_alltime_arf/Q103_ALLTIME_SPECTRAL_COUNTING.py` |  | 24.58s | 2026-12-10T10:37:46Z |
 | pass | `research_archive/2026-11-14_q105_broken_charged_wilson/Q105_MOVING_CHARGED_WARD.py` |  | 28.14s | 2026-12-10T10:58:19Z |
@@ -733,15 +734,15 @@
 | pass | `research_archive/2026-11-14_q87f_native_trace/Q87F_NATIVE_DIRICHLET_TRACE.py` |  | 0.53s | 2026-12-10T11:23:36Z |
 | pass | `research_archive/2026-11-14_q87g_second_moment/Q87G_NATIVE_SECOND_MOMENT.py` |  | 0.94s | 2026-12-10T11:36:43Z |
 | pass | `research_archive/2026-11-14_q91_bridge_loss_sequence/Q91_BRIDGE_LOSS_SEQUENCE.py` |  | 21.51s | 2026-12-10T10:54:31Z |
-| pass | `research_archive/2026-11-14_q92_clock_overlap_reading/Q92_CLOCK_OVERLAP_READING.py` |  | 26.83s | 2026-12-10T04:30:42Z |
+| pass | `research_archive/2026-11-14_q92_clock_overlap_reading/Q92_CLOCK_OVERLAP_READING.py` |  | 34.67s | 2026-12-10T19:56:42Z |
 | pass | `research_archive/2026-11-14_q93_primitive_clock_response/Q93_NATIVE_MARKOV_CLOCK_TRACE.py` |  | 0.04s | 2026-12-10T11:39:09Z |
 | pass | `research_archive/2026-11-14_q94_hidden_clock/Q94_NATIVE_HIDDEN_PROJECTED_CLOCK.py` |  | 2.71s | 2026-12-10T11:39:56Z |
 | pass | `research_archive/2026-11-14_q95_full_five_source/Q95_ALL_FIVE_NUMERICAL_CHECK.py` |  | 0.09s | 2026-12-10T11:39:56Z |
 | pass | `research_archive/2026-11-14_q95_full_five_source/Q95_SOURCE_CARRIER_EXACT.py` |  | 11.45s | 2026-12-10T11:40:07Z |
 | pass | `research_archive/2026-11-14_q96_original_arf_action/Q96_ORIGINAL_ACTION_REPLACEMENT_AUDIT.py` |  | 0.06s | 2026-12-10T10:58:19Z |
 | pass | `research_archive/2026-11-14_q96_original_arf_action/Q96_ORIGINAL_SOURCE_CHEBYSHEV.py` |  | 0.04s | 2026-12-10T10:58:19Z |
-| pass | `research_archive/2026-11-14_q97_source_locality/Q97_ALL_FIVE_LOCALITY_RANK.py` |  | 0.59s | 2026-12-10T10:24:39Z |
-| pass | `research_archive/2026-11-14_q97_source_locality/Q97_LOCAL_SOURCE_UNIQUENESS.py` |  | 0.8s | 2026-12-10T10:24:40Z |
+| pass | `research_archive/2026-11-14_q97_source_locality/Q97_ALL_FIVE_LOCALITY_RANK.py` |  | 0.29s | 2026-12-10T20:06:08Z |
+| pass | `research_archive/2026-11-14_q97_source_locality/Q97_LOCAL_SOURCE_UNIQUENESS.py` |  | 1.04s | 2026-12-10T20:06:09Z |
 | pass | `research_archive/2026-11-14_q99_parity_rigidity/Q99_PARITY_RIGIDITY.py` |  | 1.41s | 2026-12-10T11:00:47Z |
 | pass | `research_archive/2026-11-14_symmetry_breaking_recovery/ASYMMETRY_NATIVE_CERTIFICATE.py` |  | 9.74s | 2026-12-10T11:37:25Z |
 | pass | `research_archive/2026-11-15_q104_clock_transport/Q104_CLOCK_TRANSPORT.py` |  | 32.22s | 2026-12-10T10:46:00Z |
@@ -751,17 +752,17 @@
 | pass | `research_archive/2026-11-15_q146_context_recovery/Q139_Q146_RECOVERY_CERTIFICATE.py` |  | 0.38s | 2026-12-10T11:31:22Z |
 | pass | `research_archive/2026-11-15_q147_weighted_link_recovery/Q147_WEIGHTED_LINK_FOURTH_CERTIFICATE.py` |  | 0.35s | 2026-12-10T11:35:34Z |
 | pass | `research_archive/2026-11-15_q149_physical_curvature/Q149_ORIGINAL_528_CURVATURE_CERTIFICATE.py` |  | 0.19s | 2026-12-10T10:58:34Z |
-| pass | `research_archive/2026-11-15_q150_native_physical_vacuum/Q150A_HOLONOMY_OBSERVABLE_CERTIFICATE.py` |  | 0.38s | 2026-12-10T10:24:40Z |
-| pass | `research_archive/2026-11-15_q150_native_physical_vacuum/Q150_FULL_NATIVE_GAUGE_VACUUM_SEARCH.py` |  | 65.65s | 2026-12-10T10:27:33Z |
-| pass | `research_archive/2026-11-15_q151_physical_vacuum_continuation/Q151_NATIVE_VACUUM_CONTINUATION.py` |  | 43.67s | 2026-12-10T10:29:40Z |
+| pass | `research_archive/2026-11-15_q150_native_physical_vacuum/Q150A_HOLONOMY_OBSERVABLE_CERTIFICATE.py` |  | 0.54s | 2026-12-10T20:06:10Z |
+| pass | `research_archive/2026-11-15_q150_native_physical_vacuum/Q150_FULL_NATIVE_GAUGE_VACUUM_SEARCH.py` |  | 100.57s | 2026-12-10T20:10:12Z |
+| pass | `research_archive/2026-11-15_q151_physical_vacuum_continuation/Q151_NATIVE_VACUUM_CONTINUATION.py` |  | 64.8s | 2026-12-10T20:13:25Z |
 | pass | `research_archive/2026-11-15_q153_full_physical_stability/Q153_FULL_NATIVE_TRANSVERSE_HESSIAN.py` |  | 94.95s | 2026-12-10T10:47:40Z |
-| pass | `research_archive/2026-11-15_q154_physical_photon_response/Q154_NATIVE_PHOTON_RESPONSE.py` |  | 45.33s | 2026-12-10T04:36:38Z |
-| pass | `research_archive/2026-11-15_q155_native_flux_translation/Q155_ORIGINAL_NATIVE_TRANSLATION_AUDIT.py` |  | 0.44s | 2026-12-10T04:32:00Z |
-| pass | `research_archive/2026-11-15_q156_native_translation_orbit/Q156_ORIGINAL_NATIVE_TRANSLATION_ORBIT.py` |  | 39.57s | 2026-12-10T04:32:41Z |
-| pass | `research_archive/2026-11-15_q157_native_4d_instability_momenta/Q157_4D_NATIVE_GAUGE_INSTABILITY.py` |  | 29.87s | 2026-12-10T04:35:52Z |
+| pass | `research_archive/2026-11-15_q154_physical_photon_response/Q154_NATIVE_PHOTON_RESPONSE.py` |  | 62.15s | 2026-12-10T20:04:06Z |
+| pass | `research_archive/2026-11-15_q155_native_flux_translation/Q155_ORIGINAL_NATIVE_TRANSLATION_AUDIT.py` |  | 0.51s | 2026-12-10T19:58:24Z |
+| pass | `research_archive/2026-11-15_q156_native_translation_orbit/Q156_ORIGINAL_NATIVE_TRANSLATION_ORBIT.py` |  | 53.84s | 2026-12-10T19:59:20Z |
+| pass | `research_archive/2026-11-15_q157_native_4d_instability_momenta/Q157_4D_NATIVE_GAUGE_INSTABILITY.py` |  | 46.23s | 2026-12-10T20:03:03Z |
 | pass | `research_archive/2026-11-15_q158_native_flux_order_match/Q158_NATIVE_FLUX_UNSTABLE_OVERLAP.py` |  | 0.58s | 2026-12-10T10:44:11Z |
 | pass | `research_archive/2026-11-15_q159_native_continuum_photon/Q159_NATIVE_BLOCH_PHOTON_AND_GAP.py` |  | 66.88s | 2026-12-10T11:04:39Z |
-| pass | `research_archive/2026-11-15_q160_native_gap_robustness/Q160_NATIVE_GAP_ROBUSTNESS.py` |  | 0.02s | 2026-12-10T10:24:40Z |
+| pass | `research_archive/2026-11-15_q160_native_gap_robustness/Q160_NATIVE_GAP_ROBUSTNESS.py` |  | 0.02s | 2026-12-10T20:06:10Z |
 | pass | `research_archive/2026-11-15_q161_native_gram_spectrum/Q161_NATIVE_64_TRANSFER_SPECTRUM.py` |  | 1.25s | 2026-12-10T10:56:27Z |
 | pass | `research_archive/2026-11-15_q161e_native_hidden_rank/Q161E_NATIVE_HIDDEN_RANK.py` |  | 0.54s | 2026-12-10T10:29:41Z |
 | pass | `research_archive/2026-11-15_q161f_clock_hidden_rank/Q161F_CLOCK_HIDDEN_RANK.py` |  | 0.63s | 2026-12-10T10:49:37Z |
@@ -773,22 +774,22 @@
 | pass | `research_archive/2026-11-16_q161n_parity_source/Q161N_PARITY_SOURCE.py` |  | 0.23s | 2026-12-10T11:04:40Z |
 | pass | `research_archive/2026-11-16_q161p_full_kernel_upstream/Q161P_UPSTREAM_KERNEL.py` |  | 1.2s | 2026-12-10T11:33:52Z |
 | pass | `research_archive/2026-11-16_q161r_parity_source_selection/Q161R_SOURCE_SELECTION.py` |  | 0.19s | 2026-12-10T10:33:48Z |
-| pass | `research_archive/2026-11-16_q161t_native_face_source/Q161T_NATIVE_FACE_SOURCE.py` |  | 1.71s | 2026-12-10T10:26:28Z |
+| pass | `research_archive/2026-11-16_q161t_native_face_source/Q161T_NATIVE_FACE_SOURCE.py` |  | 2.61s | 2026-12-10T20:08:31Z |
 | pass | `research_archive/2026-11-16_q161u_native_face_gram/Q161U_FACE_GRAM.py` |  | 1.41s | 2026-12-10T10:58:26Z |
 | pass | `research_archive/2026-11-16_q161v_six_axis_face/Q161V_SIX_AXIS.py` |  | 8.57s | 2026-12-10T11:25:52Z |
-| pass | `research_archive/2026-11-16_q161w_axis_subsets/Q161W_AXIS_SUBSETS.py` |  | 15.65s | 2026-12-10T10:28:54Z |
+| pass | `research_archive/2026-11-16_q161w_axis_subsets/Q161W_AXIS_SUBSETS.py` |  | 23.72s | 2026-12-10T20:12:17Z |
 | pass | `research_archive/2026-11-16_q161x_axis_geometry/Q161X_AXIS_GEOMETRY.py` |  | 11.69s | 2026-12-10T11:25:24Z |
 | pass | `research_archive/2026-11-16_q161y_axis_orbit/Q161Y_AXIS_ORBIT.py` |  | 1.06s | 2026-12-10T10:32:17Z |
-| pass | `research_archive/2026-11-17_q161_direct_face_vertex_generation/Q161_DIRECT_FACE_VERTEX_GENERATION_CERT.py` |  | 7.55s | 2026-12-10T10:27:46Z |
+| pass | `research_archive/2026-11-17_q161_direct_face_vertex_generation/Q161_DIRECT_FACE_VERTEX_GENERATION_CERT.py` |  | 11.52s | 2026-12-10T20:10:30Z |
 | pass | `research_archive/2026-11-17_q161_exact_hidden4_yukawa_isometry/Q161_EXACT_HIDDEN4_TO_YUKAWA_PHYSICS_CERT.py` |  | 1.86s | 2026-12-10T10:42:28Z |
 | pass | `research_archive/2026-11-17_q161_four_one_form/Q161_FOUR_ONE_FORM_NATIVE_CERT.py` |  | 26.19s | 2026-12-10T10:34:21Z |
-| pass | `research_archive/2026-11-17_q161_full_ew_source_covariance/Q161_FULL_EW_SOURCE_HOPF_COVARIANCE_CERT.py` |  | 24.93s | 2026-12-10T10:28:13Z |
+| pass | `research_archive/2026-11-17_q161_full_ew_source_covariance/Q161_FULL_EW_SOURCE_HOPF_COVARIANCE_CERT.py` |  | 38.86s | 2026-12-10T20:11:13Z |
 | pass | `research_archive/2026-11-17_q161_graded_48_original/Q161_GRADED_48_ORIGINAL_SOURCE_CERT.py` |  | 23.57s | 2026-12-10T10:44:35Z |
 | pass | `research_archive/2026-11-17_q161_graded_nonzero_flux/Q161_FLUX_EXACT_STATIONARITY.py` |  | 7.19s | 2026-12-10T10:49:49Z |
 | pass | `research_archive/2026-11-17_q161_graded_nonzero_flux/Q161_GRADED_NONZERO_FLUX_NATIVE_CERT.py` |  | 23.7s | 2026-12-10T10:50:13Z |
 | pass | `research_archive/2026-11-17_q161_ns4_curved_vacuum/Q161_NS4_CURVED_GRADED_NATIVE.py` |  | 47.3s | 2026-12-10T10:35:08Z |
 | pass | `research_archive/2026-11-17_q161_part21_audit/Q161_PART21_GRADED_PHYSICS_AUDIT_2026_11_17.py` |  | 0.22s | 2026-12-10T10:44:35Z |
-| pass | `research_archive/2026-11-17_q161_q96_three_generation_hopf_source/Q161_Q96_SOURCE_THREE_GENERATION_WARD_CERT.py` |  | 24.95s | 2026-12-10T10:28:39Z |
+| pass | `research_archive/2026-11-17_q161_q96_three_generation_hopf_source/Q161_Q96_SOURCE_THREE_GENERATION_WARD_CERT.py` |  | 39.27s | 2026-12-10T20:11:53Z |
 | pass | `research_archive/2026-11-17_q161_source_selected_generation/Q161_SOURCE_SELECTED_GENERATION_CERT.py` |  | 3.28s | 2026-12-10T11:18:14Z |
 | pass | `research_archive/2026-11-17_q161_step23_full_theory_audit/Q161_STEP23_NATIVE_PORTAL_AND_HESSIAN_AUDIT.py` |  | 0.26s | 2026-12-10T11:03:18Z |
 | pass | `research_archive/2026-11-17_q161_thermodynamic_photon/Q161_THERMODYNAMIC_PHOTON_NATIVE_CERT.py` |  | 56.36s | 2026-12-10T10:51:09Z |
@@ -804,15 +805,15 @@
 | pass | `research_archive/2026-11-17_q161az_dual_adjacency_covariance/Q161AZ_CERT.py` |  | 2.58s | 2026-12-10T10:29:49Z |
 | pass | `research_archive/2026-11-17_q161ba_dual_face_spectral_weights/Q161BA_CERT.py` |  | 0.7s | 2026-12-10T11:32:00Z |
 | pass | `research_archive/2026-11-17_q161z_uniform_face_source/Q161Z_UNIFORM_FACE_SOURCE.py` |  | 2.24s | 2026-12-10T11:23:39Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/FIBONACCI_CLOSURE_CERTIFICATE.py` |  | 1.36s | 2026-12-10T04:30:58Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_10orbit_coupled_current.py` |  | 0.68s | 2026-12-10T04:30:58Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_444_physical_reversal.py` |  | 0.76s | 2026-12-10T04:30:59Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_entropy_bridge_2026_11_17.py` |  | 0.16s | 2026-12-10T04:30:59Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_exact_ground_saddle_generation.py` |  | 10.63s | 2026-12-10T04:31:10Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_frustration_asymmetry_physical_test_2026_11_17.py` |  | 0.52s | 2026-12-10T04:31:10Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_full_machine_bridge_2026_11_17.py` |  | 0.26s | 2026-12-10T04:31:11Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_graded_kinetic_audit_2026_11_17.py` |  | 1.9s | 2026-12-10T04:31:13Z |
-| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_urt_parity_history_test_2026_11_17.py` |  | 0.55s | 2026-12-10T04:31:13Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/FIBONACCI_CLOSURE_CERTIFICATE.py` |  | 1.82s | 2026-12-10T19:57:00Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_10orbit_coupled_current.py` |  | 0.88s | 2026-12-10T19:57:01Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_444_physical_reversal.py` |  | 0.92s | 2026-12-10T19:57:02Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_entropy_bridge_2026_11_17.py` |  | 0.21s | 2026-12-10T19:57:02Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_exact_ground_saddle_generation.py` |  | 16.4s | 2026-12-10T19:57:19Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_frustration_asymmetry_physical_test_2026_11_17.py` |  | 0.67s | 2026-12-10T19:57:20Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_full_machine_bridge_2026_11_17.py` |  | 0.34s | 2026-12-10T19:57:20Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_graded_kinetic_audit_2026_11_17.py` |  | 2.18s | 2026-12-10T19:57:22Z |
+| pass | `research_archive/2026-11-17_spiral_frustration_urt_recovery/cathedral_urt_parity_history_test_2026_11_17.py` |  | 0.7s | 2026-12-10T19:57:23Z |
 | pass | `research_archive/2026-11-18_q161bb_native_covariance_purity/Q161BB_CERT.py` |  | 0.58s | 2026-12-10T10:33:49Z |
 | pass | `research_archive/2026-11-18_q161bc_native_clock_covariance/Q161BC_CERT.py` |  | 0.59s | 2026-12-10T10:49:38Z |
 | pass | `research_archive/2026-11-18_q161be_q96_clock_charge/Q161BE_CERT.py` |  | 0.02s | 2026-12-10T11:23:36Z |
@@ -832,7 +833,7 @@
 | pass | `research_archive/2026-11-18_q161bv_native_history_clock_charge/Q161BV_CERT.py` |  | 0.53s | 2026-12-10T11:15:42Z |
 | pass | `research_archive/2026-11-18_q161bw_native_sigma_spectrum/Q161BW_CERT.py` |  | 0.28s | 2026-12-10T10:51:17Z |
 | pass | `research_archive/2026-11-18_q161bx_native_charged_intertwiner/Q161BX_CERT.py` |  | 0.48s | 2026-12-10T11:25:52Z |
-| pass | `research_archive/2026-11-19_q161by_native_190_clock/Q161BY_CERT.py` |  | 0.45s | 2026-12-10T10:24:40Z |
+| pass | `research_archive/2026-11-19_q161by_native_190_clock/Q161BY_CERT.py` |  | 0.65s | 2026-12-10T20:06:11Z |
 | pass | `research_archive/2026-11-19_q161bz_native_190_kernel/Q161BZ_CERT.py` |  | 0.85s | 2026-12-10T11:13:27Z |
 | pass | `research_archive/2026-11-19_q161ca_native_harmonic_source_kernel/Q161CA_CERT.py` |  | 6.38s | 2026-12-10T11:37:45Z |
 | pass | `research_archive/2026-11-19_q161cb_native_source_gram/Q161CB_CERT.py` |  | 3.5s | 2026-12-10T10:35:26Z |
@@ -843,9 +844,9 @@
 | pass | `research_archive/2026-11-19_q161ci_cube_octa_dual/Q161CI_CERT.py` |  | 0.28s | 2026-12-10T10:29:42Z |
 | pass | `research_archive/2026-11-19_q161cj_five_solid_charge_commutant/Q161CJ_CERT.py` |  | 5.41s | 2026-12-10T10:53:46Z |
 | pass | `research_archive/2026-11-19_q161ck_native_antipodal_defect/Q161CK_CERT.py` |  | 10.44s | 2026-12-10T11:20:02Z |
-| pass | `research_archive/2026-11-19_q161cm_q96_chiral_ward/Q161CM_CERT.py` |  | 0.02s | 2026-12-10T10:24:40Z |
+| pass | `research_archive/2026-11-19_q161cm_q96_chiral_ward/Q161CM_CERT.py` |  | 0.02s | 2026-12-10T20:06:11Z |
 | pass | `research_archive/2026-11-19_q161cn_q96_majorana/Q161CN_CERT.py` |  | 0.02s | 2026-12-10T10:40:57Z |
-| pass | `research_archive/2026-11-19_q161co_q96_symmetric/Q161CO_CERT.py` |  | 0.03s | 2026-12-10T04:35:52Z |
+| pass | `research_archive/2026-11-19_q161co_q96_symmetric/Q161CO_CERT.py` |  | 0.03s | 2026-12-10T20:03:03Z |
 | pass | `research_archive/2026-11-20_native_one_transfer/Q161CT_ONE_TRANSFER_NATIVE_CERT.py` |  | 39.04s | 2026-12-10T11:39:51Z |
 | pass | `research_archive/2026-11-20_q161cp_q96_anomaly/Q161CP_Q96_ANOMALY.py` |  | 0.02s | 2026-12-10T10:47:40Z |
 | pass | `research_archive/2026-11-20_q161cq_vertex_leverage/Q161CQ_CERT.py` |  | 3.69s | 2026-12-10T11:18:11Z |
@@ -871,8 +872,8 @@
 | pass | `research_archive/2026-11-20_q162d_h64_charge_doubling/Q162E_WHOLE_FIVE_TO_Q4_KINETIC_CERT.py` |  | 2.16s | 2026-12-10T10:46:05Z |
 | pass | `research_archive/2026-11-20_q162d_h64_charge_doubling/Q162F_EXACT_HIDDEN_TRIPLE_IDENTITY_CERT.py` |  | 3.18s | 2026-12-10T11:26:49Z |
 | pass | `research_archive/2026-11-20_q162d_h64_charge_doubling/Q162G_NATIVE_GROUND_ENSEMBLE_KMS_CERT.py` |  | 3.04s | 2026-12-10T11:26:52Z |
-| pass | `research_archive/2026-11-20_q162h_frustration_entropy/Q162H_GEOMETRIC_FRUSTRATION_ENTROPY_CERT.py` |  | 2.36s | 2026-12-10T10:26:24Z |
-| pass | `research_archive/2026-11-20_q162h_frustration_entropy/Q162I_NATIVE_ODD_TETRA_SELECTION_CERT.py` |  | 2.22s | 2026-12-10T10:26:26Z |
+| pass | `research_archive/2026-11-20_q162h_frustration_entropy/Q162H_GEOMETRIC_FRUSTRATION_ENTROPY_CERT.py` |  | 3.33s | 2026-12-10T20:08:25Z |
+| pass | `research_archive/2026-11-20_q162h_frustration_entropy/Q162I_NATIVE_ODD_TETRA_SELECTION_CERT.py` |  | 3.29s | 2026-12-10T20:08:29Z |
 | pass | `research_archive/2026-11-20_q162j_physics_baseline/Q162J_ESTABLISHED_PHYSICS_BENCHMARK.py` |  | 0.89s | 2026-12-10T11:39:11Z |
 | pass | `research_archive/2026-11-21_q161_hidden_complex_chiral_bridge/cert.py` |  | 2.69s | 2026-12-10T11:18:48Z |
 | pass | `research_archive/2026-11-21_q161do_native_jacobian_norm/Q161DO_CERT.py` |  | 13.43s | 2026-12-10T11:18:07Z |
@@ -886,7 +887,7 @@
 | pass | `research_archive/2026-11-21_urt_prime_group_completion/prime_urt_group_completion_2026_11_21.py` |  | 0.05s | 2026-12-10T11:13:27Z |
 | pass | `research_archive/2026-11-21_urt_prime_magnetic_gap/urt_prime_magnetic_gap_2026_11_21.py` |  | 1.1s | 2026-12-10T10:41:35Z |
 | pass | `research_archive/2026-11-21_urt_prime_pair_information/PRIME_PAIR_INFORMATION_CERT.py` |  | 0.6s | 2026-12-10T11:17:46Z |
-| pass | `research_archive/2026-11-21_urt_prime_reciprocity/urt_prime_reciprocity_coupling.py` |  | 0.1s | 2026-12-10T10:24:41Z |
+| pass | `research_archive/2026-11-21_urt_prime_reciprocity/urt_prime_reciprocity_coupling.py` |  | 0.15s | 2026-12-10T20:06:11Z |
 | pass | `research_archive/2026-11-21_urt_prime_vacuum_bridge/prime_urt_vacuum_bridge_2026_11_21.py` |  | 0.59s | 2026-12-10T10:41:36Z |
 | pass | `research_archive/2026-11-21_urt_primitive_amplifier/URT_PRIMITIVE_BOGOLIUBOV_CERT.py` |  | 0.53s | 2026-12-10T10:46:01Z |
 | pass | `research_archive/2026-11-21_urt_whole_cosmological_system/calc.py` |  | 0.35s | 2026-12-10T10:31:49Z |
@@ -897,9 +898,9 @@
 | pass | `research_archive/2026-11-21_urt_zpe_coefficient_reaudit/URT_ZPE_95PERCENT_REAUDIT.py` |  | 0.56s | 2026-12-10T11:17:47Z |
 | pass | `research_archive/2026-11-21_urt_zpe_complete_3d/URT_3D_VACUUM_CERT.py` |  | 0.42s | 2026-12-10T11:01:42Z |
 | pass | `research_archive/2026-11-21_urt_zpe_complete_3d/URT_FLUID_CLOSURE_SYMBOLIC_CERT.py` |  | 0.33s | 2026-12-10T11:01:42Z |
-| pass | `research_archive/2026-11-21_urt_zpe_cosmological_bridge/zpe_cosmological_term_certificate.py` |  | 0.51s | 2026-12-10T04:32:00Z |
+| pass | `research_archive/2026-11-21_urt_zpe_cosmological_bridge/zpe_cosmological_term_certificate.py` |  | 0.67s | 2026-12-10T19:58:25Z |
 | pass | `research_archive/2026-11-21_urt_zpe_covariant_action/URT_ZPE_COVARIANT_CONSTRAINT_CERT.py` |  | 0.42s | 2026-12-10T10:46:02Z |
-| pass | `research_archive/2026-11-21_urt_zpe_entropy_audit/URT_ENTROPY_95PERCENT_SAME_STATE_CERT.py` |  | 0.42s | 2026-12-10T10:28:14Z |
+| pass | `research_archive/2026-11-21_urt_zpe_entropy_audit/URT_ENTROPY_95PERCENT_SAME_STATE_CERT.py` |  | 0.58s | 2026-12-10T20:11:14Z |
 | pass | `research_archive/2026-11-21_urt_zpe_force_vacuum/cert.py` |  | 0.33s | 2026-12-10T10:31:50Z |
 | pass | `research_archive/2026-11-21_urt_zpe_gaussian_joint/URT_JOINT_ZPE_ENTROPY_CERT.py` |  | 0.06s | 2026-12-10T10:55:00Z |
 | pass | `research_archive/2026-11-21_urt_zpe_gaussian_joint/independent_gaussian_check.py` |  | 0.18s | 2026-12-10T10:55:01Z |
@@ -908,29 +909,29 @@
 | pass | `research_archive/2026-11-21_urt_zpe_horizon_redshift/URT_BOUNDARY_ENERGY_CERT.py` |  | 2.9s | 2026-12-10T10:47:46Z |
 | pass | `research_archive/2026-11-21_urt_zpe_horizon_redshift/URT_HORIZON_BOOST_CERT.py` |  | 11.31s | 2026-12-10T10:47:57Z |
 | pass | `research_archive/2026-11-21_urt_zpe_horizon_redshift/URT_HORIZON_STRIP_CHECK.py` |  | 5.1s | 2026-12-10T10:48:14Z |
-| pass | `research_archive/2026-11-21_urt_zpe_infinite_flux/URT_BULK_LANCZOS_INDEPENDENT.py` |  | 0.21s | 2026-12-10T10:28:55Z |
-| pass | `research_archive/2026-11-21_urt_zpe_infinite_flux/URT_BULK_SIGN_EXACT_CERT.py` |  | 0.88s | 2026-12-10T10:28:55Z |
-| pass | `research_archive/2026-11-21_urt_zpe_interface/URT_ZPE_INTERFACE_CERT.py` |  | 0.33s | 2026-12-10T10:28:56Z |
+| pass | `research_archive/2026-11-21_urt_zpe_infinite_flux/URT_BULK_LANCZOS_INDEPENDENT.py` |  | 0.29s | 2026-12-10T20:12:17Z |
+| pass | `research_archive/2026-11-21_urt_zpe_infinite_flux/URT_BULK_SIGN_EXACT_CERT.py` |  | 1.03s | 2026-12-10T20:12:18Z |
+| pass | `research_archive/2026-11-21_urt_zpe_interface/URT_ZPE_INTERFACE_CERT.py` |  | 0.45s | 2026-12-10T20:12:19Z |
 | pass | `research_archive/2026-11-21_urt_zpe_lattice_area_law/URT_ZPE_FLUX_MOMENT_CERT.py` |  | 0.32s | 2026-12-10T11:25:52Z |
 | pass | `research_archive/2026-11-21_urt_zpe_lattice_area_law/URT_ZPE_LATTICE_AREA_CERT.py` |  | 0.32s | 2026-12-10T11:25:53Z |
 | pass | `research_archive/2026-11-21_urt_zpe_metric_response/URT_CARRIER_CREATION_THERMODYNAMICS_CERT.py` |  | 0.65s | 2026-12-10T10:48:14Z |
 | pass | `research_archive/2026-11-21_urt_zpe_metric_response/URT_ZPE_METRIC_RESPONSE_CERT.py` |  | 0.29s | 2026-12-10T10:48:15Z |
 | pass | `research_archive/2026-11-21_urt_zpe_mismatch_reaudit/URT_ZPE_MISMATCH_CERT_2026-11-21.py` |  | 0.35s | 2026-12-10T10:31:51Z |
 | pass | `research_archive/2026-11-21_urt_zpe_quantum_dynamics/URT_ZPE_QUANTUM_SEAM_DYNAMICS_CERT.py` |  | 0.24s | 2026-12-10T10:46:02Z |
-| pass | `research_archive/2026-11-21_urt_zpe_three_layer_refinement/URT_ZPE_REFINEMENT_CERT.py` |  | 0.11s | 2026-12-10T10:24:41Z |
+| pass | `research_archive/2026-11-21_urt_zpe_three_layer_refinement/URT_ZPE_REFINEMENT_CERT.py` |  | 0.16s | 2026-12-10T20:06:11Z |
 | pass | `research_archive/2026-11-22_q161dq_native_q96_charge_embedding/Q161DQ_NATIVE_Q96_CHARGE_EMBEDDING_NONUNIQUENESS_CERT.py` |  | 0.14s | 2026-12-10T10:42:25Z |
 | pass | `research_archive/2026-11-22_q161ds_native_plaquette_classes/Q161DS_NATIVE_PLAQUETTE_CLASSES.py` |  | 0.04s | 2026-12-10T10:58:19Z |
 | pass | `research_archive/2026-11-22_q161dt_native_berry_orientation/Q161DT_NATIVE_BERRY_ORIENTATION.py` |  | 0.07s | 2026-12-10T11:19:51Z |
 | pass | `research_archive/2026-11-22_urt_autonomous_join_energy_modular/cert.py` |  | 0.95s | 2026-12-10T11:33:53Z |
 | pass | `research_archive/2026-11-22_urt_integrated_physical_theory/cert.py` |  | 0.1s | 2026-12-10T11:09:35Z |
 | pass | `research_archive/2026-11-22_urt_minimal_clock_horizon/cert.py` |  | 0.01s | 2026-12-10T11:24:39Z |
-| pass | `research_archive/2026-11-22_urt_motion_entropy_feedback/cert.py` |  | 0.01s | 2026-12-10T04:35:52Z |
-| pass | `research_archive/2026-11-22_urt_physical_root_causes/cert.py` |  | 0.1s | 2026-12-10T10:28:39Z |
+| pass | `research_archive/2026-11-22_urt_motion_entropy_feedback/cert.py` |  | 0.02s | 2026-12-10T20:03:03Z |
+| pass | `research_archive/2026-11-22_urt_physical_root_causes/cert.py` |  | 0.15s | 2026-12-10T20:11:53Z |
 | pass | `research_archive/2026-11-22_urt_same_state_energy_entropy/cert.py` |  | 0.7s | 2026-12-10T11:09:36Z |
 | pass | `research_archive/2026-11-22_urt_zpe_bulk_work/cert.py` |  | 0.27s | 2026-12-10T10:59:34Z |
 | pass | `research_archive/2026-11-22_urt_zpe_consolidated_metric/cert.py` |  | 1.06s | 2026-12-10T10:59:36Z |
 | pass | `research_archive/2026-11-22_urt_zpe_dynamical_action/cert.py` |  | 1.12s | 2026-12-10T10:59:37Z |
-| pass | `research_archive/2026-11-22_urt_zpe_entropy_normalized_dynamics/cert.py` |  | 0.4s | 2026-12-10T10:24:41Z |
+| pass | `research_archive/2026-11-22_urt_zpe_entropy_normalized_dynamics/cert.py` |  | 0.57s | 2026-12-10T20:06:12Z |
 | pass | `research_archive/2026-11-22_urt_zpe_holonomy_reaction/cert.py` |  | 0.17s | 2026-12-10T11:28:37Z |
 | pass | `research_archive/2026-11-22_urt_zpe_idler_spectator_obstruction/cert.py` |  | 0.01s | 2026-12-10T11:17:47Z |
 | pass | `research_archive/2026-11-22_urt_zpe_local_gravity_response/cert.py` |  | 1.85s | 2026-12-10T10:41:38Z |
@@ -939,19 +940,19 @@
 | pass | `research_archive/2026-11-22_urt_zpe_native_commutator/cert.py` |  | 0.08s | 2026-12-10T10:49:38Z |
 | pass | `research_archive/2026-11-22_urt_zpe_native_connection_response/cert.py` |  | 0.19s | 2026-12-10T11:28:38Z |
 | pass | `research_archive/2026-11-22_urt_zpe_native_energy_current/cert.py` |  | 0.84s | 2026-12-10T11:03:20Z |
-| pass | `research_archive/2026-11-22_urt_zpe_native_local_quantum_seam/cert.py` |  | 0.14s | 2026-12-10T04:35:05Z |
+| pass | `research_archive/2026-11-22_urt_zpe_native_local_quantum_seam/cert.py` |  | 0.2s | 2026-12-10T19:59:52Z |
 | pass | `research_archive/2026-11-22_urt_zpe_native_local_quantum_seam/independent_jc_four_seam_bound.py` |  | 0.01s | 2026-12-10T10:41:38Z |
-| pass | `research_archive/2026-11-22_urt_zpe_native_local_quantum_seam/jc_test.py` |  | 0.38s | 2026-12-10T04:35:06Z |
+| pass | `research_archive/2026-11-22_urt_zpe_native_local_quantum_seam/jc_test.py` |  | 0.5s | 2026-12-10T20:01:53Z |
 | pass | `research_archive/2026-11-22_urt_zpe_native_local_seam_spectral_leakage/cert.py` |  | 0.09s | 2026-12-10T10:35:08Z |
 | pass | `research_archive/2026-11-22_urt_zpe_native_scale_phase/cert.py` |  | 2.14s | 2026-12-10T10:41:40Z |
 | pass | `research_archive/2026-11-22_urt_zpe_physical_discriminant/cert.py` |  | 0.3s | 2026-12-10T10:59:34Z |
 | pass | `research_archive/2026-11-22_urt_zpe_publication_audit/cert.py` |  | 0.35s | 2026-12-10T10:45:20Z |
-| pass | `research_archive/2026-11-22_urt_zpe_redshift_cosmology/cert.py` |  | 0.33s | 2026-12-10T10:24:41Z |
-| pass | `research_archive/2026-11-22_urt_zpe_shape_relaxation/cert.py` |  | 13.65s | 2026-12-10T04:30:56Z |
+| pass | `research_archive/2026-11-22_urt_zpe_redshift_cosmology/cert.py` |  | 0.48s | 2026-12-10T20:06:12Z |
+| pass | `research_archive/2026-11-22_urt_zpe_shape_relaxation/cert.py` |  | 15.63s | 2026-12-10T19:56:58Z |
 | pass | `research_archive/2026-11-23_full_five_circulation_feedback/FIVE_SOLID_FEEDBACK_CERT.py` |  | 0.35s | 2026-12-10T11:01:30Z |
-| pass | `research_archive/2026-11-23_gauge_reduced_hopf_circulation_gravity/GAUGE_REDUCED_HOPF_CIRCULATION_GRAVITY_CERT.py` |  | 0.44s | 2026-12-10T04:32:01Z |
-| pass | `research_archive/2026-11-23_hopf_urt_native_join/HOPF_NATIVE_JOIN_CERT.py` |  | 0.39s | 2026-12-10T10:27:34Z |
-| pass | `research_archive/2026-11-23_native_gravity_spin2_horizon/NATIVE_GRAVITY_SPIN2_HORIZON_CERT.py` |  | 0.71s | 2026-12-10T04:35:53Z |
+| pass | `research_archive/2026-11-23_gauge_reduced_hopf_circulation_gravity/GAUGE_REDUCED_HOPF_CIRCULATION_GRAVITY_CERT.py` |  | 0.56s | 2026-12-10T19:58:26Z |
+| pass | `research_archive/2026-11-23_hopf_urt_native_join/HOPF_NATIVE_JOIN_CERT.py` |  | 0.58s | 2026-12-10T20:10:12Z |
+| pass | `research_archive/2026-11-23_native_gravity_spin2_horizon/NATIVE_GRAVITY_SPIN2_HORIZON_CERT.py` |  | 0.88s | 2026-12-10T20:03:04Z |
 | pass | `research_archive/2026-11-23_native_hidden_stress_interface/NATIVE_HIDDEN_STRESS_INTERFACE_CERT.py` |  | 0.61s | 2026-12-10T10:58:41Z |
 | pass | `research_archive/2026-11-23_native_weak_charge_background/NATIVE_WEAK_CHARGE_BACKGROUND_CERT.py` |  | 0.59s | 2026-12-10T11:21:18Z |
 | pass | `research_archive/2026-11-23_q161eg_native_plaquette_volume/Q161EG_NATIVE_PLAQUETTE_VOLUME.py` |  | 0.09s | 2026-12-10T11:39:11Z |
@@ -962,12 +963,12 @@
 | pass | `research_archive/2026-11-24_coupled_curl_vertex_bifurcation/COUPLED_CURL_VERTEX_BIFURCATION_CERT.py` |  | 3.46s | 2026-12-10T10:39:14Z |
 | pass | `research_archive/2026-11-24_face_harmonic_invariant_flow/FACE_HARMONIC_INVARIANT_FLOW_CERT.py` |  | 1.25s | 2026-12-10T10:47:43Z |
 | pass | `research_archive/2026-11-24_h64_clock_markov_obstruction/H64_CLOCK_MARKOV_OBSTRUCTION_CERT.py` |  | 0.36s | 2026-12-10T10:37:47Z |
-| pass | `research_archive/2026-11-24_h64_relaxation_lyapunov/H64_RELAXATION_LYAPUNOV_CERT.py` |  | 0.65s | 2026-12-10T04:29:22Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/audit/2026-11-28_SIGNED_CUMULATIVE_QUARTIC_COST.py` |  | 0.24s | 2026-12-10T10:27:34Z |
+| pass | `research_archive/2026-11-24_h64_relaxation_lyapunov/H64_RELAXATION_LYAPUNOV_CERT.py` |  | 1.16s | 2026-12-10T19:54:44Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/audit/2026-11-28_SIGNED_CUMULATIVE_QUARTIC_COST.py` |  | 0.37s | 2026-12-10T20:10:13Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/audit/verify_2026_11_27_common_root_identity.py` |  | 4.26s | 2026-12-10T10:29:46Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/audit/verify_run40_tame_scalar.py` |  | 0.62s | 2026-12-10T11:28:27Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/compact/RUN92_FINITE_KERNEL_CRT.py` |  | 0.12s | 2026-12-10T11:20:02Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/rh_disk_typed_projection.py` |  | 2.26s | 2026-12-10T10:27:48Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/dependencies/rh_disk_typed_projection.py` |  | 3.45s | 2026-12-10T20:10:34Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/LEAVES_I_PN_scripts_bundle.py` |  | 0.01s | 2026-12-10T11:01:30Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/RUN2_green_exact_checks.py` |  | 0.59s | 2026-12-10T10:31:51Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/RUN3_generators_bundle.py` |  | 0.01s | 2026-12-10T10:47:57Z |
@@ -976,7 +977,7 @@
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/RUN5_scripts_bundle.py` |  | 0.01s | 2026-12-10T11:01:30Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/RUN6_scripts_bundle.py` |  | 0.01s | 2026-12-10T11:01:30Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/RUN7_scripts_bundle.py` |  | 0.01s | 2026-12-10T11:32:52Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/RUN8_scripts_bundle.py` |  | 0.01s | 2026-12-10T10:27:48Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/RUN8_scripts_bundle.py` |  | 0.01s | 2026-12-10T20:10:34Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/green_regular_character/green_exact_checks.py` |  | 4.71s | 2026-12-10T11:32:57Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/native_family_existence/06_zero_free_regions/constants_check.py` |  | 0.02s | 2026-12-10T10:48:09Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/grok_swarm/native_family_existence/07_local_zero_sum_and_analytic_bounds/constants_check.py` |  | 0.03s | 2026-12-10T10:48:09Z |
@@ -991,7 +992,7 @@
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/URT_CM_CENTERED_JET_TEST.py` |  | 0.69s | 2026-12-10T10:46:03Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/URT_CONGRUENCE_AVERAGE_TEST.py` |  | 0.94s | 2026-12-10T10:42:26Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/URT_GRAPH_FOURIER_SMITH_TEST.py` |  | 0.11s | 2026-12-10T11:12:14Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/URT_GRID_CONDUCTOR_TEST.py` |  | 2.84s | 2026-12-10T10:27:37Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/URT_GRID_CONDUCTOR_TEST.py` |  | 4.38s | 2026-12-10T20:10:17Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/URT_ORIENTED_DENOMINATOR_TEST.py` |  | 0.1s | 2026-12-10T11:00:45Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/assemble_c2_single_witness.py` |  | 0.03s | 2026-12-10T11:36:07Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/integration/compressed_graph_input.py` |  | 0.04s | 2026-12-10T10:46:03Z |
@@ -1010,21 +1011,21 @@
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_conductor_dvd_from_factorization.py` |  | 0.06s | 2026-12-10T10:47:41Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_conductor_product_lcm_bound.py` |  | 0.14s | 2026-12-10T11:39:51Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_conductor_zpow_inverse.py` |  | 5.0s | 2026-12-10T11:32:05Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_count_escape_twist_selection.py` |  | 0.02s | 2026-12-10T04:30:42Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_count_escape_twist_selection.py` |  | 0.02s | 2026-12-10T19:56:42Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_aut_twist_invariance.py` |  | 0.03s | 2026-12-10T11:39:11Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_bool_split_obstruction.py` |  | 0.02s | 2026-12-10T10:59:34Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_dual_twist_invariance.py` |  | 0.56s | 2026-12-10T10:28:56Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_exact_aggregation.py` |  | 1.13s | 2026-12-10T04:36:39Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_levelat_twist_reduction.py` |  | 0.02s | 2026-12-10T10:28:39Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_dual_twist_invariance.py` |  | 0.92s | 2026-12-10T20:12:20Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_exact_aggregation.py` |  | 1.47s | 2026-12-10T20:04:08Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_levelat_twist_reduction.py` |  | 0.03s | 2026-12-10T20:11:53Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_levelaway_twist_support.py` |  | 0.02s | 2026-12-10T10:31:51Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_potcrys_premise_weakening.py` |  | 0.02s | 2026-12-10T04:30:42Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countq_potcrys_premise_weakening.py` |  | 0.03s | 2026-12-10T19:56:42Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_countv_arith.py` |  | 3.12s | 2026-12-10T11:00:33Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_dyadic_weighted_count_escape.py` |  | 0.16s | 2026-12-10T10:31:52Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_ext_iff_units_map_provenance.py` |  | 0.13s | 2026-12-10T10:40:34Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_factors_through_gcd_crt.py` |  | 0.07s | 2026-12-10T10:31:52Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_factors_through_kernel_criterion.py` |  | 0.04s | 2026-12-10T10:35:08Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_factors_through_monotonicity.py` |  | 0.05s | 2026-12-10T10:35:08Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_fixed_class_budget_failure.py` |  | 6.25s | 2026-12-10T10:26:21Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_fixed_class_budget_failure.py` |  | 9.38s | 2026-12-10T20:08:22Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_ind_drop_conductor_descent.py` |  | 0.09s | 2026-12-10T11:39:11Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_ind_unique_primitive_character_uniqueness.py` |  | 0.67s | 2026-12-10T11:23:53Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_joint_witness_count.py` |  | 0.09s | 2026-12-10T11:34:41Z |
@@ -1035,11 +1036,11 @@
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_open_kernel_potcrys.py` |  | 0.03s | 2026-12-10T11:28:27Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_outer_shell_l2_resolvent.py` |  | 2.05s | 2026-12-10T10:55:10Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_pair_ex_assembly.py` |  | 0.03s | 2026-12-10T11:03:20Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_pair_exists_witness.py` |  | 0.02s | 2026-12-10T10:26:21Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_pair_exists_witness.py` |  | 0.02s | 2026-12-10T20:08:22Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_pair_share_nested_density.py` |  | 0.13s | 2026-12-10T10:40:36Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_prime_node_reverse_transfer.py` |  | 0.56s | 2026-12-10T11:25:04Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_rootsum_factor_sharpness.py` |  | 0.03s | 2026-12-10T11:25:24Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run115_two_stage_budget.py` |  | 0.14s | 2026-12-10T04:30:42Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run115_two_stage_budget.py` |  | 0.18s | 2026-12-10T19:56:43Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run134_tau_z_galois_difference.py` |  | 0.21s | 2026-12-10T10:58:41Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run135_chart_z_divisibility.py` |  | 0.21s | 2026-12-10T11:03:20Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_run136_radius_projection_and_span.py` |  | 1.1s | 2026-12-10T10:56:15Z |
@@ -1047,18 +1048,18 @@
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_selected_severity_collapse.py` |  | 0.01s | 2026-12-10T11:34:04Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_stage1_bad_goodq_share.py` |  | 0.04s | 2026-12-10T10:57:07Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_stage2_bad_goodd_share.py` |  | 0.13s | 2026-12-10T10:47:41Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_tail_failure_mass.py` |  | 0.07s | 2026-12-10T10:27:37Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_twist_prim_jacobi_conductor.py` |  | 0.04s | 2026-12-10T10:28:56Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_uf_phi_envelope.py` |  | 0.66s | 2026-12-10T10:27:38Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_tail_failure_mass.py` |  | 0.11s | 2026-12-10T20:10:17Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_twist_prim_jacobi_conductor.py` |  | 0.06s | 2026-12-10T20:12:20Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/math/verify_uf_phi_envelope.py` |  | 1.03s | 2026-12-10T20:10:18Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/galois_representations/RUN96_COMPACT_CYCLOTOMIC_SHELL_SELECTOR.py` |  | 0.1s | 2026-12-10T11:26:43Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/kernel_extractor/compact/RUN111_SUBTRACTIVE_GATE_HANDOFF.py` |  | 2.45s | 2026-12-10T11:37:15Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN109_NARROW_WINDOW_AND_MULTIPLACE_RECEIPT.py` |  | 0.21s | 2026-12-10T11:26:43Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/landau_criterion/RUN114_CAYLEY_PRIME_COEFFICIENT.py` |  | 0.63s | 2026-12-10T10:49:39Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RH_FULL_SOURCE_SCAN.py` |  | 0.03s | 2026-12-10T10:27:38Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RH_FULL_SOURCE_SCAN_TEST.py` |  | 0.06s | 2026-12-10T10:27:38Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RH_FULL_SOURCE_SCAN.py` |  | 0.04s | 2026-12-10T20:10:19Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/RH_FULL_SOURCE_SCAN_TEST.py` |  | 0.09s | 2026-12-10T20:10:19Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/cache_certificate.py` |  | 6.04s | 2026-12-10T11:27:06Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/csr_builder_certificate.py` |  | 0.3s | 2026-12-10T11:27:55Z |
-| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/disk_csr.py` |  | 0.29s | 2026-12-10T10:27:48Z |
+| pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/disk_csr.py` |  | 0.51s | 2026-12-10T20:10:34Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/run27_dyadic.py` |  | 4.4s | 2026-12-10T11:22:50Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/on_acceleration/run31_twosided.py` |  | 4.26s | 2026-12-10T10:45:28Z |
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/specialists/prime_window/RUN115_UNIT_COLLISION_CHECK.py` |  | 2.05s | 2026-12-10T10:49:41Z |
@@ -1069,7 +1070,7 @@
 | pass | `research_archive/2026-11-24_lean_rh_translation_swarm/structure/rh_scc_schedule.py` |  | 0.51s | 2026-12-10T11:32:57Z |
 | pass | `research_archive/2026-11-24_mixed_vortex_kms_entropy/MIXED_VORTEX_KMS_ENTROPY_CERT.py` |  | 4.6s | 2026-12-10T11:03:25Z |
 | pass | `research_archive/2026-11-27_left_to_solve/A068991_FINITE_SANITY.py` |  | 1.85s | 2026-12-10T11:00:50Z |
-| pass | `research_archive/2026-11-27_left_to_solve/A396949_EXACT_CHECKS.py` |  | 0.07s | 2026-12-10T04:30:43Z |
+| pass | `research_archive/2026-11-27_left_to_solve/A396949_EXACT_CHECKS.py` |  | 0.08s | 2026-12-10T19:56:43Z |
 | pass | `research_archive/2026-11-27_left_to_solve/ROUND_14_CERTIFICATES/mo198816_exact_check.py` |  | 0.04s | 2026-12-10T11:19:09Z |
 | pass | `research_archive/2026-11-27_left_to_solve/ROUND_14_KNOWN_PRIOR/a401715_exact_reduction_certificate.py` |  | 0.03s | 2026-12-10T11:19:09Z |
 | pass | `research_archive/2026-11-27_left_to_solve/a401895_antiperiod_identity_check.py` |  | 0.04s | 2026-12-10T11:39:12Z |
@@ -1097,12 +1098,11 @@
 | pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_relational_clock.py` |  | 0.4s | 2026-12-10T10:58:44Z |
 | pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_relativistic_proper_clock.py` |  | 1.03s | 2026-12-10T10:33:52Z |
 | pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_resonant_scattering.py` |  | 3.37s | 2026-12-10T11:11:32Z |
-| pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_spatial_gauge_metric_clock.py` |  | 15.91s | 2026-12-10T04:35:22Z |
-| pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_symmetry_protection.py` |  | 0.07s | 2026-12-10T10:24:42Z |
+| pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_spatial_gauge_metric_clock.py` |  | 23.96s | 2026-12-10T20:02:17Z |
+| pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_symmetry_protection.py` |  | 0.11s | 2026-12-10T20:06:12Z |
 | pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_topological_metric_no_go.py` |  | 0.11s | 2026-12-10T11:39:53Z |
 | pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/log_time_velocity_locking.py` |  | 16.77s | 2026-12-10T10:32:16Z |
 | pass | `research_archive/2026-12-01_rh_light_cone_prime_spirals/pg158_native_exterior_stable_graph.py` |  | 9.16s | 2026-12-10T10:39:11Z |
-| pass | `research_archive/2026-12-02_q168_p8_second_law_beta3/Q168_P8_SECOND_LAW.py` |  | 93.57s | 2026-12-10T10:26:15Z |
 | pass | `research_archive/2026-12-02_q169_p8_second_law_uniform_beta/Q169_P8_SECOND_LAW_UNIFORM.py` |  | 21.06s | 2026-12-10T10:53:41Z |
 | pass | `research_archive/2026-12-02_q173_p8_negative_beta_chi2/Q173_P8_NEG_BETA.py` |  | 28.76s | 2026-12-10T10:38:16Z |
 | pass | `research_archive/2026-12-03_q176_beta_shape/Q176_TILT_PROBE.py` |  | 17.17s | 2026-12-10T11:28:12Z |
@@ -1111,17 +1111,17 @@
 | pass | `research_archive/2026-12-08_angular_response_identifiability/icosahedron_five_rolls.py` |  | 0.02s | 2026-12-10T10:33:47Z |
 | pass | `research_archive/2026-12-08_angular_response_identifiability/nov7_equilibrium_check.py` |  | 0.41s | 2026-12-10T10:33:47Z |
 | pass | `research_archive/2026-12-08_empirical_spoke_tests/verify.py` |  | 0.94s | 2026-12-10T11:14:43Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/gold/radial_check.py` |  | 0.02s | 2026-12-10T04:32:42Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/conditional_repeat.py` |  | 0.26s | 2026-12-10T04:32:42Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/current_distance_bound.py` |  | 1.1s | 2026-12-10T04:32:43Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/radial_check.py` |  | 16.61s | 2026-12-10T04:33:00Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/sign_blind_check.py` |  | 0.29s | 2026-12-10T04:33:00Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/verify.py` |  | 0.86s | 2026-12-10T04:33:01Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/orientation_control/check_d12.py` |  | 1.46s | 2026-12-10T04:33:03Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/orientation_control/known_faces.py` |  | 1.12s | 2026-12-10T04:33:04Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/persistence_test.py` |  | 0.17s | 2026-12-10T04:33:04Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/stroke_bounds.py` |  | 0.1s | 2026-12-10T04:33:04Z |
-| pass | `research_archive/2026-12-08_icosahedral_cage_data/verify.py` |  | 0.03s | 2026-12-10T04:33:04Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/gold/radial_check.py` |  | 0.02s | 2026-12-10T19:59:22Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/conditional_repeat.py` |  | 0.32s | 2026-12-10T19:59:22Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/current_distance_bound.py` |  | 1.47s | 2026-12-10T19:59:23Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/radial_check.py` |  | 22.25s | 2026-12-10T19:59:46Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/sign_blind_check.py` |  | 0.35s | 2026-12-10T19:59:46Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/model/verify.py` |  | 1.15s | 2026-12-10T19:59:47Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/orientation_control/check_d12.py` |  | 1.7s | 2026-12-10T19:59:49Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/orientation_control/known_faces.py` |  | 1.35s | 2026-12-10T19:59:50Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/persistence_test.py` |  | 0.21s | 2026-12-10T19:59:50Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/stroke_bounds.py` |  | 0.1s | 2026-12-10T19:59:50Z |
+| pass | `research_archive/2026-12-08_icosahedral_cage_data/verify.py` |  | 0.04s | 2026-12-10T19:59:51Z |
 | pass | `research_archive/2026-12-08_spoke_return_current/angular_static_spatial_signature.py` |  | 0.04s | 2026-12-10T10:51:09Z |
 | pass | `research_archive/2026-12-08_spoke_return_current/chiral_spoke_response.py` |  | 4.67s | 2026-12-10T10:51:14Z |
 | pass | `research_archive/2026-12-08_spoke_return_current/equal_flux_check.py` |  | 0.29s | 2026-12-10T10:51:14Z |
