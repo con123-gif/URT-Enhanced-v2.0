@@ -73,5 +73,5 @@ PASS D1 per-element h_n from native traces = h_n from the class characteristic p
 PASS D2 the whole (p,q) table, p+q <= 4, follows from H8 = 4_(-) + 4_(+) alone (class-data Molien)
 PASS A16 rotation character on the 12 vertices is (12, 0, 0, 2, 2) = 1 + 3 + 3' + 5
 
-39/39 checks passed in 0.3 s
+39/39 checks passed in 0.4 s
 REVIEW CERTIFICATE s1.map_spec part (ii): all checks passed (exact; executed where this script runs)
