@@ -1,0 +1,62 @@
+# S1 additive proof: exact finite-grid connected response positivity
+12 December 2026. Conditional scalar canonical action of REPORT.md, not physical Maxwell response. Strengthens continuum positivity to the actual symmetric Trotter time grid, without analytic continuation.
+
+At fixed spatial ring, retain active ordinary and hidden real oscillator coordinates. Their confining real potential includes the declared spatial holonomy and portal/contact; the temporal finite difference is the Gaussian kinetic kernel. With T=e^(-dK/2)e^(-dV)e^(-dK/2), T is positive self-adjoint. Constant-in-space independent hidden quartet rotations U(a)=exp(i a L) commute with K and with spatial quadratic hidden terms; hence replacing portal source by a phase is represented (up to sign convention for L) by T(a)=U(a) T U(a)^*. No other temporal terms or local Gauss projection introduced. Assume trace class powers and finite differentiated traces; finite matrix proof below is unconditional. On the confining active scalar model these moments may be established from the Gaussian kinetic and bounded-below polynomial potential; rigorous infinite-dimensional trace-differentiation remains V1 review. Spectator flat zero modes cannot be assumed to have finite independent trace.
+
+Let Z=Tr T^M, D=i[L,T], E=-[L,[L,T]]. For f_t arbitrary real periodic probe define F(e)=-log Tr prod_t T(e f_t). Since Tr(D T^(M-1))=0, the disconnected first-order term vanishes, and
+ F''(0)=c sum_t f_t^2 - sum_{t=0}^{M-1} sum_{s=1}^{M-1} f_t f_(t+s) C_s,
+ c=-Tr(E T^(M-1))/Z, C_s=Tr(D T^(s-1) D T^(M-s-1))/Z.
+The exact constant rotation identity gives c=sum_s C_s. C_s=C_(M-s)>=0 since T>=0 and D Hermitian: C_s=||T^((s-1)/2) D T^((M-s-1)/2)||_HS^2/Z. Consequently
+ F''(0)=1/2 sum_t sum_s C_s (f_t-f_(t+s))² >=0.
+For a normalized Fourier probe (RMS 1), F''=M sum_s (1-cos(2pi j s/M)) C_s. If T strictly positive and D nonzero, C_s>0, hence strict for any nonconstant f. Any fixed linear combination of the two relative generators is covered, proving PSD matrix at each probe. This is the finite-grid analogue of spectral current Ward positivity, not the positivity of a bare gauge Hessian. In eigenbasis of T, C_s=Z^-1 sum_ij (lambda_i-lambda_j)^2 |L_ij|² lambda_i^(s-1) lambda_j^(M-s-1). Full T spectra still absent and no physical gauge current identified.
+
+Independent executed 7x7 random Hermitian-generator positive-transfer diagnostic compares direct matrix differentiated trace, eigenbasis pair sum, and central finite difference of exact twisted products for M4,8,16. Max matrix/spectral error 1e-13; FD error 3.21e-6; constant Ward residual 8.89e-16. No targets, model fits, empirical claims or native geometry replaced. This proves a finite-grid identity useful for interpreting the actual S1 Schur connected response, not independent proof of a physical pole. Next: use J1's actual positive screw trace and local charged generator; if screw translation commutes with the generator, determine whether inserted S factors invalidate C_s positivity, rather than silently applying the periodic proof. Owner S1/J1, checker V1/R1. Closure: positive conserved common-action transverse current and physical normalized pole at controlled spatial/time limits. RH and schedules unchanged.
+
+Publication receipt for primary report and replay: commit eb77f573d4eea2f4a4f0775e15640d8438d4b3fe (report blob 4c9033a798ff7238c32fbc4353d53ad22165fc5d), b1c4a3559904d7e66c9264511098cdab7a689491 (replay blob cd4f19110396f2c5ec779bbcc462ec72106526f5); both exact connector readback matched. Replay SHA256 1bc3f8f87ffae6275f4a5751057034469765b4dd717a8fc908ce3e915f994b71. Private checkpoint and base64/report uploads succeeded. Last supplemental calculation 19:14:38 UTC, approximately 466 seconds since pickup; not ten active minutes, actual active time and 80% ratio unmetered. No idle padding, no qualifying manager-reviewed physical breakthrough.
+
+BEGIN_PYTHON discrete_ward.py
+"""Exact finite-grid transfer phase response identity, numerical independent matrix replay."""
+import numpy as np
+from scipy.linalg import expm,eigh
+rng=np.random.default_rng(20261212)
+# Diagnostic finite matrix, not geometry; positive selfadjoint T and Hermitian generators.
+n=7; X=rng.normal(size=(n,n))+1j*rng.normal(size=(n,n)); H=X@X.conj().T/n
+T=expm(-H/3); X=rng.normal(size=(n,n))+1j*rng.normal(size=(n,n)); L=(X+X.conj().T)/2
+la,U=eigh(T); Lb=U.conj().T@L@U; Tp=1j*(L@T-T@L); Tpp=1j*(L@Tp-Tp@L)
+for M in (4,8,16):
+ p=[np.linalg.matrix_power(T,s) for s in range(M+1)]; Z=np.trace(p[M]).real
+ C=np.array([np.trace(Tp@p[s-1]@Tp@p[M-s-1]).real/Z for s in range(1,M)])
+ contact=-np.trace(Tpp@p[M-1]).real/Z
+ print('M',M,'Z',Z,'contact',contact,'Ward',contact-C.sum(),'min C',C.min())
+ for j in (0,1,2):
+  f=np.cos(2*np.pi*j*np.arange(M)/M); f/=np.sqrt(np.mean(f*f))
+  K=sum(C[s-1]*np.sum((f-np.roll(f,s))**2)/2 for s in range(1,M))
+  kspec=0.
+  for a in range(n):
+   for b in range(n):
+    c=(la[a]-la[b])**2*abs(Lb[a,b])**2/Z
+    for s in range(1,M):kspec+=c*la[a]**(s-1)*la[b]**(M-s-1)*np.sum((f-np.roll(f,s))**2)/2
+  def F(e):
+   P=np.eye(n,dtype=complex)
+   for v in f:
+    u=expm(1j*e*v*L);P=P@u@T@u.conj().T
+   return -np.log(np.trace(P).real)
+  e=.0001;fd=(F(e)+F(-e)-2*F(0))/e**2
+  print(' j',j,'K',K,'spectral',kspec,'FD',fd,'err',abs(K-fd));assert abs(K-kspec)<1e-10 and abs(K-fd)<1e-4
+
+END_PYTHON
+BEGIN_OUTPUT
+M 4 Z 2.8418959407044704 contact 3.2909377389128185 Ward 0.0 min C 0.7855575871843772
+ j 0 K 0.0 spectral 0.0 FD 0.0 err 0.0
+ j 1 K 16.30598130438878 spectral 16.30598130438879 FD 16.30598016610918 err 1.1382796003545081e-06
+ j 2 K 20.043041213827532 spectral 20.04304121382755 FD 20.04303971681054 err 1.4970169921468823e-06
+M 8 Z 2.066153693818441 contact 3.943781645265706 Ward 0.0 min C 0.19387025963600515
+ j 0 K 0.0 spectral 0.0 FD 0.0 err 0.0
+ j 1 K 22.508757381389817 spectral 22.508757381389792 FD 22.508756369887806 err 1.011502011039056e-06
+ j 2 K 37.264275559169846 spectral 37.264275559169846 FD 37.26427235672958 err 3.2024402685237874e-06
+M 16 Z 1.3495211242185727 contact 4.2526753418159275 Ward -8.881784197001252e-16 min C 0.031589586301806714
+ j 0 K 0.0 spectral 0.0 FD -3.3306690738754696e-08 err 3.3306690738754696e-08
+ j 1 K 22.986670720169286 spectral 22.986670720169222 FD 22.986669978575236 err 7.415940501687146e-07
+ j 2 K 48.84330667400928 spectral 48.84330667400919 FD 48.843303579459985 err 3.0945492923706297e-06
+
+END_OUTPUT
