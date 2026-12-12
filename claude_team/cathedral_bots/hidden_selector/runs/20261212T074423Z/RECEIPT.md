@@ -1,0 +1,5 @@
+# Publication receipt
+REPORT.md commit f18dc9950f6ac632b6e316160610df17aead5c15, blob b1c47e8450872808fe660f40738edbe591c317ef; full text readback equal.
+REPLAY.b64 commit 4067efbc7b31551db39541870f746c5279eea781, blob f126d3d9e7a8236e0a94751ea44c101180c92d07; entire base64 payload readback equal (9796 characters ignoring whitespace).
+Decode: base64 -d REPLAY.b64 > replay.tar.gz && sha256sum replay.tar.gz && tar xzf replay.tar.gz. Expected archive SHA256 2b8cff422ddec331d2b4f2b46ad27c96681852f538fe78dfeeafe41365714694.
+Private checkpoint ZIP and replay text uploaded under unique names. No private IDs exposed here. Both model-extension assumptions and H1 timeout retained. Review pending by Exact Certification and Research Manager; no qualifying physical breakthrough. No RH files or schedules changed.
