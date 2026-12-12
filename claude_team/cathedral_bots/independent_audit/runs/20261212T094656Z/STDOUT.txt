@@ -1,0 +1,79 @@
+=== belt_audit.py ===
+vertices, cosets, belts, modular root: 120 12 10 6
+exact ranks by winding: [[4], [6], [6], [6], [6], [0], [6], [6], [6], [6]] frame projector rank: 5
+leakage coefficient after total dephasing: 12.0
+t, leakage p=0,1/4,1/2,1: 0.001 [-7.3974107708385e-23, 2.9999720001130668e-06, 5.999944000226134e-06, 1.1999888000452265e-05]
+t, leakage p=0,1/4,1/2,1: 0.01 [-8.844870342737629e-21, 0.0002997201130406438, 0.0005994402260812877, 0.0011988804521625754]
+t, leakage p=0,1/4,1/2,1: 0.1 [-7.771133859277365e-19, 0.027310502528498967, 0.05462100505699794, 0.10924201011399588]
+t, leakage p=0,1/4,1/2,1: 0.5 [1.1243562711750909e-18, 0.04725285039405624, 0.09450570078811246, 0.18901140157622492]
+t, leakage p=0,1/4,1/2,1: 1.0 [7.421961294737211e-18, 0.0740065847329453, 0.14801316946589055, 0.2960263389317811]
+total dephased t^4 coefficient: -112
+chirality mixture, signed current: 0 -0.577350269189626
+chirality mixture, signed current: 0.25 -0.288675134594813
+chirality mixture, signed current: 0.5 0.0
+chirality mixture, signed current: 0.75 0.288675134594813
+chirality mixture, signed current: 1 0.577350269189626
+PASS; no measured data or native kinetic identification
+continuous rate/time/leak/(4 rate t^3): 0.25 0.001 9.998694102238378e-10 0.9998694102238378
+continuous rate/time/leak/(4 rate t^3): 0.25 0.01 9.981919308550012e-07 0.998191930855001
+continuous rate/time/leak/(4 rate t^3): 0.25 0.1 0.0009339808030606861 0.9339808030606859
+continuous rate/time/leak/(4 rate t^3): 1 0.001 3.997978213260104e-09 0.9994945533150259
+continuous rate/time/leak/(4 rate t^3): 1 0.01 3.977833797941206e-06 0.9944584494853014
+continuous rate/time/leak/(4 rate t^3): 1 0.1 0.0036007188214615482 0.9001797053653868
+continuous rate/time/leak/(4 rate t^3): 4 0.001 1.5967948979199324e-08 0.9979968111999576
+continuous rate/time/leak/(4 rate t^3): 4 0.01 1.5675059158356594e-05 0.9796911973972869
+continuous rate/time/leak/(4 rate t^3): 4 0.1 0.012463334246169782 0.7789583903856112
+continuous cubic coefficient = 4*gamma; single pulse quadratic = 12*p
+=== native_readout.py ===
+native vertex stiffness E6 multiplicity: 8
+native E6 portal rank: 5
+native coherent eigen residual: 1.0265747861897497e-15
+stiffness as Schrodinger generator (declared) local/other/total: 0.1833850936669187 1.3333333333333337 1.5167184270002525
+time/total-dephased leakage: 0.001 1.5167150192109404e-06
+time/total-dephased leakage: 0.01 0.00015163776819482815
+time/total-dephased leakage: 0.1 0.014829808184220854
+time/total-dephased leakage: 0.5 0.21279655038030443
+time/total-dephased leakage: 1 0.15696129626286512
+positive frequency square root (declared) local/other/total: 0.01944721037563582 0.11891221599189183 0.13835942636752765
+time/total-dephased leakage: 0.001 1.383593812489856e-07
+time/total-dephased leakage: 0.01 1.3835491458881068e-05
+time/total-dephased leakage: 0.1 0.0013790900272231477
+time/total-dephased leakage: 0.5 0.031886216191882505
+time/total-dephased leakage: 1 0.10016128442143281
+exact native K coefficient: 21/5 - 6*sqrt(5)/5 1.5167184270002523
+PASS; two kinetic alternatives, neither selected
+=== portal_audit.py ===
+raw dipole-quadrupole cross Gram norm: 1.8856180831641276
+whitening changes portal but not input projector: {'native': 0.0, 'dipole-first': 0.09740425541757959, 'quadrupole-first': 0.15106086604714763}
+native coherent powers min/max: [5.88022723e-06 1.29167210e-02] [0.0001627  0.01303075] site-prepared ensemble min/max: [2.32208127e-04 2.26356673e-05] [2.32208127e-04 2.26356673e-05]
+native equal-gain conditional history P5 power fraction min/max: 0.9896698742429694 0.9996404323614168
+dipole-first coherent powers min/max: [2.16868363e-32 1.29419439e-02] [4.35253630e-32 1.30539864e-02] site-prepared ensemble min/max: [2.03661472e-04 5.38959366e-05] [2.03661472e-04 5.38959366e-05]
+dipole-first equal-gain conditional history P5 power fraction min/max: 1.0 1.0
+quadrupole-first coherent powers min/max: [3.86322673e-05 1.27785471e-02] [0.00105094 0.01290355] site-prepared ensemble min/max: [2.89515233e-04 5.02248735e-06] [2.89515233e-04 5.02248735e-06]
+quadrupole-first equal-gain conditional history P5 power fraction min/max: 0.9362532475640568 0.9976169809959223
+PASS: portal orthogonal flag changes channel even though input subspace fixed; no Delta, fitted inputs, physical channel ID
+=== analytic_leak.py ===
+lift t, closed form, exact matrix: 0.001 1.1999888000452265e-05 1.199988800045226e-05
+lift t, closed form, exact matrix: 0.01 0.0011988804521625754 0.001198880452162575
+lift t, closed form, exact matrix: 0.1 0.10924201011399587 0.10924201011399585
+lift t, closed form, exact matrix: 0.5 0.1890114015762248 0.1890114015762249
+lift t, closed form, exact matrix: 1.0 0.29602633893178104 0.2960263389317809
+lift t, closed form, exact matrix: 2.0 0.11208149460841091 0.11208149460841103
+native power, t, local, intersolid, residual: 1.0 0.001 1.8338465927951413e-07 1.3333303599168584e-06 1.456684911040583e-17
+native power, t, local, intersolid, residual: 1.0 0.01 1.833416602590154e-05 0.00013330360216891787 8.61940727125976e-18
+native power, t, local, intersolid, residual: 1.0 0.1 0.0017909472522249902 0.013038860931995855 7.15573433840433e-18
+native power, t, local, intersolid, residual: 1.0 0.5 0.02584811550577485 0.18694843487452967 1.0755285551056204e-16
+native power, t, local, intersolid, residual: 1.0 1.0 0.042734459024986425 0.11422683723787899 4.440892098500626e-16
+native power, t, local, intersolid, residual: 1.0 2.0 0.13551311644973119 0.2699341531767233 8.604228440844963e-16
+native power, t, local, intersolid, residual: 0.5 0.001 1.94471994335e-08 1.189121818327236e-07 1.7237954274682465e-17
+native power, t, local, intersolid, residual: 0.5 0.01 1.944611618839099e-06 1.1890879840057805e-05 1.5827657652393856e-17
+native power, t, local, intersolid, residual: 0.5 0.1 0.0001933805475326885 0.001185709479690452 7.37257477290143e-18
+native power, t, local, intersolid, residual: 0.5 0.5 0.004218238014450317 0.0276679781774321 9.367506770274758e-17
+native power, t, local, intersolid, residual: 0.5 1.0 0.010861115485679187 0.08930016893575365 4.163336342344337e-17
+native power, t, local, intersolid, residual: 0.5 2.0 0.00959967555498919 0.1587798978067394 5.551115123125783e-17
+PASS analytic leakage, no physical clock selected
+=== tomography.py ===
+dark qubit tomography 2000 density matrices max Frobenius error: 1.658850305391745e-15
+every ring bond current residual: 6.661338147750939e-16
+max simulated single-shot variance bound factor for z: 5.919004537580071 rigorous universal bound 8
+sharper analytic variance factor <=6; phase Fourier estimator complex MSE <=1/N
