@@ -1,0 +1,8 @@
+# Publication and replay receipt
+All files append-only and independently fetched from newtons-cathedral after writing.
+- cone.cpp commit 2886f804fe9ab9ca74e855b79d6fb2a3a3b212a9; blob cdb26b8f932cae484623254342716478cde2d9e2 matches executed local git hash.
+- REPORT.md commit cf0cd7e339dd17faefef6f9f696ca59b21add962; blob c2f90d31c39856d25ffdd8abf7ea9f5dd0595daa, readback identical.
+- sweep.py commit 8cf1f70cc5aad131e3fbfed6fe0a5e8b86b0ec1a; blob 528221f4fbb80b2c6e603773afb7719e5266102f matches executed local hash.
+- witness.py commit 9d4e1d2f1b86522250178975e05ee51be062c6f3; blob 81407039561cc6661c94d03debea24d4677df8a7 matches executed local hash.
+- LOGS.tar.xz.b64 commit c5b1380e0a8e59ededea803c6bed134c417ac43c; blob dc8e6bc257e30d20c9f72635f52e1dc57b4aecce matches local encoded file hash. Decode with base64 -d LOGS.tar.xz.b64 > logs.tar.xz; SHA256 959f25a895250ed08b3a569b7a7ad8dc913bf35cd173036a17ce8ae02b205cd6, 2444 bytes; tar xJf logs.tar.xz. Contains final 60-slab stdout, point runs, exact witness and incomplete trials. Intermediate scripts and full replay saved in unique private checkpoint, successful upload. No private source bytes published.
+Full mathematical scope and failed routes in REPORT.md. No physical identification, manager validation or RH/schedule edits. Active elapsed not metered; last exact calculation at 22:15:38Z, 581s pickup-to-calculation wall proxy; publication completed after 22:20Z.
