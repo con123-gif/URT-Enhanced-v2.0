@@ -1,0 +1,23 @@
+Tetrahedron patterns 16 min cost 1
+  Opposed count -> layout count, per choice of centre sign
+  Global {1: 4} terminal {1: 4} centre also stable {1: 4}
+Cube patterns 256 min cost 0
+  Opposed count -> layout count, per choice of centre sign
+  Global {2: 4, 3: 32, 4: 8} terminal {2: 4, 3: 32, 4: 8} centre also stable {2: 4, 3: 32, 4: 8}
+Octahedron patterns 64 min cost 0
+  Opposed count -> layout count, per choice of centre sign
+  Global {2: 3} terminal {2: 15} centre also stable {2: 15}
+Dodecahedron patterns 1048576 min cost 0
+  Opposed count -> layout count, per choice of centre sign
+  Global {8: 25} terminal {7: 40, 8: 2065, 9: 20} centre also stable {7: 40, 8: 2065, 9: 20}
+Icosahedron patterns 4096 min cost 4
+  Opposed count -> layout count, per choice of centre sign
+  Global {4: 30} terminal {4: 45} centre also stable {4: 45}
+Unit-edge control, ground layouts grouped by opposed count {4: 30, 5: 120, 6: 72}
+Possible terminal costs per initial pattern Counter({(4, 8): 3087, (4,): 994, (8,): 15})
+Maximum number of strict flips 16
+Parallel control, starts by eventual period Counter({2: 3931, 1: 165})
+Example of best pattern, opposed outer indices [1, 4, 5, 7]
+Conditional adjacent-product slopes after 1 to 4 transitions [Fraction(8, 9), Fraction(80, 81), Fraction(80, 81), Fraction(80, 81)]
+With archived clock and centre occupancy 0.14751081015957962
+Shared-centre network, both orientations, ground and terminal 792000 504900000

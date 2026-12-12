@@ -1,0 +1,9 @@
+Minimum nonzero sites per phase: 6   Distinct minimal directions: 20
+One actual arrival, sweeps to absolute error <= 1e-12: 1125
+Squared norm after balancing: 0.2
+A one-centre two-hop pulse on the ordered pairs: [0, 0, -1, 1, 1, 0, -1, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+Exact gain from traces: 15    Hidden dimensions: 8
+Neighbour Gram determinant: 49/67500
+(words, active, pairs, hidden, fixed, reversing, gain) -> growth paths
+{(64, 40, 20, 8, 4, 4, 15): 48}
+All checks passed.

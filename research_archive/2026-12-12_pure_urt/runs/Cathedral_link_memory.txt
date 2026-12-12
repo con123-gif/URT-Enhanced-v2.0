@@ -1,0 +1,28 @@
+Flip sequences 192 | distinct (A,b) records 48 | graph-only paths 24
+Original Keep paths 48 | multiplicities [4]
+Exact match of all records and cycle entry times
+Marks   sorted returns                  action
+  1     (0,)                            attach
+  2     (1, 1)                          attach
+  3     (0, 0, 2)                       attach
+  4     (-1, -1, 1, 1)                  switch
+  4     (1, 1, 1, 1)                    attach
+  5     (0, 0, 0, 0, 0)                 attach
+  6     (1, 1, 1, 3, 3, 3)              switch
+  6     (1, 1, 1, 3, 3, 3)              switch
+Cycle enters at step 7 | period 2
+Five-mark states with exactly two opposite attachments 24
+Disagreement between the aligned histories alternates 6 -> 5 -> 6
+First failed attachment creates a contrast alternating forever
+Histories verified 48 | distinct terminal signed matrices 48
+Vertices, edges, faces (12, 30, 20)
+Four-site probes, rank, rank after adding reversed rows, hidden dimension (60, 38, 30, 8)
+Active one-sign edges 60
+Mode count and eigenvalue shared by three constructions
+Preserving 4 3
+Reversing 4 5
+One word | powers 1/10 1/10 | total 1/5 | hidden shares 1/2 1/2 | lag-one hidden correlation 0
+Inherited five signs | powers 1/10 1/6 | total 4/15 | hidden shares 3/8 5/8 | lag-one hidden correlation -1/4
+Four-site contrast | powers 1/20 1/12 | total 2/15 | hidden shares 3/8 5/8 | lag-one hidden correlation -1/4
+All checks passed with integer and rational arithmetic.
+Powers are squared projections for specified signals. No physical population is assumed.

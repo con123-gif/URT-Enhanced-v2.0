@@ -1,0 +1,9 @@
+Keep (marks, period) -> paths {(6, 2): 48}
+Overwrite (marks, period) -> paths {(6, 1): 24}
+Example cycle [(-1, 1, -1, 1, 1, 1), (-1, 1, 1, -1, -1, 1)]
+Memories 64 Sign changes -> count {6: 12, 3: 40, 0: 12}
+Vertices, edges, faces 12 30 20
+Chord ratio 1.618033988749895
+Hidden modes 8
+Return sign 1 Modes 4
+Return sign -1 Modes 4

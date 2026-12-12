@@ -1,0 +1,67 @@
+Keep (marks, period) -> paths {(6, 2): 48}
+Overwrite (marks, period) -> paths {(6, 1): 24}
+Example cycle [(-1, 1, -1, 1, 1, 1), (-1, 1, 1, -1, -1, 1)]
+Memories 64
+Sign changes -> count {6: 12, 3: 40, 0: 12}
+Vertices 12
+Edges 30
+Faces 20
+Chord ratio 1.618033988749895
+Hidden modes 8
+Return sign 1 Modes 4
+Return sign -1 Modes 4
+
+Keep / all terminal histories
+Paths: 48  Period: 2  (V,E,F): (12, 30, 20)  Hidden dimensions: (4, 4)
+Unit event, projected powers (+,-): 1/10, 1/10  Total: 1/5
+Unit event, conditional shares (+,-): 1/2, 1/2
+Extra sharing rule, gains (+,-): -1/7, 1/21
+Extra sharing rule, strictly past shares (+,-): 121/137, 16/137
+
+Overwrite / all terminal histories
+Paths: 24  Period: 1  (V,E,F): (12, 30, 20)  Hidden dimensions: (4, 4)
+Unit event, projected powers (+,-): 0, 0  Total: 0
+Unit event, conditional shares (+,-): undefined (zero projected power)
+Extra sharing rule, gains (+,-): -1/7, 1/21
+Extra sharing rule, strictly past shares (+,-): undefined (zero projected power)
+
+All schedules, from the first attachment to the last
+K keeps old signs, O overwrites. Counts are branches, not probabilities.
+Schedule   Fixed   Period-two
+OOOOO         24            0
+OOOOK         12           12
+OOOKO         24            0
+OOOKK         12           12
+OOKOO         48            0
+OOKOK         24           24
+OOKKO         48            0
+OOKKK          0           48
+OKOOO         24            0
+OKOOK         12           12
+OKOKO         24            0
+OKOKK         12           12
+OKKOO         48            0
+OKKOK         24           24
+OKKKO         48            0
+OKKKK          0           48
+KOOOO         36            0
+KOOOK         18           18
+KOOKO         36            0
+KOOKK          6           30
+KOKOO         40            0
+KOKOK         20           20
+KOKKO         40            0
+KOKKK          4           36
+KKOOO         36            0
+KKOOK         18           18
+KKOKO         36            0
+KKOKK          6           30
+KKKOO         48            0
+KKKOK         24           24
+KKKKO         48            0
+KKKKK          0           48
+Every path alternates: OOKKK, OKKKK, KKKKK
+Every path fixed: 16 schedules
+Mixed: 13 schedules
+Distinct terminal matrices tested across all schedules: 88
+All exact checks passed. The chord ratio is displayed as a float.

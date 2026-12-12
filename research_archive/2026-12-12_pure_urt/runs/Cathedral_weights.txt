@@ -1,0 +1,17 @@
+Identical exact results on all 48 growth histories
+Pair sites 20 squared gain 15
+Rotations, orbits, map dimensions by radius, density dimensions (60, 8, (0, 0, 1, 2, 3, 4), (4, 2, 1))
+Shortest pulse, preserving and reversing shares: 1/2, 1/2
+Trial propagation gain and strictly past response ((Fraction(-1, 7), Fraction(-1, 8)), (Fraction(1, 21), Fraction(-1, 22)))
+Reversing share, strictly past 16/137
+Reversing share, including current event 144/265
+Equivalent ratio of shell amplitudes for a single response 7/15
+All matrix checks passed.
+Allowed amplitude ratio for an integer first age d:
+    57/70 * 1/3 ^d through 63/50 * 1/3 ^d
+Exact gap certificate for every integer starting age
+ages <= 5 need at least 19/5670
+ages >= 6 allow at most 7/4050
+Earlier amplitude and power (decimal displays) 0.002489189840420392 6.196027670655328e-06
+Earlier required antipodal correlation -0.9999876079446587
+Earlier required two-shell ratio, smaller branch 0.9950339816815049

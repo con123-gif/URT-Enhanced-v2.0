@@ -1,0 +1,5 @@
+Growth [1, 2, 3, 4, 4, 5, 6, 6] period 2
+Memories 64 hidden modes 8
+Single 1/2 1/2 overlap 0
+Inherited 3/8 5/8 overlap -1/4
+First failure 3/8 5/8 overlap -1/4

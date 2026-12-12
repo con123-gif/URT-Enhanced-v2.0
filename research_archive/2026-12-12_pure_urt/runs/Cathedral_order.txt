@@ -1,0 +1,22 @@
+First nonnegative count experiment
+Initial six signs (-1, 1, -1, 1, 1, 1) return (-1, 1, 1, -1, -1, 1)
+Contrasts measured after sending. Reversing fraction by tick
+1 0.1
+2 0.12062726176115803
+3 0.11621126149222182
+6 0.1167900722822003
+12 0.11678832118278769
+Squared count multiplier 60  hidden dimension 8
+Powers from one event ('1/10', '1/10')
+Trial neighbours 21
+Rank, raw gain, response coefficient ((4, -3, Fraction(-1, 8)), (4, 1, Fraction(-1, 22)))
+Fractions in the limiting two-cycle ('121/137', '16/137')
+Control including the current event ('121/265', '144/265')
+Control including the unchanged word as a destination ('1/2', '1/2')
+Growth histories 48 distinct outcomes 1
+All orders over all active words 11520 Gram determinant 12960000
+All exact checks passed.
+Comparison with the earlier URT proposal
+Earlier reversing fraction 6.19602767066e-06
+Past-record fraction 0.116788321168
+Ratio 18848.902454
