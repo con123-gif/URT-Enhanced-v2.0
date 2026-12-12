@@ -1,0 +1,6 @@
+# Append-only publication receipt — B1/B2
+REPORT.md commit 2bf0854c45a31626a6807956fa7640ff9181040a, blob a943d68be48175c55a5f067212ecf775700f2d60; exact text readback, 12108 characters.
+REPLAY.part00.b64 commit 239d1a03dca547da1958124328959706b5f7cbd2, blob 300983ef9dd8a7e671851ec12129cbea7c5c7f29.
+REPLAY.part01.b64 commit 6150e54b9414c4760fe1c47c73d8711b725045ab, blob cd55e5c45cba97226a2701d9f7586a7eb29ba75f.
+REPLAY.part02.b64 commit 2f6b460fac6f0f887d90a0ddb324777dc095309f, blob c8c122d615c3f0ef376f99e79244af1a16eebe96.
+All three fetched from their commit refs and decoded in order: 15696 base64 characters, 11772 archive bytes; readback FNV64 450d8c1544412d23 matches local. Local SHA256 ff828bff9e44141c6093144303539e15fd0291fc41b6e31f65bb23d45fe41935. Six scripts executed and logs/checksums included; private unique ZIP successfully uploaded. No private archive source bytes published. Conditional mathematical candidates only, independent V1/D2/R1 review requested, no physical gate promotion. New calculation wall proxy ~575 seconds, including retrieval/coding, not independently metered active time; additional proof/synthesis/publication afterwards. Ten active minutes and 80% share not certified. RH and schedules unchanged; silent notification gate retained.
