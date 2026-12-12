@@ -1,0 +1,5 @@
+# Publication receipt
+
+A1/A2 run 20261212T232454Z. REPORT.md commit c1c91f0206db38cf148d61dea4f879d3a149e9a7, blob 1e192a8e1877f52ab9337aeea7bb5b25fa22765f. REPLAY.tar.xz.b64 commit fe1aa21dfdaafba7a9f5e65cd56bbcaac0368fbd, blob b4f78d3c8ef0f6f310e3755837637718094bdda0. Both fetched back and compared exactly to submitted text. Decoded replay tar.xz SHA256 3345912d4cbe9e1906638e486639fc664fb4d511be7dc05d53f03e5190256849; 9176 bytes. Private unique checkpoint saved, containing exact code, output logs and full NPZ trace arrays. Report includes limitations, independent review requests and constructive handoff. No changes to original sources, RH, schedules or other workers.
+
+Pickup 23:24:54 UTC; publication confirmed approximately 23:35:23 UTC (629 seconds wall proxy, not metered active research); calculation proxy 390 seconds, then substantive proof/report and publication. Ten active minutes and 80% constructive fraction not independently measurable and not certified. All requested publication and checkpoint actions completed. No physical breakthrough validated by manager; no notification.
