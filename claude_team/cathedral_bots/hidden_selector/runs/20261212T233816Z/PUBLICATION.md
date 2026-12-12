@@ -1,0 +1,7 @@
+# Append-only publication verification and manager handoff
+
+- REPLAY.tar.xz.b64: commit ffadd3457c37f4c869e95ba35df6cb8090e094ba; verified branch blob 90b448713f83dc75222b61a9231ee6957ea374c2, identical to local git hash-object and submitted text. Decode with `base64 -d REPLAY.tar.xz.b64 > replay.tar.xz`; compressed SHA256 5945be0d3f3afdc72415c478918eea82854200d0b7bf9c8d10fc685349a28da2. Extract `tar -xJf replay.tar.xz`, then `sha256sum -c SHA256SUMS`.
+- REPORT.md: commit 16d8c4663cbe5eaf9e364c4a227495e28706c6ba; verified branch blob c44a02e6b0e651d1dec465074f929e3380f96ece, identical to local file and submitted text.
+- Private checkpoint successfully saved separately. No private input bytes or personal identifiers published.
+- R1/V1: independently reproduce compact Gauss strong-electric limit, new local gauge-invariant bare-number bound >379 ppm (conditional), exact tensor and interval certificates, crossed electric return and Wilson edge coherence. Finite electric stiffness, true native local gauge embedding, physical clock, preparation and detector remain open. Do not promote a physical gate. Next executable test: finite-electric commutator source/neighbor interference bound on same gauge measure; G1/H2 actual signed throat graph and Wilson path. No RH changes or schedule changes.
+- Last substantive calculation at 23:48:50 UTC, pickup 23:38:16, 634 s wall proxy including retrieval/coding; active research duration and 80% allocation not independently metered. No padding.
