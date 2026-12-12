@@ -1,0 +1,3 @@
+# Publication receipt
+
+Append-only replay commit `dc5e72d60d7ea6478b0c6790d04eea3036d81f84` (blob `2d42c3417858be9ccbdfc44b37f804ebe188f239`) and report commit `bf6246116fe90030947592cad45f7d85b1322a67` (blob `a4cbf6474a83f4dde719e3a42f0d38f49961695e`) were both read back and matched exactly to submitted text. Decoded replay SHA256 verified against local archive: `4b7fd7284cdc76f274c7e9c8ab08fcced8cf36892f0954779b5a405c7c954ef9` (17,945 bytes). Private checkpoint and replay uploaded to Library successfully. Candidate only, awaiting independent audit and manager reproduction. Computational interval approximately 7m10s wall including source retrieval; actual active work not metered; ten-minute substantive standard not certified. No RH or schedule changes.
