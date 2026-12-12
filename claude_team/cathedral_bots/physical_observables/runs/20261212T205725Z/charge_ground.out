@@ -1,0 +1,30 @@
+tetrahedron vertex polynomial x*(x - 4)**3 face polynomial x*(x - 4)**3
+ edge null rank 3 face null rank 1
+cube vertex polynomial x*(x - 6)*(x - 4)**3*(x - 2)**3 face polynomial x*(x - 6)**2*(x - 4)**3
+ edge null rank 7 face null rank 1
+octahedron vertex polynomial x*(x - 6)**2*(x - 4)**3 face polynomial x*(x - 6)*(x - 4)**3*(x - 2)**3
+ edge null rank 5 face null rank 1
+dodecahedron vertex polynomial x*(x - 5)**4*(x - 3)**4*(x - 2)**5*(x**2 - 6*x + 4)**3 face polynomial x*(x - 6)**5*(x**2 - 10*x + 20)**3
+ edge null rank 19 face null rank 1
+icosahedron vertex polynomial x*(x - 6)**5*(x**2 - 10*x + 20)**3 face polynomial x*(x - 5)**4*(x - 3)**4*(x - 2)**5*(x**2 - 6*x + 4)**3
+ edge null rank 11 face null rank 1
+exact lowest positive curl eigenvalue 3 - sqrt(5) multiplicity 3
+M-2I rank-one positivity sum 90*sqrt(5)/1829 + 52163/64015 0.924886575476440
+vertex null 1 positive minimum 1.9999999999999964 min multiplicity 5
+edge null 45 positive minimum 0.7639320225002099 min multiplicity 3
+face null 1 positive minimum 1.9999999999999982 min multiplicity 5
+Hbits spectrum [(0, 2), (10, 12), (16, 30), (18, 20)]
+uniform shift rational upper bound 14641/345744 0.042346360312832614
+all-twist hidden gap bound 6.7748864687478285
+twist,remove_null,Q,mu,E-muQ,source 0.0 True 1.0 0.874032048897641 1.4432899320127035e-15 1.9054619420869225e-35
+ min random H-muQ 51.096253963705124
+trivial twist with spatial nulls: infimum zero, no minimizer
+twist,remove_null,Q,mu,E-muQ,source 0.4487989505128276 True 1.0 0.8782948426505581 1.6653345369377348e-15 1.896213804822862e-35
+ min random H-muQ 51.41391763816263
+twist,remove_null,Q,mu,E-muQ,source 0.4487989505128276 False 1.0 0.08642805173299087 -3.0531133177191805e-16 3.763528823340728e-31
+ min random H-muQ 54.44165845453927
+twist,remove_null,Q,mu,E-muQ,source 0.1308996938995747 True 1.0 0.8870097617701286 1.887379141862766e-15 1.8775834011286948e-35
+ min random H-muQ 50.61102711320028
+twist,remove_null,Q,mu,E-muQ,source 0.1308996938995747 False 1.0 0.15117637042637308 -1.1102230246251565e-16 2.1516224651837e-31
+ min random H-muQ 55.52534210888302
+PASS: conditional global fixed-charge ground has no vertex/hidden source, with or without spatial-null projection at nontrivial twist; no physical mass identification
