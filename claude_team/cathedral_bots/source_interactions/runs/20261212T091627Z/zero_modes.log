@@ -1,0 +1,61 @@
+Q125 SHA256 3809bcf86f0cecaacbec3e75807801910f259d221be187105eabc426e10fd943
+Ground state theorem: phi-centre gives 60, 30+30; robust 1<t<3: PASS
+All five 190-cochain Hodge-Dirac Tr D²=720, Tr D⁴=3456: PASS
+Full H64 source isometry and native 18/16 hidden energies: EXACT PASS
+Moving chiral source: every minimal edge exactly ±8/√15, skew and zero divergence: EXACT PASS
+Ground network 30+30 rectified icosahedron; charpoly λ^12(λ²+5)^4(λ²+8)^5: EXACT PASS
+Spontaneous triplet contact spectrum: 1/2, (15±√5)/20 for ALL 60: PASS
+golden epsilon 0.0032521976748036952 per-track delta 0.000135508236450153976
+CONDITIONAL 24-step signed current: 0.00325219765489755466
+CONDITIONAL 24-step entropy production: 8.81399137604988185e-07
+Exact resolvent of iB: 12/z + 8z/(z²-5) + 10z/(z²-8)
+Unitary 24-return trace: 12 + 8cos(√5 ε) + 10cos(2√2 ε)
+PHYSICAL ARF STATUS: OPEN; no photon/fermion source-to-current identification
+MOVING CATHEDRAL ARF CANDIDATE CERTIFICATE: PASS
+Exact 444 Q(phi) source norm-square classes Counter({(np.int64(32), np.int64(-16)): 180, (np.int64(24), np.int64(-12)): 120, (np.int64(40), np.int64(-12)): 120, (np.int64(48), np.int64(-16)): 24})
+All 1032 original charged Q96 links unitary+Ward, residual 4.010176434476845e-16 4.443370959115839e-16 minimum dot -0.3568220897730901
+CPTP charge-preserving 444*96 Kraus instrument: conditional PASS
+No singular charged axis at barrier; no physical time or 4D alpha claim
+Q124 NATIVE CHARGED BARRIER EXTENSION: PASS
+EXACT 1032 original all-five hidden wedge currents Counter({(False, Fraction(0, 1), Fraction(-8, 5)): 240, (False, Fraction(0, 1), Fraction(8, 5)): 240, (False, Fraction(0, 1), Fraction(0, 1)): 240, (False, Fraction(4, 1), Fraction(12, 5)): 120, (False, Fraction(-4, 1), Fraction(-12, 5)): 120, (True, Fraction(0, 1), Fraction(0, 1)): 72})
+EXACT nonzero amplitude ratio phi^2 and sum J^2 4608*sqrt(5) + 16896
+EXACT Tr(Hch^2) on 444 x 96 884736*sqrt(5) + 3244032
+All 1032 Q96 charged intertwiners; 720 nonzero source-weighted blocks: PASS
+ORIGINAL 192/528 v61 with seven real charges: gauge + Ward orders 1,2 PASS
+Q125a source-derived coherent charged Wilson join: PASS
+Physical time, relative kinetic scale and stable 4D photon residue OPEN
+components (even,odd,matching,rankR,rankL): [((0, 1, 0, 0, 0), 12), ((1, 0, 0, 0, 0), 12), ((90, 120, 90, np.int64(83), np.int64(90)), 1), ((120, 90, 90, np.int64(83), np.int64(90)), 1)]
+isolates 24 imbalance bound 84 structural null bound 84 observed null R,L 112 84
+prime/root 1009 244
+HR offdiag modular rank lower bound 166 null upper bound 112
+excess above structural bound R,L 28 0
+PASS: graph-protected and additional numerical nullity separated; no quotient applied
+exact HR component rank (90, 120) 83
+exact HR component rank (120, 90) 83
+HL interval-certified full row rank 90 max residual bound 1.851420852895637e-09 numeric min singular 6.7475136314322
+HL interval-certified full row rank 90 max residual bound 1.851420852895637e-09 numeric min singular 6.747513631432202
+EXACT HR rank and certified HL rank PASS
+two-class real rank witness hi/lo 0 rank 108
+two-class real rank witness hi/lo 1 rank 166
+two-class real rank witness hi/lo 2 rank 166
+two-class real rank witness hi/lo 3 rank 166
+two-class real rank witness hi/lo 4 rank 166
+full 1032-link support component sizes/matching [((222, 222, 204), 1)]
+zero-link adjacency family witness t 0 modular rank 166 null upper 112
+zero-link adjacency family witness t 1 modular rank 202 null upper 40
+zero-link adjacency family witness t 2 modular rank 202 null upper 40
+zero-link adjacency family witness t 3 modular rank 202 null upper 40
+Hall witness sizes 120 102 deficiency 18
+Hall witness sizes 120 102 deficiency 18
+HR nonzero exact row sums 120
+nontrivial HL holonomy cycle masks [7216, 7472, 7474, 7458, 7459, 7203, 7715, 7713, 7729, 7728] Wilson (0.2916645530539864-0.9565206680944308j) certified unnormalized imaginary interval [-554.60254527859418446506313702999612062381982372535, -554.60254527859418446506313702999612062381980731334]
+Dirichlet numeric smallest eigenvalues R,L [-8.68384645e-15  2.57320596e-01  2.57320596e-01] [0.80547487 0.80547487 0.89486632]
+mass-squared diagnostic Hch^2+D smallest eigenvalues R,L [0.28678585 0.82994324 2.19917275] [2.72218293 2.72218293 2.72218293]
+dimensionless source resolvent R 0.1 original 1126.0016199165832 extended 34.606908532837025 ratio 0.03073433281152898
+dimensionless source resolvent R 1.0 original 117.73924680576013 extended 27.035546376581514 ratio 0.22962221272897476
+dimensionless source resolvent R 10.0 original 15.433211579099707 extended 11.4766475865597 ratio 0.7436331399811722
+dimensionless source resolvent L 0.1 original 850.2469405523447 extended 26.390599680104685 ratio 0.031038747005617685
+dimensionless source resolvent L 1.0 original 93.46022034813822 extended 22.610536635421894 ratio 0.24192684921133195
+dimensionless source resolvent L 10.0 original 14.28733295713848 extended 10.802485585186782 ratio 0.7560883208639343
+fixed background joint holonomy/charge multiplicities [(('+', 0), 3), (('+', 1), 9), (('+', 2), 9), (('+', 3), 3), (('-', -3), 3), (('-', -2), 9), (('-', -1), 9), (('-', 0), 3), (('0', -3), 3), (('0', -2), 9), (('0', -1), 9), (('0', 0), 6), (('0', 1), 9), (('0', 2), 9), (('0', 3), 3)]
+fixed background charge-preserving parallel unitary Lie dimension 738
