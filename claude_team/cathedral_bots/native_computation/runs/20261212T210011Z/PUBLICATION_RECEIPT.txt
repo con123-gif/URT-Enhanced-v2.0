@@ -1,0 +1,5 @@
+Append-only publication verified 12 December 2026.
+REPORT.md commit 7818bf7911cf646dafd3cd57246827abfcd375df; readback blob 4e214c1b5cf02439f6f513b1b7d2f8ac85084a7b, text equality verified.
+replay.tar.xz.b64 commit 038de3d270caf4d92fc4c53a980cbed6618d350a; readback blob c39a4ef33f93073ddfb1372aff9016d1d9e72f18 matches independently computed local git hash-object exactly; compressed SHA256 c63c477c70034e4be2955f3490fc7c107bb145b3cbc7cf27112a7f35de1253e9; xz integrity test passed.
+Private checkpoint upload succeeded. No private identifiers or original private source bytes published.
+Start 21:00:11 UTC; last substantive calculation 21:09:15 UTC (~544s wall including retrieval/coding); actual active time unmetered, short of 600s, tool timeouts recorded. Publication overhead excluded. S2 not executed; see report. No independent manager review yet; no physical gate promotion, RH or schedule changes.
