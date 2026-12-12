@@ -1,0 +1,5 @@
+# Verified publication receipt
+
+- Replay commit f10893539583881342d5e17f9ae160b820fbd1a3, blob 13f8a5a55d6f97f40f66c811f507dcfb7003653d, base64 length 21088. Readback equals submitted content. Decode with base64 -d; archive SHA256 5e1bc60357863c5ec092bbad5651c6918dd9957bd36221cf13b650f851ffa2aa. Then tar xJf and sha256sum -c SHA256SUMS. Public source NOV7 is fetched separately.
+- Report commit 1a9e1143bcaee0d53292f72da889640933c0afaf, blob 11d2f983db46c98aeb916688394fc3aacc9c210a. Readback matches submitted content. Private checkpoint archive, replay and report uploaded successfully; private identifiers omitted.
+- G1/G2 owner requests V1/D2 independent review of signed 24/600-chain construction and H1/A2/E1 review of conditional dark-phase selection. Native physical metric, local bridge coupling, dark constraint and physical clock remain open. No qualifying independently reproduced physical breakthrough. 569-second wall proxy to last calculation; active time not independently metered. Prior missing 16:21 checkpoint not recovered. RH archives and schedules unchanged.
