@@ -1,0 +1,59 @@
+Hopfion u(0)= 16/(x**2 + y**2 + z**2 + 1)**4 Pz density= 16*(x**2 + y**2 - z**2 - 1)/(x**2 + y**2 + z**2 + 1)**5
+Pz numerator with denominator power 5: 16*(x**2 + y**2 - z**2 - 1)
+U Pz second moment 2*pi**2 -pi**2 2*pi**2 mass fraction sqrt(3)/2
+radial Euler residual: -128*pi*r**3*(r**2 - 3)*(r**2 + 5)/(3*(r**2 + 1)**4)
+E2 and E4 at unit scale: 16*pi**2 16*pi**2
+directional derivative 8.224670334241132
+profile perturbation -0.01 315.74524064281593
+profile perturbation -0.001 315.81911762955406
+profile perturbation 0 315.82734083485946
+profile perturbation 0.001 315.8355669702037
+profile perturbation 0.01 315.9097340307596
+triangle exact identity max residual 4.440892098500626e-16
+h 0.1 raw/h^2 0.49895951308317466 phase/h^4 0.031354254016457965
+h 0.05 raw/h^2 0.49973965710536905 phase/h^4 0.0312760471210538
+h 0.025 raw/h^2 0.49993490044428757 phase/h^4 0.0312565106241891
+h 0.0125 raw/h^2 0.49998372424795423 phase/h^4 0.03125162947981152
+all checks passed
+exact first variation 5*pi**2/6
+scale-relaxed shape -0.1 E2 158.7366441721124 E4 156.28288907259338 Rstar 0.9922408853002543 Emin 315.00997668585654
+scale-relaxed shape -0.5 E2 162.03802968936802 E4 150.04432402093101 Rstar 0.9622796660014998 Emin 311.85180217805237
+scale-relaxed shape -1.0 E2 166.18401356970037 E4 142.89174363421165 Rstar 0.9272758434561043 Emin 308.19684270352917
+K 2 energy 275.1909953078653 heldout quad 275.1909953078617 gradient 1.864881123577314e-09 scale 2.106308121549678 status Optimization terminated successfully.
+K 4 energy 275.1177519106982 heldout quad 275.11775191069484 gradient 2.998468406900739e-08 scale 1.4464276099608582 status Desired error not necessarily achieved due to precision loss.
+K 8 energy 275.01336604093024 heldout quad 275.0133660409258 gradient 2.445335510884546e-07 scale 3.6667018557850333 status Desired error not necessarily achieved due to precision loss.
+K 12 energy 275.01126047657687 heldout quad 275.01126047657164 gradient 5.063409549778848e-06 scale 4.87879615224735 status Desired error not necessarily achieved due to precision loss.
+K 16 energy 275.0110232384767 heldout quad 275.01102323847107 gradient 3.284417591094842e-06 scale 6.014897074331853 status Desired error not necessarily achieved due to precision loss.
+angular integrated gradient components [46.52345606 46.52345606 44.45859949] curvature pseudovector components [45.20810245 45.20810245 47.08930672]
+integrated diagonal stress derivative [-2.63070723 -2.63070723  5.26141445] trace -1.8474111129762605e-13
+anisotropic perturbation 0 energy 275.01102323847647
+anisotropic perturbation 0.001 energy 274.99633827413777
+anisotropic perturbation 0.01 energy 274.96309117125764
+anisotropic perturbation 0.05 energy 276.97300749989404
+directional derivative -15.784243352814286
+joint K 2 E 289.03168795405514 quad1024 289.03168795405225 strain -0.008377788626437947 grad 2.588446030056313e-09 status Optimization terminated successfully.
+scale 1.2202834681047727 stress [-1.30825129e-10 -1.30825129e-10  2.61707100e-10]
+joint K 4 E 275.1301195903297 quad1024 275.1301195903264 strain 0.007885881507549914 grad 4.093778013388209e-08 status Desired error not necessarily achieved due to precision loss.
+scale 1.245407792504545 stress [ 2.19473861e-09  2.19473861e-09 -4.38950565e-09]
+joint K 8 E 275.02838835707394 quad1024 275.02838835707064 strain 0.0075925533687911185 grad 7.204011893820946e-08 status Desired error not necessarily achieved due to precision loss.
+scale 1.2400239390996182 stress [ 1.93365679e-09  1.93365679e-09 -3.86735621e-09]
+joint K 12 E 274.96944443355426 quad1024 274.9694444335509 strain 0.007636394878100008 grad 1.2586547005872546e-06 status Desired error not necessarily achieved due to precision loss.
+scale 1.239149719760572 stress [ 1.42856038e-09  1.42856038e-09 -2.85716339e-09]
+joint K 16 E 274.9593041680799 quad1024 274.9593041680766 strain 0.0076312684616464364 grad 1.139071882630448e-06 status Desired error not necessarily achieved due to precision loss.
+scale 1.2390475108438663 stress [-3.30234684e-09 -3.30234684e-09  6.60462263e-09]
+rigorous gamma overlap lower 0.24241990318997444 adaptive 0.244087945504611139519964767304851058928027935001047180060586
+rigorous D upper 0.8696711661316842 comparator lower 1.4443288338683158
+conditional neutral separation > 1/100, scalar inequalities pass
+positive modes 49 minimum 1.9999999999999953 portal rank 8 null coupling 2.2543691020849927e-15
+r 1.15 bare quartic 2.193159157825286
+effective m 1.9760756097668748
+r 1.1557273497909217 bare quartic 2.178920509924197
+effective m 1.9634928207268747
+tetrahedron face count 4 edge modulus 0.5773502691896258 W modulus 0.19245008972987537 phase 1.5707963267948961 chern sum 1.0 raw face cost 1.0 phase face cost 1.0
+cube face count 6 edge modulus 0.8164965809277263 W modulus 0.44444444444444464 phase 1.0471975511965979 chern sum 1.0 raw face cost 0.7777777777777777 phase face cost 0.5
+octahedron face count 8 edge modulus 0.7071067811865476 W modulus 0.35355339059327373 phase 0.7853981633974482 chern sum 1.0 raw face cost 0.75 phase face cost 0.29289321881345254
+dodecahedron face count 12 edge modulus 0.9341723589627158 W modulus 0.7114347335980513 phase 0.5235987755982989 chern sum 1.0000000000000002 raw face cost 0.3838794475694731 phase face cost 0.13397459621556138
+icosahedron face count 20 edge modulus 0.8506508083520399 W modulus 0.615536707435051 phase 0.31415926535897915 chern sum 1.0 raw face cost 0.41458980337503143 phase face cost 0.04894348370484643
+raw T trace 233.8885438199983 min 0.6569421796595662 max 7.540761469354127 entropy 3.839462344948835 purity 0.022459535080158872
+unit T trace 259.99999999999994 min 0.7551583235595379 max 9.185209877684287 entropy 3.8320128797569777 purity 0.022809924790679573
+all-five positive overlap alternatives pass; not a native B identification
