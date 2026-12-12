@@ -1,0 +1,40 @@
+# Selected byte-for-byte substantive stdout lines and verification
+# odd_bound.py stdout follows
+native geometry min odd gaussian gap 1.1578822873269694 spectator min gap 0.7393089703973434
+native unoptimized loss 0.6382490205657073 margin 0.5196332667612621 optimized sc 1.0579900929502284 loss 0.6142036695215626 margin 0.5436786178054068
+N 4 m 3 active_odd_upper 7.448027428331389 spect_odd_upper 0.9984894717007773 charge1 lower 0.05196234893556745 upper 1.0 optimized upper 1.0 fixedtwist_curv_lower 0.9317916982738899
+N 8 m 3 active_odd_upper 0.9318496058482661 spect_odd_upper 0.019608575901958882 charge1 lower 0.0027000857069016675 upper 0.951458181750225 optimized upper 0.7883914845452503 fixedtwist_curv_lower 0.019696982428465303
+N 12 m 3 active_odd_upper 0.11658706902937735 spect_odd_upper 0.0008699713816759849 charge1 lower 0.0001403027956579626 upper 0.11745704041105333 optimized upper 0.08823491985234082 fixedtwist_curv_lower 0.0008702077405907511
+N 24 m 3 active_odd_upper 0.0002283305695478516 spect_odd_upper 1.1813214056303509e-07 charge1 lower 1.9684874469440013e-08 upper 0.00022844870168841464 optimized upper 0.00012833280877878558 fixedtwist_curv_lower 1.181321452129667e-07
+N 48 m 3 active_odd_upper 8.757727163451886e-10 spect_odd_upper 2.3249657162648205e-15 charge1 lower 3.874942828776113e-16 upper 8.757750413109049e-10 optimized upper 2.7614833589143833e-10 fixedtwist_curv_lower 2.3249657162648225e-15
+N 96 m 3 active_odd_upper 1.2883863455856042e-20 spect_odd_upper 9.009109155770052e-31 charge1 lower 1.5015181926283422e-31 upper 1.2883863456756952e-20 optimized upper 1.2809755472262979e-21 fixedtwist_curv_lower 9.009109155770052e-31
+equal unoptimized loss 2.1789205099241955 margin -1.021038222597226 optimized sc 1.185440661492738 loss 1.9324854827826492 margin -0.7746031954556798
+N 4 m 3 active_odd_upper 3535.5889861246146 spect_odd_upper 0.9984894717007773 charge1 lower 0.05196234893556745 upper 1.0 optimized upper 1.0 fixedtwist_curv_lower 0.9317916982738899
+N 8 m 3 active_odd_upper 209984.30534087913 spect_odd_upper 0.019608575901958882 charge1 lower 0.0027000857069016675 upper 1.0 optimized upper 1.0 fixedtwist_curv_lower 0.019696982428465303
+N 12 m 3 active_odd_upper 12471304.968574017 spect_odd_upper 0.0008699713816759849 charge1 lower 0.0001403027956579626 upper 1.0 optimized upper 1.0 fixedtwist_curv_lower 0.0008702077405907511
+N 24 m 3 active_odd_upper 2612685229605.007 spect_odd_upper 1.1813214056303509e-07 charge1 lower 1.9684874469440013e-08 upper 1.0 optimized upper 1.0 fixedtwist_curv_lower 1.181321452129667e-07
+N 48 m 3 active_odd_upper 1.1466674151461169e+23 spect_odd_upper 2.3249657162648205e-15 charge1 lower 3.874942828776113e-16 upper 1.0 optimized upper 1.0 fixedtwist_curv_lower 2.3249657162648225e-15
+N 96 m 3 active_odd_upper 2.2087076423257142e+44 spect_odd_upper 9.009109155770052e-31 charge1 lower 1.5015181926283422e-31 upper 1.0 optimized upper 1.0 fixedtwist_curv_lower 9.009109155770052e-31
+native_no_entropy unoptimized loss 0.3191256361256357 margin 0.8387566512013337 optimized sc 1.0294648160338267 loss 0.31292429370961067 margin 0.8449579936173588
+N 4 m 3 active_odd_upper 2.078103470714631 spect_odd_upper 0.9984894717007773 charge1 lower 0.05196234893556745 upper 1.0 optimized upper 1.0 fixedtwist_curv_lower 0.9317916982738899
+N 8 m 3 active_odd_upper 0.07254335325159422 spect_odd_upper 0.019608575901958882 charge1 lower 0.0027000857069016675 upper 0.09215192915355311 optimized upper 0.0886408143730105 fixedtwist_curv_lower 0.019696982428465303
+N 12 m 3 active_odd_upper 0.0025323753966764056 spect_odd_upper 0.0008699713816759849 charge1 lower 0.0001403027956579626 upper 0.0034023467783523905 optimized upper 0.003220738351932344 fixedtwist_curv_lower 0.0008702077405907511
+N 24 m 3 active_odd_upper 1.0772573406967041e-07 spect_odd_upper 1.1813214056303509e-07 charge1 lower 1.9684874469440013e-08 upper 2.258578746327055e-07 optimized upper 2.1096087960367627e-07 fixedtwist_curv_lower 1.181321452129667e-07
+N 48 m 3 active_odd_upper 1.949405627880349e-16 spect_odd_upper 2.3249657162648205e-15 charge1 lower 3.874942828776113e-16 upper 2.5199062790528556e-15 optimized upper 2.4697189230141658e-15 fixedtwist_curv_lower 2.3249657162648225e-15
+N 96 m 3 active_odd_upper 6.383630223758774e-34 spect_odd_upper 9.009109155770052e-31 charge1 lower 1.5015181926283422e-31 upper 9.01549278599381e-31 optimized upper 9.012628969477497e-31 fixedtwist_curv_lower 9.009109155770052e-31
+# fixed_4.log, fixed_8.log, fixed_24.log, valid response lines:
+FIXED TWIST active contact 0.6874431600047128 covariance 0.5730285435577495 spectator exact curvature 0.9317916982738899 total 1.0462063147208531 block_se 0.012813568924325868
+FIXED TWIST active contact 0.327731352769422 covariance 0.3332653395308623 spectator exact curvature 0.019696982428465303 total 0.014162995667025013 block_se 0.0046879080650871095
+FIXED TWIST active contact 0.10919672743034858 covariance 0.11178513493869824 spectator exact curvature 1.181321452129667e-07 total -0.002588289376204442 block_se 0.0028879959194156135
+# full_4.log, full_8.log, full_24_replay.log:
+all Fourier fixed-twist curvature 1.0623690627344746 conditional density at zero 2.1719016521722687
+all Fourier fixed-twist curvature 0.02142476216971594 conditional density at zero 1.0212400570526143
+all Fourier fixed-twist curvature 2.865492784383087e-05 conditional density at zero 1.000028655240599
+# equal_4.log, equal_8.log:
+all Fourier fixed-twist curvature 1.0448796005153884 conditional density at zero 2.155898261516605
+all Fourier fixed-twist curvature 0.021027644681654713 conditional density at zero 1.0209861342584543
+# Publication verification and provenance erratum
+# Local git hash-object REPLAY_CODE.tar.xz.b64 = 170cc419ffcce8052e25013b86283a30c6483bb5, EXACT match with GitHub readback blob; byte-exact code verified.
+# Correct B1 121227Z report blob: 4a032deabceab5c150c8af85c7fc7d0baefb46f5 (one transcription typo in REPORT).
+# Private checkpoint uploaded successfully; raw MCMC arrays, complete stdout including failed partial run, and source stored there. No private IDs published.
+# Independent audit and manager review pending. The bounds are conditional and numeric constants not interval-certified. No physical gate promotion.
