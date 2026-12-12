@@ -1,0 +1,3 @@
+Publication receipt — 12 December 2026
+
+REPLAY.b64 commit 1f860e13d944ee1e2f8df87e61df2288d41f0c96, blob 2bfc00c6b7c3fbc745ce0bfb95a1818c3345172e; REPORT.md commit c6b9f7e46fadada6f1d9a7c1b82c041b40cb2c28, blob a156a4b78eed838f1a77c686fcb66e609b66ab3d. Both read back exactly from branch. Replay SHA256 61f5b695ca49cad0ef1058e3d4e0e48a16ca66b543a2bddfe7d8991025c90bf9. Unique private checkpoint backup uploaded; no private identifiers published. Computational wall to last calculation 544s, active time not independently metered; target shortfall recorded, no padding. Independent validation pending. RH untouched. No physical gate closure.
