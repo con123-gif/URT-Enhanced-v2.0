@@ -1,0 +1,52 @@
+# S1 — full residual and conditional Schur/Temple cutoff bound
+Additive supplement, 12 Dec 2026. All model assumptions of REPORT.md remain; not a physical observable or independent manager validation.
+
+Let P project on integer kinetic energy-ball M, Qc=1-P. Since H=D+V, |V|<=9, Qc H Qc >= b Qc, b=(M+1)/(2R)-9. The full off-block B=Qc H P has finite support, exactly enumerated by the 18 signed shift destinations outside the ball, including multiple terms adding at the same row. For t<b, the Schur complement H-t on P is bounded below by S-t where S=PHP-B^*B/(b-t). If the second eigenvalue of S is >t and a Ritz value lies below t, Schur inertia and minmax imply precisely one eigenvalue of H below t, hence E1>=t. For normalized Ritz ground g and expectation e<t, Temple gives E0 in [e-r²/(t-e),e], where r²=||(PHP-e)g||²+||Bg||² includes the entire omitted boundary. t=-11/5 is a certificate threshold, not a fitted physical coefficient. This is an analytic conditional bound, with numerical verification of its eigenvalue inequality (no directed rounding or interval spectral census), so last digits and even full numerical spectral certification are not claimed.
+
+M24,36,48,64 full residual .13460179487357,.02400578676385,.004743527997716,.000532088148915; Temple losses .0702037359241,.00221936210099,.000086644566487,.000001090193955. Schur second minus t margins .22437578456,.23904291142,.23913681824,.23913860842. At M64 conditional numerical interval [-2.459695979333246,-2.459694889139291], much smaller than box discrepancy. First attempt used all-ones eigsh start, which lies in a symmetry sector and misses lower nonsymmetric eigenvalues (reported incorrect second margin .59955). Preserved initial output, corrected to independent fixed random start and reran. The corrected eigenvalue margin remains positive but Lanczos is not rigorous proof of eigenvalue count; Exact Certification should use interval LDL or certified residual/minmax. No omitted-state tail certificate for current spectral weights. This explicitly does not resolve the original J1 signed one-step transfer or the 528-link Q161 vacuum. No new physical claim.
+
+Prior report and replay published and read back byte-for-byte against connector payload: report commit 2dc59621b37d2c65b279bc5fc065e2d575da871b, blob 5c1362099552416f85e2a5c3532f2d5334a0d0a6; replay commit f3d87b0cc1d99e42b5394a9be500d1151ae7d685, blob 52518051fcef902277220f6dbe735ea6dc97043e. Private checkpoint upload succeeded. Primary archive SHA256 90ed4bef704d1ed62c1caf459fd40cb5b29eba882b917b62e0b02959ff3b6034. Reproduce supplement by extracting the primary archive and executing cutoff_cert.py in that directory, OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1. Initial failure reproduced by replacing random v0 with np.ones(n). Pickup 18:09:12, last calculation 18:18:51 UTC (~579s elapsed wall proxy before publication, not independently metered active time; short of 600s at last calculation). No idle padding. No RH or schedule changes. H1 same-g contrast still queued; S2 energy ledger completed conditional. No notification candidate.
+
+BEGIN_PYTHON cutoff_cert.py
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import eigsh,LinearOperator
+from solver import G,N,R,terms
+from energy_ball import build
+from time import perf_counter
+# Full boundary PHQ: all +/- nine Fourier shifts, exact integer kinetic test.
+# V is a bounded real multiplication operator, ||V||<=9.
+for M in (24,36,48,64):
+ t0=perf_counter();x,H,J,O=build(M);n=len(x)
+ e,vec=eigsh(H,k=1,which='SA',tol=1e-11,v0=np.random.default_rng(1212).normal(size=n));e=e[0];g=vec[:,0]
+ all_y=[];all_s=[];all_a=[]
+ for shift,a in terms:
+  for sign in (-1,1):
+   y=x+sign*shift; p=-y[:,:3]@G.T-y[:,3:]@N.T; outside=(y*y).sum(1)+(p*p).sum(1)>M
+   all_y.append(y[outside]);all_s.append(np.flatnonzero(outside));all_a.append(np.full(outside.sum(),a/2))
+ y=np.concatenate(all_y);unique,inv=np.unique(y,axis=0,return_inverse=True);B=coo_matrix((np.concatenate(all_a),(inv,np.concatenate(all_s))),shape=(len(unique),n)).tocsr()
+ # D >= (M+1)/(2R) on complement. The Schur inertia bound at t=-2.2
+ # gives at most one eigenvalue below t if second eigenvalue of S exceeds t.
+ b=(M+1)/(2*R)-9; t=-2.2
+ assert b>t
+ S=LinearOperator(H.shape,matvec=lambda v:H@v-B.T@(B@v)/(b-t),dtype=float)
+ low=eigsh(S,k=2,which='SA',tol=1e-10,v0=np.random.default_rng(1212).normal(size=n)) [0]
+ res=np.hypot(np.linalg.norm(H@g-e*g),np.linalg.norm(B@g));loss=res**2/(t-e)
+ print('M',M,'states',n,'boundary',len(unique),'b',b,'Schur2_minus_t',low[1]-t,'E_Ritz',e,'full_residual',res,'Temple_loss',loss,'elapsed_s',perf_counter()-t0,flush=True)
+ assert e<t and low[1]>t
+
+END_PYTHON
+BEGIN_OUTPUT
+M 24 states 6923 boundary 17802 b 0.35834887429110474 Schur2_minus_t 0.22437578456331586 E_Ritz -2.458072351060714 full_residual 0.1346017948735711 Temple_loss 0.07020373592413465 elapsed_s 0.3050584229999913
+M 36 states 23081 boundary 43888 b 4.850356333950835 Schur2_minus_t 0.23904291141779432 E_Ritz -2.459659204729862 full_residual 0.02400578676385382 Temple_loss 0.002219362100993698 elapsed_s 0.8481768440000224
+M 48 states 52289 boundary 82092 b 9.342363793610563 Schur2_minus_t 0.23913681823826605 E_Ritz -2.4596938132121453 full_residual 0.004743527997715891 Temple_loss 8.66445664869702e-05 elapsed_s 1.8980176339999844
+M 64 states 124527 boundary 163462 b 15.33170707315687 Schur2_minus_t 0.23913860842107493 E_Ritz -2.4596948891392914 full_residual 0.0005320881489151466 Temple_loss 1.090193954737757e-06 elapsed_s 4.0913155099999585
+
+END_OUTPUT
+BEGIN_INITIAL_SYMMETRIC_START_FAILURE
+M 24 states 6923 boundary 17802 b 0.35834887429110474 Schur2_minus_t 0.5853149189586837 E_Ritz -2.458072351060713 full_residual 0.13460179487357068 Temple_loss 0.07020373592413444 elapsed_s 0.2720386309999867
+M 36 states 23081 boundary 43888 b 4.850356333950835 Schur2_minus_t 0.5994615312195066 E_Ritz -2.459659204729863 full_residual 0.02400578676387566 Temple_loss 0.0022193621009977283 elapsed_s 0.6658195520000163
+M 48 states 52289 boundary 82092 b 9.342363793610563 Schur2_minus_t 0.5995527415131385 E_Ritz -2.4596938132121458 full_residual 0.004743527997715564 Temple_loss 8.66445664869581e-05 elapsed_s 1.4134001339999713
+M 64 states 124527 boundary 163462 b 15.33170707315687 Schur2_minus_t 0.5995545520496905 E_Ritz -2.459694889139286 full_residual 0.0005320881489180977 Temple_loss 1.0901939547498722e-06 elapsed_s 3.088654070999951
+
+END_INITIAL_SYMMETRIC_START_FAILURE
