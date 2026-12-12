@@ -1,0 +1,3 @@
+# Publication verification
+
+REPLAY.b64 commit `4d66082aec7c436dd1782468b9ac506c7633ebd8`, readback blob `c82eb30de429f454d6ff702814a545a925af729b`, exactly matches local git hash-object. REPORT.md commit `e8b2efec550c8f0e3c4e85a5a9ea72c3e488b9c8`, readback blob `62f28bbb969d5c5128ca845daed8b27d07e6d1b0`, exact match. Report initial write encountered transient concurrent branch update (HTTP 409); retry succeeded. Both files are new append-only paths. Private checkpoint uploaded separately. No physical gate promotion. No RH or schedule changes. Ten-minute active duration not certified; actual last executed calculation at 11:47:31 UTC, run began 11:39:32 UTC; subsequent proof and publication, no padding.
