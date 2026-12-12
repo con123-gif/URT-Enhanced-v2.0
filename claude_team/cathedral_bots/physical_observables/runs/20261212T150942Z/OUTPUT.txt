@@ -1,0 +1,54 @@
+dark.py:
+equations [a**2 + a*d*(5/4 - 5*sqrt(5)/12) + 3*b**2 + b*d*(-5*sqrt(5)/4 - 5/4) - c**2/6 - 5*c*e/6 - d**2/6 - e**2/6, a**2 + a*d*(-5/4 + 5*sqrt(5)/12) + 3*b**2 + b*d*(5/4 + 5*sqrt(5)/4) - c**2/6 + 5*c*e/6 - d**2/6 - e**2/6, a**2 + a*e*(-5/4 - 5*sqrt(5)/12) + 3*b**2 + b*e*(-5/4 + 5*sqrt(5)/4) - c**2/6 - 5*c*d/6 - d**2/6 - e**2/6, a**2 + 5*sqrt(5)*a*c/18 + a*d*(5/12 - 5*sqrt(5)/36) + a*e*(-5/12 - 5*sqrt(5)/36) + 3*b**2 + 5*b*c/6 + b*d*(-5*sqrt(5)/12 - 5/12) + b*e*(-5/12 + 5*sqrt(5)/12) - c**2/6 - 5*c*d/18 - 5*c*e/18 - d**2/6 - 5*d*e/18 - e**2/6]
+chart 0 basis [b**2 - c**2/18 - d**2/18 - e**2/18 + 1/3, b*c + sqrt(5)*c/3 - d*e/3, b*d + d*e**4*(1/32 - sqrt(5)/96) + d*e**2*(7/24 - sqrt(5)/8) + d*(2/3 - sqrt(5)/3), b*e + e**5*(1/128 - sqrt(5)/192) + e**3*(5*sqrt(5)/192 + 17/192) - 5*e/6, c**3 - 16*c + d*e**3*(-3/4 + 3*sqrt(5)/4) + d*e*(-12 + 4*sqrt(5)), c*d + e**5*(-13/256 + 5*sqrt(5)/256) + e**3*(1/16 + 3*sqrt(5)/32) + e*(11/4 - 3*sqrt(5)/4), c*e + d*e**4*(1/32 - sqrt(5)/32) + d*e**2*(1/2 - sqrt(5)/4), d**3 - d*e**4/4 + d*e**2*(-2 + 2*sqrt(5)) + d*(-24 + 8*sqrt(5)), d**2*e + e**5*(7/64 - 3*sqrt(5)/64) + e**3*(1/8 - sqrt(5)/4) + e*(-1 + 5*sqrt(5)), d*e**5 + d*e**3*(2 - 6*sqrt(5)) + 64*d*e, e**7 + e**5*(-14*sqrt(5) - 22) + e**3*(256 + 128*sqrt(5)) + e*(-1536 - 512*sqrt(5))] zero_dim True
+chart 1 basis [1] zero_dim False
+chart 2 basis [1] zero_dim False
+chart 3 basis [1] zero_dim False
+chart 4 constants [-1/6, -1/6, -1/6, -1/6]
+diagonal restriction [a**2 + 3*b**2, a**2 + 3*b**2, a**2 + 3*b**2, a**2 + 3*b**2]
+orbit size 6
+orbit size 5
+orbit size 5
+all 16 distinct exact projective dark states certified
+real seed tensor eigenspectrum {-4*sqrt(5)/3: 1, 2*sqrt(5)/3: 2}
+axis [-1, 1/2 + sqrt(5)/2, 0]
+axis [1, -sqrt(5)/2 - 1/2, 0]
+orbit 0 unit input raw Q161 trace 0 trace square 0
+real axis source is zero 1/4 1/4
+real face square values {8*sqrt(5) + 24}
+orbit 1 unit input raw Q161 trace 27/80 trace square 243/6400
+complex orbit unsplit triplet, each squared singular 9/80
+conjugate orbit inherits exactly the same Gram spectrum
+fivefold dipole trace 9*sqrt(5)/25 + 81/100 trace square 729*sqrt(5)/1250 + 13041/10000
+distinct axes squared residue overlap {1/5}
+distinct axes squared residue overlap {1/5}
+PASS exact Q161 residues
+mixed kernel rank 0 2
+mixed kernel rank 1 3
+mixed kernel rank 2 3
+PASS full mixed dark classification
+scatter.py:
+l 1 P3 angular Gram per unit atomic radial mode 0 0.0
+l 1 P5 angular Gram per unit atomic radial mode 0 0.0
+l 2 P3 angular Gram per unit atomic radial mode 0 0.0
+l 2 P5 angular Gram per unit atomic radial mode 0 0.0
+l 3 P3 angular Gram per unit atomic radial mode 860544*sqrt(5)/45326015 + 886464/6475145 0.17935578236095936
+quartet scattering eigenvalue 10498176/45326015 - 207360*sqrt(5)/9065203 copy overlap squared 9*sqrt(5)/61 + 81/122 0.9938460950409526
+leading angular mean squared coefficient 215136*sqrt(5)/45326015 + 221616/6475145
+l 3 P5 angular Gram per unit atomic radial mode 0 0.0
+l 4 P3 angular Gram per unit atomic radial mode 0 0.0
+l 4 P5 angular Gram per unit atomic radial mode 7086080*sqrt(5)/988107127 + 749556736/44464820715 0.03289296478230671
+quartet scattering eigenvalue 18663424/407934135 - 40960*sqrt(5)/9065203 copy overlap squared 1350*sqrt(5)/6649 + 6233/13298 0.9227239840013108
+leading angular mean squared coefficient 1771520*sqrt(5)/8892964143 + 187389184/400183386435
+PASS
+stiffness.py:
+quotient effective stiffness eigvals [2.40385148 2.40385148 2.40385148 3.20976637 3.20976637 3.20976637
+ 3.24137931 3.24137931]
+dipole fixed other source=0 eigenvalues [2.4100919 2.4100919 2.4100919]
+quadrupole fixed other source=0 eigenvalues [3.20352594 3.20352594 3.20352594 3.24137931 3.24137931]
+dipole-quadrupole mixing singulars [0.07064211 0.07064211 0.07064211]
+axis D relaxed unit interface stiffness 2.410091900175136 P3/P5 norms 4.787052961354934e-15 2.966407577509416e-15
+generic D relaxed unit interface stiffness 2.41009190017513 P3/P5 norms 4.7361699781868196e-15 2.814583894870598e-15
+real axis Q relaxed unit interface stiffness 3.218667290988803 P3/P5 norms 1.5479809299230044e-15 9.268651543424676e-16
+complex circular Q relaxed unit interface stiffness 3.241379310344824 P3/P5 norms 5.969314302053626e-16 2.498938498974434e-16
+PASS
