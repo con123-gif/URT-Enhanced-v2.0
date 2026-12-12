@@ -1,0 +1,47 @@
+# Executed stdout: portal.py
+ranks {1: 3, 2: 5}
+hidden 3 input 1 output 1 lambda 0 total 0
+hidden 3 input 1 output 2 lambda 12*sqrt(5)/25 + 6/5 total 12*sqrt(5)/5 + 6
+hidden 3 input 2 output 1 lambda 4*sqrt(5)/5 + 2 total 12*sqrt(5)/5 + 6
+hidden 3 input 2 output 2 lambda 0 total 0
+hidden 5 input 1 output 1 lambda 0 total 0
+hidden 5 input 1 output 2 lambda 0 total 0
+hidden 5 input 2 output 1 lambda 0 total 0
+hidden 5 input 2 output 2 lambda 4/5 total 4
+unprojected hidden 3 input 1 output 0 lambda 0
+unprojected hidden 3 input 1 output 3 lambda 0
+unprojected hidden 3 input 2 output 0 lambda 0
+unprojected hidden 3 input 2 output 3 lambda 2 - 4*sqrt(5)/5
+unprojected hidden 5 input 1 output 0 lambda 0
+unprojected hidden 5 input 1 output 3 lambda 2/3
+unprojected hidden 5 input 2 output 0 lambda 0
+unprojected hidden 5 input 2 output 3 lambda 0
+
+# Executed stdout: edge.py
+edge projector diagonal {4/15} sector diagonal {2/15} {2/15}
+exact polynomial portal identity, ranks 4 4 8
+one site leakage squared {4/5}
+commutator squared by pair {'other': {1448/50625}, 'edge': {112/5625}, 'antipode': {8/405}}
+single site eigenvalues lambda**4*(45*lambda**2 - 30*lambda + 4)**2/2025
+linear generator rank 12
+Lie lower bound 64 max bracket depth 4 prime 1000003
+exact first and first-two ranks 12 39
+all 12 local derivative identities passed
+
+# Executed stdout: flux.py
+full edge K0 characteristic (lambda - 21)*(lambda - 19)**5*(lambda - 18)**4*(lambda - 16)**4*(lambda - 15)**10*(lambda**2 - 36*lambda + 319)**3
+gauge covariance residual 3.570971448158644e-15
+det flat 6696407748615882675506472960000000000 det pi 6584560199872020372027195880243200000
+logdet flat minus pi 0.016843680899916346
+flat Hessian inertia 19 11 0 extrema -0.0021985771295845646 5.530602025211478e-19
+flat Hessian characteristic lambda**11*(24993360*lambda + 52391)**4*(57276450*lambda + 48449)**5*(1741204080*lambda + 2189941)**4*(225614777466422057269248000*lambda**2 + 570302222538763509379200*lambda + 163289934322211131139)**3/25391033116275198271178854125428428514036647724235421886023165655968823393859219527319238219751917167062808276229745756824135144138285803166157703970012790784000000000000000000000000000
+flat direction exact, finite diff -0.0008546663013502385 -0.0008546123808628181
+pi Hessian inertia 0 11 19 extrema -4.609984979299125e-19 0.002210306025980837
+pi Hessian characteristic lambda**11*(63608922*lambda - 54259)**5*(508871376*lambda - 1071677)**4*(12721784400*lambda - 16075181)**4*(1895297047859874120284160000*lambda**2 - 4823309233485863867260800*lambda + 1401605330182057017371)**3/12452204682687709889432151983170093154171325566053877278636864008556322291714423765467010614843237394858429905704127521205122664063054954526377952229060649056957716821244588851200000000000000000000000000
+pi triangle lower residual numerical min -2.1627403019478394e-20
+pi direction exact, finite diff 0.0008830300044518077 0.0008829488251649309
+medial triangles 20 face rank 19 exact sphere cycle dimension 19
+affine source projection residual 3.233323235688238e-14
+pi swaps hidden stiffness 2.1611967017633892e-14
+uniform logdet oscillation upper 0.02199398404415203 Haar density ratio upper 1.0222376347154634
+vacuum-only Gaussian hidden coordinate weights flat/pi 0.5147186257614298 0.4852813742385704
