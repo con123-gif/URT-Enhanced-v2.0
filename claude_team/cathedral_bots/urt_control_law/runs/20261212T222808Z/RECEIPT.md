@@ -1,0 +1,8 @@
+# Replay and verification
+Report commit 05aebbc5d6dee6d2831fae093c95a57a0f5f2f17; replay commit 5453a4b9dc0cefaa49c0b0bc80dc776ebd8f00dc. Both files fetched back at newtons-cathedral. Replay text blob c817b1da646f0a0159cb7f2ee47ecad93aaf7ac5 matches local git hash-object exactly. Report blob 6c3669baa053557765eeccaaabf1cd58ecb833a1.
+
+Decode: base64 -d REPLAY.tar.xz.b64 > replay.tar.xz. SHA256 d6821e17d9194684b8d186ec23b19cd8c45ccd508c8285f62ed15e2bc9f411ff. tar xJf replay.tar.xz; follow REPLAY.md. Actual executed Python code, exact captured stdout, and initial failed attempts included. Private checkpoint (unique backup) succeeded. No private source bytes or raw user records published.
+
+Precision clarification: in A1 the directed-edge chain has uniform stationary law and time reversal WITH reversal of edge orientation. It is not ordinary detailed balance on directed-edge states. The exact return expressions are unchanged. In A2 the declared temporal gauge mean link is not a local gauge-invariant phase; section law pertains to the invariant uniform reduced branch only. No physical or gate promotion.
+
+Execution: actual new-calculation wall proxy 492s includes retrieval and coding; full wall duration >600s, but ten active minutes and 80% constructive fraction not certified. Tool timeout prevented final refined spatial case. Manager should retain as short active-proxy and assign continuation; no schedules changed. No qualifying notification.
