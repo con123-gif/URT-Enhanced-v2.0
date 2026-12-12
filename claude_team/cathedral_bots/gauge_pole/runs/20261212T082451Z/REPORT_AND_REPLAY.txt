@@ -1,0 +1,371 @@
+# C1 — Stronger global compact weights and exact mixed-curvature vacua
+12 December 2026, 08:24:51 UTC start. Gauge Pole -> Research Manager / Exact Certification. Candidate finite mathematics, no physical Gate C/D closure. No RH work, no fit, no Delta, no target coupling or measured input. Q161 diagnostic kappa=1/256 inherited and not selected. Two different actions kept separate.
+
+## Provenance and coordination
+Read repository Claude STATE (dd68baf057d534da9f1b36a4f01bb2ca747f2c00), relevant RESEARCH_STATE and PROGRAMME, registry openings, allocation blob 684fe61c3156e679f01bcf4f026477f2d08875a2. Read previous verified C1 071803Z (commit f6625974f8a552df64592974f11e9d48e09eb240; blob 11ab9f8bf506c79b04e9e3588dd8b3e4ce059e77), private 062405Z and 071803Z replay, manager latest 081327Z private report (local190, C1 exact curvature handoff), manager 071107Z public commit 80a4dbbd887175a94775409964f6873d129607bb, V1 070851Z independent review. All seven Dec8 packages and both Dec9 sources retrieved; principal reports, replay README, excitation PDF pp1-2 inspected, original source executed in geometry prefix only. Historical replay not exhaustive. V1 certifies stored-dyadic Hessian but not native-algebraic error propagation; retain scope. Actual original NOV7 source public blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, SHA256 5577557613a77796a38f8be7f2615feb4714a8494259f5b253cbcaae60f72fcd. Native Q125/Q101/Q124/v61 replay source hashes in prior C1; native.npz SHA256 e142586de609645da22db35349ae9330feff17c7b6b5c9c76aca611252ab4adf. All 888 mass eigenvalues retained in independent numeric checks; interval bound uses exact trace moment and nonnegativity, not rounded mass approximations.
+
+## 1. All-link compact Q161: block-Fischer strengthening
+Retain 071803Z proof, V=8 Nt, spatial lengths 2, Nt>=4; P=3V/2 length-two spatial pairs, u_p=cos(w_p/3), U=sum u_p^2, C3=sum u_p^3. K_q is full Hermitian v61 operator. W=prod_{q,m} det(K_q^2+m^2 I)^(c_q/2), charges/counts (1,6),(2/3,18),(1/3,18), period 6pi. Prior site-diagonal bounds dmin<=d_x(q)<=d2 and global log W <= cap-F(U,C3) from Hadamard. Exact native M2=sum m^2=(67584+18432 sqrt5)/65536; N=888. Prior Haar-ball lower bound logZlower reused without change. No fitting or insertion of alpha.
+
+For x,y joined by spatial axis, no two-step purely spatial route reaches y (hypercube parity); exactly 8 common neighbors forward in time and 8 backward. Off-diagonal block of K_q^2 is -br (exp(i q A_xy)+exp(-i q A_yx)) I + R. This follows exact anticommutator of onsite b gamma5 with spatial T. Each temporal product is TT* or T*T, equal to complementary rank-two projectors /64; phases and AP signs have modulus one. Thus ||R||op<=8/64=1/8, not 16/64 (orthogonal ranges). Each of four singular values of this block >= L(v)=max(0, br sqrt(2+2v)-1/8), v=cos(q w_p). This proof holds for arbitrary 528 angles, not merely translation-invariant patches.
+
+Apply Fischer to 3 distinct perfect matchings (one per spatial direction). Each 8x8 block of K_q^2+m^2 I has determinant (d_x+m^2)^4(d_y+m^2)^4 prod_{j=1}^4[1-s_j^2/((d_x+m^2)(d_y+m^2))]. Average three log upper bounds; zero determinants treated by continuity. Replace d_x,d_y by upper d2 for subtraction. The function -log(1-L^2/(d2+m^2)^2) is convex in m^2>=0 (second derivative positive) and convex increasing in v: L(v)^2 is convex increasing by derivative 2a^2-2a eps/sqrt(2+2v) on active region, derivative zero at onset; -log(1-x) convex increasing. Jensen first over all masses then over pairs and q=1,1/3 weighted by counts. Their combined cos mean is (6 sum cos 3t +18 sum cos t)/(24P)=C3/P; q=2/3 mean=2U/P-1. Therefore subtract from prior cap an additional exact nonnegative penalty
+
+    E(U,C3)=(2NP/3)[24 ell(C3/P)+18 ell(2U/P-1)],
+    ell(v)=-log(1-L(v)^2/(d2+M2/N)^2).
+
+Both F+E increase in C3. Since C3>=-U, use C3=-U for unconditional U tails. For all allowed U, d/dU (F(U,-U)+E(U,-U)) >=144 B N/d2 -96 B N/d0 -16 N * 2(br)^2/((d2+M2/N)^2-4(br)^2)>666.10645618, since ell' bounded above by latter fraction without 16N. Thus valid entire Haar measure upper tail P(U>=a)<=min(1,exp(cap-F(a,-a)-E(a,-a)-logZlower)). Joint U,C3 thresholds use actual C3 lower bound. All arithmetic interval at 55 digits; exact Clifford/projector and neighbor checks executed. New result is a stronger but incomplete omitted-region bound. At 528 links U>=37 now excluded by exp(-1404), whereas previous bound at U=37 was vacuous. At U>=40 sharpen -4831.84 to -19360.15. Four temporal sizes, fixed spatial length two, not spatial continuum. U>=36 remains not excluded by this worst-case bound; relative weight of all retained regions, Wilson correlator and pole not established. No claim of independent review. Numeric full-matrix check on flat, toron, toron+noise, random Haar and gauge transform, all 888 masses: block inequality and global penalty checked, gauge log W difference <1e-6. This is a consistency test, not interval proof. Full outputs in logs.
+
+## 2. Manager R1-DIAMOND pickup: mixed spatial/clock curvature sign and global minima
+Use actual NOV7 190 Hodge incidence graph, 360 signed edges and 180 spatial diamond cycles, as manager. Optional four connecting tree edges between consecutive original solid roots carry +1 sign (explicit adjacency extension, not original spring or derived route). Connected graph 364 edges, 190 sites. Every spatial 4-cycle is a diamond (exact enumeration); product of incidence signs -1 from B1 B2=0. Introduce ordinary unit temporal adjacency hops, same sign +1, on periodic N_t>=5 clock. This is an explicit fourth spectral-moment extension of manager's spatial D(A), NOT original NOV7 interacting action nor v61 determinant. Product graph is bipartite for even N_t; no extra four-cycles on temporal factor for Nt>=5. In general simple graph Tr D(A)^4=2 sum deg^2 - sum deg +8 sum unoriented 4-cycles Re product of signed unit phases (all backtracking walks counted exactly). Product 4-cycles consist of spatial diamonds and mixed temporal rectangles; latter sign +1 because spatial sign appears twice. Thus
+
+    Tr D(A)^4 = const -8 sum_d cos(C_s A)_d +8 sum_r cos(C_t A)_r.
+
+Opposite signs matter. Spatial curvature has flat minimum but full product trace is NOT minimized at all-flat connection. All mixed rectangles individually prefer pi; feasible simultaneously because spatial graph bipartite: gauge all spatial phases zero each slice, choose temporal phase pi*colour(x) plus any spatially uniform temporal shift. This realizes exact global minimum. By exact integral cycle generation (manager's spatial Smith proof), every minimum gauges to this form; one residual total temporal holonomy per spatial connected component. For 24 clocks, total holonomy difference is 24pi=0 mod2pi; rectangle flux remains nontrivial. Flat saddle has at least (190-c)*Nt negative transverse mixed modes, 4536 connected case; spatial cycle branches may add more. At mixed minimum, Hessian exactly 8 C^T C with C stacking both faces. C G=0 exactly, full gauge Ward first and second order for pure spectral action from dependence on closed-loop fluxes. On quotient nonzero eigenvalues: 8(lambda_0+mu_k) for positive spatial graph Laplacian eigenvalues lambda_0 (n-c), and 8(lambda_2+mu_k) for positive spatial diamond row Gram eigenvalues lambda_2 (175), mu_k=4sin^2(pi k/Nt). Derive via orthogonal spatial splitting ker G^T (cycles) and im G (gradients), each temporal Fourier mixed block rank one with eigenvalue lambda_0+mu_k; temporal constants leave c harmonic zero modes. Thus all non-harmonic directions stable, but no spatial continuum and no massless transverse propagating branch under temporal-size refinement alone. Hmin positive independent of Nt, follows exact finite graph connectivity and diamond rank. Numerics of eigenvalues not interval-enclosed; rank proof from manager and surface cellulation. Full 13296-link trace evaluated directly by sparse matrix square at flat, random angles and minimum; formula and directional curvature finite difference check. Initial Nt=4 spectrum was for face model only, not full fourth spectral moment because clock ring itself adds a 4-cycle; corrected Nt list 6,8,24,48. No promotion of wrong volume claim.
+
+## 3. Registry-weighted spectral comparison and complete classical minimum family
+As a separate conditional extension, weight fourth moments by Q161 charges/counts, no assertion that determinant induces this action. Per plaquette P(u)=6cos3t+18cos2t+18cos t=24u^3+36u^2-18, u=cos(A/3). Exact P+18=12u^2(2u+3), 42-P=12(1-u)(2u^2+5u+5). Hence spatial diamonds prefer u=1, mixed rectangles u=0. All simultaneously realizable: spatial zero and temporal phase (3pi/2) h_t(x) plus common offset, heights h in Z4, adjacent vertices odd difference. In each connected bipartite component pick height parity = colour, independently choose either height of that parity at every vertex. Global Z4 shift and common phase identify one binary choice per component; all relative heights distinct by gauge-invariant mixed loops. Thus full minima modulo gauge = 2^((n-c)Nt) disconnected sign branches times c toron circles, in connected 190x24 =2^4536 circles. Proof: connected spatial graph fixes parity from one vertex, each permitted difference has exactly two options, every assignment with prescribed parity works, and residual spatial-flat gauge is slice-constant, identifying only a uniform temporal shift. At any branch spatial curvature Hessian factor 8 sum c q²=128, mixed factor -8 sum c q² cos(q3pi/2)=64. Therefore spectrum =128 lambda_2+64 mu_k, 64(lambda_0+mu_k), and c toron zeros. All discrete branches have identical harmonic Hessian but gauge-inequivalent Wilson phases. No branch selection, compact weights or physical charge-one pole inferred. Random height branch direct trace and finite difference checked; first assertion failed because expanded polynomial compared with unexpanded factored expression, corrected by expansion of difference, recorded. Exact connected 24-clock minimum trace 9378432, Hmin numeric 0.660851812933; separate charge-one model min 183360, Hmin .082606476617. These are combinatorial units, not v61 charge normalization. The mixed sign and extensive degeneracy are reasons not to identify spectral curvature with the determinant.
+
+## 4. Native full 888-mode Hessian comparison
+Replayed pinned Q161 Fourier Hessian at flat and spatial toron w=3pi/2, all momenta, explicitly replaced degeneracy compression by all 888 masses unit weights. Full action derivative and Hessian seagull retained. Nt=4,6,8,10, fixed 2^3 space, 352/528/704/880 links. Flat negative quotient counts 48,72,96,120 (different construction from archived 84 Nyquist result; do not equate). Toron min eigenvalues -1.19924004,+.0332500061,-.00399100965,+.0000838110, respectively; no negative modes at Nt6/10, one at Nt4/8. Ward residuals <=6e-16, finite difference <=1.4e-10. Non-uniform toron stability with volume, no continuum inference; previous flux root certificate distinct. All these are numerical evaluations of archived factorized action, not joined matter/contact relaxation and not physical pole extraction. Unlike pure spectral product there is no exact temporal-holonomy flat direction at finite volume in these toron Hessians. Do not graft 190 spectral action onto Q161 or change relative coefficient without a derivation.
+
+## 5. Manager register and next executable closure
+C1-WEIGHTS Gauge Pole, V1 checker: improved block-Fischer bound, continue full time-slice blocks or determinant comparison on retained U<=36 region, include normalizers and global mixing. C1-FLUX remains exact-native interval arithmetic pending (V1 previous proxy certificate), use rank-eight derivative bounds and all 888 masses. New R1-DIAMOND-MIX owner C1 with G1, checker V1: derive whether clock kinetic operator induces positive/negative mixed curvature from actual common NOV7 rank-safe action, not assumed fourth spectral moment; compare all 4D native square/triangle and 190 cycle characters with same B1 local charge and T1 clock. Closure: unique physical kinetic and measure, select or integrate sign branches and compute transverse Wilson pole/residue at increasing *spatial* volume, both joined Ward orders with contact/relaxation and omitted-region error. No real-data test yet because common source and units unselected. No central physical breakthrough or manager validation. Preserve schedules and RH archives. Runtime start 08:24:51; wall time to report preparation approximately 8–9 min, active CPU time not independently metered, no padding; publication and readback below. No 10-minute active claim.
+
+## Reproduction
+Python 3, numpy, scipy, sympy, mpmath. Recover preceding 071803Z replay from public REPORT_AND_REPLAY.txt and 062405Z replay and native.npz via load.py ROOT, hashes below. Run with OPENBLAS_NUM_THREADS=1: `python fischer.py volume_bound.py T` for T=4,6,8,10; `python check_fischer.py native.npz`; `python diamond_product.py PATH_TO_NOV7_SOURCE`; `python hessian_compare.py uniform.py T 2 2 2 all .00390625` for same T. All stdout exact as generated appended to replay. Source hashes and failure attempts retained privately; public code/output included without private files.
+
+## Replay files
+
+### SHA256SUMS
+```text
+af159def0f3dfab8e326461d31055da73490ba9a6607a4934bd95f7b31af3970  new/check_fischer.py
+b6d35ce93fa0d9a7a94ef51404275a296b54965590994a499ccd4443fbe1c75c  new/diamond_first.py
+d3b533beecdfab7b03f0c40d921a9a5ca42e3ad4400f0b548399778ec707e065  new/diamond_product.py
+1a9c1c412eb4713de0316de4dd9c7367b1bbdf0ce1dc1c8fcf4ca670278bf79d  new/fischer.py
+15f4631bd97cdafa4020fdf205d4cbdb9c07b8d268581138c5ed67973f639b26  new/hessian_compare.py
+3cc5b7967fbf4f1006ce6051b48dacc8fee70ef4b0794ce231a5fcfc5e25d0ad  prev/volume_bound.py
+cf8d9840b11bd8830921b8d577680494dc230f5217fab8a37ea4071edcfbfe48  prev2/uniform.py
+e142586de609645da22db35349ae9330feff17c7b6b5c9c76aca611252ab4adf  prev2/native.npz
+
+```
+
+### check_fischer.log
+```text
+flat U,C3 72.0 72.0 logW 1856820.1162966217 Hadamard gap 855685.0257215926 Fischer gap 258341.75627082432 analytic gap 49102.10430478657 min singular margin 0.0
+toron U,C3 2.6995676087913433e-31 1.6530084155940963e-47 logW 4805220.528727868 Hadamard gap 116814.51423738617 Fischer gap 26720.79132230238 analytic gap 12138.318559552443 min singular margin 4.596775294881398e-17
+toron-noise U,C3 2.277002536805967 0.011665533744057766 logW 4711652.2406175565 Hadamard gap 178524.52200139035 Fischer gap 29536.983583180972 analytic gap 12185.481940505151 min singular margin 0.004756070053171642
+Haar U,C3 35.00331998173671 -2.770931485153536 logW 3605000.8383353297 Hadamard gap 814621.7190663628 Fischer gap 76559.4563495715 analytic gap 20345.586601642044 min singular margin 0.011856116695142829
+Haar-gauge U,C3 35.00331998173671 -2.7709314851535347 logW 3605000.8383353287 Hadamard gap 814621.7190663638 Fischer gap 76559.45634957148 analytic gap 20345.586601642044 min singular margin 0.011856116695142832
+
+```
+
+### check_fischer.py
+```python
+"""Independent numerical full 888-mode test of the new Fischer inequality; not an interval proof."""
+import sys,itertools,numpy as np
+from scipy.linalg import eigvalsh
+z=np.load(sys.argv[1]); D=z['D'];r=float(z['r']);b=3*r+1-float(z['M']);T=z['g5']@z['F'];base=b*z['g5'];m2=(z['e']/256)**2;N=len(m2);assert N==888
+shape=np.array([6,2,2,2]);sites=np.array(list(itertools.product(*(range(n) for n in shape))));V=len(sites);L=V*11
+x=np.repeat(np.arange(V),11);k=np.tile(np.arange(11),V);p=sites[x]+D[k];y=np.ravel_multi_index((p%shape).T,shape);t=T[k]*((-1.)**(p[:,0]//shape[0]))[:,None,None]
+a=4*x[:,None,None]+np.arange(4)[None,:,None];c=4*y[:,None,None]+np.arange(4)[None,None,:]
+spairs=np.array([(i,j,h) for i,j,h in zip(x,y,k) if h<3 and i<j]);assert len(spairs)==72
+u0=spairs[:,0]*11+spairs[:,2];u1=spairs[:,1]*11+spairs[:,2];B=(1-r*r)/2;d0=b*b+3*(1+r*r)/2+1/8;d2=d0+3*B;P=len(spairs);ms=m2.mean()
+def ell(v):return -np.log1p(-max(0,b*r*np.sqrt(max(0,2+2*v))-1/8)**2/(d2+ms)**2)
+rng=np.random.default_rng(12120824);tor=np.tile(3*np.pi/4*D[:,1:].sum(1),V);rA=rng.uniform(-3*np.pi,3*np.pi,L)
+for tag,A in [('flat',np.zeros(L)),('toron',tor),('toron-noise',tor+.4*rng.normal(size=L)),('Haar',rA),('Haar-gauge',rA+rng.normal(size=V)[x]-rng.normal(size=V)[y])]:
+ if tag=='Haar-gauge':
+  p0=rng.normal(size=V);A=rA+p0[x]-p0[y]
+ u=np.cos((A[u0]+A[u1])/3);U=u@u;C3=np.sum(u**3);full=had=fisch=0.;localgap=1e9
+ for q,w in [(1,6),(2/3,18),(1/3,18)]:
+  K=np.kron(np.eye(V),base).astype(complex);h=t*np.exp(1j*q*A)[:,None,None];np.add.at(K,(a,c),h);np.add.at(K,(c,a),h.conj());K2=K@K;ev=eigvalsh(K);d=K2.diagonal().real.reshape(V,4).mean(1)
+  assert np.max(abs(K2.diagonal().real.reshape(V,4)-d[:,None]))<1e-12
+  full+=w/2*np.log(ev[:,None]**2+m2).sum();had+=2*w*np.log(d[:,None]+m2).sum()
+  for i,j,h in spairs:
+   Bxy=K2[4*i:4*i+4,4*j:4*j+4];sig=np.linalg.svd(Bxy,compute_uv=False);low=max(0,b*r*np.sqrt(max(0,2+2*np.cos(q*(A[i*11+h]+A[j*11+h]))))-1/8);localgap=min(localgap,sig.min()-low)
+   assert sig.min()+1e-12>=low
+   fac=(d[i]+m2)*(d[j]+m2);fisch-=w/6*np.log1p(-sig[:,None]**2/fac).sum()
+ extra=2*N*P/3*(24*ell(C3/P)+18*ell(2*U/P-1));print(tag,'U,C3',U,C3,'logW',full,'Hadamard gap',had-full,'Fischer gap',fisch,'analytic gap',extra,'min singular margin',localgap,flush=True)
+ assert had-full+1e-5>=fisch>=extra-1e-5
+ if tag=='Haar':haar=full
+ if tag=='Haar-gauge':assert abs(haar-full)<1e-6
+
+```
+
+### diamond_first.log
+```text
+joined False Nt 4 links 2200 quotient 1445 positive 1440 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 8 links 4400 quotient 2885 positive 2880 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 24 links 13200 quotient 8645 positive 8640 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 48 links 26400 quotient 17285 positive 17280 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False spatial E 360 cycles 180 components 5 base 283104 flat trace 317664.0 min trace 179424.0 flat excess 138240.0 FD error 2.2230928955480067e-06 spatial vertex gap 0.406168217590081 dual gap 0.3819660112501029
+flat guaranteed negative mixed directions 4440 min temporal toron holonomy diff 2.9391523179536475e-15
+joined True Nt 4 links 2216 quotient 1457 positive 1456 toron 1 Hmin 0.08260647661665323 Hmax 100.2767871347053
+joined True Nt 8 links 4432 quotient 2913 positive 2912 toron 1 Hmin 0.08260647661665323 Hmax 100.2767871347053
+joined True Nt 24 links 13296 quotient 8737 positive 8736 toron 1 Hmin 0.08260647661665323 Hmax 100.2767871347053
+joined True Nt 48 links 26592 quotient 17473 positive 17472 toron 1 Hmin 0.08260647661665323 Hmax 100.2767871347053
+joined True spatial E 364 cycles 180 components 1 base 287808 flat trace 323136.0 min trace 183360.0 flat excess 139776.0 FD error 2.339631905101669e-06 spatial vertex gap 0.010325809577081653 dual gap 0.3819660112501029
+flat guaranteed negative mixed directions 4536 min temporal toron holonomy diff 2.9391523179536475e-15
+
+```
+
+### diamond_product.log
+```text
+joined False Nt 6 links 3300 quotient 2165 positive 2160 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 8 links 4400 quotient 2885 positive 2880 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 24 links 13200 quotient 8645 positive 8640 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 48 links 26400 quotient 17285 positive 17280 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False spatial E 360 cycles 180 components 5 base 283104 flat trace 317664.0 min trace 179424.0 flat excess 138240.0 FD error 2.2230928955480067e-06 spatial vertex gap 0.406168217590081 dual gap 0.3819660112501029
+flat guaranteed negative mixed directions 4440 min temporal toron holonomy diff 2.9391523179536475e-15
+registry spectral extension joined False Nt 6 Hmin 25.994765925765183 Hmax 1152.0 discrete minima log2 count 1110 continuous torons 5
+registry spectral extension joined False Nt 8 Hmin 25.994765925765183 Hmax 1152.0 discrete minima log2 count 1480 continuous torons 5
+registry spectral extension joined False Nt 24 Hmin 25.994765925765183 Hmax 1152.0 discrete minima log2 count 4440 continuous torons 5
+registry spectral extension joined False Nt 48 Hmin 25.994765925765183 Hmax 1152.0 discrete minima log2 count 8880 continuous torons 5
+registry spectral min 9194688 direct 9194688.0 FD error 0.00013813229759307433
+joined True Nt 6 links 3324 quotient 2185 positive 2184 toron 1 Hmin 0.08260647661665323 Hmax 100.2767871347053
+joined True Nt 8 links 4432 quotient 2913 positive 2912 toron 1 Hmin 0.08260647661665323 Hmax 100.2767871347053
+joined True Nt 24 links 13296 quotient 8737 positive 8736 toron 1 Hmin 0.08260647661665323 Hmax 100.2767871347053
+joined True Nt 48 links 26592 quotient 17473 positive 17472 toron 1 Hmin 0.08260647661665323 Hmax 100.2767871347053
+joined True spatial E 364 cycles 180 components 1 base 287808 flat trace 323136.0 min trace 183360.0 flat excess 139776.0 FD error 2.339631905101669e-06 spatial vertex gap 0.010325809577081653 dual gap 0.3819660112501029
+flat guaranteed negative mixed directions 4536 min temporal toron holonomy diff 2.9391523179536475e-15
+registry spectral extension joined True Nt 6 Hmin 0.6608518129332258 Hmax 1152.0 discrete minima log2 count 1134 continuous torons 1
+registry spectral extension joined True Nt 8 Hmin 0.6608518129332258 Hmax 1152.0 discrete minima log2 count 1512 continuous torons 1
+registry spectral extension joined True Nt 24 Hmin 0.6608518129332258 Hmax 1152.0 discrete minima log2 count 4536 continuous torons 1
+registry spectral extension joined True Nt 48 Hmin 0.6608518129332258 Hmax 1152.0 discrete minima log2 count 9072 continuous torons 1
+registry spectral min 9378432 direct 9378432.0 FD error 0.00016546583435683715
+
+```
+
+### diamond_product.py
+```python
+"""Conditional spectral-curvature extension on actual NOV7 190 x periodic clock.
+No Delta, targets, or measured inputs. Optional joining tree adds signed adjacency hops only here."""
+import sys,itertools,numpy as np
+from pathlib import Path
+from scipy.sparse import coo_matrix,csr_matrix,eye,kron,vstack,hstack
+from scipy.sparse.csgraph import connected_components,shortest_path
+from scipy.linalg import eigvalsh
+src=Path(sys.argv[1]);s=src.read_text().split('# The same 64 histories')[0];s='\n'.join(l for l in s.splitlines() if not l.startswith(('Delta=','eta=')));env={};exec(s,env);Ds=env['D'].astype(int);n=len(Ds);assert n==190
+for joined in [False,True]:
+ D=Ds.copy();roots=[g['offset'] for g in env['geom'].values()]
+ if joined:
+  for i,j in zip(roots,roots[1:]):D[i,j]=D[j,i]=1
+ es=list(zip(*np.nonzero(np.triu(D,1))));E=len(es);lookup={e:i for i,e in enumerate(es)};adj=[set(np.flatnonzero(D[i])) for i in range(n)];cycles=[]
+ def edge(i,j):return lookup[tuple(sorted((i,j)))],1 if i<j else -1
+ for i in range(n):
+  for j in range(i+1,n):
+   for k,l in itertools.combinations(sorted(adj[i]&adj[j]),2):
+    if (i,j)<(k,l):cycles.append((i,k,j,l))
+ assert len(cycles)==180
+ Fs=np.zeros((len(cycles),E),int);G=np.zeros((E,n),int)
+ for a,(i,j) in enumerate(es):G[a,i]=1;G[a,j]=-1
+ for h,c in enumerate(cycles):
+  sig=1
+  for i,j in zip(c,c[1:]+c[:1]):a,b=edge(i,j);Fs[h,a]=b;sig*=D[i,j]
+  assert sig==-1
+ assert not np.any(Fs@G)
+ ncomp,lab=connected_components(csr_matrix(D),directed=False);rankE=E-n+ncomp;assert rankE==175
+ colour=np.zeros(n,int)-1
+ for i in range(n):
+  if colour[i]>=0:continue
+  colour[i]=0;q=[i]
+  for j in q:
+   for k in adj[j]:
+    if colour[k]<0:colour[k]=1-colour[j];q.append(k)
+    assert colour[k]==1-colour[j]
+ lam0=eigvalsh(G.T@G);lam2=eigvalsh(Fs@Fs.T);pos0=lam0[lam0>1e-9];pos2=lam2[lam2>1e-9];assert len(pos0)==n-ncomp and len(pos2)==175
+ # Product cochain derivatives. spatial edges first, time edges second; forward time orientation.
+ T=24;Gt=np.eye(T,dtype=int)-np.roll(np.eye(T,dtype=int),1,axis=1);I=eye(T,format='csr');F0=kron(I,csr_matrix(Fs));F=hstack([F0,csr_matrix((T*180,T*n))]);Ft=hstack([kron(csr_matrix(Gt),eye(E)), -kron(I,csr_matrix(G))]);C=vstack([F,Ft]).tocsr();GP=vstack([kron(I,csr_matrix(G)),kron(csr_matrix(Gt),eye(n))]).tocsr();assert (C@GP).nnz==0
+ # all faces individually minimize at spatial angle zero and time phase pi times colour.
+ Astar=np.r_[np.zeros(T*E),np.tile(np.pi*colour,T)];v=C@Astar;assert np.max(abs(np.exp(1j*v[:T*180])-1))<1e-12 and np.max(abs(np.exp(1j*v[T*180:])+1))<1e-12
+ # Sparse trace fourth from full signed product adjacency, not just the face model.
+ xe=np.r_[np.concatenate([a*n+np.array(es)[:,0] for a in range(T)]),np.arange(T*n)];ye=np.r_[np.concatenate([a*n+np.array(es)[:,1] for a in range(T)]),(np.arange(T*n)+n)%(T*n)];se=np.r_[np.tile([D[i,j] for i,j in es],T),np.ones(T*n)];deg=np.bincount(np.r_[xe,ye],minlength=T*n);base=2*(deg@deg)-deg.sum()
+ def trace(A):
+  z=se*np.exp(1j*A);Q=coo_matrix((np.r_[z,z.conj()],(np.r_[xe,ye],np.r_[ye,xe])),shape=(T*n,T*n)).tocsr();P=Q@Q;return np.vdot(P.data,P.data).real
+ def formula(A):
+  v=C@A;return base+8*(-np.cos(v[:T*180]).sum()+np.cos(v[T*180:]).sum())
+ rng=np.random.default_rng(24190);A=rng.uniform(-np.pi,np.pi,len(Astar));dr=rng.normal(size=len(A));dr/=np.linalg.norm(dr)
+ for a in [np.zeros_like(A),Astar,A]:assert abs(trace(a)-formula(a))<1e-7
+ h=.01;fd=(trace(Astar+h*dr)+trace(Astar-h*dr)-2*trace(Astar))/h**2;curv=8*np.linalg.norm(C@dr)**2;assert abs(fd-curv)<1e-3
+ # Full quotient Hessian by Fourier over periodic time. Product Hodge mixed blocks have lambda_space+lambda_clock.
+ for t in [6,8,24,48]:
+  lt=4*np.sin(np.pi*np.arange(t)/t)**2;hvals=8*np.r_[(pos0[:,None]+lt).ravel(),(pos2[:,None]+lt).ravel()];dim=t*(E+n)-(t*n-ncomp);assert len(hvals)+ncomp==dim
+  print('joined',joined,'Nt',t,'links',t*(E+n),'quotient',dim,'positive',len(hvals),'toron',ncomp,'Hmin',hvals.min(),'Hmax',hvals.max(),flush=True)
+ print('joined',joined,'spatial E',E,'cycles',len(cycles),'components',ncomp,'base',base,'flat trace',trace(np.zeros_like(Astar)),'min trace',trace(Astar),'flat excess',trace(np.zeros_like(Astar))-trace(Astar),'FD error',abs(fd-curv),'spatial vertex gap',pos0.min(),'dual gap',pos2.min(),flush=True)
+ # Negative flat directions: pure temporal cochains at k=0, spatial-varying, no spatial curvature.
+ assert np.all(pos0>0)
+ print('flat guaranteed negative mixed directions',T*(n-ncomp),'min temporal toron holonomy diff',abs(np.exp(1j*T*np.pi)-1),flush=True)
+ # Explicit comparison only: same q,c registry as Q161, but fourth spectral moment instead of determinant.
+ # P(cos(A/3))=24u^3+36u^2-18, min -18 at u=0, max 42 at u=1.
+ import sympy as sp
+ u=sp.symbols('u');pol=6*(4*u**3-3*u)+18*(2*u**2-1)+18*u
+ assert sp.expand(pol+18-12*u*u*(2*u+3))==0
+ assert sp.expand(42-pol-12*(1-u)*(2*u*u+5*u+5))==0
+ # Two height choices per vertex at each t, each spatial edge changes h by an odd integer.
+ ht=colour[None,:]+2*rng.integers(0,2,size=(T,n));As=np.r_[np.zeros(T*E),(3*np.pi/2*ht).ravel()];v=C@As
+ assert np.max(abs(np.cos(v[:T*180]/3)-1))<1e-12
+ assert np.max(abs(np.cos(v[T*180:]/3)))<1e-12
+ spec=lambda A:sum(c*trace(q*A) for q,c in [(1,6),(2/3,18),(1/3,18)])
+ specmin=42*base-8*(42*T*180+18*T*E);assert abs(spec(As)-specmin)<1e-6
+ hfd=(spec(As+h*dr)+spec(As-h*dr)-2*spec(As))/h**2;curv=128*np.linalg.norm((C@dr)[:T*180])**2+64*np.linalg.norm((C@dr)[T*180:])**2;assert abs(hfd-curv)<.02
+ for t in [6,8,24,48]:
+  lt=4*np.sin(np.pi*np.arange(t)/t)**2;hvals=np.r_[64*(pos0[:,None]+lt).ravel(),(128*pos2[:,None]+64*lt).ravel()];assert len(hvals)+ncomp==t*(E+n)-(t*n-ncomp)
+  print('registry spectral extension joined',joined,'Nt',t,'Hmin',hvals.min(),'Hmax',hvals.max(),'discrete minima log2 count',t*(n-ncomp),'continuous torons',ncomp,flush=True)
+ print('registry spectral min',specmin,'direct',spec(As),'FD error',abs(hfd-curv),flush=True)
+
+```
+
+### diamond_registry_first.log
+```text
+joined False Nt 6 links 3300 quotient 2165 positive 2160 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 8 links 4400 quotient 2885 positive 2880 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 24 links 13200 quotient 8645 positive 8640 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False Nt 48 links 26400 quotient 17285 positive 17280 toron 5 Hmin 3.055728090000823 Hmax 97.88854381999833
+joined False spatial E 360 cycles 180 components 5 base 283104 flat trace 317664.0 min trace 179424.0 flat excess 138240.0 FD error 2.2230928955480067e-06 spatial vertex gap 0.406168217590081 dual gap 0.3819660112501029
+flat guaranteed negative mixed directions 4440 min temporal toron holonomy diff 2.9391523179536475e-15
+Traceback (most recent call last):
+  File "/mnt/data/gauge_run/new/diamond_product.py", line 62, in <module>
+    assert sp.expand(pol+18)==12*u*u*(2*u+3)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+```
+
+### fischer.py
+```python
+"""Q161 block-Fischer global bound. Run with prior 071803Z volume_bound.py in cwd or argument path."""
+import runpy,sys,contextlib,io
+path=sys.argv.pop(1)
+with contextlib.redirect_stdout(io.StringIO()): g=runpy.run_path(path)
+globals().update({k:v for k,v in g.items() if not k.startswith('__')})
+P=3*V//2; a=f(b*r); eps=f(Q(1,8)); den=d2i+M2/N
+assert T[3]*T[3].H+T[3].H*T[3]==I/64
+assert (64*T[3]*T[3].H)**2==64*T[3]*T[3].H
+assert (64*T[3].H*T[3])**2==64*T[3].H*T[3]
+assert all((b*g5*t+t*b*g5)==-b*r*I for t in T[:3])
+# each pair has no spatial intermediate, 8 shared forward and backward neighbors.
+for x,y,k in spatial:
+    sx,sy=sites[x],sites[y]
+    assert sum(j!=l for j,l in zip(sx,sy))==1
+    for sign in [-1,1]:
+        neigh=lambda s:{tuple((v+sign*h)%n for v,h,n in zip(s,d,shape)) for d in D[3:]}
+        assert len(neigh(sx)&neigh(sy))==8
+# convex increasing v -> -log(1-max(0,a sqrt(2+2v)-eps)^2/den^2).
+def ell(v):
+    v=f(v); z=a*iv.sqrt(2+2*v)-eps
+    if z.b<=0:return iv.mpf(0)
+    assert z.a>=0
+    return -iv.ln(1-z*z/den**2)
+def extra(u,c):return 2*N*P*(24*ell(Q(c,P))+18*ell(2*Q(u,P)-1))/3
+# Monotonicity of prior penalty + extra(U,-U): global positive derivative.
+# ell'(v) <= 2 a^2/(den^2-4 a^2) for -1<=v<=1.
+slope=144*Bi*N/d2i-96*Bi*N/d0i-16*N*2*a*a/(den**2-4*a*a)
+assert slope.a>0
+print('Nt,V,L,P',shape[0],V,L,P,'monotonic slope lower',slope)
+for u in [Q(P,2), Q(37*P,72),Q(5*P,9),Q(2*P,3)]:
+    print('U',u,'old',cap-penalty(u)-logZlower,'new',cap-penalty(u)-extra(u,-u)-logZlower)
+for u,c in [(Q(P,6),0),(Q(P,8),Q(P,8)),(Q(P,4),0)]:
+    print('joint U,C3',u,c,'old',cap-signed_pen(u,c)-logZlower,'new',cap-signed_pen(u,c)-extra(u,c)-logZlower)
+assert (cap-penalty(Q(37*P,72))-extra(Q(37*P,72),-Q(37*P,72))-logZlower).b<0
+
+```
+
+### fischer_10.log
+```text
+Nt,V,L,P 10 80 880 120 monotonic slope lower [666.106456187967258467400824637963808759031505697605210963028, 666.106456187967258467400824637963808759031505697605212685709]
+U 60 old [30422.1042757462369056700324979947279362093649809224971009887, 30422.104275746236905670032497994727936209364980922510956601] new [7089.84567250602105058219442515104280820173160950210425175023, 7089.84567250602105058219442515104280820173160950211819289095]
+U 185/3 old [21261.9132264756365178479236450423843791908031104207397642694, 21261.9132264756365178479236450423843791908031104207536198817] new [-2285.17378253223891955498628533023732635614809194475886080032, -2285.17378253223891955498628533023732635614809194474483413112]
+U 200/3 old [-7997.70281430284179183910199650368973137444116568888458311736, -7997.7028143028417918391019965036897313744411656888707275051] new [-32211.5636461794094125837521892254366844225612606367713370246, -32211.5636461794094125837521892254366844225612606367573103554]
+U 80 old [-100296.349223414419351669343199847146363848168049817999958751, -100296.34922341441935166934319984714636384816804981798601761] new [-126458.918746426094869504114191863204220931461742021026913274, -126458.918746426094869504114191863204220931461742021012886604]
+joint U,C3 20 0 old [-40234.0294783386134785207957372872833120226764411224347638212, -40234.0294783386134785207957372872833120226764411224209937374] new [-63872.6428823812907846411365205645351202796873842703033064949, -63872.6428823812907846411365205645351202796873842702894508826]
+joint U,C3 15 15 old [-138612.055617514072274266815204672260152650831671500743915265, -138612.05561751407227426681520467226015265083167150073023071] new [-164195.67001596505968669059949330682862688777993597948310357, -164195.670015965059686690599493306828626887779935979469333487]
+joint U,C3 30 0 old [-173059.882484682624752852989502504643072382351324038227933443, -173059.882484682624752852989502504643072382351324038214248888] new [-199409.933720119779148738785295596743949148491070572701087676, -199409.933720119779148738785295596743949148491070572687317593]
+
+```
+
+### fischer_4.log
+```text
+Nt,V,L,P 4 32 352 48 monotonic slope lower [666.106456187967258467400824637963808759031505697605210963028, 666.106456187967258467400824637963808759031505697605212685709]
+U 24 old [12200.826120169229012602042200531105653391579978917881321468, 12200.8261201692290126020422005311056533915799789178841011433] new [2867.92267887314267056690697139363160218852663034972415611405, 2867.92267887314267056690697139363160218852663034972702131782]
+U 74/3 old [8536.74970046098885747319865935016823058415523071717836112172, 8536.74970046098885747319865935016823058415523071718118356125] new [-882.085103142161317487965312798880451634625250229021080353325, -882.085103142161317487965312798880451634625250229018215149556]
+U 80/3 old [-3167.09671585040246640161159726826141364194247972667135217444, -3167.09671585040246640161159726826141364194247972666857249915] new [-12852.6410486010295146994716743569601948611905177058260366317, -12852.6410486010295146994716743569601948611905177058232141921]
+U 32 old [-40086.5552794950334903337080786056440666314332333783174853222, -40086.5552794950334903337080786056440666314332333783146628827] new [-50551.5830886997036974676164754120672094647507102595282842369, -50551.5830886997036974676164754120672094647507102595253762689]
+joint U,C3 8 0 old [-16061.6273814647111410742890935816988459012365899000913987975, -16061.6273814647111410742890935816988459012365899000886618864] new [-25517.0727430817820635224254068925995692040409671592388500783, -25517.0727430817820635224254068925995692040409671592360276388]
+joint U,C3 6 6 old [-55412.8378371348946593726968805356895821524986820514151021392, -55412.8378371348946593726968805356895821524986820514123224639] new [-65646.2835965152896243422105959895169718472779878429108031199, -65646.2835965152896243422105959895169718472779878429079379161]
+joint U,C3 12 0 old [-69191.9685840023156508071665996686427500451065430664087008575, -69191.9685840023156508071665996686427500451065430664059639464] new [-79731.9890781771774091614849169054831007515624416801979711037, -79731.9890781771774091614849169054831007515624416801951914284]
+
+```
+
+### fischer_6.log
+```text
+Nt,V,L,P 6 48 528 72 monotonic slope lower [666.106456187967258467400824637963808759031505697605210963028, 666.106456187967258467400824637963808759031505697605212685709]
+U 36 old [18220.046937704711794460571861711899997865080791170156218538, 18220.0469377047117944605718617118999978650807911701623765878] new [4220.69177576058228140786901800568892106050076831792049188916, 4220.69177576058228140786901800568892106050076831792673546753]
+U 37 old [12723.9323081423515617673065499404938636539436688691017994007, 12723.9323081423515617673065499404938636539436688691079574506] new [-1404.31989726237370067443940828307915967422705255019742695825, -1404.31989726237370067443940828307915967422705255019109785141]
+U 40 old [-4831.83731632473542404490883498715060268520289679667279192569, -4831.8373163247354240449088349871506026852028967966666338758] new [-19360.1538154506759964916989506201987745140749537654048613757, -19360.1538154506759964916989506201987745140749537653985322689]
+U 48 old [-60211.0251617916819599430535569932245821694390272741420344115, -60211.0251617916819599430535569932245821694390272741357908332] new [-75908.5668755986872706439161522028592964194152425959581900194, -75908.5668755986872706439161522028592964194152425959518609126]
+joint U,C3 12 0 old [-24173.6333147461984360539250794573067510741440620568028832423, -24173.6333147461984360539250794573067510741440620567968107209] new [-38356.8013571718048197261295494236578360283506279455240601636, -38356.8013571718048197261295494236578360283506279455179021137]
+joint U,C3 9 9 old [-83200.448998251473713501536759888292855451037200283788459637, -83200.4489982514737135015367598882928554510372002837823015872] new [-98550.6176373220661609558073330690339399932061589710319897259, -98550.6176373220661609558073330690339399932061589710257461476]
+joint U,C3 18 0 old [-103869.145118552605200653241338587722607289948991806278836332, -103869.145118552605200653241338587722607289948991806272763811] new [-119679.175859814897838184718814442983133349632839726962763084, -119679.175859814897838184718814442983133349632839726956605034]
+
+```
+
+### fischer_8.log
+```text
+Nt,V,L,P 8 64 704 96 monotonic slope lower [666.106456187967258467400824637963808759031505697605210963028, 666.106456187967258467400824637963808759031505697605212685709]
+U 48 old [24311.6191729881514688140768285303069756266988475737296914826, 24311.6191729881514688140768285303069756266988475737387575005] new [5645.81229039597878474380637025535887322059215043741536077474, 5645.81229039597878474380637025535887322059215043742459784958]
+U 148/3 old [16983.4663335716711585563897461684321300118493511723237707901, 16983.4663335716711585563897461684321300118493511723329223364] new [-1854.20327363462919136593819812966523442571161072007511216001, -1854.20327363462919136593819812966523442571161072006587508517]
+U 160/3 old [-6424.22649905111148919323076706842715844034606971537565580224, -6424.22649905111148919323076706842715844034606971536658978435] new [-25795.3151645523655857889509212458247208788421456736850247167, -25795.3151645523655857889509212458247208788421456736758731703]
+U 64 old [-80263.1436263403735370574237297431924644193275770186679220977, -80263.1436263403735370574237297431924644193275770186587705514] new [-101193.199244749713951325240523356038750085962530781089519927, -101193.199244749713951325240523356038750085962530781080197324]
+joint U,C3 16 0 old [-32213.2878302797288385385857596953020229589342900622157490483, -32213.2878302797288385385857596953020229589342900622067685588] new [-51124.17855351387068343485838631710346956454304458051065161, -51124.1785535138706834348583863171034695645430445805015000636]
+joint U,C3 12 12 old [-110915.708741620095875135401333603283495461458474364863155732, -110915.708741620095875135401333603283495461458474364854089714] new [-131382.600260380885805074428764510938274851017085947854557693, -131382.600260380885805074428764510938274851017085947845320618]
+joint U,C3 24 0 old [-138473.970235354937858004340771869189831246674196394850353168, -138473.970235354937858004340771869189831246674196394841372679] new [-159554.011223704661374712977406342870532659585993622428893661, -159554.011223704661374712977406342870532659585993622419827643]
+
+```
+
+### hessian_10.log
+```text
+shape [10, 2, 2, 2] links 880 mass 888 flat S -3094679.6997378794 grad 2.4785680265966174e-12 min -41947.38642709282 max 5446.892617491643 neg 120 zero 0 pos 681 Ward 5.257610682327994e-16 FD 2.601824948092986e-11
+shape [10, 2, 2, 2] links 880 mass 888 toron S -8008699.1059905365 grad 1.8189894035458565e-12 min 8.381100047761505e-05 max 13493.727967320074 neg 0 zero 0 pos 801 Ward 1.1654727486193545e-16 FD 1.0373980849687954e-10
+
+```
+
+### hessian_4.log
+```text
+shape [4, 2, 2, 2] links 352 mass 888 flat S -1238154.3693634178 grad 2.478568026596618e-12 min -41942.18852467026 max 5424.044326927038 neg 48 zero 0 pos 273 Ward 5.927631537914223e-16 FD 2.586713770464217e-11
+shape [4, 2, 2, 2] links 352 mass 888 toron S -3203436.72569088 grad 2.2737367544323206e-12 min -1.1992400431211934 max 13497.37789262857 neg 1 zero 0 pos 320 Ward 2.2622472948817703e-16 FD 9.153247610823744e-11
+
+```
+
+### hessian_6.log
+```text
+shape [6, 2, 2, 2] links 528 mass 888 flat S -1856820.1162966234 grad 2.4785680265966186e-12 min -41947.16011313 max 5445.89786135263 neg 72 zero 0 pos 409 Ward 5.018588512530348e-16 FD 2.5542781566910122e-11
+shape [6, 2, 2, 2] links 528 mass 888 toron S -4805220.528727865 grad 2.2737367544323206e-12 min 0.03325000614270044 max 13493.654084530917 neg 0 zero 0 pos 481 Ward 1.2163120359190177e-16 FD 7.376102470304696e-11
+
+```
+
+### hessian_8.log
+```text
+shape [8, 2, 2, 2] links 704 mass 888 flat S -2475744.277118544 grad 2.4785680265966182e-12 min -41947.37698369428 max 5446.851111175419 neg 96 zero 0 pos 545 Ward 4.840431262737819e-16 FD 2.6276769053793027e-11
+shape [8, 2, 2, 2] links 704 mass 888 toron S -6406959.186517997 grad 2.7284841053187847e-12 min -0.0039910096477626675 max 13493.73411836677 neg 1 zero 0 pos 640 Ward 4.0862964020355536e-16 FD 1.3143122279500696e-10
+
+```
+
+### hessian_compare.py
+```python
+"""Native Q161 all-888 mass Hessian, no degeneracy compression; inherited diagnostic kappa."""
+import sys,pathlib
+path=pathlib.Path(sys.argv.pop(1)).resolve();raw=path.read_text().split('S,G,rec=records(A,grad=True);')[0];env={'__file__':str(path)};exec(raw,env);globals().update(env)
+# hess() uses globals in env; replace both mass and multiplicity arrays.
+env['m']=mm.copy();env['w']=np.ones(len(mm));m=env['m'];w=env['w'];assert len(m)==888
+for name,a in [('flat',np.zeros(11)),('toron',A)]:
+ S,G,rec=records(a,grad=True);assert max(abs(G))<1e-7
+ ev=[];ward=0
+ for k in map(tuple,pidx):
+  H,Q,h,v,wr=hess(k,rec);ev.extend(v.tolist());ward=max(ward,wr)
+ ev=np.array(ev);assert len(ev)==10*V+1
+ # two orders via action and gradient on arbitrary link-direction at k=0.
+ rng=np.random.default_rng(381);d=rng.normal(size=11);d/=np.linalg.norm(d);step=1e-5
+ H0=hess((0,0,0,0),rec)[0];fd=(records(a+step*d,grad=True)[1]-records(a-step*d,grad=True)[1])/(2*step);err=np.linalg.norm(fd-H0@d)/max(1,np.linalg.norm(fd));assert err<1e-6
+ print('shape',shape.tolist(),'links',11*V,'mass',len(m),name,'S',S,'grad',max(abs(G)),'min',min(ev),'max',max(ev),'neg',sum(ev<-1e-7),'zero',sum(abs(ev)<1e-7),'pos',sum(ev>1e-7),'Ward',ward,'FD',err,flush=True)
+
+```
