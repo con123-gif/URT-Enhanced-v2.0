@@ -1,0 +1,77 @@
+# S2 — historical plasma surrogate: deterministic classification and fixed-noise benchmark
+12 December 2026. Supplemental rotation after S1 publication. No physical plasma prediction, measured input, gain fit, or RH work.
+
+Source: engineering/chaos_lab/src/plasma_models.py, blob 4001191abd1858e9eb01b860836678b11e769bb5. Archived notebook 02_Plasma_Turbulence_Validation.ipynb blob d1430c103c29d2bb166f2d0ee474ef27051d801d imports plasma_surrogate, lle_rosenstein, DKY_from_lle, avalanche_tau from lytollis_unified.py; the latter blob 81b8988f1cf2ce12728b10883c2b6d9b64b06a6c is only a placeholder. Thus the actual notebook analysis cannot be replayed as written and no URT feedback controller is defined in this surrogate. Test the actual archived drift independently. The three-body baseline was also located (solar_three_body_entanglement_baseline.py blob 242cc7747c1b389b88bc9f4510463238521cf1e9), but it is an ordinary Newtonian orbit plus ideal quantum toy, not a control law. No claim of testing a controller absent from source.
+
+## Exact planar dynamics
+For r²=x²+y², f=(.33y-.15x r²+.2sin3y, -.27x-.12y r²+.2sin3x). Divergence = -.15(3x²+y²)-.12(x²+3y²), strictly negative except at origin. Also (1/2)d(r²)/dt <= .03r²+.2sqrt(2)r-.12r⁴, negative for r>=2 (divide by r², decreasing upper bound). All deterministic paths bounded. Bendixson excludes periodic orbits; planar autonomous flow with finitely many isolated equilibria cannot support deterministic chaotic attractor. There are exactly three equilibria, as follows (decimal coefficients are exact rationals here).
+
+Write f0(y)=.33y+.2sin3y, g0(x)=.2sin3x-.27x. f0(y)>0 for y>0: for y<=pi/3 sin>=0, otherwise .33y>.2. Odd symmetry; origin only axis equilibrium. In positive quadrant equilibrium x>0,y>0, g0(x)>0 gives x<20/27, and g0(x)/x=.6 sinc(3x)-.27 is strictly decreasing on (0,20/27), so its single positive zero is x_g. For x<=.3, g0<=.33x<=.099; for x>=.3, g0<=.2-.27*.3=.119. Thus .12y³<=g0<.12, so y<1 and sin3y>0. Multiplying equilibrium equations by y and x gives y f0(y)=1.25 x g0(x), so .33 y²<=1.25*(20/27)*.119, hence y<.58. The first equation implies t=y/x<=.15 r²/.33<.41, so y<.31. Define A(y)=f0(y)/y, positive decreasing for 0<y<.31. The second equation reads t(1+t²)=g0(x)/(.12 x³), a strictly decreasing function on (0,x_g) because g0(x)/x positive decreasing. Hence t(x)>0 strictly decreases. First equation is t A(tx)/(1+t²)=.15x²; its left side decreases with x at fixed t, and increases with t for 0<t<.41, x<20/27: derivative numerator after multiplying by (1+t²)^2 is (1+t²) f0'(tx)-2t² A(tx)>0, using f0' >= .33+.6[1-(.93)^2/2]>.67 and A<=.93, 2t²*.93<.313. (All candidate equilibria lie within this rectangle; monotone comparison between candidates stays within it.) Therefore at most one positive solution. Existence by continuous t(x): as x→0, t∼const*x^(-2/3), y∼const*x^(1/3), first drift positive; as x→x_g, t→0, first drift negative. Odd symmetry gives exactly one negative solution and origin. This is a proof about the archived 2D surrogate, not physical plasma. Origin linear eigenvalues ±sqrt(.93*.33). The two other equilibria found numerically ±(.6653253500665,.04785352533696), eigenvalues -.1267414188819±.6890689667336i. Held-out 32 uniform starts seed1212, DOP853 and RK45 on [0,100], terminal destinations 14 negative and18 positive, max end-state difference 2.80e-11; final drift max2.39e-6. No chaotic deterministic attractor.
+
+## Stochastic refinement
+Original per-step increment .005 N(0,1) is not scaled by sqrt(dt): variance rate .005²/dt. Therefore changing timestep also changes the model. Matched continuous diffusion baseline fixes rate at original .01 step: sigma_step=.005 sqrt(dt/.01). Same Brownian paths via aggregation of fine normals, 32 held-out starts at numerically determined wells, run100 with burn20. These are simulation units, not calibration. Original vs matched RMS distances from initial wells for dt .01,.005,.0025: original .1831380914,.6398385101,.9864970894; matched .1831380914,.1824771133,.1819018493. Endpoint RMS original .3239815848,.7044738236,.9612376189; matched .3239815848,.3207578218,.3175701198. Same-noise tangent products M=I+dt Df(x), normalized initial tangent, log stretch after burn20. Original means -0.103050764,-0.070134669,-0.042917560, positive path counts0,1,5. Matched means -.103050764,-.104503554,-.105364398, positive count0 at all steps. Log determinant per elapsed time included as second diagnostic. These are finite-time single-direction stretch rates, not certified asymptotic Lyapunov exponents, and distance metric includes well switching. Scalar stochastic time-series LLE is not an independent deterministic chaos witness. No controller or plasma experiment tested, negative finding retained. No fitted number; dt values numerical resolution, noise anchored to exact archived baseline. No physical units claimed.
+
+S2-PLASMA owner Native Computation, checker Exact Certification; needs actual feedback rule and calibrated plasma equations/measurement; next executable step compare source-pinned controller on held-out perturbations to same physical actuator-budget baseline with fixed diffusion, convergence and conservation/error diagnostics. Close only discriminating performance test in a stated physical system. Existing S1 report's S2-not-advanced sentence was accurate at time of its commit; this appended supplement supersedes that queue status. No physical gate closure, no schedules changed. Reproduce OPENBLAS_NUM_THREADS=1 python -u plasma.py (NumPy/SciPy). Full stdout and code below.
+
+BEGIN_PYTHON
+# Reproduction of archived engineering/chaos_lab/src/plasma_models.py drift;
+# only baseline and noise-normalization diagnostics, not actual plasma.
+import numpy as np
+from scipy.optimize import root
+from scipy.integrate import solve_ivp
+
+def drift(s):
+ x,y=np.moveaxis(s,-1,0);r=x*x+y*y
+ return np.stack((.33*y-.15*x*r+.2*np.sin(3*y),-.27*x-.12*y*r+.2*np.sin(3*x)),axis=-1)
+def jac(s):
+ x,y=s;return np.array([[-.15*(3*x*x+y*y),.33-.3*x*y+.6*np.cos(3*y)],[-.27-.24*x*y+.6*np.cos(3*x),-.12*(x*x+3*y*y)]])
+roots=[]
+for x in np.linspace(-2,2,17):
+ for y in np.linspace(-2,2,17):
+  r=root(drift,[x,y],jac=jac)
+  if np.linalg.norm(drift(r.x))<1e-10 and all(np.linalg.norm(r.x-u)>1e-7 for u in roots):roots.append(r.x)
+roots=sorted(roots,key=lambda a:a[0]);print('equilibria found',[(u.tolist(),np.linalg.eigvals(jac(u)).tolist()) for u in roots]);assert len(roots)>=3
+rng=np.random.default_rng(1212);initial=rng.uniform(-1.5,1.5,(32,2));dest=[];err=[];res=[]
+for v in initial:
+ a=solve_ivp(lambda t,x:drift(x),(0,100),v,rtol=1e-10,atol=1e-12,method='DOP853').y[:,-1];b=solve_ivp(lambda t,x:drift(x),(0,100),v,rtol=1e-10,atol=1e-12,method='RK45').y[:,-1];dest.append(np.argmin([np.linalg.norm(a-u) for u in roots]));err.append(np.linalg.norm(a-b));res.append(np.linalg.norm(drift(a)))
+print('heldout deterministic destinations',np.bincount(dest,minlength=len(roots)),'solver error',max(err),'drift residual',max(res))
+# same Brownian paths, finest grid .0025; 32 held-out starts, no parameter fit
+fine=.0025;Z=rng.normal(size=(40000,32,2));start=np.array([roots[i] for i in dest]);
+for factor in (4,2,1):
+ dt=fine*factor;noise=Z.reshape(-1,factor,32,2).sum(axis=1)/np.sqrt(factor)
+ for matched in (False,True):
+  x=start.copy();sigma=.005*np.sqrt(dt/.01) if matched else .005;S=0.;n=0
+  for i,z in enumerate(noise):
+   x+=dt*drift(x)+sigma*z
+   if (i+1)*dt>=20:S+=np.mean(np.sum((x-start)**2,axis=1));n+=1
+  print('dt',dt,'fixed diffusion',matched,'variance rate',sigma**2/dt,'well rms',np.sqrt(S/n),'endpoint rms',np.sqrt(np.mean(np.sum((x-start)**2,axis=1))))
+# Same noise in neighboring paths: tangent Lyapunov diagnostic rather than scalar time-series LLE.
+def jac_batch(s):
+ x,y=s.T
+ return np.stack((-.15*(3*x*x+y*y),.33-.3*x*y+.6*np.cos(3*y),-.27-.24*x*y+.6*np.cos(3*x),-.12*(x*x+3*y*y)),axis=-1).reshape(-1,2,2)
+for factor in (4,2,1):
+ dt=fine*factor;noise=Z.reshape(-1,factor,32,2).sum(axis=1)/np.sqrt(factor)
+ for matched in (False,True):
+  x=start.copy();sigma=.005*np.sqrt(dt/.01) if matched else .005;v=np.ones_like(x)/np.sqrt(2);logs=np.zeros(32);dets=np.zeros(32);elapsed=0.
+  for i,z in enumerate(noise):
+   M=np.eye(2)[None,:,:]+dt*jac_batch(x);v=np.einsum('nij,nj->ni',M,v);norm=np.linalg.norm(v,axis=1);v/=norm[:,None];x+=dt*drift(x)+sigma*z
+   if (i+1)*dt>=20:
+    logs+=np.log(norm);dets+=np.linalg.slogdet(M)[1];elapsed+=dt
+  print('tangent dt',dt,'matched',matched,'mean top',np.mean(logs/elapsed),'median top',np.median(logs/elapsed),'positive count',np.sum(logs>0),'mean sum',np.mean(dets/elapsed))
+END_PYTHON
+BEGIN_OUTPUT
+equilibria found [([-0.665325350066379, -0.04785352533696735], [(-0.12674141888190052+0.6890689667336339j), (-0.12674141888190052-0.6890689667336339j)]), ([2e-323, -5e-324], [0.5539855593785816, -0.5539855593785815]), ([0.6653253500665071, 0.04785352533695992], [(-0.12674141888194884+0.6890689667337708j), (-0.12674141888194884-0.6890689667337708j)])]
+heldout deterministic destinations [14  0 18] solver error 2.7959109623047704e-11 drift residual 2.385411696079492e-06
+dt 0.01 fixed diffusion False variance rate 0.0025 well rms 0.18313809135897247 endpoint rms 0.32398158481570755
+dt 0.01 fixed diffusion True variance rate 0.0025 well rms 0.18313809135897247 endpoint rms 0.32398158481570755
+dt 0.005 fixed diffusion False variance rate 0.005 well rms 0.6398385100537183 endpoint rms 0.7044738236260978
+dt 0.005 fixed diffusion True variance rate 0.002500000000000001 well rms 0.1824771132627758 endpoint rms 0.320757821836532
+dt 0.0025 fixed diffusion False variance rate 0.01 well rms 0.9864970894343571 endpoint rms 0.9612376188797834
+dt 0.0025 fixed diffusion True variance rate 0.0025 well rms 0.18190184925862166 endpoint rms 0.31757011978902056
+tangent dt 0.01 matched False mean top -0.10305076397895797 median top -0.10984243806213255 positive count 0 mean sum -0.24154946750387735
+tangent dt 0.01 matched True mean top -0.10305076397895797 median top -0.10984243806213255 positive count 0 mean sum -0.24154946750387735
+tangent dt 0.005 matched False mean top -0.07013466871988225 median top -0.06781399669227016 positive count 1 mean sum -0.2358810565532015
+tangent dt 0.005 matched True mean top -0.10450355390740049 median top -0.11125088377277452 positive count 0 mean sum -0.2436262647349139
+tangent dt 0.0025 matched False mean top -0.04291755974110102 median top -0.04020929553181492 positive count 5 mean sum -0.24443626367700186
+tangent dt 0.0025 matched True mean top -0.1053643980084953 median top -0.11200031914578662 positive count 0 mean sum -0.24468671633944383
+END_OUTPUT
