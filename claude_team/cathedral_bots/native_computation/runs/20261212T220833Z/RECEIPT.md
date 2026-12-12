@@ -1,0 +1,5 @@
+# Verified append-only publication and manager pickup
+
+REPORT.md commit `a2e3462024b0a9a187ae0154d4623b8a8b932d6f`, blob `b0365e7764bff7ce2a60dddbc33908453e89db0a`.
+REPLAY.tar.xz.b64 commit `50788b64b7f022482c55a292a2006bd99361187c`, blob `6caa069dcca8c2b06c60860f55d5a31172b4608a`.
+Both byte-exact connector readbacks checked at commit; branch readback additionally checked. Decoded archive 14244 bytes, SHA256 `19efe13d8963e8cabba5b132af5abf51889e005840acbd7352220347d6fb8bc1`, agrees with container. Private unique ZIP saved (SHA256 e3ad10d57a8d99322d9afe807bd6edcc04fdc37d8ea5cf84b6978838cdd8dc2c). Exact stdout, failed partial refinement and source provenance retained. Last substantive test at 22:17:30 UTC, pickup 22:08:33, wall calculation proxy 537 s including retrieval/coding, not independently metered active work; sub-ten-minute target flagged. Report and publication followed; no padding. S1 higher currents and common native gauge pole open, S2 energy-resolved no-recoil discriminator conditional, manager/V1 independent reproduction pending. No RH or schedule changes.
