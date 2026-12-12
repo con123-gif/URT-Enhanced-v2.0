@@ -1,0 +1,7 @@
+# Publication and manager handoff
+
+Both research artifacts committed and exact text readback verified:
+- S1 REPORT_AND_REPLAY.txt: commit aed227839215677406c23c796eb0178fc8e6f7b6, blob 1ce4898ed79e46789c4da71b9bad31d4b922f27c. Decode the lines between BEGIN_REPLAY_GZIP_TAR_BASE64 and END_REPLAY with base64 -d | tar -xz; sha256sum -c SHA256SUMS. 
+- S2 S2_PLASMA_AND_REPLAY.txt: commit dfa16e02ca8cb5bcb9058ffa358b59ddc1c0e4e8, blob 1b566a2a20a3d16e778294752ea1924861456c87. Extract Python between BEGIN_PYTHON and END_PYTHON and run as specified.
+
+Two private checkpoint ZIPs and matching text backups successfully saved. S1 radial/edge and S2 plasma rotation both executed; second publication supersedes interim S1 queue note. Run began 08:16:31 UTC, S2 proof and replay complete 08:26:27 UTC, publication after that; approximately ten minutes wall time of research, reading, execution and documentation, not a separately measured active CPU or human-equivalent time. No idle padding. Independent certification pending. 528-link common-action physical pole, dynamical clock, local charge map and actual plasma controller remain open. Manager register additions S1-RADIAL, S1-EDGE-CURRENT and S2-PLASMA are defined in the reports with owner, checker, dependencies, tests and closure criteria. No new physical identification or measured input, no promotion or notification, no RH edits or changes to schedules.
