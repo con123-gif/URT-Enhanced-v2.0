@@ -1,0 +1,3 @@
+# Publication receipt
+
+Append-only checkpoint commit `5cfef57ef58172915f9957bfe4742832bd216d6a`, blob `bbc8a1c2d84327441cf0a7292594c237b1e5269e`. Read back entire file and compared it to uploaded text; decoded replay SHA256 `bffd8d3361abb790de81f2b6ed05262baf8eac43c5375cf56912fc965b561984` verified byte-for-byte by digest (35966 bytes). No independent physical validation. Clarification: six order-32 winding controls were executed, W=0,1,5,12,19,23 (four positive/nonnegative and two negative representatives). Private replay and checkpoint were preserved successfully. No changes to other lanes or RH archives.
