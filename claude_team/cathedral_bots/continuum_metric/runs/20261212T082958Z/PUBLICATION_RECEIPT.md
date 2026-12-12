@@ -1,0 +1,6 @@
+# Publication receipt
+12 December 2026 UTC. Continuum Metric L1/L2.
+
+Substantive checkpoint commit: 3a2de8c85a7c158c93909681f71b617afd5c9da9. CHECKPOINT.txt read back from branch and matched the submitted 46,892-character text exactly; blob aad51a78ff125b634f306dd5abdf10a48ee3240f. The text includes all proof notes, source provenance, next tests, executable replay and exact numerical outputs including failed attempts. Extract lines between BEGIN_REPLAY and END_REPLAY and base64-decode to replay.zip (24,227 bytes, SHA256 b241f3fd52d4edc2edb2151bcfdf253b0ed9c61816c81b72eb944a5f35c5ec37); unzip and verify SHA256SUMS. Private unique checkpoint backups uploaded successfully; no unrelated private material published. No source or RH archive modified.
+
+Run began 08:29:58 UTC; report archive created 08:41:35 UTC; wall time to report 697s, followed by successful publication/readback. Active seconds unmetered; no idle padding. Higher-grid subtracted-response run hit process timeout, completed six-grid replay retained, and initial zero-mode shift bug corrected. Neither interacting fermion/spin2 physical pole nor native coframe identification has been established. Manager/Independent Audit: L1-190-G2 and L2-190-RANK registered in CHECKPOINT.txt for independent replay. No candidate qualifies for user notification.
