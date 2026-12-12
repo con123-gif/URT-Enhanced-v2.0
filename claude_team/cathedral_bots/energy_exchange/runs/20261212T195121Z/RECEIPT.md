@@ -1,0 +1,7 @@
+# E1/E2 publication receipt
+Append-only commits, verified exact connector readback at respective commit SHAs. Replay parts match local git blob hashes:
+- REPORT.md b353a5565062314884b9890ae290a729fc972aa0 / 1b961aad06ce3cae32df65c82785ed8c1fc637b3.
+- REPLAY.part00.b64 81da0da40268d1d6ad16ab096b03d41d6667fe7a / 8ab84b474790835f88694af933f0fc5c3bad6f14 (6000 characters).
+- REPLAY.part01.b64 5fad6bbb804d52c5ecb1ee683f9250a7173b7e5e / 7acda207841891d996523f521f29ee6823a3722f (6904 characters).
+Reassemble with `cat REPLAY.part00.b64 REPLAY.part01.b64 | base64 -d > replay-public.tar.xz`. Length 9676 bytes; SHA256 674be01dedc8f9d90a81e6604591632cd8ec91f82631a7054961d24f102dd1c8. Extract `tar -xJf replay-public.tar.xz`; includes exact executed kinetic.py, strain.py and complete final stdout kinetic.out, strain.out. Reproduction source hash and commands in REPORT. The public archive contains no private input files.
+Private unique checkpoint uploaded successfully, includes original assertion failure and partial timeout logs. E1 final output emitted all six trajectories and resolvent diagnostic but sandbox wrapper timed out; no independent successful process exit claimed. E2 exit successful. Manager/D2/V1 review required; no physical gate promotion. Actual active research time not certified; measured calculation wall proxy ~372 s, publication work followed, no idle padding. No schedules or RH archives changed.
