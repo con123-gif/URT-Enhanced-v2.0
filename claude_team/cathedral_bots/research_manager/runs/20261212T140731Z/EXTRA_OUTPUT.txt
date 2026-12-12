@@ -1,0 +1,52 @@
+tetrahedron arc splits {np.int64(4): 6} face splits {np.int64(36): 4} area range 3.141592653589794 3.1415926535897944
+cube arc splits {np.int64(4): 12} face splits {np.int64(24): 6} area range 2.0943951023931953 2.0943951023931957
+octahedron arc splits {np.int64(4): 12} face splits {np.int64(15): 4, np.int64(21): 4} area range 1.5707963267948968 1.5707963267948972
+dodecahedron arc splits {np.int64(2): 30} face splits {np.int64(12): 12} area range 1.0471975511965979 1.047197551196598
+icosahedron arc splits {np.int64(3): 12, np.int64(4): 18} face splits {np.int64(6): 4, np.int64(7): 12, np.int64(9): 4} area range 0.6283185307179586 0.6283185307179588
+overlay V,E,F 110 252 144 native unique vertices 38 degree histogram {4: 84, 6: 22, 9: 4} faces {3: 84, 4: 48, 5: 12}
+face assignment score margin 0.021445781995419577 min area 0.01930161195716626 total area 12.566370614359178
+degree 0 direct-sum columns 50 rank 38 nullity 12 positive eigen interval 0.999999999999999 3.0
+shared overlap block ranks [[4, 4, 0, 4, 0], [4, 8, 0, 8, 0], [0, 0, 6, 0, 0], [4, 8, 0, 20, 0], [0, 0, 0, 0, 12]]
+degree 1 direct-sum columns 90 rank 90 nullity 0 positive eigen interval 0.15861397795590648 2.558771779020092
+shared overlap block ranks [[6, 0, 0, 0, 0], [0, 12, 0, 0, 0], [0, 0, 12, 6, 6], [0, 0, 6, 30, 6], [0, 0, 6, 6, 30]]
+degree 2 direct-sum columns 50 rank 46 nullity 4 positive eigen interval 0.0511474425731062 8.482300164692427
+shared overlap block ranks [[4, 4, 4, 4, 4], [4, 6, 4, 6, 6], [4, 4, 8, 7, 8], [4, 6, 7, 12, 12], [4, 6, 8, 12, 20]]
+edge angular shear derivative max FD error 1.3361886597174077e-10
+edge Gram shear derivative Frobenius 8.91440781357161 trace -8.659739592076221e-15
+native Cbridge rank 32 overlay map total rank 174
+exact Q(phi) rays and every arc membership independently certified 110 90
+exact positive tangent gaps 504
+exact rational image ranks [38, 90, 46] boundary ranks [35, 45] image Betti [3, 10, 1]
+full overlay Betti [1, 0, 1] image->full induces H0 rank1 H1 rank0 H2 rank1
+L2 transfer tetrahedron hidden trace3,5,cross Fro 0.024107310495622016 0.04017885082603821 0.017968528340968827 channel ranks 3 3
+L2 transfer cube hidden trace3,5,cross Fro 0.21290849752707341 3.954976400086229e-16 1.788946270814879e-16 channel ranks 3 0
+L2 transfer octahedron hidden trace3,5,cross Fro 0.6399999999999995 5.238460128638896e-16 2.231528982257019e-16 channel ranks 4 0
+L2 transfer dodecahedron hidden trace3,5,cross Fro 1.315849533513354 0.438616511171119 3.767564796490743e-16 channel ranks 3 3
+equal other-solid projection hidden mean return 0.1370540838460031 0.029924710124822385 coherent cross 0.004492132085242212
+antipodal vertices absent 12
+mix singulars tetrahedron [0.010374134674599782, 0.010374134674599774, 0.010374134674599763, 1.1530276868176748e-17]
+mix singulars cube [1.3581940513660716e-16, 1.0117055105028079e-16, 4.911178432732874e-17, 1.9957308786096225e-17]
+mix singulars octahedron [1.6930648394728006e-16, 1.1219274956578835e-16, 7.309432607715246e-17, 5.049873463503187e-17]
+mix singulars dodecahedron [2.5454338545585513e-16, 1.6835939787780627e-16, 1.5326060266877293e-16, 9.681980812724356e-17]
+tetrahedron overlap per ico face (unique rounded) [0.         0.17486636 0.33333333 0.82513364 1.        ]
+  P3 return eigenvalues [2.37745412e-17 8.03577017e-03 8.03577017e-03 8.03577017e-03]
+  P5 return eigenvalues [2.06211365e-17 1.33929503e-02 1.33929503e-02 1.33929503e-02]
+  hidden joint eigenvalues [1.14003191e-17 1.26729064e-17 1.66857015e-17 1.77194437e-17
+ 2.58628896e-17 2.14287204e-02 2.14287204e-02 2.14287204e-02]
+cube overlap per ico face (unique rounded) [0.         0.06143894 0.33333333 0.93856106]
+  P3 return eigenvalues [1.36786111e-16 7.09694992e-02 7.09694992e-02 7.09694992e-02]
+  P5 return eigenvalues [1.35315485e-18 1.83982820e-18 4.70205123e-18 1.00251979e-17]
+  hidden joint eigenvalues [1.40558445e-17 2.62105634e-17 2.83236674e-17 3.71882936e-17
+ 5.02778049e-17 7.09694992e-02 7.09694992e-02 7.09694992e-02]
+octahedron overlap per ico face (unique rounded) [0.  0.5 1. ]
+  P3 return eigenvalues [0.08 0.08 0.08 0.4 ]
+  P5 return eigenvalues [1.74085440e-18 2.06030463e-18 3.10545230e-18 4.30757637e-18]
+  hidden joint eigenvalues [3.28352783e-17 4.50053643e-17 4.87401072e-17 7.20684298e-17
+ 8.00000000e-02 8.00000000e-02 8.00000000e-02 4.00000000e-01]
+dodecahedron overlap per ico face (unique rounded) [0.         0.03104466 0.33333333 0.93791067]
+  P3 return eigenvalues [1.66005588e-16 4.38616511e-01 4.38616511e-01 4.38616511e-01]
+  P5 return eigenvalues [6.03996177e-17 1.46205504e-01 1.46205504e-01 1.46205504e-01]
+  hidden joint eigenvalues [7.73933060e-17 1.36428523e-16 1.46205504e-01 1.46205504e-01
+ 1.46205504e-01 4.38616511e-01 4.38616511e-01 4.38616511e-01]
+EXACT octa bisected ico faces 12 unsplit 8
+EXACT octa P3 full charpoly lambda**16*(5*lambda - 2)*(25*lambda - 2)**3/78125 trace 16/25 P5 exactly zero
