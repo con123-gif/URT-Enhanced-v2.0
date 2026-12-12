@@ -1,0 +1,28 @@
+degree cross numerator and common denominator 6 8
+cross roots s [-8.66348995+0.j         -6.93773447-0.24865211j -6.93773447+0.24865211j
+ -6.26572026+0.j         -4.32481604+0.j         -1.82962917+0.j        ]
+root bracket -866349/100000 -86634899/10000000 signs (1, -1)
+root bracket -62657203/10000000 -31328601/5000000 signs (-1, 1)
+root bracket -43248161/10000000 -270301/62500 signs (1, -1)
+root bracket -4574073/2500000 -18296291/10000000 signs (-1, 1)
+all root brackets exclude poles and simultaneous diagonal zeros
+residual quadratic discriminant enclosure [-0.24735799215689743244572335379517332840057637963313186312062082811, -0.24726565679625818925712646888818315840469804704226546638984843904]
+all cross zeros negative True
+full dense response max abs error 1.2590964382219738e-10
+active stiffnesses [(2.0, 2.016866938596), (2.380853306, 2.956695802278), (4.0, 0.777202072539), (6.0, 1.848418035498), (6.302083262, 0.009536291465), (7.407563052, 0.039280328549), (8.437364426, 0.144589084199), (9.0, 0.207411446877)]
+face coefficient ratio 0.5272091205216776
+zero s,omega,dd,qq,t,dA_dq/ds, leading mixed power ratio /eta^2: -8.66348995087 2.94338070097 -0.166873002187 -0.210865852708 -15.5502513528 0.329990908454 529.920723118
+ eta 1e-05 ratio/eta^2 529.9207066615782 relative asymptotic discrepancy 3.10538518233372e-08
+ eta 0.0001 ratio/eta^2 529.9190775124983 relative asymptotic discrepancy 3.1053798947855427e-06
+zero s,omega,dd,qq,t,dA_dq/ds, leading mixed power ratio /eta^2: -6.26572026363 2.5031420782 -0.236489871114 -0.953747486736 -12.27200442 0.772102226567 83.1252582969
+ eta 1e-05 ratio/eta^2 83.12521596968755 relative asymptotic discrepancy 5.091975152637929e-07
+ eta 0.0001 ratio/eta^2 83.12102579011643 relative asymptotic discrepancy 5.0917216172452484e-05
+zero s,omega,dd,qq,t,dA_dq/ds, leading mixed power ratio /eta^2: -4.32481603943 2.07961920539 -0.501938371975 -0.798237084628 -9.48405445021 0.0899952250675 0.125198622944
+ eta 1e-05 ratio/eta^2 0.12519862241821922 relative asymptotic discrepancy 4.198692615808852e-09
+ eta 0.0001 ratio/eta^2 0.12519857037622742 relative asymptotic discrepancy 4.198741255789784e-07
+zero s,omega,dd,qq,t,dA_dq/ds, leading mixed power ratio /eta^2: -1.82962917041 1.35263785634 1.78890226285 2.4752365323 -5.53490488309 0.352816943577 0.0532324511389
+ eta 1e-05 ratio/eta^2 0.05323245080333842 relative asymptotic discrepancy 6.303670474494538e-09
+ eta 0.0001 ratio/eta^2 0.05323241758590702 relative asymptotic discrepancy 6.303108444072336e-07
+exact shape c, odd power, even power 2/3 + sqrt(5)/3 3*((sqrt(2) + sqrt(10))*sqrt(sqrt(5) + 5)*(-sqrt(10) + sqrt(2) + 2*(2 + sqrt(5))*sqrt(3*sqrt(5) + 7)) + 32*(2 + sqrt(5))*sqrt(11*sqrt(5) + 25))**2/(160*(3 + (2 + sqrt(5))**2)*(sqrt(5) + 3)*(sqrt(5) + 5)**2) 0
+exact shape c, odd power, even power -8/3 + sqrt(5) 0 5/4
+PASS: all four simple conditional real-time cross antiresonances; exact no pole or simultaneous diagonal zero; complex two-tone damping replay
