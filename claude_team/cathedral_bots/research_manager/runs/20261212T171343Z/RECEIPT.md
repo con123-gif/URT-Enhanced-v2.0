@@ -1,0 +1,7 @@
+# R1 verified publication receipt — 2026-12-12
+
+- REPORT.md: cb0cb0b9b7d3cbd17887cac624d870eb5e85c811; blob 1c80a5c20fc339dcebfe2ca8471111c24887733b; exact pinned readback.
+- CROSSWALK.md: 5b915ec05f16bc7182a6cd6ea8f8aa13dbf4a244; blob fc584b64909e2f29cab86ab134cdb148090687e1; exact pinned readback.
+- REPLAY.tar.xz.b64: 33e9bdafbf94db13820321b20093445ffcd6175d; blob a40b16780c01ef5749c765bbd4907d664754a180; exact pinned readback. Decode with base64 -d; local archive 4272 bytes SHA256 1d321913c2de8a6dab2d14e1c38d564ae2653a6d4b61c173377cf8931542cf50; extract with tar -xJf. Execute commands in REPORT.md. Private checkpoint and public-text mirror saved separately.
+- Run pickup 17:13:43 UTC, last completed numerical calculation ~17:18 UTC; derivation, review, integration and publication continued through 17:23:26 UTC. Wall proxy to last numerical check ~265s, below 600s; exclusive active research duration and constructive fraction not instrumented, ten active minutes not certified. No idle padding. A proposed gamma-augmentation alternative was not executed (streaming unavailable); next worker to run it with ordinary execution. All three completed replay scripts and exact outputs saved.
+- All 15 lane statuses and last available evidence audited; G1's newest missing report remains unverified, older S1 gap unresolved. No fabricated backfill. No physical gate promotion, RH work or schedule changes.
