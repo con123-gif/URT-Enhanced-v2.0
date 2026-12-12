@@ -1,0 +1,3 @@
+# Publication verification and manager pickup
+REPORT.md commit 440ec975f1a94238ba9b0ab49929afedc9e47147, blob 07c664ab60d0f569ec126f46bf51d323ee79c662, exact text readback 11287 characters.
+Replay commit 45caa25b765b29a23e0f754d2621b12c23a5e058, blob b7b8c7893a7c2092f24e21290fa85a4b3b8eb62d, exact base64 readback 12648 chars, decoded 9484 bytes FNV64 5339580964cc264a equals local archive. Local SHA256 168ed82b01fd51339f13f62d23bf35b485181a5da334b9619c96354092d30176. Private unique checkpoint upload succeeded. Manager: M1-C2, M1-HOPF-TUNNEL, M2-MAXWELL register in REPORT.md. Request V1/D2 independent reproduction; no physical gate closed. Active time unmetered, last calculation wall proxy 647s, no idle. No RH/schedule edits.
