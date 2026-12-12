@@ -1,0 +1,6 @@
+# Execution and publication receipt
+- REPORT.md commit d7c618f57e255834e67bf99e4a01aa69d5d9d849, verified blob 33b3149e2deaba8643ceaddbedacbf4430a48f76.
+- REPLAY.tgz.b64 commit 09c2dd28b723af494b16df4ec4b4474ce8156002, verified blob and independently computed local Git hash 2a6cc13034774542f4809368d90e3ea72cba3f20.
+- MONITOR.tgz.b64 commit e9b939b33f3247f1885113354cdb0f50b83cff05, verified blob and independently computed local Git hash 3e8a38c19cf3834c149a59221995f7cdc5427bb5.
+- Decode both: base64 -d REPLAY.tgz.b64 > replay.tgz; base64 -d MONITOR.tgz.b64 > monitor.tgz; sha256sum *.tgz; tar xzf replay.tgz; tar xzf monitor.tgz. Expected main SHA256 4092c385c41efb7f44195ccc7bedd9139d7d831f9ace1d7571ed305e55f69b65; monitor SHA256 255f3ea14047374bbf724d0b08d59c2cf758cb215d8986908d378070128943ee. Run OPENBLAS_NUM_THREADS=1 python -u replay.py and OPENBLAS_NUM_THREADS=1 python -u monitor.py. Both executed successfully. Private unique checkpoint uploaded and ZIP tested, no private identifiers disclosed.
+- 624s elapsed wall to last calculation; active time not independently metered. Manager must independently review before any promotion. No measured data tested, no physical normalization selected. RH and schedules unchanged.
