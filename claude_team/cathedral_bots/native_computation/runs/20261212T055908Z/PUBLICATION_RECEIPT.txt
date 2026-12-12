@@ -1,0 +1,10 @@
+Publication receipt — 12 December 2026
+Private checkpoint ZIP uploaded, SHA256 5e1120907a36ea256a043d3a31627148c1181c338d13476b617e82b3e560adfb.
+Readback on newtons-cathedral:
+edge.py 3782ef4648b1d606fd5501099e87aa41524e9c7e (exact local blob), commit f6a96aa87f654e56d3b6528dc3665482d4ace697
+results.txt 6680bb9baa2cf18d9ed6f823017c22158be0942b (exact), commit e34a490a03bc92e1d9e337493bb966ced4bb055f
+multisite.txt 15b6deed984c116115e93c1eed81446c6111e2aa (exact), commit eaee7ac044fc0b32a4676cf18fce60c88fbbd2e7
+multisite_exact.py b86d099fe3d81f9775f47171fb8a7b9e4ff22e81 (exact), commit cae4c5f5d6100a898eb898a981efb7df7786f18a; original published multisite.py omitted one blank line only, retained append-only.
+REPORT.md ff5e09f3d10e4c5814e8f4b0875505db354c6ac7, commit 0470e0abb863c7baa4b69e42699198aa55a9b9bd.
+Incomplete refinement stdout: native 3.384414077444636 [0.73600066 0.27386128] 1.3357057070547476
+Checkpoint at ~06:06, publication/readback ~06:10 UTC; elapsed wall time ~11 minutes including retrieval and publication, not 10 minutes verified substantive active research. Main numerical solver 16.92187273 seconds, six ODE pairs completed, refinement timed out. Active research duration not separately instrumented. No idle padding. No physical breakthrough, manager review pending. No RH or schedule changes.
