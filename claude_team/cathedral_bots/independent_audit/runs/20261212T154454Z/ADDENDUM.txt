@@ -1,0 +1,31 @@
+# D1 vector readout follow-through and verified publication
+12 December 2026, same audit run. No empirical claim or physical promotion.
+
+For arbitrary small **vector** displacements u_j of ideal equal-radius point scatterers, linearize the plane-wave amplitude at n_j. Its spherical harmonic coefficient (up to known 4π i^l and common form factor, with orthonormal harmonic convention) is
+  κ j_l'(κ) A_lm + j_l(κ) B_lm,
+where A_lm=sum_j (u_j·n_j/R0) Y_lm*(n_j) and B_lm=sum_j (u_j−n_j(u_j·n_j))/R0 · ∇_S Y_lm*(n_j). This follows directly by differentiating the spherical-Bessel plane-wave expansion with respect to the position vector. Tangential displacement enters a distinct coefficient, not the intended radial quartet. For any two κ where determinant of the 2×2 matrix M with rows [κ j_l'(κ), j_l(κ)] is nonzero, independently calibrated *complex* scattering fields recover A and B separately. This does not reconstruct all tangential displacements; it eliminates their first-order contribution to radial harmonic readout. Existence without selecting a physical momentum follows because κ j_l'/j_l=l−κ²/(2l+3)+O(κ⁴), hence not constant. A_lm then feeds the two harmonic-copy inverse in REPORT. Assumes equal-radius identical form factors and first-order motion; no reference or absolute sensitivity has been established experimentally.
+
+Tested two fixed dimensionless designs, [1,2] and degree-based [l,l+1], latter chosen solely to avoid small-κ suppression of higher l, not fit to target. l=3,4,6,7 respectively: first design 2-norm condition numbers 146.51,700.76,9592.54,30523.17; second 4.99045,6.34589,9.40030,11.02625. First design radial inverse noise weights reach 1.1645e7 at l7; second max 8.03121. Independent complex random coefficient pairs reconstruct at floating roundoff; this tests the algebraic inverse, not apparatus. The second is a viable simulation-level repair for conditioning, contingent on access to complex harmonic coefficients and known κ, not a claim that realistic C60 measurement reaches those momenta or sensitivity. Need test real molecule's unequal radii, multiple form factors, electronic rearrangement, noise covariance and finite-amplitude response. Raw executed script and outputs attached. No raw experimental D/Q launch data.
+
+Publication: REPORT.md commit 1b6f8833298def9f33f75504c610b4fe09251438, blob 34cd54948064bc8aa94957bbd0c89ea8acfacb08. REPLAY.tar.xz.b64 commit cad243e44eb96ba9dbee7025daeec7455014579b, blob 93a68a65cb84e5464495fde72f023745c4f55947. Both fetched by commit, exact content matched; local git hash-object agrees. Decode with base64 -d, archive SHA256 abbda504e52a2da6a4251a4bc13feb1b78b7c06f0577b0c12b1ae002266b1132, then tar xJf. Private unique ZIP and text checkpoints saved. This follow-through extends wall calculation proxy; active time not measured, ten active minutes not certified. No changes to schedules, RH or original sources. R1/M2/D1 review and full-vector detector calibration remain next.
+"""Separate radial and tangential harmonic signals with two wavevectors.
+Two illustrative dimensionless designs, no measured input or optimization to targets.
+"""
+import numpy as np
+from scipy.special import spherical_jn
+rng=np.random.default_rng(20261212)
+for l in (3,4,6,7):
+ for k in (np.array([1.,2.]),np.array([float(l),float(l+1)])):
+  M=np.column_stack([k*spherical_jn(l,k,derivative=True),spherical_jn(l,k)])
+  a=rng.normal(size=(2,2*l+1))+1j*rng.normal(size=(2,2*l+1));y=M@a;out=np.linalg.solve(M,y)
+  N=M/spherical_jn(l,k)[:,None]
+  print(l,'kR',k,'matrix',M.tolist(),'det',np.linalg.det(M),'sv',np.linalg.svd(M,compute_uv=False),'cond',np.linalg.cond(M),'radial noise weights',np.linalg.inv(M)[0].tolist(),'scaled det',np.linalg.det(N),'replay err',np.linalg.norm(out-a)/np.linalg.norm(a))
+  assert np.linalg.norm(out-a)<1e-9
+3 kR [1. 2.] matrix [[0.02600872754292382, 0.009006581117112524], [0.15400750746279399, 0.060722097662874876]] det 0.00019222338534055747 sv [0.16781462 0.00114545] cond 146.50530581338762 radial noise weights [315.8933943198173, -46.85476276029469] scaled det 0.3514790879341377 replay err 1.3410917187716256e-15
+3 kR [3. 4.] matrix [[0.2877058431050672, 0.15205166203053339], [0.18815931126527974, 0.22924385795503022]] det 0.037344861425204004 sv [0.43170334 0.08650584] cond 4.990452898221804 radial noise weights [6.138564964665096, -4.071555127740117] scaled det 1.071376144371914 replay err 2.428105710346629e-16
+4 kR [1. 2.] matrix [[0.003951502075043755, 0.0010110158084137538], [0.0510472315111731, 0.01407939276291533]] det 4.0251916844632245e-06 sv [5.31100736e-02 7.57896084e-05] cond 700.756670536795 radial noise weights [3497.8192013215576, -251.1720900935373] scaled det 0.2827773994338376 replay err 3.0599849652617712e-15
+4 kR [4. 5.] matrix [[0.29251010357035645, 0.12489306564995288], [0.21401481409703424, 0.18701765534488918]] det 0.02797558750733541 sv [0.421343   0.06639623] cond 6.345887211047389 radial noise weights [6.685030485806663, -4.464358992182202] scaled det 1.197728219057891 replay err 2.7074733286342413e-16
+6 kR [1. 2.] matrix [[4.246260444064858e-05, 7.156936310087096e-06], [0.002372052726496968, 0.00041404097342732417]] det 6.046277891583136e-10 sv [2.40830195e-03 2.51059793e-07] cond 9592.54338030505 radial noise weights [684786.5428145475, -11836.92916273347] scaled det 0.20404108790130984 replay err 1.5649309446482256e-14
+6 kR [6. 7.] matrix [[0.29444214123985113, 0.09379607103599083], [0.23990965701342568, 0.13789466948749546]] det 0.018099418518008253 sv [0.41248037 0.04387947] cond 9.400304938940243 radial noise weights [7.618734786993037, -5.182269858154127] scaled det 1.399369800808115 replay err 2.976555392332163e-16
+7 kR [1. 2.] matrix [[3.3248289510955093e-06, 4.790134198739483e-07], [0.00037930949058673295, 5.609655703348942e-05]] det 4.8171206051299055e-12 sv [3.83449863e-04 1.25625827e-08] cond 30523.171246126058 radial noise weights [11645246.534568904, -99439.78138388983] scaled det 0.17926835453783974 replay err 2.3744561804175053e-14
+7 kR [7. 8.] matrix [[0.2938817036564101, 0.08392262284450726], [0.2467632029240472, 0.12227271156583377]] det 0.015224697574758651 sv [0.40972111 0.03715868] cond 11.026254413798222 radial noise weights [8.031207908428495, -5.512268630126642] scaled det 1.4836794541537146 replay err 4.428330420367854e-16
