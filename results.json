@@ -1,8 +1,8 @@
 {
  "verdict": "FAIL",
- "time": "2026-12-12T07:55:57Z",
- "run_id": "48949451910",
- "sha": "4067efbc7b31551db39541870f746c5279eea781",
+ "time": "2026-12-12T07:57:22Z",
+ "run_id": "48949503441",
+ "sha": "773124d905e10fd02ac9c52954952fefceaadb94",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
+   "wall": 0.06,
    "tail": "team structure: 8 lanes, 62 checks, 5 jobs, 0 violations",
-   "run_id": "48949451910",
+   "run_id": "48949503441",
    "carried": false
   },
   {
