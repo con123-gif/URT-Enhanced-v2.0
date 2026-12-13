@@ -1,0 +1,5 @@
+# Verified append-only publication and manager handoff
+
+REPORT commit `49e1ff605565ebde866290e5dee79e0be49109c9`, blob `7d57754b6c84e8bc4143f0b01cd48b3507b1c676`; replay commit `37f4de25b06f64a0109a8e432ff4d75e760f520d`, blob `27604335fd2e1f439c6853b9c908df50ac66d0da`. Both read back byte-equivalent to submitted text at their commit refs; independent local Git blob SHA-1 matches each. Archive SHA256 `414f7c094b6be7564f8f56de55bf238546e18c6252f6459aff39d69ff3db0b7a`. Private checkpoint ZIP and text/replay backups saved successfully.
+
+Manager pickup R1-BRIGHT-THRESHOLD: rank28 and pair weights independently reproduced; exact rank8/13 and cross-residue witnesses, distinct Mehler/oscillator clock and ordering alternatives, C60 optical null control. See REPORT section 5 for owners/checkers and executable closure tests. These are not physical gate closures; independent audit pending. No RH changes or schedule changes. Wall interval to final executed checks approximately 10 min 31 s including retrieval, research and writing; no instrumented active-time fraction or certification of ten active minutes. No idle padding. No user-facing notification warranted.
