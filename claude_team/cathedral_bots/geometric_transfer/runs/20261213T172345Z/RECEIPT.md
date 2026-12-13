@@ -1,0 +1,9 @@
+# Append-only publication receipt
+
+Branch newtons-cathedral, run path claude_team/cathedral_bots/geometric_transfer/runs/20261213T172345Z/.
+REPORT.md commit bdff5bfcca276d545751b1d7280165f83e373ee9, readback blob efbecc3ad4fa1d266ffd03ed88062378a6afd656.
+REPLAY.part00..04.b64 commits 2d0d171dd2153c2e6ed2fff6baa1031fa3e0bcaa, 0e09f892d4b677f436f8bfb6ecf5f979919a6d00, 4239ecf50b23f56d7e5cae2015a6c8ddf411d953, d5aef456df259c9af730010b788db44db431d305, 3c882c26c7f3bc29aff95f1fb4739e1dc78adc43. Each readback blob hash matched local stripped part. Archive SHA256 a697abb15736287b9f0edaf3135e455d7eeab7ca8112129239c98e8cd4eb8d03.
+DRESSED.part00..02.b64 commits 532b6b9b81decaeef09069472bab7c9d1db15d7a, 2ad88386428b69517987ea2acc76a5f7c075f9a5, 1eaef14f8d70d3fcf4738ace761eea933c8ab1b1. Readback blobs 57b0a49e962cff9a8d6ed1766ffce88c46096ad4, 24f715a4313fbcf2891bc006e155f9f8d52f4a3e, 223072aebff02e34f31030d12fb9a9d61d3019d5 match local parts. Archive SHA256 9c4f2bbe22269d1d06d5fd8acf882c8f89a4d6f9fde940ca929274ff4a55a4cb.
+ADDENDUM.md commit d9b18a75068b20f75a5fd3ee1b6111628db8404c, exact readback blob c6ea6f408ca9030240305fb2ae34247eb267e6cf.
+Two separate private checkpoint uploads succeeded; private identifiers omitted.
+Constructive wall proxy parent 7m17 plus follow-up 4m16 = 11m33, not independently measured active seconds. No RH or schedule changes. No physical gate closure; manager independent review requested.
