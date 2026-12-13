@@ -1,7 +1,7 @@
 {
- "runs": 1967,
+ "runs": 1968,
  "passes": {
-  "infra.team_structure": 1961,
+  "infra.team_structure": 1962,
   "s4.gl4_colour_closure": 22,
   "redteam.omega_m_look_elsewhere": 22,
   "s1.map_spec": 24,
@@ -82,8 +82,9 @@
   "s1.v61_route_consolidated_obstruction": 2,
   "s2.gate_a_lift_covariance_all_lifts": 1,
   "s3.p8_kl_batch_wave1": 1,
-  "s1.v61_ptie_full_link_rp": 2
+  "s1.v61_ptie_full_link_rp": 2,
+  "s2.gate_a_chronology_automorphisms": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-13T22:41:04Z"
+ "last_time": "2026-12-13T22:44:23Z"
 }

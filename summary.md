@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T22:41:04Z · [run 49173788620](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49173788620) · `5850656` · push · checkpoint #1967
+2026-12-13T22:44:23Z · [run 49173984387](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49173984387) · `91dbd67` · push · checkpoint #1968
 
-82 checks · 1 run now · 82 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+83 checks · 2 run now · 83 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1961 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1962 | 0.07s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 19 | 0.64s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 2 | 3.77s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 2 | 32.42s |
@@ -49,6 +49,7 @@
 | s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 22 | 28.92s |
 | s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 13 | 93.0s |
 | s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass ↻ | 14 | 5.25s |
+| s2 | `s2.gate_a_chronology_automorphisms` | P2.2 | classification | yes | ✅ pass | 1 | 126.82s |
 | s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 13 | 18.8s |
 | s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 21 | 30.32s |
 | s2 | `s2.gate_a_frame_rule` | P2.3 | classification | yes | ✅ pass ↻ | 12 | 21.84s |

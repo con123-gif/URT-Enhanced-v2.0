@@ -1,0 +1,55 @@
+  ok  768 proper-A5 classes, 96 Q24 orbits (engine)
+  ok  S_D = sum over G_D of Q2[g h, g k] (the twirl, in history coordinates), class C[0]
+Part A: |Aut(S_D)| on all 768 classes (orbit-stabiliser; stabiliser enumerated exhaustively)
+  ok  every class: K_D = G_D x <I> is 120 distinct symmetries of S_D (all 4096 entries), I not in G_D
+     classes where colour refinement leaves v1's cell larger than K_D v1 (existence searches needed): 32, Q24 orbits [5, 14, 21, 30], whole orbits: True
+     (|Aut|, |cell(v1)|, |K v1|, extra cell points reached, |Aut_v1|) -> classes: {(120, 12, 12, 0, 10): 736, (120, 24, 12, 0, 10): 32}
+     39.8 s
+  ok  on every class Aut v1 = K_D v1: no point of v1's refined cell outside K_D v1 is reachable
+  ok  CLASSIFICATION: |Aut(S_D)| = 120 on all 768 classes, hence Aut(S_D) = G_D x <I> exactly (K_D is inside it)
+     archived Q65 certificate executed unmodified (20.4 s)
+  ok  Q65 base B: four orbits of 8 engine classes
+  ok  the 24 rho^2-fixed classes form three Q24 orbits
+Part B: complete enumeration (no use of K_D) on the seven named Q24 orbits, and networkx VF2
+  ok  the seven named orbits: 56 classes
+  ok  on all 56 classes the complete search returns exactly 120 automorphisms, equal to G_D x <I> as a set
+     27.3 s
+     VF2 automorphism counts on the minimal classes: {'1': 120, '3': 120, '5': 120, 'X': 120, 'engine 1': 120, 'engine 42': 120, 'engine 61': 120} (13.5 s)
+  ok  VF2 (second, independent method): |Aut(S_D)| = 120 on all seven minimal classes
+  ok  the URT digraph Q2 (h -> 2h, 2h+1 mod 64): Aut(Q2) = {1, I} (complete search and VF2)
+Part C: structure of Aut(S_D) = G_D x <I> on all 768 classes
+  ok  every symmetry of every S_D is a signed digit map (in B6)
+  ok  its digit action has image of order 60 on every class
+  ok  the kernel of the digit action is <I> = {(id, 0), (id, 63)}
+  ok  digit image: cycle types 1^6 (1), 2^2 1^2 (15), 3^2 (20), 5 1 (24): a transitive A5 = PSL(2,5) in A6, no 6-cycle
+  ok  the digit image is transitive on the six digits
+  ok  Aut(S_D) meets Aut(Q2) = {1, I} in exactly <I> on all 768 classes (each of the 120 elements tested on Q2)
+  ok  no symmetry of any S_D is a 1-step successor permutation: no lift of the 2^32 is one
+     2-step successor symmetries, (digit map, sign mask) -> number of classes: {((2, 3, 4, 5, 0, 1), 0): 24, ((2, 3, 4, 5, 0, 1), 3): 24}
+  ok  the 2-step successor symmetries are (rho^2, 0) = sigma_0^2 and (rho^2, 3) = sigma_1^2 only, at most one per class
+  ok  sigma_0^2 is a symmetry of S_D exactly on the 24 rho^2-fixed classes
+  ok  sigma_1^2 is a symmetry of S_D exactly on record orbits 1, 3, 5; X has neither
+  ok  rho^2 lies in the digit image exactly with two sign masks (s, s^63) or not at all
+     classes whose digit image contains rho^2 (FT2): 384; of them sigma_0^2 or sigma_1^2 is a symmetry on 48
+  ok  rho^2 lies in the digit image on 384 classes (FT2), which contain B and both lift-covariant sets
+Part D: which classes share S_D; the normaliser of the A5 code action explains every coincidence
+  ok  S_D (history coordinates, Q64's S_hist) takes exactly 192 distinct values on the 768 classes, each on exactly 4
+  ok  Aut(S_D) is constant on each fibre and distinct across fibres: as a subgroup of S_64 it determines S_D
+  ok  the A5 code action is by signed axis permutations, 60 distinct axis images
+  ok  the axis permutations normalising A5's axis image: 120 (PGL(2,5))
+  ok  the signed axis permutations normalising the A5 code action: exactly 240 = 4 x |A5|
+  ok  their axis parts are all 120 of PGL(2,5), each with exactly 2 sign masks; 120 have axis part in the outer coset PGL(2,5) minus PSL(2,5), so N/A5 = {1, I, gamma, I gamma} with gamma outer on the axes
+  ok  every class has exactly 4 classes in its normaliser orbit (N/A5 has order 4)
+  ok  the fibre of D -> S_D is exactly the normaliser orbit {D, I.D, gamma.D, I.gamma.D}: no other coincidence
+  ok  direct: S_{qD} = S_D, the engine's twirled_chronology on the transformed dictionaries themselves (35 of the 240)
+  ok  the complement I.D is always in D's fibre
+     Q24 orbits that are unions of fibres: 16 [1, 5, 10, 14, 21, 30, 33, 42, 50, 54, 57, 61, 70, 77, 82, 89]
+  ok  16 Q24 orbits are unions of two fibres; the other 80 pair up (40 pairs) with identical chronology sets
+  ok  the record base B and the three rho^2-fixed orbits are among the 16: each is two fibres of 4 classes
+     engine indices: record base {'1': 5, '3': 57, '5': 82, 'X': 10}; rho^2-fixed [1, 42, 61]
+
+s2.gate_a_chronology_automorphisms: all 35 checks passed in 126.5 s
+CLASSIFICATION: on all 768 classes Aut_S64(S_D) = G_D x <I> (order 120): every permutation symmetry of the
+  twirled chronology is a twirl element or its complement.  It acts on the digits as a transitive PSL(2,5)
+  with kernel <I>, meets the URT graph's Aut(Q2) = {1, I} only in <I>, contains no lift, and its 2-step successor
+  elements are sigma_0^2 (24 rho^2-fixed classes) and sigma_1^2 (record orbits 1, 3, 5) only.

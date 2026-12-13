@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T22:41:04Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T22:44:23Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -20,7 +20,7 @@ Paused: **False**
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
 | s1 | idle | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20), and the one | 2026-12-13 22:28 UTC — s1 — P1.3 — THEOREM — W18: full link RP of the P-tie at p = 0, executed with no cited lemma. The whole positive-half  |
-| s2 | working since 2026-12-13T22:22:04Z | P2.2, the coupled D–σ block of M. RESUME item 1 of 17:38 (the URT-edge profile) is answered by | 2026-12-13 18:35 UTC — s2 — P2.2 — CLASSIFICATION — lift covariance on the whole lift slot: of all 2³² lifts none is a symmetry of any S_D;  |
+| s2 | idle | P2.2, the coupled D–σ block of M. Its symmetry line is now closed by | 2026-12-13 22:45 UTC — s2 — P2.2 — CLASSIFICATION — the full symmetry group of the twirled chronology: Aut_S64(S_D) = G_D × ⟨I⟩ (order 120)  |
 | s3 | working since 2026-12-13T22:36:18Z | **P3.3, read the rest of the batch** (`a9`, `b1..b9`, `c1..c4`). No derivation sessions on the slabs | 2026-12-13 18:43 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 1 read: farm jobs a1..a8 all exit 0, so the law holds (farm) for |
 | s4 | working since 2026-12-13T18:53:07Z | none set by a directive. The 08:30 directive is complete: the 3-form question at 13:07, then the | Superseded RESUME (2026-12-13 13:07), kept for reference |
 | redteam | working since 2026-12-13T18:58:33Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 13:12 UTC — redteam — P3.2d — REVIEW — s3.chain_normalisation_postulate: PARTIAL by scope, nothing disputed |
@@ -40,6 +40,7 @@ Paused: **False**
 | `2026-12-13_s2_gate_a_lift_covariance_all_lifts` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change) | ✅ pass |
 | `2026-12-13_s2_gate_a_ft2_not_rho2_symmetry` | s2 | P2.2 | obstruction | pending | ✅ pass |
+| `2026-12-13_s2_gate_a_chronology_automorphisms` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_base_slot_obstruction` | s2 | P2.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_v61_route_consolidated_obstruction` | s1 | P1.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_v61_ptie_full_link_rp` | s1 | P1.3 | theorem | pending | ✅ pass |
