@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T13:12:40Z",
- "run_id": "49113690920",
- "sha": "24c553d693c8ff2db18c5e33f93ebb4b80a7aa96",
+ "time": "2026-12-13T13:14:23Z",
+ "run_id": "49113865687",
+ "sha": "b5a179bd5af752f96cf90376cc547d1f35a065f5",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
-   "tail": "team structure: 8 lanes, 73 checks, 27 jobs, 0 violations",
-   "run_id": "49113690920",
+   "wall": 0.06,
+   "tail": "team structure: 8 lanes, 74 checks, 27 jobs, 0 violations",
+   "run_id": "49113865687",
    "carried": false
   },
   {
@@ -157,6 +157,20 @@
    "tail": "     orbit 3 [('P5', 'P3+', '40*sqrt(37)/107 + 480/107', 6.7599112262797085), ('P5', 'P3-', '480/107 - 40*sqrt(37)/107', 2.2120513905427215)]\n     orbit X [('P5', 'P3-', '-96/49 + 72*sqrt(29)/49', 5.953711553340495)]\n     orbit 5 [('P5', 'P3+', '360*sqrt(37)/2803 + 6720/2803', 3.1786637570129717), ('P5', 'P3-', '6720/2803 - 360*sqrt(37)/2803', 1.6161988901507816), ('dark', 'P3-', '240 + 40*sqrt(37)', 483.3105012119288)]\n  ok   orbit 1: exactly one positive collision, c = 40/3 (dark pole = lower P3 pole = 36)\n  ok   orbit 3: two positive collisions, P5 with each P3 pole, c = 40/(12 -+ sqrt 37)\n  ok   orbit X: one positive collision, P5 with the lower P3 pole\n  ok   orbit 5: P5 with each P3 pole, and dark = lower P3 pole at c = 240 + 40 sqrt 37 (as s2.gate_a_c_fibre states)\n  ok   orbit 3 collisions are the roots 40/(12 -+ sqrt 37) (product 1600/107); orbit X at c = 120/(4 + 3 sqrt 29)\n  ok   executed at c = 40/3 on orbit 1: K has 3 distinct eigenvalues on im P_4 (branches merge)\n  ok   the merged 36-branch (rank 8) carries P3 weight 2 + 0 and P5 weight 0\nD. part (iv): recount from ledger.toml with an independent parser\n  ok   ledger: 39 rows (35 + 4 adjacent), 80 cells (erratum 1); found 39, 80\n  ok   4 adjacent rows outside Q58-Q127\n  ok   66 distinct cited checks\n  ok   (iv)1: 0 unconditional \"selects\" cells\n     data never selected: ['coefficient_c', 'time_generator', 'transport']\n  ok   (iv)2: exactly c, T and the time generator are never selected\n  ok   (iv)2: free-or-excluded cells c 9, T 4, time 7; found {'coefficient_c': 9, 'time_generator': 7, 'transport': 4}\n     dictionary conditional values: orbit 1 | orbit 3 | orbit X (non-exceptional) | orbit 5 | orbit 1 | orbit 1 | forward chronology (Q73 half of orbit 1)\n  ok   (iv)3: every conditional lift selection names sigma_1: ['sigma1']\n  ok   (iv)5 coverage: 144 pairs, 52 tested, 46 decisive, 92 never; found 144, 52, 46, 92\n     rows downstream of Q64/Q72: 17 ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99'] ; with a conditional selection: ['Q73', 'Q77', 'Q82']\n  ok   (iv)4: 17 rows conditional (transitively) on the Q64/Q72 selection; found 17\n  ok   (ii): 370 log headings (>= 366 at review); 47 Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion\nreview certificate: 76 checks passed, 0 failed, 8.8 s",
    "run_id": "49086071111",
    "carried": true
+  },
+  {
+   "id": "redteam.review_s3_chain_normalisation_postulate",
+   "lane": "redteam",
+   "problem": "P3.2d",
+   "claim": "review",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-13_redteam_review_s3_chain_normalisation_postulate",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 12.6,
+   "tail": "redteam.review_s3_chain_normalisation_postulate: all 81 checks pass (12.1 s).\nRe-derived independently: A1 (768 classes, exhaustive + 2-transitivity proof), A2 (scaling lemma, d_n),\nB (kappa_J = 60|alpha|^2, arb), C (E3K/E5K symbolic on exact invariant subspaces + full-space flint solves;\nprofiles disjoint at all 24 modes; table), D1 (R3 range, 16/8), D3 (Gbar(1) = Abar, c = 60).",
+   "run_id": "49113865687",
+   "carried": false
   },
   {
    "id": "redteam.review_s3_observable_axiom_classification",
@@ -741,10 +755,10 @@
    "folder": "claude_team/results/2026-12-07_s3_chain_normalisation_postulate",
    "status": "pass",
    "returncode": 0,
-   "wall": 6.37,
-   "tail": "  ok E3^K = 18 + kappa g - kappa^2 b/(18 + kappa g), g = 1 + |z|^2/2, b = 9x^2/400 + y^2/16 (real)\n  ok E5^K = 16 + kappa (1 + 2|z|^2/3 - x/3)\n  ok kappa -> oo: E3^K/kappa -> E3(z) of P3.2c (cross-check)\n  ok interval evaluator encloses the exact closed form at kappa = 7, z = 1/3 - 2i/5 (R = 1634739573/1481017264)\n  ok R1 c=1 (a = q): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7681040648, 1.1017145921), 'S': (0.7739782931, 1.1024436449), 'B': (0.7805287469, 1.1032349761)} (labelled float print only)\n  ok R1 c=2 (a = q^2): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.749582915, 1.079973763), 'S': (0.761099074, 1.0822791868), 'B': (0.7754126926, 1.0850212249)} (labelled float print only)\n  ok R2 c=2 (a = lam e^{2i theta}): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7683772293, 1.1009396942), 'S': (0.7742509777, 1.1016880208), 'B': (0.7808007183, 1.1025004783)} (labelled float print only)\n  ok R3 (|a| = 1, archive transport): the readings coincide, kappa_J = 60; Schur pivot and E5^K > 0 at all 24 modes (charges 1, 2), and R_m is mode-dependent\n  ok R3, kappa_J = 60: R_m < 1 at exactly 16 of the 24 modes and R_m > 1 at the other 8, for each charge (intervals decide every mode)\n      R3 profile: R_m in [0.7886952500, 1.1169380580] over charges 1, 2 (labelled float print of interval ends)\n  ok D0: Abar = I + Pbar - Tbar - Tbar^T, the joint Gram at a = 1 on clock mode 0 (P3.2c Part A, re-checked)\n  ok mode 0, a = 1 under (CN), Markov Q: 60(R[(Pi0- Q)^T(Pi0- Q)] + Abar) = H + 60 Abar, i.e. c = 60 (exact, D0)\nPart D  consolidation: the earlier P3.2 certificates re-executed\n  ok 2026-12-06_s3_no_native_scale_label: exit 0 (PASS s3.no_native_scale_label: 48 checks, 0.5 s)\n  ok 2026-12-06_s3_urt_step_clock_kinetic: exit 0 (PASS s3.urt_step_clock_kinetic: 46 checks, 0.3 s)\n  ok 2026-12-06_s3_joint_clock_history_defect: exit 0 (ALL 41 CHECKS PASSED in 1.2 s)\nALL 44 CHECKS PASSED in 6.0 s\nPROVED (P3.2d, D0 and all 768 classes for Part A): (CN) is not single-valued for kappa_J.\n  The Markov normalisation Q = Q2/2 is the only one making H a chain form (H/60 = R[(Pi0- Q)^T(Pi0- Q)]).\n  The joint defect's unit coefficient has three readings, kappa_J = 60, 60/|a|, 60/|a|^2: equal iff |a| = 1.\n  Under the URT step (|a| = pi/e or (pi/e)^2) they are distinct and give distinct hidden profiles at all 24 modes.\n  Only with the unimodular archive transport (R3) is kappa_J single-valued: 60 (and c = 60 at mode 0, a = 1).",
-   "run_id": "49059200089",
-   "carried": true
+   "wall": 10.43,
+   "tail": "  ok E3^K = 18 + kappa g - kappa^2 b/(18 + kappa g), g = 1 + |z|^2/2, b = 9x^2/400 + y^2/16 (real)\n  ok E5^K = 16 + kappa (1 + 2|z|^2/3 - x/3)\n  ok kappa -> oo: E3^K/kappa -> E3(z) of P3.2c (cross-check)\n  ok interval evaluator encloses the exact closed form at kappa = 7, z = 1/3 - 2i/5 (R = 1634739573/1481017264)\n  ok R1 c=1 (a = q): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7681040648, 1.1017145921), 'S': (0.7739782931, 1.1024436449), 'B': (0.7805287469, 1.1032349761)} (labelled float print only)\n  ok R1 c=2 (a = q^2): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.749582915, 1.079973763), 'S': (0.761099074, 1.0822791868), 'B': (0.7754126926, 1.0850212249)} (labelled float print only)\n  ok R2 c=2 (a = lam e^{2i theta}): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7683772293, 1.1009396942), 'S': (0.7742509777, 1.1016880208), 'B': (0.7808007183, 1.1025004783)} (labelled float print only)\n  ok R3 (|a| = 1, archive transport): the readings coincide, kappa_J = 60; Schur pivot and E5^K > 0 at all 24 modes (charges 1, 2), and R_m is mode-dependent\n  ok R3, kappa_J = 60: R_m < 1 at exactly 16 of the 24 modes and R_m > 1 at the other 8, for each charge (intervals decide every mode)\n      R3 profile: R_m in [0.7886952500, 1.1169380580] over charges 1, 2 (labelled float print of interval ends)\n  ok D0: Abar = I + Pbar - Tbar - Tbar^T, the joint Gram at a = 1 on clock mode 0 (P3.2c Part A, re-checked)\n  ok mode 0, a = 1 under (CN), Markov Q: 60(R[(Pi0- Q)^T(Pi0- Q)] + Abar) = H + 60 Abar, i.e. c = 60 (exact, D0)\nPart D  consolidation: the earlier P3.2 certificates re-executed\n  ok 2026-12-06_s3_no_native_scale_label: exit 0 (PASS s3.no_native_scale_label: 48 checks, 0.8 s)\n  ok 2026-12-06_s3_urt_step_clock_kinetic: exit 0 (PASS s3.urt_step_clock_kinetic: 46 checks, 0.5 s)\n  ok 2026-12-06_s3_joint_clock_history_defect: exit 0 (ALL 41 CHECKS PASSED in 2.1 s)\nALL 44 CHECKS PASSED in 10.0 s\nPROVED (P3.2d, D0 and all 768 classes for Part A): (CN) is not single-valued for kappa_J.\n  The Markov normalisation Q = Q2/2 is the only one making H a chain form (H/60 = R[(Pi0- Q)^T(Pi0- Q)]).\n  The joint defect's unit coefficient has three readings, kappa_J = 60, 60/|a|, 60/|a|^2: equal iff |a| = 1.\n  Under the URT step (|a| = pi/e or (pi/e)^2) they are distinct and give distinct hidden profiles at all 24 modes.\n  Only with the unimodular archive transport (R3) is kappa_J single-valued: 60 (and c = 60 at mode 0, a = 1).",
+   "run_id": "49113865687",
+   "carried": false
   },
   {
    "id": "s3.channel_resolved_susceptibility",
@@ -954,7 +968,7 @@
    "wall": 23.73,
    "tail": "[22.1s] chained: PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 22.1 s\n[22.2s] Part A done\n[22.3s] Part B done\n[23.0s] Part C done\n[23.1s] Part D done\n    theta_1 (pentagon x incidence): orbit coordinates {0: Fraction(1, 3), 1: Fraction(2, 3)}, u = (0 + -11/45*sqrt5)\n    theta_2 (pentagram x incidence): orbit coordinates {0: Fraction(2, 3), 1: Fraction(-1, 3)}, u = (1/9 + -2/15*sqrt5)\n[23.4s] Part E done\n    two-orbit combinations T_i + rho T_j on the Cartan ray with rational rho: [(4, 10, Fraction(-5, 8)), (4, 12, Fraction(5, 8)), (4, 19, Fraction(-5, 4)), (4, 20, Fraction(-5, 4)), (5, 10, Fraction(-5, 8)), (5, 12, Fraction(5, 8)), (5, 19, Fraction(-5, 4)), (5, 20, Fraction(-5, 4)), (10, 19, Fraction(-2, 1)), (10, 20, Fraction(-2, 1)), (12, 19, Fraction(2, 1)), (12, 20, Fraction(2, 1)), (16, 17, Fraction(1, 5))]\n[23.6s] Part F done\nPASS s4.native_3forms_colour_pencil: 345 named checks (109 distinct), 23.6 s\n  exact: the 21 A5-orbit 3-forms on the face space (a basis of all A5-invariant 3-forms) restrict to K = 3'+5\n         inside the pencil <c_vol, c_om>; 3 restrict to 0, the other 18 to 12 rays with u = t/kappa in\n         {+-1/9, +-sqrt5/9, +-phi^3/9, +-phi^-3/9, (1-2sqrt5)/9, (1+2sqrt5)/9, +-1/3}: none is the Cartan ray\n         (u = 1), c_vol or c_om; each has stabiliser exactly so(3)_rot;\n  exact: P-even forms and pointwise products with equivariant dressing restrict to 0; theta_1, theta_2 and the\n         neighbour triangle tau give u = -11sqrt5/45, (5-6sqrt5)/45, 1/3;\n  exact: the native forms span the whole pencil (rank 2); c_C is the restriction of no single orbit form, and of\n         exactly 13 rational two-orbit combinations (e.g. 5 tau + T_17, T_10 - 2 T_19), each a declared choice.",
    "run_id": "49113690920",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.pencil_generation_with_w",

@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T13:12:40Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T13:14:23Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -23,7 +23,7 @@ Paused: **False**
 | s2 | idle | P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per | 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with g |
 | s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
 | s4 | idle | the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the | Superseded RESUME (2026-12-13 08:10), kept for reference |
-| redteam | working since 2026-12-13T12:58:28Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-07 09:23 UTC — redteam — P1.2/P1.3 — REVIEW — the s1 v61 chain (site_matter_factor → link_dressed_deformations → wilson_family_pole  |
+| redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 13:12 UTC — redteam — P3.2d — REVIEW — s3.chain_normalisation_postulate: PARTIAL by scope, nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-13 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — McKay-quiver Hom test: symmetry leaves 5–6 dims per arrow, native multiplicat |
 
@@ -40,11 +40,12 @@ Paused: **False**
 | `2026-12-13_s1_hopf_route_consolidated_obstruction` | s1 | P1.4 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_hopf_h64_weight_classes` | s1 | P1.4j | classification | pending | ✅ pass |
 | `2026-12-13_s1_hopf_h64_cap_degree1` | s1 | P1.4k | classification | pending | ✅ pass |
+| `2026-12-13_redteam_review_s3_chain_normalisation_postulate` | redteam | P3.2d | review | n/a (this is the red-team review; it sets the reviewed result's state to `partial`) | ✅ pass |
 | `2026-12-13_lead_review_s2_gate_a_ft_native_six_cycle` | lead | P2.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-13_lead_review_s2_gate_a_c_obstruction` | lead | P2.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-07_s4_pencil_jump_algebras` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-07_s4_pencil_generation_with_w` | s4 | P4.3 | classification | pending | ✅ pass |
-| `2026-12-07_s3_chain_normalisation_postulate` | s3 | P3.2d | obstruction | pending | ✅ pass |
+| `2026-12-07_s3_chain_normalisation_postulate` | s3 | P3.2d | obstruction | partial (redteam 2026-12-13, `REVIEW.md`, check `redteam.review_s3_chain_normalisation_postulate`: Parts A–D and E(4) re-derived and agreed; E(1–3) restate three pending P3.2 results; 5 nits, no statement change) | ✅ pass |
 | `2026-12-07_s2_gate_a_soft_lines_hecke` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-07_s2_gate_a_frame_rule` | s2 | P2.3 | classification | pending | ✅ pass |
 | `2026-12-07_s2_gate_a_c_obstruction` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 12:10, `REVIEW.md`, check `lead.review_s2_gate_a_c_obstruction`: Lemma 1, Th 2, Cl 3, Obs 5 agreed; Cor 4's constituent clauses not re-derived; 3 nits, no statement change) | ✅ pass |
