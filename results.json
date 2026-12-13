@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T23:38:23Z",
- "run_id": "49179810041",
- "sha": "f2d49bcf840031a74941bfe3bf69a7b75f36ef84",
+ "time": "2026-12-13T23:41:23Z",
+ "run_id": "49180150708",
+ "sha": "4705a711d65c12de5f9ef7f762f1684cc355b735",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.04,
    "tail": "team structure: 8 lanes, 88 checks, 27 jobs, 0 violations",
-   "run_id": "49179810041",
+   "run_id": "49180150708",
    "carried": false
   },
   {
@@ -660,7 +660,7 @@
    "wall": 22.76,
    "tail": "  ok  but the face grading is odd: the inner half preserves the face count, EVERY outer element maps it by 0<->5, 1<->4 (the 20 one-face words onto the 20 four-face words)\n  ok  so supp_D (40 histories) is constant on all 192 fibres\n     (inner?, preserved?) counts: {'P8': Counter({(True, True): 120, (False, False): 120}), 'H3': Counter({(True, True): 120, (False, False): 120}), 'H5': Counter({(True, True): 120, (False, True): 120})}\n  ok  P8 = proj im U_h and its 4_3 part H3 are preserved by the inner half (A5 x <I>) and by NO outer element\n  ok  its 4_5 part H5 is preserved by all 240 elements of N\n  ok  in history coordinates H5_D is constant on all 192 fibres (the 4_5 carrier is blind to gamma)\n  ok  P8_D and H3_D are equal on D, I.D and DIFFER between D and gamma.D on every one of the 768 classes\n  ok  (S_D, P8_D), and P8_D alone, take exactly 384 values, each on {D, I.D}: the hidden carrier halves every fibre\n     sigma_0 maps supp_D to itself on 0 classes, Q24 orbits []\n     sigma_1 maps supp_D to itself on 8 classes, Q24 orbits [5]\n  ok  Q64's corroboration on all 768 classes: sigma_1 keeps supp_D exactly on orbit 1, sigma_0 nowhere; among Q61's exceptional classes exactly on orbit 1 (re-derived); being fibre-constant, it cannot see the outer class\n     lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) for sigma_0: differs between D and gamma.D on 0 classes; values on B: {'1': ['4/9'], '3': ['412/225'], '5': ['412/225'], 'X': ['244/75']}\n     lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) for sigma_1: differs between D and gamma.D on 0 classes; values on B: {'1': ['4'], '3': ['12/5'], '5': ['12/5'], 'X': ['572/225']}\n     base orbits on which the sigma_1 overlap separates D from gamma.D: []\n  ok  yet the lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) is EQUAL on D and gamma.D for s = sigma_0, sigma_1 on all 768 classes: this functional of the carrier is gamma-blind\n     max overlap for sigma_0: 244/75 on Q24 orbits [10, 18, 33, 36, 48, 59, 66, 67, 68, 70, 79, 80, 86, 91, 94] (120 classes)\n     max overlap for sigma_1: 4 on Q24 orbits [5] (8 classes)\n  ok  data, not a principle: the sigma_1 overlap is maximal (= 4, half of Tr P8 = 8) exactly on the 8 classes of orbit 1\n     overlap equal on D and I.D for every class: {'sigma_0': True, 'sigma_1': True} (reported, not a check)\n\ns2.gate_a_conditioning_fibre_audit: all 46 checks passed in 22.6 s\nCLASSIFICATION: every recorded Q64/Q65 conditioning is a function of S_D, so it sees the 768 classes only through\n  192 fibres; a single-orbit maximiser of such a functional must be one of the 16 self-paired Q24 orbits (B is, by force).\n  The frame total, the U_h support and the 4_5 carrier are blind to the outer class gamma; the hidden carrier\n  im U_h is not: its 4_3 part H3 separates D from gamma.D on every class, so (S_D, P8_D) has 384 values.",
    "run_id": "49179810041",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_dark_line_types",
