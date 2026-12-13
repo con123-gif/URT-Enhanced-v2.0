@@ -1,0 +1,80 @@
+[1] PIN: archived certificate chain unchanged since the shared CI runs q183-hybrid-a/b
+  ok   2026-12-01_q165_heatbath_hidden_pushforward/Q165_HEATBATH_HIDDEN_PUSHFORWARD.py blob e622b963da
+  ok   2026-12-01_q166_hidden_second_law/Q166_HIDDEN_SECOND_LAW.py blob f6d6552260
+  ok   2026-12-01_q167_level_resolved_second_law/Q167_LEVEL_RESOLVED_SECOND_LAW.py blob 36b237bcbf
+  ok   2026-12-02_q168_p8_second_law_beta3/Q168_P8_SECOND_LAW.py blob a458fdf519
+  ok   2026-12-02_q169_p8_second_law_uniform_beta/Q169_P8_SECOND_LAW_UNIFORM.py blob afcfe8994f
+  ok   2026-12-02_q172_p8_kl_law_phi_quadratic/Q172_P8_KL_LAW_SLABS.py blob 1c0d18e691
+  ok   2026-12-02_q173_p8_negative_beta_chi2/Q173_P8_NEG_BETA.py blob 0eeb62b0bf
+  ok   2026-12-03_q177_tilt_slab/Q177_TILT_SLAB.py blob 278914aea4
+  ok   2026-12-03_q178_tilt_slab_4d/Q178_TILT_SLAB_4D.py blob 274dd7cdf1
+  ok   2026-12-03_q179_strip_split/Q179_STRIP_SPLIT.py blob f48eab5416
+  ok   2026-12-04_q181_second_order_cube/Q181_SECOND_ORDER_CUBE.py blob e28512536e
+  ok   2026-12-04_q182_cube_whole_simplex_slabs/Q182_CUBE_SLABS.py blob 9004a3d404
+  ok   2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py blob 08e65926f6
+[0] SELF-TEST of the tiling predicate (it must reject a gap, an overlap, a short end and an empty list)
+  ok   accepts [0,1/2] u [1/2,1] as a tiling of [0,1]
+  ok   rejects a gap
+  ok   rejects an overlap
+  ok   rejects a short end and an empty list
+[2] LEDGER: whole-simplex certifications executed on CI (shared compute jobs, transcribed from compute/<id>/)
+  ok   q182-cover-a (pass, exit 0): 16 slabs of 1/256 tile [-1/2, -7/16]
+  ok   q182-cover-b (pass, exit 0): 16 slabs of 1/256 tile [-7/16, -3/8]
+  ok   q182-cover-c (pass, exit 0): 16 slabs of 1/256 tile [-3/8, -5/16]
+  ok   q182-cover-d (pass, exit 0): 16 slabs of 1/256 tile [-5/16, -1/4]
+  ok   q183-hybrid-a (pass, exit 0, delta 1/8): 4 slabs tile [-3/4, -47/64]
+  ok   q183-hybrid-b (timeout; 7 CERTIFIED slabs, widths 1/1024 and 1/512) tile [-7/8, -111/128]
+  ok   [-9/10, -1147/1280]: complement blocks q180-rest-a, q181-rest-b/c/d (all pass) tile s4 in [1/256, 1]
+  ok   the q179/q180/q181 slab is [-9/10, -9/10 + 1/256] = [-9/10, -1147/1280]
+      (strip w_barrier <= 1/256 from q179-strip-cover's first CERTIFIED slab; the union is the whole simplex by the Q180 [1b] inverse strip lemma s4(tilt^-1 w) >= w4, executed in q180-rest-a)
+[3] REMAINDER on [-9/10, -1/2]:
+  ok   U = [-1147/1280, -7/8] u [-111/128, -3/4] u [-47/64, -1/2]
+  ok   |U| = 477/1280 = 95.4 slabs of width 1/256
+[4] BATCH: claude_team/jobs/s3-p8kl-*.toml
+  ok   22 job files found
+  ok   s3-p8kl-a1: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-a2: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-a3: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-a4: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-a5: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-a6: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-a7: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-a8: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-a9: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b1: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b2: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b3: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b4: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b5: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b6: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b7: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b8: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-b9: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-c1: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-c2: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-c3: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   s3-p8kl-c4: archived --cover unmodified, range/W0/delta/timeout/question well formed
+  ok   the batch ranges tile U exactly (no gap, no overlap, nothing outside U)
+      s3-p8kl-c1: [-1147/1280, -4561/5120] W0 1/1024 delta 1/8
+      s3-p8kl-c2: [-4561/5120, -2267/2560] W0 1/1024 delta 1/8
+      s3-p8kl-c3: [-2267/2560, -4507/5120] W0 1/1024 delta 1/8
+      s3-p8kl-c4: [-4507/5120, -7/8] W0 1/1024 delta 1/8
+      s3-p8kl-b1: [-111/128, -219/256] W0 1/512 delta 1/8
+      s3-p8kl-b2: [-219/256, -27/32] W0 1/512 delta 1/8
+      s3-p8kl-b3: [-27/32, -107/128] W0 1/512 delta 1/8
+      s3-p8kl-b4: [-107/128, -53/64] W0 1/512 delta 1/8
+      s3-p8kl-b5: [-53/64, -13/16] W0 1/256 delta 1/8
+      s3-p8kl-b6: [-13/16, -51/64] W0 1/256 delta 1/8
+      s3-p8kl-b7: [-51/64, -25/32] W0 1/256 delta 1/8
+      s3-p8kl-b8: [-25/32, -49/64] W0 1/256 delta 1/8
+      s3-p8kl-b9: [-49/64, -3/4] W0 1/256 delta 1/8
+      s3-p8kl-a1: [-47/64, -23/32] W0 1/256 delta 1/8
+      s3-p8kl-a2: [-23/32, -45/64] W0 1/256 delta 1/8
+      s3-p8kl-a3: [-45/64, -11/16] W0 1/256 delta 1/8
+      s3-p8kl-a4: [-11/16, -43/64] W0 1/256 delta 1/8
+      s3-p8kl-a5: [-43/64, -21/32] W0 1/256 delta 1/8
+      s3-p8kl-a6: [-21/32, -41/64] W0 1/256 delta 1/8
+      s3-p8kl-a7: [-41/64, -5/8] W0 1/256 delta 1/8
+      s3-p8kl-a8: [-5/8, -9/16] W0 1/256 delta 1/256
+      s3-p8kl-a9: [-9/16, -1/2] W0 1/256 delta 1/256
+ALL CHECKS PASSED: s3.p8_kl_slab_farm_batch (the batch is posed exactly; nothing about the law is claimed here)

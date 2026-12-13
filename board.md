@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T12:54:42Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T12:55:52Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -21,8 +21,8 @@ Paused: **False**
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
 | s1 | idle | the Y₁ LEMMA adopted by the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9 | 2026-12-13 12:20 UTC — s1 — P1.4 — OBSTRUCTION — the Hopf route consolidated (P1.4a–k): one branch table keyed to Con's datum; no closed bra |
 | s2 | idle | P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per | 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with g |
-| s3 | working since 2026-12-13T12:38:27Z | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
-| s4 | idle | P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly | Superseded RESUME (2026-12-07 09:06), kept for reference |
+| s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
+| s4 | working since 2026-12-13T12:54:11Z | P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly | Superseded RESUME (2026-12-07 09:06), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-07 09:23 UTC — redteam — P1.2/P1.3 — REVIEW — the s1 v61 chain (site_matter_factor → link_dressed_deformations → wilson_family_pole  |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-13 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — McKay-quiver Hom test: symmetry leaves 5–6 dims per arrow, native multiplicat |
@@ -32,6 +32,7 @@ Paused: **False**
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
 | `2026-12-13_s4_centraliser_w_colour_3form` | s4 | P4.3 | classification | pending | ✅ pass |
+| `2026-12-13_s3_p8_kl_slab_farm_batch` | s3 | P3.3 | computation | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_moduli_space` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change) | ✅ pass |
 | `2026-12-13_s2_gate_a_base_slot_obstruction` | s2 | P2.3 | obstruction | pending | ✅ pass |
@@ -111,4 +112,26 @@ Paused: **False**
 | `redteam-rerun66-gate-a-ledger` | redteam | pass | 294.3 s | 0 | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |
 | `s1-pc4-c11-groebner` | s1 | timeout | 18000.0 s | None | P1.4f(i): do C (charge conjugation) and C11-Q60 cut the 2-dim PC_4 families (farm s1-pc4-g |
 | `s1-pc4-groebner-dim` | s1 | pass | 1165.6 s | 0 | P1.4e follow-up: the global Krull dimension of PC_4 (product compatibility on the charge + |
+| `s3-p8kl-a1` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a2` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a3` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a4` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a5` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a6` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a7` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a8` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a9` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b1` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b2` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b3` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b4` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b5` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b6` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b7` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b8` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b9` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c1` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c2` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c3` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c4` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s4-pencil-jump-set-f` | s4 | pass | 26.0 s | 0 | P4.3 (Lead directive 04:30, anti-grind): the exact jump set F = {tau : dim Lie{N_P + tau N |
