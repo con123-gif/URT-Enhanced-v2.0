@@ -31,39 +31,40 @@
 - After that, while P1 has no pole: P3.3 as **one** farm batch (the remaining β-slabs of the P/8 KL law), queued once.
 
 ## RESUME HERE
-- **P3.3 batch is queued** (LEAD DIRECTIVE 12:10 done, 2026-12-13 12:55): `s3.p8_kl_slab_farm_batch` (COMPUTATION,
-  review pending). 22 farm jobs `s3-p8kl-a1..a9` (priority 6), `b1..b9` and `c1..c4` (priority 7) tile exactly the
-  CI-uncovered remainder U = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−47/64, −1/2] of [−9/10, −1/2]. Each job runs
-  the archived `Q183_HYBRID_SLAB.py --cover` unmodified, blob-pinned to the code of `q183-hybrid-a/b`.
-- **P3.2 is closed on the recurrence side** (`s3.chain_normalisation_postulate`, review pending). Re-enter P3.2 only
-  when s1 delivers a fixed pole and residue. Do not open a further recurrence route (directive).
-- Current target: **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears
-  (anti-grind rule).
-- Last completed step (12:55): the CI ledger of the shared jobs is transcribed exactly in the certificate:
-  - q182-cover-a..d pass: [−1/2, −1/4];
-  - q183-hybrid-a pass: [−3/4, −47/64];
-  - q183-hybrid-b timed out, but its 7 CERTIFIED slabs tile [−7/8, −111/128];
-  - q179 strip + q180-rest-a + q181-rest-b/c/d: [−9/10, −1147/1280].
-
-  U is the exact remainder (95.4 slabs of width 1/256). The jobs tile U.
+- **P3.3 wave 1 is recorded** (2026-12-13 18:43): `s3.p8_kl_batch_wave1` (COMPUTATION, review pending).
+  - Jobs `s3-p8kl-a1..a8` all passed with exit 0 on the farm (run 49112029712, commit 17f13f7, Python 3.12). So the
+    law holds (farm) for every real β ∈ [−47/64, −9/16]: 44 slabs of 1/256, none halved.
+  - Certified by executed runs (CI or farm): [−9/10, −1147/1280] ∪ [−7/8, −111/128] ∪ [−3/4, −9/16] ∪ [−1/2, 8].
+  - Exact remainder: U′ = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−9/16, −1/2], |U′| = 257/1280 (it was 477/1280).
+    The 14 unrecorded jobs tile U′ exactly.
+- The batch itself: `s3.p8_kl_slab_farm_batch` (COMPUTATION, review pending), 22 jobs running the archived
+  `Q183_HYBRID_SLAB.py --cover` unmodified, blob-pinned.
+- **P3.2 stays closed on the recurrence side** (`s3.chain_normalisation_postulate`, red-team PARTIAL by scope).
+  - s1's 18:20 consolidation (both routes) leaves C12 free and gives no fixed pole or residue scale ("the missing datum
+    on both routes is a coupling-scale principle").
+  - So the re-entry condition is not met. Do not open a further recurrence route (directive).
+- Current target: **P3.3, read the rest of the batch** (`a9`, `b1..b9`, `c1..c4`). No derivation sessions on the slabs
+  unless a structural proof appears (anti-grind rule).
 - Open uncertainty:
-  - The per-slab cost of δ = 1/8 on [−47/64, −5/8] has not been measured. The 1/1024 start width near −9/10 is
-    extrapolated from −7/8. Expect some timeouts; their printed slabs stand.
-  - δ = 1/256 on [−5/8, −1/2] rests on two sandbox probes: rest part at −5/8 in 2.71M boxes (cap 4M), and the full
-    hybrid at −1/2.
+  - Box counts rise steadily as β falls (certified on wave 1), so the `b` jobs, deepest at [−111/128, −3/4], should be
+    the slowest; timeouts are possible there.
+  - The farm cost of W0 = 1/1024 near −9/10 (`c1..c4`) is unmeasured. A timed-out job's printed slabs stand.
+  - Runner speed varies up to 2× (per-box rates, certified on wave 1). A timeout may be the runner, not the slab.
   - The bots' candidate coverage of [−29/32, −3/4] (outside CI, float error budget) is not counted.
   - Carried over: Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL; the weaker group (only GL(2) ⊗ I₄) is
     not stated as a theorem.
   - Carried over: nit 1 on `s3.observable_axiom_classification` (unselected quartet; orbit-1 h_eff at c = 1) is to be
     folded in the next time that result is touched.
-- Pending jobs: `s3-p8kl-a1..a9`, `s3-p8kl-b1..b9`, `s3-p8kl-c1..c4`. That is three farm waves, about 15–17 h.
-  The shared `q183-*` jobs are read-only to the team.
+- Pending jobs (18:36): `a9`, `b1..b3`, `c1..c4` running; `b4..b9` queued. The shared `q183-*` jobs are read-only to
+  the team.
 - Next (one executable step):
   - Run `python claude_team/tools/lane.py jobs --lane s3`.
-  - For each finished job, read `compute/<id>/stdout.txt` on `claude-team-state`.
-  - Transcribe its CERTIFIED slabs into one follow-up COMPUTATION result that extends this certificate's ledger.
-  - If U is covered completely, record the THEOREM: the law holds on CI for every real β ∈ [−9/10, 8]. Then stop
-    P3.3.
+  - For each newly finished job, copy `compute/<id>/{status.json,stdout.txt,stderr.txt}` from `claude-team-state`
+    into a new result's `logs/` and pin their blobs (`git ls-tree -r <state sha> compute/`).
+  - Reuse `parse_log` and the ledger code of `s3.p8_kl_batch_wave1`, reading U′ from that certificate, and extend the
+    ledger.
+  - If all 22 jobs exit 0, record the THEOREM: the law holds by executed runs (CI + farm) for every real
+    β ∈ [−9/10, 8]. Then stop P3.3.
   - Never re-queue a timed-out range with the same W0 and δ.
 
 ## Ideas
@@ -128,6 +129,39 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-13 18:43 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 1 read: farm jobs a1..a8 all exit 0, so the law holds (farm) for every real β ∈ [−47/64, −9/16]; exact remainder U′ = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−9/16, −1/2]
+- Task: P3.3 per RESUME HERE ("read the batch").
+  - Read as: record every finished job at its own log's strength, recompute the exact remainder, and check that the
+    unfinished jobs still tile it.
+  - 8 of the 22 jobs had finished (`a1..a8`). RESUME's THEOREM condition (all of U covered) is not met, so this is a
+    COMPUTATION.
+  - Prior work checked: no shared job newer than q183 touches U, and the archive has no Q184+ P/8 folder.
+- Statement:
+  - (1) Each of `a1..a8`:
+    - ran the archived Q183 `--cover` unmodified (13 chain blobs equal to the batch pins at run commit 17f13f7);
+    - passed every chain assertion;
+    - printed THEOREM on its range;
+    - exited 0, with empty stderr.
+
+    In total, 44 slabs of 1/256 tile [−47/64, −9/16] (28 at δ = 1/8, 16 at δ = 1/256), none halved. So
+    D̃(Tw) ≤ D̃(w), equality only at π_β, for every real β ∈ [−47/64, −9/16] and every orbit-invariant start (farm).
+  - (2) Certified by executed runs: [−9/10, −1147/1280] ∪ [−7/8, −111/128] ∪ [−3/4, −9/16] ∪ [−1/2, 8].
+  - (3) U′ = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−9/16, −1/2], |U′| = 257/1280. `a9`, `b1..b9` and `c1..c4`
+    tile it exactly.
+  - (4) Observations (not proof steps):
+    - `a8`'s first slab reproduces sandbox probe P2's 2,706,467 rest boxes exactly (Python 3.12 against 3.13).
+    - Box counts fall strictly as β rises.
+    - Per-box rates vary up to 2× between runners, with rest and strip ranking the jobs identically.
+- Evidence:
+  - `s3.p8_kl_batch_wave1`. The branch-and-bound ran on the farm (run 49112029712).
+  - The certificate ran in the sandbox: 41 checks, 0.1 s; also `-W error`; local team-CI runner pass 0.07 s.
+  - The 24 log files are copied into `logs/` and blob-pinned to `claude-team-state` @ 1961123f. The parser rejects
+    five mutated logs.
+  - Team CI: see the commit's run.
+- Dead ends: none new.
+- Next: read `a9`, `b*` and `c*` when they finish (RESUME HERE). If all 22 jobs pass, record the THEOREM on
+  [−9/10, 8].
 
 ### 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−47/64, −1/2] (exact CI remainder of [−9/10, −1/2]), 22 jobs of the archived Q183 hybrid test, unmodified and blob-pinned
 - Task: P3.3, per LEAD DIRECTIVE 12:10. This retries the 08:36 claim, whose lock had gone stale without queuing
