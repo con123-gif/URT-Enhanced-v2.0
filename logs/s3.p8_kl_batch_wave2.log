@@ -54,7 +54,7 @@
   ok   with [-1/2, 8] on CI (the batch ledger), the law now holds by executed runs on the single interval [-3/4, 8]
   ok   the five timeout gaps are exactly the unpopped stacks of b1, b2, c1, c2, c4 (279/20480)
   ok   of the 22 batch jobs, the six still unrecorded (b4..b9) tile [-107/128, -3/4] exactly
-  ok   no other team job file touches a timeout gap (nothing is queued for them)
+  ok   within the batch, each timeout gap lies only in its own timed-out job: the batch leaves the five gaps open
 [6] OBSERVATIONS (not proof steps)
   ok   rest cap near -9/10: every failure is rest_bb's 4,000,000-box cap; c3, c4 certify at W0 = 1/1024, c2 only at 1/2048 (three 1/1024 failures), c1 only at 1/4096 (one 1/1024 and two 1/2048 failures)
   ok   every certified c slab used 3,789,423 to 3,985,559 rest boxes, above 94.7% of the cap

@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T22:47:49Z · [run 49174534167](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49174534167) · `407ecd3` · push · checkpoint #1971
+2026-12-13T22:48:59Z · [run 49174603808](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49174603808) · `cccced2` · push · checkpoint #1972
 
 84 checks · 2 run now · 84 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1965 | 0.06s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1966 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 19 | 0.64s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 2 | 3.77s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 2 | 32.42s |
@@ -72,7 +72,7 @@
 | s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass ↻ | 14 | 1.03s |
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 23 | 3.1s |
 | s3 | `s3.p8_kl_batch_wave1` | P3.3 | computation | yes | ✅ pass ↻ | 1 | 0.04s |
-| s3 | `s3.p8_kl_batch_wave2` | P3.3 | computation | yes | ✅ pass | 1 | 0.08s |
+| s3 | `s3.p8_kl_batch_wave2` | P3.3 | computation | yes | ✅ pass | 2 | 0.06s |
 | s3 | `s3.p8_kl_slab_farm_batch` | P3.3 | computation | yes | ✅ pass ↻ | 2 | 0.04s |
 | s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 19 | 9.65s |
 | s3 | `s3.urt_step_clock_kinetic` | P3.2b | obstruction | yes | ✅ pass ↻ | 13 | 0.78s |
