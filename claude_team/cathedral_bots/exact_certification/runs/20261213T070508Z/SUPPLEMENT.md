@@ -1,0 +1,15 @@
+# Supplement — exact noncommuting closure dimension 194
+
+For independently certified 24→600 Q and fine stack operators X,Y, adding the noncommuting fine dual adjacency A increases the minimal simultaneous reducing space containing im Q from 160 to **194** dimensions (34 additional scalar directions). This is a positive scalar model extension, not physical identification of the original 190-dimensional Hodge complex.
+
+Exact certificate: signed even permutations plus the 24 rational unit-quaternion left multiplications generate 576 verified symmetries preserving X,Y,A,Q,C. Root-facet stabilizer order24, fine equitable quotient45 cells, coarse commutant seven orbitals. The symmetric commutant restriction has dimension1 on each of the five coarse C eigenspaces, proving real irreducibility. Different sectors are inequivalent because C commutes with the entire commutant. Exact stabilizer-fixed dimensions per coarse irrep are (1,1,1,2,2), with real dimensions (1,4,9,8,2). The root-stabilizer averaging commutes with Q and all three operators, so exact rational invariant-span elimination seeded by all coarse fixed vectors computes the fixed dimensions of each generated isotypic space. For X,Y only these are (1,6,9,12,6), independently recovering dimension160. With A included they are (1,8,11,14,6); divide by per-irrep fixed dimensions to obtain multiplicities (1,8,11,7,3) and total real dimension194. Every generating operator is selfadjoint; the span is therefore reducing. All exact assertions executed. The first two attempted assumptions of a five-dimensional coarse commutant failed and are preserved.
+
+Any nonnegative combination of X/30,Y/30,4I-A is PSD on this common reducing subspace. Its construction does not fix coefficients, physical clocks, native nonlinear portal or experimental readouts. No measured input and no fitted quantity. The proximity 194 to 190 is not an identification.
+
+Replay (after the main archive and stack.py/coarse.py):
+
+`base64 -d supplement.b64 > SUPPLEMENT.tar.xz; tar -xJf SUPPLEMENT.tar.xz; sha256sum -c SUP_SHA256SUMS; OPENBLAS_NUM_THREADS=1 python closure_A.py`
+
+Decoded archive SHA256 2f928950b4443ed9153efee10c58ae8485f76c5028493dbb27917c35601bcc07 (5004 bytes). Base64 SHA256 a0ed183585e0d3cf75cd6ec6f37aefec120e0cd59bb7c214cce2a919e0a3a044 (6672 bytes). Exact readback of replay commit 1cd2eff47f95195af1b2fbefd9ce4fbe9f72f166. Private supplement saved.
+
+Updated pickup-to-last-calculation proxy 784s (07:05:08 to 07:18:12, includes retrieval, coding and initial publication; independently metered active seconds unavailable). No idle padding. Manager next: independently reproduce, link to genuine native 190/H64/24 via actual source/action, and test nonlinear closure rather than equating dimensions. No physical gate closure, RH or schedule changes.
