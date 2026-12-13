@@ -1,0 +1,52 @@
+== Part A: native anchor ==
+ok  : v61 basis: g0 = sigma1 (x) 1_2, g5 = sigma3 (x) 1_2 exactly
+ok  : P-tie insertion g5 g0 = (sigma3 sigma1) (x) 1_2: the P-tied p = 0 ring is (2x2 ring) (x) 1_2, two identical copies
+ok  : archived lattice: 48 sites, 11 directions, 6 antiperiodic time slices
+ok  : v61 D_W - M at flat links leaves p = 0 invariant and equals a0 - P- T6 - P+ T6^-1 there (a0 = 1 - M, r_t = 1)
+== Part B: S = S+ + theta(S+) + C, symbolically ==
+ok  : g0 eigenbasis: X'' = Q'XP' has on-site [[a,-e0],[e0,a]]/2, forward hop -r_t/2 on d only, backward -r_t/2 on u only (antiperiodic signs at the 5|0 link)
+ok  : 24 generators per copy: 12 positive-half (slices 1,2,3), 12 negative-half (0,5,4)
+ok  : theta (derived from the v61-basis definition) maps each of the 24 new generators to +-(one generator of the other half)
+ok  : theta is an involution on generators; it maps u <-> ubar and d <-> dbar between the halves
+ok  : 36 action terms per copy (24 on-site, 12 hops): 16 in S+, 16 in S-, 4 cross-plane (links 0|1 and 3|4)
+ok  : theta(S+) = S- identically in (a, e0, r_t): the P-tied action is theta-even off the cut
+ok  : the cross-plane terms touch exactly four positive-half generators: d(1), ubar(1), dbar(3), u(3)
+ok  : -C = (r_t/2) sum_beta beta theta(beta) over the 4 boundary generators, identically (OS form, mu = r_t/2)
+ok  : teeth: for the eps-tie (Om = g5) theta(S+) != S- (its on-site e0 g5 is theta-odd, P1.3e (i))
+== Part C: one copy, every kernel entry, parametric ==
+ok  : E+ = exp(-S+) (486 non-zero coefficients) and R = exp(-S- - C) (2646) are fermion-number neutral (every monomial has as many psi as psibar)
+ok  : theta(top+) = kappa top-, kappa = 1
+ok  : 16 boundary subsets K (Phi_K = ordered product of the boundary generators in K)
+ok  : all 16 x 4096 kernel entries: Top-[(R theta(Y'))_K] = kappa (r_t/2)^|K| Top+[E+ Y' Phi_K] as polynomials in (a, e0, r_t) (2646 non-zero), so Top[e^-S Y theta(Y')] = kappa sum_K (r_t/2)^|K| W[Y,K] W[Y',K]
+ok  : rows Y_K = (all positive generators except K): W[Y_K, K'] = 0 unless K' within K, and +-1 at K' = K, identically; so W has a unitriangular 16 x 16 minor and rank W = 16 for every (a, e0, r_t)
+ok  : Z = Top[e^-S] = kappa sum_K (r_t/2)^|K| W[1,K]^2 (a non-zero polynomial)
+     Part C time 0.4 s
+== Part D: Wick (X^-1 determinants) vs the factorisation, every entry with deg <= 3 ==
+ok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/3, 1): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1
+ok  : (a, e0, r_t) = (2, -1/7, 3/2): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1
+ok  : (a, e0, r_t) = (-1/2, 3, 1): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1
+ok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/2, -1): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1
+== Part E: RP iff r_t >= 0; rank; negative vector; one-particle restriction; factor order ==
+ok  : kernel diagonal (r_t/2)^|K|: all entries >= 0 iff r_t >= 0; kappa / Z = 1 / sum_K (r_t/2)^|K| W[1,K]^2 > 0 for r_t >= 0
+ok  : diagonal <Y_K theta(Y_K)> is negative exactly at the r_t < 0 census point (|K| = [1, 3]): RP fails
+ok  : identically in (a, e0, r_t): the W-row of Y_K is +-e_K for |K| = 1 and supported on {K, empty} for |K| = 2, so the unnormalised form is kappa r_t/2 on Y_K (|K| = 1) and kappa((r_t/2)^2 + W[Y_K, empty]^2) on Y_K (|K| = 2): for r_t < 0 these have opposite signs, so RP fails for every real (a, e0) whatever the sign of Z
+ok  : Z = det X'' identically (both of degree <= 12 in each variable, equal on the 13^3 grid {-6..6}^3); hence det X = 4^6 det X'' = 4^6 sum_K (r_t/2)^|K| W[1,K]^2 >= 0 for all real a, e0 and r_t >= 0
+ok  : archived point: the psi-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)
+ok  : archived point: the psibar-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)
+ok  : archived point: the 16 x 16 minor has det +-1, so rank B = 16 = dim End(Fock(C^2))
+ok  : factor order: <u(1) theta u(1)> > 0 and <theta u(1) u(1)> = -<u(1) theta u(1)> < 0 at the archived point (P1.3e's calibration, now one entry of the full form)
+== Part F: the full p = 0 sector (two copies, 48 generators) ==
+ok  : two copies: theta(S+) = S- on the 48-generator p = 0 sector (32 + 32 terms), 8 cross-plane terms
+ok  : two copies: -C = (r_t/2) sum over the 8 boundary generators of beta theta(beta)
+ok  : two copies: theta(top+) = kappa2 top-, kappa2 = 1
+ok  : two copies: the kernel identity M[K,Y'] = kappa2 (r_t/2)^|K| W[Y',K] holds for all 256 K on every Y' of degree <= 3 or >= 21 (4650 monomials, 23145 non-zero entries), as polynomials
+ok  : two copies: W has a unitriangular 256 x 256 minor (rows Y_K), identically; rank 256 = dim End(Fock(C^4))
+     Part F time 13.0 s
+
+PROVED (executed, exact): on the archived v61 p = 0 sector at flat links, after C13, the P-tied Grassmann measure
+(X = (a + e0 g5 g0) - r_t P- T6 - r_t P+ T6^-1) is reflection positive for the link reflection (planes 0|1, 3|4,
+g0 twist, antilinear anti-multiplicative, form <Y theta(Y')>) on the WHOLE positive-half algebra iff r_t >= 0, for
+every real a and e0: B = (kappa/Z) W diag((r_t/2)^|K|) W^T with rank W = 16 (one copy; 256 for the sector).
+One copy: every kernel entry executed. Two copies: hypotheses + derivation + the identity on 4650 x 256 entries.
+RP imposes no condition on e0 or a: W7's e0 stays free, and RP adds no scale (C12 still free).
+36 checks passed in 19.2 s

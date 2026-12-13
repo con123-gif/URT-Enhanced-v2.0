@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T22:25:01Z",
- "run_id": "49172088064",
- "sha": "80ee7a8a5c3d86f71e19c939375be18863770b52",
+ "time": "2026-12-13T22:28:34Z",
+ "run_id": "49172508940",
+ "sha": "ccdbfc16c90d869f633c4e93d48757129181f3db",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.06,
-   "tail": "team structure: 8 lanes, 81 checks, 27 jobs, 0 violations",
-   "run_id": "49172088064",
+   "tail": "team structure: 8 lanes, 82 checks, 27 jobs, 0 violations",
+   "run_id": "49172508940",
    "carried": false
   },
   {
@@ -465,6 +465,20 @@
    "tail": "ok  : K-directions d3 = ('0', '7', '0', '0', '0'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('1/2', '0', '-1/6', '1', '1'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('1', '-2', '0', '2', '2'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('3', '0', '1', '1/2', '1/2'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('0', '7', '0', '0', '0'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('1/2', '0', '-1/6', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : K-directions d3 = ('-3', '0', '-1', '1', '1'), d5 = ('-3', '0', '-1', '1', '1'): the join is admissible on the (s3, s5) grid up to 10^6\nok  : non-K direction ('0', '0', '0', '1', '0'): the join leaves O cap S at s3 = 1/7\nok  : non-K direction ('-1', '0', '0', '0', '0'): the join leaves O cap S at s3 = 1\nok  : non-K direction ('2', '0', '0', '1', '1'): the join leaves O cap S at s3 = 1\nok  : non-K direction ('0', '0', '-1', '0', '0'): the join leaves O cap S at s3 = 1\nok  : P1.3a's chamber cone = K cap {da + 2drs >= 0, da + 6drs >= 0} (mu_j > 0 is a gap/species condition, not RP): (-3,0,-1,1,1) is in K only\nok  : K is a cone: d in K => lambda d in K for every sampled lambda > 0 (exact)\nok  : s(sqrt(lambda) y) = lambda s(y) for a (1,1)-homogeneous source form (symbolic): lambda d at y is d at sqrt(lambda) y\nok  : c0 is relatively interior in the C13 subspace: margins a0 = 1 - M = 0.209059 > 0 and M = 0.790941 > 0 (exact)\nok  : bounded source domain [0,1]^2: sign-indefinite C13 directions (not in K) are admissible once scaled below the margins (corners suffice: affine in s): a relatively open neighbourhood of 0, no isolated normalisation\n\nP1.3d certificate: 80 checks passed.\nProved: c_t = kt (temporal kinetic) and r_t = temporal Wilson in v61's free OS region; O cap S = {c_t = r_t > 0, 0 < M < r_t};\nat v61's (r_t, M) = (1, M_EXACT) the pair selects c_t = 1 (v61's declared clock) and a = d = 1/2; the admissible R-even couplings\nform the cone K (scale = source scale), so the pair does NOT fix C12.",
    "run_id": "49143487570",
    "carried": true
+  },
+  {
+   "id": "s1.v61_ptie_full_link_rp",
+   "lane": "s1",
+   "problem": "P1.3",
+   "claim": "theorem",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-13_s1_v61_ptie_full_link_rp",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 19.37,
+   "tail": "ok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/2, -1): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1\n== Part E: RP iff r_t >= 0; rank; negative vector; one-particle restriction; factor order ==\nok  : kernel diagonal (r_t/2)^|K|: all entries >= 0 iff r_t >= 0; kappa / Z = 1 / sum_K (r_t/2)^|K| W[1,K]^2 > 0 for r_t >= 0\nok  : diagonal <Y_K theta(Y_K)> is negative exactly at the r_t < 0 census point (|K| = [1, 3]): RP fails\nok  : identically in (a, e0, r_t): the W-row of Y_K is +-e_K for |K| = 1 and supported on {K, empty} for |K| = 2, so the unnormalised form is kappa r_t/2 on Y_K (|K| = 1) and kappa((r_t/2)^2 + W[Y_K, empty]^2) on Y_K (|K| = 2): for r_t < 0 these have opposite signs, so RP fails for every real (a, e0) whatever the sign of Z\nok  : Z = det X'' identically (both of degree <= 12 in each variable, equal on the 13^3 grid {-6..6}^3); hence det X = 4^6 det X'' = 4^6 sum_K (r_t/2)^|K| W[1,K]^2 >= 0 for all real a, e0 and r_t >= 0\nok  : archived point: the psi-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)\nok  : archived point: the psibar-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)\nok  : archived point: the 16 x 16 minor has det +-1, so rank B = 16 = dim End(Fock(C^2))\nok  : factor order: <u(1) theta u(1)> > 0 and <theta u(1) u(1)> = -<u(1) theta u(1)> < 0 at the archived point (P1.3e's calibration, now one entry of the full form)\n== Part F: the full p = 0 sector (two copies, 48 generators) ==\nok  : two copies: theta(S+) = S- on the 48-generator p = 0 sector (32 + 32 terms), 8 cross-plane terms\nok  : two copies: -C = (r_t/2) sum over the 8 boundary generators of beta theta(beta)\nok  : two copies: theta(top+) = kappa2 top-, kappa2 = 1\nok  : two copies: the kernel identity M[K,Y'] = kappa2 (r_t/2)^|K| W[Y',K] holds for all 256 K on every Y' of degree <= 3 or >= 21 (4650 monomials, 23145 non-zero entries), as polynomials\nok  : two copies: W has a unitriangular 256 x 256 minor (rows Y_K), identically; rank 256 = dim End(Fock(C^4))\n     Part F time 13.0 s\n\nPROVED (executed, exact): on the archived v61 p = 0 sector at flat links, after C13, the P-tied Grassmann measure\n(X = (a + e0 g5 g0) - r_t P- T6 - r_t P+ T6^-1) is reflection positive for the link reflection (planes 0|1, 3|4,\ng0 twist, antilinear anti-multiplicative, form <Y theta(Y')>) on the WHOLE positive-half algebra iff r_t >= 0, for\nevery real a and e0: B = (kappa/Z) W diag((r_t/2)^|K|) W^T with rank W = 16 (one copy; 256 for the sector).\nOne copy: every kernel entry executed. Two copies: hypotheses + derivation + the identity on 4650 x 256 entries.\nRP imposes no condition on e0 or a: W7's e0 stays free, and RP adds no scale (C12 still free).\n36 checks passed in 19.2 s",
+   "run_id": "49172508940",
+   "carried": false
   },
   {
    "id": "s1.v61_route_consolidated_obstruction",
