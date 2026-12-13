@@ -1,7 +1,7 @@
 {
- "runs": 1828,
+ "runs": 1829,
  "passes": {
-  "infra.team_structure": 1822,
+  "infra.team_structure": 1823,
   "s4.gl4_colour_closure": 21,
   "redteam.omega_m_look_elsewhere": 21,
   "s1.map_spec": 22,
@@ -77,8 +77,8 @@
   "redteam.review_s3_chain_normalisation_postulate": 1,
   "s1.hopf_y1_sheet_isomorphism": 2,
   "s1.hopf_peter_weyl_15_sector": 2,
-  "s2.gate_a_ft2_not_rho2_symmetry": 1
+  "s2.gate_a_ft2_not_rho2_symmetry": 2
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-13T17:43:24Z"
+ "last_time": "2026-12-13T17:44:56Z"
 }

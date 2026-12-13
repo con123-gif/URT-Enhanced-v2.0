@@ -4,7 +4,7 @@
   ok  the 15 bisectors of axis pairs form 5 orthogonal frames (the A5-invariant total)
   ok  FT2 (rho^2 fixes T_D) holds on 384 classes (as in s2.gate_a_moduli_space)
 Part A: is any recorded conditioning objective invariant under D -> D o rho^2?
-     archived Q65 certificate executed unmodified (17.2 s): every maximiser below is strict
+     archived Q65 certificate executed unmodified (11.5 s): every maximiser below is strict
   ok  Q65 base B: four orbits of 8 engine classes
   ok  all of B lies in FT2 (the fact under test)
   ok  D -> D o rho^1 is a bijection of the 768 classes
@@ -57,8 +57,13 @@ Part E: the lifts sigma_0, sigma_1 as signed digit rotations, and sigma_1^2 as a
   ok  the uniform-sign lifts (rho, 0), (rho, 32) square to (rho^2, 0), (rho^2, 48): X's eps = 54 (or its I/S coset) is neither
   ok  54's <I, S> coset {54, 9, 28, 35} avoids 0 and 48
   ok  the objectives are not sigma_1^2-invariant either: L1 24, (L_1..L_30) 24, P(adm) 24, evidence 128 of 768
+Part F: the square of each base class's own maximising lift (raw argmax = every Q65 premise's lift)
+  ok  orbit 1: every class has the unique maximising lift sigma_1; sigma_1 is not a symmetry of S_D, its square is
+  ok  orbit 3: every class has the unique maximising lift sigma_1; sigma_1 is not a symmetry of S_D, its square is
+  ok  orbit 5: every class has the unique maximising lift sigma_1; sigma_1 is not a symmetry of S_D, its square is
+  ok  orbit X: 16 tied maximising lifts per class, none is sigma_1, and neither any of them nor its square is a symmetry of S_D
 
-s2.gate_a_ft2_not_rho2_symmetry: all 53 checks passed in 43.0 s
+s2.gate_a_ft2_not_rho2_symmetry: all 57 checks passed in 33.1 s
 OBSTRUCTION: no recorded conditioning objective is invariant under rho^2 or sigma_1^2; no base orbit is rho^2-stable.
 LEMMA: FT2 <=> rho^2 lies in the digit action of the twirl group G_D; FT is never a twirl symmetry.
 CLASSIFICATION: S_D is sigma_1^2-symmetric on exactly the 24 classes of record orbits 1, 3, 5.
