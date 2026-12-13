@@ -1,7 +1,7 @@
 {
- "runs": 1840,
+ "runs": 1841,
  "passes": {
-  "infra.team_structure": 1834,
+  "infra.team_structure": 1835,
   "s4.gl4_colour_closure": 22,
   "redteam.omega_m_look_elsewhere": 22,
   "s1.map_spec": 24,
@@ -79,8 +79,8 @@
   "s1.hopf_peter_weyl_15_sector": 3,
   "s2.gate_a_ft2_not_rho2_symmetry": 3,
   "s4.p43_generation_consolidated": 1,
-  "s1.v61_route_consolidated_obstruction": 1
+  "s1.v61_route_consolidated_obstruction": 2
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-13T18:20:49Z"
+ "last_time": "2026-12-13T18:23:12Z"
 }
