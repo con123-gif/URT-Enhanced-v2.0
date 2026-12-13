@@ -3,13 +3,15 @@
 - Problem: P2.2 (the base slot of M). This answers the open question of `s2.gate_a_moduli_space` and s2 RESUME
   item 1 of 2026-12-13: is B ⊂ FT₂ structural?
 - Lane: s2
-- Type: OBSTRUCTION (Part A), with one LEMMA (Part B) and one exact CLASSIFICATION (Part E)
+- Type: OBSTRUCTION (Part A), with one LEMMA (Part B) and two exact CLASSIFICATIONS (Parts E and F)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-13, `certificate.py`: exit 0, 53 checks in 40.1 s, of which 14.5 s re-runs the archived
-  Q65 certificate unmodified. `team_ci.py run --only` passes (38.96 s). Exact throughout: integer S_D from the
-  engine, Fractions, integer combinatorics, ℚ(√5) for the icosahedron. Team CI: see the s2 notebook entry for this
-  result.
+- Executed: sandbox 2026-12-13, `certificate.py`: exit 0, 57 checks in 39.2 s, of which 14.4 s re-runs the archived
+  Q65 certificate unmodified. Exact throughout: integer S_D from the engine, Fractions, integer combinatorics, ℚ(√5)
+  for the icosahedron.
+- Team CI:
+  - Parts A–E: run 49141646943 (commit 1f1efa7) PASS; this check pass in 43.21 s.
+  - Part F was added in the follow-up commit; its CI run is recorded in the s2 notebook.
 - Check: `s2.gate_a_ft2_not_rho2_symmetry`
 
 ## Reading of the task
@@ -81,12 +83,22 @@ automorphism sends type 2³ to type 2·1⁴.
    - ε = 54 on X. This lies in the ⟨I, S⟩-coset {54, 9, 28, 35}, which avoids both squares 0 and 48 of the two uniform
      lifts.
 
+**Part F (CLASSIFICATION on B, each orbit's own lift).** Every Q65 premise maximises over lifts through raw(D, σ),
+and the bridge uses the same lift (Q65 result 1). Take the per-class maximising lifts:
+- On every class of orbits 1, 3 and 5 the maximising lift is unique and equals σ₁. σ₁ is not a symmetry of S_D;
+  **σ₁² is**.
+- On every class of X there are 16 tied maximising lifts, none of them σ₁. **Neither any of them nor its square is a
+  symmetry of S_D.**
+
+So "the chronology is symmetric under the square of its own selected lift" holds exactly on orbits 1, 3 and 5. It fails
+on X for every tied lift.
+
 **Consequence.**
 - For orbits 1, 3 and 5, B ⊂ FT₂ is structural. Each is a σ₁²-stable orbit with one total, so ρ² fixes its total.
   Moreover, these three are exactly the classes on which the selected lift's square is a symmetry of the twirled
   chronology.
-- For X, FT₂ holds through a two-step symmetry that is not the square of σ₀ or σ₁. X is also the orbit with no unique
-  lift (16 tied lifts, Q65).
+- For X, FT₂ holds through a two-step symmetry that is not the square of σ₀ or σ₁, nor of any of X's own 16 tied
+  maximising lifts (Part F). So X's FT₂ has no lift reason at all among the lifts the record selects.
 
 What is **not** proved: why the four conditioning objectives pick σ₁²-symmetric orbits. They are not σ₁²-invariant
 (Part A.5), so the link is a fact about where their maxima fall, not a symmetry consequence.
@@ -115,6 +127,8 @@ What is **not** proved: why the four conditioning objectives pick σ₁²-symmet
     rotations.
   - It tests S_D[σh, σk] = S_D[h, k] for σ ∈ {σ₀, σ₀², σ₁, σ₁²} on all classes, exactly as integer matrices.
   - It computes the stabilisation, the pointwise sign patterns and the invariance counts.
+- **Part F.** For each class in B the certificate enumerates every maximising lift: the raw argmax with all tie
+  resolutions. It tests that lift and its square as symmetries of S_D, exactly as integer matrices.
 - **Remark (text proof).** A lift σ_β acts as a signed digit map only if β is constant. Bits 1..5 of σ_β(h) are
   h₀..h₄, so bit 0 must be h₅ ⊕ c for one constant c. So σ₀ and σ₁ are the only lifts that are signed digit
   rotations, and X's two-step symmetry (ε = 54) is the square of neither.
@@ -159,10 +173,11 @@ No archived result relates the lift's square to the twirl group, or classifies t
 
 ## What stays open
 
-- **Why the conditionings pick σ₁²-symmetric orbits.** None of the objectives is σ₁²-invariant, so the next attempt
-  has to be a comparison, not a symmetry. Is each objective's maximum over the 24 σ₁²-symmetric classes larger than
-  its maximum over all other classes in FT₂? This is one exact finite check per premise. It turns "three of four"
-  into a selection statement, or refutes it.
-- **X's two-step symmetry** (ρ², ε = 54) is not the square of a uniform lift. Does one of X's 16 tied lifts, as a map
-  on histories, square to a symmetry of S_X? That would tie FT₂ on X to its lift tie.
+- **Why the conditionings pick σ₁²-symmetric orbits.** None of the objectives is σ₁²-invariant, so the reason is not
+  a symmetry. Which premise lands where is already fixed by Q65: three premises land in the σ₁²-symmetric orbits, the
+  long-horizon and Doob premises in X. What is open is a mechanism. For example: does every element g of G_D that
+  maps many URT edges to URT edges have digit action ρ^{±2} with σ₁'s sign pattern? Part D shows that total URT mass
+  alone is not that mechanism.
+- **X's two-step symmetry** (ρ², ε = 54) is the square of no uniform lift and of none of X's 16 tied lifts (Part F,
+  answered here, negative). X's FT₂ therefore needs a non-lift explanation, or it is incidental.
 - The relation to Q61's "exceptional" orbits (a C3 ⊂ A5 fixes a lift) is untested.

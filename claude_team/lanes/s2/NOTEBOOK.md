@@ -38,7 +38,8 @@
   not; which of the four recorded conditioning premises cuts D) and on P1 (c from the pole). No new single-slot sessions.
 - Last completed step: `s2.gate_a_ft2_not_rho2_symmetry`.
   - Sandbox: exit 0, 53 checks in 40.1 s, of which 14.5 s re-runs the archived Q65 certificate unmodified.
-  - `team_ci.py run --only` passes (38.96 s). Team CI: see the log entry.
+  - Team CI: run 49141646943 (commit 1f1efa7) PASS, this check 43.21 s (Parts A–E).
+  - Part F was added in a follow-up commit: sandbox 57 checks in 39.2 s. Its CI run is in the log entry.
 - What it settles (exact, all 768 classes):
   - A, the obstruction. No recorded conditioning objective is invariant under D ↦ D∘ρ², or under the signed σ₁².
     - Each premise's unique maximiser orbit is not ρ²-stable. Its ρ²-image is split 4 + 4 over two other Q24 orbits.
@@ -52,16 +53,19 @@
   - E, a classification. σ₀ and σ₁ are symmetries of no S_D. σ₀² is a symmetry on exactly the 24 ρ²-fixed classes,
     all outside B. **σ₁² is a symmetry on exactly 24 classes: record orbits 1, 3 and 5.** X is excluded; its two-step
     class symmetry has sign pattern 54, which is not a lift square.
+  - F, a classification on B. On orbits 1, 3 and 5 the unique maximising lift is σ₁, and S_D is σ₁²-symmetric (not
+    σ₁-symmetric). On X, none of the 16 tied maximising lifts, nor any of their squares, is a symmetry of S_X.
 - Open uncertainty:
   - Why do the conditionings pick σ₁²-symmetric orbits? The objectives are not σ₁²-invariant, so the reason is not a
     symmetry.
-  - X's FT₂ has no lift reason yet.
+  - X's FT₂ has no lift reason among the record's lifts (Part F). It needs a non-lift explanation or is incidental.
   - Sixteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
 - Pending jobs: none.
 - Next:
-  1. (One session, finite; Lead to confirm.) For each recorded premise, compare its maximum over the 24 σ₁²-symmetric
-     classes with its maximum over the other 360 FT₂ classes. That makes "three of four" a selection statement or
-     refutes it. Exact, from the engine's S_D. Also: does one of X's 16 tied lifts square to a symmetry of S_X?
+  1. (One session, finite; Lead to confirm.) Find a mechanism, not another premise. For each base class, list the
+     elements g of G_D by how many URT edges they map to URT edges. Is the top non-identity g always the signed ρ^{±2}
+     with σ₁'s sign pattern on orbits 1, 3 and 5, and something else on X? (Comparing maxima alone is vacuous: Q65
+     already fixes where each premise lands.) Exact, from the engine's 60 axis actions.
   2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
      line table of `s2.gate_a_c_obstruction`.
   3. W_sym's upper bound only if the Lead wants it. FT stays parked (Lead directive).
@@ -140,13 +144,17 @@
 - Statement: `results/2026-12-13_s2_gate_a_ft2_not_rho2_symmetry/RESULT.md`, Parts A–E, summarised in RESUME HERE.
 - Evidence: `s2.gate_a_ft2_not_rho2_symmetry`, executed in the sandbox: exit 0, 53 checks in 40.1 s (Q65 archived run
   unmodified, 14.5 s). Exact: engine integer S_D, Fractions, integer combinatorics, ℚ(√5). `team_ci.py run --only`
-  passes (38.96 s). CI: see the follow-up line below.
+  passes (38.96 s). CI: run 49141646943 (commit 1f1efa7,
+  https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49141646943), team CI PASS, this check pass (43.21 s).
+- Follow-up commit (Part F): one more exact classification on B. On orbits 1, 3 and 5 the maximising lift is uniquely
+  σ₁, and S_D is σ₁²-symmetric. On X, none of the 16 tied lifts or their squares is a symmetry. Sandbox: 57 checks in
+  39.2 s. Its CI run is recorded in the next s2 entry, or it can be read from the board.
 - Dead ends:
   - The RESUME hypothesis (the objectives are ρ²-invariant) is false (Part A).
   - URT-edge mass does not explain B ⊂ FT₂ (Part D).
   - I first asserted that σ₀² is a symmetry of no S_D; it is one on 24 classes. Corrected before commit from the
     computed count.
-- Next: compare each premise's maximum over the σ₁²-symmetric classes with its maximum over the rest of FT₂.
+- Next: the URT-edge profile of G_D's elements on B (RESUME Next 1). Comparing maxima alone would be vacuous.
 
 ### 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with graded supports; the record couples only dictionary, lift and chronology and never selects c or T; FT holds on 16 of 96 Q24 orbits and on orbit 1 only inside B, while ρ² preserves the frames on all of B
 - Task: LEAD DIRECTIVE 2026-12-13 12:10, read as follows. ONE CLASSIFICATION of M. Each slot gets its moduli at proved

@@ -20,6 +20,9 @@ Part E  CLASSIFICATION.  D o sigma_0 = D o rho; D o sigma_1 = D o rho with the w
         sigma_0, sigma_1 are symmetries of no S_D; sigma_0^2 of exactly the 24 rho^2-fixed classes (outside B);
         sigma_1^2 of exactly 24 classes = the record orbits 1, 3, 5 (X excluded).  The objectives are not
         sigma_1^2-invariant either.  X's class-fixing two-step rotation has sign pattern 54, not a lift square.
+Part F  CLASSIFICATION on B.  Each class of orbits 1, 3, 5 has the unique maximising lift sigma_1 and S_D is
+        symmetric under its square (not under sigma_1).  On X the 16 tied maximising lifts, and their squares, are
+        symmetries of no S_D.
 
 Exact throughout: integer S_D from the engine, Fractions, integer combinatorics.  No measured value, no fitted
 number; delta_star and delta_cl do not enter.
@@ -280,6 +283,41 @@ def main() -> int:
     invp2 = {nm: sum(obj[p2[D]][nm] == obj[D][nm] for D in C) for nm in ("L1", "Ln", "adm", "ev")}
     check(invp2 == {"L1": 24, "Ln": 24, "adm": 24, "ev": 128},
           "the objectives are not sigma_1^2-invariant either: L1 24, (L_1..L_30) 24, P(adm) 24, evidence 128 of 768")
+
+    # ------------------------------------------------------------------ Part F: each orbit's own maximising lift
+    print("Part F: the square of each base class's own maximising lift (raw argmax = every Q65 premise's lift)")
+
+    def max_lifts(D):
+        Sm = S[D]
+        beta0, tied = 0, []
+        for x in range(32):
+            v0, v1 = raw(Sm, x, 0), raw(Sm, x, 1)
+            beta0 |= (v1 > v0) << x
+            if v0 == v1:
+                tied.append(x)
+        out = []
+        for m in range(1 << len(tied)):
+            beta = beta0
+            for i, x in enumerate(tied):
+                beta |= ((m >> i) & 1) << x
+            out.append(beta)
+        return out
+
+    for b in "135":
+        ok = True
+        for D in O[b]:
+            ls = max_lifts(D)
+            s = H.sigma_lift(ls[0])
+            ok &= ls == [H.SIGMA1_BETA] and not symS(D, s) and symS(D, sq(s))
+        check(ok, f"orbit {b}: every class has the unique maximising lift sigma_1; sigma_1 is not a symmetry of S_D, its square is")
+    ok = True
+    for D in O["X"]:
+        ls = max_lifts(D)
+        ok &= len(ls) == 16 and H.SIGMA1_BETA not in ls
+        for beta in ls:
+            s = H.sigma_lift(beta)
+            ok &= not symS(D, s) and not symS(D, sq(s))
+    check(ok, "orbit X: 16 tied maximising lifts per class, none is sigma_1, and neither any of them nor its square is a symmetry of S_D")
 
     print(f"\ns2.gate_a_ft2_not_rho2_symmetry: all {NCHK} checks passed in {time.time() - t0:.1f} s")
     print("OBSTRUCTION: no recorded conditioning objective is invariant under rho^2 or sigma_1^2; no base orbit is rho^2-stable.")
