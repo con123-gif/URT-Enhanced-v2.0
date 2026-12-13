@@ -1,8 +1,8 @@
 {
  "verdict": "FAIL",
- "time": "2026-12-13T07:37:17Z",
- "run_id": "49082686803",
- "sha": "352ac8f80d68f1e2a1e7a652f77bb2b7e4afa86f",
+ "time": "2026-12-13T07:38:29Z",
+ "run_id": "49082755279",
+ "sha": "5c1bfe6da2774d87f7d47af52d70526ef03c575a",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
-   "tail": "team structure: 8 lanes, 63 checks, 5 jobs, 0 violations",
-   "run_id": "49082686803",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 64 checks, 5 jobs, 0 violations",
+   "run_id": "49082755279",
    "carried": false
   },
   {
@@ -507,6 +507,20 @@
    "tail": "  ok so x_F(avg) = x_F(Q) on every class: FR at the lift average is FR for Q, class by class\n  ok sigma_0 is the cyclic digit rotation, sigma_1 the rotation with the wrapped digit complemented\n  ok for sigma_0 and sigma_1 on all 768 classes: x_F^sigma = -(1/15) \u03a3 over the in-frame steps T -> rot T of the cyclic rotation of tau(T)tau(rot T), with wrap sign (-1)^{b[0\u2208T]} on W2 and (-1)^{b[0\u2209T]} on W4\n  ok x_F(W4) = x_F(W2) at sigma_0 and x_F(W4) = -x_F(W2) at sigma_1: for both lifts FR(W2) \u27fa FR(W4)\n     sigma0: FR on 480 classes; base values (W2, W4): {'1': [(Fraction(0, 1), Fraction(0, 1))], '3': [(Fraction(0, 1), Fraction(0, 1))], '5': [(Fraction(4, 15), Fraction(4, 15))], 'X': [(Fraction(-4, 15), Fraction(-4, 15))]}\n     sigma1: FR on 320 classes; base values (W2, W4): {'1': [(Fraction(0, 1), Fraction(0, 1))], '3': [(Fraction(2, 5), Fraction(-2, 5))], '5': [(Fraction(2, 5), Fraction(-2, 5))], 'X': [(Fraction(2, 15), Fraction(-2, 15))]}\n     in-frame rotation steps per class: {0: 128, 2: 384, 6: 256}\n  ok FR at sigma_0 and at sigma_1 is a union of whole Q24 orbits\n     base orbits with FR: sigma0 ['1', '3'], sigma1 ['1'], Q/avg ['1']\n  ok FR holds on 480 classes at sigma_0 and on 320 at sigma_1; inside B it holds on orbits 1 and 3 at sigma_0 and on orbit 1 alone at sigma_1 (and at Q and at the lift average)\nPart 6: structure: the digit rotation rho (i -> i+1 mod 6) acting on the six totals\n  ok exactly one total on the digits is invariant under the digit rotation rho, and it is the pulled-back total T0 of the bridge orbit (all 8 classes)\n  ok rho permutes the 5 synthemes (frames) of T0 as a 2-cycle and a 3-cycle (no fixed frame), and the 6 totals with cycle type (3, 2, 1) (the outer automorphism of S6 sends the 6-cycle to that type)\n  ok no cyclic rotation step d -> rho(d) stays inside a frame of T0 (it would force rho to fix that frame), and every other total has one: E_R(D) = \u2205 \u27fa T_D = T0; since the shift steps of E2, E4 are rotation steps, E2 = E4 = \u2205 on T0\n  ok on the 128 classes with T_D = T0, FR holds on W2 and W4 at Q, at the lift average, at sigma_0 and at sigma_1, for every sign choice: the unconditional, lift-independent part of FR is 'rho is a symmetry of the five frames'\n  ok the other base orbits sit in the 2-cycle of rho: orbits 3 and X in T3 (n2 = n4 = 3), orbit 5 in T5 (n2 = 5, n4 = 1)\n  ok the rho\u00b2-invariant totals are exactly T0, T3, T5, each holding two of P1 = 01|23|45, P3 = 03|14|25, P5 = 05|12|34: the three exceptional totals of Q45/Q46; FR's unconditional part T0 is the rho-invariant one\n  ok the sign-dependent part lives on one total T2, in the 3-cycle of rho\n  ok on T2 the in-frame steps are exactly {0,4} -> {1,5} and {1,3} -> {2,4} (W2) and none on W4; T0 and T2 are invariant under digit reversal R\n  ok DESCRIPTION of the 192: FR(W2) \u27fa T_D = T0 (128 classes, any signs) or [T_D = T2 and tau(0,4)tau(1,5)tau(1,3)tau(2,4) = -1] (64 classes)\n  ok in Q24 orbits: 16 (T0) + 8 (T2, sign condition) = 24\n  ok the orders with T_D = T0 are exactly the 120 orders read off the 20 six-cycles of the normaliser N_S6(A5) \u2245 PGL(2,5) (none of them in A5): this executes \u00a73 of the archived Hopf note (2026-11-12, WIP, never on CI)\n  ok the Hopf note's mod-5 reduction of the URT map, x -> 2x + 4 on P^1(F_5), has cycle type (4,1,1): it is not a six-cycle, so it does not supply rho by itself\n  ok FR(W4) \u27fa T_D \u2208 {T0, T2} (256 classes, any signs)\nPASS-local: 37 checks in 18.1 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; classification by the pulled-back total recorded.",
    "run_id": "49059200089",
    "carried": true
+  },
+  {
+   "id": "s2.gate_a_ft_native_six_cycle",
+   "lane": "s2",
+   "problem": "P2.3",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-13_s2_gate_a_ft_native_six_cycle",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 1.72,
+   "tail": "  ok   the 60 outer automorphisms give the odd coset: 10 of type 2^3, 20 six-cycles, 30 of type 4.1^2\n  ok   every inner automorphism is a 600-cell isometry; no outer automorphism is (edges are not preserved)\n  ok   the 20 six-cycles form a single A-conjugacy class\n  ok   the coordinatewise Galois map does not preserve 2I (it fixes the 24 Hurwitz units, moves the 96 off 2I)\n  ok   Galois composed with a signed coordinate permutation: 24 of the 384 preserve 2I; each is an outer automorphism\n     their axis cycle types: {(2, 2, 2): 12, (4, 1, 1): 12}\n  ok   none of the coordinate-frame Galois automorphisms is a six-cycle on the axes (types 2^3 and 4.1^2 only)\n     distinct axis permutations among them: 12 (6 of type 2^3)\n  ok   every six-cycle c of N is c^3 . c^4: an odd involution of type 2^3 times a commuting order-3 rotation in A\n  ok   each of the 10 odd involutions commutes with exactly 2 order-3 elements of A; tau.g gives a six-cycle and its inverse, and the 10 involutions give the 10 pairs {c, c^-1}: an odd involution fixes the six-cycle up to orientation\nPart 4: the 24-clock: the charge-2 Wilson clock on Z24 and its permutation symmetries\n  ok   q theta / pi = 2q/phi^2 = 8 - 4 phi is irrational, so lambda = e^{i q theta} is not real (lambda != conj lambda)\n  ok   the support of L is the 24-cycle; its graph automorphisms (fixed by the images of 0 and 1) are the 48 of D24\n  ok   exactly the 24 translations commute with L; the 24 reflections send lam to conj(lam) (antiunitary only)\n  ok   on the six digit positions (tick mod 6) the clock translations act as <rho>, cyclic of order 6\n  ok   through an order pi, rho becomes pi rho pi^-1; it lies in N exactly when pi^-1 T = T0 (120 of 720 orders): the clock reaches the axes only through D, so it re-states FT and does not supply it\n  ok   each of the 20 six-cycles of N arises from exactly 6 orders (its 6 starting axes)\nPart 5: T0's two order classes and the one-digit shift\n  ok   the 120 T0 orders form 2 A-orbits of 60 (two order classes)\n  ok   the one-digit shift pi -> pi o rho exchanges the two classes; pi o rho^2 preserves each\n  ok   time reversal j -> 5 - j exchanges the two classes\n     time reversal j -> 5-j exchanges the classes\n  ok   Q65's orbit-1 dictionary D0 = (0,2,4,6,10,9) has a T0 order (agrees with frame_rule)\n  ok   orbit 1 (the 8 classes of D0's Q24 orbit, engine q24_orbit_classes) meets both T0 order classes, 4 + 4 (found {1: 4, 0: 4}): R (reversal) moves it across\ncertificate: 45 checks passed, 0 failed, 1.6 s",
+   "run_id": "49082755279",
+   "carried": false
   },
   {
    "id": "s2.gate_a_independence",

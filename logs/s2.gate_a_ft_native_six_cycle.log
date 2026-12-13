@@ -1,0 +1,54 @@
+Part 1: 2I exactly, the six axes, A, the frame total T and N = N_S6(A)
+  ok   2I: 8 + 16 + 96 = 120 distinct icosians (even permutations of (0, 1, 1/phi, phi)/2)
+  ok   closed under the Hamilton product (exact, Z[phi]/2)
+  ok   conj(q) = q^-1 on all 120 (unit norm)
+  ok   element orders {1: 1, 2: 1, 3: 20, 4: 30, 5: 24, 6: 20, 10: 24} (the binary icosahedral group)
+  ok   six C10 subgroups: the six five-fold axes
+  ok   A = Inn(2I) on the axes: 60 even permutations
+  ok   A has cycle types 1, 2^2.1^2 (15), 3^2 (20), 5.1 (24): no element of order 6
+  ok   A has 5 Klein four-subgroups (the five octahedral frames)
+  ok   each frame is a syntheme (fixed pairs of its V4); the five form a synthematic total T (15 duads, once each)
+  ok   N := Stab_S6(T) = N_S6(A), order 120 (PGL(2,5))
+  ok   N has exactly 20 six-cycles, none in A
+  ok   the odd coset N minus A: {(4, 1, 1): 30, (6,): 20, (2, 2, 2): 10}
+  ok   six totals on the digits; exactly one is rho-invariant, T0 = 01|23|45 02|14|35 03|15|24 04|13|25 05|12|34
+  ok   cross-check: the engine's A5 on its six axes is S6-conjugate to A (120 conjugating bijections = |N|)
+Part 2: the Hopf 2I carrier: every isometry of the 600-cell, through its 12 Hopf fibrations
+  ok   q -> a q b and q -> a conj(q) b give 14400 distinct maps (|W(H4)| = 14400)
+  ok   600-cell graph: 720 edges, every vertex of degree 12
+  ok   all 14400 maps preserve the edge set (isometries of the 600-cell)
+  ok   the stabiliser of the vertex 1 has order 120 (I_h on its icosahedral link)
+  ok   72 great decagons: the left cosets of the six C10 = the right cosets; each lies in one left and one right fibration
+  ok   every isometry maps each Hopf fibration onto a Hopf fibration (12 = 6 left + 6 right)
+  ok   the axis permutations induced through the fibrations are exactly A (60 elements): no odd permutation, no six-cycle
+  ok   one Hopf fibration: 12 fibres over the 12 base points, two (antipodal) over each axis
+  ok   its stabiliser (1200 isometries, q -> a q b with b in N(C10_0)) acts on the six base axes exactly by A
+Part 3: the outer class: Aut(2I), the Galois conjugation, and the odd coset on the axes
+  ok   Aut(2I) has 120 elements (brute force over generator images, homomorphism checked)
+  ok   60 inner automorphisms (2I/{+-1} = A5)
+  ok   Aut(2I) acts faithfully on the six axes with image exactly N = PGL(2,5)
+  ok   the 60 outer automorphisms give the odd coset: 10 of type 2^3, 20 six-cycles, 30 of type 4.1^2
+  ok   every inner automorphism is a 600-cell isometry; no outer automorphism is (edges are not preserved)
+  ok   the 20 six-cycles form a single A-conjugacy class
+  ok   the coordinatewise Galois map does not preserve 2I (it fixes the 24 Hurwitz units, moves the 96 off 2I)
+  ok   Galois composed with a signed coordinate permutation: 24 of the 384 preserve 2I; each is an outer automorphism
+     their axis cycle types: {(2, 2, 2): 12, (4, 1, 1): 12}
+  ok   none of the coordinate-frame Galois automorphisms is a six-cycle on the axes (types 2^3 and 4.1^2 only)
+     distinct axis permutations among them: 12 (6 of type 2^3)
+  ok   every six-cycle c of N is c^3 . c^4: an odd involution of type 2^3 times a commuting order-3 rotation in A
+  ok   each of the 10 odd involutions commutes with exactly 2 order-3 elements of A; tau.g gives a six-cycle and its inverse, and the 10 involutions give the 10 pairs {c, c^-1}: an odd involution fixes the six-cycle up to orientation
+Part 4: the 24-clock: the charge-2 Wilson clock on Z24 and its permutation symmetries
+  ok   q theta / pi = 2q/phi^2 = 8 - 4 phi is irrational, so lambda = e^{i q theta} is not real (lambda != conj lambda)
+  ok   the support of L is the 24-cycle; its graph automorphisms (fixed by the images of 0 and 1) are the 48 of D24
+  ok   exactly the 24 translations commute with L; the 24 reflections send lam to conj(lam) (antiunitary only)
+  ok   on the six digit positions (tick mod 6) the clock translations act as <rho>, cyclic of order 6
+  ok   through an order pi, rho becomes pi rho pi^-1; it lies in N exactly when pi^-1 T = T0 (120 of 720 orders): the clock reaches the axes only through D, so it re-states FT and does not supply it
+  ok   each of the 20 six-cycles of N arises from exactly 6 orders (its 6 starting axes)
+Part 5: T0's two order classes and the one-digit shift
+  ok   the 120 T0 orders form 2 A-orbits of 60 (two order classes)
+  ok   the one-digit shift pi -> pi o rho exchanges the two classes; pi o rho^2 preserves each
+  ok   time reversal j -> 5 - j exchanges the two classes
+     time reversal j -> 5-j exchanges the classes
+  ok   Q65's orbit-1 dictionary D0 = (0,2,4,6,10,9) has a T0 order (agrees with frame_rule)
+  ok   orbit 1 (the 8 classes of D0's Q24 orbit, engine q24_orbit_classes) meets both T0 order classes, 4 + 4 (found {1: 4, 0: 4}): R (reversal) moves it across
+certificate: 45 checks passed, 0 failed, 1.6 s
