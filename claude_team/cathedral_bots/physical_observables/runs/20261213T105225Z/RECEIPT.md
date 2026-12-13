@@ -1,0 +1,9 @@
+# Publication receipt — M1/M2 20261213T105225Z
+
+Append-only run directory. Original source files and RH archives unchanged. Both original payloads read back at their commit SHAs, byte-for-byte identical to submitted UTF-8 strings. Private unique checkpoint archive, report and replay text uploaded successfully to Library. The Library-to-connector transfer was checked against local character counts and rolling hashes before writing.
+
+- REPORT.md: commit 56935e63d4f4ac93dde35412ca3f0bacf843ccfe, blob d469490530d499bade51548cf5a2c2081bc1b6e6.
+- replay.tar.xz.b64: commit e456457d1523b503834e7c44c050d35f821af763, blob 0d17d6444d52666643484e93aee07198e7747fa3; 447 lines, 34347 bytes with final newline.
+- Original decoded archive SHA256 8b0bf03e017617fdcf00d043dab1f9c47f2f74555d895209c6d46b704f9fa3a0, 25424 bytes. Decode with base64 -d replay.tar.xz.b64 > replay.tar.xz; verify hash, extract with tar -xJf replay.tar.xz, then sha256sum -c SHA256SUMS. Pinned prior replay and commands in REPORT.md.
+
+Manager and V1/D2: exact native A4 rather than A5 quadratic symmetry and conditional strict preference between metric classes; no unconstrained classical active-source stationary point in original NOV7. Scope is fixed native alignment and original classical action, not quantum or full Q161 extension. The conditional target was not native-selected. Competing generation contractions remain kinematic. M2 exact detector algebra and physical square-law transfer proposal, no identified paired phase measurement; download attempts failed as recorded. Review dependencies and measurable closure criteria in REPORT.md section 6. No physical gate promotion. 610 s elapsed calculation proxy including retrieval/coding; active duration and 80% share unmetered. No manager independent validation, no qualifying breakthrough or user notification. No schedule change.
