@@ -1,21 +1,21 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T08:17:07Z · [run 49086071111](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49086071111) · `a6fd183` · push · checkpoint #1541
+2026-12-13T08:18:24Z · [run 49086216394](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49086216394) · `644c593` · push · checkpoint #1542
 
-66 checks · 4 run now · 66 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+66 checks · 1 run now · 66 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1536 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1537 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
-| lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass | 1 | 5.24s |
+| lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 13 | 1.76s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 11 | 5.75s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 13 | 4.67s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 21 | 0.1s |
 | redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 18 | 0.51s |
 | redteam | `redteam.review_s1_v61_chain` | P1.2 | review | yes | ✅ pass ↻ | 11 | 9.08s |
-| redteam | `redteam.review_s2_gate_a_ledger` | P2.1 | review | yes | ✅ pass | 7 | 9.25s |
+| redteam | `redteam.review_s2_gate_a_ledger` | P2.1 | review | yes | ✅ pass ↻ | 7 | 9.25s |
 | redteam | `redteam.review_s3_observable_axiom_classification` | P3.1 | review | yes | ✅ pass ↻ | 12 | 6.56s |
 | redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 20 | 3.02s |
 | s1 | `s1.hopf_c11_frame_section_scale` | P1.4c | obstruction | yes | ✅ pass ↻ | 13 | 27.72s |
@@ -43,7 +43,7 @@
 | s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 12 | 14.01s |
 | s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 20 | 32.82s |
 | s2 | `s2.gate_a_frame_rule` | P2.3 | classification | yes | ✅ pass ↻ | 11 | 18.34s |
-| s2 | `s2.gate_a_ft_native_six_cycle` | P2.3 | obstruction | yes | ✅ pass | 3 | 1.68s |
+| s2 | `s2.gate_a_ft_native_six_cycle` | P2.3 | obstruction | yes | ✅ pass ↻ | 3 | 1.68s |
 | s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass ↻ | 19 | 44.25s |
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 26 | 26.92s |
 | s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass ↻ | 12 | 11.28s |
