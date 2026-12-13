@@ -1,8 +1,8 @@
 {
  "verdict": "FAIL",
- "time": "2026-12-13T07:42:36Z",
- "run_id": "49083079468",
- "sha": "38c64b52a448bd2c36be2a0bf742c9d73b2b4a83",
+ "time": "2026-12-13T07:43:50Z",
+ "run_id": "49083220173",
+ "sha": "d279dd7526d17244c4dab48ab8753528735af4d9",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.05,
    "tail": "team structure: 8 lanes, 64 checks, 5 jobs, 0 violations",
-   "run_id": "49083079468",
+   "run_id": "49083220173",
    "carried": false
   },
   {
@@ -520,7 +520,7 @@
    "wall": 2.11,
    "tail": "  ok   the 20 six-cycles form a single A-conjugacy class\n  ok   the coordinatewise Galois map does not preserve 2I (it fixes the 24 Hurwitz units, moves the 96 off 2I)\n     Galois then a signed coordinate permutation: 192 of 384 preserve 2I as a set; 12 are automorphisms, 12 anti-automorphisms, the rest neither\n  ok   Galois then a signed coordinate permutation: 192 of the 384 preserve 2I as a set, and exactly 24 of those are automorphisms or anti-automorphisms\n  ok   each of the 24 (anti-automorphisms composed with inversion) is an outer automorphism of 2I\n     their axis cycle types: {(2, 2, 2): 12, (4, 1, 1): 12}\n  ok   none of the coordinate-frame Galois automorphisms is a six-cycle on the axes (types 2^3 and 4.1^2 only)\n     distinct axis permutations among them: 12 (6 of type 2^3)\n  ok   every six-cycle c of N is c^3 . c^4: an odd involution of type 2^3 times a commuting order-3 rotation in A\n  ok   each of the 10 odd involutions commutes with exactly 2 order-3 elements of A; tau.g gives a six-cycle and its inverse, and the 10 involutions give the 10 pairs {c, c^-1}: an odd involution fixes the six-cycle up to orientation\nPart 4: the 24-clock: the charge-2 Wilson clock on Z24 and its permutation symmetries\n  ok   q theta / pi = 2q/phi^2 = 8 - 4 phi is irrational, so lambda = e^{i q theta} is not real (lambda != conj lambda)\n  ok   the support of L is the 24-cycle; its graph automorphisms (fixed by the images of 0 and 1) are the 48 of D24\n  ok   exactly the 24 translations commute with L; the 24 reflections send lam to conj(lam) (antiunitary only)\n  ok   on the six digit positions (tick mod 6) the clock translations act as <rho>, cyclic of order 6\n  ok   through an order pi, rho becomes pi rho pi^-1; it lies in N exactly when pi^-1 T = T0 (120 of 720 orders): the clock reaches the axes only through D, so it re-states FT and does not supply it\n  ok   each of the 20 six-cycles of N arises from exactly 6 orders (its 6 starting axes)\nPart 5: T0's two order classes and the one-digit shift\n  ok   the 120 T0 orders form 2 A-orbits of 60 (two order classes)\n  ok   the one-digit shift pi -> pi o rho exchanges the two classes; pi o rho^2 preserves each\n  ok   time reversal j -> 5 - j exchanges the two classes\n     time reversal j -> 5-j exchanges the classes\n  ok   Q65's orbit-1 dictionary D0 = (0,2,4,6,10,9) has a T0 order (agrees with frame_rule)\n  ok   orbit 1 (the 8 classes of D0's Q24 orbit, engine q24_orbit_classes) meets both T0 order classes, 4 + 4 (found {1: 4, 0: 4}): R (reversal) moves it across\ncertificate: 48 checks passed, 0 failed, 2.0 s",
    "run_id": "49083079468",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_independence",
