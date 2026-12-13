@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T22:46:36Z",
- "run_id": "49174394005",
- "sha": "da6e98776935795ff5cdf11aad55aa34b40caeb6",
+ "time": "2026-12-13T22:47:49Z",
+ "run_id": "49174534167",
+ "sha": "407ecd3ae7e7a23178c42c922f035fbc9bc0e78a",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.07,
-   "tail": "team structure: 8 lanes, 83 checks, 27 jobs, 0 violations",
-   "run_id": "49174394005",
+   "wall": 0.06,
+   "tail": "team structure: 8 lanes, 84 checks, 27 jobs, 0 violations",
+   "run_id": "49174534167",
    "carried": false
   },
   {
@@ -927,6 +927,20 @@
    "tail": "  ok   rejects one uncovered slab\n  ok   rejects a slab at another delta\n  ok   rejects a THEOREM on a wider range\n  ok   rejects a failed final line\n[5] LEDGER: what the eight jobs add, and the exact remainder\n  ok   the eight job ranges tile [-47/64, -9/16]\n  ok   44 certified slabs, all of width 1/256: 28 at delta 1/8 (a1..a7), 16 at delta 1/256 (a8)\n  ok   U read from s3.p8_kl_slab_farm_batch = [-1147/1280, -7/8] u [-111/128, -3/4] u [-47/64, -1/2]\n  ok   U' = U minus [-47/64, -9/16] = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2], |U'| = 257/1280\n  ok   certified part of [-9/10, -1/2] by executed runs (CI ledger + farm): [-9/10, -1147/1280] u [-7/8, -111/128] u [-3/4, -9/16]\n  ok   the 14 jobs not yet recorded tile U' exactly: a9, b1, b2, b3, b4, b5, b6, b7, b8, b9, c1, c2, c3, c4\n[6] OBSERVATION (not a proof step): farm (Python 3.12) vs sandbox probe P2 (Python 3.13)\n  ok   a8 slab [-5/8, -159/256] rest part: 2706467 boxes, the same count as sandbox probe P2 (deterministic cover)\n  ok   box counts fall strictly as beta rises: rest and strip over the 28 delta-1/8 slabs (rest 2732409 -> 1848021, strip 1446015 -> 1049109), rest over the 16 delta-1/256 slabs\n  ok   per-box rates (boxes/s) rank the seven delta-1/8 jobs identically for rest (4226..8418) and strip (433..801): a6 < a1 < a3 < a7 < a5 < a4 < a2; the rate is the runner's, the box count the slab's\n      cost per 1/256 slab on the farm (s; rest / strip):\n      s3-p8kl-a1: [-47/64, -23/32] delta 1/8: 4 slabs, rest 472, strip 2646, wall 12905\n      s3-p8kl-a2: [-23/32, -45/64] delta 1/8: 4 slabs, rest 299, strip 1680, wall 8216\n      s3-p8kl-a3: [-45/64, -11/16] delta 1/8: 4 slabs, rest 407, strip 2341, wall 11404\n      s3-p8kl-a4: [-11/16, -43/64] delta 1/8: 4 slabs, rest 275, strip 1559, wall 7642\n      s3-p8kl-a5: [-43/64, -21/32] delta 1/8: 4 slabs, rest 320, strip 1727, wall 8546\n      s3-p8kl-a6: [-21/32, -41/64] delta 1/8: 4 slabs, rest 472, strip 2558, wall 12683\n      s3-p8kl-a7: [-41/64, -5/8] delta 1/8: 4 slabs, rest 319, strip 1862, wall 9139\n      s3-p8kl-a8: [-5/8, -9/16] delta 1/256: 16 slabs, rest 395, strip 70, wall 7844\nALL CHECKS PASSED: s3.p8_kl_batch_wave1 (the farm record of s3-p8kl-a1..a8 is exact; the law holds, as executed on the farm, for every real beta in [-47/64, -9/16]; remainder U' = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2])",
    "run_id": "49148592031",
    "carried": true
+  },
+  {
+   "id": "s3.p8_kl_batch_wave2",
+   "lane": "s3",
+   "problem": "P3.3",
+   "claim": "computation",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-13_s3_p8_kl_batch_wave2",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 0.08,
+   "tail": "  ok   U' read from s3.p8_kl_batch_wave1 = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2], |U'| = 257/1280\n  ok   every one of the 48 CERTIFIED slabs lies in U' (nothing is counted outside the open set)\n  ok   the CERTIFIED slabs of wave 2 cover exactly [-1147/1280, -18337/20480] u [-4561/5120, -9097/10240] u [-2267/2560, -2241/2560] u [-111/128, -55/64] u [-219/256, -433/512] u [-27/32, -107/128] u [-9/16, -1/2] (2073/20480)\n  ok   U'' = U' minus wave 2 = [-18337/20480, -4561/5120] u [-9097/10240, -2267/2560] u [-2241/2560, -7/8] u [-55/64, -219/256] u [-433/512, -27/32] u [-107/128, -3/4], |U''| = 2039/20480\n  ok   certified part of [-9/10, -1/2] by executed runs (CI ledger + farm waves 1-2): [-9/10, -18337/20480] u [-4561/5120, -9097/10240] u [-2267/2560, -2241/2560] u [-7/8, -55/64] u [-219/256, -433/512] u [-27/32, -107/128] u [-3/4, -1/2]\n  ok   with [-1/2, 8] on CI (the batch ledger), the law now holds by executed runs on the single interval [-3/4, 8]\n  ok   the five timeout gaps are exactly the unpopped stacks of b1, b2, c1, c2, c4 (279/20480)\n  ok   of the 22 batch jobs, the six still unrecorded (b4..b9) tile [-107/128, -3/4] exactly\n  ok   no other team job file touches a timeout gap (nothing is queued for them)\n[6] OBSERVATIONS (not proof steps)\n  ok   rest cap near -9/10: every failure is rest_bb's 4,000,000-box cap; c3, c4 certify at W0 = 1/1024, c2 only at 1/2048 (three 1/1024 failures), c1 only at 1/4096 (one 1/1024 and two 1/2048 failures)\n  ok   every certified c slab used 3,789,423 to 3,985,559 rest boxes, above 94.7% of the cap\n  ok   b1: no failed slab; printed time 16047 s + one mean slab (3909 s) exceeds the 19800 s limit, so the timeout is budget, not a failure\n  ok   b2: no failed slab; printed time 18989 s + one mean slab (3715 s) exceeds the 19800 s limit, so the timeout is budget, not a failure\n  ok   c4: no failed slab; printed time 18234 s + one mean slab (3564 s) exceeds the 19800 s limit, so the timeout is budget, not a failure\n      cost per slab on the farm (s; rest / strip), from the logs:\n      s3-p8kl-a9 pass    [-9/16, -1/2] W0 1/256 delta 1/256: 16 certified, 0 not; rest 296, strip 65; chain 420; wall 6200\n      s3-p8kl-b1 timeout [-111/128, -219/256] W0 1/512 delta 1/8: 4 certified, 0 not; rest 652, strip 3256; chain 412; wall 19800\n      s3-p8kl-b2 timeout [-219/256, -27/32] W0 1/512 delta 1/8: 5 certified, 0 not; rest 627, strip 3088; chain 416; wall 19800\n      s3-p8kl-b3 pass    [-27/32, -107/128] W0 1/512 delta 1/8: 4 certified, 0 not; rest 826, strip 3879; chain 544; wall 19366\n      s3-p8kl-c1 timeout [-1147/1280, -4561/5120] W0 1/1024 delta 1/8: 3 certified, 3 not; rest 909, strip 3482; chain 546; wall 19800\n      s3-p8kl-c2 timeout [-4561/5120, -2267/2560] W0 1/1024 delta 1/8: 5 certified, 3 not; rest 658, strip 2762; chain 413; wall 19800\n      s3-p8kl-c3 pass    [-2267/2560, -4507/5120] W0 1/1024 delta 1/8: 6 certified, 0 not; rest 595, strip 2456; chain 359; wall 18670\n      s3-p8kl-c4 timeout [-4507/5120, -7/8] W0 1/1024 delta 1/8: 5 certified, 0 not; rest 653, strip 2911; chain 414; wall 19800\nALL CHECKS PASSED: s3.p8_kl_batch_wave2 (the farm record of s3-p8kl-a9, b1..b3, c1..c4 is exact; the law holds, as executed on CI and the farm, for every real beta in [-3/4, 8] and in six disjoint pieces of [-9/10, -3/4]; remainder U'' = 5 timeout gaps (279/20480) + [-107/128, -3/4] (b4..b9 running))",
+   "run_id": "49174534167",
+   "carried": false
   },
   {
    "id": "s3.p8_kl_slab_farm_batch",

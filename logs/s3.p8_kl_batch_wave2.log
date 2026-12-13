@@ -1,0 +1,73 @@
+[1] LOG PIN: logs/ equals compute/<id>/ on claude-team-state @ 0bdb922c01
+  ok   s3-p8kl-a9: status.json 00316e05, stdout.txt e5ccdb84, stderr empty
+  ok   s3-p8kl-b1: status.json cfee630f, stdout.txt 9e781fd9, stderr empty
+  ok   s3-p8kl-b2: status.json c165d40c, stdout.txt 29d6ff9e, stderr empty
+  ok   s3-p8kl-b3: status.json 76b321fb, stdout.txt 5ac2681e, stderr empty
+  ok   s3-p8kl-c1: status.json 9a6871f2, stdout.txt e3cd7465, stderr empty
+  ok   s3-p8kl-c2: status.json 960bd316, stdout.txt 545753dc, stderr empty
+  ok   s3-p8kl-c3: status.json 5af9f901, stdout.txt cb80d39d, stderr empty
+  ok   s3-p8kl-c4: status.json eefd2e3d, stdout.txt 7d466f96, stderr empty
+  ok   no job is recorded twice: these eight are disjoint from wave 1's a1..a8 (read from its source)
+[2] CODE PIN: the farm ran commit dea4912006 (run 49134426423); archived chain blobs at that commit
+  ok   the 13 blobs at dea49120 (transcribed) equal the pins of s3.p8_kl_slab_farm_batch (read from its source)
+  ok   the working tree still has all 13 pinned blobs (a re-run today executes the same code)
+  ok   Q183 --cover: a slab is printed CERTIFIED (flushed) only after hybrid() ran rest_bb and strip_bb_d on it to the end; each slab builds its own setup (no state is carried between slabs)
+  ok   Q183: the reason "branch-and-bound did not finish" is raised only by rest_bb's box cap, rest_cap = 4,000,000 (the strip cap's message is "strip slab branch-and-bound did not finish")
+  ok   Q183 --cover: a slab that is not certified is halved (upper half pushed first) while wider than 1/8192
+[3] RECORDS and [4] LOGS (status.json + stdout replayed against the archived --cover loop; job file command)
+  ok   s3-p8kl-a9: pass, exit 0, commit dea49120, run 49134426423, command = jobs/s3-p8kl-a9.toml, stderr empty
+  ok   s3-p8kl-a9: replay ok on [-9/16, -1/2] (W0 1/256, delta 1/256): 16 CERTIFIED, 0 not certified; THEOREM on [A, B]
+  ok   s3-p8kl-b1: timeout, exit null after 19800 s, commit dea49120, run 49134426423, command = jobs/s3-p8kl-b1.toml, stderr empty
+  ok   s3-p8kl-b1: replay ok on [-111/128, -219/256] (W0 1/512, delta 1/8): 4 CERTIFIED, 0 not certified; certified [-111/128, -55/64], open [-55/64, -219/256]
+  ok   s3-p8kl-b2: timeout, exit null after 19800 s, commit dea49120, run 49134426423, command = jobs/s3-p8kl-b2.toml, stderr empty
+  ok   s3-p8kl-b2: replay ok on [-219/256, -27/32] (W0 1/512, delta 1/8): 5 CERTIFIED, 0 not certified; certified [-219/256, -433/512], open [-433/512, -27/32]
+  ok   s3-p8kl-b3: pass, exit 0, commit dea49120, run 49134426423, command = jobs/s3-p8kl-b3.toml, stderr empty
+  ok   s3-p8kl-b3: replay ok on [-27/32, -107/128] (W0 1/512, delta 1/8): 4 CERTIFIED, 0 not certified; THEOREM on [A, B]
+  ok   s3-p8kl-c1: timeout, exit null after 19800 s, commit dea49120, run 49134426423, command = jobs/s3-p8kl-c1.toml, stderr empty
+  ok   s3-p8kl-c1: replay ok on [-1147/1280, -4561/5120] (W0 1/1024, delta 1/8): 3 CERTIFIED, 3 not certified; certified [-1147/1280, -18337/20480], open [-18337/20480, -4561/5120]
+  ok   s3-p8kl-c2: timeout, exit null after 19800 s, commit dea49120, run 49134426423, command = jobs/s3-p8kl-c2.toml, stderr empty
+  ok   s3-p8kl-c2: replay ok on [-4561/5120, -2267/2560] (W0 1/1024, delta 1/8): 5 CERTIFIED, 3 not certified; certified [-4561/5120, -9097/10240], open [-9097/10240, -2267/2560]
+  ok   s3-p8kl-c3: pass, exit 0, commit dea49120, run 49134426423, command = jobs/s3-p8kl-c3.toml, stderr empty
+  ok   s3-p8kl-c3: replay ok on [-2267/2560, -4507/5120] (W0 1/1024, delta 1/8): 6 CERTIFIED, 0 not certified; THEOREM on [A, B]
+  ok   s3-p8kl-c4: timeout, exit null after 19800 s, commit dea49120, run 49134426423, command = jobs/s3-p8kl-c4.toml, stderr empty
+  ok   s3-p8kl-c4: replay ok on [-4507/5120, -7/8] (W0 1/1024, delta 1/8): 5 CERTIFIED, 0 not certified; certified [-4507/5120, -2241/2560], open [-2241/2560, -7/8]
+      negative controls: the replay must reject mutated logs
+  ok   the unmutated b3 log is accepted
+  ok   the unmutated c1 log is accepted
+  ok   the unmutated c2 log is accepted
+  ok   the unmutated c4 log is accepted
+  ok   rejects a dropped CERTIFIED line in a passed job (b3)
+  ok   rejects two slab lines swapped (b3)
+  ok   rejects a THEOREM on a wider range (b3)
+  ok   rejects a dropped 'not certified' line (the halving no longer matches) (c1)
+  ok   rejects a failed slab relabelled CERTIFIED (c1)
+  ok   rejects a THEOREM appended to a timed-out log (c2)
+  ok   rejects a CERTIFIED slab with a moved endpoint (c4)
+  ok   rejects a CERTIFIED slab at another delta (c4)
+[5] LEDGER: what the eight jobs add, and the exact remainder
+  ok   all eight records and logs accepted
+  ok   U' read from s3.p8_kl_batch_wave1 = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2], |U'| = 257/1280
+  ok   every one of the 48 CERTIFIED slabs lies in U' (nothing is counted outside the open set)
+  ok   the CERTIFIED slabs of wave 2 cover exactly [-1147/1280, -18337/20480] u [-4561/5120, -9097/10240] u [-2267/2560, -2241/2560] u [-111/128, -55/64] u [-219/256, -433/512] u [-27/32, -107/128] u [-9/16, -1/2] (2073/20480)
+  ok   U'' = U' minus wave 2 = [-18337/20480, -4561/5120] u [-9097/10240, -2267/2560] u [-2241/2560, -7/8] u [-55/64, -219/256] u [-433/512, -27/32] u [-107/128, -3/4], |U''| = 2039/20480
+  ok   certified part of [-9/10, -1/2] by executed runs (CI ledger + farm waves 1-2): [-9/10, -18337/20480] u [-4561/5120, -9097/10240] u [-2267/2560, -2241/2560] u [-7/8, -55/64] u [-219/256, -433/512] u [-27/32, -107/128] u [-3/4, -1/2]
+  ok   with [-1/2, 8] on CI (the batch ledger), the law now holds by executed runs on the single interval [-3/4, 8]
+  ok   the five timeout gaps are exactly the unpopped stacks of b1, b2, c1, c2, c4 (279/20480)
+  ok   of the 22 batch jobs, the six still unrecorded (b4..b9) tile [-107/128, -3/4] exactly
+  ok   no other team job file touches a timeout gap (nothing is queued for them)
+[6] OBSERVATIONS (not proof steps)
+  ok   rest cap near -9/10: every failure is rest_bb's 4,000,000-box cap; c3, c4 certify at W0 = 1/1024, c2 only at 1/2048 (three 1/1024 failures), c1 only at 1/4096 (one 1/1024 and two 1/2048 failures)
+  ok   every certified c slab used 3,789,423 to 3,985,559 rest boxes, above 94.7% of the cap
+  ok   b1: no failed slab; printed time 16047 s + one mean slab (3909 s) exceeds the 19800 s limit, so the timeout is budget, not a failure
+  ok   b2: no failed slab; printed time 18989 s + one mean slab (3715 s) exceeds the 19800 s limit, so the timeout is budget, not a failure
+  ok   c4: no failed slab; printed time 18234 s + one mean slab (3564 s) exceeds the 19800 s limit, so the timeout is budget, not a failure
+      cost per slab on the farm (s; rest / strip), from the logs:
+      s3-p8kl-a9 pass    [-9/16, -1/2] W0 1/256 delta 1/256: 16 certified, 0 not; rest 296, strip 65; chain 420; wall 6200
+      s3-p8kl-b1 timeout [-111/128, -219/256] W0 1/512 delta 1/8: 4 certified, 0 not; rest 652, strip 3256; chain 412; wall 19800
+      s3-p8kl-b2 timeout [-219/256, -27/32] W0 1/512 delta 1/8: 5 certified, 0 not; rest 627, strip 3088; chain 416; wall 19800
+      s3-p8kl-b3 pass    [-27/32, -107/128] W0 1/512 delta 1/8: 4 certified, 0 not; rest 826, strip 3879; chain 544; wall 19366
+      s3-p8kl-c1 timeout [-1147/1280, -4561/5120] W0 1/1024 delta 1/8: 3 certified, 3 not; rest 909, strip 3482; chain 546; wall 19800
+      s3-p8kl-c2 timeout [-4561/5120, -2267/2560] W0 1/1024 delta 1/8: 5 certified, 3 not; rest 658, strip 2762; chain 413; wall 19800
+      s3-p8kl-c3 pass    [-2267/2560, -4507/5120] W0 1/1024 delta 1/8: 6 certified, 0 not; rest 595, strip 2456; chain 359; wall 18670
+      s3-p8kl-c4 timeout [-4507/5120, -7/8] W0 1/1024 delta 1/8: 5 certified, 0 not; rest 653, strip 2911; chain 414; wall 19800
+ALL CHECKS PASSED: s3.p8_kl_batch_wave2 (the farm record of s3-p8kl-a9, b1..b3, c1..c4 is exact; the law holds, as executed on CI and the farm, for every real beta in [-3/4, 8] and in six disjoint pieces of [-9/10, -3/4]; remainder U'' = 5 timeout gaps (279/20480) + [-107/128, -3/4] (b4..b9 running))
