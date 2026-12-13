@@ -34,25 +34,29 @@
   lift (H²(A5;ℤ₃) = 0), in `s4.a5_stable_su3_census` when you next touch it.
 
 ## RESUME HERE
-- Current target: P4 (c), from containment to generation. Lie{N_τ, W} = S = so(ι₃) ⊕ so(E₉ ⊕ O₇) (123) contains
-  ℝW ⊕ f₁ ⊕ 𝔤₃′, and A5-stability inside it already selects ℝW ⊕ 𝔤₃′ (registry colour 3′; the mirror 𝔤₃ is excluded).
-  The su(2) is still one of 3 (f₁, f₃/μ, f₁ + f₃/μ).
-- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.pencil_generation_with_w` (2026-12-07 ~09:06, review pending;
-  80 checks, 8.8 s).
-  - Th 1 (parity): pencil members are P-even; W and the P-odd 5-dim parts of 𝔤₃, 𝔤₃′ are out of reach of any P-even set.
-  - Th 2: Lie{N_τ, W} = S at the 6 controls and at τ±; 120 / 58 / 81 at −φ / −1/φ / 1/φ; for all τ ∉ F by proof.
-  - Th 5: 𝔡 (the −1/φ algebra on 3 + 5) = the rotation so(3) of 𝔤₃. This answers last session's "why one τ" question.
-  - Th 6: a 4th jump pair τ± (roots of q, ≈ −2.1717, −0.3004), where the O₇ block is the principal so(3) of g₂ (spin 3).
-    So F ⊋ {−φ, −1/φ, 1/φ}: the old guess is refuted.
+- Current target: P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly
+  the so(K)-stabiliser of the one 𝔤₃′-invariant (Cartan) ray c_C in the 2-dim pencil of A5-invariant 3-forms on
+  K = 3′ ⊕ 5. The open step is a **native** 3-form: does some native trilinear form on ℝ²⁰ restrict to K as a multiple of c_C?
+- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.centraliser_w_colour_3form` (2026-12-13 ~08:10; review pending;
+  82 checks, 20.5 s, sandbox).
+  - Th 1: 𝔷_S(W) = so(ι₃) ⊕ u(4)_J ⊕ so(K) (47), typed 3 | 1+3+3′+4+5 | 2·3+3·3′+2·4+5.
+  - Th 2: inside it there are exactly 4 A5-stable u(1)⊕su(2)⊕su(3): ℝW ⊕ {f₁, f₃, μ₃f₁+μ₁f₃, f₄} ⊕ 𝔤₃′, all I_h-stable.
+  - Th 3: every centraliser containing W and 𝔤₃′ contains so(K). No centraliser principle can select.
+  - Th 4: complete jump set on the real pencil: 𝔤₃′ (8) at κ, so(3′)⊕so(5) (13) at c_vol, the rotation so(3) (3)
+    everywhere else.
+  - The farm record confirms F = {−φ, −1/φ, 1/φ, τ±} (good-reduction caveat).
 - Open uncertainty:
-  - Is F = {−φ, −1/φ, 1/φ, τ+, τ−} exactly? The sandbox run of `jump_set_F.py` says yes (exact gcd; mod-p decisions with
-    the Dedekind–Kummer good-reduction caveat). The farm record is pending.
-  - No native principle yet cuts S (123) to the 12-dim gauge algebra; which su(2) of the 3 is open.
-- Pending jobs: `s4-pencil-jump-set-f` (queued 2026-12-07 08:58; ~25 s expected). Read `compute/s4-pencil-jump-set-f/` on
-  `claude-team-state`: exit 0 = F exactly the five points; exit 3 = a new candidate factor to certify.
-- Next (one executable question): compute 𝔷_S(W) exactly (expected so(ι₃) ⊕ u(4)_hidden ⊕ so(3′ ⊕ 5), dim 47). Then
-  classify its A5-stable reductive subalgebras containing ℝW: is ℝW ⊕ f₁ ⊕ 𝔤₃′ singled out by a named property
-  (maximal among those with a single su(3) factor, I_h/C behaviour, or being a centraliser of a native element), or not?
+  - No native operator is yet shown to produce any trilinear form on K.
+  - The su(2) is one of 4, and commutation cannot decide.
+- Pending jobs: none.
+- Next (one executable question): compute the A5-invariant restriction to Λ³K* of the native trilinear forms
+  t₁(f,g,h) = Σ_faces f·g·(W h)-type antisymmetrisations, and of ω_k(u,v,w) = Σ_cyclic ⟨u, N_P(e_k)v⟩⟨e_k-dual, w⟩. Each
+  lands in the pencil ⟨c_vol, c_ω⟩. Is its ratio t equal to κ, 0, or generic? Then ask the same 3-form question for the
+  su(2) on ι₃ ⊕ H.
+
+### Superseded RESUME (2026-12-07 09:06), kept for reference
+- Target then: 𝔷_S(W) and its A5-stable reductive subalgebras containing ℝW. Answered at ~08:10 on 2026-12-13 by
+  `s4.centraliser_w_colour_3form` (Th 1–4).
 
 ### Superseded RESUME (2026-12-07 04:05), kept for reference
 - Target then: F exactly (now farm job `s4-pencil-jump-set-f`), refuted guess F = 3 jumps; answered at ~09:06 by
@@ -112,6 +116,38 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-13 08:10 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — 𝔷_S(W) = so(ι₃) ⊕ u(4)_J ⊕ so(3′⊕5) (47) holds exactly 4 A5-stable u(1)⊕su(2)⊕su(3); no centraliser principle can select (every centraliser ∋ W, 𝔤₃′ contains so(3′⊕5)); 𝔤₃′ = the stabiliser of the unique 𝔤₃′-invariant ray in the 2-dim pencil of A5-invariant 3-forms on 3′⊕5 (complete jump set)
+- Task: RESUME HERE of 2026-12-07 09:06, read as follows.
+  - Compute 𝔷_S(W) exactly.
+  - Classify its A5-stable u(1)⊕su(2)⊕su(3).
+  - Test the named candidate principles: centraliser of a native element, I_h, and maximality. I replaced maximality
+    with a sharper structural question, which algebraic datum on K cuts so(K) to su(3).
+  - Also: read the finished farm job `s4-pencil-jump-set-f`.
+- Statement: see `results/2026-12-13_s4_centraliser_w_colour_3form/RESULT.md`, Theorems 1–4.
+  - Th 1: 𝔷_S(W) = so(ι₃) ⊕ u(4)_J ⊕ so(K), 3 + 16 + 28 = 47; 𝔷^{A5} = ℝW.
+  - Th 2: exactly 4 A5-stable u(1)⊕su(2)⊕su(3) in 𝔷: ℝW ⊕ s ⊕ 𝔤₃′, s ∈ {f₁, f₃, μ₃f₁+μ₁f₃, f₄ = conj f₃ (3′-typed)},
+    all I_h-stable.
+  - Th 3: for every 𝔥 ∋ W with 𝔤₃′ ⊆ 𝔥, in so(20) or S: 𝔷(𝔥) ⊆ so(1⊕ι₃) ⊕ u(4)_J, hence so(K) ⊆ 𝔷(𝔷(𝔥)).
+    - Centralisers of the four: 16 / 7 / 4 / 7.
+    - Double centralisers: 32 / 32 / 35 / 32.
+  - Th 4: (Λ³K*)^{A5} = ⟨c_vol, c_ω⟩. The Cartan ray c_C = c_vol + κc_ω, κ = −(7+3√5)/40, is the unique
+    𝔤₃′-invariant ray. Stabilisers on ℙ¹(ℝ):
+    - 𝔤₃′ (8) exactly at κ;
+    - so(3′)⊕so(5) (13) at c_vol;
+    - so(3)_rot (3) elsewhere.
+    p(t) = lc·t⁴(t−κ)²q₄, and q₄ has no real root.
+  - COMPUTATION recorded: farm `s4-pencil-jump-set-f`, run 47786798112, exit 0. F = {−φ, −1/φ, 1/φ, τ±} exactly (0
+    undecided factors; good-reduction caveat).
+- Evidence: check `s4.centraliser_w_colour_3form`, 82 named checks, chained on `s4.pencil_generation_with_w`.
+  - Exact over ℚ(√5) (flint) and sympy over ℚ(√5); Sturm count over ℚ.
+  - Centraliser dimensions: exact lower bounds that meet mod-(1000039, √5 − s) kernel upper bounds.
+  - Executed in the sandbox (exit 0, 20.5 s). Team CI: see the final message.
+- Dead ends:
+  - Any centraliser or commutant principle as the selector of the gauge algebra, for every ambient containing W and
+    𝔤₃′ (Th 3). Don't retry with another native element: commutation always returns so(3′⊕5).
+  - I_h cannot decide the su(2) either: all four are I_h-stable.
+- Next: a native trilinear form on K (RESUME HERE).
 
 ### 2026-12-07 09:06 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — Lie{N_τ, W} = so(ι₃) ⊕ so(E₉ ⊕ O₇) contains ℝW ⊕ f₁ ⊕ 𝔤₃′ and excludes the mirror 𝔤₃; the pencil alone never reaches W or any su(3) (parity); a fourth jump pair τ± (principal so(3) of g₂)
 - Task: the 04:30 LEAD DIRECTIVE, read as two items.
