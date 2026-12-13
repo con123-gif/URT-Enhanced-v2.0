@@ -25,11 +25,13 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: P1.4l (Hopf route, compact torus, centre-graded cap branch): acceptance 3 on P1.4k's degree-1 couplings.
-  Put the one-link coupling T₁(a) (a unique line per sheet, P1.4k item 5(b)) into P1.4h's Yukawa join
-  H_T = [[K_s, gT†], [gT, W]] on cap span ⊕ sheets. Compute T₁†T₁ ∈ End_A5(ℂ[cap]) ≅ ℂ⁴ exactly at a = 0 (its values on
-  1, 3, 3′, 5; T kills 1 and the irrep V_n lacks) and decide what C11 can mean there; then C13 (pole and residue) as in
-  P1.4h. No new premise: the centre grading stays a hypothesis.
+- Current target (LEAD DIRECTIVE 2026-12-13 08:30, which arrived during the P1.4k session and overrides the P1.4l plan):
+  ONE consolidated OBSTRUCTION for the Hopf route (P1.4a–k), branched on Con's datum: (dd)(i) compact torus vs 6-fold cover,
+  (dd)(ii) the torus action on H64 (hidden 8 only / indicator / centre grading / non-monomial), and C3 vs PC. Each branch gets
+  its exact verdict (empty / finite / family / open) and the existing check that proves it. Then the Y₁ LEMMA
+  (`proposals/2026-12-13_mckay_quiver.md` T9: Y₁ : V₂¹⁵ → V₄¹⁵, Y₁†Y₁ = 5/φ², CI-registered; not on the source, no Ward test).
+  No new premise sessions. For the centre-graded branch the verdict is "family" (P1.4k: link-dressed only, free per-sheet
+  couplings); its C11/C13 analysis (T₁†T₁ ∈ End_A5(ℂ[cap]) ≅ ℂ⁴, the pole) is listed there as open, not run as P1.4l.
 - Last completed step: P1.4k, in `claude_team/results/2026-12-13_s1_hopf_h64_cap_degree1/` (check `s1.hopf_h64_cap_degree1`,
   sandbox exit 0, 59 checks, 2.8 s; `team_ci.py run --only` pass, 2.57 s). CLASSIFICATION + OBSTRUCTION (scoped).
   (1) C5 acts faithfully on the fibre of V_n (n = ±2, ±4) at every base point; A5 acts on Q55's link field by pure edge
@@ -40,15 +42,15 @@
   Moduli: 3 per sheet at link order ≤ 2 (2 vacuum-visible), none fixed by C10 or A5. (5) Identification: 240 (φ, β); the
   120 inner ones carry the icosahedron's edges to Q55's base graph; a cap code is {c} ∪ N(c), an anti-cap {c} ∪ N(−c).
 - Open uncertainty: the two-part datum for Con is unchanged (P1.4j). New: what C11 can mean on the cap span, since at a = 0
-  the A5-invariant cap vector feeds no charged sheet (text, from the sheet types; certify in P1.4l). Non-monomial
+  the A5-invariant cap vector feeds no charged sheet (text, from the sheet types; not certified). Non-monomial
   (Ind_C5(λ)) gradings are not classified; an external bot run (`cathedral_bots/source_interactions/runs/20261213T031752Z`)
   uses such a source locally. Carried: (dd) two-part, (ff) dihedral non-monomial types, (cc), (z), (aa), (t), (o), (p), (a),
   (m), (n), (l), v61 route (d)–(k).
 - Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (moot under the compact torus).
   In the cover reading, use P1.4f's unsaturated basis (112 elements, 130 standard monomials).
-- Next: P1.4l as in Current target. If Con rules the cover: P1.4j-cover instead (Q55 transport T₂(a), w = 1/6, then C11 and PC
-  on the 2 + 3 coefficients). If Con rules that the source is the hidden 8 only: write the Hopf-route closure (P1.4a–k) as one
-  consolidated OBSTRUCTION.
+- Next: the consolidated Hopf-route OBSTRUCTION as in Current target: one RESULT whose certificate re-runs (or imports) the
+  branch-deciding checks (P1.4f–k) and prints the branch table. If Con rules the cover first: that branch's entry is P1.4i
+  item 3 / P1.4j-cover (Q55 transport T₂(a), w = 1/6), still recorded as open in the table, not run as a new premise session.
 - REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
   closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
   scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
@@ -155,7 +157,8 @@
   "C11 as an isometry on the whole cap span" is impossible at a = 0, because the invariant cap vector feeds no charged sheet
   (text, from the sheet types; to certify in P1.4l). Self-audit before commit: a vacuous D4 check (it only tested that φ
   gives permutations) was replaced by a direct Hom count on the engine's codes, and C4's inner/outer claim is now executed.
-- Next: P1.4l (see RESUME HERE).
+- Next: per the LEAD DIRECTIVE of 2026-12-13 08:30 (it arrived with the rebase at commit time): the consolidated Hopf-route
+  OBSTRUCTION, branched on (dd)(i), (dd)(ii) and C3 vs PC; then the Y₁ LEMMA. P1.4l is not run as its own session.
 
 ### 2026-12-13 07:21 UTC — s1 — P1.4j(ff) — CLASSIFICATION + OBSTRUCTION — the source-weight lemma fails on the full H64: compact-torus gradings of the 64 axis codes carry every charge on the 24 cap codes but only 3ℤ on the 40 C3-codes that hold the hidden 8, so (code-monomial) ε still kills every hidden-8 coupling into ±2, ±4; only cap codes can feed
 - Task: the datum (dd) is unruled (no Lead run since 12-07 08:35; no Con note). Reading taken: do the item needed under both
