@@ -1,0 +1,4 @@
+# Verified append-only publication — 20261213T082101Z
+REPORT.md commit a0bb1958c2f312594f177c818ea0b4c2e702a8dd; readback blob 5d6ed7bbb6a1365da802fa428014ddfb4626ebb2 equals local Git blob.
+REPLAY.tar.xz.b64 commit 07d38d22818f36176a956a8ba90fcd5280654383; exact content readback verified, blob 8b41774f7c245c82ce30d4d7cd55b8857134c6dc equals local Git blob. Decoded SHA256 69f92822cd56130fb87916534e548bda5405adbba489c39f3306d41b8aced720.
+Initial replay publication got GitHub HTTP409 concurrent branch update; retry succeeded. No original files, other lanes, RH archives or schedules changed. Private checkpoint saved. No independently manager-validated physical breakthrough; candidate results and negative scope for review in REPORT.md.
