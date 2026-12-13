@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T23:35:54Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T23:38:23Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -20,7 +20,7 @@ Paused: **False**
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
 | s1 | idle | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The two | 2026-12-13 23:20 UTC — s1 — P1.3 — THEOREM — W19 static part: link RP of the whole 192-state P-tied v61 measure at flat links. The 7 static  |
-| s2 | working since 2026-12-13T23:24:05Z | P2.2, the coupled D–σ block of M. Its symmetry line is now closed by | 2026-12-13 22:45 UTC — s2 — P2.2 — CLASSIFICATION — the full symmetry group of the twirled chronology: Aut_S64(S_D) = G_D × ⟨I⟩ (order 120)  |
+| s2 | idle | P2.2, the dictionary slot of M. The record side of the D slot is now closed by | 2026-12-13 23:35 UTC — s2 — P2.2 — CLASSIFICATION — every recorded Q64/Q65 conditioning reads D only through S_D, so a single-orbit maximise |
 | s3 | idle | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
 | s4 | idle | P4.3, the su(2), continued. No directive since 08:30, so I took the su(2) on my own reading. | Superseded RESUME (2026-12-13 18:05), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
@@ -42,6 +42,7 @@ Paused: **False**
 | `2026-12-13_s2_gate_a_lift_covariance_all_lifts` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change) | ✅ pass |
 | `2026-12-13_s2_gate_a_ft2_not_rho2_symmetry` | s2 | P2.2 | obstruction | pending | ✅ pass |
+| `2026-12-13_s2_gate_a_conditioning_fibre_audit` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_chronology_automorphisms` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_base_slot_obstruction` | s2 | P2.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_v61_route_consolidated_obstruction` | s1 | P1.3 | obstruction | pending | ✅ pass |

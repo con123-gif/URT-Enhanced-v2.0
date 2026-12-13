@@ -1,0 +1,85 @@
+  ok  768 proper-A5 classes, 96 Q24 orbits (engine)
+  ok  S_D takes 192 values on the 768 classes, each on exactly 4 (its fibres)
+  ok  N: 240 signed axis permutations normalise the A5 code action; axis parts = the 120 of PGL(2,5), 60 inner (A5)
+  ok  every fibre of D -> S_D is exactly an N-orbit {D, I.D, gamma.D, I.gamma.D} (re-derived)
+  ok  N = inner half (A5 x <I>, 120) + outer half (axis part outside PSL(2,5), 120)
+  ok  with one outer element gamma: fibre(D) = {D, I.D, gamma.D, I.gamma.D}, four distinct classes, on all 768
+Part A: every recorded Q64/Q65 conditioning table is constant on the 192 fibres (reads D only through S_D)
+     archived Q65 certificate executed unmodified (11.4 s)
+  ok  Q64/Q65's S_hist equals the engine's S_D on all 768 classes (same representatives)
+  ok  Q65's base B = {1, 3, 5, X}: four Q24 orbits of 8 classes
+  ok  Q64 conditioned likelihood L (value, lift, ties): constant on all 192 fibres
+  ok  Q65 raw optimum (value, lift, ties): constant on all 192 fibres
+  ok  Q65 M_D = S_D on the URT graph (Doob input; lambda_D is its Perron root): constant on all 192 fibres
+  ok  Q65 one-step Bayes marginal Z_D: constant on all 192 fibres
+  ok  Q65 posterior mode P_D: constant on all 192 fibres
+  ok  Q65 admissibility adm_D: constant on all 192 fibres
+  ok  Q65 admissibility-as-evidence ev_D: constant on all 192 fibres
+  ok  Q65 uniform-marginal bridge bounds (lo, hi): constant on all 192 fibres
+  ok  Q64 unconditioned linear overlap (value, lift, ties): constant on all 192 fibres
+  ok  Q64 unconditioned raw likelihood (value, lift, ties): constant on all 192 fibres
+     horizon scores n = 1..30 on 768 classes recomputed (1.7 s)
+  ok  horizon 1 reproduces Q64's L exactly (as in Q65)
+  ok  the recomputed horizon maximisers equal Q65's recorded winners for every n = 1..30
+  ok  every horizon-n score L_n (n = 1..30) is constant on all 192 fibres
+  ok  the recomputed u_30 equals Q65's own u_30 on every class
+     so all ten recorded objective families (L = L_1, L_n for n <= 30, Doob L_inf = raw/lambda^64, Z, P, adm, ev,
+     bridge B, lin, raw) are functions of S_D, and every selection they make is a union of fibres.
+Part B: self-paired orbits; a single-orbit maximiser of a fibre-constant functional is self-paired
+  ok  exactly 16 Q24 orbits are unions of fibres (two fibres each)
+  ok  each of the other 80 orbits meets each of its fibres in exactly 2 classes, the other 2 in one partner orbit (40 pairs)
+  ok  so none of the 80 is a union of fibres: a fibre-constant functional cannot single one out from its partner
+  ok  COROLLARY: Q65's four single-orbit maximisers (B = 1, 3, 5, X) are self-paired, as they must be (Part A + B1)
+  ok  Q64's maximisers: L -> orbit 1; lin -> orbit 5 (8 classes); raw -> orbits 3 and 5 (16 classes, a tie of two self-paired orbits)
+     Q24-invariance of the values (constant on all 96 orbits):
+       no   Q64 conditioned likelihood L (value, lift, ties)
+       yes  Q65 raw optimum (value, lift, ties)
+       no   Q65 one-step Bayes marginal Z_D
+       yes  Q65 posterior mode P_D
+       no   Q65 admissibility adm_D
+       yes  Q65 admissibility-as-evidence ev_D
+       yes  Q65 uniform-marginal bridge bounds (lo, hi)
+       yes  Q64 unconditioned linear overlap (value, lift, ties)
+       yes  Q64 unconditioned raw likelihood (value, lift, ties)
+       no   horizon L_1
+       no   horizon L_2
+       no   horizon L_3
+       no   horizon L_11
+       no   horizon L_12
+       no   horizon L_30
+  ok  Q24-invariant value tables: raw, P_D, ev_D, the bridge, lin (six); NOT invariant: Q64's L, Z_D, adm_D and every horizon L_n tested (their maximisers are whole Q24 orbits all the same, as Q64/Q65 check)
+  ok  the quotient of the 768 classes by fibres and Q24 has 56 blocks: 16 self-paired orbits + 40 pairs
+Part C: the frames, the U_h support and the 4_5 carrier are blind to gamma; im U_h and its 4_3 part are not
+  ok  6 axes: 15 synthemes, 6 synthematic totals
+  ok  exactly one synthematic total is fixed by the 60 axis images of A5: the frame total
+  ok  the frame total is fixed by all 120 of PGL(2,5), the outer half included
+  ok  the pulled-back frame total T_D is constant on all 192 fibres: the frames cannot tell D from gamma.D
+  ok  FT (T_D = T0, 128 classes) and FT2 (384) as in s2.gate_a_moduli_space; both are unions of fibres
+     FT orbits (16): [4, 5, 6, 7, 12, 13, 14, 15, 52, 53, 54, 55, 60, 61, 62, 63]; self-paired among them: [5, 14, 54, 61]
+  ok  supp im U_h = the 40 words with exactly 1 or 4 faces (face-count profile 0:12, 1:20, 4:20, 5:12)
+  ok  ALL 240 elements of N preserve supp, the outer half included: supp_D and Q64's support test are fibre-constant
+  ok  but the face grading is odd: the inner half preserves the face count, EVERY outer element maps it by 0<->5, 1<->4 (the 20 one-face words onto the 20 four-face words)
+  ok  so supp_D (40 histories) is constant on all 192 fibres
+     (inner?, preserved?) counts: {'P8': Counter({(True, True): 120, (False, False): 120}), 'H3': Counter({(True, True): 120, (False, False): 120}), 'H5': Counter({(True, True): 120, (False, True): 120})}
+  ok  P8 = proj im U_h and its 4_3 part H3 are preserved by the inner half (A5 x <I>) and by NO outer element
+  ok  its 4_5 part H5 is preserved by all 240 elements of N
+  ok  in history coordinates H5_D is constant on all 192 fibres (the 4_5 carrier is blind to gamma)
+  ok  P8_D and H3_D are equal on D, I.D and DIFFER between D and gamma.D on every one of the 768 classes
+  ok  (S_D, P8_D), and P8_D alone, take exactly 384 values, each on {D, I.D}: the hidden carrier halves every fibre
+     sigma_0 maps supp_D to itself on 0 classes, Q24 orbits []
+     sigma_1 maps supp_D to itself on 8 classes, Q24 orbits [5]
+  ok  Q64's corroboration on all 768 classes: sigma_1 keeps supp_D exactly on orbit 1, sigma_0 nowhere; among Q61's exceptional classes exactly on orbit 1 (re-derived); being fibre-constant, it cannot see the outer class
+     lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) for sigma_0: differs between D and gamma.D on 0 classes; values on B: {'1': ['4/9'], '3': ['412/225'], '5': ['412/225'], 'X': ['244/75']}
+     lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) for sigma_1: differs between D and gamma.D on 0 classes; values on B: {'1': ['4'], '3': ['12/5'], '5': ['12/5'], 'X': ['572/225']}
+     base orbits on which the sigma_1 overlap separates D from gamma.D: []
+  ok  yet the lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) is EQUAL on D and gamma.D for s = sigma_0, sigma_1 on all 768 classes: this functional of the carrier is gamma-blind
+     max overlap for sigma_0: 244/75 on Q24 orbits [10, 18, 33, 36, 48, 59, 66, 67, 68, 70, 79, 80, 86, 91, 94] (120 classes)
+     max overlap for sigma_1: 4 on Q24 orbits [5] (8 classes)
+  ok  data, not a principle: the sigma_1 overlap is maximal (= 4, half of Tr P8 = 8) exactly on the 8 classes of orbit 1
+     overlap equal on D and I.D for every class: {'sigma_0': True, 'sigma_1': True} (reported, not a check)
+
+s2.gate_a_conditioning_fibre_audit: all 46 checks passed in 22.6 s
+CLASSIFICATION: every recorded Q64/Q65 conditioning is a function of S_D, so it sees the 768 classes only through
+  192 fibres; a single-orbit maximiser of such a functional must be one of the 16 self-paired Q24 orbits (B is, by force).
+  The frame total, the U_h support and the 4_5 carrier are blind to the outer class gamma; the hidden carrier
+  im U_h is not: its 4_3 part H3 separates D from gamma.D on every class, so (S_D, P8_D) has 384 values.

@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T23:35:54Z",
- "run_id": "49179495986",
- "sha": "efc016ce7bc381a1a90495cc2fa847ea99236df8",
+ "time": "2026-12-13T23:38:23Z",
+ "run_id": "49179810041",
+ "sha": "f2d49bcf840031a74941bfe3bf69a7b75f36ef84",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
-   "tail": "team structure: 8 lanes, 87 checks, 27 jobs, 0 violations",
-   "run_id": "49179495986",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 88 checks, 27 jobs, 0 violations",
+   "run_id": "49179810041",
    "carried": false
   },
   {
@@ -647,6 +647,20 @@
    "tail": "  ok  sigma_1^2 is a symmetry of S_D exactly on record orbits 1, 3, 5; X has neither\n  ok  rho^2 lies in the digit image exactly with two sign masks (s, s^63) or not at all\n     classes whose digit image contains rho^2 (FT2): 384; of them sigma_0^2 or sigma_1^2 is a symmetry on 48\n  ok  rho^2 lies in the digit image on 384 classes (FT2), which contain B and both lift-covariant sets\nPart D: which classes share S_D; the normaliser of the A5 code action explains every coincidence\n  ok  S_D (history coordinates, Q64's S_hist) takes exactly 192 distinct values on the 768 classes, each on exactly 4\n  ok  Aut(S_D) is constant on each fibre and distinct across fibres: as a subgroup of S_64 it determines S_D\n  ok  the A5 code action is by signed axis permutations, 60 distinct axis images\n  ok  the axis permutations normalising A5's axis image: 120 (PGL(2,5))\n  ok  the signed axis permutations normalising the A5 code action: exactly 240 = 4 x |A5|\n  ok  their axis parts are all 120 of PGL(2,5), each with exactly 2 sign masks; 120 have axis part in the outer coset PGL(2,5) minus PSL(2,5), so N/A5 = {1, I, gamma, I gamma} with gamma outer on the axes\n  ok  every class has exactly 4 classes in its normaliser orbit (N/A5 has order 4)\n  ok  the fibre of D -> S_D is exactly the normaliser orbit {D, I.D, gamma.D, I.gamma.D}: no other coincidence\n  ok  direct: S_{qD} = S_D, the engine's twirled_chronology on the transformed dictionaries themselves (35 of the 240)\n  ok  the complement I.D is always in D's fibre\n     Q24 orbits that are unions of fibres: 16 [1, 5, 10, 14, 21, 30, 33, 42, 50, 54, 57, 61, 70, 77, 82, 89]\n  ok  16 Q24 orbits are unions of two fibres; the other 80 pair up (40 pairs) with identical chronology sets\n  ok  the record base B and the three rho^2-fixed orbits are among the 16: each is two fibres of 4 classes\n     engine indices: record base {'1': 5, '3': 57, '5': 82, 'X': 10}; rho^2-fixed [1, 42, 61]\n\ns2.gate_a_chronology_automorphisms: all 35 checks passed in 126.5 s\nCLASSIFICATION: on all 768 classes Aut_S64(S_D) = G_D x <I> (order 120): every permutation symmetry of the\n  twirled chronology is a twirl element or its complement.  It acts on the digits as a transitive PSL(2,5)\n  with kernel <I>, meets the URT graph's Aut(Q2) = {1, I} only in <I>, contains no lift, and its 2-step successor\n  elements are sigma_0^2 (24 rho^2-fixed classes) and sigma_1^2 (record orbits 1, 3, 5) only.",
    "run_id": "49173984387",
    "carried": true
+  },
+  {
+   "id": "s2.gate_a_conditioning_fibre_audit",
+   "lane": "s2",
+   "problem": "P2.2",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-13_s2_gate_a_conditioning_fibre_audit",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 22.76,
+   "tail": "  ok  but the face grading is odd: the inner half preserves the face count, EVERY outer element maps it by 0<->5, 1<->4 (the 20 one-face words onto the 20 four-face words)\n  ok  so supp_D (40 histories) is constant on all 192 fibres\n     (inner?, preserved?) counts: {'P8': Counter({(True, True): 120, (False, False): 120}), 'H3': Counter({(True, True): 120, (False, False): 120}), 'H5': Counter({(True, True): 120, (False, True): 120})}\n  ok  P8 = proj im U_h and its 4_3 part H3 are preserved by the inner half (A5 x <I>) and by NO outer element\n  ok  its 4_5 part H5 is preserved by all 240 elements of N\n  ok  in history coordinates H5_D is constant on all 192 fibres (the 4_5 carrier is blind to gamma)\n  ok  P8_D and H3_D are equal on D, I.D and DIFFER between D and gamma.D on every one of the 768 classes\n  ok  (S_D, P8_D), and P8_D alone, take exactly 384 values, each on {D, I.D}: the hidden carrier halves every fibre\n     sigma_0 maps supp_D to itself on 0 classes, Q24 orbits []\n     sigma_1 maps supp_D to itself on 8 classes, Q24 orbits [5]\n  ok  Q64's corroboration on all 768 classes: sigma_1 keeps supp_D exactly on orbit 1, sigma_0 nowhere; among Q61's exceptional classes exactly on orbit 1 (re-derived); being fibre-constant, it cannot see the outer class\n     lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) for sigma_0: differs between D and gamma.D on 0 classes; values on B: {'1': ['4/9'], '3': ['412/225'], '5': ['412/225'], 'X': ['244/75']}\n     lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) for sigma_1: differs between D and gamma.D on 0 classes; values on B: {'1': ['4'], '3': ['12/5'], '5': ['12/5'], 'X': ['572/225']}\n     base orbits on which the sigma_1 overlap separates D from gamma.D: []\n  ok  yet the lift-carrier overlap Tr(P_s P8_D P_s^T P8_D) is EQUAL on D and gamma.D for s = sigma_0, sigma_1 on all 768 classes: this functional of the carrier is gamma-blind\n     max overlap for sigma_0: 244/75 on Q24 orbits [10, 18, 33, 36, 48, 59, 66, 67, 68, 70, 79, 80, 86, 91, 94] (120 classes)\n     max overlap for sigma_1: 4 on Q24 orbits [5] (8 classes)\n  ok  data, not a principle: the sigma_1 overlap is maximal (= 4, half of Tr P8 = 8) exactly on the 8 classes of orbit 1\n     overlap equal on D and I.D for every class: {'sigma_0': True, 'sigma_1': True} (reported, not a check)\n\ns2.gate_a_conditioning_fibre_audit: all 46 checks passed in 22.6 s\nCLASSIFICATION: every recorded Q64/Q65 conditioning is a function of S_D, so it sees the 768 classes only through\n  192 fibres; a single-orbit maximiser of such a functional must be one of the 16 self-paired Q24 orbits (B is, by force).\n  The frame total, the U_h support and the 4_5 carrier are blind to the outer class gamma; the hidden carrier\n  im U_h is not: its 4_3 part H3 separates D from gamma.D on every class, so (S_D, P8_D) has 384 values.",
+   "run_id": "49179810041",
+   "carried": false
   },
   {
    "id": "s2.gate_a_dark_line_types",
