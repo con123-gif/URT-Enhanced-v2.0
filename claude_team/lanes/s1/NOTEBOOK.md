@@ -161,7 +161,8 @@
   rank 256. Its hypotheses, the minor and 4650 × 256 entries are executed; the rest is by the written five-line derivation.
   Corollary: W7 is upgraded to full RP, with e₀ free and C12 free.
 - Evidence: check `s1.v61_ptie_full_link_rp`. Sandbox exit 0, 36 checks, 10.8 s (under `python -W error`);
-  `team_ci.py run --only` pass (11.42 s). Team CI: see the commit and final message.
+  `team_ci.py run --only` pass (11.42 s). Pushed ccdbfc1. Team CI run 49172508940 on ccdbfc1: ✅ PASS (this check
+  19.37 s; all s1 checks pass) — https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49172508940
 - Dead ends: none new. Self-audit: the first run failed its own term count (I expected 40; it is 36 = 24 on-site + 12
   hops). One check was vacuous (`len(EP) == 924 or len(EP) <= 4096`); it was replaced by fermion-number neutrality.
   The r_t < 0 failure was first shown only at a census point; it is now proved for all (a, e₀) from the |K| = 1, 2 row

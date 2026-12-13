@@ -5,7 +5,7 @@
 - Type: THEOREM
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact; archived v61 lattice, flat links, p = 0 sector after C13, one stated reflection)
 - Review: pending
-- Executed: sandbox 2026-12-13 (exit 0, 36 checks, 10.8 s, under `python -W error`; numpy + python-flint `fmpq_mpoly`/`fmpq_mat`); `team_ci.py run --only s1.v61_ptie_full_link_rp` pass (11.42 s); team CI: see the lane notebook entry
+- Executed: sandbox 2026-12-13 (exit 0, 36 checks, 10.8 s, under `python -W error`; numpy + python-flint `fmpq_mpoly`/`fmpq_mat`); `team_ci.py run --only s1.v61_ptie_full_link_rp` pass (11.42 s); team CI run 49172508940 on ccdbfc1: ✅ PASS (this check 19.37 s; all s1 checks pass)
 - Check: `s1.v61_ptie_full_link_rp`
 
 ## Setting
