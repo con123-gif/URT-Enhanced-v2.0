@@ -1,0 +1,159 @@
+Part E: fold of the established P2.1 ledger
+  ok  ledger: 39 rows, 80 cells
+  ok  no cell selects any datum unconditionally (P2.1, established)
+  ok  every ledger datum is mapped to a slot or a function on M: ['chronology', 'clock', 'coefficient_c', 'dictionary', 'lift', 'source_weights', 'time_generator', 'transport']
+  ok  datum dictionary -> slot D
+  ok  datum lift -> slot sigma
+  ok  datum coefficient_c -> slot c
+  ok  datum transport -> slot T
+  ok  datum clock -> slot m
+  ok  datum time_generator -> slots ('n', 'R', 'a', 'dt')
+  ok  datum chronology -> function of (D, sigma, c) in the K_c construction (K_c = H + c Abar_D); in Q68's bridge construction the Q2-supported doubly stochastic kernels form [0,1]^32, cut to B_D (a function of D) by Q72's joint premise (time reversal, bridge)
+  ok  datum source_weights -> function of D: (4,2,2,0) on orbit 1 only
+  ok  every conditional lift selection is sigma_1
+  ok  the dictionary gets the four incompatible conditional values 1, 3, 5, X
+  ok  source weights (4,2,2,0) and clock winding m = 9 are the only other conditional selections
+  ok  c, the transport and the time generator are never selected, even conditionally
+  ok  the only jointly selected data are ['chronology', 'dictionary', 'lift'] (one coupled block of M)
+  ok  bridge construction: [0,1]^32 free (Q68), cut to B_D only by (time reversal, bridge) jointly (Q72)
+  ok  the m = 9 selection (Q57) needs the energy and scale premises jointly
+Part G: grade audit (proof supports must be established, partial-agreed, record or executed here)
+  ok  STATE.md lists s2.gate_a_ledger as established
+  ok  STATE.md lists the c obstruction and the FT six-cycle test as partial (nothing disputed) or established
+  ok  s2.gate_a_c_obstruction: the clauses used here are among the agreed ones
+  ok  s2.gate_a_ft_native_six_cycle: the clauses used here are among the agreed ones
+  ok  the unreviewed Corollary 4 of the c obstruction is not used
+  ok  slot D: proof support E:s2.gate_a_ledger has grade E
+  ok  slot D: proof support R:Q11-Q12 has grade R
+  ok  slot D: proof support R:Q64 has grade R
+  ok  slot D: proof support R:Q65 has grade R
+  ok  slot D: proof support H:B has grade H
+  ok  slot D: proof support E:s2.gate_a_ledger has grade E
+  ok  slot D: proof support H:B has grade H
+  ok  slot D: proof support P:s2.gate_a_ft_native_six_cycle has grade P
+  ok  slot D: s2.gate_a_frame_rule is context only, never a proof support
+  ok  slot D: s2.gate_a_base_slot_obstruction is context only, never a proof support
+  ok  slot D: s2.gate_a_fix_first_dictionary is context only, never a proof support
+  ok  slot sigma: proof support E:s2.gate_a_ledger has grade E
+  ok  slot sigma: proof support R:Q61 has grade R
+  ok  slot sigma: proof support R:Q65 has grade R
+  ok  slot sigma: proof support R:Q127 has grade R
+  ok  slot sigma: proof support H:L has grade H
+  ok  slot sigma: proof support E:s2.gate_a_ledger has grade E
+  ok  slot sigma: proof support R:Q65 has grade R
+  ok  slot sigma: s2.gate_a_lift_fibre is context only, never a proof support
+  ok  slot sigma: s2.gate_a_lift_criterion is context only, never a proof support
+  ok  slot c: proof support P:s2.gate_a_c_obstruction has grade P
+  ok  slot c: proof support E:s2.gate_a_ledger has grade E
+  ok  slot c: proof support P:s2.gate_a_c_obstruction has grade P
+  ok  slot c: s2.gate_a_c_fibre is context only, never a proof support
+  ok  slot c: s2.gate_a_c_structure is context only, never a proof support
+  ok  slot c: s2.gate_a_dark_line_types is context only, never a proof support
+  ok  slot c: s2.gate_a_sigma_principles is context only, never a proof support
+  ok  slot c: s2.gate_a_soft_lines_hecke is context only, never a proof support
+  ok  slot T: proof support H:T has grade H
+  ok  slot T: proof support R:Q104 has grade R
+  ok  slot T: proof support R:Q127 has grade R
+  ok  slot T: proof support E:s2.gate_a_ledger has grade E
+  ok  slot T: proof support E:s2.gate_a_ledger has grade E
+  ok  slot T: proof support R:Q104 has grade R
+  ok  slot T: s2.gate_a_independence is context only, never a proof support
+  ok  slot T: s2.gate_a_static_mode_orbits is context only, never a proof support
+  ok  slot T: s2.gate_a_source_direction_range is context only, never a proof support
+  ok  slot m: proof support H:M has grade H
+  ok  slot m: proof support R:Q92 has grade R
+  ok  slot m: proof support E:s2.gate_a_ledger has grade E
+  ok  slot m: proof support R:Q57 has grade R
+  ok  slot m: proof support E:s2.gate_a_ledger has grade E
+  ok  slot m: s2.gate_a_symmetry_sweep is context only, never a proof support
+  ok  slot n: proof support H:N has grade H
+  ok  slot n: proof support R:Q59 has grade R
+  ok  slot n: proof support H:N has grade H
+  ok  slot n: s2.gate_a_independence is context only, never a proof support
+  ok  slot R: proof support R:Q59 has grade R
+  ok  slot R: proof support E:s2.gate_a_ledger has grade E
+  ok  slot R: proof support R:Q59 has grade R
+  ok  slot R: s2.gate_a_independence is context only, never a proof support
+  ok  slot a: proof support R:Q119 has grade R
+  ok  slot a: proof support E:s2.gate_a_ledger has grade E
+  ok  slot a: proof support R:Q119 has grade R
+  ok  slot a: s2.gate_a_independence is context only, never a proof support
+  ok  slot dt: proof support R:Q126 has grade R
+  ok  slot dt: proof support E:s2.gate_a_ledger has grade E
+  ok  slot dt: proof support R:Q126 has grade R
+  ok  slot dt: s2.gate_a_independence is context only, never a proof support
+     context s2.gate_a_base_slot_obstruction: STATE.md pending; header pending
+     context s2.gate_a_c_fibre: STATE.md pending; header pending
+     context s2.gate_a_c_structure: STATE.md pending; header pending
+     context s2.gate_a_dark_line_types: STATE.md pending; header pending
+     context s2.gate_a_fix_first_dictionary: STATE.md pending; header pending
+     context s2.gate_a_frame_rule: STATE.md pending; header pending
+     context s2.gate_a_independence: STATE.md pending; header pending
+     context s2.gate_a_lift_criterion: STATE.md pending; header pending
+     context s2.gate_a_lift_fibre: STATE.md pending; header pending
+     context s2.gate_a_sigma_principles: STATE.md pending; header pending
+     context s2.gate_a_soft_lines_hecke: STATE.md pending; header pending
+     context s2.gate_a_source_direction_range: STATE.md pending; header pending
+     context s2.gate_a_static_mode_orbits: STATE.md pending; header pending
+     context s2.gate_a_symmetry_sweep: STATE.md pending; header pending
+  ok  fourteen pending s2 results are cited as context only
+Part B: the base slot on all 768 classes (synthematic totals rebuilt from the coordinates)
+  ok  icosahedron: dot = phi is the edge relation (degree 5)
+  ok  axes 0,1: exactly one antipode of axis 1 is adjacent to vertex 0
+  ok  the 15 two-fold axes (bisectors of axis pairs) form 5 orthogonal frames, each a syntheme of the 6 axes
+  ok  the frame total is A5-invariant (all 60 rotations)
+  ok  6 points: 15 synthemes, 6 synthematic totals
+  ok  exactly one total is fixed by the digit rotation: T0 = 01|23|45 02|14|35 03|15|24 04|13|25 05|12|34
+  ok  768 proper-A5 classes (engine, from the 46,080 signed dictionaries)
+  ok  every class pulls the frame total back to a synthematic total of the digits
+  ok  each of the 6 totals occurs on exactly 128 classes
+  ok  FT (T_D = T0) is a union of Q24 orbits: exactly 16 of the 96 (128 classes)
+  ok  the bridge orbit (Q64 / Q65 orbit 1, engine) satisfies FT
+     archived Q65 certificate executed unmodified (11.9 s)
+  ok  Q65's base B: four orbits of 8 classes, orbit 1 = bridge orbit
+  ok  the base orbits are sets of engine class representatives
+  ok  inside B, FT holds on orbit 1 only (none of 3, 5, X meets it)
+  ok  each base orbit pulls back one total
+  ok  the digit rotation acts on the 6 totals with orbits of sizes 1 (T0), 2, 3
+  ok  orbits 3 and X pull back the same total T_a; orbit 1 pulls back T0
+  ok  orbit 5 pulls back T_b = rho(T_a): {T_a, T_b} is the rotation's 2-cycle
+  ok  so rho^2 preserves the pulled-back frames on every base orbit, rho itself on orbit 1 only
+  ok  T_a holds on 128 classes = 16 Q24 orbits
+  ok  T_b holds on 128 classes = 16 Q24 orbits
+  ok  FT2 (rho^2 permutes the frames) holds on 384 classes, all of B among them
+Part L: the lift slot
+  ok  URT predecessors: 2y and 2y+1 have exactly the predecessors y and y+32 (32 disjoint 2x2 blocks)
+     a lift chooses one of the two matchings in each block: 2^32 = 4294967296 lifts
+  ok  sigma_0 is a lift: a permutation with sigma(x) in {2x, 2x+1} mod 64
+  ok  sigma_1 is a lift: a permutation with sigma(x) in {2x, 2x+1} mod 64
+  ok  sigma_0 and sigma_1 are different lifts
+Part N: the time-generator branch (real logarithms of the recurrence)
+  ok  theta/pi = 2/phi^2 = 3 - sqrt5
+  ok  3 - sqrt5 is irrational and lies in (0, 1): sin theta != 0 and 0 < theta < pi
+  ok  a real 2x2 L commuting with R(theta), sin theta != 0, is L = aI + bJ
+  ok  exp(aI + bJ) = e^a R(b)
+  ok  det: e^{2a} = (pi/e)^2 forces the real a = ln pi - 1
+  ok  b = theta + 2 pi n gives exp(L_n) = M for every integer n; b = -theta is excluded by sin theta != 0
+  ok  ||L_n||_F^2 > ||L_0||_F^2 for 0 < |n| <= 5
+  ok  2 pi - theta > theta, so |theta + 2 pi n| > theta for every n != 0: n = 0 is the unique minimiser
+Part T: the transport slot (clock-gauge covariance of real-linear transports)
+  ok  T(e^{i alpha} y) - e^{i alpha} T y = (e^{-i alpha} - e^{i alpha}) B conj(y)
+  ok  at alpha = pi/2, y = e_j the defect is -2i times column j of B: covariance for all alpha iff B = 0
+Part M: the 24 clock modes
+  ok  psi_m = 2 theta - 2 pi m/24 is never 0 mod 2 pi (m = 0..23): the golden holonomy excludes no mode
+  ok  the 24 modes are pairwise distinct mod 2 pi
+Part P: the slot table of M
+  ok  nine slots: D, sigma, c, T, m, n, R, a, dt
+  ok  every slot names its minimal cut (a postulate or an external number)
+     slot | moduli | minimal cut
+     D     | 768 proper-A5 classes = 96 Q24 orbits; each recorded conditioning prem | one conditioning premise (one-step likelihood or uniform bri
+     sigma | 2^32 URT lifts; every recorded selection is sigma_1 (jointly with D);  | the same premise that cuts D (joint likelihood), except over
+     c     | (0, inf) on every base orbit; a spectral principle sees c only through | a postulate naming one crossing value (36, 36, 27, 39 candid
+     T     | End_C(C^64) (covariant real-linear transports); unitary URT transports | a named transport postulate (T = I; T = Q; T = P_sigma; T = 
+     m     | Z/24: 24 distinct modes psi_m, none excluded by the golden holonomy | Q57's fixed-norm minimum gives m = 9, conditional on the uni
+     n     | Z: the real logarithms L_n = (ln pi - 1) I + (2 pi/phi^2 + 2 pi n) J | minimal Frobenius norm (principal branch) -> n = 0 uniquely
+     R     | >= 2 points (Euclidean time vs Hamiltonian flow), a lower bound, not a | reflection positivity / Wick rotation -> A; the complex stru
+     a     | (0, inf): the 60 minimisers are scale-blind, the gap is a(sqrt5 - 1) | unit contact gap -> a = phi/2 (a normalisation postulate)
+     dt    | every 0 < dt <= 1/13 valid (record); exact fibre (0, 1/r_max] pending | a normalisation postulate (largest stochastic step, or the a
+     coupled block of the record: (D, sigma, chronology); non-singleton slots: ['D', 'sigma', 'c', 'T', 'm', 'n', 'R', 'a', 'dt']
+PASS: 123 checks in 13.6 s (sandbox).

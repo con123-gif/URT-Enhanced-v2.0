@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T12:32:38Z · [run 49109884855](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49109884855) · `1b139a0` · push · checkpoint #1671
+2026-12-13T12:33:49Z · [run 49109984141](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49109984141) · `92bfafd` · push · checkpoint #1672
 
-70 checks · 1 run now · 70 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+71 checks · 2 run now · 71 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1665 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1666 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 1 | 27.84s |
@@ -52,6 +52,7 @@
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 26 | 26.92s |
 | s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass ↻ | 12 | 11.28s |
 | s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 21 | 17.63s |
+| s2 | `s2.gate_a_moduli_space` | P2.2 | classification | yes | ✅ pass | 1 | 13.89s |
 | s2 | `s2.gate_a_sigma_principles` | P2.3 | obstruction | yes | ✅ pass ↻ | 12 | 27.16s |
 | s2 | `s2.gate_a_soft_lines_hecke` | P2.3 | classification | yes | ✅ pass ↻ | 11 | 14.17s |
 | s2 | `s2.gate_a_source_direction_range` | P2.3 | obstruction | yes | ✅ pass ↻ | 13 | 2.46s |
