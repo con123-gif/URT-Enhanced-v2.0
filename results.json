@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T23:05:41Z",
- "run_id": "49176268395",
- "sha": "d64eae65ba971aa0146cc6be719936e9ffed7ed7",
+ "time": "2026-12-13T23:09:52Z",
+ "run_id": "49176891512",
+ "sha": "d7777f823c335a8d0252bf15ab357ffe100f5291",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.07,
+   "wall": 0.05,
    "tail": "team structure: 8 lanes, 85 checks, 27 jobs, 0 violations",
-   "run_id": "49176268395",
+   "run_id": "49176891512",
    "carried": false
   },
   {
@@ -1164,7 +1164,7 @@
    "wall": 39.04,
    "tail": "    stab_so(C): ('O5', 12, 12, '')\n    stab_so(C): ('O6', 9, 9, '')\n    stab_so(C): ('O7', 9, 9, '')\n    stab_so(C): ('O8', 9, 9, '')\n    stab_so(C): ('O9', 9, 9, '')\n    stab_so(C): ('O10', 9, 9, '')\n    stab_so(C): ('O11', 9, 9, '')\n    stab_so(C): ('O12', 9, 9, '')\n    stab_so(C): ('O13', 9, 9, '')\n    stab_so(C): ('O14', 9, 9, '')\n    stab_so(C): ('O15', 9, 9, '')\n    stab_so(C): ('O16', 9, 9, '')\n    stab_so(C): ('O17', 9, 9, '')\n    stab_so(C): ('O18', 9, 9, '')\n    stab_so(C): ('O19', 12, 12, '')\n    stab_so(C): ('O20', 12, 12, '')\n    stab_so(C): ('generic (sum (o+1) T_o)', 9, 9, '')\n[38.8s] Part E done\nPASS s4.su2_3forms_joint_carrier: 125 named checks (25 distinct), 38.8s\n  exact: dim (Lambda^3 C*)^A5 = 4 on C = iota3 + H (vol_iota3 + 3 mixed iota3 x Lambda^2 H); native forms reach all 4;\n  exact: f1 and f3 preserve only the vol_iota3 line; the diagonal mu3 f1 + mu1 f3 (and the 3'-typed f4) preserve\n         every native 3-form on C; in the pencil a f1 + c f3 only the Lie diagonal does;\n  exact: stabilisers in so(C) of the native forms are block diagonal (reducible); generic one has dim 9;\n  exact: chi_C != spin-5 pull-back, so no A5-normalised su(2) is irreducible on C (with the cited list of 11-dim\n         irreducible compact Lie algebras: none but so(11)); dim (Lambda^4 C*)^A5 = 11, (Lambda^4 H*)^A5 = 6.",
    "run_id": "49176268395",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.vc_full_family_stabiliser",
