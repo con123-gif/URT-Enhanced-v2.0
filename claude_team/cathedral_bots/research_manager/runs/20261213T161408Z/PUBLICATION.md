@@ -1,0 +1,8 @@
+# R1 publication receipt
+Unique append-only files, verified on the authorized branch or the returned commit:
+- REPORT.md: commit 422e2687b96712ffb64e3df9c8df12d6bd196726, readback blob c9a1c3af4ec7ad98119e9c1e95c7ec5654fd3837.
+- ADDENDUM.md: commit df3f1d07fd9bc44e7f66ecb790a4bdc824ec806a, blob b0a715fbbbc5e8e54c9fb251f044c20f2a643d82, exact readback.
+- CROSSWALK.md: commit 66ae6fccdc7e9527e590b5b52a512ad21eb5969b, blob 88126a6a31e001f7b0399e4fea12cc78416b8acf, exact readback.
+- REPLAY.tar.xz.b64: commit aa90b15f4718d440c18dc1da09c413cdf7cc7eec, blob abfd3ee6bbf01352c81d46e3e8d847df90a42f3b, exact readback and independent local git hash-object match.
+
+Decode with base64 -d REPLAY.tar.xz.b64 > replay.tar.xz; SHA256 f03a2ebb73b96ffdc0de528c530b3b28b9e3d939e2be5a94d436215804da7d21; tar -xJf replay.tar.xz; sha256sum -c SHA256SUMS. All exact assertions of final replay passed; earlier partial timeout outputs retained. Follow ADDENDUM.md (including two scope/normalization corrections to REPORT.md). Private unique archive and report/crosswalk/transport backups succeeded. A 152000Z missed execution checked via Library time-window 15:19–15:25:10; no matching private checkpoint located, with recursive Drive warning. No genuine missing substantive output found to backfill in that window. Older gaps remain recorded. No fabrication. S latest genuine pickup verified. Wall pickup to checksum verification approximately 9m49s, substantive calculation completed earlier; cannot certify ten minutes of active research, no idle padding. Original historical sources, RH archives, schedules untouched. No qualifying physical breakthrough; no notification.
