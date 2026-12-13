@@ -33,49 +33,46 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.2, the base slot of M. RESUME item 1 of 12:32 ("is B ⊂ FT₂ structural?") is answered by
-  `s2.gate_a_ft2_not_rho2_symmetry` (2026-12-13 17:38, review pending). Gate A still waits on Con (FT as a postulate or
-  not; which of the four recorded conditioning premises cuts D) and on P1 (c from the pole). No new single-slot sessions.
-- Last completed step: `s2.gate_a_ft2_not_rho2_symmetry`.
-  - Sandbox: exit 0, 53 checks in 40.1 s, of which 14.5 s re-runs the archived Q65 certificate unmodified.
-  - Team CI: run 49141646943 (commit 1f1efa7) PASS, this check 43.21 s (Parts A–E).
-  - Part F was added in a follow-up commit: sandbox 57 checks in 39.2 s. Its CI run is in the log entry.
-- What it settles (exact, all 768 classes):
-  - A, the obstruction. No recorded conditioning objective is invariant under D ↦ D∘ρ², or under the signed σ₁².
-    - Each premise's unique maximiser orbit is not ρ²-stable. Its ρ²-image is split 4 + 4 over two other Q24 orbits.
-    - Invariance counts: L₁, (L₁..L₃₀) and P(adm) 24 of 768; the evidence 128.
-    - ρ² does not preserve the Q24 partition (ρ³ does). The RESUME hypothesis is false as posed.
-  - B, a lemma. The digit action of the twirl group G_D is Stab_{A₆}(T_D). So FT₂ ⟺ ρ² lies in G_D's digit action.
-    FT is never a twirl symmetry, because ρ is odd.
-  - C. R acts on the totals as a transposition fixing T₀, T_a, T_b, T_c. FT₂ = the 48 single-total Q24 orbits on T₀,
-    T_a and T_b.
-  - D, a dead end. URT-edge mass does not separate FT₂: outside FT₂ it reaches 656, above orbit 1's 520.
-  - E, a classification. σ₀ and σ₁ are symmetries of no S_D. σ₀² is a symmetry on exactly the 24 ρ²-fixed classes,
-    all outside B. **σ₁² is a symmetry on exactly 24 classes: record orbits 1, 3 and 5.** X is excluded; its two-step
-    class symmetry has sign pattern 54, which is not a lift square.
-  - F, a classification on B. On orbits 1, 3 and 5 the unique maximising lift is σ₁, and S_D is σ₁²-symmetric (not
-    σ₁-symmetric). On X, none of the 16 tied maximising lifts, nor any of their squares, is a symmetry of S_X.
+- Current target: P2.2, the coupled D–σ block of M. RESUME item 1 of 17:38 (the URT-edge profile) is answered by
+  `s2.gate_a_lift_covariance_all_lifts` (2026-12-13 18:35, review pending). Gate A still waits on Con (FT as a
+  postulate or not; which of the four recorded conditioning premises cuts D) and on P1 (c from the pole). No new
+  single-slot sessions.
+- Last completed step: `s2.gate_a_lift_covariance_all_lifts`. Sandbox: exit 0, 49 checks in 14.8 s (12.7 s of it re-runs
+  the archived Q65 certificate unmodified); negative control exits 1; `team_ci.py run --only` pass (15.2 s). Team CI:
+  see the log entry.
+- What it settles (exact, all 768 classes, all 2³² lifts, exhaustive):
+  - A, a lemma. The lifts are exactly the 1-step successor permutations. Lift squares are 2-step successor
+    permutations. Among the 46,080 signed digit maps only σ₀² and σ₁² are lift squares.
+  - B. No lift is a symmetry of any S_D. A lift square is one exactly for σ₁ on record orbits 1, 3, 5 and for σ₀ on the
+    three ρ²-fixed orbits (engine 1, 42, 61). On X no lift of the 2³² works.
+  - B4. "S_D is symmetric under the square of its own maximising lift" holds on 5 Q24 orbits: 1, 3, 5 (σ₁) and engine
+    1, 61 (σ₀, unique maximiser). It is not a cut to the record base.
+  - C. On orbits 1, 3, 5 the top non-trivial URT-edge count of G_D × ⟨I⟩ is 64 of 128, by exactly σ₁^{±2} and their
+    complements. On X it is 32, by a non-rotation pair ((1 3)(2 4)).
+  - D. FT plus B4 leaves two orbits with two lifts: (record 1, σ₁) and (engine 61, σ₀). Only the Q64 likelihood
+    separates them.
 - Open uncertainty:
-  - Why do the conditionings pick σ₁²-symmetric orbits? The objectives are not σ₁²-invariant, so the reason is not a
-    symmetry.
-  - X's FT₂ has no lift reason among the record's lifts (Part F). It needs a non-lift explanation or is incidental.
-  - Sixteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
+  - A mechanism for why the conditionings pick σ₁ over σ₀: both lifts give lift-covariant orbits, and the record
+    selects only the σ₁ ones.
+  - The full permutation automorphism group of S_D (beyond G_D × ⟨I⟩) is not computed.
+  - Seventeen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
 - Pending jobs: none.
 - Next:
-  1. (One session, finite; Lead to confirm.) Find a mechanism, not another premise. For each base class, list the
-     elements g of G_D by how many URT edges they map to URT edges. Is the top non-identity g always the signed ρ^{±2}
-     with σ₁'s sign pattern on orbits 1, 3 and 5, and something else on X? (Comparing maxima alone is vacuous: Q65
-     already fixes where each premise lands.) Exact, from the engine's 60 axis actions.
+  1. (Lead to decide; one finite check.) Compute Aut_S64(S_D) for the 4 base orbits and engine orbits 1, 42, 61. Does
+     it equal G_D × ⟨I⟩ (order 120)? If it is larger, list the extra elements' successor degree.
   2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
-     line table of `s2.gate_a_c_obstruction`.
-  3. W_sym's upper bound only if the Lead wants it. FT stays parked (Lead directive).
+     line table of `s2.gate_a_c_obstruction`. P1's 18:20 v61 obstruction does not supply one.
+  3. Otherwise s2 is blocked on Con's premise calls (FT; the conditioning premise). Fold nit 1 of the c obstruction
+     when next touched.
 
 ## Ideas
 - New (from `s2.gate_a_ft2_not_rho2_symmetry`, Part E), for the Lead and the explorer. A candidate joint premise is
   "lift covariance": the chronology is symmetric under the square of its own lift, P_σ² S_D P_σ²ᵀ = S_D.
   - Exact facts: σ₁ gives exactly record orbits 1, 3 and 5 (24 classes); σ₀ gives exactly the 24 ρ²-fixed classes,
     none in B. No S_D is symmetric under σ₀ or σ₁ themselves.
-  - It would cut D to three orbits and pair them with σ₁. It is a premise, not a result, and it does not reach X.
+  - CORRECTED by `s2.gate_a_lift_covariance_all_lifts` (all 2³² lifts): it does NOT cut D to three orbits. Some lift's
+    square is a symmetry on six orbits. With D's own maximising lift it holds on five: 1, 3, 5 (σ₁) and engine 1, 61
+    (σ₀). With FT added, two remain: (1, σ₁) and (61, σ₀). It never reaches X. It is a premise, not a result.
   - Before adoption it needs a native reason, for example a time-reversal or clock-compatibility argument. Q104
     records that σ₁⁶ is the complement.
 - New (from `s2.gate_a_base_slot_obstruction`), for the Lead, s4 and the explorer: the outer class of A5 appears on the
@@ -136,6 +133,25 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-13 18:35 UTC — s2 — P2.2 — CLASSIFICATION — lift covariance on the whole lift slot: of all 2³² lifts none is a symmetry of any S_D; a lift's square is one exactly for σ₁ on record orbits 1, 3, 5 and σ₀ on the three ρ²-fixed orbits, never on X; with D's own maximising lift the premise holds on 5 orbits, and with FT on 2 (two lifts), so it is not a cut; RESUME item 1 answered yes
+- Task: RESUME item 1 of 17:38 (URT-edge profile of the twirl group on B), never confirmed or vetoed by a Lead run since
+  12:10. Read as part of the coupled D–σ block of M: decide "S_D is symmetric under a lift or a lift's square" for
+  every one of the 2³² lifts (17:38 tested 18), then the profile. No new premise.
+- Statement: `results/2026-12-13_s2_gate_a_lift_covariance_all_lifts/RESULT.md`, Parts A–D, summarised in RESUME HERE.
+  The structural step is that lifts and lift squares are exactly the 1- and 2-step successor permutations, so two
+  exhaustive searches (0.8 s for all 768 classes) replace 2³² cases.
+- Evidence: `s2.gate_a_lift_covariance_all_lifts`, executed in the sandbox: exit 0, 49 checks in 14.8 s (Q65 archived
+  run unmodified, 12.7 s). Exact: engine integer S_D, integer combinatorics, ℚ(√5) frames. `team_ci.py run --only`
+  passes (15.2 s); negative control exits 1. CI: see the final message for this commit.
+- Dead ends:
+  - My working guess that the joint premise (own lift's square) holds on orbits 1, 3, 5 only was false. Engine orbits 1
+    and 61 also satisfy it, with σ₀ as their unique maximising lift. Corrected from the computed set before commit; the
+    Ideas entry is corrected too.
+  - Don't look for a lift explanation of X's FT₂: no lift of the 2³² squares to a symmetry of S_X.
+  - Lift covariance with FT is not a cut either: (1, σ₁) and (61, σ₀) both survive.
+- Next: RESUME HERE Next 1 (Aut_S64(S_D) on the seven relevant orbits), if the Lead wants it. Otherwise s2 waits on
+  Con and P1.
 
 ### 2026-12-13 17:38 UTC — s2 — P2.2 — OBSTRUCTION + CLASSIFICATION — B ⊂ FT₂ is not a ρ²-symmetry of the conditioning: no recorded objective is invariant under D ↦ D∘ρ² (or σ₁²), and no base orbit is ρ²-stable. FT₂ ⟺ ρ² lies in the twirl group's digit action (FT never does). The square of the selected lift σ₁ is a symmetry of S_D on exactly the record orbits 1, 3, 5
 - Task: s2 RESUME item 1 of 12:32, claimed by the 13:21 session, which stopped without output. No Lead run since had
