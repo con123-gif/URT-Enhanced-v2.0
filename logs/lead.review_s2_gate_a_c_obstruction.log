@@ -1,0 +1,55 @@
+  ok 60 rotations on the 64 codes
+  ok 768 proper-A5 classes
+  ok Gram-expanded engine twirl equals s3's abar240 on D0 (two constructions agree)
+  ok record's H = 2k(6−k) on own Walsh blocks
+  ok every 240·Abar_D symmetric and commuting with all 7 Walsh projectors (hence with H)
+  ok Abar_D0 ⪰ 0 (numerical sanity; structural proof: twirled Gram)
+  ok B = Q65's orbits 1, 3, 5, X (8 classes each, orbit 1 = bridge)
+  ok orbit 1: the 7 Walsh-block charpolys are equal on all 8 classes
+  ok orbit 1: multiplicities sum to 64 (all factors of degree ≤ 2)
+  ok orbit 1: 18 distinct lines (h, λ)
+  ok orbit 1: every slope λ ≥ 0; λ = 0 only on the constant line (0, 0)  [(M1) input]
+  ok orbit 1: observed lines (Krylov criterion) = [(0, '1'), (16, '4/3'), (18, '27/20'), (18, '33/20')]
+  ok orbit 1: 38 crossing pairs at c > 0, obs–obs/obs–dark/dark–dark = (0, 14, 24)
+  ok orbit 1: 36 distinct crossing values
+  ok orbit 1: 2 proportional pairs of non-zero lines
+  ok orbit 1: first gap kink min h/(1−λ) over λ < 1 = 48
+     orbit 1: 1.7 s
+  ok orbit 3: the 7 Walsh-block charpolys are equal on all 8 classes
+  ok orbit 3: multiplicities sum to 64 (all factors of degree ≤ 2)
+  ok orbit 3: 18 distinct lines (h, λ)
+  ok orbit 3: every slope λ ≥ 0; λ = 0 only on the constant line (0, 0)  [(M1) input]
+  ok orbit 3: observed lines (Krylov criterion) = [(0, '1'), (16, '21/10'), (18, '3/2 - sqrt(37)/20'), (18, 'sqrt(37)/20 + 3/2')]
+  ok orbit 3: 36 crossing pairs at c > 0, obs–obs/obs–dark/dark–dark = (2, 13, 21)
+  ok orbit 3: 36 distinct crossing values
+  ok orbit 3: 0 proportional pairs of non-zero lines
+  ok orbit 3: first gap kink min h/(1−λ) over λ < 1 = 120
+  ok orbit 3: obs–obs crossings = [40/(sqrt(37) + 12), 40/(12 - sqrt(37))]
+     orbit 3: 3.1 s
+  ok orbit 5: the 7 Walsh-block charpolys are equal on all 8 classes
+  ok orbit 5: multiplicities sum to 64 (all factors of degree ≤ 2)
+  ok orbit 5: 16 distinct lines (h, λ)
+  ok orbit 5: every slope λ ≥ 0; λ = 0 only on the constant line (0, 0)  [(M1) input]
+  ok orbit 5: observed lines (Krylov criterion) = [(0, '1'), (16, '73/30'), (18, '3/2 - sqrt(37)/20'), (18, 'sqrt(37)/20 + 3/2')]
+  ok orbit 5: 27 crossing pairs at c > 0, obs–obs/obs–dark/dark–dark = (2, 11, 14)
+  ok orbit 5: 27 distinct crossing values
+  ok orbit 5: 0 proportional pairs of non-zero lines
+  ok orbit 5: first gap kink min h/(1−λ) over λ < 1 = None
+  ok orbit 5: obs–obs crossings = [120/(3*sqrt(37) + 56), 120/(56 - 3*sqrt(37))]
+     orbit 5: 2.8 s
+  ok orbit X: the 7 Walsh-block charpolys are equal on all 8 classes
+  ok orbit X: multiplicities sum to 64 (all factors of degree ≤ 2)
+  ok orbit X: 18 distinct lines (h, λ)
+  ok orbit X: every slope λ ≥ 0; λ = 0 only on the constant line (0, 0)  [(M1) input]
+  ok orbit X: observed lines (Krylov criterion) = [(0, '1'), (16, '47/30'), (18, '3/2 - sqrt(29)/20'), (18, 'sqrt(29)/20 + 3/2')]
+  ok orbit X: 43 crossing pairs at c > 0, obs–obs/obs–dark/dark–dark = (1, 14, 28)
+  ok orbit X: 39 distinct crossing values
+  ok orbit X: 0 proportional pairs of non-zero lines
+  ok orbit X: first gap kink min h/(1−λ) over λ < 1 = 48
+  ok orbit X: obs–obs crossings = [120/(4 + 3*sqrt(29))]
+     orbit X: 2.3 s
+  ok named values: 40/3 and 48 ∈ C_1, 48 ∈ C_X, 120 ∈ C_3
+  ok orbit 1: exactly two values carry two pairs each, 6/(1/2 ± √5/15)  (38 pairs → 36 values)
+  ok orbit X: the 4 coincidences 60/7, 60, 180 ∓ 72√5 are dark–dark, two pairs each (43 → 39)
+  ok Observation 5: P3∓ = (9/8)(16 + 6c/5), (9/8)(16 + 22c/15), both dark Walsh-4 partners present on orbit 1
+ALL 50 CHECKS PASSED (27.3 s): Lemma 1 on 768 classes and Classification 3 on B re-derived independently (sympy/mpmath, Krylov observed flags, Gram-expanded engine twirl).
