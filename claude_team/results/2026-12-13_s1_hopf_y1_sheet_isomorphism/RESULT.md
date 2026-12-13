@@ -5,7 +5,7 @@
 - Type: LEMMA (items 1–5 executed; item 4's "edge-step probability" reading and the Peter–Weyl remark are text steps)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-13 13:19 UTC (exit 0, 41 checks, 2.5 s; run under `python -W error`); `team_ci.py run --only` pass (3.3 s); team CI: see notebook
+- Executed: sandbox 2026-12-13 13:19 UTC (exit 0, 41 checks, 2.5 s; run under `python -W error`); `team_ci.py run --only` pass (3.3 s); team CI run 49114774387 on 81b9e31: ✅ PASS (2.22 s)
 - Check: `s1.hopf_y1_sheet_isomorphism`
 - Inputs: the archived `research_archive/2026-11-12_hopf_charged_carrier/hopf_charged_carrier.py`, run unmodified (2I, its
   multiplication table, z, the Hopf projection `vof`), made exact as in P1.4a–e. No fitted or measured value, no random

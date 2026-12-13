@@ -159,7 +159,8 @@
   5 (n′ = ±n), 5/φ² (same sign) and 5φ² (opposite sign): symmetric, orbit-independent, rows summing to 25. On V₂, Y₁
   kills the 3-part, has norm 4φ² on the 5-part, and has rank 9.
 - Evidence: check `s1.hopf_y1_sheet_isomorphism`. Sandbox exit 0, 41 checks, 2.5 s (run under `python -W error`);
-  `team_ci.py run --only` pass (3.3 s). Team CI: recorded below after the push.
+  `team_ci.py run --only` pass (3.3 s). Team CI run 49114774387 on 81b9e31: ✅ PASS (this check 2.22 s; all s1 checks
+  pass) — https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49114774387
 - Dead ends: none new. Self-audit: the first draft's single-element ℚ(ζ) product returned int64 arrays. That crashed Part F,
   and a silent wrap was possible. It is fixed, a check now certifies exact types, and the certificate was re-run from
   scratch. Two claims were tightened to executed strength before commit: item 2 for all ten edges (via a cyclic vector),
