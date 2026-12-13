@@ -1,0 +1,7 @@
+id = "s4.native_3forms_colour_pencil"
+lane = "s4"
+problem = "P4.3"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

@@ -43,10 +43,35 @@
   lift (H²(A5;ℤ₃) = 0), in `s4.a5_stable_su3_census` when you next touch it.
 
 ## RESUME HERE
-- Current target: P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly
-  the so(K)-stabiliser of the one 𝔤₃′-invariant (Cartan) ray c_C in the 2-dim pencil of A5-invariant 3-forms on
-  K = 3′ ⊕ 5. The open step is a **native** 3-form: does some native trilinear form on ℝ²⁰ restrict to K as a multiple of c_C?
-- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.centraliser_w_colour_3form` (2026-12-13 ~08:10; review pending;
+- Current target: the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the
+  two carried nits: orientation in Th 5 of `s4.ih_selection_face_su2`, and the scout citations in
+  `s4.a5_stable_su3_census`.
+- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.native_3forms_colour_pencil` (2026-12-13 ~13:07; review
+  pending; 345 checks, 36 s, sandbox and team_ci runner).
+  - The 21 A5-orbit 3-forms are a basis of all native (oriented-incidence) 3-forms on ℝ²⁰. All restrict into
+    ⟨c_vol, c_ω⟩.
+  - 3 restrict to 0. The other 18 occupy 12 rays with u = t/κ ∈ {±1/9, ±√5/9, ±φ^{±3}/9, (1∓2√5)/9, ±1/3}. None is
+    the Cartan ray, and each has stabiliser so(3)_rot.
+  - P-even forms and pointwise products with equivariant dressing restrict to 0.
+  - θ₁ and θ₂ (pentagon/pentagram ⊗ incidence) give u = −11√5/45 and (5−6√5)/45.
+  - r has rank 2.
+  - Exactly 13 rational two-orbit combinations reach c_C. 5τ + T₁₇ and T₁₀ − 2T₁₉ restrict to c_C with so(K)-stabiliser
+    exactly 𝔤₃′.
+- Open uncertainty:
+  - Which principle, if any, picks one native combination with u = 1. Minimal weight or support is untested.
+  - The su(2) is still one of 4.
+  - The mirror is not decided by rational 3-forms (Galois remark, argued, not executed).
+- Pending jobs: none.
+- Next (one executable step): write `s4.p43_generation_consolidated`. It is one statement chaining
+  - census → S ∋ 𝔤₃′, S ∌ 𝔤₃ → 𝔷_S(W) (4 algebras) → no centraliser principle → 𝔤₃′ = stab(c_C) → c_C native only
+    as a declared combination.
+
+  Its certificate re-runs the chain's key checks only. Fold the two nits in the same commit.
+
+### Superseded RESUME (2026-12-13 08:10), kept for reference
+- Target then: a native 3-form on ℝ²⁰ restricting to K as a multiple of c_C. Answered at ~13:07 on 2026-12-13 by
+  `s4.native_3forms_colour_pencil` (no single orbit form; whole pencil; 13 rational two-orbit combinations).
+- Last completed step then: CLASSIFICATION + OBSTRUCTION `s4.centraliser_w_colour_3form` (2026-12-13 ~08:10; review pending;
   82 checks, 20.5 s, sandbox).
   - Th 1: 𝔷_S(W) = so(ι₃) ⊕ u(4)_J ⊕ so(K) (47), typed 3 | 1+3+3′+4+5 | 2·3+3·3′+2·4+5.
   - Th 2: inside it there are exactly 4 A5-stable u(1)⊕su(2)⊕su(3): ℝW ⊕ {f₁, f₃, μ₃f₁+μ₁f₃, f₄} ⊕ 𝔤₃′, all I_h-stable.
@@ -79,6 +104,12 @@
   Answered at ~23:16 by `s4.pencil_stabiliser` (exact jump set, Theorem E).
 
 ## Ideas
+- (2026-12-13 13:07, from `s4.native_3forms_colour_pencil`) The native forms with u = 1 form a 20-dim space (the 19-dim
+  kernel of r plus one line). A principle that picks one point would make "𝔤₃′ = stab of a native 3-form" a derivation.
+  - Candidates: minimal integer weight or support; invariance under a native symmetry larger than A5 on ℝ²⁰;
+    the Cartan 3-form tr(X[Y,Z]) of S = Lie{N_τ, W} pulled back to ℝ²⁰ through a native moment map.
+  - Rational representatives exist only on the rational-u orbits {4, 5, 10, 12, 16, 17, 19, 20}. Two of them,
+    16 and 19/20, are the axial size-20 orbits.
 - (2026-12-07 09:06, from `s4.pencil_generation_with_w`) P is a Cartan involution of S's so(16) part:
   so(E₉ ⊕ O₇) = so(9) ⊕ so(7) (P-even) ⊕ 9 ⊗ 7 (P-odd), the symmetric pair of SO(16)/SO(9)×SO(7). The pencil generates
   inside the even part only; W (odd) and the odd 5-part of 𝔤₃′ live in 9 ⊗ 7. Test: is ℝW ⊕ f₁ ⊕ 𝔤₃′ the fixed algebra
@@ -125,6 +156,36 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-13 13:07 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — native 3-forms on the face space reach the whole colour pencil on 3′⊕5, but no single oriented-incidence orbit form is the Cartan ray (each fixes only so(3)_rot); exactly 13 rational two-orbit combinations, e.g. 5τ + T₁₇, restrict to c_C with stabiliser 𝔤₃′
+- Task: LEAD DIRECTIVE 2026-12-13 08:30 (ONE session), read as follows.
+  - "Native 3-form" = every 3-form on ℝ²⁰ built from the oriented icosahedron alone. These are the A5-invariant 3-forms,
+    with their canonical basis of 21 orbit forms.
+  - Classify their restrictions to the pencil ⟨c_vol, c_ω⟩ on K by the normalisation-free position u = t/κ.
+  - Also the RESUME's operator-built forms: the W-dressed pointwise product, and θ₁, θ₂ = pentagon/pentagram ⊗
+    incidence (the ω_k type).
+- Statement: see `results/2026-12-13_s4_native_3forms_colour_pencil/RESULT.md`, Theorems 1–4.
+  - Th 1: 21 orbits (18 × 60, 3 × 20), all oriented sums nonzero; dim (Λ³ℝ²⁰)^{A5} = 21, so they are a basis.
+  - Th 2: every restriction lies in the pencil. 3 vanish (orbits 2, 9, 13). The other 18 occupy 12 rays,
+    u ∈ {±1/9, ±√5/9, ±φ³/9, ±φ⁻³/9, (1−2√5)/9, (1+2√5)/9, ±1/3}: never 0, 1 or ∞, always |u| < 1, stabiliser
+    so(3)_rot each. r has rank 2.
+  - Th 3:
+    - P* = −1 on the pencil, so P-even (unoriented) forms vanish on K.
+    - Pointwise product with any equivariant dressing: Alt = 0 on K (multiplicity-one argument).
+    - θ₁ = (T₀+2T₁)/3, u = −11√5/45; θ₂ = (2T₀−T₁)/3, u = (5−6√5)/45.
+    - τ (edge-neighbour triangle) = T₁₆, u = 1/3.
+  - Th 4: exactly 13 of 153 orbit pairs reach c_C with rational weight. The rule: rational u and α in one class,
+    ℚφ⁻⁶ or ℚ√5φ⁻⁶. 5τ + T₁₇ and T₁₀ − 2T₁₉ give c_C with stab = 𝔤₃′ (8), computed directly.
+  - Galois remark (argued, not executed): rational forms also give the mirror's Cartan ray on E₉:5 ⊕ ι₃.
+- Evidence: check `s4.native_3forms_colour_pencil`, 345 named checks (109 distinct).
+  - Exact over ℚ(√5) (flint KM, Q5), chained on `s4.centraliser_w_colour_3form`, which is re-executed in full.
+  - Executed in the sandbox (exit 0, 36.1 s) and through `team_ci.py run --only` (pass, 33.57 s).
+  - Team CI: see the final message.
+- Dead ends:
+  - A single orbit type (or θ₁, θ₂, τ) as the native source of c_C: Th 2 closes it.
+  - Pointwise product × equivariant operators, and any P-even form: always 0 on K.
+  - My guess that no rational two-orbit combination reaches c_C was refuted by F3 (13 pairs).
+- Next: the consolidated P4.3 generation statement plus the two carried nits (RESUME HERE).
 
 ### 2026-12-13 08:10 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — 𝔷_S(W) = so(ι₃) ⊕ u(4)_J ⊕ so(3′⊕5) (47) holds exactly 4 A5-stable u(1)⊕su(2)⊕su(3); no centraliser principle can select (every centraliser ∋ W, 𝔤₃′ contains so(3′⊕5)); 𝔤₃′ = the stabiliser of the unique 𝔤₃′-invariant ray in the 2-dim pencil of A5-invariant 3-forms on 3′⊕5 (complete jump set)
 - Task: RESUME HERE of 2026-12-07 09:06, read as follows.
