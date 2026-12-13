@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T17:20:13Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T17:21:24Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
-| s1 | working since 2026-12-13T17:09:32Z | none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) is delivered. The Hopf | 2026-12-13 13:22 UTC — s1 — P1.4 — LEMMA — Y₁ = 5·P₄R_sP₂ (the charge-2 → 4 block of one 600-cell edge step) is an A5-isomorphism V₂¹⁵ → V₄¹ |
+| s1 | idle | none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) and its Peter–Weyl | 2026-12-13 17:21 UTC — s1 — P1.4 — CLASSIFICATION — Peter–Weyl form of every right translation on the Q55 15 sector: P_{n′}R_gP_n = D_{k′k}( |
 | s2 | working since 2026-12-13T13:21:49Z | P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per | 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with g |
 | s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
 | s4 | idle | the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the | Superseded RESUME (2026-12-13 08:10), kept for reference |
@@ -39,6 +39,7 @@ Paused: **False**
 | `2026-12-13_s2_gate_a_base_slot_obstruction` | s2 | P2.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_hopf_y1_sheet_isomorphism` | s1 | P1.4 | lemma | pending | ✅ pass |
 | `2026-12-13_s1_hopf_route_consolidated_obstruction` | s1 | P1.4 | obstruction | pending | ✅ pass |
+| `2026-12-13_s1_hopf_peter_weyl_15_sector` | s1 | P1.4 | classification | pending | ✅ pass |
 | `2026-12-13_s1_hopf_h64_weight_classes` | s1 | P1.4j | classification | pending | ✅ pass |
 | `2026-12-13_s1_hopf_h64_cap_degree1` | s1 | P1.4k | classification | pending | ✅ pass |
 | `2026-12-13_redteam_review_s3_chain_normalisation_postulate` | redteam | P3.2d | review | n/a (this is the red-team review; it sets the reviewed result's state to `partial`) | ✅ pass |

@@ -1,0 +1,75 @@
+A  archived original hopf_charged_carrier.py -> exact 2I (as in P1.4a-e and the Y_1 LEMMA)
+  ok    the 120 archived icosians are distinct exact unit quaternions with coordinates in Z[sqrt5]/4
+  ok    the archived multiplication table is the exact quaternion product (14400 entries): G = 2I
+  ok    archived zi = <z>: Re z = phi/2, z^k in order, order 10, z^5 = -1
+  ok    C_phi (the 12 icosians with Re = phi/2, the 600-cell edges at 1) is a conjugacy class
+B  the five Q8 subgroups of 2I and the conjugation action (the A5 irrep 4, built with no choice)
+  ok    exactly 30 icosians have Re = 0, all with x^2 = -1
+  ok    each of them anticommutes with exactly 4 others (one orthogonal pair of 2-fold axes, both signs)
+  ok    the 30 order-4 icosians fall into exactly five Q8 subgroups (a canonical 5-set: no choice is made)
+  ok    conjugation by every icosian maps each Q8 onto a Q8: a permutation action of 2I on the five
+  ok    g -> PERM[g] is a homomorphism (all 14400 products)
+  ok    kernel {+-1}, image = 60 distinct even permutations: 2I/{+-1} = A5 acting on the five Q8's
+  ok    z permutes the five Q8's as one 5-cycle (no fixed frame)
+  ok    relabelled along z: pi_z(j) = j + 1 mod 5
+  ok    the 4 = (5-point permutation rep) - 1 is irreducible: sum_g chi(g)^2 = 120 = |2I|
+  ok    chi_4 = -1 on z and on every 600-cell edge at 1
+C  Peter-Weyl for the irrep 4: the matrix coefficients F_{u,k} span E15 = ker(L_600 - 15)
+  ok    R_z F_{u,k} = omega^k F_{u,k} = zeta^{-n} F_{u,k} with n = -2k mod 10: k = 1,2,3,4 -> n = -2, -4, +4, +2
+  ok    R_{-1} = 1 on every F_{u,k} (even sheets)
+  ok    A F_{u,k} = -3 F_{u,k} for all 20 (u, k) (vector identities on C(2I)): every F_{u,k} lies in E15
+  ok    rank(A + 3) = 104 over Q (exact): dim E15 = 16 = 4^2, the size of the 4-isotypic block
+  ok    Gram <F_{u,k}, F_{v,k}> = 150 delta_uv - 30 for every k (exact; Schur: 120/4 . 5 . (delta - 1/5)): rank 4 per k, the same Gram matrix for all four k
+  ok    <F_{u,k}, F_{v,k'}> = 0 for k != k' (different R_z weights)
+        => span{F_{u,k}} = E15 (16 = 16), and V_n^15 = span{F_{u,k(n)} : u} for n = +-2, +-4; no 15 part on n = 0
+  ok    lam_h F_{u,k} = F_{pi_h(u),k} for all 120 h: left translation permutes u the same way for every k, so J_{k'k}: F_{u,k} -> F_{u,k'} is an A5-equivariant isometry V_n^15 -> V_n'^15 (well defined: equal Gram matrices)
+D  every right translation: 5 R_g F_{u,k} = sum_k' S_{k'k}(g) F_{u,k'},  S_{k'k}(g) = sum_j omega^{k' pi_g(j) - k j}
+  ok    vector identity 5 R_g F_{u,k} = sum_k' S_{k'k}(g) F_{u,k'} on C(2I) for all 120 g, 20 (u,k), 120 q (288000 exact identities in Z[omega])
+        => P_n' R_g P_n = (S_{k'k}(g)/5) J_{k'k} on V_n^15 and its Gram is lambda_g(n -> n')/25 with lambda_g = |S_{k'k}(g)|^2
+  ok    unitarity: for every g every row and every column of lambda_g sums to exactly 25
+  ok    reality of the irrep 4: lambda_g(-n -> -n') = lambda_g(n -> n') for every g
+E  classification: lambda_g depends only on the double coset <z> g <z>
+  ok    <z>\2I/<z> has exactly four double cosets, sizes [10, 10, 50, 50]
+  ok    lambda_g is constant on every double coset
+  ok    the fibre <z> is one double coset (10 elements)
+  ok    on <z>: lambda = 25 delta(n' = n) (charge preserved)
+  ok    the normaliser of <z> has 20 elements = <z> + one double coset of 10, each inverting z (the dihedral coset)
+  ok    on the dihedral coset: lambda = 25 delta(n' = -n) (charge conjugation)
+  ok    all 10 non-fibre 600-cell edges at 1 lie in ONE generic double coset (call it G_e; the other is G_o)
+  ok    left multiplication by a dihedral element flips the target charge: lambda_{r g}(n -> n') = lambda_g(n -> -n')
+  ok    so G_o = r G_e and the table of G_o is that of G_e with n' -> -n'
+  ok    for every one of the 10 non-fibre edges lambda is EXACTLY the Y_1 LEMMA's table: 5 (n' = +-n), 5/phi^2 = 10 - 5phi (same sign), 5 phi^2 = 5 + 5phi (opposite sign); in particular Y_1^dag Y_1 = 25|D_{4<-2}(s)|^2 = 5/phi^2
+  ok    G_e (50 icosians) carries the Y_1 table, G_o (50) its mirror (5/phi^2 <-> 5 phi^2); four tables in all
+  ok    every double coset is closed under inversion, so every table is symmetric (lambda_{g^-1} = lambda_g^T)
+        the four tables (rows n = +2, +4, -4, -2; columns n'):
+        <z>          size 10:   25+0phi    0+0phi    0+0phi    0+0phi |    0+0phi   25+0phi    0+0phi    0+0phi |    0+0phi    0+0phi   25+0phi    0+0phi |    0+0phi    0+0phi    0+0phi   25+0phi
+        dihedral     size 10:    0+0phi    0+0phi    0+0phi   25+0phi |    0+0phi    0+0phi   25+0phi    0+0phi |    0+0phi   25+0phi    0+0phi    0+0phi |   25+0phi    0+0phi    0+0phi    0+0phi
+        G_e (edges)  size 50:    5+0phi   10-5phi    5+5phi    5+0phi |   10-5phi    5+0phi    5+0phi    5+5phi |    5+5phi    5+0phi    5+0phi   10-5phi |    5+0phi    5+5phi   10-5phi    5+0phi
+        G_o          size 50:    5+0phi    5+5phi   10-5phi    5+0phi |    5+5phi    5+0phi    5+0phi   10-5phi |   10-5phi    5+0phi    5+0phi    5+5phi |    5+0phi   10-5phi    5+5phi    5+0phi
+F  closed form at one edge: lambda_s(n -> n') = |sum_{j in Z5} omega^{k' pi_s(j) - k j}|^2
+        base edge s = archived index 73; pi_s = (2, 4, 1, 0, 3) on the Q8 labels j = 0..4 (a_j = z^j a_0 z^-j)
+        n=+2 -> n'=+2: (k,k')=(4,4) exponents [1, 1, 2, 3, 3]  |S|^2 = 5+0phi
+        n=+2 -> n'=+4: (k,k')=(4,3) exponents [0, 1, 3, 3, 3]  |S|^2 = 10-5phi
+        n=+2 -> n'=-4: (k,k')=(4,2) exponents [0, 3, 4, 4, 4]  |S|^2 = 5+5phi
+        n=+2 -> n'=-2: (k,k')=(4,1) exponents [0, 2, 2, 3, 3]  |S|^2 = 5+0phi
+        n=+4 -> n'=+2: (k,k')=(3,4) exponents [0, 1, 3, 3, 3]  |S|^2 = 10-5phi
+        n=+4 -> n'=+4: (k,k')=(3,3) exponents [1, 1, 2, 2, 4]  |S|^2 = 5+0phi
+        n=+4 -> n'=-4: (k,k')=(3,2) exponents [0, 1, 1, 4, 4]  |S|^2 = 5+0phi
+        n=+4 -> n'=-2: (k,k')=(3,1) exponents [0, 1, 1, 1, 2]  |S|^2 = 5+5phi
+        n=-4 -> n'=+2: (k,k')=(2,4) exponents [0, 3, 4, 4, 4]  |S|^2 = 5+5phi
+        n=-4 -> n'=+4: (k,k')=(2,3) exponents [0, 1, 1, 4, 4]  |S|^2 = 5+0phi
+        n=-4 -> n'=-4: (k,k')=(2,2) exponents [1, 3, 3, 4, 4]  |S|^2 = 5+0phi
+        n=-4 -> n'=-2: (k,k')=(2,1) exponents [0, 2, 2, 2, 4]  |S|^2 = 10-5phi
+        n=-2 -> n'=+2: (k,k')=(1,4) exponents [0, 2, 2, 3, 3]  |S|^2 = 5+0phi
+        n=-2 -> n'=+4: (k,k')=(1,3) exponents [0, 1, 1, 1, 2]  |S|^2 = 5+5phi
+        n=-2 -> n'=-4: (k,k')=(1,2) exponents [0, 2, 2, 2, 4]  |S|^2 = 10-5phi
+        n=-2 -> n'=-2: (k,k')=(1,1) exponents [2, 2, 3, 4, 4]  |S|^2 = 5+0phi
+  ok    the 16 exponential sums at the base edge reproduce the table
+  ok    at the base edge every exponent multiset is symmetric about a centre c: shape {c, c+-d, c+-d} (sum omega^c(1 + 4cos(2 pi d/5)) = +-sqrt5 omega^c) exactly when n' = +-n, shape {c,c,c,c+-d} otherwise, with d = 2 (sum omega^c(3 - phi), same sign) or d = 1 (sum omega^c(2 + phi), opposite sign)
+  ok    pi_s is a 5-cycle (chi_4(s) = -1), not a power of pi_z (s is off the fibre)
+  ok    Z[omega] forms: sqrt5 = 2phi - 1 = 1 + 2(omega + omega^4), sqrt5 phi = 2 + phi, sqrt5/phi = 3 - phi
+  ok    for ALL 120 g and all 16 (k,k'): S_{k'k}(g) = omega^c . r with r in {0, 5, +-sqrt5, sqrt5 phi, sqrt5/phi} (unique r): every Hopf-weight matrix element of the irrep 4 is mu_10 x {0, 1, 1/sqrt5, phi/sqrt5, 1/(phi sqrt5)}
+  ok    the normaliser cosets use only {0, 5}; both generic cosets use exactly {+-sqrt5, sqrt5 phi, sqrt5/phi}: |D| = 1/sqrt5 (n' = +-n), 1/(phi sqrt5) and phi/sqrt5 (the two modulus-changing channels)
+
+42 checks, 0 failures, 4.3 s
+PASS (executed): Peter-Weyl form of every right-translation block on the Q55 15 sector; four double-coset tables; the Y_1 table is the G_e table of the A5 irrep 4
