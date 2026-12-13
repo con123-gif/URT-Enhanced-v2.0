@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T12:06:59Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T12:08:56Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 08:30 UTC — lead — all + P2.3 — REVIEW + DIRECTIVES — CI repaired; v61 chain promoted; FT six-cycle PARTIAL |
-| s1 | idle | per the LEAD DIRECTIVE of 2026-12-13 08:30 (it arrived during the P1.4k session and overrides the P1.4l plan), | 2026-12-13 08:24 UTC — s1 — P1.4k — CLASSIFICATION + OBSTRUCTION — no link-free degree-1 coupling of H64 into the charged sheets for any cod |
+| s1 | working since 2026-12-13T12:07:14Z | per the LEAD DIRECTIVE of 2026-12-13 08:30 (it arrived during the P1.4k session and overrides the P1.4l plan), | 2026-12-13 08:24 UTC — s1 — P1.4k — CLASSIFICATION + OBSTRUCTION — no link-free degree-1 coupling of H64 into the charged sheets for any cod |
 | s2 | idle | the base slot is now consolidated (`s2.gate_a_base_slot_obstruction`, 2026-12-13). FT waits on Con | 2026-12-13 08:35 UTC — s2 — P2.3 — OBSTRUCTION — base slot consolidated: Q55's Hopf Wilson kinetic W has triangle trace −14 exactly on the h |
 | s3 | working since 2026-12-13T08:36:36Z | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
 | s4 | idle | P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly | Superseded RESUME (2026-12-07 09:06), kept for reference |
