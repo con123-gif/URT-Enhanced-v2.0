@@ -1,0 +1,4 @@
+# Publication receipt and manager handoff
+REPORT.md commit 8d219b55371349e87df1cfd823db0df31845c69f, blob 9afae5baf7a4c61ae37debd8b5d5264e7ecd70b0, exact readback verified.
+REPLAY.tar.xz.b64 commit 7fcf091b1397a4910d934c2a40bd319b30563205, blob e0ee0552881f1e6b172eb2834f3520e0cfa59913, exact readback verified. Independently decoded GitHub readback and computed SHA256 over 8624 bytes: 979c5f2098d1b5cc30c562b8850d7958918f734da7a5280ae5f0fd67c960c322, matches container archive.
+R1-RELATIVE-NONFLAT: fixed seed19 sign certified, full center and physical measure open. R1-ORDER-CONTACT: all four N20 complement blocks verified, stronger gap under stated local second-order assumptions. Independent manager review pending. No physical gate promotion. Private unique checkpoint and full node intervals saved; no private identifiers in publication. No RH or schedule modifications.
