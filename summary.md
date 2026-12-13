@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T17:39:23Z · [run 49141646943](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49141646943) · `1f1efa7` · push · checkpoint #1825
+2026-12-13T17:40:29Z · [run 49141778716](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49141778716) · `b688269` · push · checkpoint #1826
 
-77 checks · 2 run now · 77 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+77 checks · 1 run now · 77 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1819 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1820 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 1 | 27.84s |
@@ -50,7 +50,7 @@
 | s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 12 | 14.01s |
 | s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 20 | 32.82s |
 | s2 | `s2.gate_a_frame_rule` | P2.3 | classification | yes | ✅ pass ↻ | 11 | 18.34s |
-| s2 | `s2.gate_a_ft2_not_rho2_symmetry` | P2.2 | obstruction | yes | ✅ pass | 1 | 43.21s |
+| s2 | `s2.gate_a_ft2_not_rho2_symmetry` | P2.2 | obstruction | yes | ✅ pass ↻ | 1 | 43.21s |
 | s2 | `s2.gate_a_ft_native_six_cycle` | P2.3 | obstruction | yes | ✅ pass ↻ | 3 | 1.68s |
 | s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass ↻ | 19 | 44.25s |
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 26 | 26.92s |
