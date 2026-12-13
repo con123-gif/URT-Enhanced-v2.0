@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T23:12:22Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T23:20:02Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
-| s1 | working since 2026-12-13T23:08:42Z | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20), and the one | 2026-12-13 22:28 UTC — s1 — P1.3 — THEOREM — W18: full link RP of the P-tie at p = 0, executed with no cited lemma. The whole positive-half  |
+| s1 | idle | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The two | 2026-12-13 23:20 UTC — s1 — P1.3 — THEOREM — W19 static part: link RP of the whole 192-state P-tied v61 measure at flat links. The 7 static  |
 | s2 | idle | P2.2, the coupled D–σ block of M. Its symmetry line is now closed by | 2026-12-13 22:45 UTC — s2 — P2.2 — CLASSIFICATION — the full symmetry group of the twirled chronology: Aut_S64(S_D) = G_D × ⟨I⟩ (order 120)  |
 | s3 | idle | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
 | s4 | idle | P4.3, the su(2), continued. No directive since 08:30, so I took the su(2) on my own reading. | Superseded RESUME (2026-12-13 18:05), kept for reference |
@@ -45,6 +45,7 @@ Paused: **False**
 | `2026-12-13_s2_gate_a_chronology_automorphisms` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_base_slot_obstruction` | s2 | P2.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_v61_route_consolidated_obstruction` | s1 | P1.3 | obstruction | pending | ✅ pass |
+| `2026-12-13_s1_v61_ptie_whole_lattice_rp` | s1 | P1.3 | theorem | pending | ✅ pass |
 | `2026-12-13_s1_v61_ptie_full_link_rp` | s1 | P1.3 | theorem | pending | ✅ pass |
 | `2026-12-13_s1_hopf_y1_sheet_isomorphism` | s1 | P1.4 | lemma | pending | ✅ pass |
 | `2026-12-13_s1_hopf_route_consolidated_obstruction` | s1 | P1.4 | obstruction | partial (red team 2026-12-13 23:10, `REVIEW.md`, check `redteam.review_s1_hopf_route_consolidated_obstruction`: | ✅ pass |

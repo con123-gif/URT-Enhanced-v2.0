@@ -1,0 +1,75 @@
+== Part A: the 20 range-<=1 pieces (P1.3c rows), exact Gaussian integers x16, from the v61 source ==
+ok  : archived lattice: 48 sites (6 x 2^3), 3 spatial + 8 temporal directions, 528 links, 192 states
+ok  : v61 basis: g0 = s1 (x) 1_2, g5 = s3 (x) 1_2 (real); so g5 g0 = (s3 s1) (x) 1_2 is real
+ok  : 20 pieces: the chi = 1 family (5) and the P, T, eps tie rows (5 each), as in P1.3c
+ok  : archived point c0 = (3R + 1 - M, 1, R, 1, 1) reproduces v61 wilson_operator_from_links - M at flat links (max diff 0.0e+00)
+ok  : at flat links exactly 4 pieces vanish identically (N_s = 2): ['K_s', 'SG_P', 'SG_T', 'SG_E']
+ok  : W_s(0) = -sum_k S_k (x) 1 and MASS = 1 (exact, x16)
+ok  : K_t(0) = P0 (T - T^-1)/2 (x) g0 and W_t(0) = -P0 (T + T^-1)/2 (x) 1 with P0 = P8/8 (exact, x16): the temporal hop is projected onto spatially uniform functions
+ok  : P-tie: ON_P = 1 (x) g5 g0 and SI_P(0) = sum_k S_k (x) g5 g0 (exact, x16)
+== Part B: the reflection theta on all 192 generators; theta-parity of every piece on the whole lattice ==
+ok  : site reflection R (t -> 1 - t, sign -1 on wrapping) is a symmetric signed permutation with R^2 = 1 (theta is an involution)
+ok  : theta swaps the positive half {1,2,3} with {0,5,4}: planes 0|1 and 3|4
+ok  : R (x) 1 and 1 (x) g0 commute and are real orthogonal involutions
+ok  : det g0 = 1, so theta maps the positive top form to +-(negative top form) with a sign fixed by the ordering only
+      MASS : theta-even   cross-plane part: no
+      K_s  : theta-zero   cross-plane part: no
+      W_s  : theta-even   cross-plane part: no
+      K_t  : theta-even   cross-plane part: yes
+      W_t  : theta-even   cross-plane part: yes
+      ON_P : theta-even   cross-plane part: no
+      SI_P : theta-even   cross-plane part: no
+      SG_P : theta-zero   cross-plane part: no
+      TA_P : theta-even   cross-plane part: yes
+      TB_P : theta-even   cross-plane part: yes
+      ON_T : theta-odd    cross-plane part: no
+      SI_T : theta-odd    cross-plane part: no
+      SG_T : theta-zero   cross-plane part: no
+      TA_T : theta-odd    cross-plane part: yes
+      TB_T : theta-odd    cross-plane part: yes
+      ON_E : theta-odd    cross-plane part: no
+      SI_E : theta-odd    cross-plane part: no
+      SG_E : theta-zero   cross-plane part: no
+      TA_E : theta-odd    cross-plane part: yes
+      TB_E : theta-odd    cross-plane part: yes
+ok  : theta-parity on the whole lattice (CLASSIFICATION of the 20 pieces): even = the chi = 1 family (MASS, W_s, K_t, W_t) and EVERY P-row piece (ON_P, SI_P, TA_P, TB_P); odd = EVERY T-row and eps-row piece (ON, SI, TA, TB); zero at flat links = K_s and the three SG; no piece is mixed
+ok  : exactly the 8 temporal pieces have a cross-plane part; every on-site and spatial piece lives inside one time slice
+ok  : the 8 theta-odd defects are linearly independent over Q (rank 8): for real coefficients theta(S_+) = S_- holds on the whole lattice iff every T-row and eps-row coefficient vanishes; the compatible space is 12-dim (8 even + 4 zero at flat links)
+== Part C: the P-tied operator after C13 at flat links on the whole lattice ==
+ok  : every piece of X_P = m + r_s W_s + r_t (K_t + W_t) + e_on ON_P + e_si SI_P is theta-even, so theta(S_+) = S_- on the whole 192-state lattice identically in the real parameters (m, r_s, r_t, e_on, e_si); the tied temporal hops TA_P, TB_P are excluded by C13 (P1.3c), and K_s, SG_P vanish at flat links
+ok  : the cross-plane part of X_P is r_t (K_t + W_t)_cross / 16 only
+ok  : K_t + W_t is real (x16)
+ok  : w in im P_- (g0 w = -w), v in im P_+ (g0 v = +v), integer bases
+ok  : the cross-plane part is proportional to sum_beta beta theta(beta): single ratio [Fraction(1, 1)]
+ok  : C = -(r_t/16) sum_beta beta theta(beta) EXACTLY (all 192 x 192 entries), mu = r_t/16, over the 8 boundary generators d_c(1) = sum_x w_c.psi(1,x), u-bar_c(1), d-bar_c(3), u_c(3) (c = 0,1)
+ok  : the boundary generators are 4 independent psi-forms and 4 independent psibar-forms in the positive half: 8 independent odd generators of A_+ (so they extend to a basis of the 192 positive generators)
+ok  : the cross-plane part annihilates all 168 static-sector vectors from both sides: every boundary generator is p = 0, so the seven static sectors contribute no boundary generator (C = 0 there)
+ok  : each boundary generator is orthogonal to all 7 static sectors (it is p = 0)
+   sector decomposition of X_P on all 8 spatial momenta (exact, x16, symbolic by linearity in the 5 coefficients)
+ok  : on the sector with j = |p| pi-components, MASS, W_s, ON_P, SI_P act as 1, -(3 - 2j), g5 g0, (3 - 2j) g5 g0 (x16); K_t + W_t annihilates all 7 sectors p != 0: there X_P = mu_j + e_j g5 g0 (mu_j = a + 2 j r_s, e_j = e_on + (3 - 2j) e_si), time-local, with no cross-plane term
+== Part D: exact cross-checks on the whole lattice at census points (python-flint, 192 x 192 rational) ==
+ok  : census (a, r_s, r_t, e_on, e_si) = (0.2091, 0.3555, 1, 1/3, -1/7): det X (192 x 192, exact) = det(p = 0 ring) x prod_j (mu_j^2 + e_j^2)^(12 C(3,j)) != 0
+ok  :    whole-lattice one-particle forms <psi theta(psi')> and <psibar theta(psibar')> (96 x 96 each) are real symmetric
+ok  :    both are PSD of rank exactly 4 (psi: 4, psd; psibar: 4, psd) = 2 copies x rank 2 of the p = 0 sector (P1.3e); the 7 static sectors (168 of the 192 states) add nothing
+ok  :    X^-1 maps every static-sector vector at t in {1,2,3} into the same time slice (time-local, no pole)
+ok  : census (a, r_s, r_t, e_on, e_si) = (2, 0.5, 3/2, -1/7, 1/2): det X (192 x 192, exact) = det(p = 0 ring) x prod_j (mu_j^2 + e_j^2)^(12 C(3,j)) != 0
+ok  :    whole-lattice one-particle forms <psi theta(psi')> and <psibar theta(psibar')> (96 x 96 each) are real symmetric
+ok  :    both are PSD of rank exactly 4 (psi: 4, psd; psibar: 4, psd) = 2 copies x rank 2 of the p = 0 sector (P1.3e); the 7 static sectors (168 of the 192 states) add nothing
+ok  :    X^-1 maps every static-sector vector at t in {1,2,3} into the same time slice (time-local, no pole)
+ok  : census (a, r_s, r_t, e_on, e_si) = (-0.5, 1, 1, 3, 1/5): det X (192 x 192, exact) = det(p = 0 ring) x prod_j (mu_j^2 + e_j^2)^(12 C(3,j)) != 0
+ok  :    whole-lattice one-particle forms <psi theta(psi')> and <psibar theta(psibar')> (96 x 96 each) are real symmetric
+ok  :    both are PSD of rank exactly 4 (psi: 4, psd; psibar: 4, psd) = 2 copies x rank 2 of the p = 0 sector (P1.3e); the 7 static sectors (168 of the 192 states) add nothing
+ok  :    X^-1 maps every static-sector vector at t in {1,2,3} into the same time slice (time-local, no pole)
+ok  : census (a, r_s, r_t, e_on, e_si) = (0.2091, 0.3555, 1, 0, 0): det X (192 x 192, exact) = det(p = 0 ring) x prod_j (mu_j^2 + e_j^2)^(12 C(3,j)) != 0
+ok  :    whole-lattice one-particle forms <psi theta(psi')> and <psibar theta(psibar')> (96 x 96 each) are real symmetric
+ok  :    both are PSD of rank exactly 4 (psi: 4, psd; psibar: 4, psd) = 2 copies x rank 2 of the p = 0 sector (P1.3e); the 7 static sectors (168 of the 192 states) add nothing
+ok  :    X^-1 maps every static-sector vector at t in {1,2,3} into the same time slice (time-local, no pole)
+ok  : r_t = -1 census (a, r_s, e_on, e_si) = (1/2, 1/2, 1/3, -1/7): det X factorises over the sectors, != 0
+      r_t = -1: whole-lattice <psi theta(psi')> inertia (n+, n-, n0) = (0, 4, 92); det X > 0
+ok  :    at r_t = -1 the whole-lattice one-particle form is negative semidefinite of rank 4 while det X > 0: RP fails already at one particle (consistent with W18 (iv) on p = 0)
+ok  :    det X > 0 at this r_t < 0 point, so the failure is not a sign of Z
+ok  : r_t = 1 census (a, r_s, e_on, e_si) = (1/2, 1/2, 1/3, -1/7): det X factorises over the sectors, != 0
+      r_t = 1: whole-lattice <psi theta(psi')> inertia (n+, n-, n0) = (4, 0, 92); det X > 0
+ok  :    exact inertia (Descartes on the charpoly) confirms PSD of rank 4 at r_t = 1
+
+ALL 46 CHECKS PASSED (sandbox). Theorem W19-static: on the whole archived 6 x 2^3 lattice at flat links, the P-tied action after C13 satisfies S = S_+ + theta(S_+) + C with C = -(r_t/16) sum of 8 p = 0 boundary terms; by W18's derivation the whole 192-state measure is link-RP iff r_t >= 0, and its OS form has rank 2^8 = 256: the static sectors carry no OS states.
