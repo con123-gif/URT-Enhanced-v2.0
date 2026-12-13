@@ -1,0 +1,40 @@
+A. the binary icosahedral group 2I
+  ok   120 icosians; found 120
+  ok   closed under quaternion multiplication (exact Q(phi))
+  ok   conj = inverse on all 120 (unit norm)
+  ok   720 edges Re(p conj q) = phi/2; found 720
+  ok   exactly six cyclic subgroups C10 (the six 5-fold axes)
+B. Theorem 1: 600-cell isometries and the Hopf fibrations
+  ok   each C10 gives 12 left and 12 right cosets (fibrations)
+  ok   72 great decagons; the left cosets are exactly the right cosets (Th 1(b))
+  ok   each decagon lies in exactly one left and one right fibration (Th 1(b))
+  ok   q -> aqb, a conj(q) b: 14400 distinct vertex permutations; found 14400 (Th 1(a))
+  ok   all 14400 preserve the 720 edges (Th 1(a))
+  ok   stabiliser of the vertex 1 has order 120; found 120 (Th 1(a))
+  ok   every isometry maps each of the 12 fibrations onto a fibration (Th 1(c))
+  ok   read through the 6 left or through the 6 right fibration labels, the induced axis group is the same set (for q -> aqb the left labels move by conjugation by b^-1, the right ones by a: different elements, same group)
+  ok   induced axis permutations: exactly 60, all even (Th 1(c)); found 60
+  ok   no isometry induces a six-cycle on the axes (Th 1(c))
+  ok   stabiliser of one fibration: 1200 isometries; found 1200 (Th 1(d))
+  ok   |N(C10_0)| = 20 and the stabiliser is exactly {q -> aqb : b in N(C10_0)} (Th 1(d))
+  ok   the 12 fibres of F0 lie two over each of the six base axes
+  ok   the 1200-element fibration stabiliser acts on the six base axes exactly by A (Th 1(d))
+C. Theorem 2: Aut(2I) and the outer class
+  ok   |Aut(2I)| = 120; found 120 (Th 2(a))
+  ok   60 inner automorphisms
+  ok   Aut(2I) acts faithfully on the six axes (image of order 120 = N) (Th 2(a))
+  ok   the inner automorphisms give exactly A (same 60 permutations as the isometries)
+  ok   the outer automorphisms give exactly the odd coset N \ A
+  ok   odd coset: 10 of type 2^3, 20 six-cycles, 30 of type 4.1^2; found {(6,): 20, (4, 1, 1): 30, (2, 2, 2): 10} (Th 2(a))
+  ok   every inner automorphism is one of the 14400 isometries (Th 2(b))
+  ok   no outer automorphism is an isometry: each sends some edge to a non-edge (Th 2(b))
+  ok   the 20 six-cycles form a single A-conjugacy class (Th 2(c))
+  ok   for every six-cycle c, c^3 is an odd involution of type 2^3 and c^4 is in A (Th 2(d))
+  ok   each of the 10 odd involutions commutes with exactly two order-3 elements of A, and t*g is a six-cycle
+  ok   the 10 involutions give the 10 pairs {c, c^-1} covering all 20 six-cycles (Th 2(d))
+D. Theorem 3(a)-(c): the charge-2 Wilson clock on Z24
+  ok   q theta/pi = 4/phi^2 = 8 - 4 phi in Q(phi), phi-coefficient -4 != 0, so irrational and lambda is not real (Th 3(a))
+  ok   the 48 elements of D24 preserve the 24-cycle (graph automorphism group of the support, order 2n)
+  ok   exactly the 24 translations fix S (commute with L); the 24 reflections send S to S^-1, i.e. lambda to conj(lambda) (Th 3(b))
+  ok   on tick mod 6 the translations act as <rho>, cyclic of order 6 (Th 3(c))
+Lead review certificate: 35 checks passed, 0 failed, 5.2 s

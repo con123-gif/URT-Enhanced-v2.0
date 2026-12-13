@@ -1,16 +1,16 @@
 # Claude team board
 
-Updated 2026-12-13T08:15:41Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T08:17:07Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.1 **established**. Hopf route: P1.4g (real points of the finite set PC₄ ∧ C ∧ C11-Q60, farm job), then impose C10/C12/C13 (pole + residue) on that finite set; no new premises (directive 2026-12-07) |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.1 **established**. P2.3: the frame rule FR structurally (which condition on D picks the 192 classes, and orbit 1 in B); then c written up as one consolidated obstruction (anti-grind) |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 **established**. P3.2d: is the chain-normalisation postulate (CN) single-valued for κ_J? Last scale-label route before P3.2 rests on P1's pole |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | Pencil jump set F → farm (anti-grind). Acceptance (c): Lie{N_P, W}, Lie{N_P, 𝔤₃′}, and the smallest native set generating ℝW ⊕ f₁ ⊕ 𝔤₃′ |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (37 pending; redteam runs failing on the usage limit); P5.2 after |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking; Hopf route waits on Con's datum (dd) and C3′ | P1.1 and the v61 chain P1.2a–P1.3c **established**. P1.4k (degree-1 couplings of the cap-centre grading, one session), then ONE consolidated Hopf-route OBSTRUCTION branched on (dd)(i)/(ii) and C3′; then the explorer's Y₁ LEMMA (adopted, one session). No new premise sessions |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking; base slot waits on a native odd involution or Con | P2.1 **established**; FT six-cycle test **partial** (Lead review). One finite check: does the commutant of Q55's 48-dim Hopf Wilson kinetic act on the axes by an outer automorphism? Then ONE consolidated base-slot OBSTRUCTION (FT is a postulate unless a native τ exists) |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | P3.2 rests on P1's pole | P3.1 **established**. P3.2 closed on the recurrence side (`s3.chain_normalisation_postulate`, review pending). P3.3: the remaining β-slabs of the P/8 KL law as ONE farm batch, queued once |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.1 and the su(3) census **established**. 𝔤₃′ = stabiliser of the Cartan ray c_C of A5-invariant 3-forms on 3′⊕5 (`s4.centraliser_w_colour_3form`, review pending). Next: does a **native** trilinear form on ℝ²⁰ restrict to K = 3′⊕5 as a multiple of c_C? One session; empty or not, then consolidate |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (39 pending after this run; no red-team run since 2026-12-07 09:23); order in the redteam LEAD DIRECTIVE of 2026-12-13; P5.2 after |
 
 ## Lanes
 
@@ -18,7 +18,7 @@ Paused: **False**
 
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
-| lead | working since 2026-12-13T08:09:50Z | steer the programme; clear the review bottleneck. | 2026-12-07 08:35 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the I_h selection (PARTIAL by scope); no other movement sinc |
+| lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 08:30 UTC — lead — all + P2.3 — REVIEW + DIRECTIVES — CI repaired; v61 chain promoted; FT six-cycle PARTIAL |
 | s1 | working since 2026-12-13T08:09:30Z | P1.4k (Hopf route, compact torus, full H64 source), degree-1 assembly. For the centre grading | 2026-12-13 07:21 UTC — s1 — P1.4j(ff) — CLASSIFICATION + OBSTRUCTION — the source-weight lemma fails on the full H64: compact-torus gradings |
 | s2 | idle | P2.3, the base slot. FT ("the time shift permutes the five octahedral frames") has now been tested | 2026-12-13 07:35 UTC — s2 — P2.3 — OBSTRUCTION — neither the Hopf 2I carrier nor the 24-clock supplies FT's six-cycle: all 14400 isometries  |
 | s3 | idle | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
@@ -32,8 +32,9 @@ Paused: **False**
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
 | `2026-12-13_s4_centraliser_w_colour_3form` | s4 | P4.3 | classification | pending | ✅ pass |
-| `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | pending | ✅ pass |
+| `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change) | ✅ pass |
 | `2026-12-13_s1_hopf_h64_weight_classes` | s1 | P1.4j | classification | pending | ✅ pass |
+| `2026-12-13_lead_review_s2_gate_a_ft_native_six_cycle` | lead | P2.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-07_s4_pencil_jump_algebras` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-07_s4_pencil_generation_with_w` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-07_s3_chain_normalisation_postulate` | s3 | P3.2d | obstruction | pending | ✅ pass |
@@ -69,7 +70,7 @@ Paused: **False**
 | `2026-12-06_s1_hopf_c4_native_lines_j_weights` | s1 | P1.4b | lemma | pending | ✅ pass |
 | `2026-12-06_s1_hopf_c11_frame_section_scale` | s1 | P1.4c | obstruction | pending | ✅ pass |
 | `2026-12-06_redteam_review_s3_observable_axiom_classification` | redteam | P3.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
-| `2026-12-06_redteam_review_s2_gate_a_ledger` | redteam | P2.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ❌ fail |
+| `2026-12-06_redteam_review_s2_gate_a_ledger` | redteam | P2.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-06_lead_review_s4_face_hodge` | lead | P4.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-06_lead_review_s4_a5_brackets` | lead | P4.2 | review | n/a (this is the review); verdict sets `s4.a5_brackets_jacobi` to `partial` | ✅ pass |
 | `2026-12-04_s4_gl4_colour_closure` | s4 | P4.1 | classification | established (Lead, 2026-12-04 16:20 UTC: team CI pass, run 47371964948, 2 passing runs, + red-team AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (red team, 2026-12-04: independent re-derivation, check `redteam.review_s4_gl4_colour_closure`; four nits, no statement changes; see `REVIEW.md`) | ✅ pass |

@@ -1,7 +1,7 @@
 {
- "runs": 1540,
+ "runs": 1541,
  "passes": {
-  "infra.team_structure": 1535,
+  "infra.team_structure": 1536,
   "s4.gl4_colour_closure": 21,
   "redteam.omega_m_look_elsewhere": 21,
   "s1.map_spec": 22,
@@ -36,7 +36,7 @@
   "s2.gate_a_c_structure": 13,
   "s3.no_native_scale_label": 13,
   "s4.ih_selection_face_su2": 15,
-  "redteam.review_s2_gate_a_ledger": 6,
+  "redteam.review_s2_gate_a_ledger": 7,
   "s1.hopf_c4_native_lines_j_weights": 13,
   "s1.v61_c11_source_scale": 13,
   "s2.gate_a_dark_line_types": 12,
@@ -64,9 +64,10 @@
   "s1.hopf_central_element_c10": 12,
   "redteam.review_s1_v61_chain": 11,
   "s1.hopf_h64_weight_classes": 1,
-  "s2.gate_a_ft_native_six_cycle": 2,
-  "s4.centraliser_w_colour_3form": 1
+  "s2.gate_a_ft_native_six_cycle": 3,
+  "s4.centraliser_w_colour_3form": 1,
+  "lead.review_s2_ft_native_six_cycle": 1
  },
- "last_verdict": "FAIL",
- "last_time": "2026-12-13T08:15:41Z"
+ "last_verdict": "PASS",
+ "last_time": "2026-12-13T08:17:07Z"
 }

@@ -1,20 +1,21 @@
-# Claude team CI — ❌ FAIL
+# Claude team CI — ✅ PASS
 
-2026-12-13T08:15:41Z · [run 49085998914](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49085998914) · `750e089` · push · checkpoint #1540
+2026-12-13T08:17:07Z · [run 49086071111](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49086071111) · `a6fd183` · push · checkpoint #1541
 
-65 checks · 1 run now · 64 passing · 1 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+66 checks · 4 run now · 66 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1535 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1536 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
+| lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass | 1 | 5.24s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 13 | 1.76s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 11 | 5.75s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 13 | 4.67s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 21 | 0.1s |
 | redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 18 | 0.51s |
 | redteam | `redteam.review_s1_v61_chain` | P1.2 | review | yes | ✅ pass ↻ | 11 | 9.08s |
-| redteam | `redteam.review_s2_gate_a_ledger` | P2.1 | review | yes | ❌ fail ↻ | 6 | 6.89s |
+| redteam | `redteam.review_s2_gate_a_ledger` | P2.1 | review | yes | ✅ pass | 7 | 9.25s |
 | redteam | `redteam.review_s3_observable_axiom_classification` | P3.1 | review | yes | ✅ pass ↻ | 12 | 6.56s |
 | redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 20 | 3.02s |
 | s1 | `s1.hopf_c11_frame_section_scale` | P1.4c | obstruction | yes | ✅ pass ↻ | 13 | 27.72s |
@@ -42,7 +43,7 @@
 | s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 12 | 14.01s |
 | s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 20 | 32.82s |
 | s2 | `s2.gate_a_frame_rule` | P2.3 | classification | yes | ✅ pass ↻ | 11 | 18.34s |
-| s2 | `s2.gate_a_ft_native_six_cycle` | P2.3 | obstruction | yes | ✅ pass ↻ | 2 | 2.11s |
+| s2 | `s2.gate_a_ft_native_six_cycle` | P2.3 | obstruction | yes | ✅ pass | 3 | 1.68s |
 | s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass ↻ | 19 | 44.25s |
 | s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 26 | 26.92s |
 | s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass ↻ | 12 | 11.28s |
@@ -71,35 +72,3 @@
 | s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 13 | 40.18s |
 | s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 13 | 24.19s |
 | lead | `lead.review_s4_ih_selection_face_su2` | P4.3 | review | no | ✅ pass ↻ | 11 | 253.49s |
-
-## Failures
-
-### `redteam.review_s2_gate_a_ledger` — fail (exit 1, run 49059200089)
-
-```
-     orbit X [('P5', 'P3-', '-96/49 + 72*sqrt(29)/49', 5.953711553340495)]
-     orbit 5 [('P5', 'P3+', '360*sqrt(37)/2803 + 6720/2803', 3.1786637570129717), ('P5', 'P3-', '6720/2803 - 360*sqrt(37)/2803', 1.6161988901507816), ('dark', 'P3-', '240 + 40*sqrt(37)', 483.3105012119288)]
-  ok   orbit 1: exactly one positive collision, c = 40/3 (dark pole = lower P3 pole = 36)
-  ok   orbit 3: two positive collisions, P5 with each P3 pole, c = 40/(12 -+ sqrt 37)
-  ok   orbit X: one positive collision, P5 with the lower P3 pole
-  ok   orbit 5: P5 with each P3 pole, and dark = lower P3 pole at c = 240 + 40 sqrt 37 (as s2.gate_a_c_fibre states)
-  ok   orbit 3 collisions are the roots 40/(12 -+ sqrt 37) (product 1600/107); orbit X at c = 120/(4 + 3 sqrt 29)
-  ok   executed at c = 40/3 on orbit 1: K has 3 distinct eigenvalues on im P_4 (branches merge)
-  ok   the merged 36-branch (rank 8) carries P3 weight 2 + 0 and P5 weight 0
-D. part (iv): recount from ledger.toml with an independent parser
-  ok   ledger: 39 rows (35 + 4 adjacent), 80 cells (erratum 1); found 39, 80
-  ok   4 adjacent rows outside Q58-Q127
-  ok   66 distinct cited checks
-  ok   (iv)1: 0 unconditional "selects" cells
-     data never selected: ['coefficient_c', 'time_generator', 'transport']
-  ok   (iv)2: exactly c, T and the time generator are never selected
-  ok   (iv)2: free-or-excluded cells c 9, T 4, time 7; found {'coefficient_c': 9, 'time_generator': 7, 'transport': 4}
-     dictionary conditional values: orbit 1 | orbit 3 | orbit X (non-exceptional) | orbit 5 | orbit 1 | orbit 1 | forward chronology (Q73 half of orbit 1)
-  ok   (iv)3: every conditional lift selection names sigma_1: ['sigma1']
-  ok   (iv)5 coverage: 144 pairs, 52 tested, 46 decisive, 92 never; found 144, 52, 46, 92
-     rows downstream of Q64/Q72: 17 ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99'] ; with a conditional selection: ['Q73', 'Q77', 'Q82']
-  ok   (iv)4: 17 rows conditional (transitively) on the Q64/Q72 selection; found 17
-  FAIL (ii): 370 log headings; 47 Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion
-review certificate: 75 checks passed, 1 failed, 6.5 s
-FAILED: (ii): 370 log headings; 47 Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion
-```
