@@ -1,0 +1,76 @@
+  ok  768 proper-A5 classes, 96 Q24 orbits (engine)
+  ok  the lift convention here is the engine's sigma_lift
+Part A: lifts are the 1-step successor permutations; their squares are 2-step successor permutations
+  ok  1-step blocks: {x, x+32} -> {2x, 2x+1} (mod 64), 32 blocks of 2, so 2^32 successor permutations
+  ok  sigma_beta(x) = 2x + beta_x and sigma_beta(x+32) = 2x + (1 - beta_x): beta -> sigma_beta is injective onto them
+  ok  2-step blocks: {y, y+16, y+32, y+48} -> {4y, .., 4y+3}, 16 blocks of 4 (24^16 successor permutations)
+  ok  beta = 0x00000000: sigma^2 is a 2-step successor permutation, read blockwise from beta_y, beta_y+16, beta_2y, beta_2y+1
+  ok  beta = 0xffffffff: sigma^2 is a 2-step successor permutation, read blockwise from beta_y, beta_y+16, beta_2y, beta_2y+1
+  ok  beta = 0x13572468: sigma^2 is a 2-step successor permutation, read blockwise from beta_y, beta_y+16, beta_2y, beta_2y+1
+  ok  beta = 0xdeadbeef: sigma^2 is a 2-step successor permutation, read blockwise from beta_y, beta_y+16, beta_2y, beta_2y+1
+  ok  beta = 0x0000ffff: sigma^2 is a 2-step successor permutation, read blockwise from beta_y, beta_y+16, beta_2y, beta_2y+1
+  ok  per block the lift-square bijections number 16 of 24 (14 blocks); 8 on y = 0 and y = 15, where a beta bit repeats
+  ok  46,080 signed digit permutations
+  ok  exactly 2 signed digit permutations are 1-step successor maps: sigma_0 and sigma_1 (Q62 C2)
+  ok  exactly 8 signed digit permutations are 2-step successor maps: rho^2 and the twisted (h4 -> 1, h5 -> 0), signs on bits 0, 1
+  ok  of the 8, exactly sigma_0^2 = (rho^2, 0) and sigma_1^2 = (rho^2, signs 0,1) are lift squares, each of exactly one lift
+  ok  the square solver recovers a generic lift uniquely from its square (spot checks)
+     archived Q65 certificate executed unmodified (13.1 s)
+  ok  Q65 base B: four orbits of 8 engine classes
+  ok  the 24 rho^2-fixed classes (s2.gate_a_ft2_not_rho2_symmetry Part A), disjoint from B
+Part B: successor-permutation symmetries of S_D on all 768 classes (exhaustive)
+  ok  every 1-step hit re-verified on the full matrix
+  ok  B1: no lift sigma_beta, of all 2^32, is a symmetry of any S_D (768 classes)
+  ok  every 2-step hit re-verified: a 2-step successor permutation and S_D[g h, g k] = S_D[h, k] on all 4096 entries
+     exhaustive searches done in 0.9 s
+     number of 2-step successor symmetries per class: {0: 720, 1: 48}
+  ok  B2: every 2-step successor symmetry of every S_D is a signed digit permutation
+     their (digit map, sign mask) types and class counts: {'rho2,s=0': 24, 'rho2,s=3': 24}
+  ok  B2: they lie among the 8 signed 2-step successor maps of Part A
+  ok  B3: on every class Lambda(D) = {beta : sigma_beta^2 symmetric} is empty, {sigma_0} or {sigma_1}
+  ok  B3: Lambda(D) = {sigma_1} exactly on the 24 classes of record orbits 1, 3, 5
+  ok  B3: Lambda(D) = {sigma_0} exactly on the 24 rho^2-fixed classes (three Q24 orbits)
+  ok  B3: on orbit X no lift of the 2^32 has its square as a symmetry of S_D
+  ok  B3: lift covariance (some lift's square is a symmetry) holds on exactly 48 classes = 6 whole Q24 orbits
+     2-step successor symmetries that are no lift square: {}
+  ok  B4: the joint premise holds on record orbits 1, 3, 5 (lift sigma_1) and fails on X
+  ok  B4: it ALSO holds on exactly two of the three rho^2-fixed Q24 orbits (16 classes): 40 classes = 5 Q24 orbits in all
+  ok  B4: on those two orbits the maximising lift is unique and equals sigma_0, and sigma_0^2 is a symmetry of S_D
+  ok  B4: on the third rho^2-fixed orbit the maximising lift is unique and is neither sigma_0 nor sigma_1
+  ok  B4: on orbits 1, 3, 5 the maximising lift is unique and equals sigma_1
+     engine Q24 orbit indices: record base {'1': 5, '3': 57, '5': 82, 'X': 10}; rho^2-fixed [1, 42, 61]; joint premise with sigma_0 on [1, 61], sigma_0 not maximising on [42]
+Part C: URT-edge profile of the symmetry group G_D x <I> on the base classes (RESUME item 1)
+  ok  orbit 1, class (0, 2, 4, 6, 10, 9): G_D (60) and the complement I are symmetries of S_D, I not in G_D
+     orbit 1: (N(id), N(I), top N, top elements (pi, s), next N, sigma_1^2 in G_D x <I>) = [(128, 128, 64, (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)), 8, True)]
+  ok  orbit 3, class (0, 2, 5, 7, 8, 11): G_D (60) and the complement I are symmetries of S_D, I not in G_D
+     orbit 3: (N(id), N(I), top N, top elements (pi, s), next N, sigma_1^2 in G_D x <I>) = [(128, 128, 64, (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)), 32, True)]
+  ok  orbit 5, class (0, 2, 5, 10, 7, 8): G_D (60) and the complement I are symmetries of S_D, I not in G_D
+     orbit 5: (N(id), N(I), top N, top elements (pi, s), next N, sigma_1^2 in G_D x <I>) = [(128, 128, 64, (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)), 32, True)]
+  ok  orbit X, class (0, 2, 4, 7, 9, 10): G_D (60) and the complement I are symmetries of S_D, I not in G_D
+     orbit X: (N(id), N(I), top N, top elements (pi, s), next N, sigma_1^2 in G_D x <I>) = [(128, 128, 32, (((0, 3, 4, 1, 2, 5), 30), ((0, 3, 4, 1, 2, 5), 33)), 16, False)]
+  ok  the URT-edge profile is constant on each base orbit
+  ok  N(identity) = N(I) = 128: the complement maps every URT edge to a URT edge
+  ok  sigma_1^2 lies in G_D x <I> on orbits 1, 3, 5 and not on X
+  ok  sigma_1^2 = (rho^2, signs on bits 0,1) and sigma_1^-2 = (rho^4, signs on bits 4,5) as signed digit maps
+  ok  orbits 1, 3, 5: the top non-trivial count is 64 of 128, attained by exactly sigma_1^2, sigma_1^-2 and their complements
+  ok  the next counts: 8 on orbit 1, 32 on orbits 3 and 5
+  ok  orbit X: the top non-trivial count is 32, attained by one complement pair with digit map (1 3)(2 4), not a rotation; next 16
+  ok  structural: sigma_1^2 maps the graph of sigma_1 onto itself and every edge of sigma_0's graph off the URT edges (so 64)
+     orbit 1: top non-trivial URT-edge count 64, attained by (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)); next 8
+     orbit 3: top non-trivial URT-edge count 64, attained by (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)); next 32
+     orbit 5: top non-trivial URT-edge count 64, attained by (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)); next 32
+     orbit X: top non-trivial URT-edge count 32, attained by (((0, 3, 4, 1, 2, 5), 30), ((0, 3, 4, 1, 2, 5), 33)); next 16
+Part D: the pulled-back frame total of each lift-covariant orbit (FT = rho fixes it, T_D = T0)
+  ok  the 15 bisectors of axis pairs form 5 orthogonal frames (as in s2.gate_a_moduli_space)
+     engine orbit: (FT on all its classes, FT2 on all its classes): {1: (False, True), 5: (True, True), 42: (False, True), 57: (False, True), 61: (True, True), 82: (False, True)}
+  ok  every lift-covariant orbit lies in FT2
+     FT and the joint premise (own maximising lift's square a symmetry) together hold on engine orbits [5, 61]
+  ok  FT + the joint premise leaves exactly two Q24 orbits with two different lifts: record orbit 1 (sigma_1) and one rho^2-fixed orbit on T0 (sigma_0); orbits 3, 5 are not on T0
+  ok  the Q64 likelihood separates them (orbit 1 is its strict maximiser, Q65 executed above)
+     minimal classes: rho^2-fixed orbits {1: (0, 2, 4, 6, 8, 11), 42: (0, 2, 4, 11, 7, 8), 61: (0, 2, 5, 7, 10, 9)} ; record base {'1': (0, 2, 4, 6, 10, 9), '3': (0, 2, 5, 7, 8, 11), '5': (0, 2, 5, 10, 7, 8), 'X': (0, 2, 4, 7, 9, 10)}
+
+s2.gate_a_lift_covariance_all_lifts: all 49 checks passed in 17.5 s
+LEMMA: lifts = 1-step successor permutations; lift squares = 2-step; among signed digit maps only sigma_0^2, sigma_1^2.
+CLASSIFICATION: no lift of the 2^32 is a symmetry of any S_D; sigma_beta^2 is a symmetry exactly for beta = sigma_1
+  on record orbits 1, 3, 5 and beta = sigma_0 on the 24 rho^2-fixed classes; X: none.  With D's own maximising
+  lift the joint premise holds on 5 Q24 orbits: 1, 3, 5 (sigma_1) and two rho^2-fixed orbits (sigma_0).
