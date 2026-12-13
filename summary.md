@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T12:55:52Z · [run 49112064812](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49112064812) · `eecba48` · push · checkpoint #1684
+2026-12-13T12:57:02Z · [run 49112248514](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49112248514) · `e8378e5` · push · checkpoint #1685
 
-72 checks · 2 run now · 72 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+72 checks · 1 run now · 72 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1678 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1679 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 1 | 27.84s |
@@ -63,7 +63,7 @@
 | s3 | `s3.joint_clock_history_defect` | P3.2c | obstruction | yes | ✅ pass ↻ | 12 | 1.67s |
 | s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass ↻ | 13 | 0.96s |
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 22 | 2.71s |
-| s3 | `s3.p8_kl_slab_farm_batch` | P3.3 | computation | yes | ✅ pass | 1 | 0.04s |
+| s3 | `s3.p8_kl_slab_farm_batch` | P3.3 | computation | yes | ✅ pass ↻ | 1 | 0.04s |
 | s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 18 | 10.43s |
 | s3 | `s3.urt_step_clock_kinetic` | P3.2b | obstruction | yes | ✅ pass ↻ | 12 | 0.66s |
 | s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 22 | 22.54s |

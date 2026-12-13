@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T12:55:52Z",
- "run_id": "49112064812",
- "sha": "eecba48a2b4d90abc602ab7742abe3a70d8f0881",
+ "time": "2026-12-13T12:57:02Z",
+ "run_id": "49112248514",
+ "sha": "e8378e576ca923c9f1c483995e89d0440027731d",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.05,
    "tail": "team structure: 8 lanes, 72 checks, 27 jobs, 0 violations",
-   "run_id": "49112064812",
+   "run_id": "49112248514",
    "carried": false
   },
   {
@@ -814,7 +814,7 @@
    "wall": 0.04,
    "tail": "  ok   s3-p8kl-c4: archived --cover unmodified, range/W0/delta/timeout/question well formed\n  ok   the batch ranges tile U exactly (no gap, no overlap, nothing outside U)\n      s3-p8kl-c1: [-1147/1280, -4561/5120] W0 1/1024 delta 1/8\n      s3-p8kl-c2: [-4561/5120, -2267/2560] W0 1/1024 delta 1/8\n      s3-p8kl-c3: [-2267/2560, -4507/5120] W0 1/1024 delta 1/8\n      s3-p8kl-c4: [-4507/5120, -7/8] W0 1/1024 delta 1/8\n      s3-p8kl-b1: [-111/128, -219/256] W0 1/512 delta 1/8\n      s3-p8kl-b2: [-219/256, -27/32] W0 1/512 delta 1/8\n      s3-p8kl-b3: [-27/32, -107/128] W0 1/512 delta 1/8\n      s3-p8kl-b4: [-107/128, -53/64] W0 1/512 delta 1/8\n      s3-p8kl-b5: [-53/64, -13/16] W0 1/256 delta 1/8\n      s3-p8kl-b6: [-13/16, -51/64] W0 1/256 delta 1/8\n      s3-p8kl-b7: [-51/64, -25/32] W0 1/256 delta 1/8\n      s3-p8kl-b8: [-25/32, -49/64] W0 1/256 delta 1/8\n      s3-p8kl-b9: [-49/64, -3/4] W0 1/256 delta 1/8\n      s3-p8kl-a1: [-47/64, -23/32] W0 1/256 delta 1/8\n      s3-p8kl-a2: [-23/32, -45/64] W0 1/256 delta 1/8\n      s3-p8kl-a3: [-45/64, -11/16] W0 1/256 delta 1/8\n      s3-p8kl-a4: [-11/16, -43/64] W0 1/256 delta 1/8\n      s3-p8kl-a5: [-43/64, -21/32] W0 1/256 delta 1/8\n      s3-p8kl-a6: [-21/32, -41/64] W0 1/256 delta 1/8\n      s3-p8kl-a7: [-41/64, -5/8] W0 1/256 delta 1/8\n      s3-p8kl-a8: [-5/8, -9/16] W0 1/256 delta 1/256\n      s3-p8kl-a9: [-9/16, -1/2] W0 1/256 delta 1/256\nALL CHECKS PASSED: s3.p8_kl_slab_farm_batch (the batch is posed exactly; nothing about the law is claimed here)",
    "run_id": "49112064812",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.rho_dictionary_census",
