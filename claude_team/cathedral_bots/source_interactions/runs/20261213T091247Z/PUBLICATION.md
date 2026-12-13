@@ -1,0 +1,10 @@
+# Publication receipt
+Report commit dffd1928d5dbdb5ebbaa5ac41e866a014e5fe3d8, readback blob ca73855cdf9b8f9fab783490491c96c79d7346e5.
+Replay part00 commit 675b5b61ae0963aa7d9eff5de4b9e404ec108a52 blob 4a70b28c8757ef3e13db5bfdc945f09e92e5eda6
+part01 67ba4ce528f2a9dcb405773fc920bf352bdf53b3 blob 18c277331f303712362175f13a704585da9d9a47
+part02 7a81ff6428c79c9ef8b335138214dce0176fe17a blob ae1966039aeb1f7aeaa228a240c90433a037810d
+part03 5fafb68dc4ce2e13bf71fee78552d50eb54ae2a1 blob 9c1348b462d611dac692fd4cd71f1daed3bfa937
+part04 cac7443e4d345ad5c73f4400cb318782b0c212ea blob 3fea08008a13cfcbab1196a3110f5084784501d7
+Every readback matched its input and independent local Git blob hash. Replay archive SHA256 ee87534e5895261abf31f4573aebc0b1d661b4c507814604647efdcd31e58e6d.
+Private checkpoint successfully uploaded with notes, all seven scripts, outputs, manifest and publication record; SHA256 c8598c954a627708292e4cc80e3cc3be5040686ae2fe29ace0e737cd9eeba4de.
+All results conditional on stated premises. No independent manager reproduction yet, no physical gate closure. Last numerical calculation 593s after pickup, source checks 600s; active research duration unmetered. Publication and packaging elapsed separately. No RH or schedule changes.
