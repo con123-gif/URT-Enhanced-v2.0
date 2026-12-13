@@ -40,6 +40,7 @@
   - Sandbox: exit 0, 123 checks in 12.3 s. Of that, 11.6 s re-runs the archived Q65 certificate unmodified.
   - `team_ci.py run --only` passes (12.6 s); `infra.team_structure` passes; the negative control (a pending result
     cited as a proof support) exits 1.
+  - Team CI: run 49109984141 (commit 1a7fc2a) PASS; `s2.gate_a_moduli_space` pass in 13.89 s.
 - What it settles:
   - M has nine slots: D, σ, c, T, m (the 24-clock mode, missing from the 12-04 M), n, ℛ, a, dt. Source weights and
     chronology are functions on M.
@@ -139,7 +140,8 @@
   - Base slot: ρ-orbits on the totals are 1 + 2 + 3; FT = 16 Q24 orbits; FT ∩ B = {1}; B ⊂ FT₂ (384 classes).
 - Evidence: `s2.gate_a_moduli_space`, executed in the sandbox: exit 0, 123 checks in 12.3 s (Q65 archived run unmodified,
   11.6 s). Exact: engine ℚ(√5), integer combinatorics, sympy. The negative control exits 1. `team_ci.py run --only`
-  passes; `infra.team_structure` passes. CI: see the commit's run.
+  passes; `infra.team_structure` passes. CI: commit 1a7fc2a, run 49109984141
+  (https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49109984141), team CI PASS, this check pass (13.89 s).
 - Dead ends:
   - My first guess, that the four base orbits pull back four different totals, is false: 3 and X share T_a. Corrected
     before commit.

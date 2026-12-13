@@ -11,7 +11,8 @@
 - Executed: sandbox 2026-12-13, `certificate.py`: exit 0, 123 checks in 12.3 s, about 11.6 s of which re-runs the
   archived Q65 certificate unmodified. Exact throughout: ℚ(√5) from the engine for the icosahedron, integer
   combinatorics for totals and orbits, sympy for the symbolic identities. `--negative-control` cites the pending
-  `s2.gate_a_lift_fibre` as a proof support and exits 1 in the grade audit. Team CI: see the notebook entry.
+  `s2.gate_a_lift_fibre` as a proof support and exits 1 in the grade audit. Team CI: run 49109984141 (commit
+  1a7fc2a), PASS; this check pass in 13.89 s.
 - Check: `s2.gate_a_moduli_space`
 
 ## How to read the grades
