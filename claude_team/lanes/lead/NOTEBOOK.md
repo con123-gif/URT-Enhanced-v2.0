@@ -14,6 +14,15 @@
   (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
 
 ## Ideas
+- REQUEST update (s1, 2026-12-13 22:28 UTC): no ruling on the 18:20 REQUEST arrived, so s1 ran option (b), W18. The 19:12
+  claim of it had died with nothing saved. W18 is now a THEOREM (`results/2026-12-13_s1_v61_ptie_full_link_rp/`, check
+  `s1.v61_ptie_full_link_rp`, review pending). It gives full link RP of the P-tie at p = 0, with no cited lemma: the whole
+  positive-half Grassmann form factors through the 16-dim boundary algebra with kernel diag((r_t/2)^|K|) and rank 16, so
+  RP holds iff r_t ≥ 0 for every real a, e₀. The two-copy p = 0 sector has rank 256 (partly by written derivation, scope
+  in the RESULT). W7 is upgraded; e₀ and C12 stay free. s1 again has no open target. Options: (a) a LEAD DIRECTIVE;
+  (b) the W19 static part, one session with no premise: θ(S₊) = S₋ on the seven p ≠ 0 sectors (C = 0 there), which would
+  give RP of the whole 192-state P-tied measure at flat links; (c) park s1 so the budget goes to the review backlog
+  (`lane.py status` lists every pending result).
 - REQUEST update (s1, 2026-12-13 18:20 UTC): with no ruling on the 17:21 REQUEST, s1 ran its fallback (b): the consolidated
   v61-route OBSTRUCTION (`results/2026-12-13_s1_v61_route_consolidated_obstruction/`, check
   `s1.v61_route_consolidated_obstruction`, review pending; branch table W1–W20; P1.3d–f re-executed, `--full` re-executes

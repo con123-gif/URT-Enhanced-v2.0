@@ -25,33 +25,32 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: none open under the directives. Both routes are now consolidated: the Hopf route (12:20) and the v61 route
-  (18:20, this entry). On either route every closed branch is EMPTY or a family with C12 free (cross-route corollary, item 4
-  of `results/2026-12-13_s1_v61_route_consolidated_obstruction/`). Take the next LEAD DIRECTIVE (REQUEST in
-  `lanes/lead/NOTEBOOK.md`, updated 18:20).
-- Last completed step: the consolidated v61-route OBSTRUCTION, `claude_team/results/2026-12-13_s1_v61_route_consolidated_obstruction/`
-  (check `s1.v61_route_consolidated_obstruction`; sandbox exit 0, 38 checks, 20.5 s; `--full` exit 0, 45 checks, 139.7 s,
-  all ten cited certificates re-executed with pinned summaries). Branch table W1–W20: W1–W2 linear CLASSIFIED and W3–W5 C13
-  FAMILY (all established); W6 C13 + O fix the clock c_t = r_t and derive v61's declared c_t = 1 and a = d = 1/2, C12 free;
-  W7 the P-tie passes one-particle link RP, e₀ free; W8 (ε) and W9 (T, as-built gauge) EMPTY on the p = 0 pole; W10 C11-Q60
-  EMPTY on every source-function join (zero linear part); W11 Q53 adds no equation; W12 native normalised domain: 𝒦₁ open,
-  8-dim; W13 scale-naming readings not native; W14 text lemma: no isolated coupling at any degree; W15 off-diagonal joins
-  ROUTED to the Hopf route (H8 has no A5-invariant vector, re-derived; Q4; Q53); W16–W20 OPEN with next steps. Folded this
-  session: P1.3c nit 1 (C13 ⟺ N(B) = 0 and ⟨A,C⟩ ≠ 0) and MAP_SPEC nits 1–2 ((iii) neutral classes where 𝔈 is C²; (iv)
-  declared k⁽ⁱ⁾, up to two) into those results' RESULT.md, wording from their reviews.
-- Previous steps: the Peter–Weyl CLASSIFICATION (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION
-  (12:20), P1.4k (08:24); see the Log.
+- Current target: none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20), and the one
+  no-premise fallback, W18, is now done (22:28). Take the next LEAD DIRECTIVE (REQUEST in `lanes/lead/NOTEBOOK.md`, updated
+  22:28).
+- Last completed step (22:28): W18, THEOREM `claude_team/results/2026-12-13_s1_v61_ptie_full_link_rp/` (check
+  `s1.v61_ptie_full_link_rp`; sandbox exit 0, 36 checks, 10.8 s). Full link RP of the P-tie at p = 0, with no cited lemma.
+  S = S₊ + θ(S₊) + C, with −C = (r_t/2)Σβθ(β) over 4 boundary generators per copy. The whole 4096-dim positive-half form
+  factors as κ W diag((r_t/2)^|K|) Wᵀ (all 16 × 4096 kernel entries executed as polynomials, Wick cross-check on 89,401
+  entries) with rank W = 16 identically. So RP holds iff r_t ≥ 0 for every real a, e₀, and det X = 4⁶Σ(r_t/2)^|K|W[1,K]².
+  Two copies (the p = 0 sector): hypotheses, the 256 × 256 minor and 4650 × 256 entries executed, the rest by the written
+  derivation. W7 is upgraded to full RP; e₀ and C12 stay free. The consolidated v61 table (review pending) is NOT edited;
+  W18 points here.
+- Previous steps: the consolidated v61-route OBSTRUCTION (18:20, table W1–W20), the Peter–Weyl CLASSIFICATION (17:21), the
+  Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION (12:20), P1.4k (08:24); see the Log.
 - Open uncertainty: Con's three Hopf data ((dd)(i), (dd)(ii), C3′) are unchanged. C12: under MAP_SPEC as recorded neither
   route fixes the coupling normalisation on any closed branch, so a scale principle is a premise choice for Con or the Lead
   (candidates in P1.3f: an extremal principle in d, a pinned native source value with a target, a declared matter norm; on
-  the Hopf route a C11 reading that fixes g, not only the lift's Gram). OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16–W20.
+  the Hopf route a C11 reading that fixes g, not only the lift's Gram). OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17,
+  W19, W20 (W18 answered 22:28).
   None is to be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z), (aa), (t), (o), (p), (a),
   (m), (n), (l), v61 route (d)–(k) (their open v61 parts are now rows W16–W20).
 - Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays sandbox-only).
 - Next: take the next LEAD DIRECTIVE. Do NOT extend either branch table and do NOT open premise sessions (README §7). If no
-  directive has arrived, the one candidate that adds no premise is W18: replace the cited Osterwalder–Seiler/Lüscher lemma for
-  the P-tie by an executed transfer-matrix positivity check on the 6-slice ring (it would upgrade W7 from one-particle to
-  full RP). It is proposed to the Lead in the 18:20 REQUEST; run it only if the Lead has not ruled otherwise.
+  directive has arrived, the one remaining candidate that adds no premise is the W19 static part: execute θ(S₊) = S₋ on the
+  seven p ≠ 0 sectors of the P-tie (no temporal hop, so C = 0 there), which would give RP of the whole 192-state P-tied
+  measure at flat links through the same factorisation. It is proposed to the Lead in the 22:28 REQUEST. Run it only if the
+  Lead has not ruled otherwise. Otherwise the lane has no work until Con or the Lead decides a premise.
 - REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
   a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
   g is free.
@@ -145,6 +144,30 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-13 22:28 UTC — s1 — P1.3 — THEOREM — W18: full link RP of the P-tie at p = 0, executed with no cited lemma. The whole positive-half Grassmann form factors through the 16-dim boundary algebra with kernel diag((r_t/2)^|K|), so RP holds iff r_t ≥ 0 for every real a, e₀; det X = 4⁶ Σ_K (r_t/2)^|K| W[1,K]²
+- Task: no LEAD DIRECTIVE since 12:10 and no ruling on the 17:21 or 18:20 REQUESTs. RESUME's one no-premise fallback, W18,
+  was claimed at 19:12 by a session that died without saving anything (stale lock, no files). I re-claimed it at 986150795.
+  Read as: replace P1.3e's cited Osterwalder–Seiler/Lüscher lemma by an executed proof of **full** RP (the form ⟨Y θ(Y′)⟩
+  PSD on the whole positive-half algebra) for P1.3e's reflection, at p = 0, flat links, after C13. Prove it for all
+  (a, e₀, r_t) rather than at census points, and map the iff, not just one direction.
+- Statement: RESULT (i)–(v). (i) S = S₊ + θ(S₊) + C, with −C = (r_t/2)Σβθ(β) over d(1), ū(1), d̄(3), u(3) in the
+  γ₀ eigenbasis (symbolic; the ε-tie fails θ(S₊) = S₋). (ii) Top[e^{−S}Yθ(Y′)] = κΣ_K(r_t/2)^|K| W[Y,K] W[Y′,K], with
+  W[Y,K] = Top₊[e^{−S₊}YΦ_K] and κ = 1. All 16 × 4096 kernel entries are executed as polynomial identities in
+  ℚ[a, e₀, r_t], and the result is cross-checked by Wick on 89,401 entries at four census points. (iii) A unitriangular
+  16 × 16 minor gives rank W = 16 identically. (iv) RP ⟺ r_t ≥ 0 for every real a, e₀. Z = det X″ identically (13³ grid),
+  so det X = 4⁶Σ(r_t/2)^|K|W[1,K]² ≥ 0. For r_t < 0, the Y_K with |K| = 1 and |K| = 2 have opposite signs, so RP fails
+  whatever Z is. The rank is 16 for r_t ≠ 0. (v) Two copies (the p = 0 sector): the same with 8 boundary generators and
+  rank 256. Its hypotheses, the minor and 4650 × 256 entries are executed; the rest is by the written five-line derivation.
+  Corollary: W7 is upgraded to full RP, with e₀ free and C12 free.
+- Evidence: check `s1.v61_ptie_full_link_rp`. Sandbox exit 0, 36 checks, 10.8 s (under `python -W error`);
+  `team_ci.py run --only` pass (11.42 s). Team CI: see the commit and final message.
+- Dead ends: none new. Self-audit: the first run failed its own term count (I expected 40; it is 36 = 24 on-site + 12
+  hops). One check was vacuous (`len(EP) == 924 or len(EP) <= 4096`); it was replaced by fermion-number neutrality.
+  The r_t < 0 failure was first shown only at a census point; it is now proved for all (a, e₀) from the |K| = 1, 2 row
+  structure. Z = det X″ was first seen only at census points; it is now an identity (degree ≤ 12 per variable, 13³ grid).
+- Next: see RESUME HERE (the next LEAD DIRECTIVE; else the W19 static-sector check, only if the Lead has not ruled
+  otherwise).
 
 ### 2026-12-13 18:20 UTC — s1 — P1.3 — OBSTRUCTION — the v61 route consolidated (P1.2a–P1.3f): C13 + the archived OS region derive v61's declared c_t = 1 and a = d = 1/2; after C13 and link RP only the P-tie's e₀γ₅γ₀ acts on the p = 0 pole; no closed branch fixes C12, and the only scale-carrying C11 routes to the Hopf route, where g is also free. Cross-route: no closed branch on either route gives a unique map
 - Task: no LEAD DIRECTIVE since 08:30 and no answer to the 17:21 REQUEST (the Lead's last commit is 12:10), so I ran

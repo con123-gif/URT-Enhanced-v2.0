@@ -1,0 +1,7 @@
+id = "s1.v61_ptie_full_link_rp"
+lane = "s1"
+problem = "P1.3"
+claim = "theorem"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
