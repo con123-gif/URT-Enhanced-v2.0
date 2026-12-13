@@ -1,0 +1,3 @@
+# Publication receipt
+
+Append-only run 20261213T054705Z. Report commit d2203914dc3d79dc09492458b7cfc1775af474b1; replay parts 00–03 commits 8c022768e914ab069a0c7efa9813b9c09424d18c, 2043af0adb85272c9409fec731097382597ea012, 08d8d7d3ce064ea8699115edad62500269000c1a, 0020f4732e29f2e0b8527208fe4e1611706ab880. Every file read back byte-equivalent to transmitted text. Decoded concatenated archive SHA256 independently computed from GitHub readback: fd4aee77b5d035a065f9226eedc7ad08562ff7b19a343d25743366bdcafd1217 (63792 bytes); agrees with local archive. Private checkpoint ZIP and separate report/replay backup succeeded. No other path overwritten. Candidate results await independent audit and manager validation; no gate promotion.
