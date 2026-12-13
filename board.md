@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T13:21:12Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T13:22:28Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
-| s1 | working since 2026-12-13T13:08:49Z | the Y₁ LEMMA adopted by the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9 | 2026-12-13 12:20 UTC — s1 — P1.4 — OBSTRUCTION — the Hopf route consolidated (P1.4a–k): one branch table keyed to Con's datum; no closed bra |
+| s1 | idle | none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) is delivered. The Hopf | 2026-12-13 13:22 UTC — s1 — P1.4 — LEMMA — Y₁ = 5·P₄R_sP₂ (the charge-2 → 4 block of one 600-cell edge step) is an A5-isomorphism V₂¹⁵ → V₄¹ |
 | s2 | idle | P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per | 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with g |
 | s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
 | s4 | idle | the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the | Superseded RESUME (2026-12-13 08:10), kept for reference |
@@ -37,6 +37,7 @@ Paused: **False**
 | `2026-12-13_s2_gate_a_moduli_space` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change) | ✅ pass |
 | `2026-12-13_s2_gate_a_base_slot_obstruction` | s2 | P2.3 | obstruction | pending | ✅ pass |
+| `2026-12-13_s1_hopf_y1_sheet_isomorphism` | s1 | P1.4 | lemma | pending | ✅ pass |
 | `2026-12-13_s1_hopf_route_consolidated_obstruction` | s1 | P1.4 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_hopf_h64_weight_classes` | s1 | P1.4j | classification | pending | ✅ pass |
 | `2026-12-13_s1_hopf_h64_cap_degree1` | s1 | P1.4k | classification | pending | ✅ pass |

@@ -1,0 +1,64 @@
+A  archived original hopf_charged_carrier.py -> exact 2I (as in P1.4a-e)
+  ok    the 120 archived icosians are distinct exact unit quaternions with coordinates in Z[sqrt5]/4
+  ok    the archived multiplication table is the exact quaternion product (14400 entries): G = 2I
+  ok    archived zi = <z>: Re z = phi/2, z^k in order, order 10, z^5 = -1
+  ok    C_phi (the 12 icosians with Re = phi/2) is a conjugacy class: A = sum R_c commutes with all left and right translations
+B  Z[zeta] arithmetic, zeta = e^{2 pi i/10} (basis 1, zeta, zeta^2, zeta^3; zeta^4 = zeta^3 - zeta^2 + zeta - 1)
+  ok    Q(zeta) = Q[x]/(x^4 - x^3 + x^2 - x + 1): zeta^a zeta^b = zeta^(a+b), zeta^5 = -1 (both product routines)
+  ok    phi = zeta + zeta^-1 = 1 + zeta^2 - zeta^3, phi^2 = phi + 1, and it is the archived +phi under zeta = e^{2 pi i/10}
+  ok    lambda := 10 - 5 phi is real and lambda * phi^2 = 5, i.e. lambda = 5/phi^2 exactly
+  ok    single-element products stay Python ints/Fractions even past 64 bits; exact inverses: phi^-1 phi = lambda^-1 lambda = 1
+C  the 12 edges at 1 under conjugation by the fibre generator z
+  ok    z-conjugation splits C_phi into the fibre edges {z}, {z^-1} and two 5-orbits O_a, O_b; so A = R_z + R_z^-1 + Y_0(O_a) + Y_0(O_b)
+     base points (lowest archived index): O_a from icosian 73, O_b from icosian 74
+  ok    Hopf projection (archived vof): the fibre edges stay over the base vertex of 1; each 5-orbit maps bijectively onto the same 5 base neighbours (O_a, O_b are the two lifts of the base pentagon)
+  ok    A = R_z + R_z^-1 + Y_0(O_a) + Y_0(O_b) on all 120 delta functions
+D  the Hopf sheets V_n and their L_600 = 15 sectors
+  ok    12 cosets q<z> (the 12 base vertices)
+  ok    b_r = 10 P_n delta_r (r a coset representative) lie in V_n, b_r(r) = 1, b_r(r') = 0: a basis, dim V_n = 12, and f = sum_r f(r) b_r for f in V_n
+  ok    on every even sheet A satisfies (x - 12) x (x + 3)(x^2 - 4x - 16) = 0 (roots 12, 0, -3, 2 +- 2 sqrt5, distinct), so E15 = (A - 12) A (A^2 - 4A - 16)/225 is the spectral projector onto L_600 = 15
+  ok    trace(E15 on V_n) = 4 for n = +-2, +-4 and 0 for n = 0 (exact): dim V_n^15 = 4 (Q55's 15 [4]), V_0^15 = 0
+  ok    4 exactly independent vectors (exact rank over Q(zeta)) with A = -3 in each V_n, n = +-2, +-4: a basis of V_n^15
+E  THE LEMMA: Y_1 = Y_1(O_a) : V_2^15 -> V_4^15
+  ok    Y_1 maps V_2 into V_4 and Y_1^dag maps V_4 into V_2 (all 12 basis vectors, exact)
+  ok    -1 acts trivially on V_2 and V_4: the left 2I action on them is the action of A5 = 2I/{+-1}
+  ok    lam_g Y_1 = Y_1 lam_g on V_2^15 for all 120 g in 2I, i.e. for all 60 rotations of A5 (exact)
+  ok    A Y_1 = Y_1 A on all of V_2 (exact)
+  ok    so Y_1 maps V_2^15 into V_4^15 (L_600 = 15 kept)
+  ok    <Y_1 v, w> = <v, Y_1^dag w> for v in V_2^15, w in V_4^15 (the adjoint is the l2 adjoint on C(2I))
+  ok    Y_1^dag Y_1 v = (10 - 5 phi) v for every basis vector of V_2^15: Y_1^dag Y_1 = (5/phi^2) 1 on V_2^15
+  ok    Y_1 Y_1^dag w = (10 - 5 phi) w for every basis vector of V_4^15: Y_1 Y_1^dag = (5/phi^2) 1 on V_4^15
+  ok    rank Y_1|V_2^15 = 4 (exact): Y_1 : V_2^15 -> V_4^15 is an A5-equivariant isomorphism, (phi/sqrt5) Y_1 is unitary
+     lambda = 10 - 5 phi = 5/phi^2 = 1.909830056251
+  ok    Y_1(O_b) = zeta^[8] Y_1(O_a) on V_2^15 (exact): the two lifts of the base pentagon give the same map up to a 5th root of unity
+  ok    moving the base point s_0 -> z s_0 z^-1 multiplies Y_1 by zeta^-2 (a 5th root of unity), for both orbits
+  ok    for each of the 10 non-fibre edges s = s_j at 1: P_4 R_s P_2 = (1/5) zeta^(-2j) Y_1(O) on all of V_2, i.e. Y_1 is 5 x the charge-2 -> 4 block of the right translation along ONE 600-cell edge (no Fourier weight is chosen)
+  ok    for all ten non-fibre edges s_j and all n, n' mod 10: 10 P_n' R_{s_j} P_n = 2 zeta^(-2mj) Y_m(O) P_n if n' - n = 2m, and 0 if n' - n is odd, on the vector b_{r_0} of V_n; both sides commute with left translations and lam_{r r_0^-1} b_{r_0} = b_r for every basis vector b_r (all n), so these are operator identities on V_n: the Y_m are exactly the charge blocks of one edge step
+  ok    Y_-1 = Y_4 kills V_2^15 for both orbits (it would land on V_0, which has no L_600 = 15 part)
+F  all fibre-Fourier modes on the 15 sector: Y_m(O)^dag Y_m(O) on V_n^15, n = +-2, +-4, m = 0..4, both orbits
+  ok    every Y_m(O) maps V_n^15 into V_{n+2m}^15 and Y_m(O)^dag Y_m(O) = lambda_{m,n,O} 1 there (exact, all 4 basis vectors, 40 channels); the channel into V_0 is zero
+     V_+2^15, O_a:  m=0 -> V_+2: 5 + 0 phi  m=1 -> V_+4: 10 - 5 phi  m=2 -> V_-4: 5 + 5 phi  m=3 -> V_-2: 5 + 0 phi  m=4 -> V_0: 0 + 0 phi
+     V_+2^15, O_b:  m=0 -> V_+2: 5 + 0 phi  m=1 -> V_+4: 10 - 5 phi  m=2 -> V_-4: 5 + 5 phi  m=3 -> V_-2: 5 + 0 phi  m=4 -> V_0: 0 + 0 phi
+     V_+4^15, O_a:  m=0 -> V_+4: 5 + 0 phi  m=1 -> V_-4: 5 + 0 phi  m=2 -> V_-2: 5 + 5 phi  m=3 -> V_0: 0 + 0 phi  m=4 -> V_+2: 10 - 5 phi
+     V_+4^15, O_b:  m=0 -> V_+4: 5 + 0 phi  m=1 -> V_-4: 5 + 0 phi  m=2 -> V_-2: 5 + 5 phi  m=3 -> V_0: 0 + 0 phi  m=4 -> V_+2: 10 - 5 phi
+     V_-4^15, O_a:  m=0 -> V_-4: 5 + 0 phi  m=1 -> V_-2: 10 - 5 phi  m=2 -> V_0: 0 + 0 phi  m=3 -> V_+2: 5 + 5 phi  m=4 -> V_+4: 5 + 0 phi
+     V_-4^15, O_b:  m=0 -> V_-4: 5 + 0 phi  m=1 -> V_-2: 10 - 5 phi  m=2 -> V_0: 0 + 0 phi  m=3 -> V_+2: 5 + 5 phi  m=4 -> V_+4: 5 + 0 phi
+     V_-2^15, O_a:  m=0 -> V_-2: 5 + 0 phi  m=1 -> V_0: 0 + 0 phi  m=2 -> V_+2: 5 + 0 phi  m=3 -> V_+4: 5 + 5 phi  m=4 -> V_-4: 10 - 5 phi
+     V_-2^15, O_b:  m=0 -> V_-2: 5 + 0 phi  m=1 -> V_0: 0 + 0 phi  m=2 -> V_+2: 5 + 0 phi  m=3 -> V_+4: 5 + 5 phi  m=4 -> V_-4: 10 - 5 phi
+  ok    Parseval: sum_m lambda_{m,n,O} = 25 for every n and O (sum_m Y_m^dag Y_m = 25 on C(2I))
+  ok    the 4 x 4 transition-norm matrix lambda(n -> n') on charges +2, +4, -4, -2 is symmetric with exactly three values: 5 if n' = +-n; 5/phi^2 if same sign, other modulus (+2 <-> +4, -2 <-> -4); 5 phi^2 if opposite sign, other modulus (+2 <-> -4, -2 <-> +4)
+  ok    the lemma's channel V_2^15 -> V_4^15 has lambda = 10 - 5 phi for both orbits
+  ok    every lambda_{m,n,O} is the same for O_a and O_b
+  ok    Y_0(O) is a scalar on each V_n^15, and Y_0(O_a) + Y_0(O_b) = -3 - (zeta^n + zeta^-n) there (A = -3 minus the fibre edges R_z + R_z^-1 = zeta^n + zeta^-n)
+G  Y_1 on the whole sheet V_2 = 3 + 4 + 5
+  ok    V_2 = (A^2 - 4A - 16 = 0 part, dim 3) + (A = -3, dim 4) + (A = 0, dim 5), exact ranks and trace
+  ok    the 3-dim part of V_2 has A = 4 phi; the 3-dim part of V_4 has A = 4 - 4 phi (exact): V_4 has no A = 4 phi vector
+  ok    so Y_1 (which commutes with A) kills the 3-part of V_2 (executed directly)
+  ok    on the 5-part Y_1^dag Y_1 = 4 + 4 phi (exact, non-zero): the 5-part maps isomorphically onto the 5-part of V_4
+  ok    rank Y_1|V_2 = 9 = 4 + 5 (exact): ker Y_1|V_2 is exactly the 3-part; Y_1 is not a multiple of an isometry on V_2 (norms 5/phi^2 on the 4-part, 4 + 4 phi on the 5-part)
+
+LEMMA CERTIFIED (41 checks, 2.1 s), exact over Q(zeta_10) on the archived 2I (Q55 carrier):
+  Y_1 = sum_{j=0}^{4} zeta^{2j} R_{z^j s_0 z^-j} (one z-orbit of 600-cell edges at 1) maps V_2^15 onto V_4^15,
+  commutes with A5 and with L_600, and Y_1^dag Y_1 = 10 - 5 phi = 5/phi^2 on V_2^15 (Y_1 Y_1^dag likewise on V_4^15).
+  Orbit and base point change it only by a 5th root of unity; the full 15-sector table obeys sum_m lambda = 25.
+  Not used or claimed: the source (H64/H8), C3', any link field or Ward identity, C10-C13.
