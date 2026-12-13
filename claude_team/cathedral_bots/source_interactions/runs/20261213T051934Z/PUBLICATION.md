@@ -1,0 +1,5 @@
+# Append-only publication receipt
+
+Report commit `0ab1e9bbd037b05a53dd738b3a88ed83ccb84d0e`, blob `7e00a2ec4cd45bd20f74aa6b23940de6c178f23a`. Initial branch-head conflict resolved by retry; no prior file changed. Replay commit `700585c7a4a2b49d4bafbe25e457a5e9136c63cb`, blob `294a6f7fbafc538a5410e06bc3ff8ca60582d4e7`. Both read back at their commit refs and matched submitted content exactly. Base64 replay 615 lines, 47311 bytes; decode with `base64 -d REPLAY.tar.xz.b64 > replay.tar.xz`, then `sha256sum replay.tar.xz`, expected `b4bb47918fcb45da927c4b80b41ace1a1d8bd8e851e4f9b9b4853738447de2ff`; extract using `tar -xJf replay.tar.xz` and follow REPORT.md. Private checkpoint and report saved separately.
+
+Conditional mathematical research only; no independent manager reproduction or physical breakthrough. No RH archive or schedule changes. Last computational test at 05:28:30 UTC, 536 seconds from pickup including retrieval/coding; packaging at 05:30:31, publication thereafter. Active research time was not separately metered, so ten minutes substantive active research cannot be certified. No idle padding. Resume the report's next tests.
