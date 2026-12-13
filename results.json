@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T18:07:20Z",
- "run_id": "49144369238",
- "sha": "727a38fbe2554ef36708c65453a054ab510a5573",
+ "time": "2026-12-13T18:11:59Z",
+ "run_id": "49145172090",
+ "sha": "1f5df9518f00b5109c0b447fda680d26fc22c32a",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.05,
    "tail": "team structure: 8 lanes, 78 checks, 27 jobs, 0 violations",
-   "run_id": "49144369238",
+   "run_id": "49145172090",
    "carried": false
   },
   {
@@ -926,7 +926,7 @@
    "wall": 13.2,
    "tail": "A5-STABLE su(3) CENSUS (exact):\n  vertex12  = 1+3+3'+5               data: sigma=3: V(1,1)x[1] + 1x[1+3'] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3] (d=0)\n  face20    = 1+3+3'+2*4+5           data: sigma=3: V(1,1)x[1] + 1x[1+3'+2*4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+2*4] (d=0)\n  hidden8   = 2*4                    data: none\n  End4      = 1+3+3'+4+5             data: sigma=3: V(1,1)x[1] + 1x[1+3'+4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+4] (d=0)\n  codes64   = 4*1+4*3+4*3'+4*4+4*5: 388 data (194 with sigma=3, 194 with sigma=3'); su(3) irreps used: V(1,0)_R, V(1,1), V(2,0)_R, V(2,1)_R, V(2,2), V(3,0)_R, V(3,1)_R, V(4,0)_R, V(5,0)_R; orbit dims d: {2: 2, 4: 2, 6: 4, 8: 6, 9: 10, 10: 4, 11: 4, 12: 4, 13: 8, 14: 26, 15: 14, 16: 10, 17: 8, 18: 12, 19: 44, 20: 36, 21: 56, 22: 30, 23: 22, 24: 22, 25: 38, 26: 22, 27: 2, 28: 2}; sha256[:16] a7b4d0f731c69ceb\n  explicit g_3, g_3' on vertex12: t = lambda^2 = (5/8 + -1/8*sqrt5)\n  explicit g_3, g_3' on face20: t = lambda^2 = (35/24 + -5/8*sqrt5)\n  su(2) factor on face20: dim z(RW + g_3') = 22; kappa = (1400 + 600*sqrt5); mu = (2 + -2/3*sqrt5); A5-stable su(2) typed 3: 7\nTHEOREM (exact): vertex 12, face 20 and End(4) each carry exactly two A5-stable su(3) (the adjoint on sigma+5, sigma = 3, 3'), each unique; the hidden 8 carries none; so(face 20)^A5 = R W and the A5-stable u(1)+su(3) in so(face 20) are exactly R W + g_3 and R W + g_3'; with typing 1;3;3'+5 there are exactly 7 A5-stable u(1)+su(2)+su(3) in so(face 20), all containing R W + g_3'.\nPASS: 1025 checks in 12.7 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "49144369238",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.centraliser_w_colour_3form",
@@ -996,7 +996,7 @@
    "wall": 3.45,
    "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 1052 checks in 3.4 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "49144369238",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.native_3forms_colour_pencil",
@@ -1024,7 +1024,7 @@
    "wall": 41.44,
    "tail": "[23.6s] chained, re-executed: PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 22.1 s\n[23.6s] chained, re-executed: PASS s4.native_3forms_colour_pencil: 345 named checks (109 distinct), 23.6 s\n[36.4s] chained, re-executed: s4.a5_stable_su3_census: PASS: 1025 checks in 12.8 s (sandbox or CI, exact over Q and Q(sqrt5))\n[39.6s] chained, re-executed: s4.ih_selection_face_su2: PASS: 1052 checks in 3.2 s (sandbox or CI, exact over Q and Q(sqrt5))\n[39.6s] Part U done\n[39.7s] Part G done\n    real projective pencil: irreducible stabiliser exactly at the Cartan ray c_C (stab = g3', 8); c_vol -> so(3')+so(5) (13, reducible); every other ray -> so(3)_rot (3, reducible)\n[40.3s] Part I done\n    mirror positions ubar_O, O = 0..20: ['(2/9 + 1/9*sqrt5)', '(1/9 + 2/9*sqrt5)', 'zero', '(-2/9 + 1/9*sqrt5)', '-1/9', '-1/9', '(0 + 1/9*sqrt5)', '(0 + 1/9*sqrt5)', '(0 + -1/9*sqrt5)', 'zero', '1/9', '(2/9 + -1/9*sqrt5)', '1/9', 'zero', '(0 + -1/9*sqrt5)', '(1/9 + -2/9*sqrt5)', '1/3', '-1/9', '(-2/9 + -1/9*sqrt5)', '-1/3', '-1/3']\n[41.2s] Part M done\n[41.3s] Part S done\nPASS s4.p43_generation_consolidated: 80 named checks (80 distinct), 41.3 s\n  chained (re-executed): native_3forms_colour_pencil <- centraliser_w_colour_3form <- pencil_generation_with_w\n                         <- pencil_jump_algebras; a5_stable_su3_census; ih_selection_face_su2\n  exact: S^A5 = RW (u(1) selected by A5); g3' in S, g3 not in S (su(3) and the registry typing fixed by S);\n  exact: on the real projective pencil of A5-invariant 3-forms on K = 3'+5 the stabiliser acts irreducibly\n         exactly at the Cartan ray c_C, and is g3' there; every native form whose restriction lies on that ray\n         therefore gives g3' (no choice of combination enters the algebra);\n  exact: on Kbar = 3+5 the same 21 native forms sit at conj(u_O); the 13 rational pairs and 5 tau + T_17,\n         T_10 - 2 T_19 restrict to the MIRROR Cartan ray with stabiliser g3 (irreducible): 3-forms and\n         irreducibility are mirror-blind, only S (generation) excludes g3;\n  exact: the su(2) remains one of four candidates in z_S(W), three with the registry typing, all in S.",
    "run_id": "49144369238",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.pencil_generation_with_w",

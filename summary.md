@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T18:07:20Z · [run 49144369238](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49144369238) · `727a38f` · push · checkpoint #1835
+2026-12-13T18:11:59Z · [run 49145172090](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49145172090) · `1f5df95` · push · checkpoint #1836
 
-78 checks · 4 run now · 78 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+78 checks · 1 run now · 78 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1829 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1830 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 19 | 0.64s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 2 | 3.77s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 2 | 32.42s |
@@ -71,14 +71,14 @@
 | s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 19 | 9.65s |
 | s3 | `s3.urt_step_clock_kinetic` | P3.2b | obstruction | yes | ✅ pass ↻ | 13 | 0.78s |
 | s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 23 | 18.75s |
-| s4 | `s4.a5_stable_su3_census` | P4.3 | classification | yes | ✅ pass | 16 | 13.2s |
+| s4 | `s4.a5_stable_su3_census` | P4.3 | classification | yes | ✅ pass ↻ | 16 | 13.2s |
 | s4 | `s4.centraliser_w_colour_3form` | P4.3 | classification | yes | ✅ pass ↻ | 2 | 19.47s |
 | s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 22 | 0.71s |
 | s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 20 | 1.71s |
 | s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 22 | 1.6s |
-| s4 | `s4.ih_selection_face_su2` | P4.3 | classification | yes | ✅ pass | 17 | 3.45s |
+| s4 | `s4.ih_selection_face_su2` | P4.3 | classification | yes | ✅ pass ↻ | 17 | 3.45s |
 | s4 | `s4.native_3forms_colour_pencil` | P4.3 | classification | yes | ✅ pass ↻ | 3 | 24.81s |
-| s4 | `s4.p43_generation_consolidated` | P4.3 | obstruction | yes | ✅ pass | 1 | 41.44s |
+| s4 | `s4.p43_generation_consolidated` | P4.3 | obstruction | yes | ✅ pass ↻ | 1 | 41.44s |
 | s4 | `s4.pencil_generation_with_w` | P4.3 | classification | yes | ✅ pass ↻ | 12 | 11.29s |
 | s4 | `s4.pencil_jump_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 13 | 6.69s |
 | s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 14 | 33.9s |
