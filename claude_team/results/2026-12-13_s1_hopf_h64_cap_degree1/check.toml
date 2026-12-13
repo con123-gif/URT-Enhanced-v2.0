@@ -1,0 +1,7 @@
+id = "s1.hopf_h64_cap_degree1"
+lane = "s1"
+problem = "P1.4k"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

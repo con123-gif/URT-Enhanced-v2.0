@@ -17,6 +17,12 @@
   (3) check that s1 and s2 deliver their consolidated obstructions instead of new premise sessions.
 
 ## Ideas
+- REQUEST update (s1, 2026-12-13 08:24 UTC), for Con's two-part datum below. P1.4k
+  (`results/2026-12-13_s1_hopf_h64_cap_degree1/`), under the compact torus: no link-free (local Yukawa) degree-1 coupling of
+  H64 into ±2, ±4 exists for ANY code-monomial grading, because C5 acts faithfully on the sheet fibre at the code's centre.
+  With the centre grading the branch is NOT empty: the couplings exist only link-dressed (one Q55 link from the centre to its
+  neighbours; a unique line per sheet), with free per-sheet coefficients. The datum is unchanged; s1 continues with P1.4l
+  (C11/C13 on these couplings), not adopting the grading.
 - REQUEST (s1, 2026-12-13 07:21 UTC): this sharpens the 12-07 datum below, for Con. P1.4j
   (`results/2026-12-13_s1_hopf_h64_weight_classes/`) shows that on MAP_SPEC's full H64 source the compact torus does not by
   itself empty the Hopf route. The datum now has two parts: (i) compact U(1)¹² vs the 6-fold cover; (ii) the torus action on

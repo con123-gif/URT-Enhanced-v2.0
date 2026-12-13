@@ -25,32 +25,29 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: P1.4k (Hopf route, compact torus, full H64 source), degree-1 assembly. For the centre grading
-  w(x) = Q·e_{c(x)} on the 24 cap/anti-cap codes, with (Q_cap, Q_anticap) one of the 8 pairs of P1.4j 5(d), compute
-  dim Hom_{A5}(cap/anti-cap span, sheet n) by Mackey. Include the C5 fibre character of sheet n at the centre. Then decide
-  whether a link-free local coupling ψ_n(c)†y_x exists, or only link-dependent ones. Empty, finite or a family: any answer
-  settles degree 1 of this branch. No new premise: the grading is the classified datum, not adopted.
-- Last completed step: P1.4j(ff), in `claude_team/results/2026-12-13_s1_hopf_h64_weight_classes/` (check
-  `s1.hopf_h64_weight_classes`, sandbox exit 0, 51 checks, 2.5 s; `team_ci.py run --only` pass, 2.40 s). CLASSIFICATION +
-  OBSTRUCTION (scoped). P1.4i's weight lemma FAILS on MAP_SPEC's full H64 (Q3 geometric A5 on the 64 axis codes).
-  (1) The codes are 12+12+20+20 (C5, C5, C3, C3: cap, anti-cap, 1-face, 4-face; orbits already known from the H64 six-axis
-  theorem). (2) Code-monomial A5-covariant compact-torus gradings ≅ ℤ¹⁶, with charges ℤ on each 12-orbit and 3ℤ on each
-  20-orbit. (3) The hidden 8 (im P8 = uh_support) lies exactly on the 40 C3-codes, so under code-monomial gradings ε (via ε⁴)
-  still kills every hidden-8 coupling into ±2, ±4, at every degree. (4) The indicator grading (charge 6) feeds nothing. Only
-  cap/anti-cap codes (2(1+3+3′+5), no χ₄) under a grading that singles out the centre can feed. (5) Degree 1: complex-linear
-  is impossible; real-linear with exact matching needs one of exactly 8 charge pairs. (6) Weight stabilisers: all but A4 are
-  closed. Charge lattices: C1 ℤ, C2 2ℤ, C3 3ℤ, V4 4ℤ, C5 ℤ, D3 6ℤ, D5 2ℤ, A5 12ℤ (the same on Q55's base points).
-  (7) Non-monomial: Ind_{C5}(λ≠1) = 3(′)+4+5 contains χ₄, so (3) holds for code-monomial gradings only.
-- Open uncertainty: (dd) is now TWO-PART, for Con: (i) compact torus vs the 6-fold cover; (ii) the torus action on the source.
-  Hidden 8 alone → empty (P1.4i). H64 indicator → empty (P1.4j 5(c)). H64 centre grading or non-monomial → open. REQUEST
-  updated in the Lead's notebook. (ff) CLOSED for code-monomial gradings by P1.4j; the dihedral (D3, D5, V4) non-monomial
-  types are not enumerated. (y), (bb) moot under compact torus + hidden 8. (cc) Extra involution, not checked. Carried: (z),
-  (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
-- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued. Compact torus + hidden 8 makes the
-  finite set moot. In the cover reading, use P1.4f's unsaturated basis (112 elements, 130 standard monomials) and the
-  130 × 130 multiplication matrix of a.
-- Next: P1.4k as in Current target. If Con rules the cover: P1.4j-cover instead (Q55 transport T₂(a), w = 1/6, then C11 and PC
-  on the 2 + 3 coefficients). If Con rules that the source is the hidden 8 only: write the Hopf-route closure (P1.4a–j) as one
+- Current target: P1.4l (Hopf route, compact torus, centre-graded cap branch): acceptance 3 on P1.4k's degree-1 couplings.
+  Put the one-link coupling T₁(a) (a unique line per sheet, P1.4k item 5(b)) into P1.4h's Yukawa join
+  H_T = [[K_s, gT†], [gT, W]] on cap span ⊕ sheets. Compute T₁†T₁ ∈ End_A5(ℂ[cap]) ≅ ℂ⁴ exactly at a = 0 (its values on
+  1, 3, 3′, 5; T kills 1 and the irrep V_n lacks) and decide what C11 can mean there; then C13 (pole and residue) as in
+  P1.4h. No new premise: the centre grading stays a hypothesis.
+- Last completed step: P1.4k, in `claude_team/results/2026-12-13_s1_hopf_h64_cap_degree1/` (check `s1.hopf_h64_cap_degree1`,
+  sandbox exit 0, 59 checks, 2.8 s; `team_ci.py run --only` pass, 2.57 s). CLASSIFICATION + OBSTRUCTION (scoped).
+  (1) C5 acts faithfully on the fibre of V_n (n = ±2, ±4) at every base point; A5 acts on Q55's link field by pure edge
+  permutation. (2) dim Hom_A5(ℂ[cap], V_n) = dim Hom_A5(ℂ[anti-cap], V_n) = 2 (three methods). Every such map vanishes at
+  c(x) and −c(x): one line on N(c), one on N(−c). (3) OBSTRUCTION: no link-free degree-1 coupling of H64 into ±2, ±4 for ANY
+  code-monomial grading and any c_n, linear or antilinear. (4) Centre grading: covariant iff Q = n and c_n = 0; one link to
+  N(c) is a unique line per sheet; two links to N(−c) give a plane; the vacuum restriction is onto the 2-dim Hom, kernel 1.
+  Moduli: 3 per sheet at link order ≤ 2 (2 vacuum-visible), none fixed by C10 or A5. (5) Identification: 240 (φ, β); the
+  120 inner ones carry the icosahedron's edges to Q55's base graph; a cap code is {c} ∪ N(c), an anti-cap {c} ∪ N(−c).
+- Open uncertainty: the two-part datum for Con is unchanged (P1.4j). New: what C11 can mean on the cap span, since at a = 0
+  the A5-invariant cap vector feeds no charged sheet (text, from the sheet types; certify in P1.4l). Non-monomial
+  (Ind_C5(λ)) gradings are not classified; an external bot run (`cathedral_bots/source_interactions/runs/20261213T031752Z`)
+  uses such a source locally. Carried: (dd) two-part, (ff) dihedral non-monomial types, (cc), (z), (aa), (t), (o), (p), (a),
+  (m), (n), (l), v61 route (d)–(k).
+- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (moot under the compact torus).
+  In the cover reading, use P1.4f's unsaturated basis (112 elements, 130 standard monomials).
+- Next: P1.4l as in Current target. If Con rules the cover: P1.4j-cover instead (Q55 transport T₂(a), w = 1/6, then C11 and PC
+  on the 2 + 3 coefficients). If Con rules that the source is the hidden 8 only: write the Hopf-route closure (P1.4a–k) as one
   consolidated OBSTRUCTION.
 - REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
   closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
@@ -59,6 +56,11 @@
   lift-independent, but they rest on a free g and K_s, and C10 with integral charges empties the class.
 
 ## Ideas
+- From P1.4k, for the Lead or explorer: the obstruction's mechanism is general. Gauge invariance pins a link-free coupling to
+  base points fixed by the source vector's stabiliser, and A5 forbids exactly those points unless the source carries the
+  sheet's own C5 character there. So a link-free degree-1 coupling into V_n needs a source summand of type Ind_C5(λ_n), i.e.
+  a copy of V_n itself. On H64 those types contain χ₄ (P1.4j item 7). The question "is there a native torus action on H64
+  whose cap part is Ind_C5(λ)?" is the one that would make a local Yukawa possible.
 - From P1.4j, for the Lead or explorer: on H64 the canonical torus action (each chosen vertex carries unit charge, so every code
   has charge 6) feeds nothing. The only A5-equivariant point a code carries is the cap centre c(x) (24 codes), so a feeding
   grading must single it out. A native reading might come from M (the cap holds exactly the 5 faces around its centre, the
@@ -138,6 +140,22 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-13 08:24 UTC — s1 — P1.4k — CLASSIFICATION + OBSTRUCTION — no link-free degree-1 coupling of H64 into the charged sheets for any code-monomial grading: A5-maps from the cap codes (dim 2) vanish at the centre, where C5 acts faithfully on the fibre; under the centre grading only link-dressed couplings exist (one link: a unique line per sheet; two links: a plane)
+- Task: RESUME HERE's P1.4k, the degree-1 assembly of the centre-graded cap branch (Mackey with the C5 fibre characters;
+  link-free vs link-dependent). No Lead or Con ruling since 07:21, and no new premise: the centre grading is a hypothesis,
+  not adopted. Lane claim at 01604fbcc. Team CI was red before this session on `redteam.review_s2_gate_a_ledger` (not an
+  s1 check), so the repair-first rule did not bind s1.
+- Statement: as RESUME HERE "Last completed step" (1)–(5).
+- Evidence: check `s1.hopf_h64_cap_degree1`. Executed in the sandbox (exit 0, 59 checks, 2.8 s) and via `team_ci.py run
+  --only` (pass, 2.57 s). Methods: monomial systems with every phase an integer mod 10 (orbit holonomy), the character sum
+  reduced exactly in ℤ[ζ₁₀], BFS isomorphisms on ⟨a, b | a², b³, (ab)⁵⟩, and all 240 identifications. Team CI: see the
+  session's final message.
+- Dead ends: "a local Yukawa ψ_n(c)† y_x at the cap centre" is false for every code-monomial grading (the fibre character).
+  "C11 as an isometry on the whole cap span" is impossible at a = 0, because the invariant cap vector feeds no charged sheet
+  (text, from the sheet types; to certify in P1.4l). Self-audit before commit: a vacuous D4 check (it only tested that φ
+  gives permutations) was replaced by a direct Hom count on the engine's codes, and C4's inner/outer claim is now executed.
+- Next: P1.4l (see RESUME HERE).
 
 ### 2026-12-13 07:21 UTC — s1 — P1.4j(ff) — CLASSIFICATION + OBSTRUCTION — the source-weight lemma fails on the full H64: compact-torus gradings of the 64 axis codes carry every charge on the 24 cap codes but only 3ℤ on the 40 C3-codes that hold the hidden 8, so (code-monomial) ε still kills every hidden-8 coupling into ±2, ±4; only cap codes can feed
 - Task: the datum (dd) is unruled (no Lead run since 12-07 08:35; no Con note). Reading taken: do the item needed under both
