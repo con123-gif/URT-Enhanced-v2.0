@@ -31,37 +31,40 @@
 - After that, while P1 has no pole: P3.3 as **one** farm batch (the remaining β-slabs of the P/8 KL law), queued once.
 
 ## RESUME HERE
-- **P3.2 is closed on the recurrence side** (LEAD DIRECTIVE 04:30 item 2 done, 2026-12-07 08:47). The consolidated
-  OBSTRUCTION `s3.chain_normalisation_postulate` (review pending) says no native scale label exists under the
-  recurrence + chain postulates, so P3.2 rests on P1's pole (C13). Do **not** open a further recurrence route
-  (directive). Re-enter P3.2 only when s1 delivers a fixed pole/residue.
-- Current target: **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued
-  once. No derivation sessions unless a structural proof appears.
-- Last completed step (08:47): P3.2d.
-  - (CN) is **not** single-valued for κ_J: κ_J = 60|α|², with |α|² = 1, 1/|a|, 1/|a|² (forward, time-symmetric,
-    backward). These agree iff |a| = 1.
-  - On the URT step (|a| = π/e, (π/e)²) the three hidden profiles R_m are interval-disjoint at all 24 modes.
-  - (CN) does fix H's side: only the Markov transfer Q = Q₂/2 makes H a chain form (scaling lemma), with unit H/60.
-    Among d₀…d₅ only d₁ ∝ H.
-  - Single-valued only on unimodular transports (R3): κ_J = 60; on static forms this gives c = 60 (cross-lane note in
-    Ideas).
+- **P3.3 batch is queued** (LEAD DIRECTIVE 12:10 done, 2026-12-13 12:55): `s3.p8_kl_slab_farm_batch` (COMPUTATION,
+  review pending). 22 farm jobs `s3-p8kl-a1..a9` (priority 6), `b1..b9` and `c1..c4` (priority 7) tile exactly the
+  CI-uncovered remainder U = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−47/64, −1/2] of [−9/10, −1/2]. Each job runs
+  the archived `Q183_HYBRID_SLAB.py --cover` unmodified, blob-pinned to the code of `q183-hybrid-a/b`.
+- **P3.2 is closed on the recurrence side** (`s3.chain_normalisation_postulate`, review pending). Re-enter P3.2 only
+  when s1 delivers a fixed pole and residue. Do not open a further recurrence route (directive).
+- Current target: **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears
+  (anti-grind rule).
+- Last completed step (12:55): the CI ledger of the shared jobs is transcribed exactly in the certificate:
+  - q182-cover-a..d pass: [−1/2, −1/4];
+  - q183-hybrid-a pass: [−3/4, −47/64];
+  - q183-hybrid-b timed out, but its 7 CERTIFIED slabs tile [−7/8, −111/128];
+  - q179 strip + q180-rest-a + q181-rest-b/c/d: [−9/10, −1147/1280].
+
+  U is the exact remainder (95.4 slabs of width 1/256). The jobs tile U.
 - Open uncertainty:
-  - Whether s2/Lead treat (CN) on static forms (c = 60) as an admissible Gate A postulate. Not an s3 target.
-  - The three (CN) normalisations are standard, not exhaustive (the obstruction needs only two values).
-  - Carried over: Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL. The weaker group (only the A5 commutant
-    GL(2) ⊗ I₄) is not stated as a theorem.
-  - Carried over: LEAD DIRECTIVE nit 1 on `s3.observable_axiom_classification` (unselected quartet; orbit-1 h_eff at
-    c = 1) is still to be folded in the next time that result is touched.
-- Pending jobs: none of s3's. The archived Q183 jobs `q183-hybrid-a/b` are shared-pipeline jobs; read their state
-  only, never re-run them.
-- Next (one executable step, P3.3):
-  - Read `research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.md` ("What remains open": about 100 1/256-slabs
-    of [−9/10, −1/2]; strip part about 1,669 s and rest part about 341 s per slab at δ = 1/8) and the Q179–Q182 records,
-    to list exactly which β-slabs are not yet certified.
-  - Then write one `lane.py new-job` batch (≤ 8 jobs of ≤ 330 min) running
-    `Q183_HYBRID_SLAB.py --cover A B W0 DELTA` over the uncovered ranges, from a copy under `claude_team/results/`
-    (never edit the archive).
-  - Record what each outcome would mean.
+  - The per-slab cost of δ = 1/8 on [−47/64, −5/8] has not been measured. The 1/1024 start width near −9/10 is
+    extrapolated from −7/8. Expect some timeouts; their printed slabs stand.
+  - δ = 1/256 on [−5/8, −1/2] rests on two sandbox probes: rest part at −5/8 in 2.71M boxes (cap 4M), and the full
+    hybrid at −1/2.
+  - The bots' candidate coverage of [−29/32, −3/4] (outside CI, float error budget) is not counted.
+  - Carried over: Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL; the weaker group (only GL(2) ⊗ I₄) is
+    not stated as a theorem.
+  - Carried over: nit 1 on `s3.observable_axiom_classification` (unselected quartet; orbit-1 h_eff at c = 1) is to be
+    folded in the next time that result is touched.
+- Pending jobs: `s3-p8kl-a1..a9`, `s3-p8kl-b1..b9`, `s3-p8kl-c1..c4`. That is three farm waves, about 15–17 h.
+  The shared `q183-*` jobs are read-only to the team.
+- Next (one executable step):
+  - Run `python claude_team/tools/lane.py jobs --lane s3`.
+  - For each finished job, read `compute/<id>/stdout.txt` on `claude-team-state`.
+  - Transcribe its CERTIFIED slabs into one follow-up COMPUTATION result that extends this certificate's ledger.
+  - If U is covered completely, record the THEOREM: the law holds on CI for every real β ∈ [−9/10, 8]. Then stop
+    P3.3.
+  - Never re-queue a timed-out range with the same W0 and δ.
 
 ## Ideas
 - **For s2 and the Lead: (CN) on the static forms gives c = 60** (`s3.chain_normalisation_postulate` D3; conditional,
@@ -125,6 +128,41 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−47/64, −1/2] (exact CI remainder of [−9/10, −1/2]), 22 jobs of the archived Q183 hybrid test, unmodified and blob-pinned
+- Task: P3.3, per LEAD DIRECTIVE 12:10. This retries the 08:36 claim, whose lock had gone stale without queuing
+  anything; that lock was taken over.
+  - "Remaining" is read as: not certified by an executed certificate on CI.
+  - "One batch" is read as one queuing action covering all of U. It runs as three farm waves of at most 8 jobs, at
+    priority 6–7, so other lanes go first.
+  - The shared Queue item Q184 overlaps this. It was **not** taken, and nothing shared was edited.
+- Statement:
+  - (1) Ledger, transcribed exactly from `compute/<id>/` on `cathedral-research-state`:
+    - q182-cover-a..d pass: [−1/2, −1/4];
+    - q183-hybrid-a pass: [−3/4, −47/64];
+    - q183-hybrid-b timed out, but its 7 CERTIFIED slabs tile [−7/8, −111/128];
+    - q179 strip + q180-rest-a + q181-rest-b/c/d: [−9/10, −1147/1280].
+  - (2) U is exactly the remainder (477/1280).
+  - (3) The 13 archived files are blob-identical to the code `q183-hybrid-a/b` ran.
+  - (4) The 22 job ranges tile U exactly:
+    - c1–c4 on [−1147/1280, −7/8]: W0 = 1/1024, δ = 1/8;
+    - b1–b9 on [−111/128, −3/4]: W0 = 1/512, then 1/256 from −53/64; δ = 1/8;
+    - a1–a7 on [−47/64, −5/8]: δ = 1/8;
+    - a8–a9 on [−5/8, −1/2]: δ = 1/256.
+  - Outcome meanings are in each job's `question` and in RESULT.md.
+- Evidence:
+  - `s3.p8_kl_slab_farm_batch`, executed in the sandbox: stdlib only, exit 0, 0.1 s, including a self-test of the
+    tiling predicate.
+  - Two sandbox timing probes of the archived file (not proof steps). The full archived chain loaded on Python 3.13
+    with every assertion passing.
+    - P1: `--cover -1/2 -511/1024 1/1024 1/256`, exit 0; rest 1.32M boxes in 174 s, strip 41.6k boxes in 31 s.
+    - P2: rest part at [−5/8, −159/256] with δ = 1/256, 2.71M boxes in 353 s.
+  - Team CI: see the commit's run.
+- Dead ends:
+  - None new. The Q182 whole-simplex `--kl` cover is not used below −1/2: it stalls near −3/4 at w_barrier ≈ 0, and
+    on a stall its halving makes up to 63 attempts per 1/256-slab.
+  - δ = 1/256 is not used below −5/8: the rest part stalls at −3/4 (Q183 table).
+- Next: read the 22 jobs (RESUME HERE).
 
 ### 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²; equal iff |a| = 1; disjoint hidden profiles at all 24 modes on the URT step); it does fix H's unit (Markov Q forced, H/60); consolidated: P3.2 has no native scale label and rests on P1's pole (C13)
 - Task: P3.2d per LEAD DIRECTIVE 04:30 item 2 (one certificate: is (CN) single-valued for κ_J?; if not, close P3.2 with
