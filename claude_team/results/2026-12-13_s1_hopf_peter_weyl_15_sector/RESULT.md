@@ -5,7 +5,7 @@
 - Type: CLASSIFICATION
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-13 17:17 UTC (exit 0, 42 checks, 2.2 s; run under `python -W error`); also with python-flint blocked (pure-integer rank fallback: exit 0, 42 checks, 2.8 s); `team_ci.py run --only` pass (2.60 s); team CI: pending
+- Executed: sandbox 2026-12-13 17:17 UTC (exit 0, 42 checks, 2.2 s; run under `python -W error`); also with python-flint blocked (pure-integer rank fallback: exit 0, 42 checks, 2.8 s); `team_ci.py run --only` pass (2.60 s); team CI run 49139788922 on d99388b: ✅ PASS (4.4 s)
 - Check: `s1.hopf_peter_weyl_15_sector`
 - Inputs: the archived `research_archive/2026-11-12_hopf_charged_carrier/hopf_charged_carrier.py`, run unmodified (2I, its
   multiplication table, z), made exact as in P1.4a–e and the Y₁ LEMMA. No fitted or measured value, no random matrix;

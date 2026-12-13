@@ -175,8 +175,9 @@
   {0, 5, ±√5, √5φ, √5/φ} for every g. At the base edge the exponent multisets have shape (1,2,2) iff n′ = ±n, and
   (3,1,1) otherwise.
 - Evidence: check `s1.hopf_peter_weyl_15_sector`. Sandbox exit 0, 42 checks, 2.2 s (under `python -W error`). With
-  python-flint blocked (fallback rank): exit 0, 42 checks, 2.8 s. `team_ci.py run --only` pass (2.60 s). Team CI: see
-  the session's final message.
+  python-flint blocked (fallback rank): exit 0, 42 checks, 2.8 s. `team_ci.py run --only` pass (2.60 s). Team CI run
+  49139788922 on d99388b: ✅ PASS (this check 4.4 s; all s1 checks pass) —
+  https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49139788922
 - Dead ends: none new. Self-audit: the first run crashed when `np.gcd` overflowed on big Python integers in the rank
   routine (the Y₁ audit's int64 pitfall, here loud). It now uses `math.gcd`, or flint when present; both paths were run.
   A printed-only observation (the base-edge multiset shapes) was promoted to a check before the RESULT cited it.
