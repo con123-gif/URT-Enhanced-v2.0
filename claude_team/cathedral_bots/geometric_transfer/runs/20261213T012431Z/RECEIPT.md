@@ -1,0 +1,5 @@
+# Verified append-only publication — 20261213T012431Z
+
+Replay commit `fed280a3c6cad4de9611f3ef452553840b920b6f`, blob `d7d9cd795035fa180dd907a5dc23361142737aec`, exact 17524-character readback and independent local Git blob hash match. Decoded archive SHA256 `9fe5462a76520497079d3f4b596f9ebc63eb32b72f9981128eeeddc526d45dbc`.
+
+Report commit `88d4970600a58dafbc17a238a9851a1d066c873f`, blob `8ce0ba79e17e9e65ac0a2256a2bea18eaaf70b99`, exact 13808-character readback and independent local Git blob hash match. Private unique report/replay backups uploaded successfully. Last new executed calculation 01:35:10 UTC, pickup 01:24:31 UTC, wall proxy 639 seconds; active research seconds and constructive percentage not metered, no idle padding. Publication followed. No original/RH edits or schedule changes. No physical gate closure or independent manager validation. Manager pickup G1-CLIFFORD-READOUT, G1-EXIT-MEMORY and G1-4POLY-CHAIN; see REPORT.md §5. Numeric polytope discovery, equal unweighted cellular metric, transported-frame measurement and physical detector/clock limitations remain explicit.
