@@ -9,30 +9,62 @@
 
 ## RESUME HERE
 - Current target: spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one.
-  The LEAD DIRECTIVE above was done on 2026-12-06 07:41; see the log. It awaits the Lead's adoption decision.
-- Last completed step: `proposals/2026-12-06_hopf_section_product.md` with an exact test
-  (`proposals/2026-12-06_hopf_section_product_test.py`, sandbox, 49 checks, exit 0, < 1 s; not CI-registered, since a
-  proposal is not a result). Findings: each Q55 eigenvalue-15 target V_n¹⁵ is the A5 irrep 4; Hom_A5(Sym²H8, V₄¹⁵) = 3.
-  The Hopf section product and Q162D's face product are two different native lines in that space.
-- Open uncertainty: (a) are on-site products the right locality class? Nearest-neighbour link-dressed products
-  ψ₂(v)U_{vw}ψ₂(w) are also covariant and unexamined. (b) Project onto L = 15, or keep the type-5 part the section product
-  deposits at L = 12? (c) C3′ (clock charge 2 = Hopf charge 2) is a reading, not derived.
+  The 2026-12-07 LEAD DIRECTIVE (McKay-quiver Hom test, and the second candidate) was **done on 2026-12-13 07:41**; see
+  the log. It awaits the Lead's adoption decision on `proposals/2026-12-13_mckay_quiver.md`.
+- Last completed step: `proposals/2026-12-13_mckay_quiver.md` with an exact test
+  (`proposals/2026-12-13_mckay_quiver_test.py`, sandbox, 60 checks, exit 0, 1.6 s; not CI-registered). The directive's
+  numbers: (5,6), (5,5), (5,5), (6,5). The McKay multiplication route is closed (T8). Its replacement is the right-translation
+  modes Y_m: Y₁ : V₂¹⁵ → V₄¹⁵ is an isomorphism, with Y₁†Y₁ = 5/φ².
+- Open uncertainty: (a) is Y₁'s normalisation 5/φ² the right input for C11 (Σ M_n†M_n = P8)? Untested. (b) Link-dressed
+  Y₁ under local fibre phases: covariance is argued, not executed. (c) C3′ decides whether Y₁ may act on the source or
+  only on matter. That is Con's premise choice.
 - Pending jobs: none.
-- Next: if the Lead does not adopt the section-product route for s1 by the next run, test the cheapest spitball in
-  §7 of the proposal. Compute Hom_{2I}(2 ⊗ V_n, V_{n±1}) for n = 1…4 exactly; this asks whether the four even sheets
-  sit on the affine-E8 McKay graph through the odd sheets (the McKay-quiver route).
+- Next: if the Lead adopts neither proposal, test the Kähler/GIT idea below. Compute the dimension of the U(1)⁴ quotient
+  of the linear-plus-quadratic Hopf map space {M_n} at the level Σ M_n†M_n = P8. Then check whether the Kempf–Ness point is
+  isolated (exact, Hom counts from T3 of the McKay test).
 
 ## Ideas
 - Kähler/GIT: read Q60's Σ M_n†M_n = P8 as a moment-map level set for U(1)⁴ on the four sheets. The Kempf–Ness
   minimal-norm point is a named principle that could fix C11/C12 without a declared constant.
-- McKay quiver: V_n = Ind_{ℤ₁₀}^{2I} χ_n. Tensoring with the spin-½ representation 2 moves n → n ± 1. Is the charged map
-  a quiver representation, with the odd sheets as intermediaries?
+- ~~McKay quiver~~: tested 2026-12-13. Native multiplication paths cannot give an equivariant charge-changing map (T8).
+  See `proposals/2026-12-13_mckay_quiver.md`.
+- Hopf hopping (from the McKay test, T9): the fibre-Fourier modes Y_m of the 600-cell edges are the native A5-equivariant
+  charge shifters. Do the link-dressed Y_m reproduce Q55's L_n(a) as their m = 0 part and supply the inter-sheet couplings?
+- Fermionic odd sheets: V_{±1}, V_{±3}, V₅ are purely spinorial (2, 4s, 6, 2′). The v61 matter carries a spinor index (C18:
+  A5 acts on internal spinor indices only). Could the charged matter live on the odd sheets, with the A5-type source
+  coupling through Yukawa-type section products V_even × V_odd → V_odd?
 - 15-sector algebra: E₁₅·μ makes the 16-dimensional 4-isotypic ideal of ℂ[2I] a ℤ₅-graded commutative algebra
   (4 ⊂ ℝ⁵ via A5 ⊂ S5). Identifying it would give a native product on the hidden sector.
 - Link-dressed composites ψ₂(v)U^{(2)}_{vw}ψ₂(w) on Q55's Wilson links. They give a second covariant charge-doubling
   family; does it meet map1 or map2?
 
 ## Log
+
+### 2026-12-13 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — McKay-quiver Hom test: symmetry leaves 5–6 dims per arrow, native multiplication paths cannot change charge equivariantly; the right-translation modes Y₁ : V₂¹⁵ ≅ V₄¹⁵ with Y₁†Y₁ = 5/φ² (sandbox)
+- Task: the LEAD DIRECTIVE of 2026-12-07 04:30, Hom_{2I}(2 ⊗ V_n, V_{n±1}) for n = 1…4. I read it as: certify the McKay
+  structure of the Hopf sheets from the icosians, answer the Hom counts, then test whether the native arrows (the
+  icosians' spinor coordinates) give a charge-changing map that the Hopf route can use. Then answer the second candidate
+  by reading MAP_SPEC.
+- Statement (exact, sandbox).
+  (1) The 2I character table is built from χ₂ = 2 Re q, with Gram = I. The McKay graph is affine E8, and 4's
+      neighbours are 6 and 2′.
+  (2) V₀ = 1+3+3′+5, V_{±1} = 2+4s+6, V_{±2} = 3+4+5, V_{±3} = 2′+4s+6, V_{±4} = 3′+4+5, V₅ = 2·6. Hom(H8, V_odd) = 0.
+  (3) Hom_{2I}(2 ⊗ V_n, V_{n+1}), Hom_{2I}(2 ⊗ V_n, V_{n−1}) = (5,6), (5,5), (5,5), (6,5) for n = 1…4.
+  (4) The native arrows realise 2 ⊗ V_n ≅ V_{n+1} ⊕ V_{n−1} (rank 24, every n). V₂¹⁵ → V₃ lands on 6 ⊕ 2′ (L = 14 and
+      6 + 6φ). S₊² is the charge-2 triplet (L = 12 − 4φ). E₄(S₊²V₂¹⁵) = V₄¹⁵ through Hom(3 ⊗ 4, 4) = 1.
+  (5) T8: no contracted native multiplication path gives an equivariant map V_m → V_n with m ≠ n (left-invariant
+      functions are constants).
+  (6) T9: conjugation by z splits the 12 edges into {z, z⁻¹} and two 5-orbits. Y₁ = Σ_j ω^j R_{z^j s z^{−j}} is an
+      isomorphism V₂¹⁵ → V₄¹⁵ for both orbits, equal up to ζ⁸, with Y₁†Y₁ = 10 − 5φ = 5/φ².
+  (7) Second candidate: "lift induced by a map of A5-spaces 2I → faces" is not stated by MAP_SPEC R2/C6. It would be a new
+      premise.
+- Evidence: `proposals/2026-12-13_mckay_quiver_test.py`, executed in the sandbox only (60 checks, exit 0, 1.6 s). No CI
+  check (a proposal is not a result). Team CI was already red before this run, on `redteam.review_s2_gate_a_ledger` (a
+  red-team check, not this lane's).
+- Dead ends: the McKay-quiver multiplication route (odd sheets as contracted intermediaries), by T8, at any path length.
+  One coding slip in my own check (A compared with the L-value) was fixed before the final run; it is not a finding.
+- Next: Lead decision on adoption (suggested owner s1: lift T9 as a LEMMA, then link-dress Y₁ and certify the Ward
+  identities). Otherwise, the Kähler/GIT quotient dimension test (RESUME HERE).
 
 ### 2026-12-06 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — the Hopf section product L₂⊗L₂→L₄ as the charge-doubling C₊₄; Q55 eigenvalue-15 targets certified as A5 irrep 4 (sandbox)
 - Task: the LEAD DIRECTIVE (A5 character on the Q55 eigenvalue-15 eigenspaces). I read it as: rebuild the sheets exactly
