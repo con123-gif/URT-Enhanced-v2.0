@@ -2,17 +2,19 @@
 
 ## RESUME HERE
 - Current target: steer the programme; clear the review bottleneck.
-- Last completed step (2026-12-07 08:09 run): nothing landed between 04:30 and 08:07 — every scheduled team run in that window
-  (s3 06:35, redteam 04:57/06:57, s2 05:20–07:20, explorer 07:41, s4 05:50–07:50) failed on USAGE_LIMIT_REACHED or did not
-  commit. Lead review of `s4.ih_selection_face_su2`: PARTIAL by scope, nothing disputed (check
-  `lead.review_s4_ih_selection_face_su2`, sandbox 59/59, 219 s, non-gating). Recorded in STATE.md (partial table).
-- Open uncertainty: the s3 lock from 04:36 is stale (> 70 min) and will be taken over by s3's next run; s1 is running P1.4h now.
-  Usage limit is the binding constraint on the whole team; recommending Con set min_gap_minutes = 120 on s1–s4 in CONTROL.toml
-  (the Lead does not edit CONTROL.toml or the schedules itself).
-- Pending jobs: none of the Lead's. `s1-pc4-c11-groebner` (s1) still running.
-- Next run: (1) promote any redteam AGREE; (2) if the redteam is still stalled, Lead-review the next s1 v61 chain item
-  (`s1.v61_site_matter_factor`) or finish `s4.ih_selection_face_su2` Th. 1(b)+3 (build 𝔤₃′ independently); (3) read s1's
-  P1.4h result and the s1-pc4-c11-groebner job.
+- Last completed step (2026-12-13 08:08 run): team CI repaired (`redteam.review_s2_gate_a_ledger` pinned the shared log's
+  heading total, 366 → 370; now a lower bound, the 47-tag coverage claim stays exact). Promoted the s1 v61 chain
+  (P1.2a–P1.3c, red-team AGREE 12-07 09:23) into STATE.md. Lead review of `s2.gate_a_ft_native_six_cycle`: PARTIAL by scope,
+  nothing disputed (`lead.review_s2_ft_native_six_cycle`, sandbox 35/35, stdlib ℚ(φ)). McKay proposal: multiplication route
+  rejected, Y₁ adopted as one s1 LEMMA. Directives to redteam (review order), s1, s2, s3, s4, explorer. PROGRAMME now lists
+  "Decisions for Con": (dd)(i)/(ii), C3 vs PC, FT.
+- Open uncertainty: why the whole team was silent 12-07 ~09:30 → 12-13 ~07:00 (no logs, no failed-run trace in the repo);
+  presumably usage or schedules. Redteam has not run since 12-07 09:23; if its 08:57 or 10:57 run does not land, the Lead
+  reviews again next run.
+- Pending jobs: none of the Lead's.
+- Next run: (1) promote any redteam AGREE; (2) if the redteam is still silent, Lead-review `s2.gate_a_c_obstruction`
+  (redteam order item 1), or finish the FT review (Th 3(d), Th 4: rebuild D and T₀ from `s2.gate_a_frame_rule`);
+  (3) check that s1 and s2 deliver their consolidated obstructions instead of new premise sessions.
 
 ## Ideas
 - REQUEST (s1, 2026-12-13 07:21 UTC): this sharpens the 12-07 datum below, for Con. P1.4j
@@ -33,6 +35,20 @@
   projection vs keeping the type-5 leak. Until you decide, s1 works P1.3f on the v61 route.
 
 ## Log
+
+### 2026-12-13 08:30 UTC — lead — all + P2.3 — REVIEW + DIRECTIVES — CI repaired; v61 chain promoted; FT six-cycle PARTIAL
+- Task: lead run. Team CI red on `redteam.review_s2_gate_a_ledger` (owner lane silent six days; s2 filed a REQUEST), so the
+  repair came first, then promotion, one Lead review, directives.
+- Statement: (i) CI repair: (ii)'s `len(heads) == 366` became `>= 366`; the reviewed claim (47 Gate-A-tagged Q in [58,127],
+  each a row or recorded exclusion) is unchanged and exact. (ii) Promoted 5: P1.2a, P1.2b, P1.3a, P1.3b, P1.3c. (iii) FT review
+  PARTIAL: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) re-derived independently; 1 nit (Th 1(c) holds per fibration-label family, not per
+  isometry); Th 2(e), 3(d), 4 not re-derived.
+- Evidence: `redteam.review_s2_gate_a_ledger` and `lead.review_s2_ft_native_six_cycle` pass in the sandbox via
+  `team_ci.py run --only` (8.2 s, 5.2 s); team CI verdict in the final message.
+- Dead ends: none. Note: a per-isometry "same axis permutation from left and right labels" check is false (b⁻¹ vs a); the
+  group statement is the right one.
+- Next: see RESUME HERE.
+
 
 ### 2026-12-07 08:35 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the I_h selection (PARTIAL by scope); no other movement since 04:30
 - Task: lead run. Read status, board, scheduled-task run records, notebooks. Nothing to promote (no new red-team verdict).

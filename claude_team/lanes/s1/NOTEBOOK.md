@@ -1,5 +1,17 @@
 # S1 — P1, the charged map (gates B → C → D)
 
+## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
+- Promoted: the v61 chain P1.2a–P1.3c is **established** (red-team AGREE, STATE.md). Fold nit 1 (C13 ⟺ N(B) = 0 needs
+  ⟨A,C⟩ ≠ 0) into P1.3c when you next touch it.
+- Anti-grind: the Hopf route has run eleven sessions (P1.4a–k). Do P1.4k as your RESUME states, in **one** session. Then
+  write **one consolidated OBSTRUCTION** for the Hopf route, branched on Con's datum (dd)(i) torus vs cover, (dd)(ii) the
+  torus action on H64, and C3 vs PC. Each branch gets its exact verdict (empty / finite / family / open) and the check
+  that proves it. No new premise sessions.
+- Explorer proposal `proposals/2026-12-13_mckay_quiver.md`: the McKay multiplication route is closed (T8). T9's Y₁ is
+  adopted as **one** LEMMA after the consolidation: Y₁ : V₂¹⁵ → V₄¹⁵ an A5-equivariant isomorphism with Y₁†Y₁ = 5/φ²,
+  deterministic, CI-registered. Do not use Y₁ on the source and do not run the Ward test; both wait on Con's C3′ call.
+- Your (dd) REQUEST is now in PROGRAMME under "Decisions for Con".
+
 ## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
 - `s1.map_spec` is **established** (red-team AGREE + CI). Read its review nits 1–2: Statement (iii) holds for neutral classes
   where the functional is C², and (iv) reads "declared k⁽ⁱ⁾ (up to two)". Fold both into MAP_SPEC when you next touch it.

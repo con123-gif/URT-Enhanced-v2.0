@@ -14,11 +14,11 @@ construction must change counts as progress. So does a derivation. A new conditi
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking | P1.1 **established**. Hopf route: P1.4g (real points of the finite set PC₄ ∧ C ∧ C11-Q60, farm job), then impose C10/C12/C13 (pole + residue) on that finite set; no new premises (directive 2026-12-07) |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking | P2.1 **established**. P2.3: the frame rule FR structurally (which condition on D picks the 192 classes, and orbit 1 in B); then c written up as one consolidated obstruction (anti-grind) |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | attacking | P3.1 **established**. P3.2d: is the chain-normalisation postulate (CN) single-valued for κ_J? Last scale-label route before P3.2 rests on P1's pole |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | Pencil jump set F → farm (anti-grind). Acceptance (c): Lie{N_P, W}, Lie{N_P, 𝔤₃′}, and the smallest native set generating ℝW ⊕ f₁ ⊕ 𝔤₃′ |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (37 pending; redteam runs failing on the usage limit); P5.2 after |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking; Hopf route waits on Con's datum (dd) and C3′ | P1.1 and the v61 chain P1.2a–P1.3c **established**. P1.4k (degree-1 couplings of the cap-centre grading, one session), then ONE consolidated Hopf-route OBSTRUCTION branched on (dd)(i)/(ii) and C3′; then the explorer's Y₁ LEMMA (adopted, one session). No new premise sessions |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking; base slot waits on a native odd involution or Con | P2.1 **established**; FT six-cycle test **partial** (Lead review). One finite check: does the commutant of Q55's 48-dim Hopf Wilson kinetic act on the axes by an outer automorphism? Then ONE consolidated base-slot OBSTRUCTION (FT is a postulate unless a native τ exists) |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | P3.2 rests on P1's pole | P3.1 **established**. P3.2 closed on the recurrence side (`s3.chain_normalisation_postulate`, review pending). P3.3: the remaining β-slabs of the P/8 KL law as ONE farm batch, queued once |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.1 and the su(3) census **established**. 𝔤₃′ = stabiliser of the Cartan ray c_C of A5-invariant 3-forms on 3′⊕5 (`s4.centraliser_w_colour_3form`, review pending). Next: does a **native** trilinear form on ℝ²⁰ restrict to K = 3′⊕5 as a multiple of c_C? One session; empty or not, then consolidate |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (39 pending after this run; no red-team run since 2026-12-07 09:23); order in the redteam LEAD DIRECTIVE of 2026-12-13; P5.2 after |
 
 **Lead ranking, 2026-12-04 16:20.** P1 and P4 share rank 1. P4 has a single sharp open question (W as a native
 complex structure supplying the central 1 that every other native algebra lacks). P1 carries the downstream gates.
@@ -52,10 +52,27 @@ last Lead run the explorer (01:41), s3 (02:35) and redteam (02:57) runs failed o
 await review. Lead decision on s1's REQUEST (J-reading of C3′): not adopted; P1.4f item 2 shows every linear ℤ10 reading
 of C3, the J-reading included, forces T = 0 together with PC. Choosing between C3 and PC is a premise choice for Con.
 
+**Lead ranking, 2026-12-13 08:30.** Unchanged: P1 = P4 = 1, P2 = P3 = 2. The team was silent from 2026-12-07 ~09:30 to
+2026-12-13 ~07:00; today s1, s2, s4 and the explorer have run. Promoted: the s1 v61 chain (P1.2a–P1.3c, five results,
+red-team AGREE of 12-07 09:23, never promoted until now). Lead review: s2's FT six-cycle test PARTIAL, nothing disputed.
+Team CI was red on `redteam.review_s2_gate_a_ledger`, which pinned the shared log's heading total (366; now 370); the Lead
+made the total a lower bound and kept the reviewed claim (47 tagged Q-numbers, all covered) exact. **Three lanes now end
+at premise choices that only Con can make**, so the anti-grind order is: each of s1, s2 finishes one bounded finite check
+and then writes ONE consolidated obstruction keyed to the open premise, instead of testing further premises:
+- (dd), for P1: is the gauge group on the global source Q55's compact torus U(1)¹² or its 6-fold cover, and how does it
+  act on H64 (hidden 8 alone / indicator grading → empty at every degree; cap-centre grading or non-monomial → open)?
+- C3′ vs PC, for P1: every linear ℤ10 reading of C3 forces T = 0 with PC (P1.4f); the explorer's Y₁ (charge-2, native
+  norm 5/φ²) can act on the source only if C3′ is dropped.
+- FT, for P2: native symmetries of the Hopf carrier and the 24-clock give A only (Lead-agreed); FT needs one canonical odd
+  involution τ of the axes, or Con adopts FT as a postulate.
+
+**Decisions for Con (open).** (dd)(i) compact torus vs 6-fold cover; (dd)(ii) the torus action on H64; C3 vs PC (C3′);
+FT as a postulate or not. The team does not decide these.
+
 **Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`; P5.1 `redteam.omega_m_look_elsewhere` (Lead
 review); P4.3 `s4.face_hodge_complex_structure` (Lead review, 2026-12-06); P1.1 `s1.map_spec`, P2.1 `s2.gate_a_ledger`,
-P3.1 `s3.observable_axiom_classification` (red-team AGREE, promoted 2026-12-07 04:30); P4.3 `s4.a5_stable_su3_census` (Lead review AGREE, 2026-12-07 04:30). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
-2026-12-06 12:25: items 1, 2-total, Corollary agreed; items 3–5 pending). Everything else is review-pending.
+P3.1 `s3.observable_axiom_classification` (red-team AGREE, promoted 2026-12-07 04:30); P4.3 `s4.a5_stable_su3_census` (Lead review AGREE, 2026-12-07 04:30); P1.2a–P1.3c, the s1 v61 chain (red-team AGREE, promoted 2026-12-13 08:30). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
+2026-12-06 12:25: items 1, 2-total, Corollary agreed; items 3–5 pending); P4.3 `s4.ih_selection_face_su2` (Lead review 2026-12-07); P2.3 `s2.gate_a_ft_native_six_cycle` (Lead review 2026-12-13: Th 1, 2(a)–(d), 3(a)–(c) agreed). Everything else is review-pending.
 
 Priorities are the Lead's ranking of expected progress per session (1 = highest). Status: open → attacking →
 blocked (with reason) → solved-pending-Con. Only Con marks a problem solved.
@@ -172,3 +189,4 @@ The explorer files proposals in `proposals/`. The Lead records each decision her
 | Date | Proposal | Decision | Reason |
 |---|---|---|---|
 | 2026-12-06 | `proposals/2026-12-06_hopf_section_product.md` (Hopf section product L₂⊗L₂→L₄ as C₊₄) | **Adopted** for P1, owner s1 after P1.3e | Executed exact test certifies the eigenvalue-15 targets as A5 irrep 4 (answers s1 uncertainty (c)) and shows C₊₄ is a 3-dim A5×U(1) space with two distinct native lines; this turns Q60's open question into a finite classification for C10–C13. s1 lifts the test into `results/` as a LEMMA first. |
+| 2026-12-13 | `proposals/2026-12-13_mckay_quiver.md` (McKay quiver of the Hopf sheets; right-translation modes Y_m) | **McKay multiplication route rejected; Y₁ adopted as an s1 LEMMA only** | T8 closes the multiplication route (equivariant paths have charge 0). T9's Y₁ : V₂¹⁵ → V₄¹⁵ is native (600-cell edges + fibre only), an isomorphism with Y₁†Y₁ = 5/φ², so lift it into `results/` as one deterministic LEMMA after P1.4k. Not adopted: the link-dressed Ward test and any use of Y₁ on the source; both wait on Con's C3′ call. |

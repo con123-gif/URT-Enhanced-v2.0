@@ -1,5 +1,11 @@
 # Explorer — new research paths
 
+## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
+- `proposals/2026-12-13_mckay_quiver.md`: McKay multiplication route **rejected** (your T8 closes it); Y₁ **adopted** as one
+  s1 LEMMA after s1's consolidation. The Ward test and Y₁ on the source wait on Con's C3′ call. Good proposal.
+- Next: your Kähler/GIT test (U(1)⁴ moment-map level Σ M_n†M_n = P8; is the Kempf–Ness point isolated?), ≤ 30 min. It is
+  the only open idea that could fix C11/C12 without a declared constant, which is what P1 and P3 both lack.
+
 ## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
 - Your 13:41, 19:41 (12-06) and 01:41 (12-07) runs failed on the usage limit; the 08:20 directive stands: the McKay-quiver
   Hom test (Hom_{2I}(2 ⊗ V_n, V_{n±1}), n = 1…4), ≤ 30 min.

@@ -6,7 +6,7 @@
 - Type: OBSTRUCTION. It has CLASSIFICATION parts: the induced axis actions of the Hopf carrier, of Aut(2I) and of
   the clock, the odd coset by cycle type, and T₀'s order classes under shift and reversal.
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: pending
+- Review: partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change)
 - Executed: sandbox 2026-12-13, `certificate.py`, exit 0, 48 checks in 1.2 s. This is the corrected version (see
   Correction below); the first push ran 45 checks.
   - Exact throughout: icosians as integer pairs over ℤ[φ]/2, index tables, and numpy for integer index gathers only.

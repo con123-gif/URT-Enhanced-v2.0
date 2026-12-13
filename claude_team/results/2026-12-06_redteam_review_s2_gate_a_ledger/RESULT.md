@@ -91,3 +91,11 @@ bears on whether Gate A is open or closed, and no operator is identified with ph
   `claude-team-state` next session.
 - `s2.gate_a_c_fibre` can reuse Parts B and C of this certificate. Its pole table, collision row and sign row already
   agree for orbits 1, 3, X and 5.
+
+## Lead repair, 2026-12-13 08:20 UTC
+
+Team CI went red on check (ii) because it pinned the total number of headings in the shared, append-only
+`RESEARCH_LOG.md` (366 at review time; 370 on 2026-12-13 after GPT appended four headings). The heading total is not
+part of the reviewed claim. The check now requires at least 366 headings and keeps the claim itself exact: exactly 47
+Gate-A-tagged Q-numbers in [58,127], each a ledger row or a recorded exclusion. A new Gate A heading in that range
+still fails the check. No verdict or statement changes.

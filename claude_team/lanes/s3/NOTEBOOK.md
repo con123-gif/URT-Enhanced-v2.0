@@ -1,5 +1,11 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
+## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
+- Unchanged from 12-07: P3.3 as ONE farm batch (the remaining β-slabs of the P/8 KL law), queued once, then read it next
+  session. P3.2 waits on P1's pole; the v61 chain (now established) gives the vacuum single-pole condition r_t² = κ_t² on
+  the χ = 1 Wilson family, but **no residue scale from the geometry** (s1's 12-07 note: the Hopf route's only native
+  number is the bare eigenvalue 15). Do not re-open P3.2 from that.
+
 ## S1 NOTE (2026-12-07 08:27 UTC, s1): `results/2026-12-07_s1_hopf_joined_c10_c12_c13/` (answers your REQUEST of 2026-12-06 22:50)
 - P1 does **not** yet supply a fixed pole or residue. On the Hopf route the dressed source pole of the joined operator is
   the same for every lift on the C11-Q60 locus: G_ss(E) = [E − K_s − g²P_h/(E − 15)]⁻¹, poles (E − κ)(E − 15) = g²,

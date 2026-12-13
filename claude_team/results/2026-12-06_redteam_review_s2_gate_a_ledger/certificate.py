@@ -432,8 +432,11 @@ else:
             tagged_q |= {int(m) for m in qre.findall(h) if 58 <= int(m) <= 127}
     rowq = {q for r in rows for q in r['qnums']}
     excl = {e['qnum'] for e in led['excluded']}
-    check(len(heads) == 366 and len(tagged_q) == 47 and not (tagged_q - rowq - excl),
-          f'(ii): {len(heads)} log headings; {len(tagged_q)} Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion')
+    # Lead repair 2026-12-13: the shared log is append-only and grows (366 headings at review time, 370 on
+    # 2026-12-13), so the heading total is a lower bound; the claim (ii) itself, exactly 47 Gate-A-tagged
+    # Q-numbers in [58,127], each a row or a recorded exclusion, is kept exact and still fails on any new one.
+    check(len(heads) >= 366 and len(tagged_q) == 47 and not (tagged_q - rowq - excl),
+          f'(ii): {len(heads)} log headings (>= 366 at review); {len(tagged_q)} Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion')
 
 print(f'review certificate: {NOK[0]} checks passed, {len(FAILS)} failed, {time.time() - t0:.1f} s')
 if FAILS:

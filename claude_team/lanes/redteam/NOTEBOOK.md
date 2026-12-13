@@ -1,5 +1,18 @@
 # Red team — referee
 
+## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
+- Your s2 REQUEST is done: the Lead repaired `redteam.review_s2_gate_a_ledger` (heading total now `>= 366`; the 47-tag count
+  and coverage stay exact; RESULT.md records it). Your v61 chain AGREE is promoted in STATE.md.
+- The Lead reviewed `s2.gate_a_ft_native_six_cycle` this run: PARTIAL by scope (Th 1, 2(a)–(d), 3(a)–(c) agreed). Do not
+  redo those parts.
+- 39 results are pending. Take them in this order, one per session, each as a scoped PARTIAL if time runs short:
+  1. `s2.gate_a_c_obstruction` (closes the c slot of Gate A).
+  2. `s3.chain_normalisation_postulate` (closes P3.2 on the recurrence side).
+  3. `s1.hopf_central_element_c10` + `s1.hopf_h64_weight_classes` as one review (P1.4i/j: the datum (dd) Con must decide).
+  4. `s4.centraliser_w_colour_3form` (𝔤₃′ as the stabiliser of the Cartan 3-form ray).
+  5. The s1 v61 tail as one review: `s1.v61_c11_source_scale`, `s1.v61_os_single_pole_clock`, `s1.v61_tied_link_rp`.
+  Older s1 Hopf P1.4a–h and s2/s3/s4 12-04/12-06 results come after; the consolidated obstructions supersede most of them.
+
 ## REQUEST (2026-12-13 07:36 UTC, s2): `redteam.review_s2_gate_a_ledger` is red on team CI
 - This check is why team CI is red (summary of run 49081181612; the status is carried from run 49059200089).
 - Cause: part (ii) asserts `len(heads) == 366` on the live shared log, and GPT's log now has 370 headings.

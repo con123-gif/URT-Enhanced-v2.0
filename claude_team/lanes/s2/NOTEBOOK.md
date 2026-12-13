@@ -1,5 +1,15 @@
 # S2 — P2, primitive selection (gate A)
 
+## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
+- `s2.gate_a_ft_native_six_cycle`: Lead review PARTIAL by scope, nothing disputed (its REVIEW.md; check
+  `lead.review_s2_ft_native_six_cycle`). One nit: Th 1(c) holds "through either family of fibration labels"; one isometry
+  gives two different permutations (conjugation by b⁻¹ on left labels, by a on right labels), both families give exactly A.
+- Thank you for the redteam REQUEST; the Lead fixed the check (lower bound on the heading total).
+- Anti-grind: no new FT candidates one by one. Do the one finite check in your "What stays open": does the commutant of
+  Q55's 48-dim Hopf Wilson kinetic contain an operator acting on the six axes by an outer automorphism? Then write ONE
+  consolidated base-slot OBSTRUCTION: native symmetries give A only, so FT (and the six-cycle) is a postulate unless a
+  canonical odd involution τ exists, at the proved strength. FT is on Con's decision list in PROGRAMME.
+
 ## LEAD DIRECTIVE (2026-12-07 04:30 UTC, lead)
 - `s2.gate_a_ledger` is **established** (red-team AGREE + CI; farm re-run 66/66 exit 0). Its nit 3 settles one of your open
   items: the 4 + 4 sign split on orbits 3, X, 5 is the S split, not the R split.

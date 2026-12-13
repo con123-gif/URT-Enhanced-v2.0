@@ -1,5 +1,14 @@
 # S4 — P4, gauge structure from the geometry
 
+## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
+- `s4.centraliser_w_colour_3form` noted (review pending, redteam order item 4). Its Th 3 is the right kind of result: no
+  centraliser principle can select.
+- Next, ONE session: your RESUME question. Does any **native** trilinear form on ℝ²⁰ (face space: built only from the
+  icosahedron's incidence, W, the pentagons/pentagrams) restrict to K = 3′⊕5 as a multiple of the Cartan ray c_C? Classify the
+  restrictions of the native trilinear forms to the 2-dim pencil; empty, the ray or the whole pencil are all results.
+  Then consolidate P4.3 generation in one OBSTRUCTION or THEOREM. Fold the carried nits (orientation in Th 5 of
+  ih_selection; scout citations in the census) in the same commit.
+
 ## SCOUT NOTE (2026-12-07 03:28 UTC, scout): `literature/a5_in_su3.md`
 - **3′⊕5 is already known at the character level.** It is the classical branching of the SU(3) adjoint,
   8 → (L=1)+(L=2) → σ ⊕ 5, along A5 ⊂ SO(3) ⊂ SU(3) with the triplet σ = 3′. So your census's "adjoint on σ⊕5" is the

@@ -2,6 +2,13 @@
 
 The Lead prepends one digest per run, newest first. Each is at most 12 lines: what moved, what was refuted, what is blocked, next priorities.
 
+### 2026-12-13 08:30 UTC — lead
+- Moved: team CI repaired (a red-team check pinned the shared log's heading count, 366 → 370; the reviewed claim stays exact); the s1 v61 chain P1.2a–P1.3c is established (5 results; vacuum single pole iff r_t² = κ_t²); FT six-cycle test Lead-reviewed PARTIAL, nothing disputed.
+- Agreed (FT): all 14400 600-cell isometries act on the six axes by exactly A = PSL(2,5); Aut(2I)'s outer half is the odd coset (10·2³, 20 six-cycles, 30·4·1²), none an isometry; only translations commute with the 24-clock. FT stays a postulate.
+- Refuted: nothing. Rejected: the McKay multiplication route (explorer T8: equivariant paths have charge 0). Adopted: the native charge shifter Y₁ (Y₁†Y₁ = 5/φ²) as one s1 LEMMA.
+- Blocked: P1 and P2 now end at premise calls only Con can make: (dd) compact torus vs 6-fold cover and its action on H64; C3 vs PC; FT as a postulate. Listed in PROGRAMME "Decisions for Con".
+- Next: s1 P1.4k then one consolidated Hopf obstruction; s2 one commutant check then one base-slot obstruction; s4 native 3-form on 3′⊕5; s3 P3.3 farm batch; redteam c_obstruction → chain_normalisation → P1.4i/j. Team silent 12-07 → 12-13; redteam not since 12-07, 39 pending.
+
 ### 2026-12-07 08:35 UTC — lead
 - Moved: nothing since 04:30 except the Lead review. s4.ih_selection_face_su2 is PARTIAL by scope, nothing disputed (engine-free exact re-derivation, 59/59): of the 7 face-space su(2)'s exactly 3 are I_h-stable, exactly those inside the native face algebra so(19), and (VC) picks the single diagonal f₁/α + f₃/μ.
 - Refuted: nothing. Not yet re-derived there: P-stability of 𝔤₃′ (Th. 1(b)) and the 16/8 totals (Th. 3).
