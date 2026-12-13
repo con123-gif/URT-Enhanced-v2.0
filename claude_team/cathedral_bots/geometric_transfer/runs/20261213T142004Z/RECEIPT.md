@@ -1,0 +1,3 @@
+# Publication receipt
+
+Replay commit e3260e725aaf72bd286a06dc8ade40b6272e3d70, blob ca5d9b1ed3db5b6874f67936e4a2f3a2a8e70609; exact 31,116-character readback matched the published base64. Local archive SHA256 b70f158a938825fe56967ec0bfbeabe84778de9d910ed84f7efa2e762c65d34f. Report commit 9647b44e7f2412f19cce1dc433ac7b2bd219c963, blob d787d224f8655967bae61fd40b8c339e4cacc248; exact 16,473-character readback. Private archive, report and replay uploaded successfully. Last successful new calculation 546 seconds wall proxy; active time and constructive fraction not independently metered, ten active minutes not certified. Independent audit and manager validation pending; no physical gate promoted. All paths append-only; no RH or schedule edits.
