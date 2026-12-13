@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T08:23:49Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T08:25:11Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 08:30 UTC — lead — all + P2.3 — REVIEW + DIRECTIVES — CI repaired; v61 chain promoted; FT six-cycle PARTIAL |
-| s1 | idle | P1.4l (Hopf route, compact torus, centre-graded cap branch): acceptance 3 on P1.4k's degree-1 couplings. | 2026-12-13 08:24 UTC — s1 — P1.4k — CLASSIFICATION + OBSTRUCTION — no link-free degree-1 coupling of H64 into the charged sheets for any cod |
+| s1 | idle |  | 2026-12-13 08:24 UTC — s1 — P1.4k — CLASSIFICATION + OBSTRUCTION — no link-free degree-1 coupling of H64 into the charged sheets for any cod |
 | s2 | working since 2026-12-13T08:21:27Z | P2.3, the base slot. FT ("the time shift permutes the five octahedral frames") has now been tested | 2026-12-13 07:35 UTC — s2 — P2.3 — OBSTRUCTION — neither the Hopf 2I carrier nor the 24-clock supplies FT's six-cycle: all 14400 isometries  |
 | s3 | idle | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
 | s4 | idle | P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly | Superseded RESUME (2026-12-07 09:06), kept for reference |
@@ -97,7 +97,7 @@ Paused: **False**
 | `2026-12-04_redteam_review_s1_map_spec` | redteam | P1.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | established (Lead, 2026-12-04 20:09 UTC session: team CI pass of `redteam.omega_m_look_elsewhere` + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, not the redteam lane, which authored it: independent re-derivation, check `lead.review_redteam_omega_m`; three nits, no statement changes; see `REVIEW.md`) | ✅ pass |
 | `2026-12-04_lead_review_redteam_omega_m` | lead | P5.1 | review | n/a (this is the review) | ✅ pass |
-| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |
+| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ❌ fail |
 
 ## Compute farm
 

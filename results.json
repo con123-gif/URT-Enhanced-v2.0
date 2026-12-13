@@ -1,8 +1,8 @@
 {
- "verdict": "PASS",
- "time": "2026-12-13T08:23:49Z",
- "run_id": "49086713954",
- "sha": "59d968324ede0cbb61e23b15fd3d098b1a941b9d",
+ "verdict": "FAIL",
+ "time": "2026-12-13T08:25:11Z",
+ "run_id": "49086805044",
+ "sha": "388dfab3abcb9c84009e428bdcb7227392c4fbc8",
  "results": [
   {
    "id": "infra.team_structure",
@@ -11,11 +11,11 @@
    "claim": "regression",
    "gating": true,
    "folder": "claude_team/results/2026-12-04_infra_selftest",
-   "status": "pass",
-   "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 67 checks, 5 jobs, 0 violations",
-   "run_id": "49086713954",
+   "status": "fail",
+   "returncode": 1,
+   "wall": 0.05,
+   "tail": "VIOLATION: lanes/s1/NOTEBOOK.md: missing '- Current target:'\nteam structure: 8 lanes, 67 checks, 5 jobs, 1 violations",
+   "run_id": "49086805044",
    "carried": false
   },
   {
@@ -282,7 +282,7 @@
    "wall": 2.97,
    "tail": "  ok   E1[orbit 12, |Stab| 5]: Stab(x0) fixes base points [0, 1] = {c(x0), -c(x0)}\n  ok   E2[orbit 12]: the matter weight n e_q + c_n 1 (n = +-2, +-4, |c_n| <= 3) is Stab(x0)-fixed iff q is fixed: torus invariance of psi_n(q)^dag y_x0 forces w(x0) = n e_q + c_n 1, and covariance of w then puts q in that fixed set\n  ok   E3[orbit 12]: at every such q (if any) some element of Stab(x0) acts on the fibre of V_n by zeta^k != 1 while fixing y_x0 (and ybar_x0): the coefficient of psi_n(q)^dag y_x0 is forced to 0\n  ok   E1[orbit 20, |Stab| 3]: Stab(x0) fixes base points [] (none: C3 acts freely on the 12 base points)\n  ok   E2[orbit 20]: the matter weight n e_q + c_n 1 (n = +-2, +-4, |c_n| <= 3) is Stab(x0)-fixed iff q is fixed: torus invariance of psi_n(q)^dag y_x0 forces w(x0) = n e_q + c_n 1, and covariance of w then puts q in that fixed set\n  ok   E3[orbit 20]: at every such q (if any) some element of Stab(x0) acts on the fibre of V_n by zeta^k != 1 while fixing y_x0 (and ybar_x0): the coefficient of psi_n(q)^dag y_x0 is forced to 0\n  ok   E1[orbit 12, |Stab| 5]: Stab(x0) fixes base points [5, 8] = {c(x0), -c(x0)}\n  ok   E2[orbit 12]: the matter weight n e_q + c_n 1 (n = +-2, +-4, |c_n| <= 3) is Stab(x0)-fixed iff q is fixed: torus invariance of psi_n(q)^dag y_x0 forces w(x0) = n e_q + c_n 1, and covariance of w then puts q in that fixed set\n  ok   E3[orbit 12]: at every such q (if any) some element of Stab(x0) acts on the fibre of V_n by zeta^k != 1 while fixing y_x0 (and ybar_x0): the coefficient of psi_n(q)^dag y_x0 is forced to 0\n  ok   E4: E1-E3 hold verbatim for all 240 identifications (phi, beta), not only the chosen one\nF. link-dressed couplings of the centre grading w(x) = Q e_c(x), link order <= 2\n  ok   F1: 60 one-link paths c -> v (v in N(c)); 120 two-link paths c -> u -> v, all ending in N(-c), exactly 2 per endpoint (the two common neighbours)\n  ok   F2: psi_n(v)^dag exp(i n a_vc) y_x is U(1)^12-invariant iff Q = n and c_n = 0 (all Q, n in {+-2, +-4}, |c_n| <= 3); the same weight count holds along any path (link monomials have weight sum 0)\n  ok   F3: under each of P1.4j's 8 charge pairs (Q_cap, Q_anti) every sheet n = +-2, +-4 gets exactly one channel (one orbit, through y or through ybar)\n  ok   F4[n=+2]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction\n  ok   F5[n=+2]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)\n  ok   F4[n=-2]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction\n  ok   F5[n=-2]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)\n  ok   F4[n=+4]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction\n  ok   F5[n=+4]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)\n  ok   F4[n=-4]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction\n  ok   F5[n=-4]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)\n\n59 checks, 0 failures, 2.9 s\nPASS (executed): degree 1 on the H64 cap/anti-cap codes under the compact torus.  Every A5-equivariant map C[cap] -> V_n (n = +-2, +-4) has dimension-2 freedom and vanishes at the centre and its antipode, because C5 acts faithfully on the fibre there.  Hence no link-free coupling of H64 into the charged sheets exists for ANY code-monomial grading and any sheet shift; with the centre grading the couplings exist only link-dressed: one link to N(c) (a unique line per sheet), two links to N(-c) (a plane), gauge covariant iff Q = n and c_n = 0.",
    "run_id": "49086713954",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.hopf_h64_weight_classes",

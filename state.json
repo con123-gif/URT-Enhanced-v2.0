@@ -1,5 +1,5 @@
 {
- "runs": 1546,
+ "runs": 1547,
  "passes": {
   "infra.team_structure": 1541,
   "s4.gl4_colour_closure": 21,
@@ -69,6 +69,6 @@
   "lead.review_s2_ft_native_six_cycle": 1,
   "s1.hopf_h64_cap_degree1": 1
  },
- "last_verdict": "PASS",
- "last_time": "2026-12-13T08:23:49Z"
+ "last_verdict": "FAIL",
+ "last_time": "2026-12-13T08:25:11Z"
 }

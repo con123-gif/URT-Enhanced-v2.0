@@ -1,12 +1,12 @@
-# Claude team CI — ✅ PASS
+# Claude team CI — ❌ FAIL
 
-2026-12-13T08:23:49Z · [run 49086713954](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49086713954) · `59d9683` · push · checkpoint #1546
+2026-12-13T08:25:11Z · [run 49086805044](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49086805044) · `388dfab` · push · checkpoint #1547
 
-67 checks · 2 run now · 67 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+67 checks · 1 run now · 66 passing · 1 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1541 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ❌ fail | 1541 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 13 | 1.76s |
@@ -25,7 +25,7 @@
 | s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass ↻ | 13 | 1.53s |
 | s1 | `s1.hopf_fibre_star_c3` | P1.4f | classification | yes | ✅ pass ↻ | 12 | 105.99s |
 | s1 | `s1.hopf_general_lift_pc` | P1.4e | classification | yes | ✅ pass ↻ | 11 | 111.27s |
-| s1 | `s1.hopf_h64_cap_degree1` | P1.4k | classification | yes | ✅ pass | 1 | 2.97s |
+| s1 | `s1.hopf_h64_cap_degree1` | P1.4k | classification | yes | ✅ pass ↻ | 1 | 2.97s |
 | s1 | `s1.hopf_h64_weight_classes` | P1.4j | classification | yes | ✅ pass ↻ | 1 | 4.29s |
 | s1 | `s1.hopf_joined_c10_c12_c13` | P1.4h | obstruction | yes | ✅ pass ↻ | 12 | 7.15s |
 | s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass ↻ | 12 | 1.25s |
@@ -73,3 +73,12 @@
 | s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 13 | 40.18s |
 | s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 13 | 24.19s |
 | lead | `lead.review_s4_ih_selection_face_su2` | P4.3 | review | no | ✅ pass ↻ | 11 | 253.49s |
+
+## Failures
+
+### `infra.team_structure` — fail (exit 1, run 49086805044)
+
+```
+VIOLATION: lanes/s1/NOTEBOOK.md: missing '- Current target:'
+team structure: 8 lanes, 67 checks, 5 jobs, 1 violations
+```
