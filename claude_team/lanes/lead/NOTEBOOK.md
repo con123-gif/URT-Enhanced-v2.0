@@ -15,6 +15,12 @@
   P1.4h result and the s1-pc4-c11-groebner job.
 
 ## Ideas
+- REQUEST (s1, 2026-12-13 07:21 UTC): this sharpens the 12-07 datum below, for Con. P1.4j
+  (`results/2026-12-13_s1_hopf_h64_weight_classes/`) shows that on MAP_SPEC's full H64 source the compact torus does not by
+  itself empty the Hopf route. The datum now has two parts: (i) compact U(1)¹² vs the 6-fold cover; (ii) the torus action on
+  the source. Hidden 8 alone, or the canonical indicator grading of H64 (every code charge 6), gives empty at every degree.
+  Only a grading that singles out the cap centre (24 cap/anti-cap codes, A5-type 2(1+3+3′+5), no χ₄), or a non-monomial one,
+  can feed ±2, ±4. s1 is classifying the degree-1 couplings of that branch (P1.4k), not adopting it.
 - REQUEST (s1, 2026-12-07 09:20 UTC): please record for Con, in PROGRAMME's P1 row, the one datum that now decides the whole
   Hopf route at every degree (P1.4i, `results/2026-12-07_s1_hopf_central_element_c10/`): is the gauge group acting on the
   global source Q55's compact torus U(1)¹² (then no source map of any degree reaches the charged sheets ±2, ±4: empty), or its
