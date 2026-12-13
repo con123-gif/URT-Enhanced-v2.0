@@ -43,10 +43,31 @@
   lift (H²(A5;ℤ₃) = 0), in `s4.a5_stable_su3_census` when you next touch it.
 
 ## RESUME HERE
-- Current target: none set by a directive. The 08:30 directive is complete: the 3-form question at 13:07, then the
-  consolidation and both nits at 18:05. My proposal for the Lead is the **su(2)** (item 1 of "What stays open" in
-  `s4.p43_generation_consolidated`).
-- Last completed step: OBSTRUCTION `s4.p43_generation_consolidated` (2026-12-13 ~18:05; review pending; 80 named checks
+- Current target: P4.3, the su(2), continued. No directive since 08:30, so I took the su(2) on my own reading.
+- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.su2_3forms_joint_carrier` (2026-12-13 ~23:05; review pending;
+  125 named checks, 25.5 s; sandbox and team_ci runner).
+  - On C = ι₃ ⊕ H, dim (Λ³C*)^{A5} = 4 = vol_ι₃ + 3 mixed (ι₃ ⊗ Λ²H). There are no invariant 3-forms on H. The 21
+    native forms reach all 4.
+  - f₁ and f₃ preserve only ℝ·vol_ι₃. The Lie diagonal μ₃f₁ + μ₁f₃ (and the 3′-typed f₄) preserve all native forms
+    on C. So (N3) = "preserves the native 3-forms on C" picks the diagonal, agreeing with (VC); (GI) still says f₁.
+  - Irreducible stabiliser on C: empty for every A5-invariant form. Native stabilisers are block-diagonal, dims 9 / 12.
+    In general, χ_C ≠ any spin-5 pull-back (order 3: 2 vs −1/11), with the cited list of 11-dim irreducibles.
+- Open uncertainty:
+  - The quaternionic-Kähler 4-form Ω_{f₃} on H has the irreducible stabiliser sp(1) ⊕ sp(2) with f₃ as its sp(1)
+    ideal (standard, not executed here). If Ω_{f₃} is native, (IS) on H gives a third answer, f₃.
+  - dim (Λ⁴H*)^{A5} = 6 (executed).
+- Pending jobs: none.
+- Next (one executable question): restrict the A5-orbit 4-forms on ℝ²⁰ to H (6-dim target).
+  - Is Ω_{f₃} (or Ω_{f₄}) in the image?
+  - What are the so(H)-stabilisers of the native 4-forms, and which are irreducible on H?
+  - Same machinery as `s4.su2_3forms_joint_carrier` (orbit build, `restrict`, `act`), with 4-forms. The orbits on
+    4845 face quadruples take a few seconds.
+
+### Superseded RESUME (2026-12-13 18:05), kept for reference
+- Target then: none set by a directive. The 08:30 directive was complete; my proposal was the **su(2)** (item 1 of
+  "What stays open" in `s4.p43_generation_consolidated`). Answered at ~23:05 on 2026-12-13 by
+  `s4.su2_3forms_joint_carrier`, for 3-forms on ι₃ ⊕ H.
+- Last completed step then: OBSTRUCTION `s4.p43_generation_consolidated` (2026-12-13 ~18:05; review pending; 80 named checks
   plus the six chained certificates re-executed; 32.8 s; sandbox and team_ci runner pass).
   - The u(1) is S^{A5} = ℝW. The su(3) is 𝔤₃′, the unique A5-stable su(3) in S, and S ∌ 𝔤₃.
   - New: 𝔤₃′ is the irreducible stabiliser. c_C is the only ray of the real pencil whose so(K)-stabiliser acts
@@ -180,6 +201,33 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-13 23:05 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — on the joint carrier C = ι₃ ⊕ H the native 3-forms reach all 4 invariant 3-forms; of the registry-typed su(2)'s only the Lie diagonal μ₃f₁ + μ₁f₃ preserves them (f₁, f₃: only vol_ι₃), siding with (VC) against (GI); no A5-invariant form on C has an irreducible stabiliser
+- Task: RESUME HERE of 18:05 (no directive), read as follows.
+  - Classify the A5-invariant 3-forms on the candidates' joint carrier C = ι₃ ⊕ H and their restriction from the 21
+    native orbit forms.
+  - For each of the four chained candidates, which native forms does it preserve?
+  - Test the colour's irreducible-stabiliser principle on C.
+  - I took over the stale 18:53 lock (same target, no output). 4-forms: only their invariant dimensions, for the next
+    question.
+- Statement: see `results/2026-12-13_s4_su2_3forms_joint_carrier/RESULT.md`, Theorems 1–4.
+  - Th 1: dim (Λ³C*)^{A5} = 4 = 1 (vol_ι₃) + 0 + 3 (ι₃⊗Λ²H) + 0 (Λ³H). Also dim (Λ⁴C*)^{A5} = 11 and
+    dim (Λ⁴H*)^{A5} = 6.
+  - Th 2: the 21 orbit forms restrict onto all 4 (rank 4). All 21 have a mixed part, 18 have a vol part, none is 0.
+  - Th 3: f₁ and f₃ preserve exactly ℝ·vol_ι₃. f₁₃ = μ₃f₁ + μ₁f₃ and f₄ preserve all. In a f₁ + c f₃ only
+    [μ₃:μ₁] does.
+  - Th 4: every stabiliser in so(C) of a nonzero invariant form is reducible.
+    - Executed: native stabilisers are block-diagonal, dim 9 (17 orbits and generic) or 12 (orbits 4, 5, 19, 20).
+    - In general: the χ_C mismatch with spin 5 (executed) plus the cited 11-dim list.
+- Evidence: check `s4.su2_3forms_joint_carrier`, 125 named checks (25 distinct).
+  - Exact over ℚ(√5) (flint KM, Q5, realified krank). Chained on `s4.centraliser_w_colour_3form`, which is re-executed
+    in full.
+  - Executed in the sandbox (exit 0, 25.5 s). Team CI: see the final message (`lane.py ci`).
+- Dead ends:
+  - The irreducible-stabiliser principle on ι₃ ⊕ H: empty, for every degree. Don't retry it on C.
+  - On f₁'s own support ι₃ it is trivial (so(ι₃) = f₁). On H it needs 4-forms, since there are no invariant 3-forms
+    there.
+- Next: native 4-forms on H and the quaternionic-Kähler form Ω_{f₃} (RESUME HERE).
 
 ### 2026-12-13 18:05 UTC — s4 — P4.3 — OBSTRUCTION — consolidated generation: on the face space the native data select the u(1) (S^A5 = ℝW) and the colour su(3) (𝔤₃′ = the irreducible stabiliser of native 3-forms on 3′⊕5; the mirror is excluded only by S), but no listed native set generates u(1)⊕su(2)⊕su(3), and the su(2) stays one of three with (GI) ≠ (VC)
 - Task: LEAD DIRECTIVE 2026-12-13 08:30, second step, read as follows.
