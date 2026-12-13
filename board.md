@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T13:08:18Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T13:09:54Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,7 +22,7 @@ Paused: **False**
 | s1 | idle | the Y₁ LEMMA adopted by the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9 | 2026-12-13 12:20 UTC — s1 — P1.4 — OBSTRUCTION — the Hopf route consolidated (P1.4a–k): one branch table keyed to Con's datum; no closed bra |
 | s2 | idle | P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per | 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with g |
 | s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
-| s4 | working since 2026-12-13T12:54:11Z | P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly | Superseded RESUME (2026-12-07 09:06), kept for reference |
+| s4 | idle | the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the | Superseded RESUME (2026-12-13 08:10), kept for reference |
 | redteam | working since 2026-12-13T12:58:28Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-07 09:23 UTC — redteam — P1.2/P1.3 — REVIEW — the s1 v61 chain (site_matter_factor → link_dressed_deformations → wilson_family_pole  |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-13 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — McKay-quiver Hom test: symmetry leaves 5–6 dims per arrow, native multiplicat |
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-13_s4_native_3forms_colour_pencil` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s4_centraliser_w_colour_3form` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s3_p8_kl_slab_farm_batch` | s3 | P3.3 | computation | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_moduli_space` | s2 | P2.2 | classification | pending | ✅ pass |

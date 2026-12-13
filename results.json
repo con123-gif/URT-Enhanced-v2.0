@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T13:08:18Z",
- "run_id": "49113354518",
- "sha": "6533829ebe2b1bc96b82b1c9a8502d6c832dc241",
+ "time": "2026-12-13T13:09:54Z",
+ "run_id": "49113382281",
+ "sha": "dd20b26db5c37a0ddad866f5a401ea5cce960f18",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.03,
-   "tail": "team structure: 8 lanes, 72 checks, 27 jobs, 0 violations",
-   "run_id": "49113354518",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 73 checks, 27 jobs, 0 violations",
+   "run_id": "49113382281",
    "carried": false
   },
   {
@@ -941,6 +941,20 @@
    "tail": "I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):\n  inversion P: P W P = -W; P g_sigma P = g_sigma acting as the outer involution with fixed algebra so(3)\n  P f1 P = f1, P f2 P = -f2, P f3 P = f3; kappa = (1400 + 600*sqrt5) (sqrt = (30 + 10*sqrt5)), mu = (2 + -2/3*sqrt5)\n  su(2) (a, b, c) = (0, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, 0): I_h-STABLE\n  su(2) (a, b, c) = (1, 0, (9/8 + 3/8*sqrt5)): I_h-STABLE\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (3/80 + -1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), 0): swapped by P\n  su(2) (a, b, c) = (1/2, (-3/80 + 1/80*sqrt5), (9/8 + 3/8*sqrt5)): swapped by P\n  3'-typed: f4 = conj(f3), nu = (2 + 2/3*sqrt5): one more su(2), I_h-stable. Totals: 16 A5-stable, 8 I_h-stable u(1)+su(2)+su(3) in so(face 20)\n  native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction\nTHEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.\n  native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}\nPASS: 1052 checks in 2.7 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "49059200089",
    "carried": true
+  },
+  {
+   "id": "s4.native_3forms_colour_pencil",
+   "lane": "s4",
+   "problem": "P4.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-13_s4_native_3forms_colour_pencil",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 20.73,
+   "tail": "[19.3s] chained: PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 19.2 s\n[19.3s] Part A done\n[19.5s] Part B done\n[20.0s] Part C done\n[20.1s] Part D done\n    theta_1 (pentagon x incidence): orbit coordinates {0: Fraction(1, 3), 1: Fraction(2, 3)}, u = (0 + -11/45*sqrt5)\n    theta_2 (pentagram x incidence): orbit coordinates {0: Fraction(2, 3), 1: Fraction(-1, 3)}, u = (1/9 + -2/15*sqrt5)\n[20.3s] Part E done\n    two-orbit combinations T_i + rho T_j on the Cartan ray with rational rho: [(4, 10, Fraction(-5, 8)), (4, 12, Fraction(5, 8)), (4, 19, Fraction(-5, 4)), (4, 20, Fraction(-5, 4)), (5, 10, Fraction(-5, 8)), (5, 12, Fraction(5, 8)), (5, 19, Fraction(-5, 4)), (5, 20, Fraction(-5, 4)), (10, 19, Fraction(-2, 1)), (10, 20, Fraction(-2, 1)), (12, 19, Fraction(2, 1)), (12, 20, Fraction(2, 1)), (16, 17, Fraction(1, 5))]\n[20.5s] Part F done\nPASS s4.native_3forms_colour_pencil: 345 named checks (109 distinct), 20.5 s\n  exact: the 21 A5-orbit 3-forms on the face space (a basis of all A5-invariant 3-forms) restrict to K = 3'+5\n         inside the pencil <c_vol, c_om>; 3 restrict to 0, the other 18 to 12 rays with u = t/kappa in\n         {+-1/9, +-sqrt5/9, +-phi^3/9, +-phi^-3/9, (1-2sqrt5)/9, (1+2sqrt5)/9, +-1/3}: none is the Cartan ray\n         (u = 1), c_vol or c_om; each has stabiliser exactly so(3)_rot;\n  exact: P-even forms and pointwise products with equivariant dressing restrict to 0; theta_1, theta_2 and the\n         neighbour triangle tau give u = -11sqrt5/45, (5-6sqrt5)/45, 1/3;\n  exact: the native forms span the whole pencil (rank 2); c_C is the restriction of no single orbit form, and of\n         exactly 13 rational two-orbit combinations (e.g. 5 tau + T_17, T_10 - 2 T_19), each a declared choice.",
+   "run_id": "49113382281",
+   "carried": false
   },
   {
    "id": "s4.pencil_generation_with_w",
