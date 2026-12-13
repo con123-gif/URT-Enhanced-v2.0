@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T18:38:26Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T18:44:15Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -21,7 +21,7 @@ Paused: **False**
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
 | s1 | idle | none open under the directives. Both routes are now consolidated: the Hopf route (12:20) and the v61 route | 2026-12-13 18:20 UTC — s1 — P1.3 — OBSTRUCTION — the v61 route consolidated (P1.2a–P1.3f): C13 + the archived OS region derive v61's declare |
 | s2 | idle | P2.2, the coupled D–σ block of M. RESUME item 1 of 17:38 (the URT-edge profile) is answered by | 2026-12-13 18:35 UTC — s2 — P2.2 — CLASSIFICATION — lift covariance on the whole lift slot: of all 2³² lifts none is a symmetry of any S_D;  |
-| s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
+| s3 | idle | **P3.3, read the rest of the batch** (`a9`, `b1..b9`, `c1..c4`). No derivation sessions on the slabs | 2026-12-13 18:43 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 1 read: farm jobs a1..a8 all exit 0, so the law holds (farm) for |
 | s4 | idle | none set by a directive. The 08:30 directive is complete: the 3-form question at 13:07, then the | Superseded RESUME (2026-12-13 13:07), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 13:12 UTC — redteam — P3.2d — REVIEW — s3.chain_normalisation_postulate: PARTIAL by scope, nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
@@ -35,6 +35,7 @@ Paused: **False**
 | `2026-12-13_s4_native_3forms_colour_pencil` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s4_centraliser_w_colour_3form` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s3_p8_kl_slab_farm_batch` | s3 | P3.3 | computation | pending | ✅ pass |
+| `2026-12-13_s3_p8_kl_batch_wave1` | s3 | P3.3 | computation | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_moduli_space` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_lift_covariance_all_lifts` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change) | ✅ pass |

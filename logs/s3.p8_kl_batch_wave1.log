@@ -1,0 +1,57 @@
+[1] LOG PIN: logs/ equals compute/<id>/ on claude-team-state @ 1961123fdf
+  ok   s3-p8kl-a1: status.json 5b1fe6d6, stdout.txt dc36b873, stderr empty
+  ok   s3-p8kl-a2: status.json cbc7ac81, stdout.txt d1f15c50, stderr empty
+  ok   s3-p8kl-a3: status.json b99e83ef, stdout.txt 9ec41017, stderr empty
+  ok   s3-p8kl-a4: status.json adf57b8e, stdout.txt a55b5003, stderr empty
+  ok   s3-p8kl-a5: status.json 6a98e287, stdout.txt 73d21246, stderr empty
+  ok   s3-p8kl-a6: status.json 93b830df, stdout.txt 26febafb, stderr empty
+  ok   s3-p8kl-a7: status.json df46a873, stdout.txt aff83889, stderr empty
+  ok   s3-p8kl-a8: status.json 9f071c1e, stdout.txt 7ea1c8c9, stderr empty
+[2] CODE PIN: the farm ran commit 17f13f7cdf (run 49112029712); archived chain blobs at that commit
+  ok   the 13 blobs at 17f13f7c (transcribed) equal the pins of s3.p8_kl_slab_farm_batch (read from its source)
+  ok   the working tree still has all 13 pinned blobs (a re-run today executes the same code)
+[3] RECORDS and [4] LOGS (status.json + stdout of each finished job; job file command)
+  ok   s3-p8kl-a1: pass, exit 0, commit 17f13f7c, run 49112029712, command = jobs/s3-p8kl-a1.toml, stderr empty
+  ok   s3-p8kl-a1: log well formed; 4 CERTIFIED slabs at delta 1/8 tile [-47/64, -23/32]; THEOREM on [-47/64, -23/32]; 0 uncovered
+  ok   s3-p8kl-a2: pass, exit 0, commit 17f13f7c, run 49112029712, command = jobs/s3-p8kl-a2.toml, stderr empty
+  ok   s3-p8kl-a2: log well formed; 4 CERTIFIED slabs at delta 1/8 tile [-23/32, -45/64]; THEOREM on [-23/32, -45/64]; 0 uncovered
+  ok   s3-p8kl-a3: pass, exit 0, commit 17f13f7c, run 49112029712, command = jobs/s3-p8kl-a3.toml, stderr empty
+  ok   s3-p8kl-a3: log well formed; 4 CERTIFIED slabs at delta 1/8 tile [-45/64, -11/16]; THEOREM on [-45/64, -11/16]; 0 uncovered
+  ok   s3-p8kl-a4: pass, exit 0, commit 17f13f7c, run 49112029712, command = jobs/s3-p8kl-a4.toml, stderr empty
+  ok   s3-p8kl-a4: log well formed; 4 CERTIFIED slabs at delta 1/8 tile [-11/16, -43/64]; THEOREM on [-11/16, -43/64]; 0 uncovered
+  ok   s3-p8kl-a5: pass, exit 0, commit 17f13f7c, run 49112029712, command = jobs/s3-p8kl-a5.toml, stderr empty
+  ok   s3-p8kl-a5: log well formed; 4 CERTIFIED slabs at delta 1/8 tile [-43/64, -21/32]; THEOREM on [-43/64, -21/32]; 0 uncovered
+  ok   s3-p8kl-a6: pass, exit 0, commit 17f13f7c, run 49112029712, command = jobs/s3-p8kl-a6.toml, stderr empty
+  ok   s3-p8kl-a6: log well formed; 4 CERTIFIED slabs at delta 1/8 tile [-21/32, -41/64]; THEOREM on [-21/32, -41/64]; 0 uncovered
+  ok   s3-p8kl-a7: pass, exit 0, commit 17f13f7c, run 49112029712, command = jobs/s3-p8kl-a7.toml, stderr empty
+  ok   s3-p8kl-a7: log well formed; 4 CERTIFIED slabs at delta 1/8 tile [-41/64, -5/8]; THEOREM on [-41/64, -5/8]; 0 uncovered
+  ok   s3-p8kl-a8: pass, exit 0, commit 17f13f7c, run 49112029712, command = jobs/s3-p8kl-a8.toml, stderr empty
+  ok   s3-p8kl-a8: log well formed; 16 CERTIFIED slabs at delta 1/256 tile [-5/8, -9/16]; THEOREM on [-5/8, -9/16]; 0 uncovered
+      negative controls: the parser must reject mutated logs
+  ok   the unmutated a1 log is accepted
+  ok   rejects a dropped slab line
+  ok   rejects one uncovered slab
+  ok   rejects a slab at another delta
+  ok   rejects a THEOREM on a wider range
+  ok   rejects a failed final line
+[5] LEDGER: what the eight jobs add, and the exact remainder
+  ok   the eight job ranges tile [-47/64, -9/16]
+  ok   44 certified slabs, all of width 1/256: 28 at delta 1/8 (a1..a7), 16 at delta 1/256 (a8)
+  ok   U read from s3.p8_kl_slab_farm_batch = [-1147/1280, -7/8] u [-111/128, -3/4] u [-47/64, -1/2]
+  ok   U' = U minus [-47/64, -9/16] = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2], |U'| = 257/1280
+  ok   certified part of [-9/10, -1/2] by executed runs (CI ledger + farm): [-9/10, -1147/1280] u [-7/8, -111/128] u [-3/4, -9/16]
+  ok   the 14 jobs not yet recorded tile U' exactly: a9, b1, b2, b3, b4, b5, b6, b7, b8, b9, c1, c2, c3, c4
+[6] OBSERVATION (not a proof step): farm (Python 3.12) vs sandbox probe P2 (Python 3.13)
+  ok   a8 slab [-5/8, -159/256] rest part: 2706467 boxes, the same count as sandbox probe P2 (deterministic cover)
+  ok   box counts fall strictly as beta rises: rest and strip over the 28 delta-1/8 slabs (rest 2732409 -> 1848021, strip 1446015 -> 1049109), rest over the 16 delta-1/256 slabs
+  ok   per-box rates (boxes/s) rank the seven delta-1/8 jobs identically for rest (4226..8418) and strip (433..801): a6 < a1 < a3 < a7 < a5 < a4 < a2; the rate is the runner's, the box count the slab's
+      cost per 1/256 slab on the farm (s; rest / strip):
+      s3-p8kl-a1: [-47/64, -23/32] delta 1/8: 4 slabs, rest 472, strip 2646, wall 12905
+      s3-p8kl-a2: [-23/32, -45/64] delta 1/8: 4 slabs, rest 299, strip 1680, wall 8216
+      s3-p8kl-a3: [-45/64, -11/16] delta 1/8: 4 slabs, rest 407, strip 2341, wall 11404
+      s3-p8kl-a4: [-11/16, -43/64] delta 1/8: 4 slabs, rest 275, strip 1559, wall 7642
+      s3-p8kl-a5: [-43/64, -21/32] delta 1/8: 4 slabs, rest 320, strip 1727, wall 8546
+      s3-p8kl-a6: [-21/32, -41/64] delta 1/8: 4 slabs, rest 472, strip 2558, wall 12683
+      s3-p8kl-a7: [-41/64, -5/8] delta 1/8: 4 slabs, rest 319, strip 1862, wall 9139
+      s3-p8kl-a8: [-5/8, -9/16] delta 1/256: 16 slabs, rest 395, strip 70, wall 7844
+ALL CHECKS PASSED: s3.p8_kl_batch_wave1 (the farm record of s3-p8kl-a1..a8 is exact; the law holds, as executed on the farm, for every real beta in [-47/64, -9/16]; remainder U' = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2])

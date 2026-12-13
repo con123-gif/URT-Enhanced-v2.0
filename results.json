@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T18:38:26Z",
- "run_id": "49147988483",
- "sha": "2f1d3cc7e84f93be97d28520523b9728fd2b3f01",
+ "time": "2026-12-13T18:44:15Z",
+ "run_id": "49148592031",
+ "sha": "1a1d0eb5d4ba21b543ba2d86f918ed3c00a29853",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
-   "tail": "team structure: 8 lanes, 80 checks, 27 jobs, 0 violations",
-   "run_id": "49147988483",
+   "wall": 0.04,
+   "tail": "team structure: 8 lanes, 81 checks, 27 jobs, 0 violations",
+   "run_id": "49148592031",
    "carried": false
   },
   {
@@ -885,6 +885,20 @@
    "tail": "      mean       P   P   -   P   P   P   -   -   -\n      var        P   P   -   -   P   P   -   -   -\n      h_eff*     P   P   -   P   P   P   -   P   -\n  PASS B2 bidegrees (source weight, scale dimension): chi (1,-1), m1 (1,1), m2 (1,2), kappa (-1,1), mean (0,1), var (0,2)\n  PASS B3 among the six, exactly two minimal axiom sets select a single observable, and they select DIFFERENT ones: {CL-int} -> normalized mean; {CL-ext, RG-W} -> static compliance. No other single axiom selects exactly one\n  PASS B4 none of the six is scale-invariant (RGi) and none is a function of LSZ pole data (P)\n  PASS B5 none of the six is both static-RG invariant and source-normalisation invariant\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 1+2 (symbolic)\n  PASS C1 block-inverse identity (H^-1)_ss = (H/H_hh)^-1, generic symmetric 3x3, split 2+1 (symbolic)\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 2x2 instance\n  PASS C2 m0 and m_-1 preserved by static reduction of the exact 5x5 instance\n  PASS C3 on H=[[2,1],[1,2]], b=e1 ((H^k)_11 = (3^k+1)/2 vs reduced (3/2)^k), among m_k, k=-3..3, exactly m_-1 and m_0 survive static reduction\n  PASS C4 the archived measure reduces (onto the source line) to m0*delta(h_eff), h_eff = m0/chi = 80916668/4356285 (source-weighted harmonic mean of the poles)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (1,1)\n  PASS C5 (t,s) maps (8,8712570/20229167) to (3/7,11/2)\n  PASS C5 (t,s) maps (1,1) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (1,1) to (3/7,11/2)\n  PASS C5 (t,s) maps (3/7,11/2) to (8,8712570/20229167)\n  PASS C5 (t,s) maps (3/7,11/2) to (1,1)\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('266/15', '4') and ('1', '1')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('389/20', '2') and ('5', '7/3')\n  PASS C6 equal (m0, m_-1) with lowest-pole data ('1/2', '9') and ('40', '1/5')\n  PASS C7 on Q82 orbit 1, h_eff(c) = 72*(c + 12)*(3*c + 40)*(11*c + 120)/(1691*c**2 + 40800*c + 244800); chi(c) strictly decreasing in c, so h_eff(c) is strictly increasing (h_eff(0) = 288/17): its value is fixed only once the chronology coefficient c is\n  PASS C8 h_eff(c) is non-constant in c\n  PASS C9 the mean-value cluster property also holds for h_eff (p=-1) and the RMS power mean (p=2); on the archived data the three differ (1117/60, 80916668/4356285, sqrt(500201/1440)), so CL-int does not select outside the six",
    "run_id": "49143487570",
    "carried": true
+  },
+  {
+   "id": "s3.p8_kl_batch_wave1",
+   "lane": "s3",
+   "problem": "P3.3",
+   "claim": "computation",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-13_s3_p8_kl_batch_wave1",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 0.04,
+   "tail": "  ok   rejects one uncovered slab\n  ok   rejects a slab at another delta\n  ok   rejects a THEOREM on a wider range\n  ok   rejects a failed final line\n[5] LEDGER: what the eight jobs add, and the exact remainder\n  ok   the eight job ranges tile [-47/64, -9/16]\n  ok   44 certified slabs, all of width 1/256: 28 at delta 1/8 (a1..a7), 16 at delta 1/256 (a8)\n  ok   U read from s3.p8_kl_slab_farm_batch = [-1147/1280, -7/8] u [-111/128, -3/4] u [-47/64, -1/2]\n  ok   U' = U minus [-47/64, -9/16] = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2], |U'| = 257/1280\n  ok   certified part of [-9/10, -1/2] by executed runs (CI ledger + farm): [-9/10, -1147/1280] u [-7/8, -111/128] u [-3/4, -9/16]\n  ok   the 14 jobs not yet recorded tile U' exactly: a9, b1, b2, b3, b4, b5, b6, b7, b8, b9, c1, c2, c3, c4\n[6] OBSERVATION (not a proof step): farm (Python 3.12) vs sandbox probe P2 (Python 3.13)\n  ok   a8 slab [-5/8, -159/256] rest part: 2706467 boxes, the same count as sandbox probe P2 (deterministic cover)\n  ok   box counts fall strictly as beta rises: rest and strip over the 28 delta-1/8 slabs (rest 2732409 -> 1848021, strip 1446015 -> 1049109), rest over the 16 delta-1/256 slabs\n  ok   per-box rates (boxes/s) rank the seven delta-1/8 jobs identically for rest (4226..8418) and strip (433..801): a6 < a1 < a3 < a7 < a5 < a4 < a2; the rate is the runner's, the box count the slab's\n      cost per 1/256 slab on the farm (s; rest / strip):\n      s3-p8kl-a1: [-47/64, -23/32] delta 1/8: 4 slabs, rest 472, strip 2646, wall 12905\n      s3-p8kl-a2: [-23/32, -45/64] delta 1/8: 4 slabs, rest 299, strip 1680, wall 8216\n      s3-p8kl-a3: [-45/64, -11/16] delta 1/8: 4 slabs, rest 407, strip 2341, wall 11404\n      s3-p8kl-a4: [-11/16, -43/64] delta 1/8: 4 slabs, rest 275, strip 1559, wall 7642\n      s3-p8kl-a5: [-43/64, -21/32] delta 1/8: 4 slabs, rest 320, strip 1727, wall 8546\n      s3-p8kl-a6: [-21/32, -41/64] delta 1/8: 4 slabs, rest 472, strip 2558, wall 12683\n      s3-p8kl-a7: [-41/64, -5/8] delta 1/8: 4 slabs, rest 319, strip 1862, wall 9139\n      s3-p8kl-a8: [-5/8, -9/16] delta 1/256: 16 slabs, rest 395, strip 70, wall 7844\nALL CHECKS PASSED: s3.p8_kl_batch_wave1 (the farm record of s3-p8kl-a1..a8 is exact; the law holds, as executed on the farm, for every real beta in [-47/64, -9/16]; remainder U' = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2])",
+   "run_id": "49148592031",
+   "carried": false
   },
   {
    "id": "s3.p8_kl_slab_farm_batch",
