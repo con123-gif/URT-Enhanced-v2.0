@@ -6,7 +6,7 @@
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
 - Executed: sandbox 2026-12-13 (exit 0, 36 s, 345 named checks (109 distinct), chained on `s4.centraliser_w_colour_3form`,
-  which is re-executed in full); team CI: see the lane notebook / final message
+  which is re-executed in full); team CI run 49113382281 (commit dd20b26): PASS, this check 20.73 s
 - Check: `s4.native_3forms_colour_pencil`
 
 ## Question (directive)

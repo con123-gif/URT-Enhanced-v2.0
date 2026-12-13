@@ -180,7 +180,8 @@
 - Evidence: check `s4.native_3forms_colour_pencil`, 345 named checks (109 distinct).
   - Exact over ℚ(√5) (flint KM, Q5), chained on `s4.centraliser_w_colour_3form`, which is re-executed in full.
   - Executed in the sandbox (exit 0, 36.1 s) and through `team_ci.py run --only` (pass, 33.57 s).
-  - Team CI: see the final message.
+  - Team CI run https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49113382281 (commit dd20b26): PASS, this
+    check 20.73 s; all s4 checks pass.
 - Dead ends:
   - A single orbit type (or θ₁, θ₂, τ) as the native source of c_C: Th 2 closes it.
   - Pointwise product × equivariant operators, and any P-even form: always 0 on K.
