@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T08:38:30Z · [run 49088048643](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49088048643) · `59d12a2` · push · checkpoint #1550
+2026-12-13T08:40:52Z · [run 49088256513](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49088256513) · `1524fca` · push · checkpoint #1551
 
-67 checks · 1 run now · 67 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+68 checks · 2 run now · 68 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1544 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1545 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 13 | 1.76s |
@@ -38,6 +38,7 @@
 | s1 | `s1.v61_t_tie_holonomy_pole` | P1.3 | classification | yes | ✅ pass ↻ | 21 | 18.84s |
 | s1 | `s1.v61_tied_link_rp` | P1.3 | classification | yes | ✅ pass ↻ | 14 | 2.12s |
 | s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass ↻ | 22 | 14.1s |
+| s2 | `s2.gate_a_base_slot_obstruction` | P2.3 | obstruction | yes | ✅ pass | 1 | 24.72s |
 | s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 21 | 31.34s |
 | s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 11 | 77.0s |
 | s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass ↻ | 13 | 7.24s |

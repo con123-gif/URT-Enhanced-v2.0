@@ -1,0 +1,60 @@
+Part 1: 2I exactly, the six axes, A and N = N_S6(A)
+  ok   2I: 120 distinct icosians
+  ok   closed under the Hamilton product (exact)
+  ok   element orders of 2I
+  ok   six C10 subgroups = the six five-fold axes
+  ok   A = Inn(2I) on the axes (60, even); N = N_S6(A) (120)
+  ok   odd coset N - A: 10 x 2^3, 20 six-cycles (FT's), 30 x 4.1^2
+Part 2: Q55's carrier: C_phi, z, base cosets, axes, the icosahedron and the hemi-icosahedron F3
+  ok   C_phi = {Re g = phi/2}: 12 elements of order 10 (Q55's class)
+  ok   C' = {Re g = -1/(2 phi)}: the other 12 elements of order 10
+  ok   z in C_phi, <z> of order 10
+  ok   12 base cosets q<z> (Q55's 12 sites)
+  ok   the axis is constant on each coset
+  ok   each axis carries exactly two base vertices (an antipodal pair)
+  ok   axis(h x) = h axis(x) h^-1 for all h, x (left translation acts on the axes by conjugation)
+  ok   base graph of C_phi: 12 vertices, degree 5, 30 edges (Q55's icosahedron)
+  ok   no edge joins the two vertices of one axis
+  ok   exactly 20 triangles (the faces)
+  ok   the 20 faces lie over exactly 10 axis triples, two (antipodal) faces each: the hemi-icosahedron F3
+  ok   A has exactly two orbits on the 20 axis triples: F3 and its complement
+  ok   every element of N - A maps F3 onto its complement
+  ok   Stab_S6(F3) = A exactly (the hemi-icosahedron's automorphism group, 60)
+Part 3: Theorem A, the trace invariants of W and the axis action of its commutant
+  ok   second order is S6-blind: Tr(E_a W E_b W) = 12 for every a != b (each pair of axes joined by 2 edges)
+  ok   t_W(a,b,c) = Tr(E_a W E_b W E_c W) = -14 on every ordering of the 10 triples of F3, 0 on the other 10
+  ok   sheet n = +2: t_n = Tr(E_a L_n E_b L_n E_c L_n) = -phi^4 on F3 (real), 0 off F3
+  ok   sheet n = -2: t_n = Tr(E_a L_n E_b L_n E_c L_n) = -phi^4 on F3 (real), 0 off F3
+  ok   sheet n = +4: t_n = Tr(E_a L_n E_b L_n E_c L_n) = -phi^-4 on F3 (real), 0 off F3
+  ok   sheet n = -4: t_n = Tr(E_a L_n E_b L_n E_c L_n) = -phi^-4 on F3 (real), 0 off F3
+  ok   lambda(h) commutes with R(g), g in C_phi + {z}: it commutes with L_600 and every Pi_n, hence with W
+  ok   lambda(h) maps the sites of axis a onto those of h.a: it permutes the E_a by the conjugation action
+  ok   the axis permutations realised by left translations are exactly A (60)
+  ok   t_W is invariant under every realised permutation (as the proof requires: X^-1 W X = W)
+Part 4: Theorem B, characters: W separates 3 from 3' (exact, Q(zeta_5) and Q(phi))
+  ok   chi_3 = 4 Re^2 - 1 and its Galois conjugate chi_3' are distinct irreducible characters of 2I (exact)
+  ok   chi_3(C_phi) = phi, chi_3'(C_phi) = 1 - phi = -1/phi
+  ok   L_600 = 12 - 4 phi = 10 - 2 sqrt5 on the 3-isotypic part, 8 + 4 phi = 10 + 2 sqrt5 on the 3'-isotypic part
+  ok   Frobenius: 3 occurs once in sectors +-2 and not in +-4; 3' once in +-4 and not in +-2
+Part 5: Theorem C, Aut(2I): the outer class is realised on C[2I] only by Galois-twisting the kinetic
+  ok   2I = <z, t> with t of order 4
+  ok   |Aut(2I)| = 120 (generators of orders 10 and 4, images enumerated, homomorphism checked)
+  ok   60 automorphisms fix the class C_phi, the other 60 map it onto C'
+  ok   on the axes: the C_phi-fixing ones give exactly A, the C_phi-moving (outer) ones exactly N - A
+  ok   10 outer automorphisms preserve <z> (z -> z^3 or z^7): their permutation operators U_alpha preserve the base fibration
+  ok   the 10 fibration-preserving outer automorphisms act on the axes by the 10 odd elements of type 4.1^2 fixing <z>'s axis
+  ok   U_alpha maps the sites of axis a onto those of alpha(a): it permutes the E_a by an element of N - A
+  ok   U_alpha A_600 U_alpha^-1 = sum over C' of R(g) =: A'_600 != A_600: U_alpha intertwines W with its Galois twin W'
+  ok   z -> z^3 or z^7 permutes the charge sectors {+-2, +-4} among themselves (n -> 7n or 3n mod 10)
+  ok   the twin W' (class C', same sectors) has t_W' = -14 exactly on the complement of F3, 0 on F3
+  ok   every fibration-preserving U_alpha maps the class sum over C_phi + C' to itself (the two classes swap)
+  ok   W_sym: lambda(h) and lambda(h) U_alpha commute with it, permute the E_a, and realise exactly N on the axes (all 20 six-cycles and all 10 odd involutions included)
+  ok   W_sym's triangle trace is 4 on every ordered triple: S6-blind, so it gives no upper bound; only 'contains N' is certified for W_sym (whether more of S6 occurs is open)
+  ok   Theorem A on the realised operators: their axis permutations lie in Stab(F3) = A (the general case is the trace-invariance proof; its inputs supp t_W = F3 and Stab(F3) = A are executed above)
+Part 5b: the URT map x -> 2x + phi^-2 read in Z[phi]/(sqrt5) = F_5 (archived 2026-11-12 observation, now executed)
+  ok   F_5: phi = 3, phi^-2 = 4; PGL(2,5) (120) > PSL(2,5) (60) on the six points of P^1(F_5)
+  ok   x -> 2x + 4 lies in PGL(2,5) - PSL(2,5) (det 2, a non-square) with cycle type 4.1^2: odd, but neither a six-cycle nor an involution; its square is in PSL
+Part 6: consolidation, the constituent certificates re-executed unmodified
+  ok   2026-12-07_s2_gate_a_frame_rule/certificate.py exit 0 in 22.8 s: PASS-local: 37 checks in 22.4 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; 
+  ok   2026-12-13_s2_gate_a_ft_native_six_cycle/certificate.py exit 0 in 1.7 s: certificate: 48 checks passed, 0 failed, 1.6 s
+certificate: 52 checks passed, 0 failed, 24.7 s (sandbox or CI, wherever this ran). Q55's kinetic W confines every axis action to A; FT's six-cycle (N - A) moves W to its Galois twin.
