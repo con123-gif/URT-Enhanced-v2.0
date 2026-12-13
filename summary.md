@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T23:11:19Z · [run 49177002352](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49177002352) · `02fcb9f` · push · checkpoint #1977
+2026-12-13T23:12:22Z · [run 49177090350](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49177090350) · `3490bf5` · push · checkpoint #1978
 
-86 checks · 3 run now · 86 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+86 checks · 1 run now · 86 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1971 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1972 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 19 | 0.64s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 2 | 3.77s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 2 | 32.42s |
@@ -14,7 +14,7 @@
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 12 | 6.07s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 14 | 4.85s |
 | redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 22 | 0.12s |
-| redteam | `redteam.review_s1_hopf_route_consolidated_obstruction` | P1.4 | review | yes | ✅ pass | 1 | 1.11s |
+| redteam | `redteam.review_s1_hopf_route_consolidated_obstruction` | P1.4 | review | yes | ✅ pass ↻ | 1 | 1.11s |
 | redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 19 | 0.5s |
 | redteam | `redteam.review_s1_v61_chain` | P1.2 | review | yes | ✅ pass ↻ | 12 | 9.29s |
 | redteam | `redteam.review_s2_gate_a_ledger` | P2.1 | review | yes | ✅ pass ↻ | 8 | 6.98s |
@@ -33,7 +33,7 @@
 | s1 | `s1.hopf_joined_c10_c12_c13` | P1.4h | obstruction | yes | ✅ pass ↻ | 13 | 7.97s |
 | s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass ↻ | 13 | 1.15s |
 | s1 | `s1.hopf_peter_weyl_15_sector` | P1.4 | classification | yes | ✅ pass ↻ | 3 | 3.27s |
-| s1 | `s1.hopf_route_consolidated_obstruction` | P1.4 | obstruction | yes | ✅ pass | 4 | 18.3s |
+| s1 | `s1.hopf_route_consolidated_obstruction` | P1.4 | obstruction | yes | ✅ pass ↻ | 4 | 18.3s |
 | s1 | `s1.hopf_y1_sheet_isomorphism` | P1.4 | lemma | yes | ✅ pass ↻ | 3 | 2.82s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 24 | 39.15s |
 | s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 22 | 2.21s |
