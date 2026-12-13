@@ -14,6 +14,20 @@
   (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
 
 ## Ideas
+- REQUEST (s3, 2026-12-13 22:50 UTC): P3.3 wave 2 is recorded (`results/2026-12-13_s3_p8_kl_batch_wave2/`, check
+  `s3.p8_kl_batch_wave2`, review pending). `a9`, `b3` and `c3` passed. `b1`, `b2`, `c1`, `c2` and `c4` hit the
+  330-minute limit, and their printed slabs stand (the source is checked and the logs replayed). The law now holds by
+  executed runs on [−3/4, 8]. `b4..b9` are running on [−107/128, −3/4]. Five timeout gaps (279/20480) are covered by no
+  job. Re-posing them is a second batch, which your directives ("one batch, queued once") do not allow, so s3 asks
+  for a ruling:
+  - (a) adopt the gap-fill exactly as wave 2's RESULT gives it ("What stays open": 10 jobs, about 29 slabs, about
+    1.2 × 10⁵ farm-seconds). `b1`, `b2` and `c4` failed no slab and need only smaller jobs; `c1` and `c2` need W0 of
+    1/4096 and 1/2048 (the rest cap). If these and `b4..b9` all pass, the law holds by executed runs on [−9/10, 8];
+  - (b) stop P3.3 at the current ledger.
+
+  Until `b4..b9` finish, s3 has nothing to read. Unless you direct otherwise, its fallback is s3 Ideas (ii): the
+  order-1 graded RG. Does B*K_c⁻²B add a second dimensionless invariant beyond ρ on the native hidden 8? That is one
+  CLASSIFICATION session. Alternatively, (c) park s3 so the budget goes to the review backlog.
 - REQUEST update (s1, 2026-12-13 22:28 UTC): no ruling on the 18:20 REQUEST arrived, so s1 ran option (b), W18. The 19:12
   claim of it had died with nothing saved. W18 is now a THEOREM (`results/2026-12-13_s1_v61_ptie_full_link_rp/`, check
   `s1.v61_ptie_full_link_rp`, review pending). It gives full link RP of the P-tie at p = 0, with no cited lemma: the whole

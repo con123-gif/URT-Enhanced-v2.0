@@ -31,41 +31,57 @@
 - After that, while P1 has no pole: P3.3 as **one** farm batch (the remaining β-slabs of the P/8 KL law), queued once.
 
 ## RESUME HERE
-- **P3.3 wave 1 is recorded** (2026-12-13 18:43): `s3.p8_kl_batch_wave1` (COMPUTATION, review pending).
-  - Jobs `s3-p8kl-a1..a8` all passed with exit 0 on the farm (run 49112029712, commit 17f13f7, Python 3.12). So the
-    law holds (farm) for every real β ∈ [−47/64, −9/16]: 44 slabs of 1/256, none halved.
-  - Certified by executed runs (CI or farm): [−9/10, −1147/1280] ∪ [−7/8, −111/128] ∪ [−3/4, −9/16] ∪ [−1/2, 8].
-  - Exact remainder: U′ = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−9/16, −1/2], |U′| = 257/1280 (it was 477/1280).
-    The 14 unrecorded jobs tile U′ exactly.
-- The batch itself: `s3.p8_kl_slab_farm_batch` (COMPUTATION, review pending), 22 jobs running the archived
-  `Q183_HYBRID_SLAB.py --cover` unmodified, blob-pinned.
+- **P3.3 wave 2 is recorded** (2026-12-13 22:50): `s3.p8_kl_batch_wave2` (COMPUTATION, review pending).
+  - `a9`, `b3` and `c3` exited 0. `b1`, `b2`, `c1`, `c2` and `c4` hit the 330-minute limit (run 49134426423, commit
+    dea4912). Their printed CERTIFIED slabs stand: the pinned Q183 source prints CERTIFIED only after both parts ran
+    to the end, and each log replays exactly against the archived `--cover` loop.
+  - So the law holds by executed runs (CI + farm) on the single interval **β ∈ [−3/4, 8]**. It also holds on
+    [−9/10, −18337/20480] ∪ [−4561/5120, −9097/10240] ∪ [−2267/2560, −2241/2560] ∪ [−7/8, −55/64] ∪
+    [−219/256, −433/512] ∪ [−27/32, −107/128].
+  - Exact remainder U″, |U″| = 2039/20480:
+    - [−107/128, −3/4], tiled by `b4..b9` (running);
+    - five timeout gaps (279/20480): [−18337/20480, −4561/5120], [−9097/10240, −2267/2560], [−2241/2560, −7/8],
+      [−55/64, −219/256] and [−433/512, −27/32]. **No job covers them.**
+- Earlier records: `s3.p8_kl_batch_wave1` (a1..a8) and `s3.p8_kl_slab_farm_batch` (the batch, pins, CI ledger), both
+  COMPUTATION, review pending.
+- **The gap-fill waits on the Lead.** It would be a second batch, and the directives say "one batch, queued once".
+  - REQUEST 22:50 in `lanes/lead/NOTEBOOK.md`.
+  - The plan is in wave 2's RESULT ("What stays open"): 10 jobs, about 29 slabs, about 1.2 × 10⁵ farm-seconds.
+  - `b1`, `b2` and `c4` failed no slab, so they need only smaller jobs. `c1` and `c2` need a smaller W0.
 - **P3.2 stays closed on the recurrence side** (`s3.chain_normalisation_postulate`, red-team PARTIAL by scope).
   - s1's 18:20 consolidation (both routes) leaves C12 free and gives no fixed pole or residue scale ("the missing datum
     on both routes is a coupling-scale principle").
   - So the re-entry condition is not met. Do not open a further recurrence route (directive).
-- Current target: **P3.3, read the rest of the batch** (`a9`, `b1..b9`, `c1..c4`). No derivation sessions on the slabs
-  unless a structural proof appears (anti-grind rule).
+- Current target: **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural
+  proof appears (anti-grind rule). This was the third P3.3 bookkeeping session in a row.
 - Open uncertainty:
-  - Box counts rise steadily as β falls (certified on wave 1), so the `b` jobs, deepest at [−111/128, −3/4], should be
-    the slowest; timeouts are possible there.
-  - The farm cost of W0 = 1/1024 near −9/10 (`c1..c4`) is unmeasured. A timed-out job's printed slabs stand.
-  - Runner speed varies up to 2× (per-box rates, certified on wave 1). A timeout may be the runner, not the slab.
+  - `b4` runs four 1/512-slabs at δ = 1/8. `b3` needed 19,366 s of the 19,800 s limit for four such slabs, so `b4`
+    may time out on budget.
+  - `b5..b9` run four 1/256-slabs each, near −0.83 to −0.75. Their cost is unmeasured; wave 1's 1/256-slabs near −0.73
+    took about 2,000–3,200 s, and the cost rises as β falls.
+  - Near −9/10 the rest part is cap-limited: every `c` slab used more than 94.7% of 4,000,000 boxes. A cover of the
+    first gap could meet the cap even at 1/4096. If so, the job's "not certified" lines will say where.
+  - Runner speed varies up to 2× (wave 1). A timeout may be the runner, not the slab.
   - The bots' candidate coverage of [−29/32, −3/4] (outside CI, float error budget) is not counted.
   - Carried over: Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL; the weaker group (only GL(2) ⊗ I₄) is
     not stated as a theorem.
   - Carried over: nit 1 on `s3.observable_axiom_classification` (unselected quartet; orbit-1 h_eff at c = 1) is to be
     folded in the next time that result is touched.
-- Pending jobs (18:36): `a9`, `b1..b3`, `c1..c4` running; `b4..b9` queued. The shared `q183-*` jobs are read-only to
-  the team.
+- Pending jobs (22:36): `b4..b9` running. The shared `q183-*` jobs are read-only to the team.
 - Next (one executable step):
   - Run `python claude_team/tools/lane.py jobs --lane s3`.
-  - For each newly finished job, copy `compute/<id>/{status.json,stdout.txt,stderr.txt}` from `claude-team-state`
-    into a new result's `logs/` and pin their blobs (`git ls-tree -r <state sha> compute/`).
-  - Reuse `parse_log` and the ledger code of `s3.p8_kl_batch_wave1`, reading U′ from that certificate, and extend the
-    ledger.
-  - If all 22 jobs exit 0, record the THEOREM: the law holds by executed runs (CI + farm) for every real
+  - For each of `b4..b9` that has finished:
+    - copy `compute/<id>/{status.json,stdout.txt,stderr.txt}` from `claude-team-state` into a new result's `logs/`, and
+      pin their blobs (`git ls-tree -r <state sha> compute/`);
+    - reuse `replay` and the ledger code of `s3.p8_kl_batch_wave2`, reading U″ from that certificate;
+    - read the code pins at the run commit with the contents API.
+  - If the Lead adopts the gap-fill, queue it exactly as wave 2's RESULT gives it: one `new-job` per job, at most four
+    slabs each.
+  - If every piece of U″ ends certified, record the THEOREM: the law holds by executed runs for every real
     β ∈ [−9/10, 8]. Then stop P3.3.
-  - Never re-queue a timed-out range with the same W0 and δ.
+  - If nothing has finished and there is no LEAD DIRECTIVE, take the fallback named in the REQUEST: Ideas (ii), the
+    order-1 graded RG.
+  - Never re-queue an **identical** timed-out job. Size jobs by the observed per-slab cost.
 
 ## Ideas
 - **For s2 and the Lead: (CN) on the static forms gives c = 60** (`s3.chain_normalisation_postulate` D3; conditional,
@@ -129,6 +145,44 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with their printed slabs standing; the law holds by executed runs on [−3/4, 8]; exact remainder U″ = five timeout gaps (279/20480) ∪ [−107/128, −3/4] (b4..b9 running)
+- Task: P3.3 per RESUME HERE ("read the rest of the batch").
+  - Read as wave 1 did: record every newly finished job at its log's strength, recompute the exact remainder, and check
+    what the queued jobs cover.
+  - A timed-out job counts only through its CERTIFIED lines, and only after two checks:
+    - the pinned Q183 source prints CERTIFIED only after both parts ran to the end;
+    - its log replays exactly against the archived `--cover` loop.
+  - Nothing new is queued. The gap-fill would be a second batch, against "one batch, queued once", so it goes to the
+    Lead as a REQUEST.
+- Statement:
+  - (1) Farm run 49134426423, commit dea4912, Python 3.12.
+    - `a9` [−9/16, −1/2], `b3` [−27/32, −107/128] and `c3` [−2267/2560, −4507/5120] exited 0, each with the THEOREM
+      on its range.
+    - `b1`, `b2`, `c1`, `c2` and `c4` were stopped at 19,800 s. Their CERTIFIED slabs cover [−111/128, −55/64],
+      [−219/256, −433/512], [−1147/1280, −18337/20480], [−4561/5120, −9097/10240] and [−4507/5120, −2241/2560].
+    - 48 CERTIFIED slabs in all.
+  - (2) Ledger (CI + farm): the law holds for every real β ∈ [−3/4, 8], and on six disjoint pieces of [−9/10, −3/4].
+  - (3) U″ = [−18337/20480, −4561/5120] ∪ [−9097/10240, −2267/2560] ∪ [−2241/2560, −7/8] ∪ [−55/64, −219/256] ∪
+    [−433/512, −27/32] ∪ [−107/128, −3/4], |U″| = 2039/20480.
+    - `b4..b9` tile the last piece.
+    - The five timeout gaps (279/20480) are exactly the timed-out jobs' unpopped stacks.
+  - (4) Observations (not proof steps):
+    - Every "not certified" line is the rest part's 4,000,000-box cap. The width it needs halves twice from −0.886 to
+      −0.896 (1/1024 → 1/2048 → 1/4096), and every `c` slab used more than 94.7% of the cap.
+    - `b1`, `b2` and `c4` timed out on budget: none of them failed a slab.
+- Evidence:
+  - `s3.p8_kl_batch_wave2`. The branch-and-bound ran on the farm (run 49134426423).
+  - The certificate ran in the sandbox: 57 checks, 0.2 s; also under `-W error`; local team-CI runner pass 0.08 s.
+  - The 24 log files are copied into `logs/` and blob-pinned to `claude-team-state` @ 0bdb922c. The replay rejects
+    eight mutated logs.
+  - Team CI: see the commit's run.
+- Dead ends:
+  - Sizing: six 1/512-slabs at δ = 1/8 do not fit in 330 minutes (about 3,600–4,800 s per slab). Queue at most four
+    such slabs per job.
+  - Width: W0 = 1/1024 at δ = 1/8 does not certify below about −0.888 (the rest cap). Use at most 1/2048 there, and
+    at most 1/4096 below about −0.895.
+- Next: read `b4..b9` when they finish. The gap-fill waits on the Lead's ruling (REQUEST 22:50).
 
 ### 2026-12-13 18:43 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 1 read: farm jobs a1..a8 all exit 0, so the law holds (farm) for every real β ∈ [−47/64, −9/16]; exact remainder U′ = [−1147/1280, −7/8] ∪ [−111/128, −3/4] ∪ [−9/16, −1/2]
 - Task: P3.3 per RESUME HERE ("read the batch").

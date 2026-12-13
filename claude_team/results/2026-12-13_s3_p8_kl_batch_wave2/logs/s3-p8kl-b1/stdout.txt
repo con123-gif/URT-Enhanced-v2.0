@@ -1,0 +1,5 @@
+[0] Q179 (runs Q178, Q177, Q168..Q165), Q173, Q172 (runs Q169) and Q181 executed unmodified; all assertions passed (412 s)
+    slab [-111/128, -443/512] CERTIFIED (delta 1/8): rest 3945471 boxes 656 s (cube 42198); strip 2005713 boxes 3306 s
+    slab [-443/512, -221/256] CERTIFIED (delta 1/8): rest 3935957 boxes 656 s (cube 42887); strip 1990529 boxes 3276 s
+    slab [-221/256, -441/512] CERTIFIED (delta 1/8): rest 3908113 boxes 652 s (cube 42809); strip 1976373 boxes 3235 s
+    slab [-441/512, -55/64] CERTIFIED (delta 1/8): rest 3874395 boxes 645 s (cube 42631); strip 1964345 boxes 3209 s

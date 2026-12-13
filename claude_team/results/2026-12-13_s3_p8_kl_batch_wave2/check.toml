@@ -1,0 +1,7 @@
+id = "s3.p8_kl_batch_wave2"
+lane = "s3"
+problem = "P3.3"
+claim = "computation"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

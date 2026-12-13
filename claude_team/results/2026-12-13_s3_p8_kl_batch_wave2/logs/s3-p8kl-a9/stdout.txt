@@ -1,0 +1,20 @@
+[0] Q179 (runs Q178, Q177, Q168..Q165), Q173, Q172 (runs Q169) and Q181 executed unmodified; all assertions passed (420 s)
+    slab [-9/16, -143/256] CERTIFIED (delta 1/256): rest 1969471 boxes 327 s (cube 14770); strip 47049 boxes 68 s
+    slab [-143/256, -71/128] CERTIFIED (delta 1/256): rest 1952167 boxes 335 s (cube 15849); strip 46729 boxes 67 s
+    slab [-71/128, -141/256] CERTIFIED (delta 1/256): rest 1906577 boxes 324 s (cube 14638); strip 46375 boxes 67 s
+    slab [-141/256, -35/64] CERTIFIED (delta 1/256): rest 1870739 boxes 318 s (cube 14573); strip 46715 boxes 67 s
+    slab [-35/64, -139/256] CERTIFIED (delta 1/256): rest 1841469 boxes 310 s (cube 13701); strip 46207 boxes 66 s
+    slab [-139/256, -69/128] CERTIFIED (delta 1/256): rest 1810901 boxes 313 s (cube 13606); strip 45881 boxes 66 s
+    slab [-69/128, -137/256] CERTIFIED (delta 1/256): rest 1779135 boxes 300 s (cube 13433); strip 45667 boxes 66 s
+    slab [-137/256, -17/32] CERTIFIED (delta 1/256): rest 1746209 boxes 299 s (cube 11751); strip 45877 boxes 65 s
+    slab [-17/32, -135/256] CERTIFIED (delta 1/256): rest 1717705 boxes 289 s (cube 11660); strip 45845 boxes 64 s
+    slab [-135/256, -67/128] CERTIFIED (delta 1/256): rest 1689321 boxes 287 s (cube 11571); strip 45559 boxes 64 s
+    slab [-67/128, -133/256] CERTIFIED (delta 1/256): rest 1663735 boxes 283 s (cube 10778); strip 45525 boxes 65 s
+    slab [-133/256, -33/64] CERTIFIED (delta 1/256): rest 1636125 boxes 280 s (cube 11297); strip 45085 boxes 63 s
+    slab [-33/64, -131/256] CERTIFIED (delta 1/256): rest 1611535 boxes 271 s (cube 11208); strip 44755 boxes 63 s
+    slab [-131/256, -65/128] CERTIFIED (delta 1/256): rest 1606281 boxes 273 s (cube 14298); strip 44665 boxes 62 s
+    slab [-65/128, -129/256] CERTIFIED (delta 1/256): rest 1583859 boxes 267 s (cube 14514); strip 44705 boxes 63 s
+    slab [-129/256, -1/2] CERTIFIED (delta 1/256): rest 1560535 boxes 265 s (cube 13737); strip 44417 boxes 62 s
+[3] HYBRID COVER of [-9/16, -1/2] (delta 1/256): 16 slabs certified, 0 uncovered: 
+[3] THEOREM: for every real beta in [-9/16, -1/2] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta
+ALL CHECKS PASSED: Q183 cover (6199 s)
