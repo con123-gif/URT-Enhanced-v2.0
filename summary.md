@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T13:11:12Z · [run 49113578870](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49113578870) · `62244ee` · push · checkpoint #1692
+2026-12-13T13:12:40Z · [run 49113690920](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49113690920) · `24c553d` · push · checkpoint #1693
 
-73 checks · 1 run now · 73 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+73 checks · 2 run now · 73 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1686 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1687 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 1 | 27.84s |
@@ -73,7 +73,7 @@
 | s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 19 | 1.73s |
 | s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 21 | 1.6s |
 | s4 | `s4.ih_selection_face_su2` | P4.3 | classification | yes | ✅ pass ↻ | 15 | 2.77s |
-| s4 | `s4.native_3forms_colour_pencil` | P4.3 | classification | yes | ✅ pass ↻ | 1 | 20.73s |
+| s4 | `s4.native_3forms_colour_pencil` | P4.3 | classification | yes | ✅ pass | 2 | 23.73s |
 | s4 | `s4.pencil_generation_with_w` | P4.3 | classification | yes | ✅ pass ↻ | 11 | 11.6s |
 | s4 | `s4.pencil_jump_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 12 | 5.82s |
 | s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 13 | 40.18s |
