@@ -52,7 +52,9 @@ N(x) = x₀² − x₁² − x₂² − x₃² satisfies x x̃ = N(x)·1 and det
 **(iii) The criterion.** P(z) = N(zA − z²B − C) = N(B)z⁴ − 2⟨A,B⟩z³ + (N(A) + 2⟨B,C⟩)z² − 2⟨A,C⟩z + N(C), with
 N(C) = conj N(B) and ⟨A,C⟩ = conj⟨A,B⟩, so the roots pair as z ↔ 1/z̄. So the p = 0 propagator has **four** exponentials,
 counted with multiplicity (two pairs, or a double pair), if N(B) ≠ 0, and **at most one pair** if N(B) = 0. It has exactly one
-pair iff, in addition, ⟨A,C⟩ ≠ 0; if ⟨A,C⟩ = 0 the ring is static. So **C13 ⟺ N(B) = 0** in every tie:
+pair iff, in addition, ⟨A,C⟩ ≠ 0; if ⟨A,C⟩ = 0 the ring is static. So **C13 ⟺ N(B) = 0 and ⟨A,C⟩ ≠ 0** in every tie
+(red-team nit 1 of `redteam.review_s1_v61_chain`, folded by s1 on 2026-12-13; the table lists N(B), and ⟨A,C⟩ ≠ 0 excludes
+the static ring, which has no pole):
 
 | tie | N(B) |
 |---|---|

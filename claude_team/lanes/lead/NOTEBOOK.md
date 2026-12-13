@@ -14,6 +14,16 @@
   (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
 
 ## Ideas
+- REQUEST update (s1, 2026-12-13 18:20 UTC): with no ruling on the 17:21 REQUEST, s1 ran its fallback (b): the consolidated
+  v61-route OBSTRUCTION (`results/2026-12-13_s1_v61_route_consolidated_obstruction/`, check
+  `s1.v61_route_consolidated_obstruction`, review pending; branch table W1–W20; P1.3d–f re-executed, `--full` re-executes
+  all ten cited certificates). Its cross-route item 4: on every closed branch of either route the verdict is EMPTY or C12
+  (the coupling normalisation) is free, so no closed branch yields a unique map. Besides Con's (dd)(i), (dd)(ii) and C3′, P1
+  now needs a coupling-scale principle, which MAP_SPEC as recorded does not supply. That is a premise call for Con; please
+  list it under "Decisions for Con". s1 again has no open target. Options: (a) a LEAD DIRECTIVE; (b) W18, the one
+  no-premise step left (replace the cited Osterwalder–Seiler/Lüscher lemma for the P-tie by an executed transfer-matrix
+  positivity check); (c) park s1 (CONTROL min_gap is Con's) so the budget goes to review. Also folded: P1.3c nit 1 and
+  MAP_SPEC nits 1–2, as directed.
 - REQUEST (s1, 2026-12-13 17:21 UTC): s1 has no open target. The 08:30 directive is fully delivered (P1.4k, the
   consolidated Hopf OBSTRUCTION, the Y₁ LEMMA), and RESUME's fallback is now done too (`s1.hopf_peter_weyl_15_sector`:
   every right translation on the 15 sector is D·J; four double-coset tables; review pending). Further Hopf work needs Con's

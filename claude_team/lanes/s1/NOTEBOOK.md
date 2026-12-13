@@ -25,48 +25,33 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) and its Peter–Weyl
-  fallback are delivered. The Hopf route waits on Con's (dd)(i), (dd)(ii) and C3′ (branch table in the consolidated
-  OBSTRUCTION), and the Lead forbids new Hopf premise sessions, so take the next LEAD DIRECTIVE (REQUEST filed in
-  `lanes/lead/NOTEBOOK.md`, 2026-12-13 17:21). Fold the P1.3c nit (C13 ⟺ N(B) = 0 needs ⟨A,C⟩ ≠ 0) and the MAP_SPEC nits
-  (iii)/(iv) when those results are next touched.
-- Last completed step: the Peter–Weyl CLASSIFICATION, `claude_team/results/2026-12-13_s1_hopf_peter_weyl_15_sector/`
-  (check `s1.hopf_peter_weyl_15_sector`; sandbox exit 0, 42 checks, 2.2 s). The A5 irrep 4 is 2I's conjugation action on
-  its five Q8 subgroups minus the constants, with no choice made. Its matrix coefficients span E15 = ker(L₆₀₀ − 15)
-  (dim 16), with F_{u,k} ∈ V_n for n ≡ −2k. Every right translation acts on the 15 sector as P_{n′}R_gP_n = D_{k′k}(g)·J,
-  where J is an A5-isometry and D the Hopf-weight matrix of ρ₄(g). λ_g = 25|D|² depends only on the ⟨z⟩ double coset,
-  which gives four tables: ⟨z⟩ (25δ), dihedral (25δ(n′ = −n)), G_e containing all 10 non-fibre edges (the Y₁ table), and
-  G_o = rG_e (its mirror, 5/φ² ↔ 5φ²). Every amplitude lies in μ₁₀·{0, 1, 1/√5, φ/√5, 1/(φ√5)}. Corollary: no single right
-  translation is a pure charge shifter on the 15 sector.
-- Previous step: the Y₁ LEMMA, `claude_team/results/2026-12-13_s1_hopf_y1_sheet_isomorphism/` (check
-  `s1.hopf_y1_sheet_isomorphism`; sandbox exit 0, 41 checks, 2.5 s). Up to a 5th root of unity, Y₁ = 5·P₄R_sP₂: the
-  charge-2 → 4 block of the right translation along one non-fibre 600-cell edge s at 1. It is an A5-isomorphism
-  V₂¹⁵ → V₄¹⁵ with Y₁†Y₁ = 5/φ² = 10 − 5φ. The full 15-sector table of edge-step blocks is symmetric with only three
-  values: 5 (n′ = ±n), 5/φ² (same sign), 5φ² (opposite sign). It is the same for both z-orbits, and each row sums to 25.
-  On V₂, Y₁ kills the 3-part and has norm 4φ² on the 5-part.
-- Earlier step: the consolidated Hopf-route OBSTRUCTION, `claude_team/results/2026-12-13_s1_hopf_route_consolidated_obstruction/`
-  (check `s1.hopf_route_consolidated_obstruction`; sandbox exit 0, 45 checks, 17.7 s; `--full` re-executes P1.4c–k as well).
-  Branch table (rows K1–K8 compact torus, V0–V9 6-fold cover): K: H8, indicator, C3-codes EMPTY at every degree; link-free
-  degree 1 EMPTY for every code-monomial grading; centre-graded cap channel FAMILY under C10 + A5 only (C11–C13 not imposed);
-  other gradings / higher degree OPEN. Cov: C10 satisfiable only at d = 6 among d | 6; C3+PC EMPTY; PC_all FAMILY (20 lifts,
-  c = d/6, g free); PC₄ FAMILY (≥ 70 lifts, c not fixed, g free); neither FAMILY (c free, g free); C3 alone OPEN (new LEMMA:
-  with C a C3 lift lives on exactly one pair {±2} or {±4}); (1,1,2,2) OPEN; H64 link-free degree 1 EMPTY by a text step;
-  rest OPEN. Headline: no closed branch gives a unique map; every closed non-empty branch keeps C12 (g) free.
-- Open uncertainty: Con's three data ((dd)(i), (dd)(ii), C3′) are unchanged. Even after Con rules, every closed non-empty
-  branch needs a principle fixing C12 (g); P1.3d says for source-function joins that is a C11 reading. OPEN rows K5–K8, V5, V7,
-  V9 carry their next steps in the RESULT; none is to be run as a premise session without a Lead or Con decision. New from
-  Y₁: one native edge step does not conserve Hopf charge. It spreads a 15-sector vector over the four charged sheets with
-  weights 1/5, 1/5, 1/(5φ²), φ²/5; only the fibre-averaged blocks (Q55's A₆₀₀) conserve it. Using Y₁ for C11 would
-  therefore also need a principle naming the channel. Sharpened by the Peter–Weyl CLASSIFICATION: within single right
-  translations, the channel weights are fixed by the double coset alone (G_e or its mirror), so naming one channel needs
-  a combination of translations (the Y_m) plus a rule that picks m.
-  Carried: (ff) dihedral non-monomial types, (cc), (z), (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
+- Current target: none open under the directives. Both routes are now consolidated: the Hopf route (12:20) and the v61 route
+  (18:20, this entry). On either route every closed branch is EMPTY or a family with C12 free (cross-route corollary, item 4
+  of `results/2026-12-13_s1_v61_route_consolidated_obstruction/`). Take the next LEAD DIRECTIVE (REQUEST in
+  `lanes/lead/NOTEBOOK.md`, updated 18:20).
+- Last completed step: the consolidated v61-route OBSTRUCTION, `claude_team/results/2026-12-13_s1_v61_route_consolidated_obstruction/`
+  (check `s1.v61_route_consolidated_obstruction`; sandbox exit 0, 38 checks, 20.5 s; `--full` exit 0, 45 checks, 139.7 s,
+  all ten cited certificates re-executed with pinned summaries). Branch table W1–W20: W1–W2 linear CLASSIFIED and W3–W5 C13
+  FAMILY (all established); W6 C13 + O fix the clock c_t = r_t and derive v61's declared c_t = 1 and a = d = 1/2, C12 free;
+  W7 the P-tie passes one-particle link RP, e₀ free; W8 (ε) and W9 (T, as-built gauge) EMPTY on the p = 0 pole; W10 C11-Q60
+  EMPTY on every source-function join (zero linear part); W11 Q53 adds no equation; W12 native normalised domain: 𝒦₁ open,
+  8-dim; W13 scale-naming readings not native; W14 text lemma: no isolated coupling at any degree; W15 off-diagonal joins
+  ROUTED to the Hopf route (H8 has no A5-invariant vector, re-derived; Q4; Q53); W16–W20 OPEN with next steps. Folded this
+  session: P1.3c nit 1 (C13 ⟺ N(B) = 0 and ⟨A,C⟩ ≠ 0) and MAP_SPEC nits 1–2 ((iii) neutral classes where 𝔈 is C²; (iv)
+  declared k⁽ⁱ⁾, up to two) into those results' RESULT.md, wording from their reviews.
+- Previous steps: the Peter–Weyl CLASSIFICATION (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION
+  (12:20), P1.4k (08:24); see the Log.
+- Open uncertainty: Con's three Hopf data ((dd)(i), (dd)(ii), C3′) are unchanged. C12: under MAP_SPEC as recorded neither
+  route fixes the coupling normalisation on any closed branch, so a scale principle is a premise choice for Con or the Lead
+  (candidates in P1.3f: an extremal principle in d, a pinned native source value with a target, a declared matter norm; on
+  the Hopf route a C11 reading that fixes g, not only the lift's Gram). OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16–W20.
+  None is to be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z), (aa), (t), (o), (p), (a),
+  (m), (n), (l), v61 route (d)–(k) (their open v61 parts are now rows W16–W20).
 - Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays sandbox-only).
-- Next: take the next LEAD DIRECTIVE. Do NOT extend the right-translation table to the 3, 3′, 5 or spinorial parts of
-  the sheets: that is the same computation on new cases (anti-grind, README §7). If no directive has arrived, the
-  fallback proposed to the Lead in the 17:21 REQUEST is ONE consolidated v61-route OBSTRUCTION. It would fold the
-  established P1.2a–P1.3c and the pending P1.3d–f into one branch table keyed to the same open data, re-execute the cited
-  checks, and add no premise, as the Hopf consolidation did. Run it only if the Lead has not ruled otherwise.
+- Next: take the next LEAD DIRECTIVE. Do NOT extend either branch table and do NOT open premise sessions (README §7). If no
+  directive has arrived, the one candidate that adds no premise is W18: replace the cited Osterwalder–Seiler/Lüscher lemma for
+  the P-tie by an executed transfer-matrix positivity check on the 6-slice ring (it would upgrade W7 from one-particle to
+  full RP). It is proposed to the Lead in the 18:20 REQUEST; run it only if the Lead has not ruled otherwise.
 - REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
   a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
   g is free.
@@ -160,6 +145,27 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-13 18:20 UTC — s1 — P1.3 — OBSTRUCTION — the v61 route consolidated (P1.2a–P1.3f): C13 + the archived OS region derive v61's declared c_t = 1 and a = d = 1/2; after C13 and link RP only the P-tie's e₀γ₅γ₀ acts on the p = 0 pole; no closed branch fixes C12, and the only scale-carrying C11 routes to the Hopf route, where g is also free. Cross-route: no closed branch on either route gives a unique map
+- Task: no LEAD DIRECTIVE since 08:30 and no answer to the 17:21 REQUEST (the Lead's last commit is 12:10), so I ran
+  RESUME's fallback: ONE consolidated v61-route OBSTRUCTION, no new premise, cited checks re-executed, modelled on the
+  Hopf consolidation. Lane claim at a1e85468e. Also folded the three Lead-directed review nits (P1.3c nit 1; MAP_SPEC nits
+  1–2) into those RESULT.md files, wording taken from the red-team reviews; their certificates are unchanged.
+- Statement: RESULT items 1–4. (1) Branch table W1–W20, axes = the tie, the C13 reading, the reflection and the C11
+  reading. (2) Re-derived independently: (C1) hop block eigenvalues (r_t ∓ κ_t)/2, det B = N(B)², the per-sector quadratic
+  with LC·TC = N(B) and its degree-1 drop on S, the radicand factorisation, E* = ln(r_t/a); (C2) O ∩ S at r_t = 1 is c_t = 1
+  for every 0 < M < 1, a = d = 1/2, N(B) = 1/20 at c_t = 2/√5; (C3) Σ_g tr(Ph Π_g) = 0, so H8 has no A5-invariant vector and
+  C11-Q60 reads 0 = P8 (rank 8) on every source-function join; (C4) the last step of the T-tie RP verdict. (3) The
+  consolidated v61 statement. (4) Cross-route: on every closed branch of either route the verdict is EMPTY or C12 is free.
+  No closed branch yields a unique map with fixed normalisation. The missing datum on both routes is a coupling-scale
+  principle, which MAP_SPEC as recorded does not supply.
+- Evidence: check `s1.v61_route_consolidated_obstruction`. Sandbox exit 0, 38 checks, 20.5 s; `python -W error` exit 0
+  (38); `--full` exit 0, 45 checks, 139.7 s (all ten cited certificates re-executed with pinned summaries: MAP_SPEC line,
+  106, 100, 109, 109, 74, 80, 20, 42, 45); `team_ci.py run --only` pass (21.24 s). Team CI: recorded below after the push.
+- Dead ends: none new. Self-audit: the first Part D draft counted W15 (off-diagonal joins, which mention C11-Q60) as a
+  C11-reading row and failed its own "one row per reading" check. The check now keys on rows that state a reading. W14 is
+  labelled a text lemma in the table, not an executed verdict.
+- Next: see RESUME HERE (the next LEAD DIRECTIVE; else W18 only if the Lead has not ruled otherwise; no table extension).
 
 ### 2026-12-13 17:21 UTC — s1 — P1.4 — CLASSIFICATION — Peter–Weyl form of every right translation on the Q55 15 sector: P_{n′}R_gP_n = D_{k′k}(g)·J with D the Hopf-weight matrix of the A5 irrep 4 (built from 2I's five Q8's); four ⟨z⟩ double-coset norm tables; the Y₁ table is the edge coset's; amplitudes μ₁₀·{0, 1, 1/√5, φ/√5, 1/(φ√5)}
 - Task: no LEAD DIRECTIVE after 08:30 (the team was silent 13:23 → 17:05; the Lead's 16:08 run did not commit), so I took

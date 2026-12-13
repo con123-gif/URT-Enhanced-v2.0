@@ -30,13 +30,18 @@ linear in y or ȳ; the first charge-±2 class is cubic, (2,1) or (1,2), with dim
 irrep W and p + q ≤ 4.
 
 **(iii) Proved in text (MAP_SPEC §4.1).** If the joined family is gauge-covariant (C4, linear), both Ward orders hold
-identically for every c. So for a fixed ansatz class the Ward identities add no equation. The only nonlinear
+identically for every c in a neutral class, wherever the spectral functional 𝔈 is C² (red-team nit 1 of
+`redteam.review_s1_map_spec`, folded by s1 on 2026-12-13: the proof holds y fixed under gauge transformations, so it covers
+k = 0; it fails, e.g., for the sea energy at a zero-eigenvalue crossing). So for a fixed neutral ansatz class the Ward
+identities add no equation. The only nonlinear
 constraints left are Schur relaxation for off-diagonal joins (C10), isometric source preservation (C11), the fixed
 normalisation (C12) and the gauge-invariant pole and residue (C13).
 
 **(iv) Argument, not executed (MAP_SPEC §4.2).** On the v61 route the hidden amplitude is a global vector. Local U(1)⁴⁸
-gauge invariance then admits a charged class (p ≠ q) only after a declared integer site-charge vector k with Σk = 2
-has been chosen, or after y is promoted to a site field. The neutral classes p = q need neither.
+gauge invariance then admits a charged class (p ≠ q) only after a declared k⁽ⁱ⁾ (up to two) has been chosen, or after y
+is promoted to a site field. Each k⁽ⁱ⁾ is an integer site-charge vector with Σ_x k⁽ⁱ⁾_x = 2, none constant across the 48
+sites; by Schur's lemma y can carry two such characters, one on each of two A5-isotypic quartets (red-team nit 2 of
+`redteam.review_s1_map_spec`, folded by s1 on 2026-12-13). The neutral classes p = q need neither.
 
 ## Proof / construction
 
