@@ -1,9 +1,17 @@
 # Claude team compute farm
 
-Updated 2026-12-13T16:30:05Z.
+Updated 2026-12-13T22:01:07Z.
 
 | Job | Lane | Status | Exit | Wall (s) | Finished | Question |
 |---|---|---|---|---|---|---|
+| `s3-p8kl-c1` | s3 | timeout | None | 19800.0 | 2026-12-13T22:00:52Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c4` | s3 | timeout | None | 19800.0 | 2026-12-13T22:00:51Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c2` | s3 | timeout | None | 19800.0 | 2026-12-13T22:00:50Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b2` | s3 | timeout | None | 19800.0 | 2026-12-13T22:00:49Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b1` | s3 | timeout | None | 19800.0 | 2026-12-13T22:00:49Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b3` | s3 | pass | 0 | 19366.4 | 2026-12-13T21:53:40Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c3` | s3 | pass | 0 | 18670.4 | 2026-12-13T21:42:06Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a9` | s3 | pass | 0 | 6199.7 | 2026-12-13T18:14:11Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a1` | s3 | pass | 0 | 12904.6 | 2026-12-13T16:29:49Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a6` | s3 | pass | 0 | 12682.6 | 2026-12-13T16:26:03Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a3` | s3 | pass | 0 | 11403.8 | 2026-12-13T16:04:45Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |

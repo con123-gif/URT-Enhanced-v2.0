@@ -1,0 +1,9 @@
+[0] Q179 (runs Q178, Q177, Q168..Q165), Q173, Q172 (runs Q169) and Q181 executed unmodified; all assertions passed (413 s)
+    slab [-4561/5120, -1139/1280] not certified (branch-and-bound did not finish)
+    slab [-4561/5120, -9117/10240] CERTIFIED (delta 1/8): rest 3958023 boxes 658 s (cube 45819); strip 2101873 boxes 2783 s
+    slab [-9117/10240, -1139/1280] CERTIFIED (delta 1/8): rest 3951261 boxes 662 s (cube 45776); strip 2097311 boxes 2767 s
+    slab [-1139/1280, -4551/5120] not certified (branch-and-bound did not finish)
+    slab [-1139/1280, -9107/10240] CERTIFIED (delta 1/8): rest 3944591 boxes 654 s (cube 45739); strip 2092219 boxes 2760 s
+    slab [-9107/10240, -4551/5120] CERTIFIED (delta 1/8): rest 3938395 boxes 660 s (cube 45684); strip 2088841 boxes 2755 s
+    slab [-4551/5120, -2273/2560] not certified (branch-and-bound did not finish)
+    slab [-4551/5120, -9097/10240] CERTIFIED (delta 1/8): rest 3931747 boxes 656 s (cube 45675); strip 2083845 boxes 2747 s
