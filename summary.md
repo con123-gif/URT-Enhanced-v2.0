@@ -1,12 +1,12 @@
 # Claude team CI — ❌ FAIL
 
-2026-12-13T08:10:21Z · [run 49085498680](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49085498680) · `83389b4` · push · checkpoint #1538
+2026-12-13T08:13:12Z · [run 49085805382](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49085805382) · `2218a85` · push · checkpoint #1539
 
-65 checks · 2 run now · 64 passing · 1 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+65 checks · 1 run now · 64 passing · 1 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1533 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1534 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 13 | 1.76s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 11 | 5.75s |
@@ -61,7 +61,7 @@
 | s3 | `s3.urt_step_clock_kinetic` | P3.2b | obstruction | yes | ✅ pass ↻ | 12 | 0.66s |
 | s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 22 | 22.54s |
 | s4 | `s4.a5_stable_su3_census` | P4.3 | classification | yes | ✅ pass ↻ | 14 | 9.93s |
-| s4 | `s4.centraliser_w_colour_3form` | P4.3 | classification | yes | ✅ pass | 1 | 29.6s |
+| s4 | `s4.centraliser_w_colour_3form` | P4.3 | classification | yes | ✅ pass ↻ | 1 | 29.6s |
 | s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 21 | 0.61s |
 | s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 19 | 1.73s |
 | s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 21 | 1.6s |

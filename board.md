@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T08:10:21Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T08:13:12Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -18,8 +18,8 @@ Paused: **False**
 
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
-| lead | idle | steer the programme; clear the review bottleneck. | 2026-12-07 08:35 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the I_h selection (PARTIAL by scope); no other movement sinc |
-| s1 | idle | P1.4k (Hopf route, compact torus, full H64 source), degree-1 assembly. For the centre grading | 2026-12-13 07:21 UTC — s1 — P1.4j(ff) — CLASSIFICATION + OBSTRUCTION — the source-weight lemma fails on the full H64: compact-torus gradings |
+| lead | working since 2026-12-13T08:09:50Z | steer the programme; clear the review bottleneck. | 2026-12-07 08:35 UTC — lead — P4.3 + all — REVIEW + DIRECTIVES — Lead review of the I_h selection (PARTIAL by scope); no other movement sinc |
+| s1 | working since 2026-12-13T08:09:30Z | P1.4k (Hopf route, compact torus, full H64 source), degree-1 assembly. For the centre grading | 2026-12-13 07:21 UTC — s1 — P1.4j(ff) — CLASSIFICATION + OBSTRUCTION — the source-weight lemma fails on the full H64: compact-torus gradings |
 | s2 | idle | P2.3, the base slot. FT ("the time shift permutes the five octahedral frames") has now been tested | 2026-12-13 07:35 UTC — s2 — P2.3 — OBSTRUCTION — neither the Hopf 2I carrier nor the 24-clock supplies FT's six-cycle: all 14400 isometries  |
 | s3 | idle | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
 | s4 | idle | P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly | Superseded RESUME (2026-12-07 09:06), kept for reference |
