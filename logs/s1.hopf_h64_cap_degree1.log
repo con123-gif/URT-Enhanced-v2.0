@@ -1,0 +1,68 @@
+A. imported native builds
+  ok   A1: P1.4j's certificate reports no failures (51 checks; it re-runs P1.4i's 2I build)
+  ok   A2: the nested P1.4i build (archived 2I, exact icosians, Hopf fibre <z>) reports no failures
+B. Q55's charged sheets as monomial 2I-representations; fibre characters; A5 on the link field
+  ok   B1: g q_j = q_{g.j} z^s(g,j), s in Z/10, for all 120 x 12 pairs (Q55's coset frame)
+  ok   B2: s(gh, j) = s(g, h.j) + s(h, j) mod 10 (172800 triples): L_g delta_j = zeta^{n s(g,j)} delta_{g.j} is a representation on every sheet V_n (it is Ind_<z> chi_n)
+  ok   B3: s(-1, j) = 5: -1 acts by zeta^{5n} = 1 on the even sheets, so V_{+-2}, V_{+-4} are A5-modules
+  ok   B4: the stabiliser of every base point j in 2I is q_j<z>q_j^-1 (s(., j) runs over Z/10), and on V_n, n = +-2, +-4, only +-1 act trivially on the fibre at j: Stab_A5(j) = C5 acts on that fibre FAITHFULLY
+  ok   B5: HOP(g.i, g.j) = {t + s(g,j) - s(g,i)} as multisets, for all g and all 72 hopping pairs (60 directed edges, 12 fibre loops): L_g A_n L_g^-1 = A_n with A_n(i,j) = sum_t zeta^{-nt}, hence L_g L_n(a) L_g^-1 = L_n(g.a) with (g.a)_{g.i, g.j} = a_ij -- the A5 action on Q55's link field is the pure edge permutation, on every sheet
+C. the engine's rotation group and vertices identified with 2I/{+-1} and the Hopf base points
+  ok   C1: exactly 120 = |Aut A5| isomorphisms engine rotations -> 2I/{+-1} (BFS on <a, b | a^2, b^3, (ab)^5>, consistent on every generator step)
+  ok   C2: the engine icosahedron's vertex adjacency is 5-regular
+  ok   C3: for each phi, Stab(vertex 0) fixes exactly 2 base points, and each gives an A5-set isomorphism beta (well defined, bijective, beta(p.v) = phi(p).beta(v) for all 60 x 12): 240 pairs (phi, beta)
+  ok   C4: 120 of the 240 carry the icosahedron's edges onto Q55's base graph, the other 120 onto its distance-2 graph N(-q); the split is inner vs outer: phi' o phi^-1 preserves every conjugacy class of 2I/{+-1} exactly for the adjacency-preserving pairs
+  ok   C5: the chosen phi is a homomorphism on all 3600 pairs
+  ok   C6: beta carries the antipode -v to the other fixed point of Stab(beta(v)) (call it -q)
+  ok   C7: x -> beta(c(x)) is an A5-equivariant bijection from each of the cap and anti-cap orbits onto the 12 base points, so C[cap] = C[anti-cap] = C[B] (permutation module) with the centre as the base point
+  ok   C8: (adjacency-preserving beta) a cap code is its centre plus the centre's 5 Hopf neighbours N(c); an anti-cap code is its centre plus N(-c)
+D. Mackey / Frobenius: Hom_A5(C[cap], V_n) and its support
+  ok   D1[n=+2]: the 144 entries T_ij fall into 4 A5-orbits (12, 12, 60, 60); exactly 2 have trivial holonomy: dim Hom_A5(C[B], V_n) = 2
+  ok   D2[n=+2]: the two free lines live on the neighbour shell N(c) and the antipodal shell N(-c); the orbits at c and at -c have non-trivial holonomy (the C5 fibre character): every equivariant map vanishes there
+  ok   D3[n=+2]: sum_g chi_C[B](g) conj(chi_V_n(g)) = 120 exactly in Z[zeta]: <C[B], V_n> = 2 (second method)
+  ok   D4[n=+2, cap]: directly on the engine's codes (CPERM) with the sheet action through phi: dim Hom_A5(C[cap], V_n) = 2 (same orbit/holonomy pattern; antilinear ybar-maps: same count, the conjugate of a permutation module being itself)
+  ok   D4[n=+2, anti-cap]: directly on the engine's codes (CPERM) with the sheet action through phi: dim Hom_A5(C[anti-cap], V_n) = 2 (same orbit/holonomy pattern; antilinear ybar-maps: same count, the conjugate of a permutation module being itself)
+  ok   D1[n=-2]: the 144 entries T_ij fall into 4 A5-orbits (12, 12, 60, 60); exactly 2 have trivial holonomy: dim Hom_A5(C[B], V_n) = 2
+  ok   D2[n=-2]: the two free lines live on the neighbour shell N(c) and the antipodal shell N(-c); the orbits at c and at -c have non-trivial holonomy (the C5 fibre character): every equivariant map vanishes there
+  ok   D3[n=-2]: sum_g chi_C[B](g) conj(chi_V_n(g)) = 120 exactly in Z[zeta]: <C[B], V_n> = 2 (second method)
+  ok   D4[n=-2, cap]: directly on the engine's codes (CPERM) with the sheet action through phi: dim Hom_A5(C[cap], V_n) = 2 (same orbit/holonomy pattern; antilinear ybar-maps: same count, the conjugate of a permutation module being itself)
+  ok   D4[n=-2, anti-cap]: directly on the engine's codes (CPERM) with the sheet action through phi: dim Hom_A5(C[anti-cap], V_n) = 2 (same orbit/holonomy pattern; antilinear ybar-maps: same count, the conjugate of a permutation module being itself)
+  ok   D1[n=+4]: the 144 entries T_ij fall into 4 A5-orbits (12, 12, 60, 60); exactly 2 have trivial holonomy: dim Hom_A5(C[B], V_n) = 2
+  ok   D2[n=+4]: the two free lines live on the neighbour shell N(c) and the antipodal shell N(-c); the orbits at c and at -c have non-trivial holonomy (the C5 fibre character): every equivariant map vanishes there
+  ok   D3[n=+4]: sum_g chi_C[B](g) conj(chi_V_n(g)) = 120 exactly in Z[zeta]: <C[B], V_n> = 2 (second method)
+  ok   D4[n=+4, cap]: directly on the engine's codes (CPERM) with the sheet action through phi: dim Hom_A5(C[cap], V_n) = 2 (same orbit/holonomy pattern; antilinear ybar-maps: same count, the conjugate of a permutation module being itself)
+  ok   D4[n=+4, anti-cap]: directly on the engine's codes (CPERM) with the sheet action through phi: dim Hom_A5(C[anti-cap], V_n) = 2 (same orbit/holonomy pattern; antilinear ybar-maps: same count, the conjugate of a permutation module being itself)
+  ok   D1[n=-4]: the 144 entries T_ij fall into 4 A5-orbits (12, 12, 60, 60); exactly 2 have trivial holonomy: dim Hom_A5(C[B], V_n) = 2
+  ok   D2[n=-4]: the two free lines live on the neighbour shell N(c) and the antipodal shell N(-c); the orbits at c and at -c have non-trivial holonomy (the C5 fibre character): every equivariant map vanishes there
+  ok   D3[n=-4]: sum_g chi_C[B](g) conj(chi_V_n(g)) = 120 exactly in Z[zeta]: <C[B], V_n> = 2 (second method)
+  ok   D4[n=-4, cap]: directly on the engine's codes (CPERM) with the sheet action through phi: dim Hom_A5(C[cap], V_n) = 2 (same orbit/holonomy pattern; antilinear ybar-maps: same count, the conjugate of a permutation module being itself)
+  ok   D4[n=-4, anti-cap]: directly on the engine's codes (CPERM) with the sheet action through phi: dim Hom_A5(C[anti-cap], V_n) = 2 (same orbit/holonomy pattern; antilinear ybar-maps: same count, the conjugate of a permutation module being itself)
+E. OBSTRUCTION: no link-free degree-1 coupling of H64 into the charged sheets (any code-monomial grading)
+  ok   E1[orbit 20, |Stab| 3]: Stab(x0) fixes base points [] (none: C3 acts freely on the 12 base points)
+  ok   E2[orbit 20]: the matter weight n e_q + c_n 1 (n = +-2, +-4, |c_n| <= 3) is Stab(x0)-fixed iff q is fixed: torus invariance of psi_n(q)^dag y_x0 forces w(x0) = n e_q + c_n 1, and covariance of w then puts q in that fixed set
+  ok   E3[orbit 20]: at every such q (if any) some element of Stab(x0) acts on the fibre of V_n by zeta^k != 1 while fixing y_x0 (and ybar_x0): the coefficient of psi_n(q)^dag y_x0 is forced to 0
+  ok   E1[orbit 12, |Stab| 5]: Stab(x0) fixes base points [0, 1] = {c(x0), -c(x0)}
+  ok   E2[orbit 12]: the matter weight n e_q + c_n 1 (n = +-2, +-4, |c_n| <= 3) is Stab(x0)-fixed iff q is fixed: torus invariance of psi_n(q)^dag y_x0 forces w(x0) = n e_q + c_n 1, and covariance of w then puts q in that fixed set
+  ok   E3[orbit 12]: at every such q (if any) some element of Stab(x0) acts on the fibre of V_n by zeta^k != 1 while fixing y_x0 (and ybar_x0): the coefficient of psi_n(q)^dag y_x0 is forced to 0
+  ok   E1[orbit 20, |Stab| 3]: Stab(x0) fixes base points [] (none: C3 acts freely on the 12 base points)
+  ok   E2[orbit 20]: the matter weight n e_q + c_n 1 (n = +-2, +-4, |c_n| <= 3) is Stab(x0)-fixed iff q is fixed: torus invariance of psi_n(q)^dag y_x0 forces w(x0) = n e_q + c_n 1, and covariance of w then puts q in that fixed set
+  ok   E3[orbit 20]: at every such q (if any) some element of Stab(x0) acts on the fibre of V_n by zeta^k != 1 while fixing y_x0 (and ybar_x0): the coefficient of psi_n(q)^dag y_x0 is forced to 0
+  ok   E1[orbit 12, |Stab| 5]: Stab(x0) fixes base points [5, 8] = {c(x0), -c(x0)}
+  ok   E2[orbit 12]: the matter weight n e_q + c_n 1 (n = +-2, +-4, |c_n| <= 3) is Stab(x0)-fixed iff q is fixed: torus invariance of psi_n(q)^dag y_x0 forces w(x0) = n e_q + c_n 1, and covariance of w then puts q in that fixed set
+  ok   E3[orbit 12]: at every such q (if any) some element of Stab(x0) acts on the fibre of V_n by zeta^k != 1 while fixing y_x0 (and ybar_x0): the coefficient of psi_n(q)^dag y_x0 is forced to 0
+  ok   E4: E1-E3 hold verbatim for all 240 identifications (phi, beta), not only the chosen one
+F. link-dressed couplings of the centre grading w(x) = Q e_c(x), link order <= 2
+  ok   F1: 60 one-link paths c -> v (v in N(c)); 120 two-link paths c -> u -> v, all ending in N(-c), exactly 2 per endpoint (the two common neighbours)
+  ok   F2: psi_n(v)^dag exp(i n a_vc) y_x is U(1)^12-invariant iff Q = n and c_n = 0 (all Q, n in {+-2, +-4}, |c_n| <= 3); the same weight count holds along any path (link monomials have weight sum 0)
+  ok   F3: under each of P1.4j's 8 charge pairs (Q_cap, Q_anti) every sheet n = +-2, +-4 gets exactly one channel (one orbit, through y or through ybar)
+  ok   F4[n=+2]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction
+  ok   F5[n=+2]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)
+  ok   F4[n=-2]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction
+  ok   F5[n=-2]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)
+  ok   F4[n=+4]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction
+  ok   F5[n=+4]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)
+  ok   F4[n=-4]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction
+  ok   F5[n=-4]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)
+
+59 checks, 0 failures, 2.9 s
+PASS (executed): degree 1 on the H64 cap/anti-cap codes under the compact torus.  Every A5-equivariant map C[cap] -> V_n (n = +-2, +-4) has dimension-2 freedom and vanishes at the centre and its antipode, because C5 acts faithfully on the fibre there.  Hence no link-free coupling of H64 into the charged sheets exists for ANY code-monomial grading and any sheet shift; with the centre grading the couplings exist only link-dressed: one link to N(c) (a unique line per sheet), two links to N(-c) (a plane), gauge covariant iff Q = n and c_n = 0.
