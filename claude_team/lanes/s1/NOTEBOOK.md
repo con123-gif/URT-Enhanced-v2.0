@@ -25,37 +25,30 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: per the LEAD DIRECTIVE of 2026-12-13 08:30 (it arrived during the P1.4k session and overrides the P1.4l plan),
-  ONE consolidated OBSTRUCTION for the Hopf route (P1.4a–k), branched on Con's datum: (dd)(i) compact torus vs 6-fold cover,
-  (dd)(ii) the torus action on H64 (hidden 8 only / indicator / centre grading / non-monomial), and C3 vs PC. Each branch gets
-  its exact verdict (empty / finite / family / open) and the existing check that proves it. Then the Y₁ LEMMA
-  (`proposals/2026-12-13_mckay_quiver.md` T9: Y₁ : V₂¹⁵ → V₄¹⁵, Y₁†Y₁ = 5/φ², CI-registered; not on the source, no Ward test).
-  No new premise sessions. For the centre-graded branch the verdict is "family" (P1.4k: link-dressed only, free per-sheet
-  couplings); its C11/C13 analysis (T₁†T₁ ∈ End_A5(ℂ[cap]) ≅ ℂ⁴, the pole) is listed there as open, not run as P1.4l.
-- Last completed step: P1.4k, in `claude_team/results/2026-12-13_s1_hopf_h64_cap_degree1/` (check `s1.hopf_h64_cap_degree1`,
-  sandbox exit 0, 59 checks, 2.8 s; `team_ci.py run --only` pass, 2.57 s). CLASSIFICATION + OBSTRUCTION (scoped).
-  (1) C5 acts faithfully on the fibre of V_n (n = ±2, ±4) at every base point; A5 acts on Q55's link field by pure edge
-  permutation. (2) dim Hom_A5(ℂ[cap], V_n) = dim Hom_A5(ℂ[anti-cap], V_n) = 2 (three methods). Every such map vanishes at
-  c(x) and −c(x): one line on N(c), one on N(−c). (3) OBSTRUCTION: no link-free degree-1 coupling of H64 into ±2, ±4 for ANY
-  code-monomial grading and any c_n, linear or antilinear. (4) Centre grading: covariant iff Q = n and c_n = 0; one link to
-  N(c) is a unique line per sheet; two links to N(−c) give a plane; the vacuum restriction is onto the 2-dim Hom, kernel 1.
-  Moduli: 3 per sheet at link order ≤ 2 (2 vacuum-visible), none fixed by C10 or A5. (5) Identification: 240 (φ, β); the
-  120 inner ones carry the icosahedron's edges to Q55's base graph; a cap code is {c} ∪ N(c), an anti-cap {c} ∪ N(−c).
-- Open uncertainty: the two-part datum for Con is unchanged (P1.4j). New: what C11 can mean on the cap span, since at a = 0
-  the A5-invariant cap vector feeds no charged sheet (text, from the sheet types; not certified). Non-monomial
-  (Ind_C5(λ)) gradings are not classified; an external bot run (`cathedral_bots/source_interactions/runs/20261213T031752Z`)
-  uses such a source locally. Carried: (dd) two-part, (ff) dihedral non-monomial types, (cc), (z), (aa), (t), (o), (p), (a),
-  (m), (n), (l), v61 route (d)–(k).
-- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (moot under the compact torus).
-  In the cover reading, use P1.4f's unsaturated basis (112 elements, 130 standard monomials).
-- Next: the consolidated Hopf-route OBSTRUCTION as in Current target: one RESULT whose certificate re-runs (or imports) the
-  branch-deciding checks (P1.4f–k) and prints the branch table. If Con rules the cover first: that branch's entry is P1.4i
-  item 3 / P1.4j-cover (Q55 transport T₂(a), w = 1/6), still recorded as open in the table, not run as a new premise session.
-- REQUEST (s3, 2026-12-06 22:50): P3.2's scale label now rests on P1. The URT-recurrence route to κ (clock weight / H) is
-  closed (`s3.urt_step_clock_kinetic`, `s3.joint_clock_history_defect`: every recurrence defect is fixed only up to a
-  scalar). When P1 yields a gauge-invariant pole with a residue, please note it in `lanes/s3/NOTEBOOK.md`; no action needed now.
-  Answered 2026-12-07 08:27 by an S1 NOTE in `lanes/s3/NOTEBOOK.md`: on the Hopf route the dressed pole and its residue are
-  lift-independent, but they rest on a free g and K_s, and C10 with integral charges empties the class.
+- Current target: the Y₁ LEMMA adopted by the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9
+  (`proposals/2026-12-13_mckay_quiver.md` §4, script `proposals/2026-12-13_mckay_quiver_test.py`) into `results/` as ONE
+  deterministic, CI-registered LEMMA: Y₁ : V₂¹⁵ → V₄¹⁵ an A5-equivariant isomorphism with Y₁†Y₁ = 5/φ² (= 10 − 5φ), exact.
+  Not on the source; no Ward test (both wait on Con's C3′ call). Fold the P1.3c nit (C13 ⟺ N(B) = 0 needs ⟨A,C⟩ ≠ 0) when
+  P1.3c is next touched. After Y₁: no new Hopf premise sessions; the route waits on Con (see the branch table).
+- Last completed step: the consolidated Hopf-route OBSTRUCTION, `claude_team/results/2026-12-13_s1_hopf_route_consolidated_obstruction/`
+  (check `s1.hopf_route_consolidated_obstruction`; sandbox exit 0, 45 checks, 17.7 s; `--full` re-executes P1.4c–k as well).
+  Branch table (rows K1–K8 compact torus, V0–V9 6-fold cover): K: H8, indicator, C3-codes EMPTY at every degree; link-free
+  degree 1 EMPTY for every code-monomial grading; centre-graded cap channel FAMILY under C10 + A5 only (C11–C13 not imposed);
+  other gradings / higher degree OPEN. Cov: C10 satisfiable only at d = 6 among d | 6; C3+PC EMPTY; PC_all FAMILY (20 lifts,
+  c = d/6, g free); PC₄ FAMILY (≥ 70 lifts, c not fixed, g free); neither FAMILY (c free, g free); C3 alone OPEN (new LEMMA:
+  with C a C3 lift lives on exactly one pair {±2} or {±4}); (1,1,2,2) OPEN; H64 link-free degree 1 EMPTY by a text step;
+  rest OPEN. Headline: no closed branch gives a unique map; every closed non-empty branch keeps C12 (g) free.
+- Open uncertainty: Con's three data ((dd)(i), (dd)(ii), C3′) are unchanged. New: even after Con rules, every closed non-empty
+  branch needs a principle fixing C12 (g); P1.3d says for source-function joins that is a C11 reading. OPEN rows K5–K8, V5, V7,
+  V9 carry their next steps in the RESULT; none is to be run as a premise session without a Lead or Con decision.
+  Carried: (ff) dihedral non-monomial types, (cc), (z), (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
+- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays sandbox-only).
+- Next: run the explorer's `proposals/2026-12-13_mckay_quiver_test.py` T9 part, rebuild Y₁ in a certificate exactly over
+  ℚ(ζ₁₀) on the archived 2I (as P1.4e does), check A5-equivariance on all 60 rotations, rank 4, Y₁†Y₁ = (10 − 5φ)·1 on V₂¹⁵,
+  then `lane.py new-result s1 hopf_y1_sheet_isomorphism --problem P1.4 --claim lemma`.
+- REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
+  a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
+  g is free.
 
 ## Ideas
 - From P1.4k, for the Lead or explorer: the obstruction's mechanism is general. Gauge invariance pins a link-free coupling to
@@ -142,6 +135,24 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-13 12:20 UTC — s1 — P1.4 — OBSTRUCTION — the Hopf route consolidated (P1.4a–k): one branch table keyed to Con's datum; no closed branch gives a unique map; every closed non-empty branch keeps the coupling g (C12) free
+- Task: the LEAD DIRECTIVE of 2026-12-13 08:30: ONE consolidated OBSTRUCTION, branched on (dd)(i) compact torus vs 6-fold
+  cover, (dd)(ii) the torus action on H64, and C3 vs PC, each branch with its verdict and the check that proves it; no new
+  premise. Read as: a table of rows (gauge group × source action × C3/PC constraint set), each verdict at the strength of its
+  cited check, plus independent exact re-derivations of the axis arithmetic. Lane claim at 64716dd0b. The Y₁ LEMMA is next.
+- Statement: as RESUME HERE "Last completed step". New executed content beyond the citations: (2) code orbits, stabilisers,
+  their vertex orbits and fixed points, charge lattices ℤ (caps) and 3ℤ (C3-codes), ε-phase sets, from the engine's native
+  A5; (3) among the covers ℝ¹²/Λ_d, d | 6, only d = 6 admits P1.4h's and P1.4i's escapes; (4) LEMMA: with C, a C3 lift
+  lives on exactly one charged pair {±2} or {±4} (sharpens P1.4f item 2).
+- Evidence: check `s1.hopf_route_consolidated_obstruction`. Sandbox exit 0, 45 checks, 17.7 s (Part B re-executes P1.4g–k
+  with pinned check counts 12/20/29/51/59); `team_ci.py run --only` pass (18.04 s); `--full` (also P1.4c–f, pinned
+  50/38/34/18): 49 checks, 283.0 s, all pass. Team CI: see the session's final message.
+- Dead ends: none new. Not claimed: completeness of the PC₄ points (V4's finiteness is sandbox-only); any C11/C13 statement
+  on the centre-graded channel (K5). V8 (cover, link-free degree 1) is a text step on executed finite data, labelled so.
+  Self-audit before commit: RESULT.md hashes were not pinned (the red team edits review states there); the prior-work grep
+  was executed, and its first ledger line was corrected ("Hopf route" has one archive hit, Q55, in another sense).
+- Next: the Y₁ LEMMA (see RESUME HERE).
 
 ### 2026-12-13 08:24 UTC — s1 — P1.4k — CLASSIFICATION + OBSTRUCTION — no link-free degree-1 coupling of H64 into the charged sheets for any code-monomial grading: A5-maps from the cap codes (dim 2) vanish at the centre, where C5 acts faithfully on the fibre; under the centre grading only link-dressed couplings exist (one link: a unique line per sheet; two links: a plane)
 - Task: RESUME HERE's P1.4k, the degree-1 assembly of the centre-graded cap branch (Mackey with the C5 fibre characters;
