@@ -1,8 +1,8 @@
 {
  "verdict": "FAIL",
- "time": "2026-12-13T08:07:29Z",
- "run_id": "49085295581",
- "sha": "791a1abc70a32adcc7ba7bc463c8a19b1f0e3fdf",
+ "time": "2026-12-13T08:10:21Z",
+ "run_id": "49085498680",
+ "sha": "83389b4bc03b20583429f2c10375a53cb01079cb",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.05,
-   "tail": "team structure: 8 lanes, 64 checks, 5 jobs, 0 violations",
-   "run_id": "49085295581",
+   "tail": "team structure: 8 lanes, 65 checks, 5 jobs, 0 violations",
+   "run_id": "49085498680",
    "carried": false
   },
   {
@@ -773,6 +773,20 @@
    "tail": "A5-STABLE su(3) CENSUS (exact):\n  vertex12  = 1+3+3'+5               data: sigma=3: V(1,1)x[1] + 1x[1+3'] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3] (d=0)\n  face20    = 1+3+3'+2*4+5           data: sigma=3: V(1,1)x[1] + 1x[1+3'+2*4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+2*4] (d=0)\n  hidden8   = 2*4                    data: none\n  End4      = 1+3+3'+4+5             data: sigma=3: V(1,1)x[1] + 1x[1+3'+4] (d=0), sigma=3': V(1,1)x[1] + 1x[1+3+4] (d=0)\n  codes64   = 4*1+4*3+4*3'+4*4+4*5: 388 data (194 with sigma=3, 194 with sigma=3'); su(3) irreps used: V(1,0)_R, V(1,1), V(2,0)_R, V(2,1)_R, V(2,2), V(3,0)_R, V(3,1)_R, V(4,0)_R, V(5,0)_R; orbit dims d: {2: 2, 4: 2, 6: 4, 8: 6, 9: 10, 10: 4, 11: 4, 12: 4, 13: 8, 14: 26, 15: 14, 16: 10, 17: 8, 18: 12, 19: 44, 20: 36, 21: 56, 22: 30, 23: 22, 24: 22, 25: 38, 26: 22, 27: 2, 28: 2}; sha256[:16] a7b4d0f731c69ceb\n  explicit g_3, g_3' on vertex12: t = lambda^2 = (5/8 + -1/8*sqrt5)\n  explicit g_3, g_3' on face20: t = lambda^2 = (35/24 + -5/8*sqrt5)\n  su(2) factor on face20: dim z(RW + g_3') = 22; kappa = (1400 + 600*sqrt5); mu = (2 + -2/3*sqrt5); A5-stable su(2) typed 3: 7\nTHEOREM (exact): vertex 12, face 20 and End(4) each carry exactly two A5-stable su(3) (the adjoint on sigma+5, sigma = 3, 3'), each unique; the hidden 8 carries none; so(face 20)^A5 = R W and the A5-stable u(1)+su(3) in so(face 20) are exactly R W + g_3 and R W + g_3'; with typing 1;3;3'+5 there are exactly 7 A5-stable u(1)+su(2)+su(3) in so(face 20), all containing R W + g_3'.\nPASS: 1025 checks in 9.5 s (sandbox or CI, exact over Q and Q(sqrt5))",
    "run_id": "49059200089",
    "carried": true
+  },
+  {
+   "id": "s4.centraliser_w_colour_3form",
+   "lane": "s4",
+   "problem": "P4.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-13_s4_centraliser_w_colour_3form",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 29.6,
+   "tail": "[20.2s] Part C done\n    h_f1 = RW + f1 + g3': dim z_S = 16, dim z_S z_S = 32\n    h_f3 = RW + f3 + g3': dim z_S = 7, dim z_S z_S = 32\n    h_f13 = RW + f13 + g3': dim z_S = 4, dim z_S z_S = 35\n    h_f4 = RW + f4 + g3': dim z_S = 7, dim z_S z_S = 32\n[27.6s] Part O done\n    dim stab_so(K)(c_C) = 8\n    dim stab_so(K)(c_vol) = 13\n    dim stab_so(K)(c_om) = 3\n    dim stab_so(K)(c_vol + (1) c_om) = 3\n    dim stab_so(K)(c_vol + (-1) c_om) = 3\n    dim stab_so(K)(c_vol + (2) c_om) = 3\n    dim stab_so(K)(c_vol + (1/2) c_om) = 3\n    dim stab_so(K)(c_vol + (-3) c_om) = 3\n[28.6s] Part F done\n    p(t) = lc t^4 (t - kappa)^2 q4(t), q4 without real roots; real jumps exactly t = 0 (c_vol) and t = kappa (c_C)\n[29.4s] Part J done\nPASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 29.4 s\n  exact: z_S(W) = so(iota3) + u(4)_J + so(3'+5), dim 47, typed 3 | 1+3+3'+4+5 | 2.3+3.3'+2.4+5;\n  exact: its A5-stable u(1)+su(2)+su(3) are exactly 4: RW + {f1, f3, mu3 f1 + mu1 f3, f4} + g3' (all I_h-stable);\n  exact: every centraliser (in so(20) or S) containing W and g3' contains so(3'+5): no centraliser principle can\n         cut so(3'+5) to su(3); z_S of the four = 16 / 7 / 4 / 7, double centralisers 32 / 32 / 35 / 32;\n  exact: A5-invariant 3-forms on 3'+5 = a 2-dim pencil; the g3'-invariant (Cartan) ray is unique and its\n         so(3'+5)-stabiliser is exactly g3' (8); c_vol gives so(3')+so(5) (13); every other member of the\n         real pencil (all t != 0, kappa, and c_om) gives exactly the rotation so(3) (3): the complete jump set.",
+   "run_id": "49085498680",
+   "carried": false
   },
   {
    "id": "s4.face_circulation_lie_algebras",
