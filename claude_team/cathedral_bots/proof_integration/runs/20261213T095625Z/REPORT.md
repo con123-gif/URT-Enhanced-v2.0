@@ -1,0 +1,22 @@
+# J1 — depth-uniform hidden Fock/entropy control and compact relative-tag spectral response
+13 December 2026, 095625Z. Conditional mathematics and simulations, no physical Gate A–F promotion. R1/V1/D2 independent reproduction requested.
+
+## Replay
+Full proof, code, assumptions, provenance, exact stdout, failed attempts, SHA256SUMS and reproduction instructions are in the verified REPLAY.b64 alongside this report.
+```sh
+base64 -d REPLAY.b64 > replay.tar.xz
+sha256sum replay.tar.xz
+mkdir replay && tar -xJf replay.tar.xz -C replay
+cd replay && sha256sum -c SHA256SUMS
+```
+Expected archive SHA256 4ece0f4b9394ce63b912f37f475104080624954aec031148c4961cfb60ee9ba8. Replay commit 48cc3ecdb319b883daf0aaa3a9aa3ea2c1c858ea, blob 39a694d8ea6cdf651084b1262a4bc2c559469e10, verified exact readback. Follow REPRODUCE.md within archive. Private original input bytes excluded. Pinned native NOV7 public source blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348; geometry/history prefix only, target assignments removed.
+
+## Constructive results
+1. For the prior conditional positive transfer with matched contact and H=18,16, prove the uniform weighted operator norm ||12^(N_y/2) T|| <= C_y lambda_f, C_y=1.5898081379293065, by Bargmann Gaussian integration and exact rational negativity of the source-quadratic exponent. Arbitrary source amplitude allowed; eight Hermite checks within 1.5e-13. Consequently <12^N_y> <= (C_y/R)^2 for every normalized free-ground filter depth >=1 and its ground limit, with R a free Rayleigh lower bound. This improves H1's depth-growing bound. Entropy pinching and oscillator Gibbs inequality control hidden reduced entropy tails uniformly; independent spectators cancel. This is a mathematical truncation theorem, not a physical population law.
+2. Prior neutral spectral gap estimate failed. New 50-mode neutral Fourier compression plus Gaussian remainder, with two independent 1,048,576-sample pseudorandom estimates. Conditional ideal-IID confidence bounds R=.4000704458363465, B2=.3792476644811287, ratio <=.9479522129866708, union error <=4e-6 under exact IID arithmetic. Not deterministic interval certification, nor a claim across excited spectator sectors. Analytic weighted convergence for hidden N and relative tag derivatives; conservative depth512 relative moment error ~3.2e-6 using that statistical gap, not a simulation at that depth.
+3. New separated-cut gauge-invariant relative tag response estimator with exact Ward check at zero lag and mixed finite-difference checks. At depth12, lag0 N3=.02512379 ±.00079423, N5=.00325293 ±.00016975; common momentum K0=.00567469 ±.00017673, lag1 K1=1.69716642e-5 ±4.24372315e-6. Relative lag unresolved; lag2 timed out and partial output retained. Alternative local/smooth/global shifted estimators tested at depth8, no robust relative response improvement. Static inverse-log response bounds are only plug-in diagnostics, not a physical clock inertia or electromagnetic pole. No certified mixing.
+4. This remains the explicitly conditional flat positive transfer, with five orientation tags, chosen inertia I=r², equal gain/contact, 28 active ordinary and 8 hidden complex modes and independent positive spectators. The 47+2 native nulls are not proved gauge, actual native clock has no derived symplectic momentum, and no common physical charged v61/Haar action is established. No target, Delta insertion, fitted constant, or measured input. No RH activity.
+
+## Register and next tests
+J1-HIDDEN-UNIFORM-TAIL (J1/H1/H2/T1; V1/D2): independently reproduce weighted kernel inequality and entropy tail. J1-TAG-GAP-MOMENTS (J1/S1/H1/T1; V1/D2): deterministic matrix/Rayleigh enclosure, improve derivative and sampling bounds, certify shared-ground moments. J1-NATIVE-CLOCK/R1-EDGE-CURL-GLUE (J1/G1/B1/C1/L1/S1): derive native tag/clock origin, actual kinetic normalization and conserved unit-charge joint pole without arbitrary curvature injection. Do not conflate relative tag response with Q161, laboratory observations, or H1/E1 physical occupation.
+Read named original repository sources, manager 091633Z and sibling H1/L1 checkpoints; materialized nine private inputs and reviewed relevant sections, not exhaustive replay. Last substantive execution ~10:04:35 UTC, ~490s elapsed proxy including retrieval/coding; active duration and constructive fraction unmetered, ten active minutes not certified under run limits. Private unique checkpoint saved. No schedule changes. No independently validated physical breakthrough.
