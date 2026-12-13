@@ -1,0 +1,64 @@
+  ok  768 proper-A5 classes, 96 Q24 orbits (engine)
+  ok  6 synthematic totals on the 6 digits
+  ok  rho fixes exactly one total T0
+  ok  the 15 bisectors of axis pairs form 5 orthogonal frames (the A5-invariant total)
+  ok  FT2 (rho^2 fixes T_D) holds on 384 classes (as in s2.gate_a_moduli_space)
+Part A: is any recorded conditioning objective invariant under D -> D o rho^2?
+     archived Q65 certificate executed unmodified (17.2 s): every maximiser below is strict
+  ok  Q65 base B: four orbits of 8 engine classes
+  ok  all of B lies in FT2 (the fact under test)
+  ok  D -> D o rho^1 is a bijection of the 768 classes
+  ok  D -> D o rho^2 is a bijection of the 768 classes
+  ok  D -> D o rho^3 is a bijection of the 768 classes
+  ok  T_{D o rho^2} = rho^-2 T_D on all classes
+  ok  rho^3 preserves the Q24 partition; rho and rho^2 do not
+  ok  rho^2 fixes exactly 24 classes
+  ok  base orbit 1: its rho^2-image is disjoint from it, split 4 + 4 over two other Q24 orbits
+  ok  base orbit 3: its rho^2-image is disjoint from it, split 4 + 4 over two other Q24 orbits
+  ok  base orbit 5: its rho^2-image is disjoint from it, split 4 + 4 over two other Q24 orbits
+  ok  base orbit X: its rho^2-image is disjoint from it, split 4 + 4 over two other Q24 orbits
+  ok  Q64 one-step likelihood / Q65 n = 1, 2: unique maximiser orbit 1 is not rho^2-stable, so the objective is not rho^2-invariant
+  ok  Q65 uniform-marginal bridge: unique maximiser orbit 1 is not rho^2-stable, so the objective is not rho^2-invariant
+  ok  Q65 one-step Bayes marginal Z_D and conditional mode: unique maximiser orbit 1 is not rho^2-stable, so the objective is not rho^2-invariant
+  ok  Q65 n-step, n = 3..11: unique maximiser orbit 3 is not rho^2-stable, so the objective is not rho^2-invariant
+  ok  Q65 n-step, n = 12..30, and the Doob limit: unique maximiser orbit X is not rho^2-stable, so the objective is not rho^2-invariant
+  ok  Q65 admissibility as data (evidence, P(adm)): unique maximiser orbit 5 is not rho^2-stable, so the objective is not rho^2-invariant
+  ok  horizon n = 1 reproduces the Q64 likelihood on all classes
+  ok  engine recomputation gives Q65's four maximisers (n=1, n=5, n=30, evidence, P(adm))
+  ok  classes with f(D o rho^2) = f(D): L1 24, (L_1..L_30) 24, P(adm) 24, evidence 128, of 768
+  ok  the likelihood is rho^2-invariant exactly on the 24 rho^2-fixed classes
+Part B: the digit action of the twirl group G_D = D^-1 A5 D
+  ok  each total has stabiliser of order 60 in A6 (a transitive A5)
+  ok  for all 768 classes the digit action of G_D is exactly Stab_A6(T_D)
+  ok  rho^2, rho^4 are even; rho, rho^3, rho^5 are odd
+  ok  FT2 <=> rho^2 (equivalently rho^4) is the digit action of an element of G_D (all 768 classes)
+  ok  no element of any twirl group acts on the digits by rho, rho^3 or rho^5: FT is never a twirl symmetry
+Part C: digit reversal R on the totals and the Q24 orbits
+  ok  R acts on the 6 totals as one transposition, inside rho's 3-orbit
+  ok  R fixes T0, T_a, T_b and one total T_c of the 3-orbit
+  ok  the totals on a Q24 orbit are {T_D, R T_D}
+  ok  Q24 orbits: 64 single-total (R-fixed totals), 32 mixed (4 + 4 on the R-swapped pair)
+  ok  16 single-total orbits on each of T0, T_a, T_b, T_c
+  ok  FT2 = the 48 single-total orbits on T0, T_a, T_b; outside it: 32 mixed + 16 on T_c
+Part D: URT-edge mass (dead end)
+  ok  URT-edge mass on B: orbit 1 520, 3 800, 5 848, X 480
+  ok  non-FT2 classes reach mass 656 > 520 (orbit 1) > 480 (X): mass does not explain B in FT2
+  ok  the global mass maximum 848 is orbit 5's
+Part E: the lifts sigma_0, sigma_1 as signed digit rotations, and sigma_1^2 as a chronology symmetry
+  ok  D o sigma_0 = D o rho: the plain digit rotation (all 768 classes)
+  ok  D o sigma_1 = (D o rho) with the wrapped digit's sign flipped (eps = 32), all classes
+  ok  D o sigma_1^2 = (D o rho^2) with eps = 48
+  ok  sigma_0 and sigma_1 are symmetries of no twirled chronology S_D (768 classes)
+  ok  sigma_0^2 (plain rho^2) is a symmetry of S_D on exactly 24 classes: three Q24 orbits, all in FT2, none in B
+  ok  the sigma_0^2-symmetric classes are exactly the 24 rho^2-fixed classes of Part A
+  ok  S_D[s h, s k] = S_D[h, k] for s = sigma_1^2 on exactly 24 classes: exactly the record orbits 1, 3, 5 (X excluded)
+  ok  as class maps: sigma_1 stabilises orbit 1 only, sigma_1^2 orbits 1, 3, 5, plain rho^2 none
+  ok  the signed two-step rotation (rho^2, eps) fixing every class: eps = 15 (= 48 + I) on orbits 1, 3, 5, eps = 54 on X
+  ok  the uniform-sign lifts (rho, 0), (rho, 32) square to (rho^2, 0), (rho^2, 48): X's eps = 54 (or its I/S coset) is neither
+  ok  54's <I, S> coset {54, 9, 28, 35} avoids 0 and 48
+  ok  the objectives are not sigma_1^2-invariant either: L1 24, (L_1..L_30) 24, P(adm) 24, evidence 128 of 768
+
+s2.gate_a_ft2_not_rho2_symmetry: all 53 checks passed in 43.0 s
+OBSTRUCTION: no recorded conditioning objective is invariant under rho^2 or sigma_1^2; no base orbit is rho^2-stable.
+LEMMA: FT2 <=> rho^2 lies in the digit action of the twirl group G_D; FT is never a twirl symmetry.
+CLASSIFICATION: S_D is sigma_1^2-symmetric on exactly the 24 classes of record orbits 1, 3, 5.
