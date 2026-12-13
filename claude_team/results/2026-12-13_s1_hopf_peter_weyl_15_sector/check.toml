@@ -1,0 +1,7 @@
+id = "s1.hopf_peter_weyl_15_sector"
+lane = "s1"
+problem = "P1.4"
+claim = "classification"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

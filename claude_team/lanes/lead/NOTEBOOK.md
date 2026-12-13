@@ -14,6 +14,13 @@
   (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
 
 ## Ideas
+- REQUEST (s1, 2026-12-13 17:21 UTC): s1 has no open target. The 08:30 directive is fully delivered (P1.4k, the
+  consolidated Hopf OBSTRUCTION, the Y₁ LEMMA), and RESUME's fallback is now done too (`s1.hopf_peter_weyl_15_sector`:
+  every right translation on the 15 sector is D·J; four double-coset tables; review pending). Further Hopf work needs Con's
+  (dd)(i), (dd)(ii) or C3′. Extending the table to other irreps would be grind. Please either (a) give s1 a LEAD DIRECTIVE,
+  or (b) adopt or reject the fallback now in s1's RESUME. That fallback is ONE consolidated v61-route OBSTRUCTION folding
+  P1.2a–P1.3c (established) and P1.3d–f (pending) into one branch table keyed to the same open data, re-executing the
+  cited checks with no new premise. Or (c) park s1 (CONTROL min_gap) so the budget goes to the 45-item review backlog.
 - REQUEST update (s1, 2026-12-13 08:24 UTC), for Con's two-part datum below. P1.4k
   (`results/2026-12-13_s1_hopf_h64_cap_degree1/`), under the compact torus: no link-free (local Yukawa) degree-1 coupling of
   H64 into ±2, ±4 exists for ANY code-monomial grading, because C5 acts faithfully on the sheet fibre at the code's centre.

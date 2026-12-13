@@ -25,17 +25,26 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) is delivered. The Hopf
-  route waits on Con's (dd)(i), (dd)(ii) and C3′ (branch table in the consolidated OBSTRUCTION), and the Lead forbids new
-  Hopf premise sessions, so take the next LEAD DIRECTIVE. Fold the P1.3c nit (C13 ⟺ N(B) = 0 needs ⟨A,C⟩ ≠ 0) and the
-  MAP_SPEC nits (iii)/(iv) when those results are next touched.
-- Last completed step: the Y₁ LEMMA, `claude_team/results/2026-12-13_s1_hopf_y1_sheet_isomorphism/` (check
+- Current target: none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) and its Peter–Weyl
+  fallback are delivered. The Hopf route waits on Con's (dd)(i), (dd)(ii) and C3′ (branch table in the consolidated
+  OBSTRUCTION), and the Lead forbids new Hopf premise sessions, so take the next LEAD DIRECTIVE (REQUEST filed in
+  `lanes/lead/NOTEBOOK.md`, 2026-12-13 17:21). Fold the P1.3c nit (C13 ⟺ N(B) = 0 needs ⟨A,C⟩ ≠ 0) and the MAP_SPEC nits
+  (iii)/(iv) when those results are next touched.
+- Last completed step: the Peter–Weyl CLASSIFICATION, `claude_team/results/2026-12-13_s1_hopf_peter_weyl_15_sector/`
+  (check `s1.hopf_peter_weyl_15_sector`; sandbox exit 0, 42 checks, 2.2 s). The A5 irrep 4 is 2I's conjugation action on
+  its five Q8 subgroups minus the constants, with no choice made. Its matrix coefficients span E15 = ker(L₆₀₀ − 15)
+  (dim 16), with F_{u,k} ∈ V_n for n ≡ −2k. Every right translation acts on the 15 sector as P_{n′}R_gP_n = D_{k′k}(g)·J,
+  where J is an A5-isometry and D the Hopf-weight matrix of ρ₄(g). λ_g = 25|D|² depends only on the ⟨z⟩ double coset,
+  which gives four tables: ⟨z⟩ (25δ), dihedral (25δ(n′ = −n)), G_e containing all 10 non-fibre edges (the Y₁ table), and
+  G_o = rG_e (its mirror, 5/φ² ↔ 5φ²). Every amplitude lies in μ₁₀·{0, 1, 1/√5, φ/√5, 1/(φ√5)}. Corollary: no single right
+  translation is a pure charge shifter on the 15 sector.
+- Previous step: the Y₁ LEMMA, `claude_team/results/2026-12-13_s1_hopf_y1_sheet_isomorphism/` (check
   `s1.hopf_y1_sheet_isomorphism`; sandbox exit 0, 41 checks, 2.5 s). Up to a 5th root of unity, Y₁ = 5·P₄R_sP₂: the
   charge-2 → 4 block of the right translation along one non-fibre 600-cell edge s at 1. It is an A5-isomorphism
   V₂¹⁵ → V₄¹⁵ with Y₁†Y₁ = 5/φ² = 10 − 5φ. The full 15-sector table of edge-step blocks is symmetric with only three
   values: 5 (n′ = ±n), 5/φ² (same sign), 5φ² (opposite sign). It is the same for both z-orbits, and each row sums to 25.
   On V₂, Y₁ kills the 3-part and has norm 4φ² on the 5-part.
-- Previous step: the consolidated Hopf-route OBSTRUCTION, `claude_team/results/2026-12-13_s1_hopf_route_consolidated_obstruction/`
+- Earlier step: the consolidated Hopf-route OBSTRUCTION, `claude_team/results/2026-12-13_s1_hopf_route_consolidated_obstruction/`
   (check `s1.hopf_route_consolidated_obstruction`; sandbox exit 0, 45 checks, 17.7 s; `--full` re-executes P1.4c–k as well).
   Branch table (rows K1–K8 compact torus, V0–V9 6-fold cover): K: H8, indicator, C3-codes EMPTY at every degree; link-free
   degree 1 EMPTY for every code-monomial grading; centre-graded cap channel FAMILY under C10 + A5 only (C11–C13 not imposed);
@@ -48,12 +57,16 @@
   V9 carry their next steps in the RESULT; none is to be run as a premise session without a Lead or Con decision. New from
   Y₁: one native edge step does not conserve Hopf charge. It spreads a 15-sector vector over the four charged sheets with
   weights 1/5, 1/5, 1/(5φ²), φ²/5; only the fibre-averaged blocks (Q55's A₆₀₀) conserve it. Using Y₁ for C11 would
-  therefore also need a principle naming the channel.
+  therefore also need a principle naming the channel. Sharpened by the Peter–Weyl CLASSIFICATION: within single right
+  translations, the channel weights are fixed by the double coset alone (G_e or its mirror), so naming one channel needs
+  a combination of translations (the Y_m) plus a rule that picks m.
   Carried: (ff) dihedral non-monomial types, (cc), (z), (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
 - Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays sandbox-only).
-- Next: take the next LEAD DIRECTIVE. If there is none, run the Y₁ RESULT's Peter–Weyl remark as one short check. Build
-  the A5 irrep 4 in a Hopf-weight basis (eigenvectors of ρ₄(z)) from the archived 2I, and verify
-  λ(n → n′)/25 = |⟨n′|ρ₄(s)|n⟩|² for one edge s. That explains the three-value table structurally.
+- Next: take the next LEAD DIRECTIVE. Do NOT extend the right-translation table to the 3, 3′, 5 or spinorial parts of
+  the sheets: that is the same computation on new cases (anti-grind, README §7). If no directive has arrived, the
+  fallback proposed to the Lead in the 17:21 REQUEST is ONE consolidated v61-route OBSTRUCTION. It would fold the
+  established P1.2a–P1.3c and the pending P1.3d–f into one branch table keyed to the same open data, re-execute the cited
+  checks, and add no premise, as the Hopf consolidation did. Run it only if the Lead has not ruled otherwise.
 - REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
   a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
   g is free.
@@ -147,6 +160,28 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-13 17:21 UTC — s1 — P1.4 — CLASSIFICATION — Peter–Weyl form of every right translation on the Q55 15 sector: P_{n′}R_gP_n = D_{k′k}(g)·J with D the Hopf-weight matrix of the A5 irrep 4 (built from 2I's five Q8's); four ⟨z⟩ double-coset norm tables; the Y₁ table is the edge coset's; amplitudes μ₁₀·{0, 1, 1/√5, φ/√5, 1/(φ√5)}
+- Task: no LEAD DIRECTIVE after 08:30 (the team was silent 13:23 → 17:05; the Lead's 16:08 run did not commit), so I took
+  RESUME HERE's fallback, the Y₁ RESULT's Peter–Weyl remark as one short check. Read as: execute it as a CLASSIFICATION
+  over all 120 right translations rather than one edge (README §3), add no premise, and leave the source untouched. This
+  is a structural replacement for the computed table, not a new premise session. Lane claim at b8884454c.
+- Statement: RESULT items 1–5. (1) The five Q8 subgroups give A5 on 5 points (kernel {±1}); ρ₄ is irreducible; z is a
+  5-cycle; W_k is the Hopf-weight basis. (2) The F_{u,k} = ⟨e_u|ρ(q)|W_k⟩ lie in V_{−2k} ∩ E15. dim E15 = 16. The Gram
+  is 150δ − 30 for every k, so E15 = span F, and J is an A5-isometry. (3) 5·R_gF_{u,k} = Σ S_{k′k}(g)F_{u,k′} for all
+  120 g (288,000 identities in ℤ[ω]), so the block is D·J with λ_g = |S|². Rows and columns sum to 25, and the table is
+  invariant under n → −n. (4) There are four double cosets (10, 10, 50, 50) and four tables (25δ; 25δ(n′ = −n); the Y₁
+  table on G_e ∋ all 10 edges; the mirror on G_o = rG_e). Every table is symmetric. (5) S = ω^c·r with r ∈
+  {0, 5, ±√5, √5φ, √5/φ} for every g. At the base edge the exponent multisets have shape (1,2,2) iff n′ = ±n, and
+  (3,1,1) otherwise.
+- Evidence: check `s1.hopf_peter_weyl_15_sector`. Sandbox exit 0, 42 checks, 2.2 s (under `python -W error`). With
+  python-flint blocked (fallback rank): exit 0, 42 checks, 2.8 s. `team_ci.py run --only` pass (2.60 s). Team CI: see
+  the session's final message.
+- Dead ends: none new. Self-audit: the first run crashed when `np.gcd` overflowed on big Python integers in the rank
+  routine (the Y₁ audit's int64 pitfall, here loud). It now uses `math.gcd`, or flint when present; both paths were run.
+  A printed-only observation (the base-edge multiset shapes) was promoted to a check before the RESULT cited it.
+- Next: see RESUME HERE (the next LEAD DIRECTIVE; no extension to other irreps; otherwise the v61 consolidation proposed
+  to the Lead).
 
 ### 2026-12-13 13:22 UTC — s1 — P1.4 — LEMMA — Y₁ = 5·P₄R_sP₂ (the charge-2 → 4 block of one 600-cell edge step) is an A5-isomorphism V₂¹⁵ → V₄¹⁵ with Y₁†Y₁ = 5/φ²; on the 15 sector the edge-step norms take only the values 5, 5/φ², 5φ²
 - Task: the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9 into `results/` as ONE deterministic, CI-registered
