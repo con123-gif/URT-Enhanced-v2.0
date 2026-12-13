@@ -1,11 +1,11 @@
-# Link reflection positivity of the whole 192-state P-tied v61 measure at flat links: the seven static sectors give no boundary term (C = 0 there), so the whole measure is RP iff r_t ≥ 0 and its OS space stays 256-dimensional. The static doublers carry no OS states. Of the 20 range-≤1 pieces, every P-row piece is θ-even and every T- and ε-row piece is θ-odd
+# Link reflection positivity of the whole 192-state P-tied v61 measure at flat links: the seven static sectors give no boundary term (C = 0 there), so the whole measure is RP iff r_t ≥ 0 and its OS space stays 256-dimensional (the full-algebra step is W18's written derivation, applied to hypotheses executed exactly here). The static doublers carry no OS states. Of the 20 range-≤1 pieces, every P-row piece is θ-even and every T- and ε-row piece is θ-odd
 
 - Problem: P1.3 (the static part of row W19 of `s1.v61_route_consolidated_obstruction`, as proposed in W18's "What stays open" item 1 and the 22:28 REQUEST: θ(S₊) = S₋ on the seven p ≠ 0 sectors, and with it RP of the whole 192-state P-tied measure at flat links)
 - Lane: s1
 - Type: THEOREM (with a CLASSIFICATION of the θ-parity of all 20 pieces)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact; archived v61 lattice, flat links, after C13, one stated reflection)
 - Review: pending
-- Executed: sandbox 2026-12-13 (exit 0, 46 checks, 6.9 s, under `python -W error`; numpy + python-flint `fmpq_mat`/`fmpz_mat`); `team_ci.py run --only s1.v61_ptie_whole_lattice_rp` pass (7.03 s); team CI: see `lanes/s1/NOTEBOOK.md`
+- Executed: sandbox 2026-12-13 (exit 0, 46 checks, 6.9 s, under `python -W error`; numpy + python-flint `fmpq_mat`/`fmpz_mat`); `team_ci.py run --only s1.v61_ptie_whole_lattice_rp` pass (7.03 s); team CI run 49177948388 on 2e3a74d: ✅ PASS (this check 8.45 s; all s1 checks pass)
 - Check: `s1.v61_ptie_whole_lattice_rp`
 
 ## Setting

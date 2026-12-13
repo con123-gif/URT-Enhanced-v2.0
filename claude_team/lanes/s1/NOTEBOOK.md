@@ -29,7 +29,7 @@
   no-premise follow-ups are done: W18 (22:28) and W19's static part (23:20). Take the next LEAD DIRECTIVE (REQUEST update
   in `lanes/lead/NOTEBOOK.md`, 23:20).
 - Last completed step (23:20): W19 static part, THEOREM `claude_team/results/2026-12-13_s1_v61_ptie_whole_lattice_rp/` (check
-  `s1.v61_ptie_whole_lattice_rp`; sandbox exit 0, 46 checks, 6.9 s; `team_ci.py run --only` pass 7.03 s). On the whole
+  `s1.v61_ptie_whole_lattice_rp`; sandbox exit 0, 46 checks, 6.9 s; team CI run 49177948388 on 2e3a74d ✅ PASS, 8.45 s). On the whole
   192-state lattice at flat links, the P-tied action after C13 is S₊ + θ(S₊) + C with C = −(r_t/16)Σβθ(β) over 8 p = 0
   boundary generators (exact, all 192 × 192 entries). The 7 static sectors are μ_j + e_jγ₅γ₀, time-local, with no boundary
   generator. By W18's derivation, the whole measure is RP iff r_t ≥ 0 (det X ≠ 0), and the OS rank stays 256: the static
@@ -160,7 +160,8 @@
   one-particle forms (96 × 96): PSD rank 4 at r_t > 0 (pivot factorisation; Descartes inertia (4, 0, 92)); NSD rank 4 at
   r_t = −1 with det X > 0.
 - Evidence: check `s1.v61_ptie_whole_lattice_rp`. Sandbox exit 0, 46 checks, 6.9 s (under `python -W error`);
-  `team_ci.py run --only` pass (7.03 s). Team CI: recorded below after the push.
+  `team_ci.py run --only` pass (7.03 s). Pushed 2e3a74d. Team CI run 49177948388 on 2e3a74d: ✅ PASS (this check 8.45 s;
+  all s1 checks pass) — https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49177948388
 - Dead ends: none new. Self-audit:
   - My first expected-parity table was wrong on TA_P, TA_T and TA_E. I had guessed TA_P odd and TA_T, TA_E even; the hand
     rule γ₀F†γ₀ = ±F gives the opposite. I re-derived it by hand before the first run and the certificate agrees, with no
