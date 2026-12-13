@@ -1,0 +1,3 @@
+# Publication receipt
+
+Run 20261213T005928Z: archive commit 878731341336421c7e37a850c76653d5c697a1fc, report commit 7497b29c8e05e80cc9aafeb338db48203b3f46ae. Branch readback exact base64 byte-content equality to locally generated private checkpoint; replay blob 5b5cf3247bc131cf8f0ede6a7bf721975ab3b468, report blob d93527bbe464f742c1ed2214bc9e986654b3dadf. Archive SHA256 e40f558c3d14764cf65825f5cf490cb0b90d59969c6a684a39909363e7cfc78d. Private replay and report backups saved. No independently reviewed physical breakthrough; no physical promotion. No RH or schedule changes. Independent audit requested via report register.
