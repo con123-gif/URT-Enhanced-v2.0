@@ -1,0 +1,6 @@
+# Verified append-only publication — R1 20261213T100950Z
+- REPLAY.txt commit 1d29fa6c3c1dcc62f182ac523c3617d1ed7858cb blob 417aa221bd1456fc57af092af2ff264e075ca8a8
+- REPORT.md commit a0f8b38aa5af655ab9d0575da9af990814e039ea blob 588fa2e41d9f4444fd0d03992b86b31e0c3e1037
+- CROSSWALK.md commit 134a95c5527cd7eae8e6f3488fc82488b77fc8f7 blob ca5e943ca7a39a4bfec005d7d0564db780896d8f
+
+Each file read back byte-for-byte through the connector. Local Git blob hashes independently match (one trailing newline added to base64 text, immaterial to archive). Decode with base64 -d REPLAY.txt > replay.tar.xz; SHA256 3938e3a91aef0c16aecf88188c2ff3a5841dc6a70af49553677be6c0a36e657c; tar -xJf replay.tar.xz in a new directory, sha256sum -c SHA256SUMS, follow REPORT.md. Private checkpoint upload succeeded for archive, report, crosswalk and replay. No private inputs republished. Actual publication completed around 10:20:37 UTC; wall elapsed about 647 seconds from pickup, not certified active research time. Last new calculation around 422 seconds elapsed, below ten-minute constructive target; remaining time spent on audit, proof record, checkpoint and publication. Continue from R1-NATIVE-CURRENT-MEASURE. No physical notification gate satisfied. All schedules and RH unchanged.
