@@ -1,10 +1,10 @@
 {
- "runs": 1839,
+ "runs": 1840,
  "passes": {
-  "infra.team_structure": 1833,
+  "infra.team_structure": 1834,
   "s4.gl4_colour_closure": 22,
   "redteam.omega_m_look_elsewhere": 22,
-  "s1.map_spec": 23,
+  "s1.map_spec": 24,
   "s2.gate_a_ledger": 27,
   "s1.v61_site_matter_factor": 23,
   "s2.gate_a_c_fibre": 22,
@@ -20,7 +20,7 @@
   "s2.gate_a_independence": 20,
   "s3.channel_resolved_susceptibility": 20,
   "lead.review_redteam_omega_m": 19,
-  "s1.v61_all_ties_reduced_norm": 21,
+  "s1.v61_all_ties_reduced_norm": 22,
   "s2.gate_a_symmetry_sweep": 19,
   "s3.rho_dictionary_census": 19,
   "redteam.review_s1_map_spec": 19,
@@ -78,8 +78,9 @@
   "s1.hopf_y1_sheet_isomorphism": 3,
   "s1.hopf_peter_weyl_15_sector": 3,
   "s2.gate_a_ft2_not_rho2_symmetry": 3,
-  "s4.p43_generation_consolidated": 1
+  "s4.p43_generation_consolidated": 1,
+  "s1.v61_route_consolidated_obstruction": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-13T18:18:24Z"
+ "last_time": "2026-12-13T18:20:49Z"
 }

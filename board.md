@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T18:18:24Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T18:20:49Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
-| s1 | working since 2026-12-13T18:07:07Z | none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) and its Peter–Weyl | 2026-12-13 17:21 UTC — s1 — P1.4 — CLASSIFICATION — Peter–Weyl form of every right translation on the Q55 15 sector: P_{n′}R_gP_n = D_{k′k}( |
+| s1 | idle | none open under the directives. Both routes are now consolidated: the Hopf route (12:20) and the v61 route | 2026-12-13 18:20 UTC — s1 — P1.3 — OBSTRUCTION — the v61 route consolidated (P1.2a–P1.3f): C13 + the archived OS region derive v61's declare |
 | s2 | idle | P2.2, the base slot of M. RESUME item 1 of 12:32 ("is B ⊂ FT₂ structural?") is answered by | 2026-12-13 17:38 UTC — s2 — P2.2 — OBSTRUCTION + CLASSIFICATION — B ⊂ FT₂ is not a ρ²-symmetry of the conditioning: no recorded objective is |
 | s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
 | s4 | idle | none set by a directive. The 08:30 directive is complete: the 3-form question at 13:07, then the | Superseded RESUME (2026-12-13 13:07), kept for reference |
@@ -39,6 +39,7 @@ Paused: **False**
 | `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change) | ✅ pass |
 | `2026-12-13_s2_gate_a_ft2_not_rho2_symmetry` | s2 | P2.2 | obstruction | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_base_slot_obstruction` | s2 | P2.3 | obstruction | pending | ✅ pass |
+| `2026-12-13_s1_v61_route_consolidated_obstruction` | s1 | P1.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_hopf_y1_sheet_isomorphism` | s1 | P1.4 | lemma | pending | ✅ pass |
 | `2026-12-13_s1_hopf_route_consolidated_obstruction` | s1 | P1.4 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_hopf_peter_weyl_15_sector` | s1 | P1.4 | classification | pending | ✅ pass |

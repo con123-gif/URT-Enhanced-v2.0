@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T18:18:24Z · [run 49145862151](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49145862151) · `a9ea465` · push · checkpoint #1839
+2026-12-13T18:20:49Z · [run 49145901823](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49145901823) · `9be60ff` · push · checkpoint #1840
 
-78 checks · 1 run now · 78 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+79 checks · 4 run now · 79 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1833 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1834 | 0.06s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 19 | 0.64s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 2 | 3.77s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 2 | 32.42s |
@@ -34,11 +34,12 @@
 | s1 | `s1.hopf_peter_weyl_15_sector` | P1.4 | classification | yes | ✅ pass ↻ | 3 | 3.27s |
 | s1 | `s1.hopf_route_consolidated_obstruction` | P1.4 | obstruction | yes | ✅ pass ↻ | 3 | 14.59s |
 | s1 | `s1.hopf_y1_sheet_isomorphism` | P1.4 | lemma | yes | ✅ pass ↻ | 3 | 2.82s |
-| s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 23 | 27.63s |
-| s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 21 | 1.65s |
+| s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass | 24 | 39.15s |
+| s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass | 22 | 2.21s |
 | s1 | `s1.v61_c11_source_scale` | P1.3 | obstruction | yes | ✅ pass ↻ | 14 | 10.57s |
 | s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass ↻ | 22 | 26.07s |
 | s1 | `s1.v61_os_single_pole_clock` | P1.3 | classification | yes | ✅ pass ↻ | 16 | 9.74s |
+| s1 | `s1.v61_route_consolidated_obstruction` | P1.3 | obstruction | yes | ✅ pass | 1 | 35.32s |
 | s1 | `s1.v61_site_matter_factor` | P1.2 | classification | yes | ✅ pass ↻ | 23 | 6.01s |
 | s1 | `s1.v61_t_tie_holonomy_pole` | P1.3 | classification | yes | ✅ pass ↻ | 22 | 17.29s |
 | s1 | `s1.v61_tied_link_rp` | P1.3 | classification | yes | ✅ pass ↻ | 15 | 2.22s |
