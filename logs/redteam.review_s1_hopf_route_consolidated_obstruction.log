@@ -1,0 +1,12 @@
+PASS: 5138 checks.
+A  item 2 re-derived (own A5 in Z[phi], own chi4 projector): orbits 12+12+20+20; C5 (1,1,5,5) lattice Z on caps
+   and anti-caps (centre = the fixed vertex in the code); C3 (3,3,3,3) lattice 3Z; im U_h = the 40 C3-codes;
+   phases: indicator {0,1/2}, C3-codes {0,1/4,1/2,3/4} (attained), caps all twelfths; sheets {1/6,5/6,1/3,2/3}.
+   K1: an A5-covariant compact-torus action on H8 = 2chi4 has only weights a(1,...,1): eps acts by 1.
+   K1-K3 for any F (polynomial or not, link-dressed or not): eps, eps^2, eps^4 fix the hidden 8, the indicator
+   and the C3-code sources and every link, and act non-trivially on every sheet.
+   engine cross-check passed.
+B  item 3 re-derived: L_d* = Z^12 + (1/d)Z(1..1); escapes A and B are characters only for d = 6 (the |n| = 4 sheets alone allow d = 3).
+C  item 4 re-derived: for every sigma(1) of order | 10 and every k != 0,5 (both orientations), C3 allows <= 2
+   sheets and C3 + C leaves exactly one pair {+-2} or {+-4}; a sheet-2-only lift is killed by C.
+D  table provenance: 9 cited constituents exist; review states: 9 pending, 0 other (['pending']).

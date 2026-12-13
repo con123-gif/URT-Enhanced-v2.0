@@ -1,7 +1,7 @@
 {
- "runs": 1976,
+ "runs": 1977,
  "passes": {
-  "infra.team_structure": 1970,
+  "infra.team_structure": 1971,
   "s4.gl4_colour_closure": 22,
   "redteam.omega_m_look_elsewhere": 22,
   "s1.map_spec": 24,
@@ -70,7 +70,7 @@
   "s1.hopf_h64_cap_degree1": 2,
   "s2.gate_a_base_slot_obstruction": 2,
   "lead.review_s2_gate_a_c_obstruction": 2,
-  "s1.hopf_route_consolidated_obstruction": 3,
+  "s1.hopf_route_consolidated_obstruction": 4,
   "s2.gate_a_moduli_space": 3,
   "s3.p8_kl_slab_farm_batch": 2,
   "s4.native_3forms_colour_pencil": 3,
@@ -85,8 +85,9 @@
   "s1.v61_ptie_full_link_rp": 2,
   "s2.gate_a_chronology_automorphisms": 1,
   "s3.p8_kl_batch_wave2": 2,
-  "s4.su2_3forms_joint_carrier": 1
+  "s4.su2_3forms_joint_carrier": 1,
+  "redteam.review_s1_hopf_route_consolidated_obstruction": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-13T23:09:52Z"
+ "last_time": "2026-12-13T23:11:19Z"
 }
