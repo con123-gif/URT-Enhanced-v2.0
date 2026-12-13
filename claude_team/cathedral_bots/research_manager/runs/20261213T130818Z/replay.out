@@ -1,0 +1,11 @@
+both channels recoverable {4: 125, 5: 222, 6: 205, 7: 120, 8: 45, 9: 10, 10: 1} robust {4: 0, 5: 12, 6: 85, 7: 100, 8: 45, 9: 10, 10: 1}
+S rank 16 nonzeros 240 row degree census Counter({6: 40, 0: 24})
+S charpoly lambda**48*(lambda**2 + 15)**8
+Hermitian lambda**2*(lambda - 21)**8*(lambda - 18)**12*(lambda - 16)**22*(lambda - 13)**8*(lambda - 10)**12
+Markov lambda**2*(lambda + 10)**12*(lambda + 16)**22*(lambda + 18)**12*(lambda**2 + 34*lambda + 303)**8
+exact source frames PASS; exchange commutator cancellation PASS
+stationary k,plus,minus 0.0 1.875 1.875
+stationary k,plus,minus 0.25 2.34375 1.40625
+stationary k,plus,minus 0.5 2.8125 0.9375
+stationary k,plus,minus 0.9 3.562499999999999 0.1875
+stationary k,plus,minus 1.0 3.75 0.0
