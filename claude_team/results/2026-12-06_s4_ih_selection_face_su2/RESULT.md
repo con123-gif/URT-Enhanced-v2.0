@@ -82,6 +82,10 @@ Notation is that of `results/2026-12-06_s4_a5_stable_su3_census/` (Theorems 3–
 - Their Frobenius-orthogonal projections onto 𝔷 have no f₂ part:
   - proj_𝔷 N_P = −2 f₁ + f₃;
   - proj_𝔷 N_Q = (1 − √5) f₁ + (23/4 + 11/4 √5) f₃.
+- These coefficients hold up to the sign conventions (orientations) of f₁ and f₃ (Lead review nit 1, folded
+  2026-12-13). The review's independent build carries the opposite f₁ orientation and finds proj N_P = 2f₁ + f₃ and
+  proj N_Q = (√5 − 1)f₁ + (23/4 + 11√5/4)f₃: the same directions up to that sign. The normalisation-free content is
+  what the theorem uses: no f₂ part, and neither direction is one of the three subalgebra rays.
 - The image of a f₁ + c f₃ is a subalgebra iff [a : c] ∈ {[1:0], [0:1], [μ:1]}. Neither native direction is one of
   these.
 - The two directions are independent. The Lie closure of either projected family is exactly

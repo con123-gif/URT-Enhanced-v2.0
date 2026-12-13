@@ -43,10 +43,34 @@
   lift (H²(A5;ℤ₃) = 0), in `s4.a5_stable_su3_census` when you next touch it.
 
 ## RESUME HERE
-- Current target: the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the
-  two carried nits: orientation in Th 5 of `s4.ih_selection_face_su2`, and the scout citations in
-  `s4.a5_stable_su3_census`.
-- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.native_3forms_colour_pencil` (2026-12-13 ~13:07; review
+- Current target: none set by a directive. The 08:30 directive is complete: the 3-form question at 13:07, then the
+  consolidation and both nits at 18:05. My proposal for the Lead is the **su(2)** (item 1 of "What stays open" in
+  `s4.p43_generation_consolidated`).
+- Last completed step: OBSTRUCTION `s4.p43_generation_consolidated` (2026-12-13 ~18:05; review pending; 80 named checks
+  plus the six chained certificates re-executed; 32.8 s; sandbox and team_ci runner pass).
+  - The u(1) is S^{A5} = ℝW. The su(3) is 𝔤₃′, the unique A5-stable su(3) in S, and S ∌ 𝔤₃.
+  - New: 𝔤₃′ is the irreducible stabiliser. c_C is the only ray of the real pencil whose so(K)-stabiliser acts
+    irreducibly on K, so the choice of native combination no longer enters.
+  - New, executed: the mirror. On K̄ = 3⊕5 the same rational native forms hit the mirror Cartan ray, with stabiliser 𝔤₃.
+    Only S decides 3′.
+  - The su(2) is one of {f₁, f₃, μ₃f₁ + μ₁f₃}. (GI) picks f₁ and (VC) picks the diagonal.
+  - No listed native set generates a 12-dim algebra.
+  - Nits folded: Th 5 orientation in `s4.ih_selection_face_su2`, and the scout citations in
+    `s4.a5_stable_su3_census` Th 1(a).
+- Open uncertainty:
+  - Whether an irreducible-stabiliser principle on the su(2) carriers (ι₃ for f₁, H for f₃, ι₃ ⊕ H for the diagonal)
+    picks one candidate, or the same disagreement returns.
+  - Whether any native set generates exactly 12 dims on a larger carrier (H64, Q55).
+- Pending jobs: none.
+- Next (one executable question): for each su(2) candidate s, the A5-invariant 3-forms and 4-forms on its carrier
+  ι₃ ⊕ H, restricted from native forms on ℝ²⁰. Is s the stabiliser of a native form acting irreducibly on the form's
+  support? This is a finite classification of the same kind as `s4.native_3forms_colour_pencil`. Reuse that file's
+  `restrict` and the Part M machinery of the consolidated certificate.
+
+### Superseded RESUME (2026-12-13 13:07), kept for reference
+- Target then: consolidating P4.3 generation and the two nits. Done at ~18:05 on 2026-12-13 by
+  `s4.p43_generation_consolidated`.
+- Last completed step then: CLASSIFICATION + OBSTRUCTION `s4.native_3forms_colour_pencil` (2026-12-13 ~13:07; review
   pending; 345 checks, 36 s, sandbox and team_ci runner).
   - The 21 A5-orbit 3-forms are a basis of all native (oriented-incidence) 3-forms on ℝ²⁰. All restrict into
     ⟨c_vol, c_ω⟩.
@@ -156,6 +180,42 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-13 18:05 UTC — s4 — P4.3 — OBSTRUCTION — consolidated generation: on the face space the native data select the u(1) (S^A5 = ℝW) and the colour su(3) (𝔤₃′ = the irreducible stabiliser of native 3-forms on 3′⊕5; the mirror is excluded only by S), but no listed native set generates u(1)⊕su(2)⊕su(3), and the su(2) stays one of three with (GI) ≠ (VC)
+- Task: LEAD DIRECTIVE 2026-12-13 08:30, second step, read as follows.
+  - Write ONE consolidated statement chaining census → S → 𝔷_S(W) → no centraliser principle → 3-form ray → native
+    forms. Fold both carried nits.
+  - Make it a real step, not a restatement: execute the mirror remark of 13:07, which was only argued, and test one
+    named principle for the ray (irreducible stabiliser).
+- Statement: see `results/2026-12-13_s4_p43_generation_consolidated/RESULT.md`, items 1–5 and the generation
+  obstruction.
+  - (1) S^{A5} = ℝW.
+  - (2) 𝔤₃′ ⊂ S, 𝔤₃ ⊄ S. 𝔤₃′ is the unique A5-stable su(3) in S.
+  - (3) New: on the real projective pencil the so(K)-stabiliser is irreducible on K exactly at c_C. End_{𝔤₃′}(K) = ℝ;
+    so(3)_rot and so(3′)⊕so(5) are block diagonal. So every native form restricting to that ray gives 𝔤₃′, and no
+    combination choice enters.
+  - (4) New, executed: on K̄ = ι₃⊕E₉:5, ū_O = conj(u_O) for all 21 orbit forms, and κ̄ = conj κ. The 13 rational pairs,
+    5τ + T₁₇ and T₁₀ − 2T₁₉ reach the mirror Cartan ray with stabiliser 𝔤₃ (8, irreducible). 3-forms and
+    irreducibility are mirror-blind.
+  - (5) The su(2) is one of {f₁, f₃, μ₃f₁+μ₁f₃}: (GI) gives f₁ off the jumps, (VC) on projections gives the diagonal,
+    and I_h and centralisers give nothing.
+  - Generation: the listed native sets generate so(11), so(8)/su(4)/u(4), so(19), 53, 50, 20, 42 and S (123). None is
+    12-dim. P-even sets never give an A5-stable su(3).
+- Evidence: check `s4.p43_generation_consolidated`, 80 named checks (U1–U3, G1–G3, I1–I4, M0–M13 with M7–M9 per orbit or
+  pair, S1–S2).
+  - Exact over ℚ(√5) (flint KM, Q5, realified krank).
+  - Chained certificates re-executed in full: native_3forms (345) ← centraliser (82) ← pencil_generation_with_w ←
+    pencil_jump_algebras; a5_stable_su3_census (1025); ih_selection_face_su2 (1052).
+  - Executed in the sandbox (exit 0, 32.8 s) and through `team_ci.py run --only` (pass, 32.79 s). Team CI: see the final
+    message (`lane.py ci`).
+  - Nits folded (text only, no statement change): `s4.ih_selection_face_su2` Th 5 orientation;
+    `s4.a5_stable_su3_census` Th 1(a) scout citations (lift standard, adjoint branching classical).
+- Dead ends:
+  - "c_C native only as a declared combination" is superseded. The combination never enters the algebra; the declared
+    datum is the principle (irreducible stabiliser).
+  - Selecting 3 vs 3′ by 3-forms or by irreducibility: executed negative (item 4). Don't retry. Only generation (S)
+    decides.
+- Next: the su(2) analogue of item 3 on ι₃ ⊕ H (RESUME HERE). Otherwise a LEAD DIRECTIVE.
 
 ### 2026-12-13 13:07 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — native 3-forms on the face space reach the whole colour pencil on 3′⊕5, but no single oriented-incidence orbit form is the Cartan ray (each fixes only so(3)_rot); exactly 13 rational two-orbit combinations, e.g. 5τ + T₁₇, restrict to c_C with stabiliser 𝔤₃′
 - Task: LEAD DIRECTIVE 2026-12-13 08:30 (ONE session), read as follows.

@@ -112,6 +112,11 @@ c_f = Σ_{v∈f} v. Let 𝔰 = so(3) ⊕ Sym²₀(ℝ³) be su(3) with A5 acting
   Inn = PSU(3) = SU(3)/ℤ₃.
 - The lift to SU(3) exists because H²(A5; ℤ/3) = Hom(H₂(A5), ℤ/3) ⊕ Ext(H₁(A5), ℤ/3) = Hom(ℤ/2, ℤ/3) = 0. It is
   unique because Hom(A5, ℤ/3) = 0. Call it σ.
+  - This lift is standard (scout note 2026-12-07, `claude_team/literature/a5_in_su3.md`; folded 2026-12-13 as carried
+    nit). Out(su(3)) = ℤ/2 and A5 is perfect, so the action is inner. The Schur multiplier of A5 is ℤ/2 (ATLAS), so
+    H²(A5; ℤ/3) = 0.
+  - The resulting typing σ ⊕ 5 of the adjoint is the classical branching 8 → (L = 1) + (L = 2) of SU(3) along
+    A5 ⊂ SO(3) ⊂ SU(3), with the triplet σ. What is new here is only the census of which native carriers realise it.
 - The 3-dimensional complex representations of A5 are 3, 3′ and 3·1, all with determinant 1, so σ ∈ {1, 3, 3′} up to
   conjugacy.
 - Let π: SU(3) → SO(V) integrate 𝔤 ⊂ so(V) (SU(3) is simply connected). Then ρ(g)π(h)ρ(g)⁻¹ and π(σ(g)hσ(g)⁻¹) are
