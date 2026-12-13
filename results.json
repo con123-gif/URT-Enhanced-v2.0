@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T12:26:03Z",
- "run_id": "49109188421",
- "sha": "117dd3b53c2894cccdd85436375f25006173b3e2",
+ "time": "2026-12-13T12:30:15Z",
+ "run_id": "49109632556",
+ "sha": "85975b6489baec985e5b5c08ecb36369b165219c",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.06,
+   "wall": 0.03,
    "tail": "team structure: 8 lanes, 70 checks, 5 jobs, 0 violations",
-   "run_id": "49109188421",
+   "run_id": "49109632556",
    "carried": false
   },
   {
@@ -352,7 +352,7 @@
    "wall": 25.74,
    "tail": "K2  K    H64/indicator                                -             EMPTY    P1.4j | lifts: -; every degree: monomials executed; non-polynomial F by a text step (eps^2)\nK3  K    H64/monomial: C3-codes                       -             EMPTY    P1.4j | lifts: -; every degree on the 40 C3-codes (hidden 8 included): every F_n monomial needs a cap/anti-cap variable\nK4  K    H64/monomial: link-free degree 1             -             EMPTY    P1.4k | lifts: -; every code-monomial grading, every integral c_n, linear or antilinear, all 240 identifications\nK5  K    H64/centre: degree 1, link order <= 2        -             FAMILY   P1.4k | lifts: -; under C10 + A5 only: covariant iff Q = n, c_n = 0; per sheet 3 complex couplings (g1 line, g2/g2' plane), 2 vacuum-visible; C10 and A5 fix none; C11, C12, C13 not imposed; NEXT: C11 on the centre-graded span (T1'T1 in End_A5(C[cap]) = C^4: at a = 0 the A5-invariant cap vector feeds no sheet) and the pole C13\nK6  K    H64/centre: degree >= 2 or link order >= 3   -             OPEN     - | lifts: -; not built; NEXT: C11 on the centre-graded span (T1'T1 in End_A5(C[cap]) = C^4) and the pole (C13), then degree 2\nK7  K    H64/other monomial gradings: link-dressed    -             OPEN     P1.4j | lifts: -; single-monomial criterion only (charge matching sum W = n, P1.4j item 6); A5 assembly not built; NEXT: assemble the rank-4 cap gradings (a e_c + b e_-c + c' N(c) + d' N(-c)) as P1.4k did for the centre\nK8  K    H64/non-monomial gradings                    -             OPEN     P1.4j | lifts: -; characters only: each Ind_C5(lambda != 1), Ind_C3(lambda != 1) holds chi_4 once and fits in H64; dihedral types not enumerated; NEXT: enumerate the D3, D5, V4 weight-orbit types; ask whether U_h, M or the Hopf fibre defines a torus action with an Ind_C5(lambda_n) cap part\nV0  Cov  H8                                           -             C10 SAT  P1.4i,P1.4h | lifts: -; C10 is satisfiable: escapes A (c_n = -n/12, inert source) and B (w = +-1/6, integral matter) are characters of R^12/Lambda_6 and of no smaller cover (C3 here)\nV1  Cov  H8: linear lifts                             C3+PC4        EMPTY    P1.4f | lifts: T = 0; C3 confines T to <= 2 sheets, where PC4 has only T = 0\nV2  Cov  H8: linear lifts                             C3+PC2+PC4    EMPTY    P1.4f | lifts: T = 0; a fortiori from V1\nV3  Cov  H8: linear lifts                             PC2+PC4       FAMILY   P1.4e,P1.4h | lifts: FINITE: 0 and the 20 pullbacks; lifts complete (zero-dim Groebner, 21 standard monomials), all c = d/6, 4 free Z5-orbits; C13 cuts nothing (lift-independent pole); C12 = g free\nV4  Cov  H8: linear lifts                             PC4           FAMILY   P1.4g,P1.4h,P1.4f | lifts: >= 70 lifts (14 C-real Z5-orbits); certified: 14 orbits, c/d in {1/6, 0.26506.., 0.10625.., 0.019835..} at least; finiteness only in a sandbox Groebner run (P1.4f item 4, not gated; farm job timed out); g free\nV5  Cov  H8: linear lifts                             C3            OPEN     P1.4f | lifts: on one pair {+-2} or {+-4} (C4 here); C3 + C confine T to one charged pair; C11-Q60 and C13 on that pair not executed; NEXT: impose C11-Q60 (a = b = d/c, s = 0) on T = T_n + T_-n for each sigma of P1.4f's reading, then C13\nV6  Cov  H8: linear lifts                             none          FAMILY   P1.4c,P1.4d | lifts: FAMILY: (c, lambda) = (d/(6s^2), s); the 2I metric c is free; C picks t = 0 on the per-sheet frame segment; g free\nV7  Cov  H8: (1,1,2,2) class, w = +-1/6               -             OPEN     P1.4i | lifts: 2 + 3 coefficients; C10-covariant; C11, C13, PC not imposed; Q55's transport T2(a) not built; NEXT: build the gauge transport T2(a) (w = 1/6) and impose C11, C13 on the 2 + 3 coefficients\nV8  Cov  H64/monomial: link-free degree 1             -             EMPTY    P1.4k | lifts: -; TEXT: P1.4k item 4's proof uses c_n only through the A5-fixed vector c_n(1,...,1), so it holds for real c_n; executed support P1.4k E1-E3 (integral |c_n| <= 3)\nV9  Cov  H64/all other gradings and degrees           -             OPEN     - | lifts: -; the fractional shifts remove eps; nothing classified; NEXT: the cover's weight classes on H64 (P1.4j with Z^12 + (1/6)Z(1,...,1) weights)\n\nOBSTRUCTION CERTIFIED (45 checks, 25.6 s), executed:\n(1) compact torus: the hidden 8, the indicator grading and every C3-code channel are EMPTY at every degree, and\n    no code-monomial grading has a link-free degree-1 coupling; the centre-graded cap channel is a FAMILY under\n    C10 + A5 (3 free complex couplings per sheet at link order <= 2, C11-C13 not imposed); the rest is OPEN;\n(2) 6-fold cover: C10 is satisfiable only at d = 6 among d | 6; C3 + PC is EMPTY, PC_all leaves 20 lifts and a\n    free g, PC4 leaves >= 70 lifts with the 2I metric unfixed, neither leaves c free; C3 alone is OPEN (one pair);\n(3) no closed branch gives a unique map with fixed normalisation: each is EMPTY or keeps C12 (g) free.",
    "run_id": "49109188421",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.map_spec",
