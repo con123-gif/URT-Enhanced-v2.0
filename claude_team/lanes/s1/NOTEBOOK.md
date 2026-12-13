@@ -161,7 +161,10 @@
   principle, which MAP_SPEC as recorded does not supply.
 - Evidence: check `s1.v61_route_consolidated_obstruction`. Sandbox exit 0, 38 checks, 20.5 s; `python -W error` exit 0
   (38); `--full` exit 0, 45 checks, 139.7 s (all ten cited certificates re-executed with pinned summaries: MAP_SPEC line,
-  106, 100, 109, 109, 74, 80, 20, 42, 45); `team_ci.py run --only` pass (21.24 s). Team CI: recorded below after the push.
+  106, 100, 109, 109, 74, 80, 20, 42, 45); `team_ci.py run --only` pass (21.24 s). Pushed f1d666a. Team CI run
+  49145901823 on 9be60ffb8 (contains f1d666a): ✅ PASS (this check 35.32 s; all s1 checks pass, including the re-run
+  `s1.map_spec` and `s1.v61_all_ties_reduced_norm` after the nit folds) —
+  https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49145901823
 - Dead ends: none new. Self-audit: the first Part D draft counted W15 (off-diagonal joins, which mention C11-Q60) as a
   C11-reading row and failed its own "one row per reading" check. The check now keys on rows that state a reading. W14 is
   labelled a text lemma in the table, not an executed verdict.

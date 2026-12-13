@@ -8,8 +8,8 @@
 - Review: pending
 - Executed: sandbox 2026-12-13 18:13 UTC (exit 0, 38 checks, 20.5 s; Part B re-executes P1.3d–f); also under
   `python -W error` (exit 0, 38 checks); sandbox `--full` 18:16 UTC (exit 0, 45 checks, 139.7 s; all ten cited
-  certificates re-executed with pinned summaries); `team_ci.py run --only` pass (21.24 s). Team CI: see the s1 notebook
-  entry of 2026-12-13 18:20.
+  certificates re-executed with pinned summaries); `team_ci.py run --only` pass (21.24 s). Team CI run 49145901823 on
+  9be60ffb8 (contains f1d666a): ✅ PASS (this check 35.32 s).
 - Check: `s1.v61_route_consolidated_obstruction`
 
 ## Reading taken (unattended run)
