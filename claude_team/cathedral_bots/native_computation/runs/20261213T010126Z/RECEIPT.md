@@ -1,0 +1,7 @@
+# Publication and scope receipt
+
+- Replay commit: eaba8a8c5e90615f0e54f7d64487a1bf78feb1ad; blob 387583bc4f8c3a1c4951dba71111bf1d57ed5b01.
+- Report commit: 073b624523193750c08d1e19498eed84476b968c; blob ed0504c150b5343613b8b747cf472859488ccf68.
+- Both GitHub contents fetched back and matched exact source strings. The replay text was recovered from the private checkpoint with verified length 15768 and FNV-1a 334877b9; decoded original archive SHA256 ddfda7ff7ae1058c9e032e0ec4c9e1872bd3e5be43cf92d4b05c7f2a11b49c38. Report length 14696 characters excluding trailing newline, FNV-1a f4c50a38. Private uniquely named checkpoint ZIP successfully saved; no private identifiers published.
+- Reproduction clarification: cosine expansion retains terms through degree 70 and uses Taylor theorem at order 71 (odd term vanishes), error bounded by |x|^72/72! plus input interval radius. To regenerate all score logs, split response.py into powers 12,14 seeds 17,73,199; append power16 seeds17,73; then separate power16 seed199 as response_last.log; ward.py expects the three power16 records total.
+- Last new executed calculation 01:11:58 UTC; pickup 01:01:26 UTC; wall proxy 632 seconds. Active-time fraction not independently metered. No RH changes. No physical gate promotion; static conditional chart positivity unresolved, pointwise integration not certified, no physical reservoir or clock. Exact Certification and manager review requested via this run's report.
