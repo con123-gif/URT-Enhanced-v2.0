@@ -1,7 +1,7 @@
 {
- "runs": 1834,
+ "runs": 1835,
  "passes": {
-  "infra.team_structure": 1828,
+  "infra.team_structure": 1829,
   "s4.gl4_colour_closure": 22,
   "redteam.omega_m_look_elsewhere": 22,
   "s1.map_spec": 23,
@@ -27,7 +27,7 @@
   "s4.face_hodge_complex_structure": 20,
   "s1.v61_os_single_pole_clock": 16,
   "s2.gate_a_static_mode_orbits": 14,
-  "s4.a5_stable_su3_census": 15,
+  "s4.a5_stable_su3_census": 16,
   "lead.review_s4_face_hodge": 14,
   "s1.v61_tied_link_rp": 15,
   "s2.gate_a_source_direction_range": 14,
@@ -35,7 +35,7 @@
   "lead.review_s4_a5_brackets": 14,
   "s2.gate_a_c_structure": 14,
   "s3.no_native_scale_label": 14,
-  "s4.ih_selection_face_su2": 16,
+  "s4.ih_selection_face_su2": 17,
   "redteam.review_s2_gate_a_ledger": 8,
   "s1.hopf_c4_native_lines_j_weights": 14,
   "s1.v61_c11_source_scale": 14,
@@ -77,8 +77,9 @@
   "redteam.review_s3_chain_normalisation_postulate": 2,
   "s1.hopf_y1_sheet_isomorphism": 3,
   "s1.hopf_peter_weyl_15_sector": 3,
-  "s2.gate_a_ft2_not_rho2_symmetry": 3
+  "s2.gate_a_ft2_not_rho2_symmetry": 3,
+  "s4.p43_generation_consolidated": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-13T18:05:23Z"
+ "last_time": "2026-12-13T18:07:20Z"
 }

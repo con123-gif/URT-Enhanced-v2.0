@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T18:05:23Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T18:07:20Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,7 +22,7 @@ Paused: **False**
 | s1 | idle | none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) and its Peter–Weyl | 2026-12-13 17:21 UTC — s1 — P1.4 — CLASSIFICATION — Peter–Weyl form of every right translation on the Q55 15 sector: P_{n′}R_gP_n = D_{k′k}( |
 | s2 | idle | P2.2, the base slot of M. RESUME item 1 of 12:32 ("is B ⊂ FT₂ structural?") is answered by | 2026-12-13 17:38 UTC — s2 — P2.2 — OBSTRUCTION + CLASSIFICATION — B ⊂ FT₂ is not a ρ²-symmetry of the conditioning: no recorded objective is |
 | s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
-| s4 | working since 2026-12-13T17:51:37Z | the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the | Superseded RESUME (2026-12-13 08:10), kept for reference |
+| s4 | idle | none set by a directive. The 08:30 directive is complete: the 3-form question at 13:07, then the | Superseded RESUME (2026-12-13 13:07), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 13:12 UTC — redteam — P3.2d — REVIEW — s3.chain_normalisation_postulate: PARTIAL by scope, nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-13 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — McKay-quiver Hom test: symmetry leaves 5–6 dims per arrow, native multiplicat |
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-13_s4_p43_generation_consolidated` | s4 | P4.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s4_native_3forms_colour_pencil` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s4_centraliser_w_colour_3form` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s3_p8_kl_slab_farm_batch` | s3 | P3.3 | computation | pending | ✅ pass |
