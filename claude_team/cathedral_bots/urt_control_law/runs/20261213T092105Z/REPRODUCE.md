@@ -1,0 +1,2 @@
+# Replay
+Concatenate replay.b64.part00 and replay.b64.part01, base64 -d to replay.tar.xz. SHA256 `7fb7f929c0d230810dcda75c84e7f2df5f26ea3ebce50812bdf8148d94059004`. Extract with `tar -xJf replay.tar.xz`; `sha256sum -c SHA256SUMS`. Run `OPENBLAS_NUM_THREADS=1 python -u portal_hit_fast.py` and `OPENBLAS_NUM_THREADS=1 python -u source_kernel.py`. Python NumPy SciPy SymPy. See REPORT.md for scope and review requests. No private source required.
