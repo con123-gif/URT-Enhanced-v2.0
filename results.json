@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T08:40:52Z",
- "run_id": "49088256513",
- "sha": "1524fca38668eec1f20670c482b2875b7ce5647e",
+ "time": "2026-12-13T08:42:03Z",
+ "run_id": "49088420255",
+ "sha": "280b167d35336723f56804d70c2c9939c694948a",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
+   "wall": 0.04,
    "tail": "team structure: 8 lanes, 68 checks, 5 jobs, 0 violations",
-   "run_id": "49088256513",
+   "run_id": "49088420255",
    "carried": false
   },
   {
@@ -464,7 +464,7 @@
    "wall": 24.72,
    "tail": "  ok   chi_3(C_phi) = phi, chi_3'(C_phi) = 1 - phi = -1/phi\n  ok   L_600 = 12 - 4 phi = 10 - 2 sqrt5 on the 3-isotypic part, 8 + 4 phi = 10 + 2 sqrt5 on the 3'-isotypic part\n  ok   Frobenius: 3 occurs once in sectors +-2 and not in +-4; 3' once in +-4 and not in +-2\nPart 5: Theorem C, Aut(2I): the outer class is realised on C[2I] only by Galois-twisting the kinetic\n  ok   2I = <z, t> with t of order 4\n  ok   |Aut(2I)| = 120 (generators of orders 10 and 4, images enumerated, homomorphism checked)\n  ok   60 automorphisms fix the class C_phi, the other 60 map it onto C'\n  ok   on the axes: the C_phi-fixing ones give exactly A, the C_phi-moving (outer) ones exactly N - A\n  ok   10 outer automorphisms preserve <z> (z -> z^3 or z^7): their permutation operators U_alpha preserve the base fibration\n  ok   the 10 fibration-preserving outer automorphisms act on the axes by the 10 odd elements of type 4.1^2 fixing <z>'s axis\n  ok   U_alpha maps the sites of axis a onto those of alpha(a): it permutes the E_a by an element of N - A\n  ok   U_alpha A_600 U_alpha^-1 = sum over C' of R(g) =: A'_600 != A_600: U_alpha intertwines W with its Galois twin W'\n  ok   z -> z^3 or z^7 permutes the charge sectors {+-2, +-4} among themselves (n -> 7n or 3n mod 10)\n  ok   the twin W' (class C', same sectors) has t_W' = -14 exactly on the complement of F3, 0 on F3\n  ok   every fibration-preserving U_alpha maps the class sum over C_phi + C' to itself (the two classes swap)\n  ok   W_sym: lambda(h) and lambda(h) U_alpha commute with it, permute the E_a, and realise exactly N on the axes (all 20 six-cycles and all 10 odd involutions included)\n  ok   W_sym's triangle trace is 4 on every ordered triple: S6-blind, so it gives no upper bound; only 'contains N' is certified for W_sym (whether more of S6 occurs is open)\n  ok   Theorem A on the realised operators: their axis permutations lie in Stab(F3) = A (the general case is the trace-invariance proof; its inputs supp t_W = F3 and Stab(F3) = A are executed above)\nPart 5b: the URT map x -> 2x + phi^-2 read in Z[phi]/(sqrt5) = F_5 (archived 2026-11-12 observation, now executed)\n  ok   F_5: phi = 3, phi^-2 = 4; PGL(2,5) (120) > PSL(2,5) (60) on the six points of P^1(F_5)\n  ok   x -> 2x + 4 lies in PGL(2,5) - PSL(2,5) (det 2, a non-square) with cycle type 4.1^2: odd, but neither a six-cycle nor an involution; its square is in PSL\nPart 6: consolidation, the constituent certificates re-executed unmodified\n  ok   2026-12-07_s2_gate_a_frame_rule/certificate.py exit 0 in 22.8 s: PASS-local: 37 checks in 22.4 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; \n  ok   2026-12-13_s2_gate_a_ft_native_six_cycle/certificate.py exit 0 in 1.7 s: certificate: 48 checks passed, 0 failed, 1.6 s\ncertificate: 52 checks passed, 0 failed, 24.7 s (sandbox or CI, wherever this ran). Q55's kinetic W confines every axis action to A; FT's six-cycle (N - A) moves W to its Galois twin.",
    "run_id": "49088256513",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_c_fibre",
