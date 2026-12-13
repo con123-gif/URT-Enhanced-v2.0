@@ -147,7 +147,8 @@
   lives on exactly one charged pair {±2} or {±4} (sharpens P1.4f item 2).
 - Evidence: check `s1.hopf_route_consolidated_obstruction`. Sandbox exit 0, 45 checks, 17.7 s (Part B re-executes P1.4g–k
   with pinned check counts 12/20/29/51/59); `team_ci.py run --only` pass (18.04 s); `--full` (also P1.4c–f, pinned
-  50/38/34/18): 49 checks, 283.0 s, all pass. Team CI: see the session's final message.
+  50/38/34/18): 49 checks, 283.0 s, all pass. Team CI run 49108955326 on 3ce7205: ✅ PASS (this check 20.5 s; all s1
+  checks pass).
 - Dead ends: none new. Not claimed: completeness of the PC₄ points (V4's finiteness is sandbox-only); any C11/C13 statement
   on the centre-graded channel (K5). V8 (cover, link-free degree 1) is a text step on executed finite data, labelled so.
   Self-audit before commit: RESULT.md hashes were not pinned (the red team edits review states there); the prior-work grep

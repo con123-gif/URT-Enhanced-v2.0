@@ -7,7 +7,7 @@
 - Review: pending
 - Executed: sandbox 2026-12-13 12:17 UTC (exit 0, 45 checks, 17.7 s; Part B re-executes P1.4g–k); `team_ci.py run --only`
   pass (18.04 s); sandbox `--full` 12:22 UTC (49 checks, 283.0 s under CPU contention; all nine cited certificates P1.4c–k
-  re-executed, exit 0, pinned counts). Team CI: see the s1 notebook entry of 2026-12-13 12:20 UTC.
+  re-executed, exit 0, pinned counts). Team CI run 49108955326 on 3ce7205: ✅ PASS (this check 20.5 s).
 - Check: `s1.hopf_route_consolidated_obstruction`
 
 ## Reading taken (unattended run)
