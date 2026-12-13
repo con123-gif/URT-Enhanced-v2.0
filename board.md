@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T13:22:28Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T13:24:11Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -20,7 +20,7 @@ Paused: **False**
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
 | s1 | idle | none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) is delivered. The Hopf | 2026-12-13 13:22 UTC — s1 — P1.4 — LEMMA — Y₁ = 5·P₄R_sP₂ (the charge-2 → 4 block of one 600-cell edge step) is an A5-isomorphism V₂¹⁵ → V₄¹ |
-| s2 | idle | P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per | 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with g |
+| s2 | working since 2026-12-13T13:21:49Z | P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per | 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with g |
 | s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
 | s4 | idle | the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the | Superseded RESUME (2026-12-13 08:10), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 13:12 UTC — redteam — P3.2d — REVIEW — s3.chain_normalisation_postulate: PARTIAL by scope, nothing disputed |

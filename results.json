@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T13:22:28Z",
- "run_id": "49114774387",
- "sha": "81b9e31f9ed13217e24b171f698cde67b98efcbe",
+ "time": "2026-12-13T13:24:11Z",
+ "run_id": "49114961270",
+ "sha": "2989f506dc49f0ed1382f8d464b98078b8286f0f",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.04,
    "tail": "team structure: 8 lanes, 75 checks, 27 jobs, 0 violations",
-   "run_id": "49114774387",
+   "run_id": "49114961270",
    "carried": false
   },
   {
@@ -377,9 +377,9 @@
    "folder": "claude_team/results/2026-12-13_s1_hopf_y1_sheet_isomorphism",
    "status": "pass",
    "returncode": 0,
-   "wall": 2.22,
-   "tail": "     V_+2^15, O_a:  m=0 -> V_+2: 5 + 0 phi  m=1 -> V_+4: 10 - 5 phi  m=2 -> V_-4: 5 + 5 phi  m=3 -> V_-2: 5 + 0 phi  m=4 -> V_0: 0 + 0 phi\n     V_+2^15, O_b:  m=0 -> V_+2: 5 + 0 phi  m=1 -> V_+4: 10 - 5 phi  m=2 -> V_-4: 5 + 5 phi  m=3 -> V_-2: 5 + 0 phi  m=4 -> V_0: 0 + 0 phi\n     V_+4^15, O_a:  m=0 -> V_+4: 5 + 0 phi  m=1 -> V_-4: 5 + 0 phi  m=2 -> V_-2: 5 + 5 phi  m=3 -> V_0: 0 + 0 phi  m=4 -> V_+2: 10 - 5 phi\n     V_+4^15, O_b:  m=0 -> V_+4: 5 + 0 phi  m=1 -> V_-4: 5 + 0 phi  m=2 -> V_-2: 5 + 5 phi  m=3 -> V_0: 0 + 0 phi  m=4 -> V_+2: 10 - 5 phi\n     V_-4^15, O_a:  m=0 -> V_-4: 5 + 0 phi  m=1 -> V_-2: 10 - 5 phi  m=2 -> V_0: 0 + 0 phi  m=3 -> V_+2: 5 + 5 phi  m=4 -> V_+4: 5 + 0 phi\n     V_-4^15, O_b:  m=0 -> V_-4: 5 + 0 phi  m=1 -> V_-2: 10 - 5 phi  m=2 -> V_0: 0 + 0 phi  m=3 -> V_+2: 5 + 5 phi  m=4 -> V_+4: 5 + 0 phi\n     V_-2^15, O_a:  m=0 -> V_-2: 5 + 0 phi  m=1 -> V_0: 0 + 0 phi  m=2 -> V_+2: 5 + 0 phi  m=3 -> V_+4: 5 + 5 phi  m=4 -> V_-4: 10 - 5 phi\n     V_-2^15, O_b:  m=0 -> V_-2: 5 + 0 phi  m=1 -> V_0: 0 + 0 phi  m=2 -> V_+2: 5 + 0 phi  m=3 -> V_+4: 5 + 5 phi  m=4 -> V_-4: 10 - 5 phi\n  ok    Parseval: sum_m lambda_{m,n,O} = 25 for every n and O (sum_m Y_m^dag Y_m = 25 on C(2I))\n  ok    the 4 x 4 transition-norm matrix lambda(n -> n') on charges +2, +4, -4, -2 is symmetric with exactly three values: 5 if n' = +-n; 5/phi^2 if same sign, other modulus (+2 <-> +4, -2 <-> -4); 5 phi^2 if opposite sign, other modulus (+2 <-> -4, -2 <-> +4)\n  ok    the lemma's channel V_2^15 -> V_4^15 has lambda = 10 - 5 phi for both orbits\n  ok    every lambda_{m,n,O} is the same for O_a and O_b\n  ok    Y_0(O) is a scalar on each V_n^15, and Y_0(O_a) + Y_0(O_b) = -3 - (zeta^n + zeta^-n) there (A = -3 minus the fibre edges R_z + R_z^-1 = zeta^n + zeta^-n)\nG  Y_1 on the whole sheet V_2 = 3 + 4 + 5\n  ok    V_2 = (A^2 - 4A - 16 = 0 part, dim 3) + (A = -3, dim 4) + (A = 0, dim 5), exact ranks and trace\n  ok    the 3-dim part of V_2 has A = 4 phi; the 3-dim part of V_4 has A = 4 - 4 phi (exact): V_4 has no A = 4 phi vector\n  ok    so Y_1 (which commutes with A) kills the 3-part of V_2 (executed directly)\n  ok    on the 5-part Y_1^dag Y_1 = 4 + 4 phi (exact, non-zero): the 5-part maps isomorphically onto the 5-part of V_4\n  ok    rank Y_1|V_2 = 9 = 4 + 5 (exact): ker Y_1|V_2 is exactly the 3-part; Y_1 is not a multiple of an isometry on V_2 (norms 5/phi^2 on the 4-part, 4 + 4 phi on the 5-part)\n\nLEMMA CERTIFIED (41 checks, 2.1 s), exact over Q(zeta_10) on the archived 2I (Q55 carrier):\n  Y_1 = sum_{j=0}^{4} zeta^{2j} R_{z^j s_0 z^-j} (one z-orbit of 600-cell edges at 1) maps V_2^15 onto V_4^15,\n  commutes with A5 and with L_600, and Y_1^dag Y_1 = 10 - 5 phi = 5/phi^2 on V_2^15 (Y_1 Y_1^dag likewise on V_4^15).\n  Orbit and base point change it only by a 5th root of unity; the full 15-sector table obeys sum_m lambda = 25.\n  Not used or claimed: the source (H64/H8), C3', any link field or Ward identity, C10-C13.",
-   "run_id": "49114774387",
+   "wall": 2.36,
+   "tail": "     V_+2^15, O_a:  m=0 -> V_+2: 5 + 0 phi  m=1 -> V_+4: 10 - 5 phi  m=2 -> V_-4: 5 + 5 phi  m=3 -> V_-2: 5 + 0 phi  m=4 -> V_0: 0 + 0 phi\n     V_+2^15, O_b:  m=0 -> V_+2: 5 + 0 phi  m=1 -> V_+4: 10 - 5 phi  m=2 -> V_-4: 5 + 5 phi  m=3 -> V_-2: 5 + 0 phi  m=4 -> V_0: 0 + 0 phi\n     V_+4^15, O_a:  m=0 -> V_+4: 5 + 0 phi  m=1 -> V_-4: 5 + 0 phi  m=2 -> V_-2: 5 + 5 phi  m=3 -> V_0: 0 + 0 phi  m=4 -> V_+2: 10 - 5 phi\n     V_+4^15, O_b:  m=0 -> V_+4: 5 + 0 phi  m=1 -> V_-4: 5 + 0 phi  m=2 -> V_-2: 5 + 5 phi  m=3 -> V_0: 0 + 0 phi  m=4 -> V_+2: 10 - 5 phi\n     V_-4^15, O_a:  m=0 -> V_-4: 5 + 0 phi  m=1 -> V_-2: 10 - 5 phi  m=2 -> V_0: 0 + 0 phi  m=3 -> V_+2: 5 + 5 phi  m=4 -> V_+4: 5 + 0 phi\n     V_-4^15, O_b:  m=0 -> V_-4: 5 + 0 phi  m=1 -> V_-2: 10 - 5 phi  m=2 -> V_0: 0 + 0 phi  m=3 -> V_+2: 5 + 5 phi  m=4 -> V_+4: 5 + 0 phi\n     V_-2^15, O_a:  m=0 -> V_-2: 5 + 0 phi  m=1 -> V_0: 0 + 0 phi  m=2 -> V_+2: 5 + 0 phi  m=3 -> V_+4: 5 + 5 phi  m=4 -> V_-4: 10 - 5 phi\n     V_-2^15, O_b:  m=0 -> V_-2: 5 + 0 phi  m=1 -> V_0: 0 + 0 phi  m=2 -> V_+2: 5 + 0 phi  m=3 -> V_+4: 5 + 5 phi  m=4 -> V_-4: 10 - 5 phi\n  ok    Parseval: sum_m lambda_{m,n,O} = 25 for every n and O (sum_m Y_m^dag Y_m = 25 on C(2I))\n  ok    the 4 x 4 transition-norm matrix lambda(n -> n') on charges +2, +4, -4, -2 is symmetric with exactly three values: 5 if n' = +-n; 5/phi^2 if same sign, other modulus (+2 <-> +4, -2 <-> -4); 5 phi^2 if opposite sign, other modulus (+2 <-> -4, -2 <-> +4)\n  ok    the lemma's channel V_2^15 -> V_4^15 has lambda = 10 - 5 phi for both orbits\n  ok    every lambda_{m,n,O} is the same for O_a and O_b\n  ok    Y_0(O) is a scalar on each V_n^15, and Y_0(O_a) + Y_0(O_b) = -3 - (zeta^n + zeta^-n) there (A = -3 minus the fibre edges R_z + R_z^-1 = zeta^n + zeta^-n)\nG  Y_1 on the whole sheet V_2 = 3 + 4 + 5\n  ok    V_2 = (A^2 - 4A - 16 = 0 part, dim 3) + (A = -3, dim 4) + (A = 0, dim 5), exact ranks and trace\n  ok    the 3-dim part of V_2 has A = 4 phi; the 3-dim part of V_4 has A = 4 - 4 phi (exact): V_4 has no A = 4 phi vector\n  ok    so Y_1 (which commutes with A) kills the 3-part of V_2 (executed directly)\n  ok    on the 5-part Y_1^dag Y_1 = 4 + 4 phi (exact, non-zero): the 5-part maps isomorphically onto the 5-part of V_4\n  ok    rank Y_1|V_2 = 9 = 4 + 5 (exact): ker Y_1|V_2 is exactly the 3-part; Y_1 is not a multiple of an isometry on V_2 (norms 5/phi^2 on the 4-part, 4 + 4 phi on the 5-part)\n\nLEMMA CERTIFIED (41 checks, 2.3 s), exact over Q(zeta_10) on the archived 2I (Q55 carrier):\n  Y_1 = sum_{j=0}^{4} zeta^{2j} R_{z^j s_0 z^-j} (one z-orbit of 600-cell edges at 1) maps V_2^15 onto V_4^15,\n  commutes with A5 and with L_600, and Y_1^dag Y_1 = 10 - 5 phi = 5/phi^2 on V_2^15 (Y_1 Y_1^dag likewise on V_4^15).\n  Orbit and base point change it only by a 5th root of unity; the full 15-sector table obeys sum_m lambda = 25.\n  Not used or claimed: the source (H64/H8), C3', any link field or Ward identity, C10-C13.",
+   "run_id": "49114961270",
    "carried": false
   },
   {
