@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T12:16:54Z",
- "run_id": "49108207399",
- "sha": "8ac0e48d8f7170f7c6769b4f4f59acf5d12eaa31",
+ "time": "2026-12-13T12:19:06Z",
+ "run_id": "49108578875",
+ "sha": "e512d1d8c013d07033ef2bc3f970f757fe696839",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
+   "wall": 0.05,
    "tail": "team structure: 8 lanes, 69 checks, 5 jobs, 0 violations",
-   "run_id": "49108207399",
+   "run_id": "49108578875",
    "carried": false
   },
   {
@@ -58,7 +58,7 @@
    "wall": 27.84,
    "tail": "  ok orbit 5: 16 distinct lines (h, \u03bb)\n  ok orbit 5: every slope \u03bb \u2265 0; \u03bb = 0 only on the constant line (0, 0)  [(M1) input]\n  ok orbit 5: observed lines (Krylov criterion) = [(0, '1'), (16, '73/30'), (18, '3/2 - sqrt(37)/20'), (18, 'sqrt(37)/20 + 3/2')]\n  ok orbit 5: 27 crossing pairs at c > 0, obs\u2013obs/obs\u2013dark/dark\u2013dark = (2, 11, 14)\n  ok orbit 5: 27 distinct crossing values\n  ok orbit 5: 0 proportional pairs of non-zero lines\n  ok orbit 5: first gap kink min h/(1\u2212\u03bb) over \u03bb < 1 = None\n  ok orbit 5: obs\u2013obs crossings = [120/(3*sqrt(37) + 56), 120/(56 - 3*sqrt(37))]\n     orbit 5: 2.8 s\n  ok orbit X: the 7 Walsh-block charpolys are equal on all 8 classes\n  ok orbit X: multiplicities sum to 64 (all factors of degree \u2264 2)\n  ok orbit X: 18 distinct lines (h, \u03bb)\n  ok orbit X: every slope \u03bb \u2265 0; \u03bb = 0 only on the constant line (0, 0)  [(M1) input]\n  ok orbit X: observed lines (Krylov criterion) = [(0, '1'), (16, '47/30'), (18, '3/2 - sqrt(29)/20'), (18, 'sqrt(29)/20 + 3/2')]\n  ok orbit X: 43 crossing pairs at c > 0, obs\u2013obs/obs\u2013dark/dark\u2013dark = (1, 14, 28)\n  ok orbit X: 39 distinct crossing values\n  ok orbit X: 0 proportional pairs of non-zero lines\n  ok orbit X: first gap kink min h/(1\u2212\u03bb) over \u03bb < 1 = 48\n  ok orbit X: obs\u2013obs crossings = [120/(4 + 3*sqrt(29))]\n     orbit X: 2.3 s\n  ok named values: 40/3 and 48 \u2208 C_1, 48 \u2208 C_X, 120 \u2208 C_3\n  ok orbit 1: exactly two values carry two pairs each, 6/(1/2 \u00b1 \u221a5/15)  (38 pairs \u2192 36 values)\n  ok orbit X: the 4 coincidences 60/7, 60, 180 \u2213 72\u221a5 are dark\u2013dark, two pairs each (43 \u2192 39)\n  ok Observation 5: P3\u2213 = (9/8)(16 + 6c/5), (9/8)(16 + 22c/15), both dark Walsh-4 partners present on orbit 1\nALL 50 CHECKS PASSED (27.3 s): Lemma 1 on 768 classes and Classification 3 on B re-derived independently (sympy/mpmath, Krylov observed flags, Gram-expanded engine twirl).",
    "run_id": "49108207399",
-   "carried": false
+   "carried": true
   },
   {
    "id": "lead.review_s4_a5_brackets",
@@ -506,7 +506,7 @@
    "wall": 78.62,
    "tail": "        c = (405 + 225*sqrt(5))/22 ~ 41.278: (16, 73/30) ['P5'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]\n        c = (-124800 + 211680*sqrt(37) + 1253760*sqrt(5) + 230400*sqrt(185))/106391 ~ 66.7356: (18, 3/2-1/20*sqrt(37)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]\n        c = 240 + 40*sqrt(37) ~ 483.311: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 6/5) x10 W[4]\n     orbit X: observed-line crossings (c, observed line, partner):\n        c = (240 - 40*sqrt(29))/7 ~ 3.51334: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]\n        c = (-1200 + 360*sqrt(29))/161 ~ 4.58795: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 5/3) x5 W[2]\n        c = (-16 + 8*sqrt(29))/5 ~ 5.41626: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 8/5) x5 W[4]\n        c = (-96 + 72*sqrt(29))/49 ~ 5.95371: (16, 47/30) ['P5'] with (18, 3/2-1/20*sqrt(29)) x4 W[3] (observed)\n        c = (240 + 360*sqrt(29))/257 ~ 8.47727: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 22/15) x5 W[4]\n        c = (-230400*sqrt(145) - 566400 + 315360*sqrt(29) + 1115520*sqrt(5))/80039 ~ 10.6431: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = (16 + 8*sqrt(29))/5 ~ 11.8163: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 7/5) x1 W[2]\n        c = (360 - 90*sqrt(5))/11 ~ 14.4322: (16, 47/30) ['P5'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = 15 ~ 15: (16, 47/30) ['P5'] with (18, 43/30) x6 W[3]\n        c = (-1115520*sqrt(5) - 566400 + 315360*sqrt(29) + 230400*sqrt(145))/80039 ~ 17.6398: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]\n        c = (-315360*sqrt(29) - 566400 + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 37.5329: (18, 3/2+1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = 48 ~ 48: (0, 1) ['parity'] with (16, 2/3) x1 W[4]\n        c = (90*sqrt(5) + 360)/11 ~ 51.0224: (16, 47/30) ['P5'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]\n        c = (40*sqrt(29) + 240)/7 ~ 65.0581: (18, 3/2+1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]\n        c = (566400 + 315360*sqrt(29) + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 94.122: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]\nPart D: the four constituent certificates, executed unmodified\n  ok s2.gate_a_c_structure: exit 0, 58 checks passed (recorded 58), 5.1 s\n  ok s2.gate_a_dark_line_types: exit 0, 44 checks passed (recorded 44), 16.0 s\n  ok s2.gate_a_sigma_principles: exit 0, 44 checks passed (recorded 44), 23.8 s\n  ok s2.gate_a_soft_lines_hecke: exit 0, 55 checks passed (recorded 55), 16.4 s\nALL 37 CHECKS PASSED in 78.2 s: the consolidated c obstruction (Parts B-D) holds exactly.",
    "run_id": "49108207399",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_c_structure",

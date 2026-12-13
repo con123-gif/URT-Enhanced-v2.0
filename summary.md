@@ -1,15 +1,15 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T12:16:54Z · [run 49108207399](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49108207399) · `8ac0e48` · push · checkpoint #1663
+2026-12-13T12:19:06Z · [run 49108578875](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49108578875) · `e512d1d` · push · checkpoint #1664
 
-69 checks · 3 run now · 69 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+69 checks · 1 run now · 69 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1657 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1658 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
-| lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass | 1 | 27.84s |
+| lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 1 | 27.84s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 13 | 1.76s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 11 | 5.75s |
 | lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 13 | 4.67s |
@@ -41,7 +41,7 @@
 | s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass ↻ | 22 | 14.1s |
 | s2 | `s2.gate_a_base_slot_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 1 | 24.72s |
 | s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 21 | 31.34s |
-| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass | 12 | 78.62s |
+| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 12 | 78.62s |
 | s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass ↻ | 13 | 7.24s |
 | s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 12 | 14.01s |
 | s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 20 | 32.82s |
