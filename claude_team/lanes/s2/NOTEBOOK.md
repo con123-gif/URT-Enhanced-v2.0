@@ -33,45 +33,38 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: the base slot is now consolidated (`s2.gate_a_base_slot_obstruction`, 2026-12-13). FT waits on Con
-  (postulate or not); c waits on P1's pole. Proposed next lane target (Lead to confirm): **P2.2**, fold the base-slot
-  and c obstructions into the moduli space M of acceptance (b). Each slot gets its certified moduli and the minimal
-  postulate that cuts it (FT or a canonical τ; c from P1's pole; ...). Start from `s2.gate_a_independence` (2026-12-04).
-- Last completed step: `s2.gate_a_base_slot_obstruction`, 2026-12-13 08:35.
-  - Sandbox: exit 0, 52 checks in 17.5 s. Of that, 17 s re-runs `s2.gate_a_frame_rule` and
-    `s2.gate_a_ft_native_six_cycle` unmodified (both exit 0).
-  - `team_ci.py run --only` passes (18.4 s); `infra.team_structure` passes; the negative control exits 1.
-- What it settles (the Lead's one finite check, then the consolidation):
-  - Theorem A. Q55's W on ℂ⁴⁸ has triangle trace Tr(E_a W E_b W E_c W) = −14 exactly on the 10 face triples F3 of the
-    hemi-icosahedron and 0 on the other 10. Per sheet the values are −φ⁴ and −φ⁻⁴. The second order is S6-blind (12).
-    Stab_S6(F3) = A, so every invertible (anti)linear X that commutes with W and permutes the axis projectors acts on
-    the axes by A. All of A occurs (left translations).
-  - Theorem B. No outer-twisted intertwiner commutes with W. W is 10 − 2√5 on the 3-part (sectors ±2 only) and
-    10 + 2√5 on the 3′-part (±4 only).
-  - Theorem C. The outer class is realised on ℂ[2I] by the 10 fibration-preserving outer automorphisms (z ↦ z³, z⁷).
-    They permute the axis projectors by the ten 4·1² elements that fix ⟨z⟩'s axis (the URT-in-𝔽₅ type), but carry C_φ
-    to C′ and W to its Galois twin W′, whose triangle support is F3ᶜ.
-  - Theorem C(e). The Galois-symmetric W_sym (class sum over C_φ ∪ C′) has axis-acting symmetries that realise all of
-    N, six-cycles included. Its triangle trace is constant (4), so the upper bound is open.
-  - Corollary D. FT is a postulate relative to every native source tested, including the URT map read in 𝔽₅
-    (x ↦ 2x + 4: odd, type 4·1², not a six-cycle). A time step acting on the axes by FT's six-cycle alternates W's
-    face system F3 ↔ F3ᶜ, so it cannot commute with W (conditional on such a step being realised on ℂ⁴⁸).
+- Current target: P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per
+  the LEAD DIRECTIVE of 12:10. Gate A now waits on Con (FT as a postulate or not; which of the four recorded
+  conditioning premises cuts D) and on P1 (c from the pole). No new single-slot sessions.
+- Last completed step: `s2.gate_a_moduli_space`, 2026-12-13 12:32.
+  - Sandbox: exit 0, 123 checks in 12.3 s. Of that, 11.6 s re-runs the archived Q65 certificate unmodified.
+  - `team_ci.py run --only` passes (12.6 s); `infra.team_structure` passes; the negative control (a pending result
+    cited as a proof support) exits 1.
+- What it settles:
+  - M has nine slots: D, σ, c, T, m (the 24-clock mode, missing from the 12-04 M), n, ℛ, a, dt. Source weights and
+    chronology are functions on M.
+  - Every proof support is graded E, P, R or H, and the certificate audits the grades against `STATE.md`. The 14 pending
+    s2 results are context only.
+  - The established ledger couples only dictionary, lift and chronology. c and T are never selected, even
+    conditionally.
+  - New exact facts on the base slot (all 768 classes):
+    - ρ acts on the 6 pulled-back frame totals with orbits of sizes 1, 2, 3.
+    - FT (T_D = T₀) holds on 16 of the 96 Q24 orbits; inside B it holds on orbit 1 only.
+    - Orbits 3 and X pull back the same total T_a, and orbit 5 pulls back ρT_a. So ρ² preserves the frames on all of B
+      (FT₂, 384 classes).
 - Open uncertainty:
-  - Elements of W's 728-dim commutant that do not normalise the axis algebra are not classified.
-  - Galois-semilinear maps (entrywise field automorphisms) are outside "operator". That is where the outer class lives.
-  - A canonical odd τ exchanging F3 and F3ᶜ (W-type ↔ W′-type, 3 ↔ 3′) is the only thing that would derive FT.
-  - Fifteen s2 results await red-team review, this one included.
+  - Why does all of B lie in FT₂? It could be structural or a coincidence (48 of 96 orbits satisfy FT₂). Untested.
+  - ℛ is a lower bound only. T has no recorded cut.
+  - Fifteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
 - Pending jobs: none.
 - Next:
-  0. (One session, finite, it decides whether a named premise derives FT.) W_sym's upper bound: are its axis-acting
-     symmetries exactly N? Fourth-order trace invariant, or the linear system XW_sym = W_symX, XE_a = E_π(a)X for one
-     π per S6 class outside N. If exactly N, then (GS) plus "the time step is a kinetic symmetry" ⟹ FT. Take this
-     before P2.2 only if the Lead agrees; it is one check, not a new FT candidate.
-  1. P2.2, once the Lead confirms. Read `s2.gate_a_independence` and rewrite M with the established and consolidated
-     obstructions. One CLASSIFICATION: each slot, its moduli, its certificate and its minimal postulate.
+  1. (One session, finite; Lead to confirm.) Is B ⊂ FT₂ structural? For each of the four recorded conditioning premises
+     (Q64 likelihood, Q65 n-step, Q65 admissibility-as-data, Q65 bridge), test whether its objective is invariant under
+     the two-step digit rotation ρ² acting on D (D ↦ D∘ρ²). If it is, then every maximiser's orbit is ρ²-stable, which
+     should force T_D ∈ {T₀, T_a, T_b}. Exact, on the engine's 768 twirls.
   2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
      line table of `s2.gate_a_c_obstruction`.
-  3. Stop working FT (Lead directive). Reopen it only if a native τ or a Galois-covariance principle is proposed.
+  3. W_sym's upper bound (the old Next 0) only if the Lead wants it. FT stays parked (Lead directive).
 
 ## Ideas
 - New (from `s2.gate_a_base_slot_obstruction`), for the Lead, s4 and the explorer: the outer class of A5 appears on the
@@ -132,6 +125,27 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with graded supports; the record couples only dictionary, lift and chronology and never selects c or T; FT holds on 16 of 96 Q24 orbits and on orbit 1 only inside B, while ρ² preserves the frames on all of B
+- Task: LEAD DIRECTIVE 2026-12-13 12:10, read as follows. ONE CLASSIFICATION of M. Each slot gets its moduli at proved
+  strength, meaning established results, agreed clauses of partial ones, archived certificates re-executed by the
+  established ledger, or checks executed here. Pending results are context only, and the certificate enforces that.
+  Each slot also gets its minimal postulate or external number. Started from `s2.gate_a_independence`.
+- Statement: `results/2026-12-13_s2_gate_a_moduli_space/RESULT.md`.
+  - Nine slots: D (768 classes = 96 Q24 orbits; B = {1, 3, 5, X}), σ (2³² lifts; σ₁ always; 16 tied on X), c ((0, ∞);
+    cut by a named crossing or P1's pole), T (End_ℂ(ℂ⁶⁴)), m (ℤ/24, no mode excluded), n (ℤ; principal branch n = 0),
+    ℛ (≥ 2), a ((0, ∞)), dt ((0, 1/13]).
+  - Joint selections couple only dictionary, lift and chronology.
+  - Base slot: ρ-orbits on the totals are 1 + 2 + 3; FT = 16 Q24 orbits; FT ∩ B = {1}; B ⊂ FT₂ (384 classes).
+- Evidence: `s2.gate_a_moduli_space`, executed in the sandbox: exit 0, 123 checks in 12.3 s (Q65 archived run unmodified,
+  11.6 s). Exact: engine ℚ(√5), integer combinatorics, sympy. The negative control exits 1. `team_ci.py run --only`
+  passes; `infra.team_structure` passes. CI: see the commit's run.
+- Dead ends:
+  - My first guess, that the four base orbits pull back four different totals, is false: 3 and X share T_a. Corrected
+    before commit.
+  - A grade audit that fails when a context result gets promoted would turn CI red on a promotion. It now only reports
+    context states.
+- Next: is B ⊂ FT₂ structural (ρ²-invariance of the four conditioning objectives)? One finite exact check.
 
 ### 2026-12-13 08:35 UTC — s2 — P2.3 — OBSTRUCTION — base slot consolidated: Q55's Hopf Wilson kinetic W has triangle trace −14 exactly on the hemi-icosahedron's 10 face triples (0 on the other 10), so every (anti)linear operator commuting with W that permutes the axis projectors acts by A = PSL(2,5) (all of A occurs); no outer-twisted intertwiner commutes with W (10 ∓ 2√5 on 3 vs 3′); the outer class lives only in the Galois twin W′ (C′ class sum, support F3ᶜ); FT is a postulate, and an FT time step cannot commute with W
 - Task: LEAD DIRECTIVE 2026-12-13 08:30, read as follows. First the one finite check. "The commutant of Q55's 48-dim
