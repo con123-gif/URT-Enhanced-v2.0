@@ -1,0 +1,7 @@
+id = "redteam.review_s3_chain_normalisation_postulate"
+lane = "redteam"
+problem = "P3.2d"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

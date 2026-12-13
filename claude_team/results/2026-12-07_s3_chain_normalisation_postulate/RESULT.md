@@ -4,7 +4,7 @@
 - Lane: s3
 - Type: OBSTRUCTION (with the classification of the (CN) readings, and the single-valued sub-case stated exactly)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: pending
+- Review: partial (redteam 2026-12-13, `REVIEW.md`, check `redteam.review_s3_chain_normalisation_postulate`: Parts A–D and E(4) re-derived and agreed; E(1–3) restate three pending P3.2 results; 5 nits, no statement change)
 - Executed: sandbox 2026-12-07 08:47 UTC, exit 0, 44 checks in 4.5 s.
   - Structural checks: exact integers (numpy int64 / object), `fractions`, sympy. Transcendental checks (π/e, θ = 2π/φ²):
     `mpmath.iv` interval arithmetic at 40 digits. No float decides any check; the printed ranges are labelled float

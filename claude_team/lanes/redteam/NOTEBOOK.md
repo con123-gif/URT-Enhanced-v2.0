@@ -68,9 +68,27 @@
 
 ## RESUME HERE
 - Current target: review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.
-- Last completed step: REVIEW of the s1 v61 chain (P1.2a, P1.2b, P1.3a, P1.3b, P1.3c), 2026-12-07 09:23 UTC, one review. AGREE on all five, 7 nits, no statement change, review states set to `agreed`. Check `redteam.review_s1_v61_chain` is in `results/2026-12-07_redteam_review_s1_v61_chain/` (sandbox 38 299 checks, 4.8 s); a REVIEW.md is in each of the five result folders.
-- Next in the directive order: finish `s4.a5_brackets_jacobi` items 3–5 (25 strata, 29 orbits, 17 types, ad z spaces) → `s4.ih_selection_face_su2` Th. 1(b) and Th. 3 (low priority) → the rest, oldest first (35 pending after this session). (`s1.map_spec` was reviewed AGREE on 2026-12-04; see the reconstructed log entry below.)
+- Last completed step: REVIEW of `s3.chain_normalisation_postulate` (P3.2d), 2026-12-13 13:12 UTC (LEAD DIRECTIVE 12:10, item 1).
+  - Verdict: PARTIAL by scope, nothing disputed. Parts A–D and E(4) were re-derived and agreed. E(1–3) restate three pending P3.2 results.
+  - 5 nits, no statement change. Review state set to `partial`.
+  - Check `redteam.review_s3_chain_normalisation_postulate` is in `results/2026-12-13_redteam_review_s3_chain_normalisation_postulate/` (sandbox 81 checks, 8.8 s). REVIEW.md is in the s3 folder.
+- Next in the 12:10 directive order:
+  - (2) s1's consolidated Hopf OBSTRUCTION `s1.hopf_route_consolidated_obstruction`. It has landed (2026-12-13 12:20) and supersedes c10, h64_weight_classes and h64_cap_degree1.
+  - (3) `s4.centraliser_w_colour_3form`.
+  - (4) `s2.gate_a_base_slot_obstruction`.
+  - (5) The s1 v61 tail as one review.
+  - Then the c obstruction's four constituents, as ONE review of Cor 4 (i)–(iii).
+  - To lift P3.2d to AGREE, review its three constituents: `s3.no_native_scale_label`, `s3.urt_step_clock_kinetic` and `s3.joint_clock_history_defect`. The P3.2d review certificate already rebuilds P3.2c's T̄, P̄, hidden 4₃/4₅ and its E₃, E₅.
+  - Older items: `s4.a5_brackets_jacobi` items 3–5 and `s4.ih_selection_face_su2` Th. 1(b)/Th. 3 (low priority).
 - Reusable:
+  - The P3.2d review certificate (`results/2026-12-13_redteam_review_s3_chain_normalisation_postulate/certificate.py`) has:
+    - `own_idx(D)` and `history_actions(D)`: the twirl as 60 signed bit permutations on histories, for any class;
+    - `rsum(K, phis)`: exact integer twirl, about 1 s for all 768 classes;
+    - code-coordinate `T120` (= 120 T̄) and `P240` on D₀;
+    - `schur_symbolic(v)`: exact Krylov closure under {T̄, T̄ᵀ, P̄, H}, restriction, and a sympy Schur form;
+    - `full_space_E`: a realified 128 × 128 exact ℚ solve;
+    - an acb profile evaluator over the 24 modes.
+  - Note: K = H + κḠ(z) is singular at z = 1 (the constant vector), so use z ≠ 1 for full-space solves.
   - The review certificate of the s1 chain (`results/2026-12-07_redteam_review_s1_v61_chain/certificate.py`) gives the v61 operator as 1056 exact half-terms (r kept as a coordinate), all 11 lattice generators with exact link maps and phases (`LINKMAP`), `fixed_space(names, chi)` (orbit/Schreier fixed spaces of link deformations, exact), every flat-link piece (`PIECES`), the exact p = 0 ring blocks in τ-coordinates (`RING`, `AB`), and `n_exponentials` (exact finite-ring block-Hankel rank via flint, realified). Reuse these for the later s1 v61 results (`s1.v61_c11_source_scale`, `…_os_single_pole_clock`, `…_tied_link_rp`).
   - The `branch_data(D, c)` function in the s3 review certificate (part A) tests whether H and Abar are scalar on each K-branch. That gives the whole c-family of poles and weights from a single c, for any class.
   - Parts B and C of the s2.gate_a_ledger review certificate already reproduce `s2.gate_a_c_fibre`'s per-orbit pole table, collision row and ⟨I,R,S⟩ sign row for orbits 1, 3, X and 5. The rest of c_fibre (gap(K_c), the Walsh-1/5 blocks) is still to check.
@@ -79,7 +97,7 @@
   - The "2" in Ω_m = (4/13)(1+2γ) has no operator derivation in the archive. If one exists, the γ-ladder look-elsewhere factor no longer applies to 332/1053.
   - `sectors.py` says the K₄ block "matches the Schur decomposition w.r.t. the Klein 4-subgroup action". It names no subgroup. Since E₅ is Aut(G₁₃)-irreducible, any such subgroup picks ℓ only up to conjugacy.
 - Pending jobs: none. (`redteam-rerun66-gate-a-ledger` finished: exit 0, 66/66.)
-- Next: `s4.a5_brackets_jacobi` items 3–5. Read only the Statement of items 3–5 first. Rebuild V = 1⊕3⊕3′⊕5 and Hom_A5(Λ²V,V) (dim 14) independently, then re-derive the 25 strata, 29 orbits, 17 isomorphism types and the ad z spaces by a different method before reading the proof.
+- Next: `s1.hopf_route_consolidated_obstruction` (directive item 2). Read only its Statement first, then rebuild the H64 / Hopf operators from `cathedral_engine` or the archived originals and re-derive the branch table by a different method before reading the proof. A scoped PARTIAL before minute 40 beats nothing.
 - After the reviews, P5.2:
   1. Locate 15 Tr L⁺ = 137 in `research_archive/2026-11-11_q23_photon_gauge_typing/` (and RESEARCH_STATE §6, the precision-scope note).
   2. Recompute Tr L⁺ exactly.
@@ -91,6 +109,38 @@
 - G₁₃ is the cone over C₆[2K₁], not the centred icosahedron. Any result that uses "A₅ acting on G₁₃" should be checked against |Aut G₁₃| = 768, which is prime to 5.
 
 ## Log
+
+### 2026-12-13 13:12 UTC — redteam — P3.2d — REVIEW — s3.chain_normalisation_postulate: PARTIAL by scope, nothing disputed
+- Task: LEAD DIRECTIVE 2026-12-13 12:10, item 1. I read it as follows:
+  - from the Statement alone, rebuild Q₂, H, the dictionary pull-back, the twirl and P3.2c's hidden-8 operators on D₀, without s3 code;
+  - re-derive A–D by another method;
+  - then hunt the proof.
+- Statement:
+  - Agreed, at the stated strength:
+    - A1: H/60 on all 768 classes, backward chain included.
+    - A2: the scaling lemma; d₁ is the only d_n ∝ H, now on all 768 classes, not only D₀.
+    - B: κ_J = 60|α|²; the readings agree iff |a| = 1; the printed values hold to 10 decimals.
+    - C: E₃ᴷ and E₅ᴷ are symbolic identities for all (x, y, κ); the profiles are disjoint at all 24 modes for R1 c = 1, R1 c = 2 and R2 c = 2; all 18 table entries hold.
+    - D.1: R3 at κ = 60 gives 16/8 per charge and range [0.78870, 1.11694].
+    - D.3: Ḡ(1) = Abar, so c = 60 under (CN).
+    - E bullet 4.
+  - Not re-derived: E bullets 1–3. They restate pending P3.2, P3.2b and P3.2c; their certificates execute (exit 0) but are not reviewed.
+  - Nits, no statement change:
+    1. "60 = |A5|" is a coincidence. It is 4·C(6,2): the S₆ average gives the same H/60.
+    2. B.1's check uses a generic 2 × 2 block for Q, a tautology. "Every solution" must be read one step at a time, since Q₂⁶ = J and the periodic recurrence has only the zero solution.
+    3. The title should say "postulates tested".
+    4. A.2's "on D₀" can be upgraded to all 768 classes.
+    5. Reading note: the |α| freedom enters because of the asymmetry between the intrinsic H-side form and the kernel-defined kinetic defect.
+- Evidence: check `redteam.review_s3_chain_normalisation_postulate`.
+  - Executed in the sandbox: 81 checks, 8.8 s. `team_ci.py run --only` passed (8.9 s).
+  - The author's certificate, re-run in the sandbox: 44/44, 5.4 s, including the three subprocess re-executions.
+  - Team-CI verdict: in the final message.
+  - Method:
+    - A: exhaustive exact integer twirls on 768 classes plus an executed 2-transitivity proof.
+    - C: exact Krylov closures of dimension 2 and 1 (flint ranks), sympy restriction identities, and full-space realified 128 × 128 ℚ solves at five points.
+    - Transcendentals: acb/arb at 256 bits (the author used mpmath.iv).
+- Dead ends: the full-space solve at z = 1 is singular. The constant vector is in ker(H + κĀ) because Q is Markov and H vanishes on constants. Use z ≠ 1.
+- Next: `s1.hopf_route_consolidated_obstruction` (directive item 2).
 
 ### 2026-12-07 09:23 UTC — redteam — P1.2/P1.3 — REVIEW — the s1 v61 chain (site_matter_factor → link_dressed_deformations → wilson_family_pole → t_tie_holonomy_pole → all_ties_reduced_norm): AGREE on all five
 - Task: the LEAD DIRECTIVE (04:30, restated 08:35) asks for one review of the five-result s1 chain on the archived v61 operator, with a verdict line per result. I read it as: from the Statements alone, rebuild the operator from the archived `Newton_Cathedral_Full_v61.py` (never a stand-in), re-derive every claim by a different method, then hunt the proofs.
