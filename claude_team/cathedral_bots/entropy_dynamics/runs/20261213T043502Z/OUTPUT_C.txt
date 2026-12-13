@@ -1,0 +1,92 @@
+Actual executed stdout — 20261213T043502Z; N14 optional continuation interrupted exit130; other listed calculations exited 0. 
+
+### entropy_clock_entropy_043502.out
+native masses ordinary/history dims 190 64 null ranks 47 2 trace 700.0 960.0 r 1.1557273497909217 source-active projected mass2,P5 24 0.23135062793960126
+Walsh rational Q rank/weight 4 3 denom 5 integer independent rows (13, 14, 19, 21)
+Walsh rational Q rank/weight 4 2 denom 15 integer independent rows (3, 5, 6, 9)
+exact triplet squared norm upper 0 0 0 0.1003309391693113 2007/20000
+exact triplet squared norm upper 0 0 1 0.07605525053469774 7607/100000
+exact triplet squared norm upper 0 0 2 0.4240773749919364 42409/100000
+exact triplet squared norm upper 0 1 0 0.09867142990913752 9869/100000
+exact triplet squared norm upper 0 1 1 0.1002825039765217 1003/10000
+exact triplet squared norm upper 0 1 2 0.29231922227544493 29233/100000
+exact triplet squared norm upper 0 2 0 0.26301780608478004 26303/100000
+exact triplet squared norm upper 0 2 1 0.15879472353823035 15881/100000
+exact triplet squared norm upper 0 2 2 0.9629445568180104 12037/12500
+exact triplet squared norm upper 1 0 0 0.14207051927735326 14209/100000
+exact triplet squared norm upper 1 0 1 0.09953718740213904 1991/20000
+exact triplet squared norm upper 1 0 2 0.3417983608875316 34181/100000
+exact triplet squared norm upper 1 1 0 0.08970083781061362 2243/25000
+exact triplet squared norm upper 1 1 1 0.10203953934479021 2041/20000
+exact triplet squared norm upper 1 1 2 0.335272233654031 33529/100000
+exact triplet squared norm upper 1 2 0 0.17942178371940862 2243/12500
+exact triplet squared norm upper 1 2 1 0.34946837962378496 8737/25000
+exact triplet squared norm upper 1 2 2 0.9311364350163934 18623/20000
+uniform hit-followed-two norm squared <= 12037/12500 0.96296 conditional 2-record entropy lower 0.03774340491065765 tracial-bright entropy rate lower nats/attempt 0.001572641871277402
+cyclotomic order 12 1 Galois multiplicity 1 [weight,dimension,rank Q18,Q16,both] [(0, 1, 0, 0, 0), (1, 1, 0, 0, 0), (2, 6, 0, 3, 3), (3, 19, 4, 19, 19), (4, 43, 23, 41, 41), (5, 66, 60, 66, 66), (6, 80, 69, 60, 77), (7, 66, 60, 24, 63), (8, 43, 23, 4, 26), (9, 19, 4, 0, 4), (10, 6, 0, 0, 0), (11, 1, 0, 0, 0), (12, 1, 0, 0, 0)]
+cyclotomic order 12 2 Galois multiplicity 1 [weight,dimension,rank Q18,Q16,both] [(1, 1, 0, 0, 0), (2, 6, 0, 3, 3), (3, 19, 4, 18, 18), (4, 42, 24, 41, 41), (5, 66, 58, 65, 65), (6, 80, 69, 60, 78), (7, 66, 59, 24, 62), (8, 42, 24, 4, 27), (9, 19, 4, 0, 4), (10, 6, 0, 0, 0), (11, 1, 0, 0, 0)]
+cyclotomic order 12 3 Galois multiplicity 2 [weight,dimension,rank Q18,Q16,both] [(1, 1, 0, 0, 0), (2, 6, 0, 4, 4), (3, 18, 4, 18, 18), (4, 43, 24, 43, 43), (5, 66, 60, 66, 66), (6, 78, 70, 60, 77), (7, 66, 60, 24, 63), (8, 43, 24, 4, 27), (9, 18, 4, 0, 4), (10, 6, 0, 0, 0), (11, 1, 0, 0, 0)]
+cyclotomic order 12 4 Galois multiplicity 2 [weight,dimension,rank Q18,Q16,both] [(1, 1, 0, 0, 0), (2, 5, 0, 3, 3), (3, 19, 4, 18, 18), (4, 40, 24, 40, 40), (5, 66, 59, 65, 65), (6, 76, 68, 60, 76), (7, 66, 59, 24, 62), (8, 40, 24, 4, 27), (9, 19, 4, 0, 4), (10, 5, 0, 0, 0), (11, 1, 0, 0, 0)]
+cyclotomic order 12 6 Galois multiplicity 2 [weight,dimension,rank Q18,Q16,both] [(1, 1, 0, 0, 0), (2, 6, 0, 4, 4), (3, 18, 4, 18, 18), (4, 42, 24, 42, 42), (5, 66, 59, 66, 66), (6, 78, 70, 60, 77), (7, 66, 60, 24, 63), (8, 42, 24, 4, 27), (9, 18, 4, 0, 4), (10, 6, 0, 0, 0), (11, 1, 0, 0, 0)]
+cyclotomic order 12 12 Galois multiplicity 4 [weight,dimension,rank Q18,Q16,both] [(1, 1, 0, 0, 0), (2, 5, 0, 4, 4), (3, 18, 4, 18, 18), (4, 40, 24, 40, 40), (5, 66, 60, 66, 66), (6, 75, 67, 60, 75), (7, 66, 60, 24, 63), (8, 40, 24, 4, 27), (9, 18, 4, 0, 4), (10, 5, 0, 0, 0), (11, 1, 0, 0, 0)]
+EXACT cyclic per-weight dims 12 [1, 12, 66, 220, 495, 792, 924, 792, 495, 220, 66, 12, 1] Q18 ranks [0, 0, 0, 48, 287, 714, 822, 717, 287, 48, 0, 0, 0] Q16 ranks [0, 0, 44, 217, 492, 789, 720, 288, 48, 0, 0, 0, 0] both dark [1, 12, 22, 3, 3, 3, 9, 39, 172, 172, 66, 12, 1] dark total 515
+outside-changing all-window common bright upper ranks 12 initial/target 822 1077 allowed weights 6 [5, 7] pure face basin bounds [0,b3/D] / [1-b5/D,1] 0.20068359375 0.737060546875 spectrum-only 0.2255859375 0.61328125
+stationary path entropy m 1 full H,increment 0.4634135588264299 0.4634135588264299 bright H,increment 0.5094346773981795 0.5094346773981795 naive same-orientation reversal KL bright 0.0 actual inverse protocol KL bright 0.0 max actual reverse residual 0.0
+stationary path entropy m 2 full H,increment 0.9204184675446809 0.457004908718251 bright H,increment 1.0138964088179387 0.5044617314197593 naive same-orientation reversal KL bright 0.0 actual inverse protocol KL bright 3.3149236042643854e-16 max actual reverse residual 3.3306690738754696e-16
+stationary path entropy m 3 full H,increment 1.375908624916123 0.45549015737144205 bright H,increment 1.5172899317921669 0.5033935229742281 naive same-orientation reversal KL bright 6.792884708110473e-05 actual inverse protocol KL bright 7.438180482427124e-18 max actual reverse residual 4.163336342344337e-17
+stationary path entropy m 4 full H,increment 1.8307945976719084 0.45488597275578546 bright H,increment 2.020155463467935 0.5028655316757682 naive same-orientation reversal KL bright 0.00021693772863531482 actual inverse protocol KL bright -3.0791908037081365e-17 max actual reverse residual 3.469446951953614e-17
+stationary path entropy m 5 full H,increment 2.2854022537811134 0.45460765610920495 bright H,increment 2.5227171201790908 0.5025616567111557 naive same-orientation reversal KL bright 0.0004531471029250779 actual inverse protocol KL bright -4.170793868105181e-16 max actual reverse residual 3.885780586188048e-16
+
+### entropy_outside_exchange_043502_final.out
+native masses ordinary/history dims 190 64 null ranks 47 2 trace 700.0 960.0 r 1.1557273497909217 source-active projected mass2,P5 24 0.23135062793960126
+native history isometry exact geometric construction numeric check 5.568095535490121e-16 2.1129839792469435e-15
+outside-changing cycle 10 balanced 0 P5 from initial P3 tracial 0.0 P5 from initial P5 tracial 1.0 population mixture p0=.25 0.25 norm error 2.842170943040401e-14
+outside-changing cycle 10 balanced 1 P5 from initial P3 tracial 0.02343749999999997 P5 from initial P5 tracial 0.9765625 population mixture p0=.25 0.26171875 norm error 2.842170943040401e-14
+outside-changing cycle 10 balanced 2 P5 from initial P3 tracial 0.040468749999999956 P5 from initial P5 tracial 0.9595312500000001 population mixture p0=.25 0.27023437499999997 norm error 5.684341886080802e-14
+outside-changing cycle 10 balanced 3 P5 from initial P3 tracial 0.05428553240740734 P5 from initial P5 tracial 0.9457144675925927 population mixture p0=.25 0.27714276620370365 norm error 0.0
+outside-changing cycle 10 balanced 4 P5 from initial P3 tracial 0.06595012139917687 P5 from initial P5 tracial 0.9340498786008231 population mixture p0=.25 0.28297506069958844 norm error 1.1368683772161603e-13
+outside-changing cycle 10 balanced 8 P5 from initial P3 tracial 0.09268074482299969 P5 from initial P5 tracial 0.9073192551770003 population mixture p0=.25 0.29634037241149985 norm error 2.2737367544323206e-13
+outside-changing cycle 10 balanced 12 P5 from initial P3 tracial 0.09340858183769006 P5 from initial P5 tracial 0.9065914181623099 population mixture p0=.25 0.29670429091884504 norm error 3.979039320256561e-13
+outside-changing cycle 10 balanced 16 P5 from initial P3 tracial 0.09203286667137978 P5 from initial P5 tracial 0.9079671333286202 population mixture p0=.25 0.2960164333356899 norm error 4.831690603168681e-13
+outside-changing cycle 10 balanced 24 P5 from initial P3 tracial 0.09164325556947138 P5 from initial P5 tracial 0.9083567444305286 population mixture p0=.25 0.2958216277847357 norm error 6.252776074688882e-13
+outside-changing cycle 10 balanced 32 P5 from initial P3 tracial 0.09117493426687315 P5 from initial P5 tracial 0.9088250657331268 population mixture p0=.25 0.2955874671334366 norm error 9.094947017729282e-13
+outside-changing cycle 10 balanced 40 P5 from initial P3 tracial 0.08931661088791783 P5 from initial P5 tracial 0.9106833891120821 population mixture p0=.25 0.29465830544395893 norm error 1.0800249583553523e-12
+exchange unitary dynamics 10 balanced swap rank 24 one-step expected 0.0234375 max observed 0.09914809836001853 spectrum-only bounds 0.24609375 0.794921875
+outside raising polar 10 domain weight 2 target 4 exact integer incidence rank 1 singular values [2.449489742783178]
+outside-changing cycle 10 raise2 0 P5 from initial P3 tracial 0.0 P5 from initial P5 tracial 1.0 population mixture p0=.25 0.25 norm error 2.842170943040401e-14
+outside-changing cycle 10 raise2 1 P5 from initial P3 tracial 0.0039062499999999965 P5 from initial P5 tracial 0.99609375 population mixture p0=.25 0.251953125 norm error 2.2737367544323206e-13
+outside-changing cycle 10 raise2 2 P5 from initial P3 tracial 0.0072482638888888805 P5 from initial P5 tracial 0.9927517361111111 population mixture p0=.25 0.25362413194444444 norm error 3.694822225952521e-13
+outside-changing cycle 10 raise2 3 P5 from initial P3 tracial 0.010460435956790115 P5 from initial P5 tracial 0.9895395640432099 population mixture p0=.25 0.25523021797839507 norm error 4.263256414560601e-13
+outside-changing cycle 10 raise2 4 P5 from initial P3 tracial 0.013637202589163228 P5 from initial P5 tracial 0.9863627974108368 population mixture p0=.25 0.2568186012945816 norm error 4.831690603168681e-13
+outside-changing cycle 10 raise2 8 P5 from initial P3 tracial 0.026175942066131917 P5 from initial P5 tracial 0.9738240579338681 population mixture p0=.25 0.26308797103306597 norm error 2.5579538487363607e-13
+outside-changing cycle 10 raise2 12 P5 from initial P3 tracial 0.027367162774729958 P5 from initial P5 tracial 0.97263283722527 population mixture p0=.25 0.263683581387365 norm error 5.684341886080802e-14
+outside-changing cycle 10 raise2 16 P5 from initial P3 tracial 0.02094376354589373 P5 from initial P5 tracial 0.9790562364541062 population mixture p0=.25 0.2604718817729469 norm error 5.684341886080802e-14
+outside-changing cycle 10 raise2 24 P5 from initial P3 tracial 0.01621556579424601 P5 from initial P5 tracial 0.983784434205754 population mixture p0=.25 0.258107782897123 norm error 5.684341886080802e-14
+outside-changing cycle 10 raise2 32 P5 from initial P3 tracial 0.016203053195752326 P5 from initial P5 tracial 0.9837969468042477 population mixture p0=.25 0.25810152659787616 norm error 5.684341886080802e-14
+outside-changing cycle 10 raise2 40 P5 from initial P3 tracial 0.022715471457055058 P5 from initial P5 tracial 0.9772845285429449 population mixture p0=.25 0.26135773572852755 norm error 5.684341886080802e-14
+exchange unitary dynamics 10 raise2 swap rank 4 one-step expected 0.00390625 max observed 0.03163833011602247 spectrum-only bounds 0.24609375 0.794921875
+outside-changing cycle 12 balanced 0 P5 from initial P3 tracial 0.0 P5 from initial P5 tracial 1.0 population mixture p0=.25 0.25 norm error 0.0
+outside-changing cycle 12 balanced 1 P5 from initial P3 tracial 0.019531249999999972 P5 from initial P5 tracial 0.98046875 population mixture p0=.25 0.259765625 norm error 7.958078640513122e-13
+outside-changing cycle 12 balanced 2 P5 from initial P3 tracial 0.033723958333333276 P5 from initial P5 tracial 0.9662760416666667 population mixture p0=.25 0.26686197916666665 norm error 1.0231815394945443e-12
+outside-changing cycle 12 balanced 3 P5 from initial P3 tracial 0.04543358410493819 P5 from initial P5 tracial 0.9545664158950619 population mixture p0=.25 0.27271679205246907 norm error 1.2505552149377763e-12
+outside-changing cycle 12 balanced 4 P5 from initial P3 tracial 0.05548557385973927 P5 from initial P5 tracial 0.9445144261402607 population mixture p0=.25 0.27774278692986965 norm error 1.3642420526593924e-12
+outside-changing cycle 12 balanced 8 P5 from initial P3 tracial 0.08193613050187956 P5 from initial P5 tracial 0.9180638694981205 population mixture p0=.25 0.29096806525093977 norm error 3.410605131648481e-13
+outside-changing cycle 12 balanced 12 P5 from initial P3 tracial 0.09330366618792599 P5 from initial P5 tracial 0.906696333812074 population mixture p0=.25 0.296651833093963 norm error 7.958078640513122e-13
+outside-changing cycle 12 balanced 16 P5 from initial P3 tracial 0.08546230309785002 P5 from initial P5 tracial 0.9145376969021499 population mixture p0=.25 0.29273115154892504 norm error 0.0
+outside-changing cycle 12 balanced 24 P5 from initial P3 tracial 0.0877535584801088 P5 from initial P5 tracial 0.9122464415198912 population mixture p0=.25 0.2938767792400544 norm error 1.8189894035458565e-12
+outside-changing cycle 12 balanced 32 P5 from initial P3 tracial 0.08494652379945622 P5 from initial P5 tracial 0.9150534762005438 population mixture p0=.25 0.2924732618997281 norm error 3.069544618483633e-12
+outside-changing cycle 12 balanced 40 P5 from initial P3 tracial 0.08478506039086144 P5 from initial P5 tracial 0.9152149396091386 population mixture p0=.25 0.2923925301954307 norm error 3.183231456205249e-12
+exchange unitary dynamics 12 balanced swap rank 80 one-step expected 0.01953125 max observed 0.09330366618792599 spectrum-only bounds 0.2255859375 0.806640625
+outside raising polar 12 domain weight 3 target 5 exact integer incidence rank 6 singular values [5.47722557505166, 2.4494897427831788, 2.4494897427831783, 2.4494897427831783, 2.449489742783178, 2.449489742783178]
+outside-changing cycle 12 raise2 0 P5 from initial P3 tracial 0.0 P5 from initial P5 tracial 1.0 population mixture p0=.25 0.25 norm error 0.0
+outside-changing cycle 12 raise2 1 P5 from initial P3 tracial 0.00585937499999998 P5 from initial P5 tracial 0.994140625 population mixture p0=.25 0.2529296875 norm error 4.547473508864641e-12
+outside-changing cycle 12 raise2 2 P5 from initial P3 tracial 0.010620659722222174 P5 from initial P5 tracial 0.9893793402777779 population mixture p0=.25 0.2553103298611111 norm error 1.0231815394945443e-11
+outside-changing cycle 12 raise2 3 P5 from initial P3 tracial 0.014919077833751637 P5 from initial P5 tracial 0.9850809221662483 population mixture p0=.25 0.25745953891687584 norm error 1.0459189070388675e-11
+outside-changing cycle 12 raise2 4 P5 from initial P3 tracial 0.019057597989507066 P5 from initial P5 tracial 0.980942402010493 population mixture p0=.25 0.2595287989947535 norm error 1.1254996934439987e-11
+outside-changing cycle 12 raise2 8 P5 from initial P3 tracial 0.03455312786424647 P5 from initial P5 tracial 0.9654468721357535 population mixture p0=.25 0.26727656393212323 norm error 8.526512829121202e-12
+outside-changing cycle 12 raise2 12 P5 from initial P3 tracial 0.04704256795887838 P5 from initial P5 tracial 0.9529574320411216 population mixture p0=.25 0.2735212839794392 norm error 6.139089236967266e-12
+outside-changing cycle 12 raise2 16 P5 from initial P3 tracial 0.039677361774882396 P5 from initial P5 tracial 0.9603226382251177 population mixture p0=.25 0.2698386808874412 norm error 1.9326762412674725e-12
+outside-changing cycle 12 raise2 24 P5 from initial P3 tracial 0.03279205812073575 P5 from initial P5 tracial 0.9672079418792643 population mixture p0=.25 0.26639602906036786 norm error 1.3642420526593924e-12
+outside-changing cycle 12 raise2 32 P5 from initial P3 tracial 0.029567524272074888 P5 from initial P5 tracial 0.9704324757279251 population mixture p0=.25 0.26478376213603744 norm error 9.094947017729282e-13
+outside-changing cycle 12 raise2 40 P5 from initial P3 tracial 0.02908136873797176 P5 from initial P5 tracial 0.9709186312620283 population mixture p0=.25 0.26454068436898587 norm error 1.1368683772161603e-12
+exchange unitary dynamics 12 raise2 swap rank 24 one-step expected 0.005859375 max observed 0.04704256795887838 spectrum-only bounds 0.2255859375 0.806640625
