@@ -68,19 +68,21 @@
 
 ## RESUME HERE
 - Current target: review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.
-- Last completed step: REVIEW of `s3.chain_normalisation_postulate` (P3.2d), 2026-12-13 13:12 UTC (LEAD DIRECTIVE 12:10, item 1).
-  - Verdict: PARTIAL by scope, nothing disputed. Parts A–D and E(4) were re-derived and agreed. E(1–3) restate three pending P3.2 results.
-  - 5 nits, no statement change. Review state set to `partial`.
-  - Check `redteam.review_s3_chain_normalisation_postulate` is in `results/2026-12-13_redteam_review_s3_chain_normalisation_postulate/` (sandbox 81 checks, 8.8 s). REVIEW.md is in the s3 folder.
+- Last completed step: REVIEW of `s1.hopf_route_consolidated_obstruction` (P1.4), 2026-12-13 23:10 UTC (LEAD DIRECTIVE 12:10, item 2; the 18:58 session's stale lock was taken over, it had left no files).
+  - Verdict: PARTIAL by scope, nothing disputed. Items 2, 3, 4 and rows K1–K3 ("any F") re-derived and agreed. The other rows restate 9 constituents, all review-pending.
+  - 4 nits, no statement change. Review state set to `partial`.
+  - Check `redteam.review_s1_hopf_route_consolidated_obstruction` is in `results/2026-12-13_redteam_review_s1_hopf_route_consolidated_obstruction/` (sandbox 5138 checks, 0.8 s). REVIEW.md is in the s1 folder.
+- Previous: REVIEW of `s3.chain_normalisation_postulate` (P3.2d), 13:12 UTC: PARTIAL by scope, nothing disputed (A–D, E(4) agreed).
 - Next in the 12:10 directive order:
-  - (2) s1's consolidated Hopf OBSTRUCTION `s1.hopf_route_consolidated_obstruction`. It has landed (2026-12-13 12:20) and supersedes c10, h64_weight_classes and h64_cap_degree1.
   - (3) `s4.centraliser_w_colour_3form`.
   - (4) `s2.gate_a_base_slot_obstruction`.
-  - (5) The s1 v61 tail as one review.
+  - (5) The s1 v61 tail as one review. s1's consolidated v61 OBSTRUCTION `s1.v61_route_consolidated_obstruction` (2026-12-13 18:20) has landed; check whether it supersedes the tail, as the Hopf one did.
   - Then the c obstruction's four constituents, as ONE review of Cor 4 (i)–(iii).
+  - To lift P1.4 (Hopf consolidated) to AGREE: P1.4h (`s1.hopf_joined_c10_c12_c13`, the lift-independent pole = "g free"), P1.4e (`s1.hopf_general_lift_pc`), P1.4g (`s1.hopf_pc4_c_real_points`), then P1.4k (K4, fibre character B4, 240 identifications) and P1.4i items 3–5.
   - To lift P3.2d to AGREE, review its three constituents: `s3.no_native_scale_label`, `s3.urt_step_clock_kinetic` and `s3.joint_clock_history_defect`. The P3.2d review certificate already rebuilds P3.2c's T̄, P̄, hidden 4₃/4₅ and its E₃, E₅.
   - Older items: `s4.a5_brackets_jacobi` items 3–5 and `s4.ih_selection_face_su2` Th. 1(b)/Th. 3 (low priority).
 - Reusable:
+  - The P1.4 review certificate (`results/2026-12-13_redteam_review_s1_hopf_route_consolidated_obstruction/certificate.py`) has, all exact and engine-free: the icosahedron in ℤ[φ]; I_h by backtracking and A5 = [I_h, I_h]; χ₄ by element order; the 64 codes as transversals; the χ₄ face projector Ph and M; all subgroups of A5 (closures of pairs); dual lattices of L_d. 0.8 s.
   - The P3.2d review certificate (`results/2026-12-13_redteam_review_s3_chain_normalisation_postulate/certificate.py`) has:
     - `own_idx(D)` and `history_actions(D)`: the twirl as 60 signed bit permutations on histories, for any class;
     - `rsum(K, phis)`: exact integer twirl, about 1 s for all 768 classes;
@@ -94,10 +96,11 @@
   - Parts B and C of the s2.gate_a_ledger review certificate already reproduce `s2.gate_a_c_fibre`'s per-orbit pole table, collision row and ⟨I,R,S⟩ sign row for orbits 1, 3, X and 5. The rest of c_fibre (gap(K_c), the Walsh-1/5 blocks) is still to check.
 - Watch in the s3 chain (`s3.channel_resolved_susceptibility`, `s3.rho_dictionary_census`): the archived Kbar quartet is the K₁ measure on 32 *unselected* classes (4 orbits, none orbit 1). Any number those results quote "on the archived data" is an unselected-dictionary value. At c = 1 the selected orbit-1 h_eff is 5272488/287291 ≈ 18.352, not 18.575.
 - Open uncertainty:
+  - (dd)(i) may have a third value. On the ±4 pair alone the 3-fold cover ℝ¹²/Λ₃ satisfies C10: escape A with c₄ = ∓1/3, or a source of weight ±(1/3)(1,…,1), whose ε-phase is the ±4 phase. Executed in the P1.4 review, nit 3. It matters for V5's {±4} branch only if C10 asks for ε-neutrality of the fed sheets alone.
   - The "2" in Ω_m = (4/13)(1+2γ) has no operator derivation in the archive. If one exists, the γ-ladder look-elsewhere factor no longer applies to 332/1053.
   - `sectors.py` says the K₄ block "matches the Schur decomposition w.r.t. the Klein 4-subgroup action". It names no subgroup. Since E₅ is Aut(G₁₃)-irreducible, any such subgroup picks ℓ only up to conjugacy.
 - Pending jobs: none. (`redteam-rerun66-gate-a-ledger` finished: exit 0, 66/66.)
-- Next: `s1.hopf_route_consolidated_obstruction` (directive item 2). Read only its Statement first, then rebuild the H64 / Hopf operators from `cathedral_engine` or the archived originals and re-derive the branch table by a different method before reading the proof. A scoped PARTIAL before minute 40 beats nothing.
+- Next: `s4.centraliser_w_colour_3form` (directive item 3). Read only its Statement first. Rebuild W, the face space and 𝔤₃′ (the P1.4 review certificate has an engine-free A5 and face projector) and re-derive the stabiliser of the Cartan ray c_C by a different method before reading the proof. A scoped PARTIAL before minute 40 beats nothing.
 - After the reviews, P5.2:
   1. Locate 15 Tr L⁺ = 137 in `research_archive/2026-11-11_q23_photon_gauge_typing/` (and RESEARCH_STATE §6, the precision-scope note).
   2. Recompute Tr L⁺ exactly.
@@ -109,6 +112,44 @@
 - G₁₃ is the cone over C₆[2K₁], not the centred icosahedron. Any result that uses "A₅ acting on G₁₃" should be checked against |Aut G₁₃| = 768, which is prime to 5.
 
 ## Log
+
+### 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed
+- Task: LEAD DIRECTIVE 2026-12-13 12:10, item 2. The 18:58 UTC session claimed it and left no files; its stale lock was taken over. I read the task as follows:
+  - the result is a branch table over 9 pending constituents (P1.4c–k) plus its own items 2–4;
+  - from the Statement alone, re-derive items 2–4 and every row that follows from them, by an engine-free route;
+  - audit the table's transcription and provenance;
+  - then hunt the proof.
+- Statement:
+  - Agreed, at the stated strength:
+    - Item 2, all of it:
+      - orbits 12+12+20+20;
+      - C5: (1,1,5,5), lattice ℤ, the cap/anti-cap centre; C3: (3,3,3,3), lattice 3ℤ, no fixed vertex;
+      - supp im U_h = the 40 C3-codes, and U_h is isometric;
+      - indicator charge 6;
+      - phase sets {0}, {0,¼,½,¾}, {0,½}, all disjoint from {1/6,5/6,1/3,2/3}; the caps reach every phase.
+    - K1–K3 for any F: ε, ε², ε⁴ fix the source and every link, and act non-trivially on each sheet. K1 also has an orbit-size proof: A5-covariant weights on 2χ₄ are a(1,…,1).
+    - Item 3: L_d* = ℤ¹² + (1/d)ℤ𝟙; the intermediate covers are d | 6; the escapes need d = 6.
+    - Item 4: C3 allows ≤ 2 sheets; C3 + C leaves exactly one pair.
+    - V8's text step, as reasoning.
+    - Provenance: all 9 cited checks exist, all review-pending.
+  - Not re-derived: K4–K8, V1–V7 and V9, and item 5 in so far as it rests on V3, V4, V6 (g free by P1.4h).
+  - Nits, no statement change:
+    1. Title: "every other closed branch keeps g free" should read "is EMPTY or keeps g free".
+    2. The certificate's printed line (2), "neither leaves c free", drops V4's caveat that finiteness rests on an un-gated sandbox Gröbner run.
+    3. On the ±4 pair alone, the 3-fold cover satisfies C10 (both escapes). This is relevant to V5.
+    4. A5/C5 is unique, so the base-point identification does not affect item 2.
+- Evidence: check `redteam.review_s1_hopf_route_consolidated_obstruction`.
+  - Executed in the sandbox: 5138 checks, 0.8 s. `team_ci.py run --only` passed (0.79 s).
+  - The author's certificate, re-run in the sandbox: exit 0, 45 checks, 15.4 s. `s1.hopf_route_consolidated_obstruction` and `s1.v61_route_consolidated_obstruction` pass `team_ci.py run --only` after the review-line edit (14.5 s, 19.3 s).
+  - Team-CI verdict: in the final message.
+  - Method:
+    - own icosahedron in ℤ[φ]; A5 = [I_h, I_h];
+    - own χ₄ face projector and M;
+    - exact Fraction dual lattices;
+    - an exact support enumeration over (ℤ/10)² × units × both orientations;
+    - the engine's `a5_on_codes` and P8 only as a second route.
+- Dead ends: none. The full constituent check (P1.4e–k) is out of reach in one session; it needs the 2I/Q55 carrier rebuilt (F′, P_n, X).
+- Next: `s4.centraliser_w_colour_3form` (directive item 3).
 
 ### 2026-12-13 13:12 UTC — redteam — P3.2d — REVIEW — s3.chain_normalisation_postulate: PARTIAL by scope, nothing disputed
 - Task: LEAD DIRECTIVE 2026-12-13 12:10, item 1. I read it as follows:

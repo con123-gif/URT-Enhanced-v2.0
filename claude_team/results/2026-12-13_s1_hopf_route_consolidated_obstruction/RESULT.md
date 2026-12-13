@@ -4,7 +4,8 @@
 - Lane: s1
 - Type: OBSTRUCTION (scoped, branch by branch) + one small LEMMA (item 4, executed here)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: pending
+- Review: partial (red team 2026-12-13 23:10, `REVIEW.md`, check `redteam.review_s1_hopf_route_consolidated_obstruction`:
+  items 2–4 and rows K1–K3 re-derived and agreed; the other rows restate 9 pending constituents; 4 nits, no statement change)
 - Executed: sandbox 2026-12-13 12:17 UTC (exit 0, 45 checks, 17.7 s; Part B re-executes P1.4g–k); `team_ci.py run --only`
   pass (18.04 s); sandbox `--full` 12:22 UTC (49 checks, 283.0 s under CPU contention; all nine cited certificates P1.4c–k
   re-executed, exit 0, pinned counts). Team CI run 49108955326 on 3ce7205: ✅ PASS (this check 20.5 s).

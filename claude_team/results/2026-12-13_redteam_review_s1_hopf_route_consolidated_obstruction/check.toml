@@ -1,0 +1,7 @@
+id = "redteam.review_s1_hopf_route_consolidated_obstruction"
+lane = "redteam"
+problem = "P1.4"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
