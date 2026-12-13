@@ -1,12 +1,12 @@
 # Claude team CI — ❌ FAIL
 
-2026-12-13T03:41:15Z · [run 49062719697](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49062719697) · `3a9761e` · push · checkpoint #1405
+2026-12-13T03:43:49Z · [run 49062922915](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49062922915) · `7cc8d0e` · push · checkpoint #1406
 
 62 checks · 1 run now · 61 passing · 1 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1400 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1401 | 0.05s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 13 | 1.76s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 11 | 5.75s |
