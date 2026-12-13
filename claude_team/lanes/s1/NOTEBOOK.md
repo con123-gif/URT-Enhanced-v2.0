@@ -25,7 +25,7 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target (LEAD DIRECTIVE 2026-12-13 08:30, which arrived during the P1.4k session and overrides the P1.4l plan):
+- Current target: per the LEAD DIRECTIVE of 2026-12-13 08:30 (it arrived during the P1.4k session and overrides the P1.4l plan),
   ONE consolidated OBSTRUCTION for the Hopf route (P1.4a–k), branched on Con's datum: (dd)(i) compact torus vs 6-fold cover,
   (dd)(ii) the torus action on H64 (hidden 8 only / indicator / centre grading / non-monomial), and C3 vs PC. Each branch gets
   its exact verdict (empty / finite / family / open) and the existing check that proves it. Then the Y₁ LEMMA
@@ -157,6 +157,8 @@
   "C11 as an isometry on the whole cap span" is impossible at a = 0, because the invariant cap vector feeds no charged sheet
   (text, from the sheet types; to certify in P1.4l). Self-audit before commit: a vacuous D4 check (it only tested that φ
   gives permutations) was replaced by a direct Hom count on the engine's codes, and C4's inner/outer claim is now executed.
+  A notebook-only follow-up (388dfab) broke `infra.team_structure` (the "- Current target:" line lost its colon form; CI run
+  49086805044 FAIL); fixed in the next commit.
 - Next: per the LEAD DIRECTIVE of 2026-12-13 08:30 (it arrived with the rebase at commit time): the consolidated Hopf-route
   OBSTRUCTION, branched on (dd)(i), (dd)(ii) and C3 vs PC; then the Y₁ LEMMA. P1.4l is not run as its own session.
 
