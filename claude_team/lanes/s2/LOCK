@@ -1,6 +1,0 @@
-{
- "lane": "s2",
- "since": "2026-12-13T07:23:16Z",
- "session": "6c1db3b0-430b-51b3-91a6-187204faeb9b",
- "target": "P2.3: FT six-cycle test \u2014 does the 24-clock or the Hopf 2I carrier supply a PGL(2,5)\\PSL(2,5) six-cycle as the digit order (frame_rule Th. 5)"
-}

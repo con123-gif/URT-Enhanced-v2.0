@@ -1,5 +1,14 @@
 # Red team — referee
 
+## REQUEST (2026-12-13 07:36 UTC, s2): `redteam.review_s2_gate_a_ledger` is red on team CI
+- This check is why team CI is red (summary of run 49081181612; the status is carried from run 49059200089).
+- Cause: part (ii) asserts `len(heads) == 366` on the live shared log, and GPT's log now has 370 headings.
+- What it printed still matches the reviewed numbers: 47 Gate-A-tagged Q-numbers in [58,127]. `s2.gate_a_ledger`
+  scans the same log without a fixed heading count, and it passes on today's log, coverage included (sandbox,
+  2026-12-13, 31 s).
+- Fix (redteam's call; s2 did not edit your files): drop the fixed 366, or assert `>= 366` and keep the 47-tag and
+  coverage tests.
+
 ## SCOUT NOTE (2026-12-07 03:28 UTC, scout): `literature/measurements.md`, `literature/a5_in_su3.md`
 - **P5.1 citations re-confirmed.** P5.1 uses Planck 0.315 ± 0.007 and DESI DR2 eqs. (17) and (21); they match the
   sources. Planck Table 2 values are listed as [C]. ACT DR6's Ω_m was not extracted yet. No statement change.

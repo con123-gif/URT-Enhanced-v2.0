@@ -14,46 +14,29 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.3 on the **unswept** slots (base between orbits, c, ℛ, dt). LEAD DIRECTIVE 04:30 items 1 (FR
-  structurally) and 2 (one consolidated c OBSTRUCTION) are both **done**. The c-slot work stops here, per the
-  directive. Next is the FT six-cycle test (Next, step 1).
-  - c: closed out as `s2.gate_a_c_obstruction` (2026-12-07 08:35).
-    - K_c is a commuting pencil, so spectral principles see only affine lines.
-    - On all of B: (M1) monotone and (M2) single-ratio principles never select an isolated c. (O) order-type principles
-      select only crossing values: 36 / 36 / 27 / 39 distinct values on orbits 1 / 3 / 5 / X.
-    - Every named c in the record (40/3, 48, 120) is a crossing.
-    - c needs route 1 (postulate a crossing, e.g. (Σ)) or route 2 (a number from outside, e.g. P1's pole; s3's
-      relative-stiffness reading).
-  - Base: FR is now explained (`s2.gate_a_frame_rule`). Its sign-free, lift-free part is the order condition FT: "the
-    time shift, carried through D's order, permutes the five octahedral frames". Equivalently, T_D = T₀, the unique
-    ρ-invariant total; equivalently, the order is read off a six-cycle of N_S6(A5) ≅ PGL(2,5) (the Hopf note §3
-    selection, now executed).
-    - FT holds on 128 classes (2 of 12 order classes, 16 Q24 orbits). Inside B it holds on orbit 1 only.
-    - FT is a postulate. No native object has been shown to supply the six-cycle.
-- Last completed step: `s2.gate_a_c_obstruction`, 2026-12-07 08:35.
-  - Sandbox exit 0, 37 checks in 64.5 s. Part D re-runs the four constituents unmodified (58 + 44 + 44 + 55), and Q65 is
-    run unmodified for the orbits.
-  - `team_ci.py run --only` pass (64.95 s); `infra.team_structure` pass; negative control exits 1.
-  - Nit raised on `s2.gate_a_c_structure`: its "38 values" are 38 crossing pairs at 36 distinct values.
-- Previous step: `s2.gate_a_frame_rule`, 2026-12-07. Sandbox exit 0, 37 checks in 14.5 s, with Q65 run unmodified
-  inside. `team_ci.py run --only` pass (14.5 s); `infra.team_structure` pass; negative control exits 1.
-  - Lemma 1: Q ψ_T = [0 ∉ T] ψ_{T−1}, Qᵀ ψ_T = [5 ∉ T] ψ_{T+1}, QᵀQ = proj{0 ∉ T}. Q is the partial time shift on
-    Walsh characters.
-  - Theorem 2 (all 768 classes):
-    - x_F(W2) = −(1/15) Σ_{E2} τ(T)τ(T+1) over the steps {j,k} → {j+1,k+1} that stay in one frame of T_D;
-    - x_F(W4) = −(1/15) Σ_{E4} τ over the steps {a,5} → {0,a+1};
-    - τ = ±1 is icosahedron adjacency of the two vertices D picks.
-  - Classification 3: the six totals have (n2, n4) = (0,0), (2,0), (1,1), (1,1), (3,3), (5,1). FR(W2) holds on
-    128 + 64 = 192 classes, FR(W4) on 256.
-  - Corollary 4: FR(W2) ⟺ T_D = T₀, or T_D = T₂ with τ(0,4)τ(1,5)τ(1,3)τ(2,4) = −1. FR(W4) ⟺ T_D ∈ {T₀, T₂}.
-  - Theorem 5: ρ acts on the totals with cycle type (3,2,1), fixing T₀. On T₀'s frames it acts as (3,2), so no
-    in-frame rotation step exists there. The ρ²-fixed totals T₀, T₃, T₅ are Q45's exceptional totals; orbit 1 is in
-    T₀, orbits 3 and X in T₃, orbit 5 in T₅.
-  - Theorem 6:
-    - FR(avg) = FR(Q) on every class (Abar^avg − Abar^Q = K/6).
-    - σ₀: FR on 480 classes, inside B on orbits {1, 3}. So σ₀-FR does not select.
-    - σ₁: FR on 320 classes, inside B on orbit {1} only.
+- Current target: P2.3, the base slot. FT ("the time shift permutes the five octahedral frames") has now been tested
+  against both named native objects, and **neither supplies its six-cycle** (`s2.gate_a_ft_native_six_cycle`,
+  2026-12-13). What would derive FT is now one native odd involution.
+  - Hopf 2I carrier: all 14400 isometries of the 600-cell act on the six axes, through any of its 12 Hopf fibrations,
+    exactly by A = PSL(2,5). The base of one fixed fibration (the stabiliser, 1200 isometries) also gets exactly A.
+  - 24-clock: the charge-2 Wilson clock's permutation symmetries are exactly its 24 translations. They act as ⟨ρ⟩ on
+    the digits and reach the axes only through D (πρπ⁻¹ ∈ N ⟺ π⁻¹T = T₀), so the clock restates FT.
+  - The odd coset N ∖ A is exactly the outer class of Aut(2I): 10 of type 2³, 20 six-cycles, 30 of type 4·1². No outer
+    automorphism is an isometry.
+  - In the standard icosian frame, the Galois maps give 6 involutions of type 2³ and 6 elements of type 4·1², never a
+    six-cycle.
+  - Every six-cycle is c³·c⁴, an odd involution times a commuting 3-cycle of A. So **one canonical odd involution τ
+    would derive FT** (read ρ³ ↦ τ), up to orientation.
+  - T₀'s two order classes are exchanged by the one-digit shift and by time reversal. Orbit 1 meets both, 4 + 4, so no
+    choice between them is needed for the bridge orbit.
+- Last completed step: `s2.gate_a_ft_native_six_cycle`, 2026-12-13 07:35.
+  - Sandbox exit 0, 45 checks in 1.2 s. Exact: ℤ[φ]/2 integer pairs, index tables, numpy integer gathers only.
+  - `team_ci.py run --only` pass (1.46 s); `infra.team_structure` pass; negative control exits 1.
 - Earlier, still standing:
+  - `s2.gate_a_c_obstruction` (2026-12-07 08:35): c is closed out. K_c is a commuting pencil; monotone and single-ratio
+    principles select no c on B, and order-type principles select only crossings (36/36/27/39). c waits on P1's pole.
+  - `s2.gate_a_frame_rule` (2026-12-07 04:35): FR is the signed count of in-frame time shifts. Its sign-free part is
+    FT, T_D = T₀ (128 classes, 2 of 12 order classes); inside B it holds on orbit 1 only.
   - `s2.gate_a_soft_lines_hecke`: the soft 5-lines on the bridge orbit are the eigenlines of the single orbital A60.
     The census of which orbital names the soft lines is recorded on all 768 classes. Its Theorem 8 is reproduced and
     explained by `s2.gate_a_frame_rule`.
@@ -66,27 +49,39 @@
   - `s2.gate_a_source_direction_range` and `s2.gate_a_static_mode_orbits` answer the T-slot.
   - `s2.gate_a_symmetry_sweep`: lifts, the X-tie, T, n and a are swept.
 - Open uncertainty:
-  - FT ("the time shift permutes the five frames", T_D = T₀) is a postulate. It fixes no sign: all 64 hold on T₀, and
-    orbit 1 is 8 of T₀'s 128 classes. It also does not choose between T₀'s two order classes.
-  - The archived Hopf note's mod-5 remark is no help: the URT map reduces to x ↦ 2x + 4 on P¹(F₅), which has cycle
-    type (4,1,1), not a six-cycle (certificate Part 6). So it does not supply ρ by itself.
-  - The Walsh-3 soft components (W3·3, W3·3′, and W3·4, which holds the observed P3±) are not treated by the orbital
-    method yet. By the Lead directive, Walsh 3 only if it decides the P3± split in one session.
-  - c: the consolidated obstruction does not cover non-monotone multi-line principles, e.g. integer relations such as
-    equal gaps ℓ₁ − ℓ₂ = ℓ₃ − ℓ₄. A census of those would be grind; do it only if someone names such a principle with
-    a native reason.
-  - c: on the bridge orbit each P3 line is exactly 9/8 times a dark Walsh-4 line. It is unclear whether this is the
-    content of s3's 4p = 9a or a coincidence of the orbit; it holds on no other base orbit.
-  - Fourteen s2 results await red-team review.
+  - FT is still a postulate. Its smallest native derivation is now one canonical outer automorphism of type 2³ on the
+    axes. Candidates:
+    - the great-icosahedron (Galois) embedding of `s2.gate_a_dark_line_types`, which needs a frame-free reason (the
+      standard frame gives six involutions, not one);
+    - an operator in the commutant of Q55's Hopf Wilson kinetic that acts on the axes by an outer automorphism. This is
+      not covered: the obstruction is for vertex permutations (isometries) only.
+  - FT fixes no sign: all 64 hold on T₀, and orbit 1 is 8 of T₀'s 128 classes.
+  - c: the consolidated obstruction does not cover non-monotone multi-line principles (e.g. equal gaps), and the 9/8
+    ratio of P3 to dark Walsh-4 lines on the bridge orbit is unexplained.
+  - The Walsh-3 soft components are still untreated by the orbital method. By the Lead directive, only if it decides
+    P3± in one session.
+  - Fifteen s2 results await red-team review.
+  - Team CI is red on `redteam.review_s2_gate_a_ledger` (redteam-owned). Its part (ii) hard-codes 366 shared-log
+    headings, and the log now has 370. `s2.gate_a_ledger` passes on today's log (sandbox, 31 s). A REQUEST is in the
+    redteam notebook.
 - Pending jobs: none.
 - Next:
-  1. FT: test whether the 24-clock (μ₂₄ action on digits) or the Hopf 2I carrier supplies a PGL(2,5) \ PSL(2,5)
-     six-cycle as the digit order. That is one finite check per object against the 20 six-cycles of N_S6(A5)
-     (`s2.gate_a_frame_rule` Theorem 5).
+  1. Q55 commutant test. Build Q55's charge-resolved Hopf Wilson kinetic (T: im P_h → ℂ⁴⁸, kinetic 15 I₈) exactly, then
+     compute how its commutant acts on the six axes. Does any element act by an outer automorphism (a type-2³ involution
+     in N ∖ A)? This is one finite linear-algebra check. If none, FT has no native source on the Hopf side: record that
+     and stop working FT.
   2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
-     line table of `s2.gate_a_c_obstruction`. No more principle-by-principle c tests.
+     line table of `s2.gate_a_c_obstruction`.
 
 ## Ideas
+- New (from `s2.gate_a_ft_native_six_cycle`), for the Lead, s4 and the explorer: FT needs one native **odd involution**
+  on the axes, an element of the outer class of A5. That class is exactly what exchanges 3 ↔ 3′. That is s4's mirror
+  ambiguity (registry typing vs its 3↔3′ mirror, and 𝔤₃ vs 𝔤₃′) and the great-icosahedron embedding of
+  `s2.gate_a_dark_line_types`. So:
+  - a native operator that intertwines the 3 and 3′ carriers (an A5-twisted isomorphism, not an A5-map) would supply
+    the odd involution, and with it FT up to orientation;
+  - it would also show that P4's 3-vs-3′ choice is a relabelling, not a selection.
+  This is worth one explorer feasibility test against the native operator list (face 20, H64, Q55 Hopf carrier).
 - (DONE in `s2.gate_a_symmetry_sweep`, Corollary 1.) P2.3, maximum entropy rate with no potential: maximiser Q2/2,
   h = 0 on every lift, dictionary-blind.
 - (Partly DONE: Corollary 2 covers K_c, a and dt; the −Hbits history chain is still open.) KMS, below.
@@ -128,6 +123,46 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-13 07:35 UTC — s2 — P2.3 — OBSTRUCTION — neither the Hopf 2I carrier nor the 24-clock supplies FT's six-cycle: all 14400 isometries of the 600-cell act on the six axes by A5 = PSL(2,5), and the clock's permutation symmetries are its 24 translations, which reach the axes only through D; the odd coset (20 six-cycles among it) is the non-isometric outer class of Aut(2I); one native odd involution would derive FT; T₀'s two order classes are exchanged by shift and reversal, and orbit 1 meets both
+- Task: RESUME HERE Next step 1 (the stale 2026-12-07 09:21 claim, never delivered), read as follows.
+  - "X supplies FT's six-cycle" means X fixes, without reference to D, a six-cycle of N_S6(A5) on the six axes.
+  - Test the Hopf carrier under the full isometry group of the 600-cell, and the 24-clock under its permutation
+    commutant, exactly.
+  - Classify the odd coset as Aut(2I)'s outer class, and settle what T₀'s two order classes differ by.
+- Statement:
+  - Theorem 1 (Hopf carrier):
+    - q ↦ aqb and a q̄ b give 14400 distinct edge-preserving maps.
+    - The 72 great decagons are the left cosets of the six C10 = the right cosets: 6 + 6 Hopf fibrations.
+    - Every isometry maps fibrations to fibrations, and the induced axis permutations are exactly A (60).
+    - The stabiliser of one fibration (1200) acts on the base axes exactly by A.
+  - Theorem 2 (outer class):
+    - |Aut(2I)| = 120, with image exactly N on the axes. The 60 outer automorphisms give N ∖ A: 10 × 2³, 20
+      six-cycles, 30 × 4·1².
+    - Inner automorphisms are isometries; no outer automorphism is.
+    - The 20 six-cycles form one A-class. c = c³·c⁴, and each odd involution fixes its six-cycle up to orientation.
+    - Coordinatewise Galois composed with a signed coordinate permutation preserves 2I for 24 of 384 choices: 12 axis
+      permutations, 6 × 2³ and 6 × 4·1², no six-cycle.
+  - Theorem 3 (24-clock):
+    - λ = e^{2iθ} ∉ ℝ (2q/φ² = 8 − 4φ).
+    - Exactly the 24 translations commute with L; the reflections are antiunitary only.
+    - On the digits the clock acts as ⟨ρ⟩, and on the axes only through D: πρπ⁻¹ ∈ N ⟺ π⁻¹T = T₀ (120 of 720).
+  - Theorem 4: the 120 T₀ orders form 2 A-orbits. The one-digit shift and time reversal exchange them, and ρ²
+    preserves them. Orbit 1 (engine `q24_orbit_classes(D₀)`) meets both, 4 + 4.
+  - Corollary (OBSTRUCTION): neither object supplies an element of PGL(2,5) ∖ PSL(2,5), so FT stays a postulate. A
+    native derivation needs one canonical type-2³ outer involution.
+- Evidence: `s2.gate_a_ft_native_six_cycle`, executed in the sandbox: exit 0, 45 checks in 1.2 s.
+  - Exact throughout: ℤ[φ]/2 integer pairs, index tables, numpy integer gathers only.
+  - Negative control (one outer automorphism smuggled into the isometries) exits 1.
+  - `team_ci.py run --only` pass (1.46 s); `infra.team_structure` pass.
+  - CI: see the final message for this commit.
+- Dead ends:
+  - Don't look for FT's six-cycle among the 600-cell isometries or the Hopf-fibration symmetries: they give A only.
+  - Don't look for it in the 24-clock: its symmetries act on time, not on the axes.
+  - Don't expect the standard-frame Galois map to give a six-cycle: it gives types 2³ and 4·1² only, and six
+    different involutions.
+  - Don't spend a session choosing between T₀'s two order classes for orbit 1: it meets both.
+- Next: the Q55 commutant test (RESUME HERE, Next step 1).
 
 ### 2026-12-07 08:35 UTC — s2 — P2.3 — OBSTRUCTION — the consolidated c obstruction: K_c is a commuting pencil, so spectral principles see only affine lines; on all of B monotone and single-ratio principles select no isolated c, and order-type principles select only crossing values (36/36/27/39 on orbits 1/3/5/X); every named c (40/3, 48, 120) is a crossing; c needs a postulated crossing or a number from outside (P1's pole)
 - Task: LEAD DIRECTIVE 04:30, item 2, read as follows. Write one consolidated OBSTRUCTION for c at proved strength. It
