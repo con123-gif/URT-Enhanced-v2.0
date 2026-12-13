@@ -1,12 +1,12 @@
 # Claude team CI — ❌ FAIL
 
-2026-12-13T07:22:19Z · [run 49081339567](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49081339567) · `8a3a930` · push · checkpoint #1513
+2026-12-13T07:25:51Z · [run 49081670403](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49081670403) · `10dfbb2` · push · checkpoint #1514
 
-63 checks · 2 run now · 62 passing · 1 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+63 checks · 1 run now · 62 passing · 1 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1508 | 0.05s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1509 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 13 | 1.76s |
 | lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 11 | 5.75s |
@@ -24,7 +24,7 @@
 | s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass ↻ | 13 | 1.53s |
 | s1 | `s1.hopf_fibre_star_c3` | P1.4f | classification | yes | ✅ pass ↻ | 12 | 105.99s |
 | s1 | `s1.hopf_general_lift_pc` | P1.4e | classification | yes | ✅ pass ↻ | 11 | 111.27s |
-| s1 | `s1.hopf_h64_weight_classes` | P1.4j | classification | yes | ✅ pass | 1 | 4.29s |
+| s1 | `s1.hopf_h64_weight_classes` | P1.4j | classification | yes | ✅ pass ↻ | 1 | 4.29s |
 | s1 | `s1.hopf_joined_c10_c12_c13` | P1.4h | obstruction | yes | ✅ pass ↻ | 12 | 7.15s |
 | s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass ↻ | 12 | 1.25s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 22 | 22.82s |
