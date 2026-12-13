@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T22:28:34Z",
- "run_id": "49172508940",
- "sha": "ccdbfc16c90d869f633c4e93d48757129181f3db",
+ "time": "2026-12-13T22:30:27Z",
+ "run_id": "49172696795",
+ "sha": "7f04a4df0f403b4626958df2e61c274911e3cb43",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.06,
    "tail": "team structure: 8 lanes, 82 checks, 27 jobs, 0 violations",
-   "run_id": "49172508940",
+   "run_id": "49172696795",
    "carried": false
   },
   {
@@ -475,9 +475,9 @@
    "folder": "claude_team/results/2026-12-13_s1_v61_ptie_full_link_rp",
    "status": "pass",
    "returncode": 0,
-   "wall": 19.37,
-   "tail": "ok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/2, -1): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1\n== Part E: RP iff r_t >= 0; rank; negative vector; one-particle restriction; factor order ==\nok  : kernel diagonal (r_t/2)^|K|: all entries >= 0 iff r_t >= 0; kappa / Z = 1 / sum_K (r_t/2)^|K| W[1,K]^2 > 0 for r_t >= 0\nok  : diagonal <Y_K theta(Y_K)> is negative exactly at the r_t < 0 census point (|K| = [1, 3]): RP fails\nok  : identically in (a, e0, r_t): the W-row of Y_K is +-e_K for |K| = 1 and supported on {K, empty} for |K| = 2, so the unnormalised form is kappa r_t/2 on Y_K (|K| = 1) and kappa((r_t/2)^2 + W[Y_K, empty]^2) on Y_K (|K| = 2): for r_t < 0 these have opposite signs, so RP fails for every real (a, e0) whatever the sign of Z\nok  : Z = det X'' identically (both of degree <= 12 in each variable, equal on the 13^3 grid {-6..6}^3); hence det X = 4^6 det X'' = 4^6 sum_K (r_t/2)^|K| W[1,K]^2 >= 0 for all real a, e0 and r_t >= 0\nok  : archived point: the psi-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)\nok  : archived point: the psibar-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)\nok  : archived point: the 16 x 16 minor has det +-1, so rank B = 16 = dim End(Fock(C^2))\nok  : factor order: <u(1) theta u(1)> > 0 and <theta u(1) u(1)> = -<u(1) theta u(1)> < 0 at the archived point (P1.3e's calibration, now one entry of the full form)\n== Part F: the full p = 0 sector (two copies, 48 generators) ==\nok  : two copies: theta(S+) = S- on the 48-generator p = 0 sector (32 + 32 terms), 8 cross-plane terms\nok  : two copies: -C = (r_t/2) sum over the 8 boundary generators of beta theta(beta)\nok  : two copies: theta(top+) = kappa2 top-, kappa2 = 1\nok  : two copies: the kernel identity M[K,Y'] = kappa2 (r_t/2)^|K| W[Y',K] holds for all 256 K on every Y' of degree <= 3 or >= 21 (4650 monomials, 23145 non-zero entries), as polynomials\nok  : two copies: W has a unitriangular 256 x 256 minor (rows Y_K), identically; rank 256 = dim End(Fock(C^4))\n     Part F time 13.0 s\n\nPROVED (executed, exact): on the archived v61 p = 0 sector at flat links, after C13, the P-tied Grassmann measure\n(X = (a + e0 g5 g0) - r_t P- T6 - r_t P+ T6^-1) is reflection positive for the link reflection (planes 0|1, 3|4,\ng0 twist, antilinear anti-multiplicative, form <Y theta(Y')>) on the WHOLE positive-half algebra iff r_t >= 0, for\nevery real a and e0: B = (kappa/Z) W diag((r_t/2)^|K|) W^T with rank W = 16 (one copy; 256 for the sector).\nOne copy: every kernel entry executed. Two copies: hypotheses + derivation + the identity on 4650 x 256 entries.\nRP imposes no condition on e0 or a: W7's e0 stays free, and RP adds no scale (C12 still free).\n36 checks passed in 19.2 s",
-   "run_id": "49172508940",
+   "wall": 19.22,
+   "tail": "ok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/2, -1): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1\n== Part E: RP iff r_t >= 0; rank; negative vector; one-particle restriction; factor order ==\nok  : kernel diagonal (r_t/2)^|K|: all entries >= 0 iff r_t >= 0; kappa / Z = 1 / sum_K (r_t/2)^|K| W[1,K]^2 > 0 for r_t >= 0\nok  : diagonal <Y_K theta(Y_K)> is negative exactly at the r_t < 0 census point (|K| = [1, 3]): RP fails\nok  : identically in (a, e0, r_t): the W-row of Y_K is +-e_K for |K| = 1 and supported on {K, empty} for |K| = 2, so the unnormalised form is kappa r_t/2 on Y_K (|K| = 1) and kappa((r_t/2)^2 + W[Y_K, empty]^2) on Y_K (|K| = 2): for r_t < 0 these have opposite signs, so RP fails for every real (a, e0) whatever the sign of Z\nok  : Z = det X'' identically (both of degree <= 12 in each variable, equal on the 13^3 grid {-6..6}^3); hence det X = 4^6 det X'' = 4^6 sum_K (r_t/2)^|K| W[1,K]^2 >= 0 for all real a, e0 and r_t >= 0\nok  : archived point: the psi-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)\nok  : archived point: the psibar-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)\nok  : archived point: the 16 x 16 minor has det +-1, so rank B = 16 = dim End(Fock(C^2))\nok  : factor order: <u(1) theta u(1)> > 0 and <theta u(1) u(1)> = -<u(1) theta u(1)> < 0 at the archived point (P1.3e's calibration, now one entry of the full form)\n== Part F: the full p = 0 sector (two copies, 48 generators) ==\nok  : two copies: theta(S+) = S- on the 48-generator p = 0 sector (32 + 32 terms), 8 cross-plane terms\nok  : two copies: -C = (r_t/2) sum over the 8 boundary generators of beta theta(beta)\nok  : two copies: theta(top+) = kappa2 top-, kappa2 = 1\nok  : two copies: the kernel identity M[K,Y'] = kappa2 (r_t/2)^|K| W[Y',K] holds for all 256 K on every Y' of degree <= 3 or >= 21 (4650 monomials, 23145 non-zero entries), as polynomials\nok  : two copies: W has a unitriangular 256 x 256 minor (rows Y_K), identically; rank 256 = dim End(Fock(C^4))\n     Part F time 12.9 s\n\nPROVED (executed, exact): on the archived v61 p = 0 sector at flat links, after C13, the P-tied Grassmann measure\n(X = (a + e0 g5 g0) - r_t P- T6 - r_t P+ T6^-1) is reflection positive for the link reflection (planes 0|1, 3|4,\ng0 twist, antilinear anti-multiplicative, form <Y theta(Y')>) on the WHOLE positive-half algebra iff r_t >= 0, for\nevery real a and e0: B = (kappa/Z) W diag((r_t/2)^|K|) W^T with rank W = 16 (one copy; 256 for the sector).\nOne copy: every kernel entry executed. Two copies: hypotheses + derivation + the identity on 4650 x 256 entries.\nRP imposes no condition on e0 or a: W7's e0 stays free, and RP adds no scale (C12 still free).\n36 checks passed in 19.1 s",
+   "run_id": "49172696795",
    "carried": false
   },
   {
