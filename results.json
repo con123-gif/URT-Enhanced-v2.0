@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T12:36:29Z",
- "run_id": "49110189169",
- "sha": "d10adcfe111adb81528dffa35be9bc9058d0a89d",
+ "time": "2026-12-13T12:37:33Z",
+ "run_id": "49110334505",
+ "sha": "d44a43db8be1566f5b3ea05d4c443807d7f0ebc8",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
+   "wall": 0.04,
    "tail": "team structure: 8 lanes, 71 checks, 5 jobs, 0 violations",
-   "run_id": "49110189169",
+   "run_id": "49110334505",
    "carried": false
   },
   {
@@ -660,7 +660,7 @@
    "wall": 23.61,
    "tail": "  ok  det: e^{2a} = (pi/e)^2 forces the real a = ln pi - 1\n  ok  b = theta + 2 pi n gives exp(L_n) = M for every integer n; b = -theta is excluded by sin theta != 0\n  ok  ||L_n||_F^2 > ||L_0||_F^2 for 0 < |n| <= 5\n  ok  2 pi - theta > theta, so |theta + 2 pi n| > theta for every n != 0: n = 0 is the unique minimiser\nPart T: the transport slot (clock-gauge covariance of real-linear transports)\n  ok  T(e^{i alpha} y) - e^{i alpha} T y = (e^{-i alpha} - e^{i alpha}) B conj(y)\n  ok  at alpha = pi/2, y = e_j the defect is -2i times column j of B: covariance for all alpha iff B = 0\nPart M: the 24 clock modes\n  ok  psi_m = 2 theta - 2 pi m/24 is never 0 mod 2 pi (m = 0..23): the golden holonomy excludes no mode\n  ok  the 24 modes are pairwise distinct mod 2 pi\nPart P: the slot table of M\n  ok  nine slots: D, sigma, c, T, m, n, R, a, dt\n  ok  every slot names its minimal cut (a postulate or an external number)\n     slot | moduli | minimal cut\n     D     | 768 proper-A5 classes = 96 Q24 orbits; each recorded conditioning prem | one conditioning premise (one-step likelihood or uniform bri\n     sigma | 2^32 URT lifts; every recorded selection is sigma_1 (jointly with D);  | the same premise that cuts D (joint likelihood), except over\n     c     | (0, inf) on every base orbit; a spectral principle sees c only through | a postulate naming one crossing value (36, 36, 27, 39 candid\n     T     | End_C(C^64) (covariant real-linear transports); unitary URT transports | a named transport postulate (T = I; T = Q; T = P_sigma; T = \n     m     | Z/24: 24 distinct modes psi_m, none excluded by the golden holonomy | Q57's fixed-norm minimum gives m = 9, conditional on the uni\n     n     | Z: the real logarithms L_n = (ln pi - 1) I + (2 pi/phi^2 + 2 pi n) J | minimal Frobenius norm (principal branch) -> n = 0 uniquely\n     R     | >= 2 points (Euclidean time vs Hamiltonian flow), a lower bound, not a | reflection positivity / Wick rotation -> A; the complex stru\n     a     | (0, inf): the 60 minimisers are scale-blind, the gap is a(sqrt5 - 1) | unit contact gap -> a = phi/2 (a normalisation postulate)\n     dt    | every 0 < dt <= 1/13 valid (record); exact fibre (0, 1/r_max] pending | a normalisation postulate (largest stochastic step, or the a\n     coupled block of the record: (D, sigma, chronology); non-singleton slots: ['D', 'sigma', 'c', 'T', 'm', 'n', 'R', 'a', 'dt']\nPASS: 123 checks in 23.4 s (sandbox).",
    "run_id": "49110189169",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_sigma_principles",
