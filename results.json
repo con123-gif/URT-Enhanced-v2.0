@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T18:37:20Z",
- "run_id": "49147745386",
- "sha": "3d2d16da75cf20ebcf05308ae299dae72a6b3e8a",
+ "time": "2026-12-13T18:38:26Z",
+ "run_id": "49147988483",
+ "sha": "2f1d3cc7e84f93be97d28520523b9728fd2b3f01",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
+   "wall": 0.05,
    "tail": "team structure: 8 lanes, 80 checks, 27 jobs, 0 violations",
-   "run_id": "49147745386",
+   "run_id": "49147988483",
    "carried": false
   },
   {
@@ -702,7 +702,7 @@
    "wall": 17.69,
    "tail": "  ok  N(identity) = N(I) = 128: the complement maps every URT edge to a URT edge\n  ok  sigma_1^2 lies in G_D x <I> on orbits 1, 3, 5 and not on X\n  ok  sigma_1^2 = (rho^2, signs on bits 0,1) and sigma_1^-2 = (rho^4, signs on bits 4,5) as signed digit maps\n  ok  orbits 1, 3, 5: the top non-trivial count is 64 of 128, attained by exactly sigma_1^2, sigma_1^-2 and their complements\n  ok  the next counts: 8 on orbit 1, 32 on orbits 3 and 5\n  ok  orbit X: the top non-trivial count is 32, attained by one complement pair with digit map (1 3)(2 4), not a rotation; next 16\n  ok  structural: sigma_1^2 maps the graph of sigma_1 onto itself and every edge of sigma_0's graph off the URT edges (so 64)\n     orbit 1: top non-trivial URT-edge count 64, attained by (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)); next 8\n     orbit 3: top non-trivial URT-edge count 64, attained by (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)); next 32\n     orbit 5: top non-trivial URT-edge count 64, attained by (((2, 3, 4, 5, 0, 1), 3), ((2, 3, 4, 5, 0, 1), 60), ((4, 5, 0, 1, 2, 3), 15), ((4, 5, 0, 1, 2, 3), 48)); next 32\n     orbit X: top non-trivial URT-edge count 32, attained by (((0, 3, 4, 1, 2, 5), 30), ((0, 3, 4, 1, 2, 5), 33)); next 16\nPart D: the pulled-back frame total of each lift-covariant orbit (FT = rho fixes it, T_D = T0)\n  ok  the 15 bisectors of axis pairs form 5 orthogonal frames (as in s2.gate_a_moduli_space)\n     engine orbit: (FT on all its classes, FT2 on all its classes): {1: (False, True), 5: (True, True), 42: (False, True), 57: (False, True), 61: (True, True), 82: (False, True)}\n  ok  every lift-covariant orbit lies in FT2\n     FT and the joint premise (own maximising lift's square a symmetry) together hold on engine orbits [5, 61]\n  ok  FT + the joint premise leaves exactly two Q24 orbits with two different lifts: record orbit 1 (sigma_1) and one rho^2-fixed orbit on T0 (sigma_0); orbits 3, 5 are not on T0\n  ok  the Q64 likelihood separates them (orbit 1 is its strict maximiser, Q65 executed above)\n     minimal classes: rho^2-fixed orbits {1: (0, 2, 4, 6, 8, 11), 42: (0, 2, 4, 11, 7, 8), 61: (0, 2, 5, 7, 10, 9)} ; record base {'1': (0, 2, 4, 6, 10, 9), '3': (0, 2, 5, 7, 8, 11), '5': (0, 2, 5, 10, 7, 8), 'X': (0, 2, 4, 7, 9, 10)}\n\ns2.gate_a_lift_covariance_all_lifts: all 49 checks passed in 17.5 s\nLEMMA: lifts = 1-step successor permutations; lift squares = 2-step; among signed digit maps only sigma_0^2, sigma_1^2.\nCLASSIFICATION: no lift of the 2^32 is a symmetry of any S_D; sigma_beta^2 is a symmetry exactly for beta = sigma_1\n  on record orbits 1, 3, 5 and beta = sigma_0 on the 24 rho^2-fixed classes; X: none.  With D's own maximising\n  lift the joint premise holds on 5 Q24 orbits: 1, 3, 5 (sigma_1) and two rho^2-fixed orbits (sigma_0).",
    "run_id": "49147745386",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_lift_criterion",
