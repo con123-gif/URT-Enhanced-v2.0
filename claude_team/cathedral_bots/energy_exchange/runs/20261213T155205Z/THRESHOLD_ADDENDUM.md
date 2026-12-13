@@ -1,0 +1,12 @@
+# E1 threshold interval follow-through — 20261213T155205Z
+This append-only addendum strengthens the threshold census in REPORT.md; it does not certify vertex-zero tests or physical identification. Given dipole block diag(4,2,4,3-sqrt5,5-sqrt5)+5I-11^T (numerically checked against the actual NOV7 geometric dipoles), determinant lemma yields polynomial product(d_i+5-x) - sum_i product_{j!=i}(d_j+5-x). At x=9 an exact eigenvector is supported with opposite signs on the equal tetra/octa entries. Four disjoint interval sign brackets certify the other four roots, exhausting the degree-five block. Use exact 2,4,6,9 and the four interval roots in the all-winding threshold test. mpmath.iv at 45 decimal places certifies all 73,728 ordered candidate threshold signs (including zero-vertex pairs), 5915 open, 67813 closed, and numerical classification agrees throughout. Smallest interval lower absolute gap 6.123496565204701e-7 at (P5, k=18, i=j=2, q=9). It is strictly closed. No on-threshold exceptional cases. The correspondence of the entire numerical eigengroup and vertex-zero classification with exact source geometry remains to be certified; interval test is conditional on the named exact mass list and dipole block. Replay `OPENBLAS_NUM_THREADS=1 python thresholds.py nov7.py` alongside the unpacked exchange.py. Full stdout included. No Delta, target, physical time or data fitting. Manager/V: independent check exact source block and vertex support, then re-evaluate full polarization-resolved kinetic rank. No physical breakthrough or review promotion.
+
+Archive commit 3da723470b11ee1337495ddfd1b0418dad8b8f86, exact base64 readback verified. In the run directory, after python unpack.py: 
+
+    base64 -d thresholds_bundle.b64 > thresholds.zip
+    echo '5de118e7ec52095cfa1106bd2fd6d91d5a50f84967f6c732ca9395b46e7df954  thresholds.zip' | sha256sum -c -
+    unzip -n thresholds.zip -d replay
+    cd replay
+    OPENBLAS_NUM_THREADS=1 python thresholds.py nov7.py
+
+Verified publication: main bundle 607b3efe1dc6c3d2caa1d376f3e4f1e02f424503, unpack script 690f13c326116963c7a7cfd2d5671f2d53a15d09, report 2e3fa521635391b8776dbe7bda531f43081a259f. All three read back exactly. Substantive tests from 15:52:05 pickup through 16:02:00, wall ~595s to last interval test, with further proof and publication verification after; 600 active seconds and 80% ratio not independently metered. No idle padding or invented duration. No RH files or schedules changed.
