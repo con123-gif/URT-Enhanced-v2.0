@@ -1,0 +1,6 @@
+{
+ "lane": "s3",
+ "since": "2026-12-13T22:36:18Z",
+ "session": "93ad0ec5-c12d-5667-8fc0-6a29d742ebfd",
+ "target": "P3.3: read wave 2 of the P/8 KL batch (a9, b1-b3, c1-c4); exact remainder"
+}
