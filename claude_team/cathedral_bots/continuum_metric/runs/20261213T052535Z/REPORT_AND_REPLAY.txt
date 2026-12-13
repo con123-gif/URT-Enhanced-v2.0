@@ -1,0 +1,184 @@
+# L1/L2 — finite-volume regulator removal for the full compact scalar portal, and metric/infrared crossover
+13 December 2026. Pickup 05:25:35 UTC. New conditional theorem and executed tests; no physical Gate closure, independent review or manager validation. RH paused; no schedule or original source edits.
+
+## Provenance and scope
+Read Claude STATE dd68baf057d534da9f1b36a4f01bb2ca747f2c00, docs/RESEARCH_STATE, PROGRAMME, A–F registry and Dec9 OPEN_PROBLEMS (combined response partly truncated); L1 042437Z report blob 2f3fd3f9646dc4a32e511c7521712e77ac82eeca, R1 051229Z REPORT b92bb5a02d5395c0619b8f4f6dd3b07497a288d7 and CROSSWALK, J1 045949Z and S1 050801Z REPORT 7bac497fb20753dcf94e03fe6cb4332dfba7e1f8. Materialized all seven Dec8 and both Dec9 packages, inspected principal reports, final-two exchange/Wilson charge report, NOV7 source, excitation report pp1–2 and dispersion replay README. Not exhaustive historical replay. Latest public L1 checkpoint used. Pinned public source research_archive/2026-11-07_joint_interacting_native/cathedral_constructed_joint_dynamics_2026_11_07.py, blob 7f21bb5e0dc44ab0ba6a7b84106e344f8c092348, SHA256 5577557613a77796a38f8be7f2615feb4714a8494259f5b253cbcaae60f72fcd. Execute geometry/history prefix only, stripping Delta, eta, r, theta, N assignments. No measured input or target inserted. All five Platonic solids, shared bridge, original 64 histories and quadratic source retained. External staggered/screw spatial lattice and unit Gaussian normalization, charges 1 and 2, normalized compact heat-kernel face action and two-step transfer inherited from prior L1 042437Z explicit extension, not derived physical clock, Q161 chiral Higgs or fermionic measure. Common auxiliary mass-square mu removed below. Portal g any fixed real value; no claim native selection of g. K190 here is precisely NOV7 geometry stiffness, not full D^2; H64=Hbits. All masses in dimensionless stiffness units. This is not J1 single cycle, S1 cosine one-step K4 or static graded determinant, nor .934 one-loop baseline. The theorem reconciles their different holonomy counts; not a physical speed calculation.
+
+## 1. Exact null separation and compact graph determinant theorem
+K190 is the sum of PSD vertex-gradient, edge-curl, face-curl and all-five bridge. On each sphere the vertex and face null spaces are constant, the edge curl nullity is E-F+1=V-1. Summed over five gives 45 edge nulls. The constant-to-constant bridge L5 kills exactly the common normalized vertex constant and common normalized face constant, giving 47 ordinary null species. Other bridge terms are PSD and vanish on these. Hbits has exactly two parity constants (pair flips connect each component). The ordinary source F=C Plinear R kills all 47 nulls: R kills edge/face fields, and the linear harmonics have zero sum on each regular solid (degree one by centroid, trace-free degree two by isotropy). P=Uh Uh^T kills the two history nulls because Hbits Uh P3=18 Uh P3, Hbits Uh P5=16 Uh P5. Floating native reconstruction gives FZ norm3.20461e-15, PY norm2.87708e-16, positive K/H floors .7639320225 and10, traces700 and960; exact dimensions use topology/connectivity, not eigenvalue cutoff. The full charged covariant hopping is scalar in each internal species, hence preserves null/positive decompositions. The local potential is z*Kz+y*Hbits y+g²||h_z||²/4-g Re(y*h_z), h_z=Uh(Fz)^2, with face-coordinate squaring before Uh. Completing the square gives ||g h_z/2-Py||²+y*(Hbits-P)y+z*Kz. Since Hbits>=16P and K has positive floor off its nulls, the active part is uniformly coercive on the positive bands independently of compact link phases for any fixed g. Thus exactly 47 charge-one and 2 charge-two complex massless Gaussian species factor from the *full* interacting measure conditional on gauge links. The other 205 complex modes have a uniformly positive finite-dimensional mass floor. Use Lebesgue measure d²z/pi throughout (constant normalization immaterial to normalized transfer).
+
+For any finite connected weighted oriented multigraph (loops allowed), gauge-fix a spanning tree to phase zero. Product Haar becomes independent Haar on r=E-V+1 chords and V-1 tree gauges; change of basis unimodular. Let L_c be the weighted covariant graph Laplacian with charge integer c, energy sum_e w_e|u_a-exp(ic theta_e)u_b|². It dominates the ordinary tree Laplacian, so all but its lowest eigenvalue have a uniform positive floor. It has a zero iff every chord has c theta_e=0 mod 2pi (constant along tree). Near each such point the smallest eigenvalue is comparable to d_c²=sum_chords |1-exp(ic theta_e)|². Proof: constant test vector gives upper <= w_max d_c²/V. For normalized u, write a=u_root, tree path gives |u_v-a|<=sqrt((V-1) E_u/w_min), where E_u=u*L_c u. Either E_u >= w_min/[4 V(V-1)] (trivial lower by d_c²<=4r) or |a|>=1/(2sqrt(V)); for each chord, |1-exp(ic theta)| |a| <= (1+2sqrt(V-1))*sqrt(E_u/w_min). Sum squared to give positive lower constant. Loops obey same inequality. Compactness away from torsion points completes comparison. Therefore det(L_c+mu I) is uniformly comparable to mu+d_c² for mu in [0,1] at fixed graph. Exact leading quadratic at trivial flat point is lambda_c(theta)=c² theta^T Q theta+O(||theta||^4), Q=(W_ch - W_ch B_ch (B^T W B)^-1 B_ch^T W_ch)/V with B reduced oriented incidence (root column removed). Obtain by minimizing quadratic ||sqrt W(c theta_full+B xi)||²/V over imaginary first-order eigenvector correction; real correction minimizes at zero. Simple lowest eigenvalue analytic, charge conjugation gives evenness. Tree incidence determinant ±1, hence Schur complement yields det Q = product_e w_e/[V^r det(B^T W B)] exactly. Numerical independent two-vertex determinant and N1,2,3 graph checks verify logdet identity <=9.1e-13 and halving slopes of null determinant weight 98.000046,97.9999628,97.9999909 respectively at eps=.00625; relative quadratic error <4.5e-6. This is an exact graph argument; numerical checks supplementary.
+
+Integrate all fields at fixed gauge on the doubled slab. The factor besides massless Gaussians, F_mu(theta), is strictly positive continuous and uniformly bounded above/below on compact phase space, mu in [0,1]: heat kernels positive bounded, coercivity gives Gaussian domination, and integration over a fixed bounded positive-mode field ball gives a uniform lower bound. The same applies to its limits and polynomial moments. Thus trace integral has gauge density proportional to F_mu(theta) det(L_1+mu)^-47 det(L_2+mu)^-2. Singularities at charge-two torsion points other than all-zero have exponent4; common flat point exponent98. At mu=0 finite iff r>98. Moment of total boundary field power S of order k finite iff r>98+2k: conditional complex Gaussian covariance eigenvalues inverse to L_c, Gamma sums in the lowest modes; massive modes uniformly bounded. Necessity follows from positive F and lower bound on Gaussian moments. In particular if r>98, the exact probability tail is asymptotic to C S^-alpha with alpha=r/2-49. At common flat use u=Q^1/2 theta, null low-mode power = (G47+G2/4)/|u|² at leading order, independent unit-scale Gamma shape47 and2. Let p=det' L(0), J=surface area of unit sphere in R^r. The normalized coefficient is F_0(0) p^-49 4^-2 (det Q)^-1/2 (2pi)^-r J E[(G47+G2/4)^alpha]/(2 alpha Z_0). This follows by scaling u by S^-1/2 and integrating the Gamma tail; uniform determinant comparison and exponential conditional massive tails dominate. Nontrivial Z2 points give faster exponent r/2-2. Finite moments stated independently of asymptotic coefficient. No global rate uniform in r claimed.
+
+## 2. Actual slab graph and zero-regulator interacting transfer
+A_mu integrates all 8 temporal links per spatial site with Haar, matter present; include positive half-slice weights. Reflection partner A_mu^*; T_mu=A_mu^* A_mu. Tr T_mu=||A_mu||_HS² integrates *two independent copies* of temporal links, same boundary fields and spatial links. With S_s=N_s³ spatial sites per slice: V=2 S_s, E=(6+16) S_s=22 S_s, r=20 S_s+1. (Spatial self loops at N_s=1 and parallel edges at N_s=2 kept.) All faces produce continuous bounded strictly positive factors. For N_s>=2, r>=161>98: the FULL portal has a finite regulator-free Hilbert-Schmidt A_0 and positive trace-class T_0. A_0 kernel strictly positive, gauge-invariant under independent endpoint transformations by temporal Haar shift; hence physical T_0 has simple positive Perron eigenvalue by positivity improvement. Gauge quotient trace equals full trace because orthogonal non-invariant subspace is annihilated. At fixed N_s>=2 no arbitrary mass insertion necessary. Since A_mu=e^[-mu(S_even+S_odd)/2] A_0, ||A_mu-A_0||_HS <= mu/2 [Tr(S_boundary^2 |A_0|²)]^1/2 where notation denotes double boundary integration, not an operator square. This finite second moment implies ||T_mu-T_0||_1=O(mu), by Schatten product inequality; normalized T and isolated nonzero pole logs converge O(mu) at fixed volume. No uniform constants in N_s, no claim on physical time. For N_s=2, alpha=63/2, total-power moments k<=31 finite, k>=32 infinite; N_s=3 alpha443/2, N_s=4 alpha1183/2. Trace Z_mu Laplace derivatives through 31 finite at N2; 32nd right derivative diverges. Do not replace this by analytic mass expansion. One-slab integral of A alone has r=12S_s+1=97 at N2 and diverges at mu=0, though HS squared is finite. J1 simple cycle r=1 gives mu^-48.5 rather than finite trace; no contradiction, different topology and measure. For N_s=1 doubled r21, trace diverges as mu^-77/2. Exact leading coefficient (up to F_0(0) p^-49 (2pi)^-21 det Q^-1/2) is J21=integral over R^21 (1+|u|²)^-47 (1+4|u|²)^-2 du =4.330506172559887e-13, by radial beta-prime integral; p=4 for inherited graph. No trace-class result at N1; we do not assert no other representation exists.
+
+Infinite rank: at N_s>=2 fix all spatial phases flat, ordinary field in a single null direction with real amplitude R at one even site and R' at one odd neighbor, all other fields zero. These sites share exactly one temporal link. After positive row/column slice and norm factors, A(R,R') is constant times I0(2w R R'), w=1/8. Global temporal gauge shift leaves faces invariant and makes selected link phase uniform; portal identically zero on this slice. For any n distinct positive R_i, Bessel series is a positive Gram kernel and Cauchy-Binet lower bound on its n x n determinant is Vandermonde(R_i²)^2 product_{k=0}^{n-1} w^(2k)/(k!)²>0. If A finite rank as L² kernel, all such minors vanish a.e.; continuity implies everywhere, contradiction. Hence T has infinitely many nonzero eigenvalues, simple largest and strictly separated second at fixed volume. Tested n2..12 with exact rational lower, log10 lower at n12 -135.58454, 120-digit det/lower1.19599. This establishes a finite-volume interacting discrete transfer spectrum, not photon or chiral fermion poles. A useful neutral test channel: bilinear z_a^* z_b with distinct null flavors a,b. At fixed gauge its disconnected expectation vanishes and its two-point trace is exactly |(L_1+mu)^-1_xy|² by Wick; average over *full* active compact measure. At N_s>=2 and mu=0 this is integrable by moment theorem, strictly positive for finite time-circle trace since it is nonzero near trivial holonomy. This is a neutral scalar flavor observable, not physical charged pole or proof of its ground-state residue. Next compute connected ground-state correlators and control volume dependence, including source-identified actual fermions and annihilation.
+
+N1 numerical diagnostic, not full active trace: freeze all positive modes at zero, integrate exact two-vertex null determinants and all 48 temporal triangle heat kernels (6 spatial squares flat) with 65536 independent matched beta-prime importance draws, seed2026121305. Stable determinant uses W²-|sum w exp(i c theta)|²=4 sum_{i<j}w_iw_j sin²(c(theta_i-theta_j)/2). Importance normalizing reference (1+s)^-49; exact limiting expectation .382977865532533; sample .382989894331543, nominal SE .00031527. At mu=2^-14 scaled expectation .382630946212, matched correction ratio .9990498482 +/-3.695e-7 nominal SE. No rare-tail/global MC error certificate; exact asymptotic theorem does not depend on sampling. Earlier larger masses retained in log. Graph counts and analytic radial coefficient independently reproduced by two quadratures.
+
+## 3. L2: finite-volume metric derivatives and exact N1 shear/infrared crossover
+For inherited right shear G=I+h(E12+E21), h>=0 small, retain auxiliary born diagonal link already at h=0. The square is represented by two heat-kernel triangles weight1 in limit, convolution gives old weight1/2. Other old edge weights stay bounded below, new spatial/temporal faces whose weights tend to zero have K_w=1+O(exp(-1/(2w))) with all w derivatives zero at zero. Positive old face factors and all their finite derivatives bounded on compact angle space. Each kinetic h derivative is bounded by constant times total field power (new edge differences included), portal independent of h. Old graph determinant lower bounds dominate at all small h; integrate auxiliary phases on compact domain. Consequently at N_s>=2 full interacting trace derivatives from each side through k=31 exist at N2 even at mu=0, and regulator/finite-volume first stress derivative commute by domination. At larger N use k<alpha. Opposite triangulations may give cusp; no proof their first derivatives equal or of physical stress tensor. No thermodynamic uniform domination.
+
+At N1, h=0 divergence changes with arbitrarily small positive shear: two new spatial diagonal loop phases (one per slice) enter with w_diag=h/2+O(h²); graph cycle count becomes23 so trace exponent -75/2 at any fixed sufficiently small h>0. Other born faces may alter smooth compact factors but not count. For joint limit h=kappa mu, at common old flat point the two new phases d0,d1 are independent bridges with density p(d)=K_1(d)^2/[2pi K_(1/2)(0)], because old square path phases equal zero, other born face weights zero. Positive modes and all old smooth factors cancel in ratio (any fixed g). Born self-loop addition to small charge-c eigenvalue is h/4 sum_{j=0,1}|1-exp(ic d_j)|². Old weight changes O(h) affect only subleading term (old gauge phases O(sqrt(mu))). Thus exact joint-limit ratio Tr T_mu(h)/Tr T_mu(0) -> F(kappa), where F(k)=E_p integral_R21 [(1+|u|²+k A1)^-47 (1+4|u|²+k A2)^-2]du/J21, A_c=sum_j sin²(c d_j/2). Dominated by old chart integrand; other torsion neighborhoods negligible. F(0)=1, F'<0. Derivative at 0 is -47(1-E cos d) E_rad[(1+s)^-1]-2(1-E cos2d) E_rad[(1+4s)^-1]; exact sign negative, E cos2d=e^-1, E cos d=.778639671506... . Direct differentiated determinant after scaling shows mu times right derivative of -log Tr T_mu at h=0 tends to -F'(0)>0 (all old score/active contributions O(1)). This is a compact null-volume shear singularity, not normalized gravity. For k->infty scale new phases v=sqrt(k)d, then A1~|v|²/(4k), A2~|v|²/k. Domination uses sin²(d/2)>=d²/pi² for |d|<=pi and exponent47>23/2. Hence k F(k) -> 4 p(0)^2 J23/J21 =.09910885133266224, exact expression. F'(0)~-8.937539458295, F(1)=.09117714759196, F(16)=.006161183507693. Ordinary angular grids underresolve narrow peak (recorded, even 512 grid k1024 gives kF/C .718); independent tangent-concentrated angular quadrature at n64,128,256 agrees, k=1048576 gives kF/C=.999999918042. This is quadrature of analytic leading full-model ratio, not direct interacting finite-mass simulation. N1 and N2 behave differently; no physical gravitational scale, spin2 polarization or continuum redshift claimed. Earlier L2 compact g=0 thermodynamic cusp bound neither superseded nor extended to g!=0 sign.
+
+## Register and reproduction
+L1-COMPACT-SLAB / J1-NATIVE-TEMPORAL owners L1/J1/S1, checkers D2/V1. New executable task: use exact conditional Gaussian null separation in HMC/transfer solver at N_s>=2, simulate normalized two-time neutral bilinear and transverse field-strength correlators at increasing temporal/spatial sizes; verify power-tail and error bounds, identify ground-state residues, compare common coframe. Need native measure/time and actual Q161 chiral fermionic/Higgs kinetic and annihilation map; do not substitute this scalar model for .934. Closure common physical pole speeds or resolved difference with controlled volume and order, no independently chosen clocks. L2-COMPACT-CUSP owner L2/E2, checker D2/V1: replay crossover and differentiated trace, compute full g!=0 stress at N>=2 then controlled volume limit; need physical dynamical metric and conserved stress normalization for spin2 and Newtonian limit. Closure two helicities, coordinate-independent normalized gravitational observable. R1-EXCHANGE-CROSS: compact finite-volume transfer existence does not select log-energy exchange, hidden population or temperature; compare J1 detuning and R1 disjoint reservoir without conflation. No result promoted. Last new executed test 05:33:21 UTC (~466s wall proxy from pickup, including retrieval/coding; active share unmetered, ten-minute target not established; additional proof/checkpoint/publication work). No idle padding. No RH archives modified or schedule changes.
+
+Reproduce: get pinned public NOV7 source as nov7.py, verify SHA256 above. Python3 NumPy SciPy mpmath. sha256sum -c SHA256SUMS; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -u regulator.py nov7.py; same env python -u n1_importance.py; python -u metric_crossover.py; python -u rank_certificate.py. Executed logs retained, including coarse quadrature failures to resolve large kappa. Replay contains no private source bytes. Report/replay publication and readback separate.
+
+## Replay archive
+SHA256 6298a1df627221af6fb0d3893a1e43f05ed7926ba335e839c92c0e34853488fc. Decode base64 between markers, tar -xJf.
+BEGIN_BUNDLE
+/Td6WFoAAATm1rRGBMD7QYDAAiEBFgAAAAAAAFcPfGLgn/8g810ANplK7/E/Yag0q7ojo9rNrOZ8
+UZu37cLT44xJ6yBbjNV1twam56qBqtJZO8a2J5vSoaZpwW4L5nOg3OE81jcuGDWQG8nSbbwB0t1r
+zrMKu4lAUHFAT5osi8sNMCeca9b7vtlzxKPhhnlHsU4NGUudsWt+T1dg4kHjdZc6ZT3KQIB++1eF
+IWDyVvQmBaAss5kLt/tQD8eVsmcTmr2qYJaQ3NkSwpFDLSs2ccW57Wu4l/7fe05jin5jQQIS9hD9
+HUTOsHOvIg46U4cqhVCBJqYhHmG6/tTmuBk42sknd4aYWmJK3pyx4o/WczK9lXQkkjONmyuC1QrN
+rkqF/kzo+yiA6tqAqpAmy44VmI/d7IVCAs6TivhVRHs7iP9NErZnpTbt9xaenXLIbdhfwRUGShD2
+ghCAKvl88jUTB47TbDDjlOFPxzr9WDU5nZyG8Kj4+vU6AQ6YdvT1+jegiChmYmbNl7JjpCw38GhT
+s409KekLcQLw6OH2bIe1OpsKEj7F9xcr4DTFZwWbxDq0aiUTow8fAF/zr8AzLIP+ASZIlxZEdIlb
+R2Idxeon0UKniaz49SH48QAOs2H4BmR3bNPP0sZd6vXeDle7OdFZvmc2E2yxUm+V/HXl8j75h3EF
+aLkKffQwiGOeGYtr9X2VU8rNex+FYqkNOPSaDredxE8G6XCQDOY1uG1fW1lVfyd2ieb51Wc8mmcy
+K89KNurV77aduMUO9NFqV1JmuyQy6xCdxdcB5X/jhNg73lv43On+N/VDVz8+1Q3GPsmazxmXRneN
+DawBAiJvYXvNJ3zj2ippDsoNmk3lmTh+CqV/8hUQaSoJgZwqDsSLtfHIHFj2SN8B+AZU66nv1CPi
+Uh8eqyOyDd9PyAURFdPK9zl2tJLPWWHR/4oOVjjwy0FSPc3/HwrOZwfLSTaAba+l3u34nOcgKTaB
+GNcUJlbh60IdzVT6/K0FZ3g/U1MPuIe5XSBOm7AacXo9jA3MKBJ3WruNbZhHSnDMXW5KENzZU96y
+j1LEeIh6NFHsyyiEyD31CSclvjM3VlbZbb9CHw5KwdtwVJFXLlIA+aWCjZ3k6T3SLbJ74LYFu6wh
+FfVwQEEH+COQJwHl8wk5rYjclBEvZNMX4bBtg4ILRPjTQd51CTZQN4H7fP4byKoLfjIditXiIsQ8
+rWR5pG5EXNjo7HVY4WBAtfcS7zC9Yh2UOFMDo9UFHJjFs9k0X06/QwJfj2zY4DC2LzaADmPD/5fc
+W5Ge1RqpOIAzLyhBOb0kNQNsy5dDhGd7AAuCTxeTvMG8oF6uhExAZzpbbksAwYMjGlRVbS9zJTao
+uBEr6E5XT6Yc58WLyAHF+Q7V1SGg4vbYxOQcgFcm0QQnFJtRCNY02CcU/c7lBnyCF0t9TVnMW6ug
+3Gc4shMxvGbWKWcIyTpyLpytB0vzTdNKAGKCob9E0fuWgepEcH4nOfwiOZijRmS/+4DsMjpevN+H
+HxnGKr1FtzxK+ZqiP9ErfmK7xtVpZINqdfY2NNQcy8/syec8dIzkZ0JeSGpcNNQ5MGJS6VFkErcm
+7WuL6qJq2GcPCWq1172pZLxycA5yOiJ/sstGRbNIebES6z+7c3eaLO3EB0B9jjzn5lrClkO0h4ks
+/e/Rbm+JsFcoF/sCgF12QViEtfODayOMUOQwRB9X5QGA3CD9OkOHKYsv1mihpSXlgDvo8c+FGPNM
+q37B6Vi1CURo/WX7WejEPej/KAoj4NxWZPsb9B8heWdhsv24fp3ZJD/HA3zBUzTUUmzX3sTYKChW
+wK8wVj+z/Q315bEAnPjJeX3JlPGAp3o8xocQrBBKZEKQYryGpfRolm0EmfW4XC3JgybxxZcWV2QR
+rlxovwelDDqFVg6if/xd75AWLNiTJYI7U0FscoLPtgAZrJc2rRabkeFfrqNjE9ZYstyb3/HnkS1W
+Y+QDE7lN2HyMjWUjOiZ/eeJOd7n2nrU+kT4e72OuTULOrwAwCl1SG8oQJ+ALItSXUynvfcair9MM
+i+KvtA8iD2CF5CB8iAPcW3rZrXy9YSLCdnQwdjuWYbJXCs/YGl6S+t4eBm+uZSnwmsM9ed6BR2FG
+vP75aTnKiadkLH0q2QrTC+zHTSJ1N0ceN+gzkMpGql7ECw7B1clqIaU7KXbVlU3jeVK4gC0QKLul
+CHSOvRG6N3Q5NQcyTaUw/wi3crRvPFoJvquEc+QZXUvHdJrBn1Lm53B0JbaUZzzyE1hXPoAgWLXa
++AHAeJr6K42m95Bb9yjDHoS7YCg8RM8cGJz80+GIYZdjBNdBz11kTx1dM1BzeDBKf3AZQHcjrTDq
+GxsG35IzdqvAXMUNjamn0JObfrd5xSbMm73IgSrBHqZjR2k3zFeVGO4Ks7ES+igIdQYROiDQRpqh
+zMXaQMjWrincSAhV2lcgM8qljpjqDY6lrEus5fAS6N4aUz+RCLIMtbYhrcKg3Y9KVW4okNpTGTG9
+Rz4W0IwHGY+UctG1UfcEarv6UdGHDlm80B7PQFY/dalqYeZNbpwmy+Wm808XXt5/SZ0fvTtDl0t5
+cr08Ra0TN0UviBrvvnfWW8bv05QSbfmFmjTZ7X/0jrco1RFEek/eU5n1QjzMh1xUWWmGMkXYKARN
+hmYTo6kdB9hnx3ZnYLskM4t00531hYZK62wXSzE3bp/uekmeFKqnxKl4JoGpXF8LV6jUNbXCq7ih
+X5LDD2RVBLZgJzIC5N4hkRpVUNrymGiKpVP7nDrvAUoVg511/Zkqufmsc+1jJxbsKMlmL94jNsgH
+G4mgfRK5bRmGMVtdhVA8V3KG5+A+H+KzfRquFuF/1/BtADaaHZv9b3YXpicRL5KGkt7ZjaSBtlev
+z+9kWXXO9lZHXWPpzYi50Vcnn2nKcrdsmFrtzC7GDfPU0OLq6oPsjPRxqzjq2oqX6DubpDx6X8c9
+PnOtTcSGXicDotRybP2PtGXMRu9gAPUqagcaVZtXKj3qQpIMkdMjBgsO+oHsFWQ9Qn8GX57QLDas
+1MsEUUbORluJWxNAd17FN/YJBCk9ct+PrH5FQlhywkkia6152h7wW8op+bgZos7EKSGSdb+Ni0Qr
+OSgI/3ZB/JLYfvMoB64iJwza+/c3tohw+VIMnYuyzu1itLyKMDWArowwOICbH6IVD43mbPorg97I
+ikpgiwLKyJXtTaApM6dKj68GsiktOPIf1qjtJacxR4PANcbmfMTuZRsKJRpYK4Rnbs+pB1D7SqtU
+Q+9lUdbxZbmPYlklkZG+3aljhrc0ntaPkvmW26j6nAz870WnwQki9HnA7AIaFdhRQyQQi7dOXi/O
+nP1g0siQRsreKxCfIJWWjdOtqsjM2LvBasOb1E6tDAQT/jANZetOm/ENuglUgPNptul3D5w9RMn7
+I/j+wwAIZ7zs5QI3QWZ9WjRCW6TYzmzkF3J8ZPET+xC19B/tfvEqDQZS/Z87Y7pP8HJAYlpfL186
+6UIxzST1fdrkWrVJtfQ2ua1rzIDvoFMY/RRH9fDqrpJLXk9N0l+75glBE/lw/s5eaH2oBm1fViiD
+ZMuMqiPi4zhuzhHPxXkW5Z3Z6mZKU09uPKXfTIP8BO2GBLxu379DwUJGfC+lHBeQr8LYnLi6KDQo
+kcE7yNgq+s9IF7V433HlHjvpfmXOc0YkQkP+yHYb7ZpuZLuWetH9ly1+2XkRKDLmc8HuTNmgCnhj
+gZ/VqEeLFazblRPp4aVHsdV0Dc+U8uSqzq71SJ9p+1mc8ehqDLOCpaYmKBMXEvs+9WExWWuT+oic
+btaqMJLNm7BBV1S4uSlzINzGjU7ENV8hRYC6FPfu4eNgCQJXGt4MFk4NzBExBecNIDDypz4mJdtp
+m8ROs/2l6tc80ZQEVPtvbhbst+AYfqlJRwUngBAjAjxnUufknfd0QLVAHIlo+sB/YTeSIjVCyJxH
+8tmGl4OdlssrroseTPjp2KKzjBekCftSFQjeMzTeQM7GRSwRdhftwPYzXCBetsv4w3TFfO0+XJtg
+J1jWE7mwKrjyY2C9TNReN1dYqZnFJ+A/udtIY72zQcmk6vUYku50M7xV9RwvjQPa5fJZn7cEUfuB
+G+Q6ADWqLG9pXTFgiGNrGsnl1SrIgWaGGEukxMImvcetuXHRE9YVM5W6lUYQoYNnu/lLQrS3NWMz
+BWKrIDbN8uKf2AO8qu+jjpiaZUE7a7GDiwIIadE21ym3JtuCdjvJduJOFLpf0q/k4IC1Egj6YzoS
+4q5psPb3uaYIoacDY3dJaRaAO7EkkQTDgUY3F2m/Cets3tdqxa9S0fKKAYLMZS23qoDdPkuznZod
+2R5+YkW0xCgcfDA37SJJy+CqiEGShio4JSwG/1B5IpbBWbC9YOd4tCaZeiv36fggeNJ3y5B41RN5
+/nTUW0WRlFzDXUuuEeqEhPg7lk726uGrps0AdfMgIE5fLig5jnn4jxHGC1lw0zJyRufu1k+GEV+h
+LF16Gj0e9KS23ipTIt7d6xrehY/y9Ue0v56TopiffjoQJhSKvz2NSocy2tHdNEwAa5cCRbRdrJSC
+EZXw5V5eS517/LiA/jUshpQUUilSpg5RVvNnx1DbgQJ8L43IMpy8LuAVn5jEKfEBOibpd7EQQIQ6
+DVdDXa0V4hvYFQT6QiwTU3S2BWkjJecek4PJnRtaYKVIqVqjniCXX8mB7b+n93yVwtCIrf1kcrXP
+i+5nc/eeURQgl/KZRZR64hvAy6Pn4BPxasRLbgviqGlUHDpJ20/xLhEEjOTWmiPHZrCMym5RfAST
+Q6CPuskUJptn4D1ll9MCVG5VOA4y/6R0witQcKXp9NnhVPu5TxMINtfC4ZQLpCzXs4V9FFkXV3pC
+DhGd14htUUHwUKx3cQkijsXHj3bjmrjd7iBi+mV4S63NBuyPhFkQl6QakZAvmSh4EGWkKvXmHOJZ
+2wQcitt/loyi1VCFgzbuXl8/67/QyiARgC8exdS3Iy4SQ1Rx44uU3QTzVTT/US8SU1viDj7egecV
+VUD9z3Pg7fNtNdA18xOOuGm5yOuhJNEsY3V9a3y4ODP7sm2n93+LLF9jyqjGGiRHOKU1XeWl0AOw
+z42/IRWr6nGhNlHHGui7LbRYsaez63V8zGxL/gZDxmQls3KFp2VXX81T3J1mEJM46BjJFfFs+Jbl
+y7kw+R0A4cSoYv9ct3aAW7bnfkpl6U5p0H2lUPoG0YPCTtjwLqjWS435PiqSQeX97wCcmsvrlwQ7
+LnEBElMK9ef0uhHAEeSSEz2vtVw/eMx8Xx5B2qAc1Q/bm96MlAxU8Wj/qcl+wi4Em9UrI/L2zgPM
++LxISYqQfeq9Q+74+iN5BYlJKDgr3CyECmwZwwXlusZtvhaUlp9gOenWgdKXcfpMv1q+q2AEmiim
+cON73nQUev0EsqbHQgyq0tqpRR/9Kfb9gepAUpVGRjK/fS4hQz4kZEhD8VbeS6+v98ufoEQ0wkSg
+FNfjBJw+HCnKJDoVbj/gMUk9lZimUjC5V0+uV/AMR+8Hza3JUNVsLIsaGB4eF7fRBghXuc6t0AUg
+gqml6Hd9BKYWwtDEvHCu+UurRNvNd7mtUx4fVVOWTooDwCviVptLIe8YQUbEmWO4h2HpdWyszcJB
+Rlvc23oZXZTJCbzhqHu1DlPPG3U6+6bw4PHjqBNH2lX5Gw3B83Wqm+XqYSr0zAGZpM8nXfkSUI58
+ZorJVw3G1XFjnRnA9mlhYdeBrW2IZBX41gxNJESNIh30Gy1VVTaxJAjFXitut9Q/eR3fXF8pXR3y
+wrVyc8vk752bwpx71de67yKqtLkhFJ/6nzOCeyybXSsnGn8+ETkPiv+JMPRSkD93Ox09xs6hHb4m
+x+gHZ3xdxfJhJILDNkSEAIqyIuBh0Hhcomqs5OvbPh4dXLR2PMz6pPrxGJVGfXAHFMBuxbJ7uPTT
+26vePNLSbIuK6OAEFWsVgucKyupRqMaUkM8qoxhHuUkNJ70U5SnSiFpXAG2HlxhFKwz4bFWdiWby
+ULNt4dBkPpZNn6zn5xIYbqf6Oj7CN6KUxOATIUZTUEMirK+Wn5EHLMDJ0r9kdYjpMJB7oeYoILlx
+aMkSk07uSFV8ir9pOLroyZwlxW/j9YhsGdfyJ7CbEUa8pqKeBL5rvSmIkB+ohBMKXYwRAfRZE7Jn
+jcdOsBqo9NurlmSKbPso5FfoOwj4wBq7BsPNwrxOFl8PfY7+InlAdFcw+hN+0kUhweWDBkWuB3iq
+YLb9qKJYyH1hgXXURIj9VQGXb9vbiP6FY09DAvSqVyZh0013t3rGRdHGmpK/ExY6q74uykDbPc+r
+f+Vcut+I2jsFkVWnX3uB2Wd7xOtIH6YrKJ87NeCR+AGovYlF7F9uNvie35IKujow6pBE0W+I7gKP
+ASKs56bRvIr2B7Nke826pYvyrTY925XrqF4PK0Qji/J4VwR7yMrv2sBubha4B2yP5jGhgx0mUXF0
+YBBFICYh4wzCthk4BjFXgpzRKOcQis88ecBpLu2sI4RfCNreq/x7/O0EhTFSaQ9RzoWo5fieEgAw
+YXmRpYdY35om0IGk0OD6pp45DDh858YTr0urKd5iNZo6f28OonAfi4UDBXl5nOcVeCAlP3DB11SY
+q8U7J5XscqXOHtJ+q2qTHdck9Ea2hoqxK4/KHWLwDGeqDJ7+3o1q5NtGRS4PVjnoICXKxMZd9UOA
+7cD+5psj4MW+zU0kfLtlImhuresXg4sP1q96ugqP24on/0GbJy+EhHh58kXfuhpLXuVj1kgVd4jV
+DVdidn8IWER51SvLaQjxv9+ao2pwrLA49LmppvQl4eE2eHgHSWL6RMOO65m4vaI9C7jPc+xtCsQZ
+9/CkZ3Ydd0uJM09jgAkBPYwI5TKofq014hyBZgrt21gQ0rzv4eUSuNLPxzMunrgCo/Msgr3JDq1x
+VZwaOUx57Qx63KO1kEh15KgRZUn+t4w9GNY1Dw8nw8tLQ6zkjNzyAn3t3OvTubcxVoXlkJFF62he
+7WKUsJ4wJ+xj0Ibqup7YEySsLrpgKJDuhKNn0qmVSiZs//yWP6gC+f9tiQQ5A6vcx7cIn7o32O9/
+0KnGJVQSOvH/ckrXBFxgqd4Ff9tPzu+HkbI85E6jcDKS2tQ+UEJhDQgNF8xnM6L/y3xHa5l5oyvA
+Mw0TnQ4cP7HNdPZCX3zEC517Va7krwZfrBs2jKDNpSc9rZfj1AIX3g6tYShCftv27uZbVxo/WvqU
+olkqLaj5SqG+FuhoLOZC3+Ch4mgluOxW+iijXvz2W1HhS9/+p8Xtq9mMTphyScKRPX8t+qsnppo5
+XWAVYmVzuC/WMEhglsmFZUohvR4tFjav9kB/EReH2sq1p3QcXuwb4oL2fVW1fqx7bL0vdzBBYlfn
+xXrrAqVagnsF2y6nQy38RRgorcPb1EeDwcFiZQqw4LleyXgUnSZSCIXKMYFQGuotb8gcjfNdvc2O
+CITUxZHfxxsSPtvFC3WAPMUQZIuBU2njyySVTJCTVqh5dZ0/fv7Set7O7cPe/nUQ66D/qAw6pFcD
+prr4/8srkJV/1va29+bSeSJd7boXv85Oyf2znVIJll1dog+JkJ66e4wwvI5HTmp5udbvfJ3CSyvh
+PbuTw1tDo6O9b22PGiC1JkrYvaRZ+BHEbG6B0+XVaY2q1sWVC1AeDqwFy/M3EfgUIaeQ2MTUBtu/
+7tR5YxCyLPLFKPKqAWoJx3iEvSX3EKLPDN5c7XJDDRFjITWGkNc9CQFlX8Xy5cJcKW0UB0/Pqx7L
+SFJn0/AZVgiIxLg9bg13KpiYsTWyyou7A/LC/X85lP3hUAbHYy2aoJSakBQ6YOLU6MYW47wtbdPC
+DL66SKPNUFpeJBCavFNSfbFNaSyzdbDY+U0Y7iraRozpD0K4hVJNKWv8lIuYScAv5tPN9poHE2lN
+756MyrMwUoU5qkolI6YzH+7FvxSJy4DSsIN7f9OL7awyh9BE8JA8Zvcig2k5rjrr+JI2gxihHaCM
+YsBNvrzmsrcUbdTyTRSD1Q8ke2/bB0MWfSR9BQmYz/9EGIu++Gu5DPTMONF/q9I3XMpUryKYFbQv
+BoGC3XOLmAS6NgNg53r61En32LohPD0VjjruG02h8ipArsrABM8jUj4lLMlmReI62OS4snjU0GMB
+ou1WEcjhKt8wJnj34Gfnk+JwiF85TUtFall/BGh1guXZeMOMkJ3jUlKZdD0R20H0iEmSzQQ3lFc4
+VoeK3KsarjBOuspTye4i0b4BYtFlgB0iv8hPeptNOSSWdq284KaBGM06eyaU6T+O5ji6QFx9fm3V
+kBtKMJf9YQtW+SrVIh+wYVRHuv+0qI/dYuexHXPk7RR6IY8x0kdWbOsxr3lyBZ7GOOIVw53Tx5IH
+ikcaiZ0djaAKpDE7v9KfznNQ6f5SGkc7Gmhuq26gRyb7SXb0/13XQ3fK2OgKk/ccfdM1udrT8gMm
+Nf+FMdBMIJp7QPj3ukY4mQgsUPnHiot3IwkCog2M7ywLiTqGHVt6bhD4FzhSg5A0q3ulz7s82586
+xkC+agaw7lg4AjRoGYGnIHoLpbHYC0gXjhBwj/zWCieQ7VEC/oiNGZCg+wzGQv09J1zdpcNrAjb2
+6+9a4qLU7xveatyWH5vNWCZVDMwcKMa51tHIZQojWpJAnFHV8t7DXFBYhr1L1LhY3chqcYC/XJcg
+fd1f8ZRxjnbWezq/ejtSuNTXGVK9wkSzIPR1pZHMq5eLjpPQwGCY82DSz53AJukM+rgIHYYaDck4
+TgipxcIM+YGWcKofSt+8fRWQlc09z7VaGQuQcDXr9vaT5ibweLTG5gRqSuVBu5p7vKbE/e9K4E/7
+De6W7fmhtO+X2Ol1BqAdJKXf1TMAIhUR+q9IShld28HDpUlocYW86bgNfexiviND4ms4YPyTpbuG
+V85HGfvxa1YWhjdE6Ka/UErhs6nd9ywqSEb4GDzaDdqOQO7ctsOy4+j6qbhTALCV5/87VE8I5B0b
+Yz75BgLGbTmJ0e0iopyBtGEMCHuNhtoawq4hIRChRo+1jW3IbBY5YkD97xsC0qRT7d2kuAMPbfbb
+qOb8BmeZis10vySvx36QrV8NWt3Lr1G0VQUVDlZVXSoETVSipENmrOk29P8GqOwQhS1t01pSHpuP
+uyNuDEMAloTfYp8lGmzYHY2q5rOWzXUAajTsesU9RR7UTvl9qkBGaQBTphYMv+9g2gMplT1yZ+nm
+QhS0atLPPsN0B5oruq4QN7oWRYtaqdGtG6dRmewO5TuLfQd9c1s+cigmov3SLp8x1eJbvNSChD/W
+SeO09nVzJ8m6Juov/TPuXZwWWT17vyfmMNLpNXZj557nHLdP/TA4z1jCI8jZyuaNGWCPNFBoJwZq
+nG9qfDV3pFA4OkNfNZDvE95dnTpge+7XjHKnbn5ArpIhWkOg6yg5Rgi6jcsOUcddb3MnsiVStA9b
+S07UjcOOiGS/SjF+Gcw9C7OcJF+YzU8SDYsAYxr+yRSaKajYzDgLuYTtQ1knoWWeWth0VhQgWpcz
+VxOQo81t2HWz/t68Y5UsxTj9MuwB6DrvP26zIyDyZ9lW/UR9C3uou8XeDudU0xSOohbOrSzc/q7j
+JiZ1FMpXMKM+arfytFkgvkYbDboI871s4qQOlhbMr4LmCps4vU4KpjALlm9N36fXOAS+DJwLX8Z8
+aPbqZrOj8oiTOpeCBVlYbk2zqZyQ3D1Vnx2ySXqXeSaGQIHOmzR0m0cqviq5EXMr2zKE+pq5I078
+rEx0PRLWB5BnbCJLy6HMmhon2YwSVhaMEqBXI1++E6IUm4WljeZG6nzslBJ6lyUmjyJLCagyv7oW
+jFBzKX6meSrEcvAbuHYTn99EQ22b/7l5p8Z1HVNX0SAXqU10gonxw06Q+vy+2FOvyLbmRUOM+bcg
+Xh7Qg0t3bu2W3oEzZfEIzG3OcEuie8l7XKu4RPXcyOlMITEMJCpgDjaX0GmROwu6taSh3TKW3+tR
+TXK15FBv8uozCTTPofFb2G9Tm8/BfkTD5bDrl7bmGtIA+XfKYnovRyKv9cR/vLI6higjCeNvQXZ/
+zGyG6okHNLEYWrhfYISjjrNtUXr78pYRKe2vuKRBioTL7cW/zHBj/AL4JPedRbtbkseUqScVB786
+i2O5n0ku+6EFLvezH2LSj9VkR+oy5pBMnQvyg5Q39NGI7jO9KJQEizw3KG3SSrboRbr9EL+9AkvK
+RWazj1fkPXFF1JMKLdlVsxbGhCgz00rpenhKiiajNYW1+7ogDXf59n/lpg+ZpNVJ1PHoRBnrSiUO
+2u5qkV4g+ZLsVj92Nkcp7FmHvvC6Tg6TqjHCP9OYBPpTwY4YaTM8nrdCBq/OE4qRrAhCveTjWl26
+E9y1Di0Qx4In/dIopg12bCTsGLvtHH0dDGqYxVTU06smr4zWx0+nOBmjidcgy5RUQPpue0sfOn1G
+Ypox541+2TAiYG09pMLKLVfRjf8yCy3j7Ez/Y5+5ai9eQXtOOmCldPl3NybMbXsdYxZT+oZRcaPl
+bLH0JDOS1/IqclDGu05EDOgmH+lDJtXmhx2BeD0xygcTWEQelsvwG/07DGVoWtNqnwlLRvZ8431B
+3/zQX9HvbPFA5+5n6H7zDllOU+m7C4WSyC8GzMhFjt5U8cC5qtZrC6bpxRLrX/al+3C/rHjVChct
++ejw7yBX5bgAz516nF5TeAu7UKHtABFSyiyDBz4RNzVV+u19zYiamqKWrjedy7gal8DqWvSF1gz8
+Y9I3bnLglwoQ9JNFqCIjLN4CFvJ+dV4MPeNmDjASdnl9lKqeNbSOYnqL2qTjYRB2y3HNeMmtjCwP
+ZGfKg3lku2eyB3PnG+2dD1DWkkrkE+DLtUOAXANT1A9wOFvRKvCNje0ORv3E86BhdjIQRU6Y14OD
+7R1ggktdLrkcRcfqWtxgcYUgwNR5wDrMACrKWqUKOFJBof5eUI81sQEZbiOt+AIzSvMGFj5A/bKx
+B7O4poxTyk0cxPEpgLxpePcTm0B6TPyENXY5Q7K4sd1a8EFKp33Ai7slZRis3KvIO/SgdPhXZjJF
+vjxcd+1Zn9llSnXlEVNIkcCM7KEP29tbGE+S6NwJAKOHvVY7+xcFkreLzXg0sshZszL/mHOJAW3f
+8XujIklNv3G78DJp1c9SQ9ivXzAabsHEGg3tp+H4TyPz/+aREGCAPHDwKjk/lKx3IjC/z5kIrCvI
+jITYc2hFXcKojYS5JCfVT61qjz869J9yc0bsF2AuG1Icfoxj1DYzGBWTxrdN+Ha1n8OHWuikMcFU
+URbOOanawxRXPOGJkZeB6vaKDV5Tn3FCAWm4uwLR7ApbM/tpBmAAAJ8887R6827OAAGXQoDAAgD2
+u8WvscRn+wIAAAAABFla
+END_BUNDLE
