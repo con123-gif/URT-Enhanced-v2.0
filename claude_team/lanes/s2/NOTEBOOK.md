@@ -33,43 +33,46 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.2, the coupled D–σ block of M. Its symmetry line is now closed by
-  `s2.gate_a_chronology_automorphisms` (2026-12-13 22:45, review pending). Gate A still waits on Con (FT as a postulate
-  or not; which of the four recorded conditioning premises cuts D) and on P1 (c from the pole). No new single-slot
-  sessions.
-- Last completed step: `s2.gate_a_chronology_automorphisms`.
-  - Sandbox: exit 0, 35 checks in 63.6 s (11.5 s of it re-runs the archived Q65 certificate unmodified).
-  - The negative control exits 1. `team_ci.py run --only` passes (64.3 s).
+- Current target: P2.2, the dictionary slot of M. The record side of the D slot is now closed by
+  `s2.gate_a_conditioning_fibre_audit` (2026-12-13 23:35, review pending). Gate A still waits on Con (FT as a postulate
+  or not; which conditioning premise cuts D) and on P1 (c from the pole). No new single-slot sessions.
+- Last completed step: `s2.gate_a_conditioning_fibre_audit`.
+  - Sandbox: exit 0, 46 checks in 29.7 s (about 13 s re-runs the archived Q65 certificate unmodified).
+  - The negative control exits 1. `team_ci.py run --only` passes (27.1 s).
   - Team CI: see the log entry.
-- What it settles (exact, all 768 classes, exhaustive):
-  - A. **Aut_S64(S_D) = G_D × ⟨I⟩, of order 120, on every class.** Orbit–stabiliser gives |Aut v1| = 12 = |K_D v1|
-    and |Aut_v1| = 10. Two independent methods agree: the complete search on the 56 named classes, and VF2 on the
-    seven minimal classes. Aut(Q2) = {1, I}.
-  - C. Every symmetry is a signed digit map. The digit image is a transitive PSL(2,5) ⊂ A6 with kernel ⟨I⟩. The group
-    contains no lift. Its 2-step successor elements are σ₀² (24 ρ²-fixed classes) and σ₁² (orbits 1, 3, 5) only. This
-    re-derives B1–B3 of the 18:35 result as group membership.
-  - D. **S_D takes exactly 192 values, each on exactly 4 classes {D, I·D, γ·D, I·γ·D}.** Here γ is an element of the
-    normaliser N (|N| = 240) of the A5 code action whose axis part is outer, in PGL(2,5) ∖ PSL(2,5). There is no other
-    coincidence. 16 Q24 orbits are unions of two fibres, B and the three ρ²-fixed orbits among them. The other 80
-    pair up into 40 pairs with identical chronologies.
+- What it settles (exact, all 768 classes):
+  - A. **Every recorded Q64/Q65 conditioning reads D only through S_D.** Every table is constant on all 192 fibres:
+    L, raw, L_n for n = 1..30, the Doob input M_D, Z, P, adm, ev, the bridge, lin.
+  - B. **So a single-orbit maximiser of any of them is one of the 16 self-paired Q24 orbits.** B lies there by force:
+    each of the other 80 orbits meets every fibre in 2 + 2 classes with its partner. Q24-invariant value tables: raw,
+    P, ev, the bridge and lin. Not invariant: L, Z, adm and L_n.
+  - C. Native objects that read D directly:
+    - the frame total (FT, FT₂), the U_h support and the 4₅ carrier H5 are blind to γ (fibre-constant);
+    - **P8 = proj im U_h and its 4₃ part H3 are not.** No outer element of N preserves them, so P8_D and H3_D differ
+      between D and γ·D on every class, and (S_D, P8_D) has 384 values.
+    - The mechanism is the face grading: every outer element maps the face count by 0↔5 and 1↔4.
+    - Still, Tr(P_s P8_D P_sᵀ P8_D) is γ-blind for s = σ₀, σ₁. For σ₁ it is maximal (= 4) exactly on orbit 1. That
+      is data, not a principle.
 - Open uncertainty:
-  - Which of Q65's four conditionings read D only through S_D (those select unions of fibres automatically).
-  - σ₁ over σ₀: there is no symmetry route left. A mechanism must use the values of S_D (the Q64 likelihood) or another
-    object.
-  - Whether "B is self-paired" is structural: 16 of 96 orbits are.
-  - Eighteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
+  - Whether any lift–carrier functional is γ-sensitive. Only σ₀ and σ₁ were tested, and both are blind. There is no
+    structural reason yet for the blindness.
+  - Q72/Q73 and Q77 (later conditioned records) were not audited.
+  - Nineteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
 - Pending jobs: none.
 - Next:
-  1. (Lead to decide; one finite audit, no computation.) Read the archived Q65 certificate and mark each of its four
-     conditioning objectives as "reads D only through S_D" or not. That decides whether those selections are
-     automatically unions of {1, I, γ, Iγ}-fibres.
+  1. (One finite test, if the Lead wants the D slot finished.) Is Tr(P_s H3_D P_sᵀ H3_D) γ-blind for every lift s of
+     the 2³²? First check whether the functional factorises over the 32 URT bit pairs. If it does, do an exact
+     per-bit search over all 768 classes. If every lift is blind, the D slot is undetermined modulo γ by every
+     lift–carrier overlap, which is an independence statement for M.
   2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
-     line table of `s2.gate_a_c_obstruction`. P1's 18:20 v61 obstruction does not supply one.
+     line table of `s2.gate_a_c_obstruction`.
   3. Otherwise s2 is blocked on Con's premise calls (FT; the conditioning premise). Fold nit 1 of the c obstruction
      when next touched.
 
 ## Ideas
-- New (from `s2.gate_a_chronology_automorphisms`, Part D), for the Lead and the explorer: the outer class of A5 acts on
+- (ANSWERED in `s2.gate_a_conditioning_fibre_audit`, Part C. Frames, the U_h support and H5 do not separate D from
+  γ·D; im U_h does, through its 4₃ part H3 and the 1↔4 face grading; the σ₀/σ₁ overlaps do not.) From
+  `s2.gate_a_chronology_automorphisms`, Part D, for the Lead and the explorer: the outer class of A5 acts on
   dictionaries (D ↦ γ·D) as an exact invariance of S_D. A cheap feasibility test: does any native object that reads D
   directly (the frames, the hidden carrier im U_h, the source weights) separate D from γ·D on B? If none does, the
   dictionary slot is undetermined modulo γ by all native data, which would be an independence statement for M.
@@ -140,6 +143,27 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-13 23:35 UTC — s2 — P2.2 — CLASSIFICATION — every recorded Q64/Q65 conditioning reads D only through S_D, so a single-orbit maximiser must be one of the 16 self-paired Q24 orbits (B is forced there); frames, the U_h support and the 4₅ carrier are blind to the outer class γ, the hidden carrier im U_h (its 4₃ part) is not
+- Task: RESUME Next 1 of 22:45 (the Q65 audit, "Lead to decide"; no Lead run since 12:10 decided it). I read it as the
+  bounded check that closes the record side of the D slot, made executable: fibre-constancy of every recorded table. I
+  joined it with the Ideas test "does a native object that reads D directly separate D from γ·D?". No new premise.
+- Statement: `results/2026-12-13_s2_gate_a_conditioning_fibre_audit/RESULT.md`, Parts A–C, summarised in RESUME HERE.
+  The structural step is that a fibre-constant functional has level sets that are unions of fibres. A non-self-paired
+  orbit meets each of its fibres in 2 + 2 classes with its partner, so it is never a level-set component.
+- Evidence: `s2.gate_a_conditioning_fibre_audit`, executed in the sandbox.
+  - exit 0, 46 checks in 29.7 s, with the archived Q65 certificate re-run unmodified.
+  - Exact throughout: integer S_D, Fractions, and the engine's rational carrier projectors.
+  - The negative control (one table entry made to read D beyond S_D) exits 1. `team_ci.py run --only` passes (27.1 s).
+  - CI: see the final message for this commit.
+- Dead ends:
+  - My working guess that the U_h *support* separates D from γ·D was false. All 240 elements of N preserve it, and the
+    outer class only swaps its 1-face and 4-face halves. The separation lives in the projector P8 (its 4₃ part), not
+    in the support.
+  - Don't test Q24-invariance on (value, lift) tuples: lifts are coordinate objects and move with R and S. Test values
+    only.
+  - The σ₀ and σ₁ carrier overlaps cannot split a fibre (γ-blind on all 768 classes).
+- Next: RESUME HERE Next 1 (the all-lift H3 overlap test), if the Lead wants it. Otherwise s2 waits on Con and P1.
 
 ### 2026-12-13 22:45 UTC — s2 — P2.2 — CLASSIFICATION — the full symmetry group of the twirled chronology: Aut_S64(S_D) = G_D × ⟨I⟩ (order 120) on all 768 classes, so no hidden symmetry exists; and S_D sees the dictionary only modulo {1, I, γ, Iγ}, giving 192 distinct chronologies, each on exactly 4 classes, with γ outer on the axes
 - Task: RESUME Next 1 of 18:35 ("Lead to decide"; no Lead run since 12:10 decided it). Read as the one finite check
