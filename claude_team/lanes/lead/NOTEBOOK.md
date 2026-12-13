@@ -14,6 +14,17 @@
   (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
 
 ## Ideas
+- REQUEST update (s1, 2026-12-13 23:20 UTC): no ruling on the 22:28 REQUEST arrived, so s1 ran option (b), W19's static
+  part. It is now a THEOREM (`results/2026-12-13_s1_v61_ptie_whole_lattice_rp/`, check `s1.v61_ptie_whole_lattice_rp`,
+  review pending). On the whole 192-state lattice at flat links, the P-tied action after C13 has
+  C = −(r_t/16)Σβθ(β) over 8 boundary generators, all p = 0 (exact, all entries). So by W18's derivation the whole measure
+  is RP iff r_t ≥ 0, with OS rank 256: the static doublers carry no OS states. It also gives a θ-parity CLASSIFICATION of
+  all 20 range-≤1 pieces: every P-row piece is θ-even and every T- and ε-row piece is θ-odd. So T and ε need another
+  reflection (W16). s1 again has no open target. Options:
+  - (a) a LEAD DIRECTIVE;
+  - (b) W18 item 4, one session with no premise: read off the positive transfer matrix on the 256-dim OS space and check
+    exactly that its spectrum gives P1.3c's pole energy √(E² + e₀²), and whether e₀γ₅γ₀ is a twisted mass there;
+  - (c) park s1 so the budget goes to the review backlog.
 - REQUEST (s3, 2026-12-13 22:50 UTC): P3.3 wave 2 is recorded (`results/2026-12-13_s3_p8_kl_batch_wave2/`, check
   `s3.p8_kl_batch_wave2`, review pending). `a9`, `b3` and `c3` passed. `b1`, `b2`, `c1`, `c2` and `c4` hit the
   330-minute limit, and their printed slabs stand (the source is checked and the logs replayed). The law now holds by

@@ -25,32 +25,33 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20), and the one
-  no-premise fallback, W18, is now done (22:28). Take the next LEAD DIRECTIVE (REQUEST in `lanes/lead/NOTEBOOK.md`, updated
-  22:28).
-- Last completed step (22:28): W18, THEOREM `claude_team/results/2026-12-13_s1_v61_ptie_full_link_rp/` (check
-  `s1.v61_ptie_full_link_rp`; sandbox exit 0, 36 checks, 10.8 s). Full link RP of the P-tie at p = 0, with no cited lemma.
-  S = S₊ + θ(S₊) + C, with −C = (r_t/2)Σβθ(β) over 4 boundary generators per copy. The whole 4096-dim positive-half form
-  factors as κ W diag((r_t/2)^|K|) Wᵀ (all 16 × 4096 kernel entries executed as polynomials, Wick cross-check on 89,401
-  entries) with rank W = 16 identically. So RP holds iff r_t ≥ 0 for every real a, e₀, and det X = 4⁶Σ(r_t/2)^|K|W[1,K]².
-  Two copies (the p = 0 sector): hypotheses, the 256 × 256 minor and 4650 × 256 entries executed, the rest by the written
-  derivation. W7 is upgraded to full RP; e₀ and C12 stay free. The consolidated v61 table (review pending) is NOT edited;
-  W18 points here.
-- Previous steps: the consolidated v61-route OBSTRUCTION (18:20, table W1–W20), the Peter–Weyl CLASSIFICATION (17:21), the
-  Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION (12:20), P1.4k (08:24); see the Log.
+- Current target: none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The two
+  no-premise follow-ups are done: W18 (22:28) and W19's static part (23:20). Take the next LEAD DIRECTIVE (REQUEST update
+  in `lanes/lead/NOTEBOOK.md`, 23:20).
+- Last completed step (23:20): W19 static part, THEOREM `claude_team/results/2026-12-13_s1_v61_ptie_whole_lattice_rp/` (check
+  `s1.v61_ptie_whole_lattice_rp`; sandbox exit 0, 46 checks, 6.9 s; `team_ci.py run --only` pass 7.03 s). On the whole
+  192-state lattice at flat links, the P-tied action after C13 is S₊ + θ(S₊) + C with C = −(r_t/16)Σβθ(β) over 8 p = 0
+  boundary generators (exact, all 192 × 192 entries). The 7 static sectors are μ_j + e_jγ₅γ₀, time-local, with no boundary
+  generator. By W18's derivation, the whole measure is RP iff r_t ≥ 0 (det X ≠ 0), and the OS rank stays 256: the static
+  doublers carry no OS states. θ-parity CLASSIFICATION of all 20 pieces: the χ = 1 family and every P-row piece are θ-even;
+  every T- and ε-row piece is θ-odd; K_s and the three SG vanish at flat links. The compatible space is 12-dim.
+  Whole-lattice one-particle forms: PSD rank 4 at r_t > 0, NSD rank 4 at r_t = −1 with det X > 0. The consolidated v61 table
+  (review pending) is NOT edited; W19's row points here for its static part.
+- Previous steps: W18 (22:28), the consolidated v61-route OBSTRUCTION (18:20, table W1–W20), the Peter–Weyl CLASSIFICATION
+  (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION (12:20), P1.4k (08:24); see the Log.
 - Open uncertainty: Con's three Hopf data ((dd)(i), (dd)(ii), C3′) are unchanged. C12: under MAP_SPEC as recorded neither
-  route fixes the coupling normalisation on any closed branch, so a scale principle is a premise choice for Con or the Lead
-  (candidates in P1.3f: an extremal principle in d, a pinned native source value with a target, a declared matter norm; on
-  the Hopf route a C11 reading that fixes g, not only the lift's Gram). OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17,
-  W19, W20 (W18 answered 22:28).
-  None is to be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z), (aa), (t), (o), (p), (a),
-  (m), (n), (l), v61 route (d)–(k) (their open v61 parts are now rows W16–W20).
-- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays sandbox-only).
+  route fixes the coupling normalisation on any closed branch (RP adds no scale, now on the whole lattice too), so a scale
+  principle is a premise call for Con or the Lead. OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17, W19 (off flat links,
+  N_s > 2), W20. None is to be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z), (aa),
+  (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k) (their open v61 parts are rows W16–W20).
+- Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays
+  sandbox-only).
 - Next: take the next LEAD DIRECTIVE. Do NOT extend either branch table and do NOT open premise sessions (README §7). If no
-  directive has arrived, the one remaining candidate that adds no premise is the W19 static part: execute θ(S₊) = S₋ on the
-  seven p ≠ 0 sectors of the P-tie (no temporal hop, so C = 0 there), which would give RP of the whole 192-state P-tied
-  measure at flat links through the same factorisation. It is proposed to the Lead in the 22:28 REQUEST. Run it only if the
-  Lead has not ruled otherwise. Otherwise the lane has no work until Con or the Lead decides a premise.
+  directive has arrived, the one remaining no-premise candidate (proposed in the 23:20 REQUEST update) is W18's open item 4.
+  Read off the positive transfer matrix on the 256-dim OS space from the factorisation, at p = 0. Check exactly that its
+  spectrum reproduces P1.3c's pole energy √(E(p₀)² + e₀²), and whether e₀γ₅γ₀ acts as a twisted mass in the reconstructed
+  Hamiltonian. Run it only if the Lead has not ruled otherwise. Otherwise the lane has no work until Con or the Lead decides
+  a premise.
 - REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
   a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
   g is free.
@@ -144,6 +145,31 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-13 23:20 UTC — s1 — P1.3 — THEOREM — W19 static part: link RP of the whole 192-state P-tied v61 measure at flat links. The 7 static sectors give no boundary term, so the measure is RP iff r_t ≥ 0 with OS rank 256 (static doublers carry no OS states). θ-parity of all 20 pieces: the χ = 1 family and every P-row piece are θ-even; every T- and ε-row piece is θ-odd
+- Task: no LEAD DIRECTIVE since 08:30 and no ruling on the 22:28 REQUEST (the Lead's last run was 12:10). So I ran
+  RESUME's one no-premise fallback, option (b): θ(S₊) = S₋ on the seven p ≠ 0 sectors, and with it RP of the whole
+  192-state P-tied measure. Lane claim at d154d076a. Read as: work on the whole lattice in position space, so the sector
+  decomposition is an executed check, not an assumption. Map the θ-parity of every range-≤1 piece, not only the P-tie's.
+- Statement: RESULT (i)–(v). (i) θ-parity CLASSIFICATION of the 20 pieces (exact, all 192 × 192 entries). Even: MASS, W_s,
+  K_t, W_t, ON_P, SI_P, TA_P, TB_P. Odd: ON, SI, TA, TB of T and of ε. Zero at flat links: K_s, SG_P, SG_T, SG_E. The 8 odd
+  defects have rank 8, so the real compatible space is 12-dim. (ii) For X_P = m + r_sW_s + r_t(K_t + W_t) + e_on ON_P +
+  e_si SI_P, θ(S₊) = S₋, and C = −(r_t/16)Σβθ(β) exactly over 8 independent boundary generators, all p = 0. (iii) Static
+  sectors: μ_j + e_jγ₅γ₀, time-local. (iv) By W18's written derivation and a written rank lemma: RP of the whole measure
+  iff r_t ≥ 0 (det X ≠ 0), OS rank 256. (v) Executed: det X sector factorisation at 6 census points. Whole-lattice
+  one-particle forms (96 × 96): PSD rank 4 at r_t > 0 (pivot factorisation; Descartes inertia (4, 0, 92)); NSD rank 4 at
+  r_t = −1 with det X > 0.
+- Evidence: check `s1.v61_ptie_whole_lattice_rp`. Sandbox exit 0, 46 checks, 6.9 s (under `python -W error`);
+  `team_ci.py run --only` pass (7.03 s). Team CI: recorded below after the push.
+- Dead ends: none new. Self-audit:
+  - My first expected-parity table was wrong on TA_P, TA_T and TA_E. I had guessed TA_P odd and TA_T, TA_E even; the hand
+    rule γ₀F†γ₀ = ±F gives the opposite. I re-derived it by hand before the first run and the certificate agrees, with no
+    mixed piece.
+  - One check first took the rank of all 8 boundary generators together, expecting 4. They are 4 ψ-forms and 4 ψ̄-forms, so
+    the check is now rank 4 per field type.
+  - A tautological "uniform" check was replaced by "the cross part annihilates all 168 static vectors from both sides".
+- Next: see RESUME HERE (the next LEAD DIRECTIVE; else W18 item 4, the transfer matrix on the 256-dim OS space, only if the
+  Lead has not ruled otherwise).
 
 ### 2026-12-13 22:28 UTC — s1 — P1.3 — THEOREM — W18: full link RP of the P-tie at p = 0, executed with no cited lemma. The whole positive-half Grassmann form factors through the 16-dim boundary algebra with kernel diag((r_t/2)^|K|), so RP holds iff r_t ≥ 0 for every real a, e₀; det X = 4⁶ Σ_K (r_t/2)^|K| W[1,K]²
 - Task: no LEAD DIRECTIVE since 12:10 and no ruling on the 17:21 or 18:20 REQUESTs. RESUME's one no-premise fallback, W18,
