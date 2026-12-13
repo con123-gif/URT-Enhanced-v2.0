@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T18:44:15Z",
- "run_id": "49148592031",
- "sha": "1a1d0eb5d4ba21b543ba2d86f918ed3c00a29853",
+ "time": "2026-12-13T18:46:25Z",
+ "run_id": "49148843966",
+ "sha": "f89d1baa54378a8f37590ec34b927e92250b0b8c",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
+   "wall": 0.06,
    "tail": "team structure: 8 lanes, 81 checks, 27 jobs, 0 violations",
-   "run_id": "49148592031",
+   "run_id": "49148843966",
    "carried": false
   },
   {
@@ -898,7 +898,7 @@
    "wall": 0.04,
    "tail": "  ok   rejects one uncovered slab\n  ok   rejects a slab at another delta\n  ok   rejects a THEOREM on a wider range\n  ok   rejects a failed final line\n[5] LEDGER: what the eight jobs add, and the exact remainder\n  ok   the eight job ranges tile [-47/64, -9/16]\n  ok   44 certified slabs, all of width 1/256: 28 at delta 1/8 (a1..a7), 16 at delta 1/256 (a8)\n  ok   U read from s3.p8_kl_slab_farm_batch = [-1147/1280, -7/8] u [-111/128, -3/4] u [-47/64, -1/2]\n  ok   U' = U minus [-47/64, -9/16] = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2], |U'| = 257/1280\n  ok   certified part of [-9/10, -1/2] by executed runs (CI ledger + farm): [-9/10, -1147/1280] u [-7/8, -111/128] u [-3/4, -9/16]\n  ok   the 14 jobs not yet recorded tile U' exactly: a9, b1, b2, b3, b4, b5, b6, b7, b8, b9, c1, c2, c3, c4\n[6] OBSERVATION (not a proof step): farm (Python 3.12) vs sandbox probe P2 (Python 3.13)\n  ok   a8 slab [-5/8, -159/256] rest part: 2706467 boxes, the same count as sandbox probe P2 (deterministic cover)\n  ok   box counts fall strictly as beta rises: rest and strip over the 28 delta-1/8 slabs (rest 2732409 -> 1848021, strip 1446015 -> 1049109), rest over the 16 delta-1/256 slabs\n  ok   per-box rates (boxes/s) rank the seven delta-1/8 jobs identically for rest (4226..8418) and strip (433..801): a6 < a1 < a3 < a7 < a5 < a4 < a2; the rate is the runner's, the box count the slab's\n      cost per 1/256 slab on the farm (s; rest / strip):\n      s3-p8kl-a1: [-47/64, -23/32] delta 1/8: 4 slabs, rest 472, strip 2646, wall 12905\n      s3-p8kl-a2: [-23/32, -45/64] delta 1/8: 4 slabs, rest 299, strip 1680, wall 8216\n      s3-p8kl-a3: [-45/64, -11/16] delta 1/8: 4 slabs, rest 407, strip 2341, wall 11404\n      s3-p8kl-a4: [-11/16, -43/64] delta 1/8: 4 slabs, rest 275, strip 1559, wall 7642\n      s3-p8kl-a5: [-43/64, -21/32] delta 1/8: 4 slabs, rest 320, strip 1727, wall 8546\n      s3-p8kl-a6: [-21/32, -41/64] delta 1/8: 4 slabs, rest 472, strip 2558, wall 12683\n      s3-p8kl-a7: [-41/64, -5/8] delta 1/8: 4 slabs, rest 319, strip 1862, wall 9139\n      s3-p8kl-a8: [-5/8, -9/16] delta 1/256: 16 slabs, rest 395, strip 70, wall 7844\nALL CHECKS PASSED: s3.p8_kl_batch_wave1 (the farm record of s3-p8kl-a1..a8 is exact; the law holds, as executed on the farm, for every real beta in [-47/64, -9/16]; remainder U' = [-1147/1280, -7/8] u [-111/128, -3/4] u [-9/16, -1/2])",
    "run_id": "49148592031",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.p8_kl_slab_farm_batch",
