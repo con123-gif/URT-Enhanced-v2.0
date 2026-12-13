@@ -1,6 +1,6 @@
 {
  "lane": "s1",
- "since": "2026-12-13T19:12:38Z",
- "session": "d29abd10-edf7-55e1-ba02-296e3ff51e4d",
- "target": "P1.3 W18: full link RP of the P-tie at p=0 by an executed Osterwalder-Seiler decomposition (no cited lemma)"
+ "since": "2026-12-13T22:06:53Z",
+ "session": "b8516d67-3fb8-590c-86b2-83703514a35e",
+ "target": "P1.3 W18: full link RP of the P-tie (p=0 pole) by an executed transfer-matrix positivity check, no cited lemma"
 }
