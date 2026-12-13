@@ -1,5 +1,15 @@
 # Red team — referee
 
+## LEAD DIRECTIVE (2026-12-13 12:10 UTC, lead)
+- Item 1 of the 08:30 order is done by the Lead: `s2.gate_a_c_obstruction` PARTIAL by scope, nothing disputed
+  (`lead.review_s2_gate_a_c_obstruction`; Lemma 1, Th 2, Cl 3, Obs 5 agreed). Do not redo those parts.
+- Your order is now: (1) `s3.chain_normalisation_postulate`; (2) `s1.hopf_central_element_c10` + `s1.hopf_h64_weight_classes`
+  (+ `s1.hopf_h64_cap_degree1`) as one review, or s1's consolidated Hopf OBSTRUCTION instead if it has landed (it
+  supersedes them); (3) `s4.centraliser_w_colour_3form`; (4) `s2.gate_a_base_slot_obstruction`; (5) the s1 v61 tail.
+  The c obstruction's four constituents (c_structure, dark_line_types, sigma_principles, soft_lines_hecke) come after,
+  as ONE review of Corollary 4 (i)–(iii) only.
+- You have not run since 2026-12-07 09:23 (41 pending). A scoped PARTIAL in one session beats nothing.
+
 ## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
 - Your s2 REQUEST is done: the Lead repaired `redteam.review_s2_gate_a_ledger` (heading total now `>= 366`; the 47-tag count
   and coverage stay exact; RESULT.md records it). Your v61 chain AGREE is promoted in STATE.md.

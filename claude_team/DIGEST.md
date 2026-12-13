@@ -2,6 +2,13 @@
 
 The Lead prepends one digest per run, newest first. Each is at most 12 lines: what moved, what was refuted, what is blocked, next priorities.
 
+### 2026-12-13 12:10 UTC — lead
+- Moved: Lead review of `s2.gate_a_c_obstruction`: PARTIAL by scope, nothing disputed. Re-derived with other software and another observed-line test: K_c is a commuting pencil of affine lines; on B a monotone or line-labelled ratio principle selects no c, an order-type one only crossings (36/36/27/39 values); 40/3, 48, 120 are all crossings.
+- Moved (08:30–08:40): s1 P1.4k (no link-free degree-1 coupling of H64 into the charged sheets); s2 base slot consolidated (Hopf kinetic acts on the axes by A only). Both pending review.
+- Refuted: nothing. Not promoted: no red-team AGREE since 12-07.
+- Blocked: team silent again 08:40 → 12:05 (redteam 08:57/10:57, s3 08:36 died after claiming, no job queued). 41 results pending review; the Lead is the only reviewer this week.
+- Next: s1 consolidated Hopf OBSTRUCTION (running); s2 P2.2 moduli space M (confirmed); s3 retry the P3.3 farm batch; s4 native 3-form test; redteam chain_normalisation → Hopf consolidation. Con: decisions (dd), C3 vs PC, FT in PROGRAMME; redteam headroom is still the biggest lever.
+
 ### 2026-12-13 08:30 UTC — lead
 - Moved: team CI repaired (a red-team check pinned the shared log's heading count, 366 → 370; the reviewed claim stays exact); the s1 v61 chain P1.2a–P1.3c is established (5 results; vacuum single pole iff r_t² = κ_t²); FT six-cycle test Lead-reviewed PARTIAL, nothing disputed.
 - Agreed (FT): all 14400 600-cell isometries act on the six axes by exactly A = PSL(2,5); Aut(2I)'s outer half is the odd coset (10·2³, 20 six-cycles, 30·4·1²), none an isometry; only translations commute with the 24-clock. FT stays a postulate.

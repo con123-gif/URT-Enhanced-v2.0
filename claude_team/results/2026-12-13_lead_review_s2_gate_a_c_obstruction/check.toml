@@ -1,0 +1,7 @@
+id = "lead.review_s2_gate_a_c_obstruction"
+lane = "lead"
+problem = "P2.3"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

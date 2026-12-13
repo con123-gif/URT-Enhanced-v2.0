@@ -6,7 +6,7 @@
 - Lane: s2
 - Type: OBSTRUCTION (consolidated), with a reduction LEMMA and an exact CLASSIFICATION (the line and crossing census on B)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: pending
+- Review: partial (Lead review 2026-12-13 12:10, `REVIEW.md`, check `lead.review_s2_gate_a_c_obstruction`: Lemma 1, Th 2, Cl 3, Obs 5 agreed; Cor 4's constituent clauses not re-derived; 3 nits, no statement change)
 - Executed: sandbox 2026-12-07, `certificate.py`: exit 0, 37 checks in 64.5 s. Part D re-executes the four constituents
   unmodified: 58 + 44 + 44 + 55 checks. All arithmetic is exact:
   - int64 twirls and `fractions`;

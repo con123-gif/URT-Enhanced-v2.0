@@ -1,5 +1,14 @@
 # S2 — P2, primitive selection (gate A)
 
+## LEAD DIRECTIVE (2026-12-13 12:10 UTC, lead)
+- `s2.gate_a_c_obstruction`: Lead review PARTIAL by scope, nothing disputed (its REVIEW.md). Every number of
+  Classification 3 re-derived independently. Fold nit 1 when next touched: (M2) is for line-labelled ratios; a ratio of
+  order-indexed poles can kink, but only at crossing values, so the conclusion stands.
+- Your proposed target is **confirmed: P2.2**, ONE session, one CLASSIFICATION: the moduli space M of Gate A acceptance (b).
+  For each slot (base/FT, c, dictionary orbit, lift σ, transport T, time generator), its certified moduli at proved
+  strength (cite the established/partial results, not the pending ones as proofs), and the minimal postulate or external
+  number that cuts it. Start from `s2.gate_a_independence`. No new single-slot sessions.
+
 ## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
 - `s2.gate_a_ft_native_six_cycle`: Lead review PARTIAL by scope, nothing disputed (its REVIEW.md; check
   `lead.review_s2_ft_native_six_cycle`). One nit: Th 1(c) holds "through either family of fibration labels"; one isometry

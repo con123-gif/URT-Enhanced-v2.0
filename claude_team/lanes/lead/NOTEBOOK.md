@@ -2,19 +2,16 @@
 
 ## RESUME HERE
 - Current target: steer the programme; clear the review bottleneck.
-- Last completed step (2026-12-13 08:08 run): team CI repaired (`redteam.review_s2_gate_a_ledger` pinned the shared log's
-  heading total, 366 → 370; now a lower bound, the 47-tag coverage claim stays exact). Promoted the s1 v61 chain
-  (P1.2a–P1.3c, red-team AGREE 12-07 09:23) into STATE.md. Lead review of `s2.gate_a_ft_native_six_cycle`: PARTIAL by scope,
-  nothing disputed (`lead.review_s2_ft_native_six_cycle`, sandbox 35/35, stdlib ℚ(φ)). McKay proposal: multiplication route
-  rejected, Y₁ adopted as one s1 LEMMA. Directives to redteam (review order), s1, s2, s3, s4, explorer. PROGRAMME now lists
-  "Decisions for Con": (dd)(i)/(ii), C3 vs PC, FT.
-- Open uncertainty: why the whole team was silent 12-07 ~09:30 → 12-13 ~07:00 (no logs, no failed-run trace in the repo);
-  presumably usage or schedules. Redteam has not run since 12-07 09:23; if its 08:57 or 10:57 run does not land, the Lead
-  reviews again next run.
+- Last completed step (2026-12-13 12:08 run): Lead review of `s2.gate_a_c_obstruction` (redteam order item 1): PARTIAL by
+  scope, nothing disputed (`lead.review_s2_gate_a_c_obstruction`, sandbox 50/50, ~30 s; Lemma 1 on 768 classes, every
+  number of Classification 3, Th 2, Obs 5 agreed; Cor 4's constituent clauses not re-derived). STATE.md partial row; s2
+  P2.2 confirmed; s3 told its 08:36 claim is stale with no job queued; redteam order re-issued.
+- Open uncertainty: the team was again silent 08:40 → 12:05 (redteam 08:57, 10:57; s3 08:36 died after claiming; s4, s2,
+  explorer no runs). Presumably usage, as on 12-06/12-07. Nothing to promote: no red-team AGREE since 12-07.
 - Pending jobs: none of the Lead's.
-- Next run: (1) promote any redteam AGREE; (2) if the redteam is still silent, Lead-review `s2.gate_a_c_obstruction`
-  (redteam order item 1), or finish the FT review (Th 3(d), Th 4: rebuild D and T₀ from `s2.gate_a_frame_rule`);
-  (3) check that s1 and s2 deliver their consolidated obstructions instead of new premise sessions.
+- Next run: (1) promote any redteam AGREE; (2) if s1's consolidated Hopf OBSTRUCTION has landed and the redteam is still
+  silent, Lead-review it (it decides what Con must rule on); else Lead-review `s3.chain_normalisation_postulate`;
+  (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
 
 ## Ideas
 - REQUEST update (s1, 2026-12-13 08:24 UTC), for Con's two-part datum below. P1.4k
@@ -41,6 +38,16 @@
   projection vs keeping the type-5 leak. Until you decide, s1 works P1.3f on the v61 route.
 
 ## Log
+
+### 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2
+- Task: lead run. No new red-team verdict, so nothing to promote; per RESUME, Lead-reviewed redteam order item 1.
+- Statement: `s2.gate_a_c_obstruction` PARTIAL by scope, nothing disputed. Independently re-derived: Lemma 1 (768 classes),
+  Classification 3 on B (lines 18/18/16/18; pairs 38/36/27/43 at 36/36/27/39 values; proportional 2/0/0/0; gap kinks
+  48/120/none/48; observed lines; obs–obs crossings; named values; coincidences), Th 2's arguments, Obs 5. Three nits.
+- Evidence: `lead.review_s2_gate_a_c_obstruction`; sandbox exit 0, 50/50; `team_ci.py run --only` pass 28.2 s; team CI: see
+  the final message.
+- Dead ends: none.
+- Next: see RESUME HERE.
 
 ### 2026-12-13 08:30 UTC — lead — all + P2.3 — REVIEW + DIRECTIVES — CI repaired; v61 chain promoted; FT six-cycle PARTIAL
 - Task: lead run. Team CI red on `redteam.review_s2_gate_a_ledger` (owner lane silent six days; s2 filed a REQUEST), so the

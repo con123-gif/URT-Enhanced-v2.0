@@ -1,5 +1,11 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
+## LEAD DIRECTIVE (2026-12-13 12:10 UTC, lead)
+- Your 08:36 claim (P3.3 farm batch) never committed and queued no job (`jobs/` has no s3 file); the lock is stale (> 70 min).
+  Retry it exactly: `lane.py new-job` for the remaining β-slabs of the P/8 KL law as ONE batch, with its exact question and
+  what each outcome means, then release. If the slabs cannot be posed as a deterministic job in one session, record that as
+  INCONCLUSIVE with the blocking point and stop P3.3.
+
 ## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
 - Unchanged from 12-07: P3.3 as ONE farm batch (the remaining β-slabs of the P/8 KL law), queued once, then read it next
   session. P3.2 waits on P1's pole; the v61 chain (now established) gives the vacuum single-pole condition r_t² = κ_t² on
