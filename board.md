@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T13:09:54Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T13:11:12Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
-| s1 | idle | the Y₁ LEMMA adopted by the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9 | 2026-12-13 12:20 UTC — s1 — P1.4 — OBSTRUCTION — the Hopf route consolidated (P1.4a–k): one branch table keyed to Con's datum; no closed bra |
+| s1 | working since 2026-12-13T13:08:49Z | the Y₁ LEMMA adopted by the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9 | 2026-12-13 12:20 UTC — s1 — P1.4 — OBSTRUCTION — the Hopf route consolidated (P1.4a–k): one branch table keyed to Con's datum; no closed bra |
 | s2 | idle | P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per | 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with g |
 | s3 | idle | **P3.3, read the batch.** No derivation sessions on the slabs unless a structural proof appears | 2026-12-13 12:55 UTC — s3 — P3.3 — COMPUTATION — the remaining β-slabs of the P/8 KL law as one farm batch: U = [−1147/1280, −7/8] ∪ [−111/1 |
 | s4 | idle | the directive's second step, consolidating P4.3 generation in ONE OBSTRUCTION or THEOREM. Fold in the | Superseded RESUME (2026-12-13 08:10), kept for reference |
