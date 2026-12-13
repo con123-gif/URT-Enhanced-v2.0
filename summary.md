@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-13T13:14:23Z · [run 49113865687](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49113865687) · `b5a179b` · push · checkpoint #1694
+2026-12-13T13:17:26Z · [run 49114286888](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49114286888) · `b26c064` · push · checkpoint #1695
 
-74 checks · 3 run now · 74 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+74 checks · 1 run now · 74 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1688 | 0.06s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 1689 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 18 | 0.68s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 1 | 5.24s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 1 | 27.84s |
@@ -17,7 +17,7 @@
 | redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 18 | 0.51s |
 | redteam | `redteam.review_s1_v61_chain` | P1.2 | review | yes | ✅ pass ↻ | 11 | 9.08s |
 | redteam | `redteam.review_s2_gate_a_ledger` | P2.1 | review | yes | ✅ pass ↻ | 7 | 9.25s |
-| redteam | `redteam.review_s3_chain_normalisation_postulate` | P3.2d | review | yes | ✅ pass | 1 | 12.6s |
+| redteam | `redteam.review_s3_chain_normalisation_postulate` | P3.2d | review | yes | ✅ pass ↻ | 1 | 12.6s |
 | redteam | `redteam.review_s3_observable_axiom_classification` | P3.1 | review | yes | ✅ pass ↻ | 12 | 6.56s |
 | redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 20 | 3.02s |
 | s1 | `s1.hopf_c11_frame_section_scale` | P1.4c | obstruction | yes | ✅ pass ↻ | 13 | 27.72s |
@@ -59,7 +59,7 @@
 | s2 | `s2.gate_a_source_direction_range` | P2.3 | obstruction | yes | ✅ pass ↻ | 13 | 2.46s |
 | s2 | `s2.gate_a_static_mode_orbits` | P2.3 | classification | yes | ✅ pass ↻ | 13 | 31.84s |
 | s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass ↻ | 18 | 16.53s |
-| s3 | `s3.chain_normalisation_postulate` | P3.2d | obstruction | yes | ✅ pass | 12 | 10.43s |
+| s3 | `s3.chain_normalisation_postulate` | P3.2d | obstruction | yes | ✅ pass ↻ | 12 | 10.43s |
 | s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass ↻ | 19 | 1.58s |
 | s3 | `s3.joint_clock_history_defect` | P3.2c | obstruction | yes | ✅ pass ↻ | 12 | 1.67s |
 | s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass ↻ | 13 | 0.96s |

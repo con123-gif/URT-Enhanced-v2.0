@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-13T13:14:23Z",
- "run_id": "49113865687",
- "sha": "b5a179bd5af752f96cf90376cc547d1f35a065f5",
+ "time": "2026-12-13T13:17:26Z",
+ "run_id": "49114286888",
+ "sha": "b26c0649dc88518917dc861df76e336c9461cb57",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.06,
+   "wall": 0.04,
    "tail": "team structure: 8 lanes, 74 checks, 27 jobs, 0 violations",
-   "run_id": "49113865687",
+   "run_id": "49114286888",
    "carried": false
   },
   {
@@ -170,7 +170,7 @@
    "wall": 12.6,
    "tail": "redteam.review_s3_chain_normalisation_postulate: all 81 checks pass (12.1 s).\nRe-derived independently: A1 (768 classes, exhaustive + 2-transitivity proof), A2 (scaling lemma, d_n),\nB (kappa_J = 60|alpha|^2, arb), C (E3K/E5K symbolic on exact invariant subspaces + full-space flint solves;\nprofiles disjoint at all 24 modes; table), D1 (R3 range, 16/8), D3 (Gbar(1) = Abar, c = 60).",
    "run_id": "49113865687",
-   "carried": false
+   "carried": true
   },
   {
    "id": "redteam.review_s3_observable_axiom_classification",
@@ -758,7 +758,7 @@
    "wall": 10.43,
    "tail": "  ok E3^K = 18 + kappa g - kappa^2 b/(18 + kappa g), g = 1 + |z|^2/2, b = 9x^2/400 + y^2/16 (real)\n  ok E5^K = 16 + kappa (1 + 2|z|^2/3 - x/3)\n  ok kappa -> oo: E3^K/kappa -> E3(z) of P3.2c (cross-check)\n  ok interval evaluator encloses the exact closed form at kappa = 7, z = 1/3 - 2i/5 (R = 1634739573/1481017264)\n  ok R1 c=1 (a = q): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7681040648, 1.1017145921), 'S': (0.7739782931, 1.1024436449), 'B': (0.7805287469, 1.1032349761)} (labelled float print only)\n  ok R1 c=2 (a = q^2): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.749582915, 1.079973763), 'S': (0.761099074, 1.0822791868), 'B': (0.7754126926, 1.0850212249)} (labelled float print only)\n  ok R2 c=2 (a = lam e^{2i theta}): at all 24 modes the forward / time-symmetric / backward profiles R_m are pairwise disjoint\n      ranges over m: {'F': (0.7683772293, 1.1009396942), 'S': (0.7742509777, 1.1016880208), 'B': (0.7808007183, 1.1025004783)} (labelled float print only)\n  ok R3 (|a| = 1, archive transport): the readings coincide, kappa_J = 60; Schur pivot and E5^K > 0 at all 24 modes (charges 1, 2), and R_m is mode-dependent\n  ok R3, kappa_J = 60: R_m < 1 at exactly 16 of the 24 modes and R_m > 1 at the other 8, for each charge (intervals decide every mode)\n      R3 profile: R_m in [0.7886952500, 1.1169380580] over charges 1, 2 (labelled float print of interval ends)\n  ok D0: Abar = I + Pbar - Tbar - Tbar^T, the joint Gram at a = 1 on clock mode 0 (P3.2c Part A, re-checked)\n  ok mode 0, a = 1 under (CN), Markov Q: 60(R[(Pi0- Q)^T(Pi0- Q)] + Abar) = H + 60 Abar, i.e. c = 60 (exact, D0)\nPart D  consolidation: the earlier P3.2 certificates re-executed\n  ok 2026-12-06_s3_no_native_scale_label: exit 0 (PASS s3.no_native_scale_label: 48 checks, 0.8 s)\n  ok 2026-12-06_s3_urt_step_clock_kinetic: exit 0 (PASS s3.urt_step_clock_kinetic: 46 checks, 0.5 s)\n  ok 2026-12-06_s3_joint_clock_history_defect: exit 0 (ALL 41 CHECKS PASSED in 2.1 s)\nALL 44 CHECKS PASSED in 10.0 s\nPROVED (P3.2d, D0 and all 768 classes for Part A): (CN) is not single-valued for kappa_J.\n  The Markov normalisation Q = Q2/2 is the only one making H a chain form (H/60 = R[(Pi0- Q)^T(Pi0- Q)]).\n  The joint defect's unit coefficient has three readings, kappa_J = 60, 60/|a|, 60/|a|^2: equal iff |a| = 1.\n  Under the URT step (|a| = pi/e or (pi/e)^2) they are distinct and give distinct hidden profiles at all 24 modes.\n  Only with the unimodular archive transport (R3) is kappa_J single-valued: 60 (and c = 60 at mode 0, a = 1).",
    "run_id": "49113865687",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.channel_resolved_susceptibility",
