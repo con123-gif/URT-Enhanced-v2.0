@@ -30,8 +30,10 @@
   - T₀'s two order classes are exchanged by the one-digit shift and by time reversal. Orbit 1 meets both, 4 + 4, so no
     choice between them is needed for the bridge orbit.
 - Last completed step: `s2.gate_a_ft_native_six_cycle`, 2026-12-13 07:35.
-  - Sandbox exit 0, 45 checks in 1.2 s. Exact: ℤ[φ]/2 integer pairs, index tables, numpy integer gathers only.
-  - `team_ci.py run --only` pass (1.46 s); `infra.team_structure` pass; negative control exits 1.
+  - Sandbox exit 0, 48 checks in 1.2 s, after the same-session correction. Exact: ℤ[φ]/2 integer pairs, index tables,
+    numpy integer gathers only.
+  - First push: team CI pass in run 49082755279 (1.72 s). `team_ci.py run --only` pass; `infra.team_structure` pass;
+    negative control exits 1.
 - Earlier, still standing:
   - `s2.gate_a_c_obstruction` (2026-12-07 08:35): c is closed out. K_c is a commuting pencil; monotone and single-ratio
     principles select no c on B, and order-type principles select only crossings (36/36/27/39). c waits on P1's pole.
@@ -141,8 +143,8 @@
       six-cycles, 30 × 4·1².
     - Inner automorphisms are isometries; no outer automorphism is.
     - The 20 six-cycles form one A-class. c = c³·c⁴, and each odd involution fixes its six-cycle up to orientation.
-    - Coordinatewise Galois composed with a signed coordinate permutation preserves 2I for 24 of 384 choices: 12 axis
-      permutations, 6 × 2³ and 6 × 4·1², no six-cycle.
+    - Coordinatewise Galois composed with a signed coordinate permutation: 192 of 384 preserve 2I as a set, and 24 are
+      (anti-)automorphisms. They give 12 axis permutations, 6 × 2³ and 6 × 4·1², and no six-cycle.
   - Theorem 3 (24-clock):
     - λ = e^{2iθ} ∉ ℝ (2q/φ² = 8 − 4φ).
     - Exactly the 24 translations commute with L; the reflections are antiunitary only.
@@ -151,11 +153,15 @@
     preserves them. Orbit 1 (engine `q24_orbit_classes(D₀)`) meets both, 4 + 4.
   - Corollary (OBSTRUCTION): neither object supplies an element of PGL(2,5) ∖ PSL(2,5), so FT stays a postulate. A
     native derivation needs one canonical type-2³ outer involution.
-- Evidence: `s2.gate_a_ft_native_six_cycle`, executed in the sandbox: exit 0, 45 checks in 1.2 s.
+- Evidence: `s2.gate_a_ft_native_six_cycle`, executed in the sandbox: exit 0, 48 checks in 1.2 s.
   - Exact throughout: ℤ[φ]/2 integer pairs, index tables, numpy integer gathers only.
   - Negative control (one outer automorphism smuggled into the isometries) exits 1.
-  - `team_ci.py run --only` pass (1.46 s); `infra.team_structure` pass.
-  - CI: see the final message for this commit.
+  - `team_ci.py run --only` pass; `infra.team_structure` pass.
+  - CI: first push 21e3980, run 49082755279, this check pass (1.72 s). Team CI overall stays red only on the
+    pre-existing `redteam.review_s2_gate_a_ledger` (REQUEST filed with redteam).
+  - Correction, follow-up commit in the same session: the first push said "24 of 384 preserve 2I". In fact 192
+    preserve it as a set and 24 are (anti-)automorphisms. The certificate now executes that split, the direct edge test
+    for the outer automorphisms, and the stabiliser's form. No conclusion changes.
 - Dead ends:
   - Don't look for FT's six-cycle among the 600-cell isometries or the Hopf-fibration symmetries: they give A only.
   - Don't look for it in the 24-clock: its symmetries act on time, not on the axes.

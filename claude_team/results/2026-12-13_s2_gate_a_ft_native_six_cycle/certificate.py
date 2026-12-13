@@ -373,7 +373,11 @@ for P in STAB:
     assert all(len(v) == 1 for v in pa.values())
     base_perms.add(tuple(pa[k].pop() for k in range(6)))
 check(STAB.shape[0] == 1200 and base_perms == A,
-      "its stabiliser (1200 isometries, q -> a q b with b in N(C10_0)) acts on the six base axes exactly by A")
+      "its stabiliser (1200 isometries) acts on the six base axes exactly by A")
+NC0 = [b for b in range(n) if frozenset(MUL[MUL[b][x]][INV[b]] for x in SUBS[0]) == SUBS[0]]
+form = {tuple(MUL[MUL[a][x]][b] for x in range(n)) for a in range(n) for b in NC0}
+check(len(NC0) == 20 and form == {tuple(r) for r in STAB.tolist()},
+      "the stabiliser is exactly {q -> a q b : a in 2I, b in N(C10_0)}, |N(C10_0)| = 20 (no orientation-reversing map)")
 
 # ================================================================ Part 3
 print("Part 3: the outer class: Aut(2I), the Galois conjugation, and the odd coset on the axes")
@@ -432,7 +436,9 @@ check(OUT_TYPES == Counter({(2, 2, 2): 10, (6,): 20, (4, 1, 1): 30}),
       "the 60 outer automorphisms give the odd coset: 10 of type 2^3, 20 six-cycles, 30 of type 4.1^2")
 iso_set = {tuple(r) for r in ISO.tolist()}
 check(all(fp in iso_set for fp in INN_AUT) and not any(fp in iso_set for fp in OUTER),
-      "every inner automorphism is a 600-cell isometry; no outer automorphism is (edges are not preserved)")
+      "every inner automorphism is one of the 14400 isometries; no outer automorphism is")
+check(all(not bool(ADJ[np.array(fp)[U], np.array(fp)[V]].all()) for fp in OUTER),
+      "direct edge test: each of the 60 outer automorphisms sends some 600-cell edge to a non-edge")
 SIX_AUT = [fp for fp in OUTER if ctype(AUT_AX[fp]) == (6,)]
 cls = {frozenset(pcomp(pcomp(a, AUT_AX[fp]), pinv(a)) for a in A) for fp in SIX_AUT}
 check(len(cls) == 1, "the 20 six-cycles form a single A-conjugacy class")
@@ -441,6 +447,7 @@ GAL = [tuple(galois(x) for x in u) for u in units]
 check(len({g for g in GAL if g in IDX}) == 24 and any(g not in IDX for g in GAL),
       "the coordinatewise Galois map does not preserve 2I (it fixes the 24 Hurwitz units, moves the 96 off 2I)")
 gal_auts = []
+n_set = n_hom = n_anti = 0
 for perm in permutations(range(4)):
     for sg in product((1, -1), repeat=4):
         img = []
@@ -449,17 +456,24 @@ for perm in permutations(range(4)):
             img.append(IDX.get(w, -1))
         if -1 in img or len(set(img)) != 120:
             continue
+        n_set += 1
         hom = all(img[MUL[x][y]] == MUL[img[x]][img[y]] for x in range(n) for y in range(n))
         anti = all(img[MUL[x][y]] == MUL[img[y]][img[x]] for x in range(n) for y in range(n))
+        n_hom += hom
+        n_anti += anti and not hom
         if anti and not hom:
             img = [INV[v] for v in img]                    # compose with inversion: an automorphism
             hom = True
         if hom:
             gal_auts.append((perm, sg, tuple(img)))
 gal_types = Counter(ctype(aut_axes(fp)) for _, _, fp in gal_auts)
-check(len(gal_auts) > 0 and all(fp in set(OUTER) for _, _, fp in gal_auts),
-      f"Galois composed with a signed coordinate permutation: {len(gal_auts)} of the 384 preserve 2I; "
-      "each is an outer automorphism")
+print(f"     Galois then a signed coordinate permutation: {n_set} of 384 preserve 2I as a set; "
+      f"{n_hom} are automorphisms, {n_anti} anti-automorphisms, the rest neither")
+check(n_set == 192 and n_hom + n_anti == 24 and len(gal_auts) == 24,
+      "Galois then a signed coordinate permutation: 192 of the 384 preserve 2I as a set, and exactly 24 of those "
+      "are automorphisms or anti-automorphisms")
+check(all(fp in set(OUTER) for _, _, fp in gal_auts),
+      "each of the 24 (anti-automorphisms composed with inversion) is an outer automorphism of 2I")
 print(f"     their axis cycle types: {dict(gal_types)}")
 check(set(gal_types) <= {(2, 2, 2), (4, 1, 1)},
       "none of the coordinate-frame Galois automorphisms is a six-cycle on the axes (types 2^3 and 4.1^2 only)")

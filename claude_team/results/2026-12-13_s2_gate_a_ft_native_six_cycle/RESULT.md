@@ -7,12 +7,13 @@
   the clock, the odd coset by cycle type, and T₀'s order classes under shift and reversal.
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: pending
-- Executed: sandbox 2026-12-13, `certificate.py`, exit 0, 45 checks in 1.2 s.
+- Executed: sandbox 2026-12-13, `certificate.py`, exit 0, 48 checks in 1.2 s. This is the corrected version (see
+  Correction below); the first push ran 45 checks.
   - Exact throughout: icosians as integer pairs over ℤ[φ]/2, index tables, and numpy for integer index gathers only.
     No floating-point number enters any check.
   - `--negative-control` smuggles one outer automorphism into the isometry list and exits 1.
-  - Locally, `team_ci.py run --only s2.gate_a_ft_native_six_cycle` passes (1.36 s) and `infra.team_structure` passes.
-  - Team CI: see the commit's run.
+  - Locally, `team_ci.py run --only s2.gate_a_ft_native_six_cycle` passes and `infra.team_structure` passes.
+  - Team CI: the first push passed in run 49082755279 (1.72 s); for this version, see the follow-up commit's run.
 - Check: `s2.gate_a_ft_native_six_cycle`
 
 ## Setting and notation
@@ -42,8 +43,9 @@
   through the fibration labels are **exactly A** (60 elements). No isometry induces an odd permutation of the axes, so
   none induces a six-cycle.
 - (d) Fix one fibration, the left fibration of C10₀ (the Q55-type carrier: 12 fibres over the base icosahedron, two
-  antipodal fibres over each axis). Its stabiliser has 1200 isometries (q ↦ aqb, b ∈ N(C10₀)). It acts on the six
-  base axes **exactly by A**.
+  antipodal fibres over each axis). Its stabiliser has 1200 isometries. They are exactly the maps q ↦ aqb with
+  a ∈ 2I and b ∈ N(C10₀) (|N(C10₀)| = 20), so no orientation-reversing map is among them. It acts on the six base
+  axes **exactly by A**.
 
 **Theorem 2 (the outer class).**
 - (a) |Aut(2I)| = 120. Aut(2I) acts faithfully on the six axes with image **exactly N**. The 60 inner automorphisms
@@ -51,8 +53,8 @@
   - 10 of type 2³ (fixed-point-free involutions);
   - **20 six-cycles**;
   - 30 of type 4·1².
-- (b) Every inner automorphism is a 600-cell isometry. **No outer automorphism is**: each one moves some edge off the
-  edge set.
+- (b) Every inner automorphism is one of the 14400 isometries. **No outer automorphism is.** The direct edge test,
+  executed, shows that each of the 60 sends some edge to a non-edge.
 - (c) The 20 six-cycles form a single A-conjugacy class.
 - (d) Every six-cycle factors as c = c³ · c⁴, an odd involution of type 2³ times a commuting order-3 element of A.
   Each of the 10 odd involutions τ commutes with exactly two order-3 elements g of A, and τg is then a six-cycle and
@@ -60,10 +62,11 @@
   orientation.**
 - (e) The Galois conjugation φ ↦ 1 − φ, applied coordinatewise:
   - It does not preserve 2I. It fixes the 24 Hurwitz units and moves the other 96 off 2I.
-  - Composed with a signed coordinate permutation, it preserves 2I for exactly 24 of the 384 choices. Each of the 24
-    is an outer automorphism, after composing an anti-automorphism with inversion.
-  - On the axes they give 12 distinct permutations: 6 of type 2³ and 6 of type 4·1². **None is a six-cycle**, and the
-    frame does not single out one involution (6 of the 10).
+  - Composed with a signed coordinate permutation, it preserves 2I as a set for 192 of the 384 choices. Exactly 24
+    of those 192 are multiplicative: 12 automorphisms and 12 anti-automorphisms. Each of the 24 is an outer
+    automorphism, after composing an anti-automorphism with inversion.
+  - On the axes the 24 give 12 distinct permutations: 6 of type 2³ and 6 of type 4·1². **None is a six-cycle**, and
+    the frame does not single out one involution (6 of the 10).
 
 **Theorem 3 (the 24-clock).**
 - (a) For the native charge-2 Wilson clock, L = 2 − λS − λ̄S⁻¹ on ℤ₂₄ with λ = e^{iqθ}, q = 2 and θ = 2π/φ²: since
@@ -119,11 +122,13 @@ the `s2.gate_a_frame_rule` table. Finally it conjugates A onto the engine's A5.
 **Theorem 2** is Part 3.
 - Aut(2I) is found by brute force. 2I = ⟨s, t⟩ with s of order 4 and t of order 6. Every image pair of the same orders
   is extended along a BFS word tree. Each extension is checked as a bijective homomorphism on all 240 Cayley edges.
-- Isometry membership is tested against the 14400 permutations of Part 2.
+- Isometry membership is tested against the 14400 permutations of Part 2, and the edge test runs directly on all 60
+  outer automorphisms.
 - (d) is a direct check on all 20 six-cycles and all 10 odd involutions. Group-theoretically, PGL(2,5) ≅ S5 acting on
   6 points sends a transposition to a type-2³ involution and a (3,2)-element to a six-cycle. A (3,2)-element is a
   transposition times a commuting 3-cycle, and C_A5((45)) contains exactly one C3.
-- (e) runs all 384 signed coordinate permutations after the coordinatewise Galois map.
+- (e) runs all 384 signed coordinate permutations after the coordinatewise Galois map. It counts the set-preserving
+  ones, then tests each of those for multiplicativity and anti-multiplicativity on all 14400 products.
 
 **Theorem 3** is Part 4.
 - λ ∉ ℝ, and L's off-diagonal arcs carry the labels λ and λ̄. So a permutation commutes with L iff it preserves the
@@ -174,6 +179,14 @@ six-cycle, PGL(2,5), outer automorphism, Aut(2I), Galois conjugate, 24-clock, Ho
 
 No archived or team record computes the action of the 600-cell isometries or of Aut(2I) on the six axes, or the shift
 and reversal action on T₀'s two order classes.
+
+## Correction (2026-12-13, same session, follow-up commit)
+
+The first push said the Galois map composed with a signed coordinate permutation "preserves 2I for exactly 24 of the
+384 choices". That was wrong. 192 choices preserve 2I as a set; 24 of them are multiplicative (12 automorphisms,
+12 anti-automorphisms), and those 24 are the ones the theorem uses. The certificate now executes the 192/24 split.
+It also now executes two statements the first push asserted without a direct check: the edge test for the 60 outer
+automorphisms, and the q ↦ aqb, b ∈ N(C10₀) form of the 1200-element stabiliser. No conclusion changes.
 
 ## What stays open
 
