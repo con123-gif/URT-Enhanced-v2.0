@@ -1,9 +1,17 @@
 # Claude team compute farm
 
-Updated 2026-12-07T09:08:56Z.
+Updated 2026-12-13T16:30:05Z.
 
 | Job | Lane | Status | Exit | Wall (s) | Finished | Question |
 |---|---|---|---|---|---|---|
+| `s3-p8kl-a1` | s3 | pass | 0 | 12904.6 | 2026-12-13T16:29:49Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a6` | s3 | pass | 0 | 12682.6 | 2026-12-13T16:26:03Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a3` | s3 | pass | 0 | 11403.8 | 2026-12-13T16:04:45Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a7` | s3 | pass | 0 | 9139.0 | 2026-12-13T15:27:03Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a5` | s3 | pass | 0 | 8546.2 | 2026-12-13T15:17:08Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a2` | s3 | pass | 0 | 8215.9 | 2026-12-13T15:11:31Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a8` | s3 | pass | 0 | 7843.6 | 2026-12-13T15:05:22Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a4` | s3 | pass | 0 | 7641.8 | 2026-12-13T15:01:57Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s4-pencil-jump-set-f` | s4 | pass | 0 | 26.0 | 2026-12-07T09:08:43Z | P4.3 (Lead directive 04:30, anti-grind): the exact jump set F = {tau : dim Lie{N_P + tau N |
 | `s1-pc4-c11-groebner` | s1 | timeout | None | 18000.0 | 2026-12-07T08:31:16Z | P1.4f(i): do C (charge conjugation) and C11-Q60 cut the 2-dim PC_4 families (farm s1-pc4-g |
 | `s1-pc4-groebner-dim` | s1 | pass | 0 | 1165.6 | 2026-12-06T23:53:18Z | P1.4e follow-up: the global Krull dimension of PC_4 (product compatibility on the charge + |
