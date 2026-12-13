@@ -1,0 +1,6 @@
+# Publication receipt
+- Report commit bdc0bc8a2a56fde9fab2ca447e3f8464e8d4a26a, blob bd86ad3c09a78a8f79e43d15fd75d3b048d6a1fb; read-back text equality verified.
+- Replay commit 18f56cfcfce6383544d93a0ed663aa6c75388152, blob 4d258469ddaf7056aa687b20b9c32eaed0f923da; read-back text equality verified, base64 length 43785 with 569 lines. Decoded archive expected SHA256 6060400c146ce93fbf591612c02b331c30671b3133598b178090286537130065.
+- Reproduce: base64 -d REPLAY.b64 > replay.tar.xz; verify SHA256; tar -xJf replay.tar.xz; see REPRODUCE.md. All code and executed stdout/JSON included; original source fetched by public pin. No private data bundled.
+- Run start 17:37:49 UTC, substantive execution through ~17:47:06 (557s wall proxy); report/checkpoint creation through 17:48:37 (648s elapsed proxy). Active research duration and 80% fraction not independently metered; ten-minute substantive-active criterion not demonstrated. No padding. Earlier timeouts and failed detuning attempts preserved, completed split calculations replace them.
+- Private archive, report and replay copy saved successfully. No physical gate promotion, no independent manager reproduction yet, no schedule changes, RH untouched.
