@@ -1,0 +1,5 @@
+# Publication verification
+
+Append-only run 20261213T132416Z. REPLAY.b64 commit c9bd74af4b7934614ca44fadc090bf6fd214e2a2, readback blob 38a6074b4551469cd1961e4e3184528d95083952 (identical text). Decoded tar.xz SHA256 d08785ff884e36e083491f7678efe2d4caeaf11a300169ce8b8deb570e3f8ade, 14752 bytes, checked independently after private checkpoint transfer. REPORT.md commit 3d9638fcffd30c0e7ed0672aa34fd5a8e2271496, readback blob 875b73093a4a8f8630494008b837c6d507abc901 (identical text). First REPORT attempt conflicted with concurrent branch advancement (HTTP 409); retried successfully without rewriting any file. No private source or identifiers in public archive. Private checkpoint backups succeeded. No physical gate promoted. RH untouched.
+
+Decode with `base64 -d REPLAY.b64 > replay.tar.xz`; check SHA256, extract `tar -xJf replay.tar.xz`, verify `sha256sum -c SHA256SUMS`, then use pinned public NOV7 and commands in REPORT.md. The run's last substantive executed test was 13:32:51 UTC, 515s wall proxy from pickup; actual active research not metered, ten active minutes not certified. No idle padding.
