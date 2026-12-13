@@ -1,0 +1,5 @@
+# Publication receipt — J1 20261213T180253Z
+- Replay commit f7a6f9c4ba84a7a72b4921f0f0e553f890bec38d, blob 487f7586ec27a86d9725eae24e5d8994a0f09151, exact Base64 readback verified; decoded archive expected SHA256 7d43c61e9dc1d9ae98d30606a40505b6aa868b2d8d1b0d45239ff09c334fc358.
+- Report commit ea6db756231a540fdaf756a8db7b5a4db9d6e49d, blob 9cea378236dd66cd4a9c24a6121ccd64d7114a68, exact text readback verified.
+- Private unique archive, replay text and report saved successfully. No private identifiers or original private source bytes published.
+- Manager review requested for both J1-COMPACT-NULL-SCREEN and J1-MIDPOINT. No physical gate promotion or independently reproduced physical breakthrough. Prior failed combined HMC and symbolic rank attempts recorded; repaired calculations ran. Last successful substantive calculation 18:10:22 UTC, elapsed proxy ~449 s from 18:02:53, active minutes not metered; ten-minute standard not demonstrated. Publication and preparation time excluded. RH archives and schedules unchanged.
