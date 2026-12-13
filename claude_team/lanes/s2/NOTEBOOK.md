@@ -33,41 +33,47 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.2 is delivered as ONE CLASSIFICATION (`s2.gate_a_moduli_space`, 2026-12-13, review pending), per
-  the LEAD DIRECTIVE of 12:10. Gate A now waits on Con (FT as a postulate or not; which of the four recorded
-  conditioning premises cuts D) and on P1 (c from the pole). No new single-slot sessions.
-- Last completed step: `s2.gate_a_moduli_space`, 2026-12-13 12:32.
-  - Sandbox: exit 0, 123 checks in 12.3 s. Of that, 11.6 s re-runs the archived Q65 certificate unmodified.
-  - `team_ci.py run --only` passes (12.6 s); `infra.team_structure` passes; the negative control (a pending result
-    cited as a proof support) exits 1.
-  - Team CI: run 49109984141 (commit 1a7fc2a) PASS; `s2.gate_a_moduli_space` pass in 13.89 s.
-- What it settles:
-  - M has nine slots: D, σ, c, T, m (the 24-clock mode, missing from the 12-04 M), n, ℛ, a, dt. Source weights and
-    chronology are functions on M.
-  - Every proof support is graded E, P, R or H, and the certificate audits the grades against `STATE.md`. The 14 pending
-    s2 results are context only.
-  - The established ledger couples only dictionary, lift and chronology. c and T are never selected, even
-    conditionally.
-  - New exact facts on the base slot (all 768 classes):
-    - ρ acts on the 6 pulled-back frame totals with orbits of sizes 1, 2, 3.
-    - FT (T_D = T₀) holds on 16 of the 96 Q24 orbits; inside B it holds on orbit 1 only.
-    - Orbits 3 and X pull back the same total T_a, and orbit 5 pulls back ρT_a. So ρ² preserves the frames on all of B
-      (FT₂, 384 classes).
+- Current target: P2.2, the base slot of M. RESUME item 1 of 12:32 ("is B ⊂ FT₂ structural?") is answered by
+  `s2.gate_a_ft2_not_rho2_symmetry` (2026-12-13 17:38, review pending). Gate A still waits on Con (FT as a postulate or
+  not; which of the four recorded conditioning premises cuts D) and on P1 (c from the pole). No new single-slot sessions.
+- Last completed step: `s2.gate_a_ft2_not_rho2_symmetry`.
+  - Sandbox: exit 0, 53 checks in 40.1 s, of which 14.5 s re-runs the archived Q65 certificate unmodified.
+  - `team_ci.py run --only` passes (38.96 s). Team CI: see the log entry.
+- What it settles (exact, all 768 classes):
+  - A, the obstruction. No recorded conditioning objective is invariant under D ↦ D∘ρ², or under the signed σ₁².
+    - Each premise's unique maximiser orbit is not ρ²-stable. Its ρ²-image is split 4 + 4 over two other Q24 orbits.
+    - Invariance counts: L₁, (L₁..L₃₀) and P(adm) 24 of 768; the evidence 128.
+    - ρ² does not preserve the Q24 partition (ρ³ does). The RESUME hypothesis is false as posed.
+  - B, a lemma. The digit action of the twirl group G_D is Stab_{A₆}(T_D). So FT₂ ⟺ ρ² lies in G_D's digit action.
+    FT is never a twirl symmetry, because ρ is odd.
+  - C. R acts on the totals as a transposition fixing T₀, T_a, T_b, T_c. FT₂ = the 48 single-total Q24 orbits on T₀,
+    T_a and T_b.
+  - D, a dead end. URT-edge mass does not separate FT₂: outside FT₂ it reaches 656, above orbit 1's 520.
+  - E, a classification. σ₀ and σ₁ are symmetries of no S_D. σ₀² is a symmetry on exactly the 24 ρ²-fixed classes,
+    all outside B. **σ₁² is a symmetry on exactly 24 classes: record orbits 1, 3 and 5.** X is excluded; its two-step
+    class symmetry has sign pattern 54, which is not a lift square.
 - Open uncertainty:
-  - Why does all of B lie in FT₂? It could be structural or a coincidence (48 of 96 orbits satisfy FT₂). Untested.
-  - ℛ is a lower bound only. T has no recorded cut.
-  - Fifteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
+  - Why do the conditionings pick σ₁²-symmetric orbits? The objectives are not σ₁²-invariant, so the reason is not a
+    symmetry.
+  - X's FT₂ has no lift reason yet.
+  - Sixteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
 - Pending jobs: none.
 - Next:
-  1. (One session, finite; Lead to confirm.) Is B ⊂ FT₂ structural? For each of the four recorded conditioning premises
-     (Q64 likelihood, Q65 n-step, Q65 admissibility-as-data, Q65 bridge), test whether its objective is invariant under
-     the two-step digit rotation ρ² acting on D (D ↦ D∘ρ²). If it is, then every maximiser's orbit is ρ²-stable, which
-     should force T_D ∈ {T₀, T_a, T_b}. Exact, on the engine's 768 twirls.
+  1. (One session, finite; Lead to confirm.) For each recorded premise, compare its maximum over the 24 σ₁²-symmetric
+     classes with its maximum over the other 360 FT₂ classes. That makes "three of four" a selection statement or
+     refutes it. Exact, from the engine's S_D. Also: does one of X's 16 tied lifts square to a symmetry of S_X?
   2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
      line table of `s2.gate_a_c_obstruction`.
-  3. W_sym's upper bound (the old Next 0) only if the Lead wants it. FT stays parked (Lead directive).
+  3. W_sym's upper bound only if the Lead wants it. FT stays parked (Lead directive).
 
 ## Ideas
+- New (from `s2.gate_a_ft2_not_rho2_symmetry`, Part E), for the Lead and the explorer. A candidate joint premise is
+  "lift covariance": the chronology is symmetric under the square of its own lift, P_σ² S_D P_σ²ᵀ = S_D.
+  - Exact facts: σ₁ gives exactly record orbits 1, 3 and 5 (24 classes); σ₀ gives exactly the 24 ρ²-fixed classes,
+    none in B. No S_D is symmetric under σ₀ or σ₁ themselves.
+  - It would cut D to three orbits and pair them with σ₁. It is a premise, not a result, and it does not reach X.
+  - Before adoption it needs a native reason, for example a time-reversal or clock-compatibility argument. Q104
+    records that σ₁⁶ is the complement.
 - New (from `s2.gate_a_base_slot_obstruction`), for the Lead, s4 and the explorer: the outer class of A5 appears on the
   Hopf carrier only as the Galois pair (W, W′) of 2I class sums (C_φ and C′: icosahedral vs complementary face
   systems F3 and F3ᶜ, 3 vs 3′). A "Galois-covariant" principle, such as a kinetic or time step that treats C_φ and C′
@@ -126,6 +132,21 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-13 17:38 UTC — s2 — P2.2 — OBSTRUCTION + CLASSIFICATION — B ⊂ FT₂ is not a ρ²-symmetry of the conditioning: no recorded objective is invariant under D ↦ D∘ρ² (or σ₁²), and no base orbit is ρ²-stable. FT₂ ⟺ ρ² lies in the twirl group's digit action (FT never does). The square of the selected lift σ₁ is a symmetry of S_D on exactly the record orbits 1, 3, 5
+- Task: s2 RESUME item 1 of 12:32, claimed by the 13:21 session, which stopped without output. No Lead run since had
+  confirmed or vetoed it. Read as: test the ρ²-invariance of every recorded conditioning objective exactly. When that
+  failed, test the signed rotation that the URT lifts induce. No new premise.
+- Statement: `results/2026-12-13_s2_gate_a_ft2_not_rho2_symmetry/RESULT.md`, Parts A–E, summarised in RESUME HERE.
+- Evidence: `s2.gate_a_ft2_not_rho2_symmetry`, executed in the sandbox: exit 0, 53 checks in 40.1 s (Q65 archived run
+  unmodified, 14.5 s). Exact: engine integer S_D, Fractions, integer combinatorics, ℚ(√5). `team_ci.py run --only`
+  passes (38.96 s). CI: see the follow-up line below.
+- Dead ends:
+  - The RESUME hypothesis (the objectives are ρ²-invariant) is false (Part A).
+  - URT-edge mass does not explain B ⊂ FT₂ (Part D).
+  - I first asserted that σ₀² is a symmetry of no S_D; it is one on 24 classes. Corrected before commit from the
+    computed count.
+- Next: compare each premise's maximum over the σ₁²-symmetric classes with its maximum over the rest of FT₂.
 
 ### 2026-12-13 12:32 UTC — s2 — P2.2 — CLASSIFICATION — Gate A moduli space M at proved strength: nine slots (D, σ, c, T, m, n, ℛ, a, dt) with graded supports; the record couples only dictionary, lift and chronology and never selects c or T; FT holds on 16 of 96 Q24 orbits and on orbit 1 only inside B, while ρ² preserves the frames on all of B
 - Task: LEAD DIRECTIVE 2026-12-13 12:10, read as follows. ONE CLASSIFICATION of M. Each slot gets its moduli at proved
