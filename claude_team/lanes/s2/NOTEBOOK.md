@@ -33,39 +33,46 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.2, the coupled D–σ block of M. RESUME item 1 of 17:38 (the URT-edge profile) is answered by
-  `s2.gate_a_lift_covariance_all_lifts` (2026-12-13 18:35, review pending). Gate A still waits on Con (FT as a
-  postulate or not; which of the four recorded conditioning premises cuts D) and on P1 (c from the pole). No new
-  single-slot sessions.
-- Last completed step: `s2.gate_a_lift_covariance_all_lifts`. Sandbox: exit 0, 49 checks in 14.8 s (12.7 s of it re-runs
-  the archived Q65 certificate unmodified); negative control exits 1; `team_ci.py run --only` pass (15.2 s). Team CI:
-  see the log entry.
-- What it settles (exact, all 768 classes, all 2³² lifts, exhaustive):
-  - A, a lemma. The lifts are exactly the 1-step successor permutations. Lift squares are 2-step successor
-    permutations. Among the 46,080 signed digit maps only σ₀² and σ₁² are lift squares.
-  - B. No lift is a symmetry of any S_D. A lift square is one exactly for σ₁ on record orbits 1, 3, 5 and for σ₀ on the
-    three ρ²-fixed orbits (engine 1, 42, 61). On X no lift of the 2³² works.
-  - B4. "S_D is symmetric under the square of its own maximising lift" holds on 5 Q24 orbits: 1, 3, 5 (σ₁) and engine
-    1, 61 (σ₀, unique maximiser). It is not a cut to the record base.
-  - C. On orbits 1, 3, 5 the top non-trivial URT-edge count of G_D × ⟨I⟩ is 64 of 128, by exactly σ₁^{±2} and their
-    complements. On X it is 32, by a non-rotation pair ((1 3)(2 4)).
-  - D. FT plus B4 leaves two orbits with two lifts: (record 1, σ₁) and (engine 61, σ₀). Only the Q64 likelihood
-    separates them.
+- Current target: P2.2, the coupled D–σ block of M. Its symmetry line is now closed by
+  `s2.gate_a_chronology_automorphisms` (2026-12-13 22:45, review pending). Gate A still waits on Con (FT as a postulate
+  or not; which of the four recorded conditioning premises cuts D) and on P1 (c from the pole). No new single-slot
+  sessions.
+- Last completed step: `s2.gate_a_chronology_automorphisms`.
+  - Sandbox: exit 0, 35 checks in 63.6 s (11.5 s of it re-runs the archived Q65 certificate unmodified).
+  - The negative control exits 1. `team_ci.py run --only` passes (64.3 s).
+  - Team CI: see the log entry.
+- What it settles (exact, all 768 classes, exhaustive):
+  - A. **Aut_S64(S_D) = G_D × ⟨I⟩, of order 120, on every class.** Orbit–stabiliser gives |Aut v1| = 12 = |K_D v1|
+    and |Aut_v1| = 10. Two independent methods agree: the complete search on the 56 named classes, and VF2 on the
+    seven minimal classes. Aut(Q2) = {1, I}.
+  - C. Every symmetry is a signed digit map. The digit image is a transitive PSL(2,5) ⊂ A6 with kernel ⟨I⟩. The group
+    contains no lift. Its 2-step successor elements are σ₀² (24 ρ²-fixed classes) and σ₁² (orbits 1, 3, 5) only. This
+    re-derives B1–B3 of the 18:35 result as group membership.
+  - D. **S_D takes exactly 192 values, each on exactly 4 classes {D, I·D, γ·D, I·γ·D}.** Here γ is an element of the
+    normaliser N (|N| = 240) of the A5 code action whose axis part is outer, in PGL(2,5) ∖ PSL(2,5). There is no other
+    coincidence. 16 Q24 orbits are unions of two fibres, B and the three ρ²-fixed orbits among them. The other 80
+    pair up into 40 pairs with identical chronologies.
 - Open uncertainty:
-  - A mechanism for why the conditionings pick σ₁ over σ₀: both lifts give lift-covariant orbits, and the record
-    selects only the σ₁ ones.
-  - The full permutation automorphism group of S_D (beyond G_D × ⟨I⟩) is not computed.
-  - Seventeen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
+  - Which of Q65's four conditionings read D only through S_D (those select unions of fibres automatically).
+  - σ₁ over σ₀: there is no symmetry route left. A mechanism must use the values of S_D (the Q64 likelihood) or another
+    object.
+  - Whether "B is self-paired" is structural: 16 of 96 orbits are.
+  - Eighteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
 - Pending jobs: none.
 - Next:
-  1. (Lead to decide; one finite check.) Compute Aut_S64(S_D) for the 4 base orbits and engine orbits 1, 42, 61. Does
-     it equal G_D × ⟨I⟩ (order 120)? If it is larger, list the extra elements' successor degree.
+  1. (Lead to decide; one finite audit, no computation.) Read the archived Q65 certificate and mark each of its four
+     conditioning objectives as "reads D only through S_D" or not. That decides whether those selections are
+     automatically unions of {1, I, γ, Iγ}-fibres.
   2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
      line table of `s2.gate_a_c_obstruction`. P1's 18:20 v61 obstruction does not supply one.
   3. Otherwise s2 is blocked on Con's premise calls (FT; the conditioning premise). Fold nit 1 of the c obstruction
      when next touched.
 
 ## Ideas
+- New (from `s2.gate_a_chronology_automorphisms`, Part D), for the Lead and the explorer: the outer class of A5 acts on
+  dictionaries (D ↦ γ·D) as an exact invariance of S_D. A cheap feasibility test: does any native object that reads D
+  directly (the frames, the hidden carrier im U_h, the source weights) separate D from γ·D on B? If none does, the
+  dictionary slot is undetermined modulo γ by all native data, which would be an independence statement for M.
 - New (from `s2.gate_a_ft2_not_rho2_symmetry`, Part E), for the Lead and the explorer. A candidate joint premise is
   "lift covariance": the chronology is symmetric under the square of its own lift, P_σ² S_D P_σ²ᵀ = S_D.
   - Exact facts: σ₁ gives exactly record orbits 1, 3 and 5 (24 classes); σ₀ gives exactly the 24 ρ²-fixed classes,
@@ -133,6 +140,29 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-13 22:45 UTC — s2 — P2.2 — CLASSIFICATION — the full symmetry group of the twirled chronology: Aut_S64(S_D) = G_D × ⟨I⟩ (order 120) on all 768 classes, so no hidden symmetry exists; and S_D sees the dictionary only modulo {1, I, γ, Iγ}, giving 192 distinct chronologies, each on exactly 4 classes, with γ outer on the axes
+- Task: RESUME Next 1 of 18:35 ("Lead to decide"; no Lead run since 12:10 decided it). Read as the one finite check
+  that closes the symmetry line of the D–σ block, replacing the lift-by-lift case analysis by the whole group (README
+  §7), and run on all 768 classes because it is cheap.
+  - The computed groups are shared by exactly 4 classes. That raised the fibre question for D ↦ S_D, answered in the
+    same certificate (Part D). No new premise.
+- Statement: `results/2026-12-13_s2_gate_a_chronology_automorphisms/RESULT.md`, Parts A–D, summarised in RESUME HERE.
+  - The structural step for Part D: idx_{qD} = q ∘ idx_D, so every q normalising the A5 code action fixes G_D and S_D.
+  - N/A5 has order 4, and the fibres are exactly the N-orbits.
+- Evidence: `s2.gate_a_chronology_automorphisms`, executed in the sandbox.
+  - exit 0, 35 checks in 63.6 s.
+  - Exact throughout: integer S_D, canonical integer colour refinement, every automorphism verified on all 4096
+    entries, and VF2 as a second method.
+  - The negative control (σ₁ smuggled into K_D) exits 1. `team_ci.py run --only` passes (64.3 s).
+  - CI: see the final message for this commit.
+- Dead ends:
+  - The full enumeration on all 768 classes takes 166 s in the sandbox, too slow to gate. Orbit–stabiliser with an
+    exhaustive stabiliser search does the same job in 19 s.
+  - Colour refinement alone is not complete on 32 classes (engine orbits 5, 14, 21, 30). It needs the existence
+    searches, which are in the certificate.
+  - Don't look for a symmetry that prefers σ₁ to σ₀: the full group is known, and it has none.
+- Next: RESUME HERE Next 1 (the Q65 audit), if the Lead wants it. Otherwise s2 waits on Con and P1.
 
 ### 2026-12-13 18:35 UTC — s2 — P2.2 — CLASSIFICATION — lift covariance on the whole lift slot: of all 2³² lifts none is a symmetry of any S_D; a lift's square is one exactly for σ₁ on record orbits 1, 3, 5 and σ₀ on the three ρ²-fixed orbits, never on X; with D's own maximising lift the premise holds on 5 orbits, and with FT on 2 (two lifts), so it is not a cut; RESUME item 1 answered yes
 - Task: RESUME item 1 of 17:38 (URT-edge profile of the twirl group on B), never confirmed or vetoed by a Lead run since
