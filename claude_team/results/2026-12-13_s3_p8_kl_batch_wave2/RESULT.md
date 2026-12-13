@@ -83,8 +83,10 @@ RESUME's THEOREM condition (all 22 jobs exit 0) is not met, so this is a COMPUTA
 
    with |U″| = 2039/20480. Before this wave it was |U′| = 257/1280 = 4112/20480. U″ has two kinds of piece:
    - [−107/128, −3/4] (1760/20480) is tiled exactly by the six running jobs `b4..b9`;
-   - the other five pieces (279/20480) are exactly the unpopped stacks of the five timed-out jobs. No queued team job
-     touches them.
+   - the other five pieces (279/20480) are exactly the unpopped stacks of the five timed-out jobs. Within the 22-job
+     batch, each lies only in its own timed-out job, so the batch leaves them open. At 22:42 UTC no team job file
+     touched them at all (sandbox run of the first version of the certificate; not a gating check, since a later
+     gap-fill would change it).
 4. **Observations (certified as facts about the logs; not proof steps).**
    - **The rest part saturates its cap near −9/10.** Every failure is the 4,000,000-box rest cap. The slab width
      needed shrinks as β falls:
@@ -154,7 +156,9 @@ The certificate (`certificate.py`, stdlib only) runs offline and checks six thin
   - the certified part of [−9/10, −1/2] matches item 2, ending in [−3/4, −1/2];
   - the five timeout gaps are exactly the unpopped stacks;
   - the six unrecorded batch jobs (`b4..b9`) tile [−107/128, −3/4];
-  - no other job file touches a gap.
+  - within the batch, each gap lies only in its own timed-out job.
+
+  The batch is read as its 22 named job files, not a glob, so jobs queued later cannot turn this check red.
 - **[6] Observations** of item 4: the cap saturation and the budget timeouts.
 
 ## Scope (the hypotheses this holds under)
@@ -199,6 +203,9 @@ The certificate (`certificate.py`, stdlib only) runs offline and checks six thin
 
   In total that is about 29 slabs, ≈ 1.2 × 10⁵ farm-seconds, in 10 jobs. If all of them and `b4..b9` exit 0, the
   RESUME THEOREM follows: the law holds by executed runs for every real β ∈ [−9/10, 8].
+
+  **Job ids for a gap-fill must not start with `s3-p8kl-`; use `s3-p8gap-*`.** Wave 1's gating check counts every
+  `s3-p8kl-*` job file (it expects 14 unrecorded) and would turn team CI red.
 - **Near −9/10 the archived test is at its cap.** The rest part used more than 94.7% of 4,000,000 boxes on every `c`
   slab, and the width it needs halves twice between −0.886 and −0.896. A finer cover of the first gap could still
   meet the cap. If it does, the job's own "not certified" lines say where.

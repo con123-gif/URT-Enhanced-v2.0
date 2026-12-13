@@ -346,23 +346,24 @@ open_by_job = {j: v["todo"] for j, v in REC.items() if v["status"] == "timeout"}
 gaps = sorted((v[-1][0], REC[j]["b"]) for j, v in open_by_job.items())
 check(gaps == U3_CLAIM[:5] and width(gaps) == F(279, 20480),
       "the five timeout gaps are exactly the unpopped stacks of b1, b2, c1, c2, c4 (279/20480)")
+# The batch is exactly these 22 job files (named, not globbed, so that jobs queued later -- a gap-fill must use
+# another prefix than s3-p8kl-, see RESULT.md -- cannot change this check).
+BATCH_JOBS = [f"s3-p8kl-{x}{k}" for x, n in (("a", 9), ("b", 9), ("c", 4)) for k in range(1, n + 1)]
 pending, allj = [], {}
-for p in sorted(JOBS.glob("s3-p8kl-*.toml")):
-    mm = CMD.match(tomllib.loads(p.read_text()).get("command", ""))
+for name in BATCH_JOBS:
+    mm = CMD.match(tomllib.loads((JOBS / f"{name}.toml").read_text()).get("command", ""))
     if mm:
-        allj[p.stem] = (F(mm.group(1)), F(mm.group(2)))
-        if p.stem not in REC and p.stem not in WAVE1_JOBS:
-            pending.append((F(mm.group(1)), F(mm.group(2)), p.stem))
-check(len(allj) == 22 and sorted(r[2] for r in pending) == [f"s3-p8kl-b{k}" for k in range(4, 10)]
+        allj[name] = (F(mm.group(1)), F(mm.group(2)))
+        if name not in REC and name not in WAVE1_JOBS:
+            pending.append((F(mm.group(1)), F(mm.group(2)), name))
+check(len(allj) == 22 and set(REC) | WAVE1_JOBS <= set(allj)
+      and sorted(r[2] for r in pending) == [f"s3-p8kl-b{k}" for k in range(4, 10)]
       and tiles([r[:2] for r in pending], F(-107, 128), F(-3, 4)),
       "of the 22 batch jobs, the six still unrecorded (b4..b9) tile [-107/128, -3/4] exactly")
-others = [p for p in JOBS.glob("*.toml") if p.stem not in allj]
-covers_gap = []
-for p in others:
-    mm = CMD.match(tomllib.loads(p.read_text()).get("command", ""))
-    if mm and any(not (F(mm.group(2)) <= g0 or F(mm.group(1)) >= g1) for g0, g1 in gaps):
-        covers_gap.append(p.stem)
-check(not covers_gap, "no other team job file touches a timeout gap (nothing is queued for them)")
+covers_gap = sorted(j for j, (s0, s1) in allj.items() if j not in open_by_job
+                    and any(not (s1 <= g0 or s0 >= g1) for g0, g1 in gaps))
+check(not covers_gap and all(any(allj[j][0] <= g0 and g1 <= allj[j][1] for g0, g1 in gaps) for j in open_by_job),
+      "within the batch, each timeout gap lies only in its own timed-out job: the batch leaves the five gaps open")
 
 # ------------------------------------------------------------------ [6] OBSERVATIONS
 print("[6] OBSERVATIONS (not proof steps)")

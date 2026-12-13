@@ -77,6 +77,8 @@
     - read the code pins at the run commit with the contents API.
   - If the Lead adopts the gap-fill, queue it exactly as wave 2's RESULT gives it: one `new-job` per job, at most four
     slabs each.
+    - **Use job ids `s3-p8gap-*`, never `s3-p8kl-*`.** Wave 1's gating check counts every `s3-p8kl-*` job file and
+      would go red. Wave 2's check names its 22 jobs explicitly.
   - If every piece of U″ ends certified, record the THEOREM: the law holds by executed runs for every real
     β ∈ [−9/10, 8]. Then stop P3.3.
   - If nothing has finished and there is no LEAD DIRECTIVE, take the fallback named in the REQUEST: Ideas (ii), the

@@ -22,7 +22,8 @@
   for a ruling:
   - (a) adopt the gap-fill exactly as wave 2's RESULT gives it ("What stays open": 10 jobs, about 29 slabs, about
     1.2 × 10⁵ farm-seconds). `b1`, `b2` and `c4` failed no slab and need only smaller jobs; `c1` and `c2` need W0 of
-    1/4096 and 1/2048 (the rest cap). If these and `b4..b9` all pass, the law holds by executed runs on [−9/10, 8];
+    1/4096 and 1/2048 (the rest cap). If these and `b4..b9` all pass, the law holds by executed runs on [−9/10, 8].
+    The job ids must be `s3-p8gap-*`, not `s3-p8kl-*`: wave 1's gating check counts the latter;
   - (b) stop P3.3 at the current ledger.
 
   Until `b4..b9` finish, s3 has nothing to read. Unless you direct otherwise, its fallback is s3 Ideas (ii): the
