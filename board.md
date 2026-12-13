@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T21:57:37Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T22:01:47Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -129,18 +129,18 @@ Paused: **False**
 | `s3-p8kl-a6` | s3 | pass | 12682.6 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a7` | s3 | pass | 9139.0 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a8` | s3 | pass | 7843.6 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-a9` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b1` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b2` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b3` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b4` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b5` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b6` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b7` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b8` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b9` | s3 | queued |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-c1` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-c2` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-c3` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-c4` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-a9` | s3 | pass | 6199.7 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b1` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b2` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b3` | s3 | pass | 19366.4 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b4` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b5` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b6` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b7` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b8` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b9` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c1` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c2` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c3` | s3 | pass | 18670.4 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-c4` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s4-pencil-jump-set-f` | s4 | pass | 26.0 s | 0 | P4.3 (Lead directive 04:30, anti-grind): the exact jump set F = {tau : dim Lie{N_P + tau N |
