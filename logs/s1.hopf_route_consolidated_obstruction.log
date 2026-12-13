@@ -1,0 +1,87 @@
+Part A: provenance of the cited checks
+  ok   A P1.4c: 2026-12-06_s1_hopf_c11_frame_section_scale holds certificate.py, RESULT.md and check.toml with id = s1.hopf_c11_frame_section_scale, problem = P1.4c, gating
+  ok   A P1.4d: 2026-12-06_s1_hopf_c_product_compatibility holds certificate.py, RESULT.md and check.toml with id = s1.hopf_c_product_compatibility, problem = P1.4d, gating
+  ok   A P1.4e: 2026-12-06_s1_hopf_general_lift_pc holds certificate.py, RESULT.md and check.toml with id = s1.hopf_general_lift_pc, problem = P1.4e, gating
+  ok   A P1.4f: 2026-12-07_s1_hopf_fibre_star_c3 holds certificate.py, RESULT.md and check.toml with id = s1.hopf_fibre_star_c3, problem = P1.4f, gating
+  ok   A P1.4g: 2026-12-07_s1_hopf_pc4_c_real_points holds certificate.py, RESULT.md and check.toml with id = s1.hopf_pc4_c_real_points, problem = P1.4g, gating
+  ok   A P1.4h: 2026-12-07_s1_hopf_joined_c10_c12_c13 holds certificate.py, RESULT.md and check.toml with id = s1.hopf_joined_c10_c12_c13, problem = P1.4h, gating
+  ok   A P1.4i: 2026-12-07_s1_hopf_central_element_c10 holds certificate.py, RESULT.md and check.toml with id = s1.hopf_central_element_c10, problem = P1.4i, gating
+  ok   A P1.4j: 2026-12-13_s1_hopf_h64_weight_classes holds certificate.py, RESULT.md and check.toml with id = s1.hopf_h64_weight_classes, problem = P1.4j, gating
+  ok   A P1.4k: 2026-12-13_s1_hopf_h64_cap_degree1 holds certificate.py, RESULT.md and check.toml with id = s1.hopf_h64_cap_degree1, problem = P1.4k, gating
+Part B: re-execution of the branch-deciding certificates (fast set)
+  --   B P1.4c (s1.hopf_c11_frame_section_scale) not re-run here (slow); it is a gating team-CI check of its own; use --full
+  --   B P1.4d (s1.hopf_c_product_compatibility) not re-run here (slow); it is a gating team-CI check of its own; use --full
+  --   B P1.4e (s1.hopf_general_lift_pc) not re-run here (slow); it is a gating team-CI check of its own; use --full
+  --   B P1.4f (s1.hopf_fibre_star_c3) not re-run here (slow); it is a gating team-CI check of its own; use --full
+  ok   B P1.4g (s1.hopf_pc4_c_real_points) re-executed: exit 0, 12 checks (pinned 12), 0 FAIL lines, 1.5 s
+  ok   B P1.4h (s1.hopf_joined_c10_c12_c13) re-executed: exit 0, 20 checks (pinned 20), 0 FAIL lines, 9.4 s
+  ok   B P1.4i (s1.hopf_central_element_c10) re-executed: exit 0, 29 checks (pinned 29), 0 FAIL lines, 2.0 s
+  ok   B P1.4j (s1.hopf_h64_weight_classes) re-executed: exit 0, 51 checks (pinned 51), 0 FAIL lines, 3.4 s
+  ok   B P1.4k (s1.hopf_h64_cap_degree1) re-executed: exit 0, 59 checks (pinned 59), 0 FAIL lines, 3.7 s
+Part C1: the central element eps = (2 pi/12)(1,...,1) of U(1)^12 on the charged sheets
+  ok   C1 eps acts on sheets 2, -2, 4, -4 by the turns 1/6, 5/6, 1/3, 2/3: non-trivial and pairwise distinct
+Part C2: H64 codes under the native A5 (engine), charge lattices and eps-phase sets (compact torus)
+  ok   C2 60 rotations act faithfully on the 12 vertices and on the 64 axis codes
+  ok   C2 the code action is the vertex action on the chosen 6-sets (all 60 x 64 pairs)
+  ok   C2 the 64 codes form 4 orbits, 12 + 12 + 20 + 20
+  ok   C2 orbit of size 20: every stabiliser has order 3 and vertex orbits (3, 3, 3, 3); charge lattice 3Z
+  ok   C2 orbit of size 12: every stabiliser has order 5 and vertex orbits (1, 1, 5, 5); charge lattice 1Z
+  ok   C2 orbit of size 20: every stabiliser has order 3 and vertex orbits (3, 3, 3, 3); charge lattice 3Z
+  ok   C2 orbit of size 12: every stabiliser has order 5 and vertex orbits (1, 1, 5, 5); charge lattice 1Z
+  ok   C2 im U_h (the hidden 8) is supported exactly on the 40 C3-codes (engine uh_support)
+  ok   C2 a C3-code's stabiliser fixes no vertex; a cap/anti-cap code's C5 fixes exactly one antipodal pair {c, -c}, and the code holds exactly one of the two (its centre c(x))
+  ok   C2 indicator grading w(x) = 1_x: every code has charge 6 (and it is covariant by the code-action check above)
+  ok   C2 eps-phase sets: hidden 8 {0}; C3-codes {0, 1/4, 1/2, 3/4}; indicator {0, 1/2}
+  ok   C2 hidden 8 (P1.4i item 1: constant weights, 12Z): disjoint from the sheet phases, so eps kills every coupling into +-2, +-4
+  ok   C2 C3-codes (3Z): disjoint from the sheet phases, so eps kills every coupling into +-2, +-4
+  ok   C2 indicator grading (6Z): disjoint from the sheet phases, so eps kills every coupling into +-2, +-4
+  ok   C2 cap/anti-cap codes (Z): phases contain every sheet phase, so eps does not obstruct
+Part C3: covers R^12/Lambda_d between U(1)^12 (d = 1) and R^12/Lambda_6, Lambda_d = {k : sum k = 0 mod d}
+  ok   C3 escapes admitted (A: c_n = -n/12, B: w = +-1/6) by d = 1, 2, 3, 6: {1: (False, False), 2: (False, False), 3: (False, False), 6: (True, True)}; only the 6-fold cover
+  ok   C3 the characters of R^12/Lambda_6 are Z^12 + (1/6)Z(1,...,1): a lone 1/6 is not one, 1/6 (1,...,1) + e_0 is
+  ok   C3 Lambda_6 lies in every Lambda_d with d | 6 (so these are exactly the intermediate covers)
+Part C4: C3 (P1.4f's reading T sigma(t) = R_(z^(kt)) T, k != 0, 5 mod 10) with charge conjugation C
+  ok   C4 R_(z^k) has 4 distinct eigenvalues on the sheets 2, -2, 4, -4 iff k != 0, 5 (V_n: f(qz^k) = zeta^(-nk) f(q))
+  ok   C4 every C3 lift lands in at most 2 sheets (P1.4f item 2, re-enumerated)
+  ok   C4 with C a non-zero C3 lift lives on exactly one charged pair {+-2} or {+-4}: it never feeds both |n| = 2 and 4
+  ok   C4 the literal C3 (charge-2 source into sheet 2 only) is a C3 lift that C kills
+Part D: the branch table
+  ok   D every compact-torus source action (hidden 8; H64 indicator, code-monomial, centre, other, non-monomial) has a row
+  ok   D every cover-branch source action has a row
+  ok   D the C3/PC axis on the cover's linear lifts has one row per constraint set: C3+PC4, C3+PC_all, PC_all, PC4, C3, none
+  ok   D EMPTY is monotone along the C3/PC axis (no stronger set is non-empty while a weaker one is empty)
+  ok   D every decided row cites at least one registered, gating check from Part A
+  ok   D every OPEN row carries a next concrete attempt
+  ok   D verdicts are drawn from EMPTY / FINITE / FAMILY / OPEN (plus V0's C10 statement); the compact H8 row is EMPTY
+  ok   D OBSTRUCTION (table consistency): every row closed under C10, C11-Q60 and C13 is EMPTY or a FAMILY with the coupling g (C12) free (V3, V4, V6, by P1.4h); K5 is a FAMILY under C10 + A5 with C11-C13 still to impose
+
+BRANCH TABLE (K = compact U(1)^12, integral charges; Cov = 6-fold cover R^12/Lambda_6).  C and C11-Q60 are
+imposed on every 'linear lifts' row, with the cover's matter shift c_n = -n/12 (P1.4h); the C3/PC column applies
+only there.  A row with NEXT is not closed.
+id  G    source action                                C3/PC         verdict  checks | scope
+K1  K    H8                                           -             EMPTY    P1.4i | lifts: -; every degree, any F (polynomial or not, link-dressed or not)
+K2  K    H64/indicator                                -             EMPTY    P1.4j | lifts: -; every degree: monomials executed; non-polynomial F by a text step (eps^2)
+K3  K    H64/monomial: C3-codes                       -             EMPTY    P1.4j | lifts: -; every degree on the 40 C3-codes (hidden 8 included): every F_n monomial needs a cap/anti-cap variable
+K4  K    H64/monomial: link-free degree 1             -             EMPTY    P1.4k | lifts: -; every code-monomial grading, every integral c_n, linear or antilinear, all 240 identifications
+K5  K    H64/centre: degree 1, link order <= 2        -             FAMILY   P1.4k | lifts: -; under C10 + A5 only: covariant iff Q = n, c_n = 0; per sheet 3 complex couplings (g1 line, g2/g2' plane), 2 vacuum-visible; C10 and A5 fix none; C11, C12, C13 not imposed; NEXT: C11 on the centre-graded span (T1'T1 in End_A5(C[cap]) = C^4: at a = 0 the A5-invariant cap vector feeds no sheet) and the pole C13
+K6  K    H64/centre: degree >= 2 or link order >= 3   -             OPEN     - | lifts: -; not built; NEXT: C11 on the centre-graded span (T1'T1 in End_A5(C[cap]) = C^4) and the pole (C13), then degree 2
+K7  K    H64/other monomial gradings: link-dressed    -             OPEN     P1.4j | lifts: -; single-monomial criterion only (charge matching sum W = n, P1.4j item 6); A5 assembly not built; NEXT: assemble the rank-4 cap gradings (a e_c + b e_-c + c' N(c) + d' N(-c)) as P1.4k did for the centre
+K8  K    H64/non-monomial gradings                    -             OPEN     P1.4j | lifts: -; characters only: each Ind_C5(lambda != 1), Ind_C3(lambda != 1) holds chi_4 once and fits in H64; dihedral types not enumerated; NEXT: enumerate the D3, D5, V4 weight-orbit types; ask whether U_h, M or the Hopf fibre defines a torus action with an Ind_C5(lambda_n) cap part
+V0  Cov  H8                                           -             C10 SAT  P1.4i,P1.4h | lifts: -; C10 is satisfiable: escapes A (c_n = -n/12, inert source) and B (w = +-1/6, integral matter) are characters of R^12/Lambda_6 and of no smaller cover (C3 here)
+V1  Cov  H8: linear lifts                             C3+PC4        EMPTY    P1.4f | lifts: T = 0; C3 confines T to <= 2 sheets, where PC4 has only T = 0
+V2  Cov  H8: linear lifts                             C3+PC2+PC4    EMPTY    P1.4f | lifts: T = 0; a fortiori from V1
+V3  Cov  H8: linear lifts                             PC2+PC4       FAMILY   P1.4e,P1.4h | lifts: FINITE: 0 and the 20 pullbacks; lifts complete (zero-dim Groebner, 21 standard monomials), all c = d/6, 4 free Z5-orbits; C13 cuts nothing (lift-independent pole); C12 = g free
+V4  Cov  H8: linear lifts                             PC4           FAMILY   P1.4g,P1.4h,P1.4f | lifts: >= 70 lifts (14 C-real Z5-orbits); certified: 14 orbits, c/d in {1/6, 0.26506.., 0.10625.., 0.019835..} at least; finiteness only in a sandbox Groebner run (P1.4f item 4, not gated; farm job timed out); g free
+V5  Cov  H8: linear lifts                             C3            OPEN     P1.4f | lifts: on one pair {+-2} or {+-4} (C4 here); C3 + C confine T to one charged pair; C11-Q60 and C13 on that pair not executed; NEXT: impose C11-Q60 (a = b = d/c, s = 0) on T = T_n + T_-n for each sigma of P1.4f's reading, then C13
+V6  Cov  H8: linear lifts                             none          FAMILY   P1.4c,P1.4d | lifts: FAMILY: (c, lambda) = (d/(6s^2), s); the 2I metric c is free; C picks t = 0 on the per-sheet frame segment; g free
+V7  Cov  H8: (1,1,2,2) class, w = +-1/6               -             OPEN     P1.4i | lifts: 2 + 3 coefficients; C10-covariant; C11, C13, PC not imposed; Q55's transport T2(a) not built; NEXT: build the gauge transport T2(a) (w = 1/6) and impose C11, C13 on the 2 + 3 coefficients
+V8  Cov  H64/monomial: link-free degree 1             -             EMPTY    P1.4k | lifts: -; TEXT: P1.4k item 4's proof uses c_n only through the A5-fixed vector c_n(1,...,1), so it holds for real c_n; executed support P1.4k E1-E3 (integral |c_n| <= 3)
+V9  Cov  H64/all other gradings and degrees           -             OPEN     - | lifts: -; the fractional shifts remove eps; nothing classified; NEXT: the cover's weight classes on H64 (P1.4j with Z^12 + (1/6)Z(1,...,1) weights)
+
+OBSTRUCTION CERTIFIED (45 checks, 20.4 s), executed:
+(1) compact torus: the hidden 8, the indicator grading and every C3-code channel are EMPTY at every degree, and
+    no code-monomial grading has a link-free degree-1 coupling; the centre-graded cap channel is a FAMILY under
+    C10 + A5 (3 free complex couplings per sheet at link order <= 2, C11-C13 not imposed); the rest is OPEN;
+(2) 6-fold cover: C10 is satisfiable only at d = 6 among d | 6; C3 + PC is EMPTY, PC_all leaves 20 lifts and a
+    free g, PC4 leaves >= 70 lifts with the 2I metric unfixed, neither leaves c free; C3 alone is OPEN (one pair);
+(3) no closed branch gives a unique map with fixed normalisation: each is EMPTY or keeps C12 (g) free.

@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T12:21:29Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T12:23:30Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,8 +19,8 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
-| s1 | working since 2026-12-13T12:07:14Z | per the LEAD DIRECTIVE of 2026-12-13 08:30 (it arrived during the P1.4k session and overrides the P1.4l plan), | 2026-12-13 08:24 UTC — s1 — P1.4k — CLASSIFICATION + OBSTRUCTION — no link-free degree-1 coupling of H64 into the charged sheets for any cod |
-| s2 | idle | the base slot is now consolidated (`s2.gate_a_base_slot_obstruction`, 2026-12-13). FT waits on Con | 2026-12-13 08:35 UTC — s2 — P2.3 — OBSTRUCTION — base slot consolidated: Q55's Hopf Wilson kinetic W has triangle trace −14 exactly on the h |
+| s1 | idle | the Y₁ LEMMA adopted by the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9 | 2026-12-13 12:20 UTC — s1 — P1.4 — OBSTRUCTION — the Hopf route consolidated (P1.4a–k): one branch table keyed to Con's datum; no closed bra |
+| s2 | working since 2026-12-13T12:21:22Z | the base slot is now consolidated (`s2.gate_a_base_slot_obstruction`, 2026-12-13). FT waits on Con | 2026-12-13 08:35 UTC — s2 — P2.3 — OBSTRUCTION — base slot consolidated: Q55's Hopf Wilson kinetic W has triangle trace −14 exactly on the h |
 | s3 | working since 2026-12-13T08:36:36Z | **P3.3**, directive item 3. Queue the remaining β-slabs of the P/8 KL law as **one** farm batch, queued | 2026-12-07 08:47 UTC — s3 — P3.2d — OBSTRUCTION — the chain-normalisation postulate (CN) is not single-valued for κ_J (60, 60/|a|, 60/|a|²;  |
 | s4 | idle | P4 (c), generation of the colour su(3). `s4.centraliser_w_colour_3form` Th 4 shows that 𝔤₃′ is exactly | Superseded RESUME (2026-12-07 09:06), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-07 09:23 UTC — redteam — P1.2/P1.3 — REVIEW — the s1 v61 chain (site_matter_factor → link_dressed_deformations → wilson_family_pole  |
@@ -34,6 +34,7 @@ Paused: **False**
 | `2026-12-13_s4_centraliser_w_colour_3form` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s2_gate_a_ft_native_six_cycle` | s2 | P2.3 | obstruction | partial (Lead review 2026-12-13 08:30, `REVIEW.md`, check `lead.review_s2_ft_native_six_cycle`: Th 1(a)–(d), 2(a)–(d), 3(a)–(c) agreed; 2(e), 3(d), 4 not re-derived; 1 nit, no statement change) | ✅ pass |
 | `2026-12-13_s2_gate_a_base_slot_obstruction` | s2 | P2.3 | obstruction | pending | ✅ pass |
+| `2026-12-13_s1_hopf_route_consolidated_obstruction` | s1 | P1.4 | obstruction | pending | ✅ pass |
 | `2026-12-13_s1_hopf_h64_weight_classes` | s1 | P1.4j | classification | pending | ✅ pass |
 | `2026-12-13_s1_hopf_h64_cap_degree1` | s1 | P1.4k | classification | pending | ✅ pass |
 | `2026-12-13_lead_review_s2_gate_a_ft_native_six_cycle` | lead | P2.3 | review | n/a (this is the review) | ✅ pass |
