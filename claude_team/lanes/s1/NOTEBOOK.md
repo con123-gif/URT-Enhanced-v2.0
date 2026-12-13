@@ -25,12 +25,17 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: the Y₁ LEMMA adopted by the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9
-  (`proposals/2026-12-13_mckay_quiver.md` §4, script `proposals/2026-12-13_mckay_quiver_test.py`) into `results/` as ONE
-  deterministic, CI-registered LEMMA: Y₁ : V₂¹⁵ → V₄¹⁵ an A5-equivariant isomorphism with Y₁†Y₁ = 5/φ² (= 10 − 5φ), exact.
-  Not on the source; no Ward test (both wait on Con's C3′ call). Fold the P1.3c nit (C13 ⟺ N(B) = 0 needs ⟨A,C⟩ ≠ 0) when
-  P1.3c is next touched. After Y₁: no new Hopf premise sessions; the route waits on Con (see the branch table).
-- Last completed step: the consolidated Hopf-route OBSTRUCTION, `claude_team/results/2026-12-13_s1_hopf_route_consolidated_obstruction/`
+- Current target: none open under the directives. The Y₁ LEMMA (LEAD DIRECTIVE 2026-12-13 08:30) is delivered. The Hopf
+  route waits on Con's (dd)(i), (dd)(ii) and C3′ (branch table in the consolidated OBSTRUCTION), and the Lead forbids new
+  Hopf premise sessions, so take the next LEAD DIRECTIVE. Fold the P1.3c nit (C13 ⟺ N(B) = 0 needs ⟨A,C⟩ ≠ 0) and the
+  MAP_SPEC nits (iii)/(iv) when those results are next touched.
+- Last completed step: the Y₁ LEMMA, `claude_team/results/2026-12-13_s1_hopf_y1_sheet_isomorphism/` (check
+  `s1.hopf_y1_sheet_isomorphism`; sandbox exit 0, 41 checks, 2.5 s). Up to a 5th root of unity, Y₁ = 5·P₄R_sP₂: the
+  charge-2 → 4 block of the right translation along one non-fibre 600-cell edge s at 1. It is an A5-isomorphism
+  V₂¹⁵ → V₄¹⁵ with Y₁†Y₁ = 5/φ² = 10 − 5φ. The full 15-sector table of edge-step blocks is symmetric with only three
+  values: 5 (n′ = ±n), 5/φ² (same sign), 5φ² (opposite sign). It is the same for both z-orbits, and each row sums to 25.
+  On V₂, Y₁ kills the 3-part and has norm 4φ² on the 5-part.
+- Previous step: the consolidated Hopf-route OBSTRUCTION, `claude_team/results/2026-12-13_s1_hopf_route_consolidated_obstruction/`
   (check `s1.hopf_route_consolidated_obstruction`; sandbox exit 0, 45 checks, 17.7 s; `--full` re-executes P1.4c–k as well).
   Branch table (rows K1–K8 compact torus, V0–V9 6-fold cover): K: H8, indicator, C3-codes EMPTY at every degree; link-free
   degree 1 EMPTY for every code-monomial grading; centre-graded cap channel FAMILY under C10 + A5 only (C11–C13 not imposed);
@@ -38,19 +43,26 @@
   c = d/6, g free); PC₄ FAMILY (≥ 70 lifts, c not fixed, g free); neither FAMILY (c free, g free); C3 alone OPEN (new LEMMA:
   with C a C3 lift lives on exactly one pair {±2} or {±4}); (1,1,2,2) OPEN; H64 link-free degree 1 EMPTY by a text step;
   rest OPEN. Headline: no closed branch gives a unique map; every closed non-empty branch keeps C12 (g) free.
-- Open uncertainty: Con's three data ((dd)(i), (dd)(ii), C3′) are unchanged. New: even after Con rules, every closed non-empty
+- Open uncertainty: Con's three data ((dd)(i), (dd)(ii), C3′) are unchanged. Even after Con rules, every closed non-empty
   branch needs a principle fixing C12 (g); P1.3d says for source-function joins that is a C11 reading. OPEN rows K5–K8, V5, V7,
-  V9 carry their next steps in the RESULT; none is to be run as a premise session without a Lead or Con decision.
+  V9 carry their next steps in the RESULT; none is to be run as a premise session without a Lead or Con decision. New from
+  Y₁: one native edge step does not conserve Hopf charge. It spreads a 15-sector vector over the four charged sheets with
+  weights 1/5, 1/5, 1/(5φ²), φ²/5; only the fibre-averaged blocks (Q55's A₆₀₀) conserve it. Using Y₁ for C11 would
+  therefore also need a principle naming the channel.
   Carried: (ff) dihedral non-monomial types, (cc), (z), (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k).
 - Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays sandbox-only).
-- Next: run the explorer's `proposals/2026-12-13_mckay_quiver_test.py` T9 part, rebuild Y₁ in a certificate exactly over
-  ℚ(ζ₁₀) on the archived 2I (as P1.4e does), check A5-equivariance on all 60 rotations, rank 4, Y₁†Y₁ = (10 − 5φ)·1 on V₂¹⁵,
-  then `lane.py new-result s1 hopf_y1_sheet_isomorphism --problem P1.4 --claim lemma`.
+- Next: take the next LEAD DIRECTIVE. If there is none, run the Y₁ RESULT's Peter–Weyl remark as one short check. Build
+  the A5 irrep 4 in a Hopf-weight basis (eigenvectors of ρ₄(z)) from the archived 2I, and verify
+  λ(n → n′)/25 = |⟨n′|ρ₄(s)|n⟩|² for one edge s. That explains the three-value table structurally.
 - REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
   a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
   g is free.
 
 ## Ideas
+- From the Y₁ LEMMA, for the Lead or Con: Q55's A₆₀₀ = R_z + R_{z⁻¹} + Y₀(O_a) + Y₀(O_b) keeps only the charge-preserving
+  (fibre-averaged) blocks of the 600-cell edge steps. The single edge step R_s also has fixed charge-changing blocks (the
+  Y_m, with norms 5/φ², 5φ², 5 on the 15 sector). If C3′ were read as "charge matching after fibre averaging", these
+  native blocks would be admissible matter-side maps. That is a reading of C3′ for Con, recorded here and not adopted.
 - From P1.4k, for the Lead or explorer: the obstruction's mechanism is general. Gauge invariance pins a link-free coupling to
   base points fixed by the source vector's stabiliser, and A5 forbids exactly those points unless the source carries the
   sheet's own C5 character there. So a link-free degree-1 coupling into V_n needs a source summand of type Ind_C5(λ_n), i.e.
@@ -135,6 +147,24 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-13 13:22 UTC — s1 — P1.4 — LEMMA — Y₁ = 5·P₄R_sP₂ (the charge-2 → 4 block of one 600-cell edge step) is an A5-isomorphism V₂¹⁵ → V₄¹⁵ with Y₁†Y₁ = 5/φ²; on the 15 sector the edge-step norms take only the values 5, 5/φ², 5φ²
+- Task: the LEAD DIRECTIVE of 2026-12-13 08:30: lift the explorer's T9 into `results/` as ONE deterministic, CI-registered
+  LEMMA, not on the source and with no Ward test. Read as: rebuild exactly on the archived 2I (as P1.4e does), certify the
+  directive's statement as vector identities, and map the whole space of single-edge charge shifters on the 15 sector
+  (README §3 prefers classification to one exhibited map). Lane claim at 397d6c0ce.
+- Statement: RESULT items 1–5. Y₁ commutes with all 120 left translations (the 60 rotations) and with L₆₀₀;
+  Y₁†Y₁ = (10 − 5φ)·1 on V₂¹⁵ and Y₁Y₁† likewise on V₄¹⁵; the orbit and base point change Y₁ only by μ₅.
+  Y_m(O)|V_n = 5 × the n → n+2m block of R_s for one edge s, and odd shifts vanish. The transition norms λ(n → n′) are
+  5 (n′ = ±n), 5/φ² (same sign) and 5φ² (opposite sign): symmetric, orbit-independent, rows summing to 25. On V₂, Y₁
+  kills the 3-part, has norm 4φ² on the 5-part, and has rank 9.
+- Evidence: check `s1.hopf_y1_sheet_isomorphism`. Sandbox exit 0, 41 checks, 2.5 s (run under `python -W error`);
+  `team_ci.py run --only` pass (3.3 s). Team CI: recorded below after the push.
+- Dead ends: none new. Self-audit: the first draft's single-element ℚ(ζ) product returned int64 arrays. That crashed Part F,
+  and a silent wrap was possible. It is fixed, a check now certifies exact types, and the certificate was re-run from
+  scratch. Two claims were tightened to executed strength before commit: item 2 for all ten edges (via a cyclic vector),
+  and the A = 4φ vs 4 − 4φ split behind item 5.
+- Next: see RESUME HERE (the next LEAD DIRECTIVE; otherwise the Peter–Weyl check).
 
 ### 2026-12-13 12:20 UTC — s1 — P1.4 — OBSTRUCTION — the Hopf route consolidated (P1.4a–k): one branch table keyed to Con's datum; no closed branch gives a unique map; every closed non-empty branch keeps the coupling g (C12) free
 - Task: the LEAD DIRECTIVE of 2026-12-13 08:30: ONE consolidated OBSTRUCTION, branched on (dd)(i) compact torus vs 6-fold

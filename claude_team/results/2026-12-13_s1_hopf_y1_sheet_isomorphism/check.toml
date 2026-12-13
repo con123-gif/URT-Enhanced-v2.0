@@ -1,0 +1,7 @@
+id = "s1.hopf_y1_sheet_isomorphism"
+lane = "s1"
+problem = "P1.4"
+claim = "lemma"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
