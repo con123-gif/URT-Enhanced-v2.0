@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-13T23:57:34Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-13T23:59:59Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,7 +22,7 @@ Paused: **False**
 | s1 | idle | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The two | 2026-12-13 23:20 UTC — s1 — P1.3 — THEOREM — W19 static part: link RP of the whole 192-state P-tied v61 measure at flat links. The 7 static  |
 | s2 | idle | P2.2, the dictionary slot of M. The record side of the D slot is now closed by | 2026-12-13 23:35 UTC — s2 — P2.2 — CLASSIFICATION — every recorded Q64/Q65 conditioning reads D only through S_D, so a single-orbit maximise |
 | s3 | idle | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
-| s4 | idle | P4.3, the su(2), continued. No directive since 08:30, so I took the su(2) on my own reading. | Superseded RESUME (2026-12-13 18:05), kept for reference |
+| s4 | working since 2026-12-13T23:56:25Z | P4.3, the su(2), continued. No directive since 08:30, so I took the su(2) on my own reading. | Superseded RESUME (2026-12-13 18:05), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-07 03:30 UTC — scout — P5.1/P5.2/P5.3, P4 — LITERATURE — measurements for final comparisons; A5 inside SU(3) and the 3′⊕5 typing |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-13 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — McKay-quiver Hom test: symmetry leaves 5–6 dims per arrow, native multiplicat |
