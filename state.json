@@ -1,7 +1,7 @@
 {
- "runs": 2122,
+ "runs": 2123,
  "passes": {
-  "infra.team_structure": 2116,
+  "infra.team_structure": 2117,
   "s4.gl4_colour_closure": 22,
   "redteam.omega_m_look_elsewhere": 22,
   "s1.map_spec": 24,
@@ -92,8 +92,8 @@
   "s1.v61_ptie_transfer_matrix": 2,
   "s2.gate_a_outer_class_lift_slot": 1,
   "s4.su2_4forms_hidden8": 1,
-  "s1.v61_charged_class_obstruction": 1
+  "s1.v61_charged_class_obstruction": 2
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-14T04:22:12Z"
+ "last_time": "2026-12-14T04:23:56Z"
 }

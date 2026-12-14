@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T04:22:12Z",
- "run_id": "49211674775",
- "sha": "6ca920355d4168d5d9e94268148240b04188b011",
+ "time": "2026-12-14T04:23:56Z",
+ "run_id": "49211917213",
+ "sha": "70703e07a9085f15150cf445cca59fff39e93611",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.07,
+   "wall": 0.04,
    "tail": "team structure: 8 lanes, 92 checks, 27 jobs, 0 violations",
-   "run_id": "49211674775",
+   "run_id": "49211917213",
    "carried": false
   },
   {
@@ -461,9 +461,9 @@
    "folder": "claude_team/results/2026-12-14_s1_v61_charged_class_obstruction",
    "status": "pass",
    "returncode": 0,
-   "wall": 1.83,
+   "wall": 1.16,
    "tail": "ok  : for |n| <= 96 an invariant integer vector with sum n exists only at n in {0, +-48, +-96}\nok  : in particular: none with sum +-2 or +-4 (one or two pairings); with sum 0 only the zero vector (bilinears)\n== Part D: the range-<=1 pairing and bilinear classes, exhaustively; weight bookkeeping ==\nok  : site pairs at range <= 1: 48 on-site + 456 neighbour pairs\nok  : pairing monomials (3120 site/orientation/dressing cases; spinor labels do not change charges): every sum is +-2\nok  : none of the 1008 distinct pairing site-charge vectors is translation-invariant\nok  : bilinears: 1825 distinct site-charge vectors, all with sum 0; the only invariant one is 0 (gauge-invariant)\nok  : weight bookkeeping: sum_x w(mu)_x = (p - q) q_y for all 1116 multidegrees tested (m = 1, 2: p + q <= 5; m = 8: <= 3)\n== Part E: teeth (each hypothesis is needed) and the surviving lattice ==\nok  : drop Hypothesis L: k = 2 e_x0 gives a gauge-covariant charged term (weight 2 e_x0 + matter charge -2 e_x0 = 0)\nok  :   its charge vector has a translation orbit of 48: the term breaks Hypothesis L (a declared localisation)\nok  : drop local covariance: sum_x psibar_x1 psibar_x2 is translation-invariant with total charge -2, but its 48 monomials carry 48 distinct site-charge vectors (global U(1) only)\nok  :   q_y = 2: the least |p - q| with 48 | (p - q) q_y is 24; then |n_F| = 48 = 48 |w0| fermion fields at least\nok  :   q_y = 1: the least |p - q| with 48 | (p - q) q_y is 48; then |n_F| = 48 = 48 |w0| fermion fields at least\nok  :   q_y = 4: the least |p - q| with 48 | (p - q) q_y is 12; then |n_F| = 48 = 48 |w0| fermion fields at least\nok  :   q_y = -2: the least |p - q| with 48 | (p - q) q_y is 24; then |n_F| = 48 = 48 |w0| fermion fields at least\nok  :   q_y = 2/3: the least |p - q| with 48 | (p - q) q_y is 72; then |n_F| = 48 = 48 |w0| fermion fields at least\n\nALL 45 CHECKS PASSED (s1.v61_charged_class_obstruction)\nProved (with the written steps in RESULT.md): under C4 on the joint (y, psi, theta) system, a global source on which\nthe gauge group acts unitarily with constant part = the clock (charge q_y != 0), and Hypothesis L for the four\ntranslations (untied under every tie), every term of source bidegree (p, q), p != q, has a matter operator of net\nfermion number -(p - q) q_y in 48Z \\ {0}, carrying the same charge at every one of the 48 sites. So every charged\nclass of MAP_SPEC's O (bilinears and pairings, any link dressing and range) is EMPTY, at every bidegree, for every\nsuch action on y (A5-commuting or not, compact torus or cover) and every C3' unit q_y != 0.",
-   "run_id": "49211674775",
+   "run_id": "49211917213",
    "carried": false
   },
   {

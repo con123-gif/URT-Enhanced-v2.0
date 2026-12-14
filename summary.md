@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-14T04:22:12Z · [run 49211674775](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49211674775) · `6ca9203` · push · checkpoint #2122
+2026-12-14T04:23:56Z · [run 49211917213](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49211917213) · `70703e0` · push · checkpoint #2123
 
 92 checks · 2 run now · 92 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2116 | 0.07s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2117 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 19 | 0.64s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 2 | 3.77s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 2 | 32.42s |
@@ -38,7 +38,7 @@
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 24 | 39.15s |
 | s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 22 | 2.21s |
 | s1 | `s1.v61_c11_source_scale` | P1.3 | obstruction | yes | ✅ pass ↻ | 14 | 10.57s |
-| s1 | `s1.v61_charged_class_obstruction` | P1.2 | obstruction | yes | ✅ pass | 1 | 1.83s |
+| s1 | `s1.v61_charged_class_obstruction` | P1.2 | obstruction | yes | ✅ pass | 2 | 1.16s |
 | s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass ↻ | 22 | 26.07s |
 | s1 | `s1.v61_os_single_pole_clock` | P1.3 | classification | yes | ✅ pass ↻ | 16 | 9.74s |
 | s1 | `s1.v61_ptie_full_link_rp` | P1.3 | theorem | yes | ✅ pass ↻ | 2 | 19.22s |
