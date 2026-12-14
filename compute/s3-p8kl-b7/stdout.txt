@@ -1,0 +1,8 @@
+[0] Q179 (runs Q178, Q177, Q168..Q165), Q173, Q172 (runs Q169) and Q181 executed unmodified; all assertions passed (306 s)
+    slab [-51/64, -203/256] CERTIFIED (delta 1/8): rest 3446099 boxes 432 s (cube 32147); strip 1714233 boxes 2363 s
+    slab [-203/256, -101/128] CERTIFIED (delta 1/8): rest 3411397 boxes 417 s (cube 33607); strip 1695797 boxes 2331 s
+    slab [-101/128, -201/256] CERTIFIED (delta 1/8): rest 3363387 boxes 409 s (cube 33380); strip 1679431 boxes 2297 s
+    slab [-201/256, -25/32] CERTIFIED (delta 1/8): rest 3311445 boxes 406 s (cube 32595); strip 1660337 boxes 2263 s
+[3] HYBRID COVER of [-51/64, -25/32] (delta 1/8): 4 slabs certified, 0 uncovered: 
+[3] THEOREM: for every real beta in [-51/64, -25/32] and every orbit-invariant start, Dt(Tw) <= Dt(w), equality only at pi_beta
+ALL CHECKS PASSED: Q183 cover (11224 s)
