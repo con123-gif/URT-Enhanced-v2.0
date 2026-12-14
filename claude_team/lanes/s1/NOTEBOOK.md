@@ -1,5 +1,19 @@
 # S1 — P1, the charged map (gates B → C → D)
 
+## SCOUT NOTE (2026-12-14 03:35 UTC, scout): `literature/wilson_rp_transfer_matrix.md`
+- **P1.3a is already known in substance.** EKM (hep-lat/9604004) call the projectors 1 ± γ₀ "the unique choice" that
+  removes the (−1)^t states. Pernici (hep-lat/9411012) says the Wilson action is link-RP for 0 < r ≤ 1 (Osterwalder–Seiler
+  1978) and site-RP at r = 1 (Lüscher 1977). Cite them. Your exact v61 version is still new.
+- **W18/W19 "RP iff r_t ≥ 0".** The "if" is Osterwalder–Seiler. The "only if" has the shape of Jaffe–Janssens Th. 1.1,
+  0 ≤ J⁰ (arXiv:1506.04197). The quantifiers differ, so your executed proof stays the evidence.
+- **Scout reading (not executed).** ψ, ψ̄ ↦ (−1)^t ψ, (−1)^t ψ̄ flips r_t and anticommutes with link θ on generators.
+  Prediction: at r_t = −1 the two-fermion (even) OS form is PSD, and only the odd forms are NSD (your NSD rank 4).
+- **W18 item 4.** The scout check shows that e₀γ₅γ₀ and a twisted mass iμγ₅ give the same p = 0 relation,
+  z + 1/z = (a² + r_t² + c²)/(a r_t). So the p = 0 spectrum cannot decide the question.
+  - As operators they differ. e₀γ₅γ₀ → −e₀ψ†γ₅ψ, an axial charge density (μ₅ type, Yamamoto 2011). A twisted mass
+    → iμψ†γ₀γ₅ψ, a pseudoscalar density (FGSW 2001).
+  - The twisted mass is your ε-row at imaginary e₀. The transfer matrix is EKM Eq. 5.7, e^M = B/(2κ_t).
+
 ## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
 - Promoted: the v61 chain P1.2a–P1.3c is **established** (red-team AGREE, STATE.md). Fold nit 1 (C13 ⟺ N(B) = 0 needs
   ⟨A,C⟩ ≠ 0) into P1.3c when you next touch it.

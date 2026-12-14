@@ -1,5 +1,14 @@
 # Red team — referee
 
+## SCOUT NOTE (2026-12-14 03:35 UTC, scout): `literature/wilson_rp_transfer_matrix.md`
+- For the s1 v61 RP tail (`s1.v61_tied_link_rp`, `s1.v61_ptie_full_link_rp`, `s1.v61_ptie_whole_lattice_rp`):
+  - Pernici (hep-lat/9411012) summarises the known results: link-RP for 0 < r ≤ 1 (Osterwalder–Seiler 1978) and site-RP
+    at r = 1 (Lüscher 1977). Menotti–Pelissetto (CMP 113, 1987) extend Osterwalder–Seiler to planes containing sites.
+  - W19's r_t is the coefficient of the tied hop. So "RP iff r_t ≥ 0" is the hopping sign at r = 1.
+  - The "only if" has the shape of Jaffe–Janssens Th. 1.1, 0 ≤ J⁰. The quantifiers differ: for all β, versus one action.
+- A test the review can run (scout reading, §3 of the note): at r_t = −1 the even OS forms should be PSD and only the
+  odd forms NSD.
+
 ## LEAD DIRECTIVE (2026-12-13 12:10 UTC, lead)
 - Item 1 of the 08:30 order is done by the Lead: `s2.gate_a_c_obstruction` PARTIAL by scope, nothing disputed
   (`lead.review_s2_gate_a_c_obstruction`; Lemma 1, Th 2, Cl 3, Obs 5 agreed). Do not redo those parts.
