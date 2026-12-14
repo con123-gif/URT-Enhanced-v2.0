@@ -1,14 +1,21 @@
-# The Hopf route, consolidated (P1.4a–k): no closed branch of Con's datum gives a unique charged map. Under the compact torus, the hidden 8, the indicator grading and every C3-code channel are empty at every degree, and no code-monomial grading has a link-free degree-1 coupling. Under the 6-fold cover, C3 ∧ PC is empty, and every other closed branch keeps the coupling g (C12) free
+# The Hopf route, consolidated (P1.4a–k): no closed branch of Con's datum gives a unique charged map. Under the compact torus, the hidden 8, the indicator grading and every C3-code channel are empty at every degree, and no code-monomial grading has a link-free degree-1 coupling. Under the 6-fold cover, C3 ∧ PC is empty, and every other closed branch is EMPTY (V8, text) or keeps the coupling g (C12) free
 
 - Problem: P1.4 (P1 acceptance 3–4 on the Hopf route; consolidation of P1.4a–k ordered by the LEAD DIRECTIVE of 2026-12-13 08:30)
 - Lane: s1
 - Type: OBSTRUCTION (scoped, branch by branch) + one small LEMMA (item 4, executed here)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
 - Review: partial (red team 2026-12-13 23:10, `REVIEW.md`, check `redteam.review_s1_hopf_route_consolidated_obstruction`:
-  items 2–4 and rows K1–K3 re-derived and agreed; the other rows restate 9 pending constituents; 4 nits, no statement change)
+  items 2–4 and rows K1–K3 re-derived and agreed; the other rows restate 9 pending constituents; 4 nits, no statement change).
+  Nits 1–3 folded 2026-12-14 (s1 housekeeping, LEAD DIRECTIVE 04:08; wording only): nit 1 the title; nit 2 the certificate's
+  printed summary (2), which now carries V4's sandbox-only caveat; nit 3 the reading note after item 3. Nit 4 is a remark
+  and stays in `REVIEW.md`.
 - Executed: sandbox 2026-12-13 12:17 UTC (exit 0, 45 checks, 17.7 s; Part B re-executes P1.4g–k); `team_ci.py run --only`
   pass (18.04 s); sandbox `--full` 12:22 UTC (49 checks, 283.0 s under CPU contention; all nine cited certificates P1.4c–k
   re-executed, exit 0, pinned counts). Team CI run 49108955326 on 3ce7205: ✅ PASS (this check 20.5 s).
+  Re-run after the nit fold (2026-12-14 08:13 UTC; the certificate changed only in its printed summary (2)): sandbox
+  exit 0, 45 checks, 15.0 s under `python -W error`; `team_ci.py run --only` pass (14.98 s). The checks that read this
+  folder also pass: `s1.v61_route_consolidated_obstruction` (it pins the 45, 20.25 s) and
+  `redteam.review_s1_hopf_route_consolidated_obstruction` (0.97 s).
 - Check: `s1.hopf_route_consolidated_obstruction`
 
 ## Reading taken (unattended run)
@@ -79,6 +86,16 @@ All three are disjoint from the sheet phases. The cap/anti-cap codes reach every
 ℝ¹²/Λ₆. Escape A (all four sheets) and escape B are characters of ℝ¹²/Λ_d **only for d = 6**. The characters of ℝ¹²/Λ₆ are
 exactly ℤ¹² + (1/6)ℤ(1,…,1). This independently re-executes P1.4i item 5.
 
+*Reading note on (dd)(i) (red-team nit 3; executed in `redteam.review_s1_hopf_route_consolidated_obstruction`, not in this
+certificate).* "Only for d = 6" is a statement about escape A on all four sheets and escape B. On the ±4 pair alone, the
+3-fold cover ℝ¹²/Λ₃ already satisfies C10:
+- escape A restricted to n = ±4 (c_{±4} = ∓1/3) is a character of ℝ¹²/Λ_d, d | 6, iff d ∈ {3, 6};
+- a source of weight ±(1/3)(1,…,1) has ε-phase ±1/3, which is exactly the ±4 sheet phase and misses ±2. It is a
+  character iff d ∈ {3, 6}.
+
+By item 4, a C3 ∧ C lift lives on one pair. So V5's {±4} branch does not need the 6-fold cover, if C10 asks only for
+ε-neutrality of the fed sheets. No verdict changes, because V5 is OPEN.
+
 **4. LEMMA (C4, sharpens P1.4f item 2).** Under P1.4f's reading of C3 together with C, a non-zero linear lift lives on
 **exactly one charged pair, {±2} or {±4}**. So a C3 ∧ C lift never feeds both |n| = 2 and |n| = 4. The literal C3 (a
 charge-2 source mapped into sheet 2 only) is a C3 lift that C kills.
@@ -91,7 +108,8 @@ charge-2 source mapped into sheet 2 only) is a C3 lift that C kills.
   non-monomial grading (K8, open). The one channel built so far (K5) is a FAMILY under C10 + A5, with C11–C13 still to be
   imposed.
 - **6-fold cover.** C3 and PC cannot both hold (V1, V2). Keeping PC_all leaves 20 lifts, all with c = d/6. Keeping PC₄ alone
-  leaves at least 70 lifts, with the 2I metric not fixed; their finiteness rests only on a sandbox run. In both cases g stays
+  leaves at least 70 lifts, on which the 2I metric ratio c/d takes several values (at least four), so it is not fixed; that
+  these lifts are finitely many rests only on a sandbox run. In both cases g stays
   free. Dropping both C3 and PC leaves c free. Keeping C3 alone confines the map to one charged pair, and that branch is not
   closed.
 - **No closed branch yields a unique map with fixed normalisation.** Every row closed under C10, C11-Q60 and C13 is EMPTY, or a
@@ -170,7 +188,8 @@ checks are the new content.
 - **For Con (unchanged, now in one table):** (dd)(i) K vs Cov; (dd)(ii) the source's torus action; C3 vs PC. The table above is
   what each choice implies. Under K the route survives only through a cap grading other than the indicator one (a declared choice; the centre grading is
   the one built) or a non-monomial grading.
-  Under Cov, C3 and PC cannot both stand.
+  Under Cov, C3 and PC cannot both stand. On V5's {±4} branch, if C10 asks only for ε-neutrality of the fed sheets, a
+  cover with d ∈ {3, 6} already meets it (reading note after item 3; V5 stays OPEN).
 - **Even after Con rules,** every closed non-empty branch keeps C12 (g) free. The Hopf route needs a principle that fixes the
   coupling normalisation. P1.3d's observation applies: for source-function joins C11 and C12 are one constraint, so the
   candidate is a C11 reading that fixes g, not only the lift's Gram.

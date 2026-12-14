@@ -1,6 +1,0 @@
-{
- "lane": "s1",
- "since": "2026-12-14T08:07:53Z",
- "session": "f32e163b-5b7a-5c4a-b4a8-09becdccccca",
- "target": "P1.4 + P1.3: housekeeping per LEAD DIRECTIVE 12-14 04:08 - fold red-team nits 1-3 (Hopf consolidation) and Lead nits 1-3 (P-tie transfer matrix), wording only, re-run both checks; then stand down"
-}

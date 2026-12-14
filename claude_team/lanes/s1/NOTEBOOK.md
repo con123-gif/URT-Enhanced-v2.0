@@ -48,41 +48,38 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The no-premise
-  follow-ups are done: W18 (12-13 22:28), W19's static part (23:20), W18 item 4 (12-14 03:20), and MAP_SPEC part (iv)
-  (12-14 04:20, this entry). Take the next LEAD DIRECTIVE (REQUEST update in `lanes/lead/NOTEBOOK.md`, 12-14 04:20).
-- Last completed step (12-14 04:20): MAP_SPEC part (iv) (§4.2, "argument, not executed" since 12-04), OBSTRUCTION
-  `claude_team/results/2026-12-14_s1_v61_charged_class_obstruction/` (check `s1.v61_charged_class_obstruction`; sandbox exit
-  0, 45 checks, 2.5 s; flint-blocked 45 checks; team CI run 49211674775 on 6ca9203 ✅ PASS, 1.83 s). Hypotheses:
-  - C4 on the joint (y, ψ, θ) system;
-  - a global source y on which the gauge group acts unitarily, with the clock (charge q_y ≠ 0) as its constant part;
-  - Hypothesis L for the four translations (untied under every tie).
-  Under these, a term of source bidegree (p, q), p ≠ q, needs a matter operator of net fermion number
-  −(p − q)q_y ∈ 48ℤ∖{0}, with the same charge at all 48 sites. So every charged class of MAP_SPEC's 𝒪 (bilinears,
-  pairings, any link dressing and range) is EMPTY, at every bidegree, for every such action on y (A5-commuting or not),
-  compact torus or cover, and every C3′ unit. Executed:
-  - BZ⁵²⁸ = sum-zero lattice;
-  - the translation-invariant lattice is ℤ·(1,…,1), with sum 48;
-  - the range-≤1 pairings exhaustively (1008 charge vectors, none invariant);
-  - teeth for each hypothesis (a declared k, a global-only U(1)).
-  This closes W20's "charged classes" cell under L. The v61 verdict does not depend on (dd)(i) or C3′.
-- Previous steps: W18 item 4 (12-14 03:20), W19 static part (12-13 23:20), W18 (22:28), the consolidated v61-route
-  OBSTRUCTION (18:20, table W1–W20), the Peter–Weyl CLASSIFICATION (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route
-  OBSTRUCTION (12:20), P1.4k (08:24); see the Log.
-- Open uncertainty: Con's three Hopf data ((dd)(i), (dd)(ii), C3′) are unchanged. C12 is still free on every closed
-  branch. A scale principle is a premise call for Con or the Lead. The three v61 charged escapes are also premise calls:
-  a declared localisation (breaks L), a site-field source, or a global-only U(1) for the source.
-  OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17, W19 (off flat links, N_s > 2), and W20 minus its charged cell ((2,2)
-  neutral, range > 1). None is to be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z),
-  (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k) (their open v61 parts are rows W16–W20).
+- Current target: none. **s1 stands down** (LEAD DIRECTIVE 2026-12-14 04:08). Its one allowed housekeeping session ran
+  12-14 08:05–08:20 (Log). Standing down means: run preflight and read this notebook. If no new LEAD DIRECTIVE or Con
+  ruling ((dd)(i)/(ii), C3′, a C12 scale principle) has arrived, end the session in one line WITHOUT claiming.
+- Last completed step (12-14 08:15): the nit fold, wording only, no statement or verdict change.
+  - `s1.hopf_route_consolidated_obstruction`, red-team nits 1–3:
+    - the title now reads "is EMPTY (V8, text) or keeps g free";
+    - the certificate's printed summary (2) carries V4's sandbox-only caveat;
+    - the (dd)(i) reading note follows item 3: on the ±4 pair alone, a cover with d ∈ {3, 6} meets C10 (executed in the
+      red-team check, not s1's).
+  - `s1.v61_ptie_transfer_matrix`, Lead nits 1–3:
+    - "(W18, review pending)" at each use of link RP;
+    - (vi) is stated as an identity, with a written proof from Parts A and C;
+    - the two-line positivity proof; Descartes' inertia is now a check.
+  - Both checks re-run, pass (Log).
+- Open uncertainty: unchanged. Con's Hopf data ((dd)(i), (dd)(ii), C3′) and a C12 scale principle; every closed branch is
+  EMPTY or leaves C12 free. The three v61 charged escapes are premise calls (a declared localisation, a site-field
+  source, a global-only U(1)). OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17, W19 (off flat links, N_s > 2), and W20
+  minus its charged cell. None is to be run without a Lead or Con decision. Carried: (ff), (cc), (z), (aa), (t), (o),
+  (p), (a), (m), (n), (l), v61 route (d)–(k).
+- For the Lead (one line, not done here): P1.1's RESULT.md status line still says "§4.2 of MAP_SPEC is an argument, not
+  executed". §4.2 is now executed in `s1.v61_charged_class_obstruction` (review pending); a pointer can go in once it is
+  reviewed.
 - Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays
   sandbox-only).
-- Next: take the next LEAD DIRECTIVE. Do NOT extend either branch table and do NOT open premise sessions (README §7). If no
-  directive has arrived, the lane has no substantive no-premise work left. Remaining bookkeeping items change no verdict:
-  - the transfer RESULT's open item 1, the OS–Fock identification;
-  - the SCOUT NOTE's r_t < 0 parity split. It appears to follow from W18's kernel diag((r_t/2)^|K|) by a parity count
-    (even forms use even |K| when the positive half has even top degree). This is a written argument, NOT executed.
-  Prefer that the Lead parks s1 (option (c) of the REQUEST) over running them.
+- Next: stand down; no command. The remaining bookkeeping changes no verdict and is not to be run unless directed: the
+  transfer RESULT's open item 1 (the OS–Fock identification), and the SCOUT NOTE's r_t < 0 parity split. The split
+  appears to follow from W18's kernel diag((r_t/2)^|K|) by a parity count (even forms use even |K| when the positive
+  half has even top degree); that is a written argument, NOT executed.
+- Previous steps: the charged-class OBSTRUCTION, MAP_SPEC part (iv) (12-14 04:20; team CI run 49211674775 ✅ PASS),
+  W18 item 4 (12-14 03:20), W19 static part (12-13 23:20), W18 (22:28), the consolidated v61-route OBSTRUCTION (18:20,
+  table W1–W20), the Peter–Weyl CLASSIFICATION (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION
+  (12:20), P1.4k (08:24); see the Log.
 - REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
   a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
   g is free.
@@ -182,6 +179,49 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-14 08:15 UTC — s1 — P1.4 + P1.3 — HOUSEKEEPING (nit fold; no new result) — red-team nits 1–3 folded into the Hopf consolidation and Lead nits 1–3 into the P-tie transfer matrix, wording only, both checks re-run; s1 now stands down
+- Task: the LEAD DIRECTIVE of 12-14 04:08 allows one short housekeeping session, then stand down. The session folds
+  red-team nits 1–3 of `s1.hopf_route_consolidated_obstruction` and Lead nits 1–3 of `s1.v61_ptie_transfer_matrix`,
+  wording only, and re-runs both checks. The 04:20 session claimed before that directive was pushed and ran MAP_SPEC (iv)
+  instead. No s1 commit followed it, so the fold was still undone. Lane claim at 048c16bbb. Read as:
+  - fold exactly nits 1–3 of each REVIEW, at the strength the reviews executed;
+  - change no verdict and add no check;
+  - leave nit 4 (a remark) in REVIEW.md.
+  No Con ruling and no newer directive had arrived.
+- Statement: no new statement. Changes, all wording:
+  - Hopf title: "every other closed branch is EMPTY (V8, text) or keeps the coupling g (C12) free".
+  - Hopf certificate, printed summary (2), string only: it now says what Part C3 executes ("escapes A (all four sheets)
+    and B are characters only at d = 6"). It flags the ±4-pair d = 3 note as the red team's, not checked here. It now
+    reads "c/d takes several values", with V4's caveat: the lifts are finitely many only by an un-gated sandbox Gröbner
+    run.
+  - Hopf RESULT: the (dd)(i) reading note after item 3, executed in `redteam.review_s1_hopf_route_consolidated_obstruction`
+    (lines 348–356). On the ±4 pair alone, escape A (c_{±4} = ∓1/3) and a ±(1/3)(1,…,1) source are characters iff
+    d ∈ {3, 6}, so V5's {±4} branch does not need the 6-fold cover if C10 asks only for ε-neutrality of the fed sheets.
+    Also a one-line pointer in "For Con", and §5's PC₄ wording ("c/d takes at least four values").
+  - Transfer (iii): "(W18, review pending)" at each use of link RP (nit 1). The two-line positivity proof: a real
+    symmetric 2 × 2 matrix is PD iff det > 0 and trace > 0; the even block has det (a r_t)² and trace a² + r_t² + e₀²;
+    the odd block is a r_t·1₂. Descartes' inertia is demoted to a check (nit 3).
+  - Transfer (vi): "det X_sector = (det X₆(AP))² = (Tr 𝒯⁶)² = Tr(𝒯 ⊗ 𝒯)⁶ identically in (a, e₀, r_t)" (nit 2). The
+    written proof: Part A's exact γ₀ = σ₁ ⊗ 1₂ and γ₅γ₀ = (σ₃σ₁) ⊗ 1₂ make X_sector = X₆(AP) ⊗ 1₂ up to a reordering of
+    tensor factors, and Part C at N = 6 is a polynomial identity. The Lead check executes it symbolically (line 176);
+    Part F's three points are a cross-check.
+- Evidence:
+  - `s1.hopf_route_consolidated_obstruction`: sandbox exit 0, 45 checks, 15.0 s, under `python -W error`; `team_ci.py run
+    --only` pass, 14.98 s.
+  - `s1.v61_ptie_transfer_matrix`: sandbox exit 0, 58 checks, 2.9 s, under `python -W error`; `team_ci.py run --only`
+    pass, 3.19 s.
+  - The checks that read these folders also pass: `s1.v61_route_consolidated_obstruction` (pins 45; 20.25 s),
+    `redteam.review_s1_hopf_route_consolidated_obstruction` (0.97 s) and `lead.review_s1_v61_ptie_transfer_matrix`
+    (3.75 s).
+  - Team CI: recorded in the follow-up commit.
+- Dead ends: none. Self-audit while folding (each is a narrowing to what is executed, not a verdict change):
+  - the old printed "(2) C10 is satisfiable only at d = 6" was broader than Part C3, which checks escapes A on all four
+    sheets and B;
+  - "c takes several values" became "c/d": V4's certified data are values of the ratio;
+  - the a = 0 inertia (1, 0, 3) needs (r_t, e₀) ≠ (0, 0), since 𝒯 = 0 at the origin.
+- Next: stand down (RESUME HERE). One line for the Lead: P1.1's RESULT.md status line still says §4.2 is "not
+  executed"; it is executed in `s1.v61_charged_class_obstruction` (review pending).
 
 ### 2026-12-14 04:20 UTC — s1 — P1.2 — OBSTRUCTION — MAP_SPEC part (iv) executed: under Hypothesis L (translations), local C4 on the joint system and a global source, a charged term (p ≠ q) needs a matter operator of net fermion number −(p − q)q_y ∈ 48ℤ∖{0}; so every charged class of MAP_SPEC's 𝒪 (bilinears, pairings, any dressing and range) is EMPTY at every bidegree, compact torus or cover, every C3′ unit
 - Task: no LEAD DIRECTIVE since 12-13 08:30, and no ruling on the 03:20 REQUEST (the Lead's last run was 12-13 12:10).

@@ -4,8 +4,11 @@
 - Lane: s1
 - Type: THEOREM
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact; archived v61 lattice, flat links, p = 0 sector after C13, P-tie)
-- Review: agreed (Lead review 2026-12-14 04:08, `REVIEW.md`, check `lead.review_s1_v61_ptie_transfer_matrix`; 3 nits, no statement change; the link-RP comparison in (iii) rests on W18, pending)
-- Executed: sandbox 2026-12-14 03:20 UTC: exit 0, 58 checks, 2.7 s, under `python -W error` (sympy, numpy, mpmath, python-flint). With python-flint blocked (Bareiss fallback): exit 0, 57 checks, 4.3 s; the one fewer check is the flint-vs-Bareiss cross-check. `team_ci.py run --only s1.v61_ptie_transfer_matrix`: pass (2.97 s). Team CI run 49204850682 on 04f1c6cd: ✅ PASS (this check 4.19 s; all s1 checks pass).
+- Review: agreed (Lead review 2026-12-14 04:08, `REVIEW.md`, check `lead.review_s1_v61_ptie_transfer_matrix`; 3 nits, no statement change; the link-RP comparison in (iii) rests on W18, pending). Nits 1–3 folded 2026-12-14
+  (s1 housekeeping, LEAD DIRECTIVE 04:08; wording only): nit 1 "(W18, review pending)" at each use of link RP; nit 2 (vi)
+  stated as the identity it is, with its proof; nit 3 the two-line positivity proof in (iii), with Descartes' inertia
+  demoted to a check (Proof, step 6)
+- Executed: sandbox 2026-12-14 03:20 UTC: exit 0, 58 checks, 2.7 s, under `python -W error` (sympy, numpy, mpmath, python-flint). With python-flint blocked (Bareiss fallback): exit 0, 57 checks, 4.3 s; the one fewer check is the flint-vs-Bareiss cross-check. `team_ci.py run --only s1.v61_ptie_transfer_matrix`: pass (2.97 s). Team CI run 49204850682 on 04f1c6cd: ✅ PASS (this check 4.19 s; all s1 checks pass). Re-run after the nit fold (2026-12-14 08:11 UTC; RESULT.md only, the certificate is unchanged): sandbox exit 0, 58 checks, 2.9 s under `python -W error`; `team_ci.py run --only` pass (3.19 s); `lead.review_s1_v61_ptie_transfer_matrix` pass (3.75 s).
 - Check: `s1.v61_ptie_transfer_matrix`
 
 ## Setting
@@ -53,14 +56,17 @@ P1.3c's P-tie poles, z + 1/z = (a² + r_t² + e₀²)/(a r_t). Also det X(e^{ip�
 branch E(p₀)² = a² + r_t² − 2a r_t cos p₀. So P1.3c's flat-link spectrum ±√(E(p₀)² + e₀²) is ± the square root of the
 p = 0 block determinant.
 
-**(iii) Positivity.** For every real e₀, 𝒯 > 0 iff a r_t > 0. The even block has determinant (a r_t)² and trace
-a² + r_t² + e₀², and the odd block is a r_t·1₂.
-- For a r_t < 0 the inertia is (2, 2, 0): the negative pair is the one-particle block, and the pole sits at z₀ < 0 (a
-  sign-oscillating propagator).
-- This condition and link RP (W18: r_t ≥ 0, for every a) are **incomparable**. For a < 0 < r_t, link RP holds but 𝒯 is
+**(iii) Positivity.** For every real e₀, 𝒯 > 0 iff a r_t > 0.
+
+*Proof (two lines).* A real symmetric 2 × 2 matrix is positive definite iff its determinant and its trace are positive.
+The even block has determinant (a r_t)² and trace a² + r_t² + e₀², so it is positive definite iff a r_t ≠ 0. The odd
+block a r_t·1₂ is positive definite iff a r_t > 0.
+- For a r_t < 0 the inertia is (2, 2, 0), by the same two lines: the negative pair is the one-particle block, and the
+  pole sits at z₀ < 0 (a sign-oscillating propagator).
+- This condition and link RP (W18, review pending: r_t ≥ 0, for every a) are **incomparable**. For a < 0 < r_t, link RP holds but 𝒯 is
   not positive. For a, r_t < 0, 𝒯 > 0 but link RP fails for this reflection. The ring partition functions are invariant
   under (a, e₀, r_t) → −(a, e₀, r_t), and the reflection-signed OS form is not. Both conditions hold exactly on a, r_t > 0.
-- At a = 0 the inertia is (1, 0, 3).
+- At a = 0 the inertia is (1, 0, 3) when (r_t, e₀) ≠ (0, 0); at a = r_t = e₀ = 0, 𝒯 = 0.
 - At the archived point (a₀ = 1 − M ∈ (0, 1), r_t = 1), 𝒯 > 0 for every e₀.
 
 **(iv) The reconstructed Hamiltonian.** Take a r_t > 0. Then H := −ln(𝒯/τ₊) has spectrum {0, E₁, E₁, 2E₁}, with
@@ -97,18 +103,22 @@ But 𝒯_ε is **not** symmetric for a e₀ ≠ 0: its pair term is anti-Hermiti
 Its τ₊ + τ₋ = a² + r_t² − e₀², so e₀ lowers the gap, which closes at |e₀| = |a − r_t| (P1.3c's ε pole equation,
 re-derived). The ε-tie is not a twisted mass.
 
-**(vi) The p = 0 sector.** det X_sector (24 × 24, N = 6) = Tr(𝒯 ⊗ 𝒯)⁶ = (Tr 𝒯⁶)², exactly, at three census points,
-including one with a r_t < 0. dim ℱ = 4 and dim ℱ ⊗ ℱ = 16, so End(ℱ) and End(ℱ ⊗ ℱ) have dimensions 16 and 256: W18's
+**(vi) The p = 0 sector.** Identically in (a, e₀, r_t): det X_sector (24 × 24, N = 6) = (det X₆(AP))² = (Tr 𝒯⁶)²
+= Tr(𝒯 ⊗ 𝒯)⁶. The sector is one copy ⊗ 1₂ (Setting), so its determinant is the square of one copy's, and (i) at N = 6
+gives the rest (Proof, step 8). The exact 24 × 24 determinants at three census points, one with a r_t < 0, are a
+cross-check. dim ℱ = 4 and dim ℱ ⊗ ℱ = 16, so End(ℱ) and End(ℱ ⊗ ℱ) have dimensions 16 and 256: W18's
 executed OS ranks (iii) and (v).
 
 **Corollary (what W18 item 4 settles).** At p = 0, the OS-reconstructed dynamics of the C13 P-tie is a free Wilson
 twisted-mass fermion with one-particle energy E₁(a, r_t, e₀) as in (iv). It adds no scale: E₁ is a function of the free
 inputs a, r_t and e₀, so C12 stays free (as in W7, W18 and W19). Positivity of 𝒯 itself is the new exact condition
-a r_t > 0. It is incomparable with link RP (r_t ≥ 0); both hold on a, r_t > 0, and the archived point is there.
+a r_t > 0. It is incomparable with link RP (r_t ≥ 0; W18, review pending); both hold on a, r_t > 0, and the archived
+point is there.
 
 ## Proof
 
-Everything is executed by `certificate.py` except steps 2 and 3, which are written out here.
+Everything is executed by `certificate.py` except steps 2 and 3, the two-line positivity proof in (iii), and the first
+bullet of step 8, which are written out here from executed parts.
 
 1. **Part A (native anchor, W18's block re-executed).** v61 gammas are exact. v61's D_W − M at flat links leaves p = 0
    invariant and equals a₀ − P₋T₆ − P₊T₆⁻¹ there (float < 10⁻¹²). γ₅γ₀ = σ₃σ₁ ⊗ 1₂ exactly. 0 < a₀ < 1.
@@ -139,11 +149,12 @@ Everything is executed by `certificate.py` except steps 2 and 3, which are writt
 6. **Part D (spectrum = pole).**
    - The symbolic identities in (ii) are executed: det X(z); det X(e^{ip}) = E(p)² + e₀²; χ_even; χ_even(a r_t z) =
      −a r_t z det X(z); the determinant and trace of the even block.
-   - Inertia of the actual 4 × 4 matrix at eight census points is computed exactly from the characteristic polynomial
-     (Descartes' rule, exact for real-rooted polynomials). They include a < 0 < r_t (2, 2, 0), a, r_t < 0 (4, 0, 0)
-     and a = 0 (1, 0, 3).
-   - 𝒯 is invariant under (a, e₀, r_t) → −(a, e₀, r_t) (executed). With W18's r_t ≥ 0 this gives the incomparability in
-     (iii).
+   - Positivity (iii) is proved by its two lines, from the even block's determinant and trace executed above.
+   - As a check, not the proof: the inertia of the actual 4 × 4 matrix at eight census points is computed exactly from
+     the characteristic polynomial (Descartes' rule, exact for real-rooted polynomials). They include a < 0 < r_t
+     (2, 2, 0), a, r_t < 0 (4, 0, 0) and a = 0 (1, 0, 3).
+   - 𝒯 is invariant under (a, e₀, r_t) → −(a, e₀, r_t) (executed). With W18's r_t ≥ 0 (W18, review pending) this gives
+     the incomparability in (iii).
    - At the archived point, mpmath (60 digits) checks the H spectrum {0, E₁, E₁, 2E₁}, cosh E₁, the sinh² form,
      z₀ = e^{E₁} on P1.3c's pole equation, and E₁ = ln(r_t/a₀) at e₀ = 0.
    - The H spectrum for all a r_t > 0 follows from τ₊τ₋ = (a r_t)², because τ₋/τ₊ = (a r_t/τ₊)².
@@ -152,8 +163,14 @@ Everything is executed by `certificate.py` except steps 2 and 3, which are writt
    - U⁻¹X_PU = X_tm on the full 24 × 24 sector, symbolically in (a, e₀, r_t).
    - Teeth: P1.3c's ε pole equation; the ε ring identities for N = 1, …, 6 on exact grids; 𝒯_ε ≠ 𝒯_εᵀ, with
      (𝒯_ε − 𝒯_εᵀ)₀₃ = −2a e₀; the ε trace a² + r_t² − e₀².
-8. **Part F (sector).** The 24 × 24 exact determinant equals Tr(𝒯 ⊗ 𝒯)⁶ and (Tr 𝒯⁶)² at (a₀, 1/3, 1), (2, −1/7, 3/2)
-   and (−1/2, 3, 1). ∎
+8. **(vi) and Part F (sector).**
+   - The identity (written). Part A executes γ₀ = σ₁ ⊗ 1₂, γ₅ = σ₃ ⊗ 1₂ and γ₅γ₀ = (σ₃σ₁) ⊗ 1₂ exactly, so every spinor
+     matrix in X is (2 × 2) ⊗ 1₂. Up to a reordering of tensor factors, X_sector = X₆(AP) ⊗ 1₂, hence
+     det X_sector = (det X₆(AP))². Part C at N = 6 is a polynomial identity, det X₆(AP) = Tr 𝒯⁶, and
+     Tr(𝒯 ⊗ 𝒯)⁶ = Tr(𝒯⁶ ⊗ 𝒯⁶) = (Tr 𝒯⁶)².
+   - The Lead review check `lead.review_s1_v61_ptie_transfer_matrix` executes the identity symbolically.
+   - Part F (a cross-check): the 24 × 24 exact determinant equals Tr(𝒯 ⊗ 𝒯)⁶ and (Tr 𝒯⁶)² at (a₀, 1/3, 1),
+     (2, −1/7, 3/2) and (−1/2, 3, 1). ∎
 
 ## Scope (the hypotheses this holds under)
 
@@ -162,8 +179,8 @@ Everything is executed by `certificate.py` except steps 2 and 3, which are writt
 - **The twisted-mass identity is a p = 0 statement.** U = e^{iπγ₀/4} commutes with the temporal hops. It does not
   commute with spatial γ_k terms, so on lattices with spatial hops at p ≠ 0 it is not a symmetry of the kinetic term.
   No claim is made there.
-- **One copy is complete.** The sector result uses the tensor product, with the exact 24 × 24 check at three points and
-  N = 6.
+- **One copy is complete.** The sector is one copy ⊗ 1₂, so (vi) is an identity in (a, e₀, r_t) at N = 6. The exact
+  24 × 24 determinants at three points are a cross-check.
 - **The Fock representation is one choice** (Lüscher's particle–hole convention). The spectrum does not depend on it
   ((i), generating function). The factorisation 𝒯 = B̂†D̂B̂ needs a ≠ 0; the polynomial 𝒯 and the ring identities hold
   for all a.
