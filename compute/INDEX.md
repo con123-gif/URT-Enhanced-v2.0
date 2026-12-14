@@ -1,9 +1,17 @@
 # Claude team compute farm
 
-Updated 2026-12-14T03:22:51Z.
+Updated 2026-12-14T13:40:33Z.
 
 | Job | Lane | Status | Exit | Wall (s) | Finished | Question |
 |---|---|---|---|---|---|---|
+| `s3-p8gap-1c` | s3 | pass | 0 | 18022.9 | 2026-12-14T13:40:16Z | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-2b` | s3 | pass | 0 | 13832.3 | 2026-12-14T12:30:27Z | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1d` | s3 | pass | 0 | 12902.3 | 2026-12-14T12:14:52Z | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1e` | s3 | pass | 0 | 12299.2 | 2026-12-14T12:04:49Z | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-2a` | s3 | pass | 0 | 12096.3 | 2026-12-14T12:01:31Z | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1b` | s3 | pass | 0 | 11519.4 | 2026-12-14T11:51:59Z | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1a` | s3 | pass | 0 | 8843.6 | 2026-12-14T11:07:23Z | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-4` | s3 | pass | 0 | 5706.0 | 2026-12-14T10:14:55Z | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
 | `s3-p8kl-b8` | s3 | pass | 0 | 19243.7 | 2026-12-14T03:22:36Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-b4` | s3 | pass | 0 | 18693.0 | 2026-12-14T03:13:31Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-b6` | s3 | pass | 0 | 18310.0 | 2026-12-14T03:07:01Z | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
