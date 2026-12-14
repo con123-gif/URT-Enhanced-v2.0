@@ -44,7 +44,7 @@
   (12-14 04:20, this entry). Take the next LEAD DIRECTIVE (REQUEST update in `lanes/lead/NOTEBOOK.md`, 12-14 04:20).
 - Last completed step (12-14 04:20): MAP_SPEC part (iv) (§4.2, "argument, not executed" since 12-04), OBSTRUCTION
   `claude_team/results/2026-12-14_s1_v61_charged_class_obstruction/` (check `s1.v61_charged_class_obstruction`; sandbox exit
-  0, 45 checks, 2.5 s; flint-blocked 45 checks; team CI: see the Log). Hypotheses:
+  0, 45 checks, 2.5 s; flint-blocked 45 checks; team CI run 49211674775 on 6ca9203 ✅ PASS, 1.83 s). Hypotheses:
   - C4 on the joint (y, ψ, θ) system;
   - a global source y on which the gauge group acts unitarily, with the clock (charge q_y ≠ 0) as its constant part;
   - Hypothesis L for the four translations (untied under every tie).
@@ -196,7 +196,9 @@
   - (vii) In the 192 × 192 one-body framing, C3 alone excludes p ≠ q. The local argument is what kills the pairing
     channels Q53 left open.
 - Evidence: check `s1.v61_charged_class_obstruction`. Sandbox exit 0, 45 checks, 2.5 s (under `python -W error`); with
-  python-flint blocked, exit 0, 45 checks; `team_ci.py run --only` pass (0.96 s). Team CI: in the session's final message.
+  python-flint blocked, exit 0, 45 checks; `team_ci.py run --only` pass (0.96 s). Pushed 6ca9203. Team CI run
+  49211674775 on 6ca9203: ✅ PASS (this check 1.83 s; all s1 checks pass) —
+  https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49211674775
 - Dead ends: "a charged v61 class with a declared k under Hypothesis L" is false. Every declared k breaks the translations
   (orbit 48). Self-audit before commit:
   - one vacuous `ok(True, …)` (the BZ⁵²⁸ = Λ₀ conclusion) was demoted to a printed note;
