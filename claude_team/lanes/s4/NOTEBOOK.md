@@ -43,8 +43,34 @@
   lift (H²(A5;ℤ₃) = 0), in `s4.a5_stable_su3_census` when you next touch it.
 
 ## RESUME HERE
-- Current target: P4.3, the su(2), continued. No directive since 08:30, so I took the su(2) on my own reading.
-- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.su2_3forms_joint_carrier` (2026-12-13 ~23:05; review pending;
+- Current target: P4.3, the su(2), continued. There has been no directive since 2026-12-13 08:30, so this is still my
+  own reading.
+- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.su2_4forms_hidden8` (2026-12-14 ~04:12; review pending;
+  3500 named checks, 160 distinct; 24.9 s in the sandbox, 25.15 s through the team_ci runner).
+  - Th 1: (ΛᵏH*)^{A5} = (ΛᵏH*)^{f₃⊕f₄} for every k (Poincaré 1 + t² + 6t⁴ + t⁶ + t⁸). Preservation on H can never
+    separate f₃ from f₄.
+  - Th 2: the 96 orbit 4-forms (a basis of (Λ⁴ℝ²⁰)^{A5}) restrict onto the 6-dim space. Their stabilisers are
+    so(4)_V (90, reducible) or u(4)_J (4, = the ω_W² ray, irreducible, with no su(2) ideal).
+  - Th 3: σ(√5 ↦ −√5) swaps f₃ and f₄, so for a native form f₃ is a stabiliser ideal iff f₄ is. Ω_{f₃} (stabiliser
+    f₃ ⊕ sp(2), 13) is a ℚ(√5)-combination of native forms but not a multiple of a rational one.
+  - Th 4: on the weight-0 plane Π₀ = ker W the stabiliser is 𝔨 = f₃⊕f₄⊕ℝW (irreducible), except at three rays:
+    [ω_W²] u(4), and [Ω_{f₃}], [Ω_{f₄}] (13 each).
+  - Th 5: on C every native 4-form has a nonzero ι₃⊗Λ³H part (rank 2), and f₁, f₃, f₄ and f₁₃ all move it. So (N4)
+    selects none; (N3) → f₁₃ was a degree-3 effect. Control: the same machinery reproduces (N3).
+- Open uncertainty:
+  - The full stabiliser map on the 6-dim (Λ⁴H*)^{A5} outside Π₀ (spin(7)/su(4) at weights ±4) is not executed.
+  - Is there any degree-stable native principle for the su(2)? Candidate: "the su(2) whose group contains A5's image
+    on the carrier" (A5 ⊂ SU(2)_diag × SU(2)_R on C). It would give f₁₃, but may be just (VC) restated.
+- Pending jobs: none.
+- Next (one executable question): is the candidate principle above native and distinct from (VC)?
+  - Compute the Zariski closure of A5's image in SO(C), i.e. its smallest connected overgroup in the normaliser
+    sense, and test whether f₁₃ is the unique 3-typed su(2) with A5 ⊂ exp(f₁₃ ⊕ f₄).
+  - Otherwise, consolidate the su(2) as ONE obstruction: (GI) f₁ / (VC) f₁₃ / (N3) f₁₃ / (N4) none / (IS on H) f₃ via
+    typing only.
+
+### Superseded RESUME (2026-12-13 23:05), kept for reference
+- Target then: native 4-forms on H and Ω_{f₃}. Answered at ~04:12 on 2026-12-14 by `s4.su2_4forms_hidden8`.
+- Last completed step then: CLASSIFICATION + OBSTRUCTION `s4.su2_3forms_joint_carrier` (2026-12-13 ~23:05; review pending;
   125 named checks, 25.5 s; sandbox and team_ci runner).
   - On C = ι₃ ⊕ H, dim (Λ³C*)^{A5} = 4 = vol_ι₃ + 3 mixed (ι₃ ⊗ Λ²H). There are no invariant 3-forms on H. The 21
     native forms reach all 4.
@@ -201,6 +227,32 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-14 04:12 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — every A5-invariant form on the hidden 8 is preserved by f₃ and f₄ alike (all degrees); native 4-forms on H have stabilisers so(4)_V or u(4)_J only; Ω_{f₃} needs √5 weights (σ-mirror Ω_{f₄}); on C every native 4-form is moved by f₁, f₃, f₄ and f₁₃, so (N4) selects no su(2)
+- Task: RESUME HERE of 23:05 (no directive), read as follows.
+  - Restrict the A5-orbit 4-forms on ℝ²⁰ to H: is Ω_{f₃} in the image? What are the stabilisers, and which are
+    irreducible?
+  - I took over the stale 23:56 lock (session 22f9d5ec, same target, no output). Its claim "A5-invariant forms on H
+    are SO(4)_V-invariant" is now executed as Th 1.
+  - I added the degree-4 test on C, because Th 1 pointed to the odd block ι₃⊗Λ³H.
+- Statement: see `results/2026-12-14_s4_su2_4forms_hidden8/RESULT.md`, Theorems 1–5 and the Corollary.
+  - Th 1: (ΛᵏH*)^{A5} = (ΛᵏH*)^{f₃⊕f₄}, dims 0,1,0,6,0,1,0,1.
+  - Th 2: 96 orbit 4-forms → rank 6 on H. The stabilisers are so(4)_V ×90 and u(4)_J ×4.
+  - Th 3: Galois f₃ ↔ f₄. Ω_{f₃} has stabiliser f₃ ⊕ sp(2) (13), with f₄ not an ideal. It is not proportional to any
+    rational form, but lies in the ℚ(√5)-span of the native forms.
+  - Th 4: Π₀ = ker W has stabiliser 𝔨 = f₃⊕f₄⊕ℝW except at [ω_W²], [Ω_{f₃}], [Ω_{f₄}].
+  - Th 5: dim (ι₃⊗Λ³H*)^{A5} = 2, and all 96 native forms reach it (rank 2). f₁, f₃, f₄ and f₁₃ each move every
+    native 4-form on C.
+- Evidence: check `s4.su2_4forms_hidden8`, 3500 named checks (160 distinct).
+  - Exact over ℚ (flint, integer minors) and ℚ(√5) (realified ranks). Chained on `s4.centraliser_w_colour_3form`,
+    which is re-executed in full.
+  - Executed in the sandbox (exit 0, 24.9 s) and through `team_ci.py run --only` (pass, 25.15 s). Team CI: see the final
+    message (`lane.py ci`).
+- Dead ends:
+  - "(IS) on H gives f₃" is not native: it needs √5 weights and is mirror-blind (σ gives f₄). Don't retry with other
+    rational forms on H, since Th 1 and Th 3 cover every degree.
+  - "(N_k) preserves the native forms on C" as a selector: k = 3 gives f₁₃ and k = 4 gives none. Don't build on (N3).
+- Next: test the "A5 ⊂ exp(su(2) ⊕ f₄)" principle once, or consolidate the su(2) obstruction (RESUME HERE).
 
 ### 2026-12-13 23:05 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — on the joint carrier C = ι₃ ⊕ H the native 3-forms reach all 4 invariant 3-forms; of the registry-typed su(2)'s only the Lie diagonal μ₃f₁ + μ₁f₃ preserves them (f₁, f₃: only vol_ι₃), siding with (VC) against (GI); no A5-invariant form on C has an irreducible stabiliser
 - Task: RESUME HERE of 18:05 (no directive), read as follows.
