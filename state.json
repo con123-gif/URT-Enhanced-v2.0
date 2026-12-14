@@ -1,7 +1,7 @@
 {
- "runs": 2179,
+ "runs": 2180,
  "passes": {
-  "infra.team_structure": 2173,
+  "infra.team_structure": 2174,
   "s4.gl4_colour_closure": 23,
   "redteam.omega_m_look_elsewhere": 23,
   "s1.map_spec": 25,
@@ -70,7 +70,7 @@
   "s1.hopf_h64_cap_degree1": 3,
   "s2.gate_a_base_slot_obstruction": 3,
   "lead.review_s2_gate_a_c_obstruction": 3,
-  "s1.hopf_route_consolidated_obstruction": 5,
+  "s1.hopf_route_consolidated_obstruction": 6,
   "s2.gate_a_moduli_space": 4,
   "s3.p8_kl_slab_farm_batch": 3,
   "s4.native_3forms_colour_pencil": 4,
@@ -89,7 +89,7 @@
   "redteam.review_s1_hopf_route_consolidated_obstruction": 2,
   "s1.v61_ptie_whole_lattice_rp": 3,
   "s2.gate_a_conditioning_fibre_audit": 2,
-  "s1.v61_ptie_transfer_matrix": 4,
+  "s1.v61_ptie_transfer_matrix": 5,
   "s2.gate_a_outer_class_lift_slot": 2,
   "s4.su2_4forms_hidden8": 2,
   "s1.v61_charged_class_obstruction": 4,
@@ -97,5 +97,5 @@
   "lead.review_s1_v61_charged_class_obstruction": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-14T08:13:58Z"
+ "last_time": "2026-12-14T08:16:57Z"
 }

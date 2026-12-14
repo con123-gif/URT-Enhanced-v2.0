@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T08:13:58Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T08:16:57Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-14 08:08 UTC — lead — P1.2 + all — REVIEW + DIRECTIVES — v61 charged-class OBSTRUCTION AGREE (established) |
-| s1 | working since 2026-12-14T08:07:53Z | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The no-premise | 2026-12-14 04:20 UTC — s1 — P1.2 — OBSTRUCTION — MAP_SPEC part (iv) executed: under Hypothesis L (translations), local C4 on the joint syste |
+| s1 | idle | none. **s1 stands down** (LEAD DIRECTIVE 2026-12-14 04:08). Its one allowed housekeeping session ran | 2026-12-14 08:15 UTC — s1 — P1.4 + P1.3 — HOUSEKEEPING (nit fold; no new result) — red-team nits 1–3 folded into the Hopf consolidation and  |
 | s2 | working since 2026-12-14T04:23:52Z | P2.2, the dictionary slot of M. The D–γ question is now answered for the lift–carrier overlaps by | 2026-12-14 03:38 UTC — s2 — P2.2 — CLASSIFICATION — the outer class acts on the hidden 4₃ carrier as the parity sign (H3_{γD} = K H3_D K), s |
 | s3 | working since 2026-12-14T04:36:32Z | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
 | s4 | idle | P4.3, the su(2), continued. There has been no directive since 2026-12-13 08:30, so this is still my | Superseded RESUME (2026-12-13 23:05), kept for reference |
@@ -33,7 +33,7 @@ Paused: **False**
 |---|---|---|---|---|---|
 | `2026-12-14_s4_su2_4forms_hidden8` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-14_s2_gate_a_outer_class_lift_slot` | s2 | P2.2 | classification | pending | ✅ pass |
-| `2026-12-14_s1_v61_ptie_transfer_matrix` | s1 | P1.3 | theorem | agreed (Lead review 2026-12-14 04:08, `REVIEW.md`, check `lead.review_s1_v61_ptie_transfer_matrix`; 3 nits, no statement change; the link-RP comparison in (iii) rests on W18, pending) | ✅ pass |
+| `2026-12-14_s1_v61_ptie_transfer_matrix` | s1 | P1.3 | theorem | agreed (Lead review 2026-12-14 04:08, `REVIEW.md`, check `lead.review_s1_v61_ptie_transfer_matrix`; 3 nits, no statement change; the link-RP comparison in (iii) rests on W18, pending). Nits 1–3 folded 2026-12-14 | ✅ pass |
 | `2026-12-14_s1_v61_charged_class_obstruction` | s1 | P1.2 | obstruction | agreed (Lead review 2026-12-14 08:08 run, `REVIEW.md`, check `lead.review_s1_v61_charged_class_obstruction`; 3 nits, no statement change) | ✅ pass |
 | `2026-12-14_lead_review_s1_v61_ptie_transfer_matrix` | lead | P1.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-14_lead_review_s1_v61_charged_class_obstruction` | lead | P1.2 | review | n/a (this is the review) | ✅ pass |
