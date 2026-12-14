@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-14T08:19:13Z · [run 49242833797](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49242833797) · `50b95d5` · push · checkpoint #2181
+2026-12-14T08:40:47Z · [run 49245923915](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49245923915) · `6d15574` · push · checkpoint #2182
 
-94 checks · 3 run now · 94 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+95 checks · 3 run now · 95 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2175 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2176 | 0.07s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 20 | 0.62s |
 | lead | `lead.review_s1_v61_charged_class_obstruction` | P1.2 | review | yes | ✅ pass ↻ | 1 | 0.27s |
 | lead | `lead.review_s1_v61_ptie_transfer_matrix` | P1.3 | review | yes | ✅ pass ↻ | 2 | 4.16s |
@@ -35,7 +35,7 @@
 | s1 | `s1.hopf_joined_c10_c12_c13` | P1.4h | obstruction | yes | ✅ pass ↻ | 14 | 9.76s |
 | s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass ↻ | 14 | 1.15s |
 | s1 | `s1.hopf_peter_weyl_15_sector` | P1.4 | classification | yes | ✅ pass ↻ | 4 | 2.45s |
-| s1 | `s1.hopf_route_consolidated_obstruction` | P1.4 | obstruction | yes | ✅ pass | 7 | 13.75s |
+| s1 | `s1.hopf_route_consolidated_obstruction` | P1.4 | obstruction | yes | ✅ pass ↻ | 7 | 13.75s |
 | s1 | `s1.hopf_y1_sheet_isomorphism` | P1.4 | lemma | yes | ✅ pass ↻ | 4 | 3.47s |
 | s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 25 | 27.73s |
 | s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 23 | 1.28s |
@@ -44,7 +44,7 @@
 | s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass ↻ | 23 | 20.8s |
 | s1 | `s1.v61_os_single_pole_clock` | P1.3 | classification | yes | ✅ pass ↻ | 17 | 9.16s |
 | s1 | `s1.v61_ptie_full_link_rp` | P1.3 | theorem | yes | ✅ pass ↻ | 3 | 15.56s |
-| s1 | `s1.v61_ptie_transfer_matrix` | P1.3 | theorem | yes | ✅ pass | 6 | 3.07s |
+| s1 | `s1.v61_ptie_transfer_matrix` | P1.3 | theorem | yes | ✅ pass ↻ | 6 | 3.07s |
 | s1 | `s1.v61_ptie_whole_lattice_rp` | P1.3 | theorem | yes | ✅ pass ↻ | 3 | 7.4s |
 | s1 | `s1.v61_route_consolidated_obstruction` | P1.3 | obstruction | yes | ✅ pass ↻ | 3 | 21.79s |
 | s1 | `s1.v61_site_matter_factor` | P1.2 | classification | yes | ✅ pass ↻ | 24 | 6.0s |
@@ -53,7 +53,7 @@
 | s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass ↻ | 24 | 13.67s |
 | s2 | `s2.gate_a_base_slot_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 3 | 23.46s |
 | s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 23 | 45.8s |
-| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 14 | 76.4s |
+| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass | 15 | 119.64s |
 | s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass ↻ | 15 | 5.45s |
 | s2 | `s2.gate_a_chronology_automorphisms` | P2.2 | classification | yes | ✅ pass ↻ | 2 | 89.84s |
 | s2 | `s2.gate_a_conditioning_fibre_audit` | P2.2 | classification | yes | ✅ pass ↻ | 2 | 39.6s |
@@ -68,6 +68,7 @@
 | s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass ↻ | 14 | 11.25s |
 | s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 23 | 15.81s |
 | s2 | `s2.gate_a_moduli_space` | P2.2 | classification | yes | ✅ pass ↻ | 4 | 16.91s |
+| s2 | `s2.gate_a_orbit1_sector_balance` | P2.2 | theorem | yes | ✅ pass | 1 | 13.21s |
 | s2 | `s2.gate_a_outer_class_lift_slot` | P2.2 | classification | yes | ✅ pass ↻ | 2 | 33.24s |
 | s2 | `s2.gate_a_sigma_principles` | P2.3 | obstruction | yes | ✅ pass ↻ | 14 | 23.0s |
 | s2 | `s2.gate_a_soft_lines_hecke` | P2.3 | classification | yes | ✅ pass ↻ | 13 | 14.34s |
