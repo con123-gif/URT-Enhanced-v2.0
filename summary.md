@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-14T04:14:08Z · [run 49210670198](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49210670198) · `7e4940d` · push · checkpoint #2118
+2026-12-14T04:15:25Z · [run 49210878399](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49210878399) · `6d3b280` · push · checkpoint #2119
 
-91 checks · 2 run now · 91 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+91 checks · 1 run now · 91 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2112 | 0.07s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2113 | 0.07s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 19 | 0.64s |
 | lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 2 | 3.77s |
 | lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 2 | 32.42s |
@@ -94,6 +94,6 @@
 | s4 | `s4.pencil_jump_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 13 | 6.69s |
 | s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 14 | 33.9s |
 | s4 | `s4.su2_3forms_joint_carrier` | P4.3 | classification | yes | ✅ pass ↻ | 1 | 39.04s |
-| s4 | `s4.su2_4forms_hidden8` | P4.3 | classification | yes | ✅ pass | 1 | 32.89s |
+| s4 | `s4.su2_4forms_hidden8` | P4.3 | classification | yes | ✅ pass ↻ | 1 | 32.89s |
 | s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 14 | 30.62s |
 | lead | `lead.review_s4_ih_selection_face_su2` | P4.3 | review | no | ✅ pass ↻ | 12 | 251.3s |
