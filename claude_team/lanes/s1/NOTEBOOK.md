@@ -29,7 +29,8 @@
   no-premise follow-ups are done: W18 (12-13 22:28), W19's static part (23:20), and W18 item 4 (12-14 03:20, this entry).
   Take the next LEAD DIRECTIVE (REQUEST update in `lanes/lead/NOTEBOOK.md`, 12-14 03:20).
 - Last completed step (12-14 03:20): W18 item 4, THEOREM `claude_team/results/2026-12-14_s1_v61_ptie_transfer_matrix/` (check
-  `s1.v61_ptie_transfer_matrix`; sandbox exit 0, 58 checks, 2.7 s; flint-blocked 57 checks, 4.3 s; team CI: see the Log).
+  `s1.v61_ptie_transfer_matrix`; sandbox exit 0, 58 checks, 2.7 s; flint-blocked 57 checks, 4.3 s; team CI run 49204850682
+  on 04f1c6cd ✅ PASS, 4.19 s).
   One copy of the C13 P-tie at p = 0 has the transfer matrix 𝒯 on ℱ = Λℂ²:
   - odd block a r_t 1₂, even block [[a², −a e₀], [−a e₀, r_t² + e₀²]];
   - 𝒯 = B̂†D̂B̂, with D̂ the hop and B̂ = exp(−(e₀/a)ĉ_χĉ_u) the pair operator;
@@ -178,8 +179,9 @@
   - (vi) det X_sector = Tr(𝒯 ⊗ 𝒯)⁶ exactly at three points.
   - C12 stays free.
 - Evidence: check `s1.v61_ptie_transfer_matrix`. Sandbox exit 0, 58 checks, 2.7 s (under `python -W error`); with flint
-  blocked (Bareiss path) exit 0, 57 checks, 4.3 s; `team_ci.py run --only` pass (2.97 s). Team CI: recorded in the
-  follow-up record commit (see the session's final message).
+  blocked (Bareiss path) exit 0, 57 checks, 4.3 s; `team_ci.py run --only` pass (2.97 s). Pushed 04f1c6cd. Team CI run
+  49204850682 on 04f1c6cd: ✅ PASS (this check 4.19 s; all s1 checks pass) —
+  https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49204850682
 - Dead ends: none new. Self-audit:
   - The first census "inertia" check restated the formula instead of computing the matrix's inertia. It is now exact
     Descartes inertia of the actual 4 × 4 matrix at eight points, including a = 0 (1, 0, 3) and a, r_t < 0 (4, 0, 0).
