@@ -1,0 +1,158 @@
+
+=== parity_exact.out ===
+P diagonal {1/3} P edge offdiagonal {-1/6}
+P entry counts Counter({1/24: 240, 0: 150, 1/8: 120, -1/6: 120, -1/24: 120, -1/12: 120, 1/3: 30})
+single canonical state probabilities Counter({1/192: 12, 0: 5, 3/64: 4, 1/12: 4, 1/48: 4, 1/3: 1})
+pair spectrum upper/lower counts Counter({(3/8, 7/24): 180, (1/3, 1/3): 75, (11/24, 5/24): 60, (1/2, 1/6): 60, (5/12, 1/4): 60})
+first adjacent pair indices 0 3 overlap -1/6
+pair optimal probabilities Counter({0: 6, 1/576: 6, 25/576: 4, 1/144: 4, 1/64: 4, 1/4: 2, 49/576: 2, 1/36: 2})
+pair weight 1/2 max single weight 1/4
+opposite pair probe state Counter({1/192: 12, 0: 5, 1/12: 4, 1/48: 4, 3/64: 4, 1/3: 1})
+single probability stabilizer 2 projective stabilizer 2
+edgepair probability stabilizer 1 projective stabilizer 1
+parity projector counts Counter({1/24: 480, -1/12: 360, 1/6: 60}) Counter({0: 360, 1/12: 240, -1/12: 240, 1/6: 30, -1/6: 30})
+F denom 20
+current denom/pairs 5 Counter({(0, 0): 3480, (0, -8): 60, (0, 8): 60})
+current denom/pairs 5 Counter({(0, 0): 8400, (20, 12): 60, (-20, -12): 60, (0, 8): 60, (0, -8): 60})
+parity fourth numerator 86016/25
+parity fourth numerator 90112/25
+0 even trace 873/400 - 117*sqrt(5)/400 eigenvalue 873/2000 - 117*sqrt(5)/2000 rank 5
+0 odd trace 107/50 eigenvalue 107/250 rank 5
+0 cross trace 0 eigenvalue 0 rank 0
+1 even trace 0 eigenvalue 0 rank 0
+1 odd trace 0 eigenvalue 0 rank 0
+1 cross trace 18 eigenvalue 9/2 rank 4
+2 even trace 6 eigenvalue 3/2 rank 4
+2 odd trace 8/3 eigenvalue 2/3 rank 4
+2 cross trace 0 eigenvalue 0 rank 0
+
+=== cut_model.out ===
+P diagonal {1/3} P edge offdiagonal {-1/6}
+P entry counts Counter({1/24: 240, 0: 150, 1/8: 120, -1/6: 120, -1/24: 120, -1/12: 120, 1/3: 30})
+single canonical state probabilities Counter({1/192: 12, 0: 5, 3/64: 4, 1/12: 4, 1/48: 4, 1/3: 1})
+pair spectrum upper/lower counts Counter({(3/8, 7/24): 180, (1/3, 1/3): 75, (11/24, 5/24): 60, (1/2, 1/6): 60, (5/12, 1/4): 60})
+first adjacent pair indices 0 3 overlap -1/6
+pair optimal probabilities Counter({0: 6, 1/576: 6, 25/576: 4, 1/144: 4, 1/64: 4, 1/4: 2, 49/576: 2, 1/36: 2})
+pair weight 1/2 max single weight 1/4
+opposite pair probe state Counter({1/192: 12, 0: 5, 1/12: 4, 1/48: 4, 3/64: 4, 1/3: 1})
+single probability stabilizer 2 projective stabilizer 2
+edgepair probability stabilizer 1 projective stabilizer 1
+parity projector counts Counter({1/24: 480, -1/12: 360, 1/6: 60}) Counter({0: 360, 1/12: 240, -1/12: 240, 1/6: 30, -1/6: 30})
+exact K6 cut isometry [(0, 1), (1, 2), (1, 5), (1, 3), (1, 4), (0, 2), (0, 4), (0, 3), (0, 5), (2, 4), (2, 5), (3, 5), (3, 4), (4, 5), (2, 3)] signs {0: 1, 1: -1, 2: 1, 3: 1, 4: -1, 5: 1, 6: -1, 7: -1, 8: 1, 9: 1, 10: -1, 14: -1, 11: -1, 13: 1, 12: 1}
+real density source rank 9
+real least residual 0.26832815729999293 worst optimized 0.26832815730012993 best axis coordinates [ 0.18257425  0.18257415  0.18257411  0.18257418 -0.91287093  0.18257424] 
+complex least residual 0.02837247181272723 worst optimized 0.03112127968428505 best axis coordinates [ 0.00969633 -0.51770347  0.05515488  0.08131689 -0.09101321  0.46254859] [ 0.09949483 -0.23520887  0.56594879 -0.05814468 -0.04135015 -0.33073992]
+
+=== axis.out ===
+P diagonal {1/3} P edge offdiagonal {-1/6}
+P entry counts Counter({1/24: 240, 0: 150, 1/8: 120, -1/6: 120, -1/24: 120, -1/12: 120, 1/3: 30})
+single canonical state probabilities Counter({1/192: 12, 0: 5, 3/64: 4, 1/12: 4, 1/48: 4, 1/3: 1})
+pair spectrum upper/lower counts Counter({(3/8, 7/24): 180, (1/3, 1/3): 75, (11/24, 5/24): 60, (1/2, 1/6): 60, (5/12, 1/4): 60})
+first adjacent pair indices 0 3 overlap -1/6
+pair optimal probabilities Counter({0: 6, 1/576: 6, 25/576: 4, 1/144: 4, 1/64: 4, 1/4: 2, 49/576: 2, 1/36: 2})
+pair weight 1/2 max single weight 1/4
+opposite pair probe state Counter({1/192: 12, 0: 5, 1/12: 4, 1/48: 4, 3/64: 4, 1/3: 1})
+single probability stabilizer 2 projective stabilizer 2
+edgepair probability stabilizer 1 projective stabilizer 1
+parity projector counts Counter({1/24: 480, -1/12: 360, 1/6: 60}) Counter({0: 360, 1/12: 240, -1/12: 240, 1/6: 30, -1/6: 30})
+exact K6 cut isometry [(0, 1), (1, 2), (1, 5), (1, 3), (1, 4), (0, 2), (0, 4), (0, 3), (0, 5), (2, 4), (2, 5), (3, 5), (3, 4), (4, 5), (2, 3)] signs {0: 1, 1: -1, 2: 1, 3: 1, 4: -1, 5: 1, 6: -1, 7: -1, 8: 1, 9: 1, 10: -1, 14: -1, 11: -1, 13: 1, 12: 1}
+real density source rank 9
+axis probabilities Counter({0: 20, 1/10: 10})
+axis channel source norms 9/125 0
+exact Y5 axis Matrix([[0, 0, 0], [0, -3/25, -3*sqrt(5)/50 - 3/50], [0, -3/50 + 3*sqrt(5)/50, 3/25]]) rank 1
+axis left and right residue projectors Matrix([[0, 0, 0], [0, sqrt(5)/10 + 1/2, -sqrt(5)/5], [0, -sqrt(5)/5, 1/2 - sqrt(5)/10]]) Matrix([[0, 0, 0], [0, 1/2 - sqrt(5)/10, sqrt(5)/5], [0, sqrt(5)/5, sqrt(5)/10 + 1/2]])
+Y5 real Hess generalized polynomial (125*lambda - 44)**4/244140625 imag (125*lambda + 6)**2*(125*lambda + 84)**2/244140625
+Y45 real Hess generalized polynomial (15*lambda - 16)**4/50625 imag lambda**4
+joint real Hess (375*lambda - 532)**4/19775390625 joint imag Hess (125*lambda + 6)**2*(125*lambda + 84)**2/244140625
+axis 0 probability stabilizer 10 Y45 norm squared 0
+axis 1 probability stabilizer 10 Y45 norm squared 0
+axis 2 probability stabilizer 10 Y45 norm squared 0
+axis 3 probability stabilizer 10 Y45 norm squared 0
+axis 4 probability stabilizer 10 Y45 norm squared 0
+axis 5 probability stabilizer 10 Y45 norm squared 0
+
+=== finite.out ===
+P diagonal {1/3} P edge offdiagonal {-1/6}
+P entry counts Counter({1/24: 240, 0: 150, 1/8: 120, -1/6: 120, -1/24: 120, -1/12: 120, 1/3: 30})
+single canonical state probabilities Counter({1/192: 12, 0: 5, 3/64: 4, 1/12: 4, 1/48: 4, 1/3: 1})
+pair spectrum upper/lower counts Counter({(3/8, 7/24): 180, (1/3, 1/3): 75, (11/24, 5/24): 60, (1/2, 1/6): 60, (5/12, 1/4): 60})
+first adjacent pair indices 0 3 overlap -1/6
+pair optimal probabilities Counter({0: 6, 1/576: 6, 25/576: 4, 1/144: 4, 1/64: 4, 1/4: 2, 49/576: 2, 1/36: 2})
+pair weight 1/2 max single weight 1/4
+opposite pair probe state Counter({1/192: 12, 0: 5, 1/12: 4, 1/48: 4, 3/64: 4, 1/3: 1})
+single probability stabilizer 2 projective stabilizer 2
+edgepair probability stabilizer 1 projective stabilizer 1
+layer matrix values Counter({np.float64(-0.0): 3480, np.float64(-3.577708764): 60, np.float64(3.577708764): 60})
+layer matrix values Counter({np.float64(0.0): 8400, np.float64(9.366563146): 60, np.float64(-9.366563146): 60, np.float64(3.577708764): 60, np.float64(-3.577708764): 60})
+fourth splitting [3440.64 3440.64 3440.64 3440.64 3440.64 3604.48 3604.48 3604.48 3604.48
+ 3604.48]
+odd full carrier dimension 111
+odd 0.03125 ground -0.05878258312287592 multiplicity 5 P3 compressed norm 3.9449802231311124e-15 P5 compressed norm 1.2737389563301282 layer populations [np.float64(0.9555963212769449), np.float64(0.04405768081604206), np.float64(0.0003459979070129064)]
+odd 0.125 ground -0.7971239729370041 multiplicity 5 P3 compressed norm 4.516943010144351e-15 P5 compressed norm 0.15435332425674117 layer populations [np.float64(0.43488480089909826), np.float64(0.41380207226400906), np.float64(0.1513131268368929)]
+odd 0.5 ground -8.191517535764417 multiplicity 1 P3 compressed norm 2.323320698418237e-15 P5 compressed norm 1.3017657134442752e-15 layer populations [np.float64(1.6808585004380353e-30), np.float64(0.5307613676103292), np.float64(0.46923863238967095)]
+odd 1 ground -18.20859941425323 multiplicity 1 P3 compressed norm 2.3060444539937372e-15 P5 compressed norm 1.2957906843341673e-15 layer populations [np.float64(1.478335682289848e-31), np.float64(0.5154025616248887), np.float64(0.4845974383751108)]
+odd 2 ground -38.25701929331101 multiplicity 1 P3 compressed norm 2.314417607653476e-15 P5 compressed norm 1.4192271208206849e-15 layer populations [np.float64(5.337730592112282e-31), np.float64(0.5077040228413288), np.float64(0.492295977158672)]
+even full carrier dimension 111
+even 0.03125 ground -0.05874944633656826 multiplicity 5 P3 compressed norm 3.830500435745119e-15 P5 compressed norm 1.9106435251125191 layer populations [np.float64(0.9556527245566895), np.float64(0.044013335107556895), np.float64(0.000333940335753138)]
+even 0.125 ground -0.7904525246804652 multiplicity 5 P3 compressed norm 4.433118164576789e-15 P5 compressed norm 0.21181795997781797 layer populations [np.float64(0.48259678732163475), np.float64(0.3912839794136818), np.float64(0.1261192332646833)]
+even 0.5 ground -7.70175860092301 multiplicity 3 P3 compressed norm 4.091471356970252e-15 P5 compressed norm 2.186814118067859e-14 layer populations [np.float64(5.647829471360069e-30), np.float64(0.5323379555616913), np.float64(0.46766204443830883)]
+even 1 ground -17.22761668494193 multiplicity 3 P3 compressed norm 4.079711435098191e-15 P5 compressed norm 2.562843100759699e-14 layer populations [np.float64(3.640523483009823e-30), np.float64(0.5161944005162057), np.float64(0.4838055994837943)]
+even 2 ground -36.294319347078435 multiplicity 3 P3 compressed norm 4.084526014872007e-15 P5 compressed norm 2.091363857935792e-14 layer populations [np.float64(2.416808811794758e-30), np.float64(0.5081003874796517), np.float64(0.49189961252034886)]
+
+=== c3.out ===
+P diagonal {1/3} P edge offdiagonal {-1/6}
+P entry counts Counter({1/24: 240, 0: 150, 1/8: 120, -1/6: 120, -1/24: 120, -1/12: 120, 1/3: 30})
+single canonical state probabilities Counter({1/192: 12, 0: 5, 3/64: 4, 1/12: 4, 1/48: 4, 1/3: 1})
+pair spectrum upper/lower counts Counter({(3/8, 7/24): 180, (1/3, 1/3): 75, (11/24, 5/24): 60, (1/2, 1/6): 60, (5/12, 1/4): 60})
+first adjacent pair indices 0 3 overlap -1/6
+pair optimal probabilities Counter({0: 6, 1/576: 6, 25/576: 4, 1/144: 4, 1/64: 4, 1/4: 2, 49/576: 2, 1/36: 2})
+pair weight 1/2 max single weight 1/4
+opposite pair probe state Counter({1/192: 12, 0: 5, 1/12: 4, 1/48: 4, 3/64: 4, 1/3: 1})
+single probability stabilizer 2 projective stabilizer 2
+edgepair probability stabilizer 1 projective stabilizer 1
+parity projector counts Counter({1/24: 480, -1/12: 360, 1/6: 60}) Counter({0: 360, 1/12: 240, -1/12: 240, 1/6: 30, -1/6: 30})
+exact K6 cut isometry [(0, 1), (1, 2), (1, 5), (1, 3), (1, 4), (0, 2), (0, 4), (0, 3), (0, 5), (2, 4), (2, 5), (3, 5), (3, 4), (4, 5), (2, 3)] signs {0: 1, 1: -1, 2: 1, 3: 1, 4: -1, 5: 1, 6: -1, 7: -1, 8: 1, 9: 1, 10: -1, 14: -1, 11: -1, 13: 1, 12: 1}
+real density source rank 9
+C3 two cycles [[0, 1, 4], [2, 5, 3]]
+exact C3 Bloch Gram Matrix([[1307/54000, 493/54000, -493*sqrt(3)/54000, -13*sqrt(5)/2000], [493/54000, 8507/54000, 493*sqrt(3)/54000, 13*sqrt(5)/2000], [-493*sqrt(3)/54000, 493*sqrt(3)/54000, 2507/18000, -13*sqrt(15)/2000], [-13*sqrt(5)/2000, 13*sqrt(5)/2000, -13*sqrt(15)/2000, 9/400]])
+C3 constrained min numerical 0.0008049971567639782 [-0.17053134  0.29536895  0.94004056] largest converged minimum 0.19999999999999998
+trust multiplier 0.0035081898326083825 PSD cert candidate eigenvalues [0.01866012 0.14100441 0.17017486] stationary residual 1.7412275460747892e-11
+secular exact polynomial -(6*t + 1)**2*(121500000*t**4 + 37093500*t**3 + 3271202*t**2 + 65025*t - 270)/4374000000 denominator (6*t + 1)*(108000*t**2 + 16486*t + 225)/648000
+positive unique secular root bracket 3508189/1000000000 3508191/1000000000
+full CP4 tangent grad 2.3798876179223934e-16 Hessian eigenvalues [0.03678973 0.03678973 0.63207021 0.63207021 1.11819209 1.36139885
+ 1.91735799 1.91735799]
+
+=== c3_cert.out ===
+P diagonal {1/3} P edge offdiagonal {-1/6}
+P entry counts Counter({1/24: 240, 0: 150, 1/8: 120, -1/6: 120, -1/24: 120, -1/12: 120, 1/3: 30})
+single canonical state probabilities Counter({1/192: 12, 0: 5, 3/64: 4, 1/12: 4, 1/48: 4, 1/3: 1})
+pair spectrum upper/lower counts Counter({(3/8, 7/24): 180, (1/3, 1/3): 75, (11/24, 5/24): 60, (1/2, 1/6): 60, (5/12, 1/4): 60})
+first adjacent pair indices 0 3 overlap -1/6
+pair optimal probabilities Counter({0: 6, 1/576: 6, 25/576: 4, 1/144: 4, 1/64: 4, 1/4: 2, 49/576: 2, 1/36: 2})
+pair weight 1/2 max single weight 1/4
+opposite pair probe state Counter({1/192: 12, 0: 5, 1/12: 4, 1/48: 4, 3/64: 4, 1/3: 1})
+single probability stabilizer 2 projective stabilizer 2
+edgepair probability stabilizer 1 projective stabilizer 1
+parity projector counts Counter({1/24: 480, -1/12: 360, 1/6: 60}) Counter({0: 360, 1/12: 240, -1/12: 240, 1/6: 30, -1/6: 30})
+exact K6 cut isometry [(0, 1), (1, 2), (1, 5), (1, 3), (1, 4), (0, 2), (0, 4), (0, 3), (0, 5), (2, 4), (2, 5), (3, 5), (3, 4), (4, 5), (2, 3)] signs {0: 1, 1: -1, 2: 1, 3: 1, 4: -1, 5: 1, 6: -1, 7: -1, 8: 1, 9: 1, 10: -1, 14: -1, 11: -1, 13: 1, 12: 1}
+real density source rank 9
+C3 two cycles [[0, 1, 4], [2, 5, 3]]
+exact C3 Bloch Gram Matrix([[1307/54000, 493/54000, -493*sqrt(3)/54000, -13*sqrt(5)/2000], [493/54000, 8507/54000, 493*sqrt(3)/54000, 13*sqrt(5)/2000], [-493*sqrt(3)/54000, 493*sqrt(3)/54000, 2507/18000, -13*sqrt(15)/2000], [-13*sqrt(5)/2000, 13*sqrt(5)/2000, -13*sqrt(15)/2000, 9/400]])
+certified chart Hessian LDL pivots
+[1.22378258568470604057219212552886954555468433, 1.22378348480423837017090768226934198840787918]
+[1.10133738143690683837380331298707347226897575, 1.10133859970888406162642184673359934607766044]
+[1.44701637243996756550423547555309448982870265, 1.44701674833547228782931297596716988897759851]
+[1.4470163881576581463099369916085489726757387, 1.44701673261778717328281616997635488414974429]
+[0.541392476983739489453677527016724706137314514, 0.541393769731852896048562390487788007468624826]
+[0.541392451498529238540985185696288537492634284, 0.541393795216584741716802185680577129984841394]
+[0.0519444866533269263908597895047811373300665847, 0.05194732817586763145886742458424043848458485]
+[0.0519445257358473387878757921539843919101326972, 0.0519472890694562117780396099912175209031458805]
+interval F [0.00080494853204118425311975462174538441070668092, 0.000805045781484501644682434882297343962934597432]
+exact projective stabilizer order 3 orbit 20 max outside overlap bound 0.5630619613247176
+
+=== modulation.out ===
+1 [1, 0, -1/4, -5/16]
+3 [0, 0, 0, 0]
+5 [-1/4, 0, 1/16, 5/64]
+7 [-5/16, 0, 5/64, 25/256]
+variance multiplier sigma² 4225/(324*a**2*b**2) relative to 4-sign one-cell 4225/81
