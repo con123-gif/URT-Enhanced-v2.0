@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T04:21:08Z",
- "run_id": "49211570439",
- "sha": "6d604b3287fe69cf349107cdbacee49ce64da8f5",
+ "time": "2026-12-14T04:22:12Z",
+ "run_id": "49211674775",
+ "sha": "6ca920355d4168d5d9e94268148240b04188b011",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.06,
-   "tail": "team structure: 8 lanes, 91 checks, 27 jobs, 0 violations",
-   "run_id": "49211570439",
+   "wall": 0.07,
+   "tail": "team structure: 8 lanes, 92 checks, 27 jobs, 0 violations",
+   "run_id": "49211674775",
    "carried": false
   },
   {
@@ -451,6 +451,20 @@
    "tail": "PASS: the two isometry readings are incompatible: no joint solution with nu > 0, and with nu free the only one is kappa = nu = 0, D3 = D5 = 0 (D3 = D5 versus D3 orthogonal to D5)\n== Part D: the C11-normalised source domain on the archived v61 operator ==\nPASS: archived lattice: 48 sites (6 x 2^3), 3 spatial + 8 temporal half-cube directions\nPASS: c0 = (3R+1-M, 1, R, 1, 1) reproduces the archived v61 Wilson operator - M at flat links (float anchor)\nPASS: K_s = 0 identically at flat links on the archived N_s = 2 lattice (exact: forward and backward spatial hops reach the same site with opposite signs): delta kappa_s is not merely spectrally invisible (P1.3a Cor. 3), the operator vanishes\nPASS: HS Gram matrix of the post-C13 operator directions (1, W_s, K_t + W_t) at flat links is real, symmetric and positive definite (exact): [[192, 0, 0], [0, 576, 0], [0, 0, 24]]\nPASS: ||1||_HS^2 = 192 = 192: a graded isometry with kappa = 1 gives a pure mass shift delta a = 1/sqrt(192) in the HS norm, but delta a = 1 in the operator norm or the normalised trace: the fixed value is the declared norm's, not native\nPASS: c0 is admissible with margins a0 = 1 - M = 0.209059, M = 0.790941, r_s = R = 0.355508 (exact)\nPASS: every corner of the box |z| <= rho = 52264851973219/2000000000000000 (rho = min(a0/4, M0/5)/2, exact) in the 8-dim C13 subspace is admissible on the whole normalised domain (affine in s: triangle vertices suffice; 256 corners x 3 vertices): an open set around 0\nPASS: the ray d3 = d5 = t (1, 0, 0, 1, 1) (delta a = delta r_t = delta kappa_t = t) is admissible for t up to 10^12: the admissible set is unbounded (a = a0 + t s, M = M0 unchanged, mu_j grows)\nPASS: and at the interior source point (1/3, 1/3) (exact)\nPASS: leaving the C13 subspace (delta kappa_t != delta r_t, even by 10^-9) is not admissible: C13 is the only equation, so the admissible set is open in an 8-dim subspace and has no isolated point; C12 is NOT fixed on the normalised domain\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (1, 0), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (1, 0), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (0, 1), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at box corner, (s3, s5) = (0, 1), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at ray t = 5, (s3, s5) = (1/2, 1/2), g0 = +1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\nPASS: native p = 0 ring of the joined operator at ray t = 5, (s3, s5) = (1/2, 1/2), g0 = -1: exactly a - alpha T6 - beta T6^-1 and a single finite pole (Hankel test, exact)\n\nP1.3f certificate: 42 checks passed.\nProved (exact, within scope): for source-function joins on the v61 route, C11 in reading R1 does not fix C12.\n  Q60 frame reading: unsatisfiable (zero linear part).  Pointwise isometry: fails at every y != 0.\n  Q53 normalisation: fixes the source basis only.  With the native normalised source domain ||y|| <= 1 the post-C13\n  R-even (1,1) admissible set is open in the 8-dim C13 subspace, contains 0 and is unbounded: no isolated coupling.\n  Graded and moment-map isometries set a scale only through a declared norm and constant, and contradict each other.",
    "run_id": "49143487570",
    "carried": true
+  },
+  {
+   "id": "s1.v61_charged_class_obstruction",
+   "lane": "s1",
+   "problem": "P1.2",
+   "claim": "obstruction",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-14_s1_v61_charged_class_obstruction",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 1.83,
+   "tail": "ok  : for |n| <= 96 an invariant integer vector with sum n exists only at n in {0, +-48, +-96}\nok  : in particular: none with sum +-2 or +-4 (one or two pairings); with sum 0 only the zero vector (bilinears)\n== Part D: the range-<=1 pairing and bilinear classes, exhaustively; weight bookkeeping ==\nok  : site pairs at range <= 1: 48 on-site + 456 neighbour pairs\nok  : pairing monomials (3120 site/orientation/dressing cases; spinor labels do not change charges): every sum is +-2\nok  : none of the 1008 distinct pairing site-charge vectors is translation-invariant\nok  : bilinears: 1825 distinct site-charge vectors, all with sum 0; the only invariant one is 0 (gauge-invariant)\nok  : weight bookkeeping: sum_x w(mu)_x = (p - q) q_y for all 1116 multidegrees tested (m = 1, 2: p + q <= 5; m = 8: <= 3)\n== Part E: teeth (each hypothesis is needed) and the surviving lattice ==\nok  : drop Hypothesis L: k = 2 e_x0 gives a gauge-covariant charged term (weight 2 e_x0 + matter charge -2 e_x0 = 0)\nok  :   its charge vector has a translation orbit of 48: the term breaks Hypothesis L (a declared localisation)\nok  : drop local covariance: sum_x psibar_x1 psibar_x2 is translation-invariant with total charge -2, but its 48 monomials carry 48 distinct site-charge vectors (global U(1) only)\nok  :   q_y = 2: the least |p - q| with 48 | (p - q) q_y is 24; then |n_F| = 48 = 48 |w0| fermion fields at least\nok  :   q_y = 1: the least |p - q| with 48 | (p - q) q_y is 48; then |n_F| = 48 = 48 |w0| fermion fields at least\nok  :   q_y = 4: the least |p - q| with 48 | (p - q) q_y is 12; then |n_F| = 48 = 48 |w0| fermion fields at least\nok  :   q_y = -2: the least |p - q| with 48 | (p - q) q_y is 24; then |n_F| = 48 = 48 |w0| fermion fields at least\nok  :   q_y = 2/3: the least |p - q| with 48 | (p - q) q_y is 72; then |n_F| = 48 = 48 |w0| fermion fields at least\n\nALL 45 CHECKS PASSED (s1.v61_charged_class_obstruction)\nProved (with the written steps in RESULT.md): under C4 on the joint (y, psi, theta) system, a global source on which\nthe gauge group acts unitarily with constant part = the clock (charge q_y != 0), and Hypothesis L for the four\ntranslations (untied under every tie), every term of source bidegree (p, q), p != q, has a matter operator of net\nfermion number -(p - q) q_y in 48Z \\ {0}, carrying the same charge at every one of the 48 sites. So every charged\nclass of MAP_SPEC's O (bilinears and pairings, any link dressing and range) is EMPTY, at every bidegree, for every\nsuch action on y (A5-commuting or not, compact torus or cover) and every C3' unit q_y != 0.",
+   "run_id": "49211674775",
+   "carried": false
   },
   {
    "id": "s1.v61_link_dressed_deformations",

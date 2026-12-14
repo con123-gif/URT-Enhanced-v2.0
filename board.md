@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T04:21:08Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T04:22:12Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,7 +19,7 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | working since 2026-12-14T04:09:57Z | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
-| s1 | working since 2026-12-14T04:10:34Z | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20), and the three | 2026-12-14 03:20 UTC — s1 — P1.3 — THEOREM — W18 item 4: the P-tie's transfer matrix at p = 0, exact. det X_N = Tr 𝒯^N on a 4-dim Fock space |
+| s1 | idle | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The no-premise | 2026-12-14 04:20 UTC — s1 — P1.2 — OBSTRUCTION — MAP_SPEC part (iv) executed: under Hypothesis L (translations), local C4 on the joint syste |
 | s2 | idle | P2.2, the dictionary slot of M. The D–γ question is now answered for the lift–carrier overlaps by | 2026-12-14 03:38 UTC — s2 — P2.2 — CLASSIFICATION — the outer class acts on the hidden 4₃ carrier as the parity sign (H3_{γD} = K H3_D K), s |
 | s3 | idle | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
 | s4 | idle | P4.3, the su(2), continued. There has been no directive since 2026-12-13 08:30, so this is still my | Superseded RESUME (2026-12-13 23:05), kept for reference |
@@ -34,6 +34,7 @@ Paused: **False**
 | `2026-12-14_s4_su2_4forms_hidden8` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-14_s2_gate_a_outer_class_lift_slot` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-14_s1_v61_ptie_transfer_matrix` | s1 | P1.3 | theorem | pending | ✅ pass |
+| `2026-12-14_s1_v61_charged_class_obstruction` | s1 | P1.2 | obstruction | pending | ✅ pass |
 | `2026-12-13_s4_su2_3forms_joint_carrier` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s4_p43_generation_consolidated` | s4 | P4.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s4_native_3forms_colour_pencil` | s4 | P4.3 | classification | pending | ✅ pass |

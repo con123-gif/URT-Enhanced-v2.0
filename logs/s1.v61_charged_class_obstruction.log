@@ -1,0 +1,59 @@
+== Part A: the archived v61 lattice, its incidence B, and C4 on the archived kernel ==
+ok  : 48 sites = 6 time slices x 2^3, 11 directions (3 spatial + 8 temporal), 528 links
+ok  : no link is a self-loop (start != end for all 528 links)
+ok  : every column of B is e_start - e_end (sum 0, two non-zero entries)
+ok  : 1056 = 2 x 528 link terms
+ok  : C4 exactly on all 1056 terms: e_row - e_col = +B[:, l] (forward) or -B[:, l] (backward)
+ok  : the archived kernel's off-diagonal block support is exactly the term list (912 blocks)
+ok  : C4 on the full archived 192x192 kernel: G h(theta) G^dagger = h(theta + B^T lam) (max diff 2.8e-16)
+== Part B: link dressing moves charge but never creates it: B Z^528 = {v : sum v = 0} ==
+ok  : the link graph is connected (BFS from site 0 reaches all 48 sites; spanning tree of 47 links)
+ok  : for each of the 47 sites x != 0 an explicit integer link vector c_x with B c_x = e_x - e_0 (checked by product)
+note: hence B Z^528 = Lambda_0 := {v in Z^48 : sum v = 0} (columns lie in Lambda_0; the e_x - e_0 generate it)
+ok  : rank B = 47 over Q (flint): gauge nullity 47 = 48 - 1, as recorded in RESEARCH_STATE (C15)
+== Part C: the four unit translations: symmetries, untied, compatible with B, transitive ==
+ok  :   translation by (1, 0, 0, 0) is a bijection of the 48 sites
+ok  :   it maps links to links (l = (x, d) -> (tau x, d)), a bijection of the 528
+ok  :   it commutes with start and end of every link, so B[tau x, tau l] = B[x, l] exactly
+ok  :   P h(theta) P^T = +h(theta') with spinor factor 1 (max diff 3.7e-17); eps = +1, det R = +1, s0 = +1
+ok  :   translation by (0, 1, 0, 0) is a bijection of the 48 sites
+ok  :   it maps links to links (l = (x, d) -> (tau x, d)), a bijection of the 528
+ok  :   it commutes with start and end of every link, so B[tau x, tau l] = B[x, l] exactly
+ok  :   P h(theta) P^T = +h(theta') with spinor factor 1 (max diff 0.0e+00); eps = +1, det R = +1, s0 = +1
+ok  :   translation by (0, 0, 1, 0) is a bijection of the 48 sites
+ok  :   it maps links to links (l = (x, d) -> (tau x, d)), a bijection of the 528
+ok  :   it commutes with start and end of every link, so B[tau x, tau l] = B[x, l] exactly
+ok  :   P h(theta) P^T = +h(theta') with spinor factor 1 (max diff 0.0e+00); eps = +1, det R = +1, s0 = +1
+ok  :   translation by (0, 0, 0, 1) is a bijection of the 48 sites
+ok  :   it maps links to links (l = (x, d) -> (tau x, d)), a bijection of the 528
+ok  :   it commutes with start and end of every link, so B[tau x, tau l] = B[x, l] exactly
+ok  :   P h(theta) P^T = +h(theta') with spinor factor 1 (max diff 0.0e+00); eps = +1, det R = +1, s0 = +1
+ok  : the translation group is transitive on the 48 sites (re-executes P1.2a Cor. 3)
+ok  : translation-invariant vectors in Q^48: exactly Q.(1,...,1) (exact nullspace, dimension 1)
+ok  : the computed invariant basis vector is integral and primitive, so the invariant integer vectors are exactly Z.g
+ok  : its sum is 48, so the sums of invariant integer vectors are exactly 48Z
+ok  : for |n| <= 96 an invariant integer vector with sum n exists only at n in {0, +-48, +-96}
+ok  : in particular: none with sum +-2 or +-4 (one or two pairings); with sum 0 only the zero vector (bilinears)
+== Part D: the range-<=1 pairing and bilinear classes, exhaustively; weight bookkeeping ==
+ok  : site pairs at range <= 1: 48 on-site + 456 neighbour pairs
+ok  : pairing monomials (3120 site/orientation/dressing cases; spinor labels do not change charges): every sum is +-2
+ok  : none of the 1008 distinct pairing site-charge vectors is translation-invariant
+ok  : bilinears: 1825 distinct site-charge vectors, all with sum 0; the only invariant one is 0 (gauge-invariant)
+ok  : weight bookkeeping: sum_x w(mu)_x = (p - q) q_y for all 1116 multidegrees tested (m = 1, 2: p + q <= 5; m = 8: <= 3)
+== Part E: teeth (each hypothesis is needed) and the surviving lattice ==
+ok  : drop Hypothesis L: k = 2 e_x0 gives a gauge-covariant charged term (weight 2 e_x0 + matter charge -2 e_x0 = 0)
+ok  :   its charge vector has a translation orbit of 48: the term breaks Hypothesis L (a declared localisation)
+ok  : drop local covariance: sum_x psibar_x1 psibar_x2 is translation-invariant with total charge -2, but its 48 monomials carry 48 distinct site-charge vectors (global U(1) only)
+ok  :   q_y = 2: the least |p - q| with 48 | (p - q) q_y is 24; then |n_F| = 48 = 48 |w0| fermion fields at least
+ok  :   q_y = 1: the least |p - q| with 48 | (p - q) q_y is 48; then |n_F| = 48 = 48 |w0| fermion fields at least
+ok  :   q_y = 4: the least |p - q| with 48 | (p - q) q_y is 12; then |n_F| = 48 = 48 |w0| fermion fields at least
+ok  :   q_y = -2: the least |p - q| with 48 | (p - q) q_y is 24; then |n_F| = 48 = 48 |w0| fermion fields at least
+ok  :   q_y = 2/3: the least |p - q| with 48 | (p - q) q_y is 72; then |n_F| = 48 = 48 |w0| fermion fields at least
+
+ALL 45 CHECKS PASSED (s1.v61_charged_class_obstruction)
+Proved (with the written steps in RESULT.md): under C4 on the joint (y, psi, theta) system, a global source on which
+the gauge group acts unitarily with constant part = the clock (charge q_y != 0), and Hypothesis L for the four
+translations (untied under every tie), every term of source bidegree (p, q), p != q, has a matter operator of net
+fermion number -(p - q) q_y in 48Z \ {0}, carrying the same charge at every one of the 48 sites. So every charged
+class of MAP_SPEC's O (bilinears and pairings, any link dressing and range) is EMPTY, at every bidegree, for every
+such action on y (A5-commuting or not, compact torus or cover) and every C3' unit q_y != 0.
