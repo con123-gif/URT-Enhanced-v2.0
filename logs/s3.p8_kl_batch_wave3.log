@@ -1,0 +1,58 @@
+[1] LOG PIN: logs/ equals compute/<id>/ on claude-team-state @ 6728b08c7e
+  ok   s3-p8kl-b4: status.json 53b963a5, stdout.txt 1762f601, stderr empty
+  ok   s3-p8kl-b5: status.json 7643ce17, stdout.txt 3988e612, stderr empty
+  ok   s3-p8kl-b6: status.json 072613df, stdout.txt 58264d03, stderr empty
+  ok   s3-p8kl-b7: status.json a14efba1, stdout.txt 1b7ce3ba, stderr empty
+  ok   s3-p8kl-b8: status.json 1c2286ab, stdout.txt 91717f93, stderr empty
+  ok   s3-p8kl-b9: status.json 8a14db72, stdout.txt 21034988, stderr empty
+  ok   no job is recorded twice: b4..b9 are disjoint from wave 1's eight and wave 2's eight (read from their sources)
+[2] CODE PIN: the farm ran commit 2233671b1f (run 49169679509); archived chain blobs at that commit
+  ok   the 13 blobs at 2233671b (transcribed) equal the pins of s3.p8_kl_slab_farm_batch (read from its source)
+  ok   the working tree still has all 13 pinned blobs (a re-run today executes the same code)
+  ok   Q183 --cover: a slab is printed CERTIFIED (flushed) only after hybrid() ran rest_bb and strip_bb_d on it to the end; each slab builds its own setup (no state is carried between slabs)
+  ok   Q183 --cover: THEOREM and exit 0 come only after 'assert not missed'; a failed slab is halved (upper half pushed first) while wider than 1/8192
+[3] RECORDS and [4] LOGS (status.json + stdout replayed against the archived --cover loop; job file command)
+  ok   s3-p8kl-b4: pass, exit 0, commit 2233671b, run 49169679509, command = jobs/s3-p8kl-b4.toml, stderr empty
+  ok   s3-p8kl-b4: replay ok on [-107/128, -53/64] (W0 1/512, delta 1/8): 4 CERTIFIED, 0 not certified; THEOREM on [A, B]
+  ok   s3-p8kl-b5: pass, exit 0, commit 2233671b, run 49169679509, command = jobs/s3-p8kl-b5.toml, stderr empty
+  ok   s3-p8kl-b5: replay ok on [-53/64, -13/16] (W0 1/256, delta 1/8): 4 CERTIFIED, 0 not certified; THEOREM on [A, B]
+  ok   s3-p8kl-b6: pass, exit 0, commit 2233671b, run 49169679509, command = jobs/s3-p8kl-b6.toml, stderr empty
+  ok   s3-p8kl-b6: replay ok on [-13/16, -51/64] (W0 1/256, delta 1/8): 4 CERTIFIED, 0 not certified; THEOREM on [A, B]
+  ok   s3-p8kl-b7: pass, exit 0, commit 2233671b, run 49169679509, command = jobs/s3-p8kl-b7.toml, stderr empty
+  ok   s3-p8kl-b7: replay ok on [-51/64, -25/32] (W0 1/256, delta 1/8): 4 CERTIFIED, 0 not certified; THEOREM on [A, B]
+  ok   s3-p8kl-b8: pass, exit 0, commit 2233671b, run 49169679509, command = jobs/s3-p8kl-b8.toml, stderr empty
+  ok   s3-p8kl-b8: replay ok on [-25/32, -49/64] (W0 1/256, delta 1/8): 4 CERTIFIED, 0 not certified; THEOREM on [A, B]
+  ok   s3-p8kl-b9: pass, exit 0, commit 2233671b, run 49169679509, command = jobs/s3-p8kl-b9.toml, stderr empty
+  ok   s3-p8kl-b9: replay ok on [-49/64, -3/4] (W0 1/256, delta 1/8): 4 CERTIFIED, 0 not certified; THEOREM on [A, B]
+      negative controls: the replay must reject mutated logs
+  ok   the unmutated b4 log is accepted
+  ok   the unmutated b7 log is accepted
+  ok   the unmutated b9 log is accepted
+  ok   rejects a dropped CERTIFIED line (b4)
+  ok   rejects two slab lines swapped (b4)
+  ok   rejects a THEOREM on a wider range (b4)
+  ok   rejects a CERTIFIED slab with a moved endpoint (b7)
+  ok   rejects a CERTIFIED slab at another delta (b7)
+  ok   rejects a slab relabelled 'not certified' with no halving after it (b7)
+  ok   rejects a truncated (unfinished) log presented as a pass (b9)
+  ok   rejects a wrong certified count in the cover line (b9)
+[5] LEDGER: what b4..b9 add, and the exact remainder
+  ok   all six records and logs accepted
+  ok   U'' read from s3.p8_kl_batch_wave2 = five timeout gaps u [-107/128, -3/4], |U''| = 2039/20480
+  ok   every one of the 24 CERTIFIED slabs lies in U'' (nothing is counted outside the open set)
+  ok   the 24 CERTIFIED slabs tile [-107/128, -3/4] exactly (1760/20480): 4 x 1/512 (b4) and 20 x 1/256 (b5..b9)
+  ok   U''' = U'' minus b4..b9 = [-18337/20480, -4561/5120] u [-9097/10240, -2267/2560] u [-2241/2560, -7/8] u [-55/64, -219/256] u [-433/512, -27/32], |U'''| = 279/20480 (exactly wave 2's five timeout gaps)
+  ok   certified part of [-9/10, -1/2] by executed runs (CI ledger + farm waves 1-3): [-9/10, -18337/20480] u [-4561/5120, -9097/10240] u [-2267/2560, -2241/2560] u [-7/8, -55/64] u [-219/256, -433/512] u [-27/32, -1/2]
+  ok   with [-1/2, 8] on CI (the batch ledger), the law now holds by executed runs on the single interval [-27/32, 8]
+  ok   every one of the 22 batch jobs is now recorded exactly once: a1..a8 (wave 1), a9, b1..b3, c1..c4 (wave 2), b4..b9 (this record)
+[6] GAP-FILL: the ten s3-p8gap-* job files (named, not globbed) against U'''
+  ok   each of the ten files: id = file name, lane s3, timeout 330 min, the archived --cover command unmodified at delta = 1/8, its range inside its own gap, W0 as wave 2's plan (1/4096, 1/2048, 1/2560, 1/512, 1/512)
+  ok   the ten job ranges tile U''' exactly: 1a..1e gap 1, 2a..2b gap 2, then gaps 3, 4, 5 one job each
+  ok   the archived loop's first slicing gives 29 slabs, at most 4 per job (3,4,4,4,4 | 3,3 | 1 | 2 | 1); the lowest-beta job of gap 1 (the most cap-limited) takes 3
+[7] OBSERVATIONS (not proof steps)
+  ok   no slab of b4..b9 failed: 24 CERTIFIED at their W0, none halved
+  ok   on the twenty 1/256 slabs (b5..b9, beta rising from -53/64 to -3/4) the rest box count falls strictly, 3,902,895 -> 2,924,369 (cap 4,000,000)
+      rest-part rate per runner (microseconds per box): b4 231, b5 168, b6 199, b7 123, b8 232, b9 230; max/min = 1.89
+      gap-fill forecast (not a claim): wave 2's c1 certified 1/4096 slabs at the low end of gap 1 in 4384-4401 s each (rest 3957371-3964237 boxes; rate 229 us/box), chain 546 s; at that rate a 4-slab gap job needs about 18150 s of the 19800 s limit, and 1a (3 slabs) about 13749 s, leaving room for one halving
+      per job (s): b4 chain 548 + rest 3217 + strip 14927 = wall 18693; b5 chain 421 + rest 2564 + strip 14174 = wall 17159; b6 chain 473 + rest 2850 + strip 14986 = wall 18310; b7 chain 306 + rest 1664 + strip 9254 = wall 11224; b8 chain 547 + rest 2959 + strip 15735 = wall 19244; b9 chain 548 + rest 2756 + strip 14809 = wall 18116
+ALL CHECKS PASSED: s3.p8_kl_batch_wave3 (the farm record of s3-p8kl-b4..b9 is exact; all 22 batch jobs are recorded; the law holds, as executed on CI and the farm, for every real beta in [-27/32, 8] and in five disjoint pieces of [-9/10, -27/32]; remainder U''' = the five timeout gaps (279/20480), tiled exactly by the ten queued s3-p8gap-* jobs)

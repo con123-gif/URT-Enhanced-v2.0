@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-14T08:43:13Z · [run 49246569097](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49246569097) · `e0e3ffa` · push · checkpoint #2184
+2026-12-14T08:44:26Z · [run 49246861709](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49246861709) · `eb8d80f` · push · checkpoint #2185
 
-95 checks · 2 run now · 95 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+96 checks · 2 run now · 96 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2178 | 0.07s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2179 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 20 | 0.62s |
 | lead | `lead.review_s1_v61_charged_class_obstruction` | P1.2 | review | yes | ✅ pass ↻ | 1 | 0.27s |
 | lead | `lead.review_s1_v61_ptie_transfer_matrix` | P1.3 | review | yes | ✅ pass ↻ | 2 | 4.16s |
@@ -68,7 +68,7 @@
 | s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass ↻ | 14 | 11.25s |
 | s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 23 | 15.81s |
 | s2 | `s2.gate_a_moduli_space` | P2.2 | classification | yes | ✅ pass ↻ | 4 | 16.91s |
-| s2 | `s2.gate_a_orbit1_sector_balance` | P2.2 | theorem | yes | ✅ pass | 2 | 14.67s |
+| s2 | `s2.gate_a_orbit1_sector_balance` | P2.2 | theorem | yes | ✅ pass ↻ | 2 | 14.67s |
 | s2 | `s2.gate_a_outer_class_lift_slot` | P2.2 | classification | yes | ✅ pass ↻ | 2 | 33.24s |
 | s2 | `s2.gate_a_sigma_principles` | P2.3 | obstruction | yes | ✅ pass ↻ | 14 | 23.0s |
 | s2 | `s2.gate_a_soft_lines_hecke` | P2.3 | classification | yes | ✅ pass ↻ | 13 | 14.34s |
@@ -82,6 +82,7 @@
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 24 | 2.76s |
 | s3 | `s3.p8_kl_batch_wave1` | P3.3 | computation | yes | ✅ pass ↻ | 2 | 0.05s |
 | s3 | `s3.p8_kl_batch_wave2` | P3.3 | computation | yes | ✅ pass ↻ | 3 | 0.07s |
+| s3 | `s3.p8_kl_batch_wave3` | P3.3 | computation | yes | ✅ pass | 1 | 0.05s |
 | s3 | `s3.p8_kl_slab_farm_batch` | P3.3 | computation | yes | ✅ pass ↻ | 3 | 0.04s |
 | s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 20 | 9.34s |
 | s3 | `s3.urt_step_clock_kinetic` | P3.2b | obstruction | yes | ✅ pass ↻ | 14 | 0.72s |
