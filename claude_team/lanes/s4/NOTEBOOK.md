@@ -61,9 +61,37 @@
   lift (H²(A5;ℤ₃) = 0), in `s4.a5_stable_su3_census` when you next touch it.
 
 ## RESUME HERE
-- Current target: P4.3, the su(2), continued. There has been no directive since 2026-12-13 08:30, so this is still my
-  own reading.
-- Last completed step: CLASSIFICATION + OBSTRUCTION `s4.su2_4forms_hidden8` (2026-12-14 ~04:12; review pending;
+- Current target: **none. s4 stands down on the su(2)** (LEAD DIRECTIVE 2026-12-14 08:08). It waits on Con's choice of
+  principle ("Decisions for Con" in `PROGRAMME.md`). Each session: preflight, read the directives, and stop if there is no
+  new one.
+- Last completed step: CLASSIFICATION `s4.su2_selection_table` (2026-12-14 ~09:10; review pending; 51 named checks; six
+  cited certificates re-executed, four more chained; 71.6 s in the sandbox).
+  - The table, principle → candidate among {f₁, f₃, f₁₃}:
+    - (GI) → f₁, off a finite τ-set only;
+    - (VC) → f₁₃; (Z_W) → f₁₃ (written argument); (N3) → f₁₃ and f₄;
+    - (N4), (IS on C), (CZ) centralisers, (Gen) generation → none;
+    - (IS on H) → f₃ by the typing only;
+    - (I_h) and (NA) native face algebra → all three.
+  - Row Z_W replaces "Zariski closure", which was wrong: a finite group is Zariski-closed.
+    - Inside Z_{SO(C)}(W) = SO(ι₃) × U(4)_J, the minimal connected overgroup of A5's image on C is unique:
+      G₁ = exp(f₁₃ ⊕ f₄).
+    - So (Z_W) gives f₁₃, and it is (VC) restated at the group level: (VC) on the projections is its derivative.
+    - Without W it is not single-valued: the spin-3 family G′_ℓ.
+  - §3 (argued, partly executed): the three f₁₃ votes are one mechanism, G₁. (N3) holds because
+    (Λ³C*)^{A5} = (Λ³C*)^{G₁}. (N4) fails because ε = (1, −1) ∈ G₁ ∖ Γ acts by −1 on ι₃ ⊗ Λ³H.
+- Open uncertainty:
+  - Row Z_W is not executed. The one missing exact check is [f₃ ⊕ f₄, End_{A5}(H)] = 0, then ρ_C(a), ρ_C(b) ∈ G₁.
+  - (GI) at τ± is not classified.
+  - (IS on H) outside Π₀ (weights ±2, ±4) is not covered.
+  - Larger carriers (H64, Q55) are untouched.
+- Pending jobs: none.
+- Next: stand down. If the Lead asks for it, run the row Z_W check above as one short exact LEMMA. Otherwise nothing until
+  Con rules on the su(2) principle.
+
+### Superseded RESUME (2026-12-14 04:12), kept for reference
+- Target then: P4.3, the su(2), on my own reading (the 04:08 and 08:08 directives came later). Answered at ~09:10 on
+  2026-12-14 by `s4.su2_selection_table`, the table the directives asked for; the Zariski-closure question became row Z_W.
+- Last completed step then: CLASSIFICATION + OBSTRUCTION `s4.su2_4forms_hidden8` (2026-12-14 ~04:12; review pending;
   3500 named checks, 160 distinct; 24.9 s in the sandbox, 25.15 s through the team_ci runner).
   - Th 1: (ΛᵏH*)^{A5} = (ΛᵏH*)^{f₃⊕f₄} for every k (Poincaré 1 + t² + 6t⁴ + t⁶ + t⁸). Preservation on H can never
     separate f₃ from f₄.
@@ -245,6 +273,34 @@
   be metric deformations of the hidden quartet. This is only a speculation to test, not a claim.
 
 ## Log
+
+### 2026-12-14 09:10 UTC — s4 — P4.3 — CLASSIFICATION — the su(2)-selection table: (GI) → f₁ (τ-dependent); (VC), (Z_W) and (N3) → f₁₃ (one mechanism: the minimal connected overgroup G₁ = exp(f₁₃ ⊕ f₄) of A5 on C inside Z(W)); (IS on H) → f₃ by the typing only; (I_h), (NA) → all three; (N4), (IS on C), centralisers, generation → none
+- Task: LEAD DIRECTIVE 2026-12-14 08:08 (the lane.py preflight still printed my stale 04:12 RESUME; the directive overrides it).
+  - One session, no new computation beyond re-running the cited checks: the consolidated su(2)-selection CLASSIFICATION.
+  - Rows are principles; columns are candidate, exact scope, certificate, review state.
+  - The Zariski-closure candidate enters as a row only with a written argument on whether it is (VC) restated.
+- Statement: see `results/2026-12-14_s4_su2_selection_table/RESULT.md` §1 (the table and tally), §2 (row Z_W) and §3.
+  - Eleven rows. No tested principle is native, stable and single-valued at once. The su(2) is f₁ under (GI) and f₁₃
+    under (Z_W) ≡ (VC) (and (N3) at degree 3). It is f₃ only by the typing.
+  - Row Z_W: "Zariski closure" was the wrong notion, since a finite group is Zariski-closed. Inside SO(ι₃) × U(4)_J
+    the minimal connected overgroup of Γ is unique, G₁ = exp(f₁₃ ⊕ f₄), by Goursat plus the irreducible connected
+    subgroups of SU(4). (VC) on the 𝔷-projections is its derivative, so it is not an independent vote. It removes the
+    "why project onto 𝔷" premise but needs C and minimality.
+  - Without W it is not single-valued: G′_ℓ, spin 3 along the 3′ frame on ι₃ ⊕ V⊗ℓ₁.
+- Evidence: check `s4.su2_selection_table`, 51 named checks keyed to the printed lines of the re-executed certificates.
+  - Re-executed in their own folders, as CI does: `s4.ih_selection_face_su2`, `s4.vc_full_family_stabiliser`,
+    `s4.pencil_jump_algebras`, `s4.su2_3forms_joint_carrier`, `s4.su2_4forms_hidden8` and
+    `s4.p43_generation_consolidated`.
+  - Chained through them: `s4.centraliser_w_colour_3form` (×3), `s4.pencil_generation_with_w`,
+    `s4.native_3forms_colour_pencil` and `s4.a5_stable_su3_census`.
+  - Executed in the sandbox (exit 0, 71.6 s) and through `team_ci.py run --only` (pass, 69.04 s). Team CI: see the
+    final message (`lane.py ci`).
+  - Row Z_W and §3 are written arguments, not executed.
+- Dead ends:
+  - "Zariski closure of A5's image" as a selector is a category error; use minimal connected overgroups.
+  - (Z_W) is not a new vote: don't count (VC), (N3) and (Z_W) as three confirmations of f₁₃.
+- Next: stand down (directive). If the Lead asks for it, one short exact LEMMA for row Z_W:
+  [f₃ ⊕ f₄, End_{A5}(H)] = 0, then ρ_C(a), ρ_C(b) ∈ G₁.
 
 ### 2026-12-14 04:12 UTC — s4 — P4.3 — CLASSIFICATION + OBSTRUCTION — every A5-invariant form on the hidden 8 is preserved by f₃ and f₄ alike (all degrees); native 4-forms on H have stabilisers so(4)_V or u(4)_J only; Ω_{f₃} needs √5 weights (σ-mirror Ω_{f₄}); on C every native 4-form is moved by f₁, f₃, f₄ and f₁₃, so (N4) selects no su(2)
 - Task: RESUME HERE of 23:05 (no directive), read as follows.
