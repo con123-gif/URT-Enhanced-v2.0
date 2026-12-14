@@ -48,7 +48,7 @@ def rerun(key):
     folder, _ = CITED[key]
     t = time.time()
     proc = subprocess.run([sys.executable, "certificate.py"], cwd=RESULTS / folder, capture_output=True, text=True,
-                          timeout=420)
+                          timeout=280)
     return key, proc.returncode, proc.stdout + proc.stderr, time.time() - t
 
 

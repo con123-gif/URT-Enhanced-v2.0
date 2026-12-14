@@ -293,8 +293,11 @@
     `s4.p43_generation_consolidated`.
   - Chained through them: `s4.centraliser_w_colour_3form` (×3), `s4.pencil_generation_with_w`,
     `s4.native_3forms_colour_pencil` and `s4.a5_stable_su3_census`.
-  - Executed in the sandbox (exit 0, 71.6 s) and through `team_ci.py run --only` (pass, 69.04 s). Team CI: see the
-    final message (`lane.py ci`).
+  - Executed in the sandbox (exit 0, 71.6 s) and through `team_ci.py run --only` (pass, 69.04 s).
+  - Team CI run 49251090591 on 7dac499: this check passed (49.28 s), but the run was red because of
+    `infra.team_structure`. My check.toml had timeout_seconds = 450, over the 300 cap for gating checks.
+  - Fixed in one follow-up commit: timeout 300, internal per-run timeout 280. No statement change. That commit's CI
+    verdict is in the final message.
   - Row Z_W and §3 are written arguments, not executed.
 - Dead ends:
   - "Zariski closure of A5's image" as a selector is a category error; use minimal connected overgroups.
