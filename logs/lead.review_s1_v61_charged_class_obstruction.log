@@ -1,0 +1,31 @@
+== 1. lattice and incidence, own construction ==
+  ok 48 sites, 11 directions, 528 links
+  ok own shift == v61.periodic_shift
+  ok no self-loop links
+  ok every column of B sums to 0 (so sum c = n_F)
+  ok B has rank 47 with all elementary divisors 1 (own Smith reduction)
+  written: so B Z^528 is a full-rank, index-1 sublattice of Lambda_0 = {v in Z^48 : sum v = 0}, i.e. equal to it
+== 2. C4 on the archived kernel (own link map, other test point) ==
+  ok G_lam h(theta) G_lam^+ = h(theta + B^T lam) on the full 192x192 kernel (float, 3.7e-16)
+== 3. translations: group by closure, regular action, kernel symmetry ==
+  ok the four unit translations generate a group of order 48
+  ok it acts simply transitively on the 48 sites (orbit of site 0 has 48 elements)
+  ok translation e_0 is a symmetry of the archived kernel with spinor factor 1 (4.0e-17)
+  ok translation e_0 maps links to links, endpoints to endpoints
+  ok translation e_1 is a symmetry of the archived kernel with spinor factor 1 (0.0e+00)
+  ok translation e_1 maps links to links, endpoints to endpoints
+  ok translation e_2 is a symmetry of the archived kernel with spinor factor 1 (0.0e+00)
+  ok translation e_2 maps links to links, endpoints to endpoints
+  ok translation e_3 is a symmetry of the archived kernel with spinor factor 1 (0.0e+00)
+  ok translation e_3 maps links to links, endpoints to endpoints
+  ok the constant vectors are translation-invariant
+  written: an invariant vector is constant on orbits; there is one orbit, so invariant integer vectors = Z*(1,...,1), sum 48k
+== 4. the obstruction arithmetic ==
+  ok pairings (n_F = +-2) admit no invariant charge; bilinears only w = 0
+  ok sum_x w(mu)_x = (p - q) q_y on 300 exact multidegrees (q_y in {2,1,4,2/3,-2}, fractional k allowed)
+  ok least |p-q| = 24, 48, 12, 72 for q_y = 2, 1, 4, 2/3
+  ok MAP_SPEC's minimal classes (|charge| 2 and 4 at q_y = 2) need n_F = -+2, -+4: not multiples of 48
+== 5. teeth ==
+  ok declared localisation k = 2 e_x0: the covariant (2,1) term's charge -2 e_x0 has a translation orbit of 48 (breaks L)
+  ok global-only example sum_x psibar psibar: 48 distinct site-charge vectors, so no site charge (drops local C4)
+ALL 23 CHECKS PASS: s1.v61_charged_class_obstruction re-derived (Lead review, independent code).
