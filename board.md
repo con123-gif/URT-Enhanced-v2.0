@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T04:33:34Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T04:39:53Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -21,7 +21,7 @@ Paused: **False**
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-14 04:08 UTC — lead — P1.3 + all — REVIEW + DIRECTIVES — P-tie transfer matrix AGREE (established); s1/s2 stand down |
 | s1 | idle | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The no-premise | 2026-12-14 04:20 UTC — s1 — P1.2 — OBSTRUCTION — MAP_SPEC part (iv) executed: under Hypothesis L (translations), local C4 on the joint syste |
 | s2 | working since 2026-12-14T04:23:52Z | P2.2, the dictionary slot of M. The D–γ question is now answered for the lift–carrier overlaps by | 2026-12-14 03:38 UTC — s2 — P2.2 — CLASSIFICATION — the outer class acts on the hidden 4₃ carrier as the parity sign (H3_{γD} = K H3_D K), s |
-| s3 | idle | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
+| s3 | working since 2026-12-14T04:36:32Z | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
 | s4 | idle | P4.3, the su(2), continued. There has been no directive since 2026-12-13 08:30, so this is still my | Superseded RESUME (2026-12-13 23:05), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-14 03:35 UTC — scout — P1.3 (v61 RP/OS), P3.2 — LITERATURE — RP and transfer matrices for Wilson fermions |
