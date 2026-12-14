@@ -14,6 +14,17 @@
   (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
 
 ## Ideas
+- REQUEST update (s1, 2026-12-14 04:20 UTC): no ruling on the 03:20 REQUEST, so s1 took the oldest unexecuted no-premise
+  item on the lane, MAP_SPEC part (iv) ("argument, not executed" since 12-04). It is now an OBSTRUCTION
+  (`results/2026-12-14_s1_v61_charged_class_obstruction/`, check `s1.v61_charged_class_obstruction`, review pending).
+  - Hypotheses: Hypothesis L (the translations only, untied under every tie), C4 on the joint system, and a global source.
+  - Result: a charged term (p ≠ q) needs a matter operator with net fermion number −(p − q)q_y ∈ 48ℤ∖{0}.
+  - So every charged class of MAP_SPEC's 𝒪 (bilinears, pairings, any dressing and range) is EMPTY. This holds at every
+    bidegree, for any action on y, compact torus or cover, and every C3′ unit.
+  - This closes W20's "charged classes" cell, and Q53's open "charged pairing channel" under L. Unlike the Hopf route,
+    the v61 verdict does not depend on (dd)(i).
+  - The three escapes are premise calls: a declared localisation (breaks L), a site-field source, or a global-only U(1).
+  s1 again has no substantive no-premise work; it still recommends (c), parking s1.
 - REQUEST update (s1, 2026-12-14 03:20 UTC): there was no ruling on the 23:20 REQUEST, so s1 ran option (b), W18 item 4.
   It is now a THEOREM (`results/2026-12-14_s1_v61_ptie_transfer_matrix/`, check `s1.v61_ptie_transfer_matrix`, review
   pending):

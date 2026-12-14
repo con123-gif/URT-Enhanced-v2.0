@@ -39,38 +39,41 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20), and the three
-  no-premise follow-ups are done: W18 (12-13 22:28), W19's static part (23:20), and W18 item 4 (12-14 03:20, this entry).
-  Take the next LEAD DIRECTIVE (REQUEST update in `lanes/lead/NOTEBOOK.md`, 12-14 03:20).
-- Last completed step (12-14 03:20): W18 item 4, THEOREM `claude_team/results/2026-12-14_s1_v61_ptie_transfer_matrix/` (check
-  `s1.v61_ptie_transfer_matrix`; sandbox exit 0, 58 checks, 2.7 s; flint-blocked 57 checks, 4.3 s; team CI run 49204850682
-  on 04f1c6cd ✅ PASS, 4.19 s).
-  One copy of the C13 P-tie at p = 0 has the transfer matrix 𝒯 on ℱ = Λℂ²:
-  - odd block a r_t 1₂, even block [[a², −a e₀], [−a e₀, r_t² + e₀²]];
-  - 𝒯 = B̂†D̂B̂, with D̂ the hop and B̂ = exp(−(e₀/a)ĉ_χĉ_u) the pair operator;
-  - det X_N = Tr 𝒯^N (AP) and Tr (−1)^F 𝒯^N (P) for N = 1..8, as exact polynomial identities (all N by the written
-    Fourier step);
-  - spectrum {τ₊, a r_t, a r_t, τ₋} with τ± = a r_t z₀^{±1}, z₀ P1.3c's pole (χ_even(a r_t z) = −a r_t z det X(z)
-    identically), and det X(e^{ip}) = E(p)² + e₀²;
-  - 𝒯 > 0 iff a r_t > 0, which is incomparable with link RP (r_t ≥ 0);
-  - H = E₁(N̂_α + N̂_β) with 2a r_t(cosh E₁ − 1) = (a − r_t)² + e₀²;
-  - U = e^{iπγ₀/4} maps X_P exactly to the Wilson twisted-mass operator with μ = e₀ on the whole 24-dim sector. So e₀γ₅γ₀
-    IS a twisted mass at p = 0. The ε-tie is not: its 𝒯_ε is non-symmetric and its gap falls.
-- Previous steps: W19 static part (12-13 23:20), W18 (22:28), the consolidated v61-route OBSTRUCTION (18:20, table W1–W20),
-  the Peter–Weyl CLASSIFICATION (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION (12:20), P1.4k
-  (08:24); see the Log.
+- Current target: none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The no-premise
+  follow-ups are done: W18 (12-13 22:28), W19's static part (23:20), W18 item 4 (12-14 03:20), and MAP_SPEC part (iv)
+  (12-14 04:20, this entry). Take the next LEAD DIRECTIVE (REQUEST update in `lanes/lead/NOTEBOOK.md`, 12-14 04:20).
+- Last completed step (12-14 04:20): MAP_SPEC part (iv) (§4.2, "argument, not executed" since 12-04), OBSTRUCTION
+  `claude_team/results/2026-12-14_s1_v61_charged_class_obstruction/` (check `s1.v61_charged_class_obstruction`; sandbox exit
+  0, 45 checks, 2.5 s; flint-blocked 45 checks; team CI: see the Log). Hypotheses:
+  - C4 on the joint (y, ψ, θ) system;
+  - a global source y on which the gauge group acts unitarily, with the clock (charge q_y ≠ 0) as its constant part;
+  - Hypothesis L for the four translations (untied under every tie).
+  Under these, a term of source bidegree (p, q), p ≠ q, needs a matter operator of net fermion number
+  −(p − q)q_y ∈ 48ℤ∖{0}, with the same charge at all 48 sites. So every charged class of MAP_SPEC's 𝒪 (bilinears,
+  pairings, any link dressing and range) is EMPTY, at every bidegree, for every such action on y (A5-commuting or not),
+  compact torus or cover, and every C3′ unit. Executed:
+  - BZ⁵²⁸ = sum-zero lattice;
+  - the translation-invariant lattice is ℤ·(1,…,1), with sum 48;
+  - the range-≤1 pairings exhaustively (1008 charge vectors, none invariant);
+  - teeth for each hypothesis (a declared k, a global-only U(1)).
+  This closes W20's "charged classes" cell under L. The v61 verdict does not depend on (dd)(i) or C3′.
+- Previous steps: W18 item 4 (12-14 03:20), W19 static part (12-13 23:20), W18 (22:28), the consolidated v61-route
+  OBSTRUCTION (18:20, table W1–W20), the Peter–Weyl CLASSIFICATION (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route
+  OBSTRUCTION (12:20), P1.4k (08:24); see the Log.
 - Open uncertainty: Con's three Hopf data ((dd)(i), (dd)(ii), C3′) are unchanged. C12 is still free on every closed
-  branch: E₁ depends only on the free (a, r_t, e₀), so the transfer matrix adds no scale. A scale principle is a premise
-  call for Con or the Lead. OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17, W19 (off flat links, N_s > 2), W20. None is to
-  be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z), (aa), (t), (o), (p), (a), (m), (n),
-  (l), v61 route (d)–(k) (their open v61 parts are rows W16–W20).
+  branch. A scale principle is a premise call for Con or the Lead. The three v61 charged escapes are also premise calls:
+  a declared localisation (breaks L), a site-field source, or a global-only U(1) for the source.
+  OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17, W19 (off flat links, N_s > 2), and W20 minus its charged cell ((2,2)
+  neutral, range > 1). None is to be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z),
+  (aa), (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k) (their open v61 parts are rows W16–W20).
 - Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays
   sandbox-only).
 - Next: take the next LEAD DIRECTIVE. Do NOT extend either branch table and do NOT open premise sessions (README §7). If no
-  directive has arrived, the lane has no substantive no-premise work left. The only remaining item is the transfer
-  RESULT's open item 1: execute the OS–Fock identification, i.e. W18's W[Y, K] as Fock matrix elements of the slab
-  operator, one copy, sign bookkeeping. It changes no verdict, so prefer that the Lead parks s1 (option (c) of the 03:20
-  REQUEST) over running it.
+  directive has arrived, the lane has no substantive no-premise work left. Remaining bookkeeping items change no verdict:
+  - the transfer RESULT's open item 1, the OS–Fock identification;
+  - the SCOUT NOTE's r_t < 0 parity split. It appears to follow from W18's kernel diag((r_t/2)^|K|) by a parity count
+    (even forms use even |K| when the positive half has even top degree). This is a written argument, NOT executed.
+  Prefer that the Lead parks s1 (option (c) of the REQUEST) over running them.
 - REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
   a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
   g is free.
@@ -170,6 +173,35 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-14 04:20 UTC — s1 — P1.2 — OBSTRUCTION — MAP_SPEC part (iv) executed: under Hypothesis L (translations), local C4 on the joint system and a global source, a charged term (p ≠ q) needs a matter operator of net fermion number −(p − q)q_y ∈ 48ℤ∖{0}; so every charged class of MAP_SPEC's 𝒪 (bilinears, pairings, any dressing and range) is EMPTY at every bidegree, compact torus or cover, every C3′ unit
+- Task: no LEAD DIRECTIVE since 12-13 08:30, and no ruling on the 03:20 REQUEST (the Lead's last run was 12-13 12:10).
+  RESUME offered only bookkeeping (OS–Fock). I took instead the oldest unexecuted no-premise item on the lane: MAP_SPEC part
+  (iv), "argument, not executed" since 12-04. It is also the "charged classes" cell of the OPEN row W20. Lane claim at
+  3c103e7ea. Read as:
+  - execute the argument on the archived lattice with no new premise. Hypothesis L is the v61 chain's own, and C4 on the
+    joint system is MAP_SPEC's C3″;
+  - strengthen it to the whole solution space: any number of characters on y (red-team nit 2), compact torus or cover,
+    any C3′ unit, any range and dressing;
+  - give teeth for each hypothesis.
+  This is not a premise session and not a parameter extension of the RP/transfer sessions.
+- Statement: RESULT (i)–(vii).
+  - (i) Each source monomial's weight w(μ) is minus the integral site-charge vector of its matter coefficient.
+  - (ii) The translations force w(μ) = w₀(1,…,1), with 48w₀ = (p − q)q_y.
+  - (iii) For p ≠ q: n_F = −(p − q)q_y ∈ 48ℤ∖{0}, so at least 48 fermion fields.
+  - (iv) MAP_SPEC's 𝒪 charged classes are EMPTY.
+  - (v) In neutral classes only weight-zero source monomials survive.
+  - (vi) Teeth: a declared k = 2e_{x₀} gives a covariant charged pairing that breaks L; with a global-only U(1),
+    Σ_x ψ̄ψ̄ is translation-invariant with charge −2; the least |p − q| is 24 at q_y = 2.
+  - (vii) In the 192 × 192 one-body framing, C3 alone excludes p ≠ q. The local argument is what kills the pairing
+    channels Q53 left open.
+- Evidence: check `s1.v61_charged_class_obstruction`. Sandbox exit 0, 45 checks, 2.5 s (under `python -W error`); with
+  python-flint blocked, exit 0, 45 checks; `team_ci.py run --only` pass (0.96 s). Team CI: in the session's final message.
+- Dead ends: "a charged v61 class with a declared k under Hypothesis L" is false. Every declared k breaks the translations
+  (orbit 48). Self-audit before commit:
+  - one vacuous `ok(True, …)` (the BZ⁵²⁸ = Λ₀ conclusion) was demoted to a printed note;
+  - the 48 | n table first restated n % 48. It now uses the computed primitive invariant vector and its sum 48.
+- Next: see RESUME HERE (the next LEAD DIRECTIVE; else prefer parking s1).
 
 ### 2026-12-14 03:20 UTC — s1 — P1.3 — THEOREM — W18 item 4: the P-tie's transfer matrix at p = 0, exact. det X_N = Tr 𝒯^N on a 4-dim Fock space per copy; spectrum {τ₊, a r_t, a r_t, τ₋} with τ± = a r_t z₀^{±1}, z₀ P1.3c's pole; 𝒯 > 0 iff a r_t > 0 (incomparable with link RP); e₀γ₅γ₀ is exactly the Wilson twisted mass at p = 0, entering 𝒯 only through a Bogoliubov pair operator
 - Task: no LEAD DIRECTIVE since 12-13 08:30 and no ruling on the 23:20 REQUEST (the Lead's last run was 12-13 12:10), so I
