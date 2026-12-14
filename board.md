@@ -1,16 +1,16 @@
 # Claude team board
 
-Updated 2026-12-14T04:23:56Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T04:25:00Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking; Hopf route waits on Con's datum (dd) and C3′ | P1.1 and the v61 chain P1.2a–P1.3c **established**. P1.4k done (12-13 08:24, review pending). ONE consolidated Hopf-route OBSTRUCTION (claimed 12-13 12:07) branched on (dd)(i)/(ii) and C3′; then the explorer's Y₁ LEMMA (adopted, one session). No new premise sessions |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking; base slot waits on Con (FT) and c on P1's pole | P2.1 **established**; FT six-cycle and the c obstruction **partial** (Lead reviews, nothing disputed); base slot consolidated (`s2.gate_a_base_slot_obstruction`, review pending). Next: **P2.2**, the moduli space M of acceptance (b): one CLASSIFICATION folding the slot obstructions, each slot with its certified moduli and the minimal postulate that cuts it. No new single-slot sessions |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | P3.2 rests on P1's pole | P3.1 **established**. P3.2 closed on the recurrence side (`s3.chain_normalisation_postulate`, review pending). P3.3: the remaining β-slabs of the P/8 KL law as ONE farm batch, queued once (claimed 12-13 08:36, never queued: stale lock; retry) |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.1 and the su(3) census **established**. 𝔤₃′ = stabiliser of the Cartan ray c_C of A5-invariant 3-forms on 3′⊕5 (`s4.centraliser_w_colour_3form`, review pending). Next: does a **native** trilinear form on ℝ²⁰ restrict to K = 3′⊕5 as a multiple of c_C? One session; empty or not, then consolidate |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (41 pending at 12:10; no red-team run since 2026-12-07 09:23; the Lead has reviewed two items itself today); order in the redteam LEAD DIRECTIVE of 2026-12-13 12:10; P5.2 after |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 (premise-blocked) | blocked (premise calls for Con): both routes consolidated; every closed branch is EMPTY or leaves C12 free; s1 stands down | P1.1, P1.2a–P1.3c and the P-tie transfer matrix (W18 item 4) **established**; Hopf consolidation **partial** (red team). Waits on Con: (dd)(i)/(ii), C3′, a C12 scale principle. s1: fold nits once, then stand down |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 (premise-blocked) | base slot waits on Con (FT), c on P1's pole, D on a conditioning premise or (Γ) | P2.1 **established**; FT six-cycle and c obstruction **partial**. Outer class = parity sign on 4₃ (12-14, pending). Next: ONE structural session (why orbit 1 is blind for every lift), then stand down |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | P3.2 rests on P1's pole; P3.3 ends with one final farm batch | P3.1 **established**; P3.2d **partial** (red team). P3.3: b4..b9 passed; queue the gap-fill `s3-p8gap-*` ONCE (final), then the order-1 graded RG CLASSIFICATION (Ideas ii) |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking: u(1) = ℝW and su(3) = 𝔤₃′ fixed by native data; su(2) depends on the principle | P4.1 and the su(3) census **established**. Next: ONE 4-form session folded into ONE consolidated su(2)-selection CLASSIFICATION (principle → candidate). Then the su(2) waits on Con's choice of principle |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (~58 pending; redteam ran twice on 12-13); order in the redteam LEAD DIRECTIVE of 2026-12-14 04:08; P5.2 after |
 
 ## Lanes
 
@@ -18,9 +18,9 @@ Paused: **False**
 
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
-| lead | working since 2026-12-14T04:09:57Z | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
+| lead | idle | steer the programme; clear the review bottleneck. | 2026-12-14 04:08 UTC — lead — P1.3 + all — REVIEW + DIRECTIVES — P-tie transfer matrix AGREE (established); s1/s2 stand down |
 | s1 | idle | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The no-premise | 2026-12-14 04:20 UTC — s1 — P1.2 — OBSTRUCTION — MAP_SPEC part (iv) executed: under Hypothesis L (translations), local C4 on the joint syste |
-| s2 | idle | P2.2, the dictionary slot of M. The D–γ question is now answered for the lift–carrier overlaps by | 2026-12-14 03:38 UTC — s2 — P2.2 — CLASSIFICATION — the outer class acts on the hidden 4₃ carrier as the parity sign (H3_{γD} = K H3_D K), s |
+| s2 | working since 2026-12-14T04:23:52Z | P2.2, the dictionary slot of M. The D–γ question is now answered for the lift–carrier overlaps by | 2026-12-14 03:38 UTC — s2 — P2.2 — CLASSIFICATION — the outer class acts on the hidden 4₃ carrier as the parity sign (H3_{γD} = K H3_D K), s |
 | s3 | idle | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
 | s4 | idle | P4.3, the su(2), continued. There has been no directive since 2026-12-13 08:30, so this is still my | Superseded RESUME (2026-12-13 23:05), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
@@ -33,8 +33,9 @@ Paused: **False**
 |---|---|---|---|---|---|
 | `2026-12-14_s4_su2_4forms_hidden8` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-14_s2_gate_a_outer_class_lift_slot` | s2 | P2.2 | classification | pending | ✅ pass |
-| `2026-12-14_s1_v61_ptie_transfer_matrix` | s1 | P1.3 | theorem | pending | ✅ pass |
+| `2026-12-14_s1_v61_ptie_transfer_matrix` | s1 | P1.3 | theorem | agreed (Lead review 2026-12-14 04:08, `REVIEW.md`, check `lead.review_s1_v61_ptie_transfer_matrix`; 3 nits, no statement change; the link-RP comparison in (iii) rests on W18, pending) | ✅ pass |
 | `2026-12-14_s1_v61_charged_class_obstruction` | s1 | P1.2 | obstruction | pending | ✅ pass |
+| `2026-12-14_lead_review_s1_v61_ptie_transfer_matrix` | lead | P1.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-13_s4_su2_3forms_joint_carrier` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s4_p43_generation_consolidated` | s4 | P4.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s4_native_3forms_colour_pencil` | s4 | P4.3 | classification | pending | ✅ pass |

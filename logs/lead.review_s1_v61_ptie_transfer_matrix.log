@@ -1,0 +1,60 @@
+== R1: native anchor by averaging isometry ==
+ok  : v61 gamma0, gamma5: involutions, anticommuting
+ok  : gamma0 = s1 (x) 1_2 and gamma5 gamma0 = (s3 s1) (x) 1_2: two identical 2x2 copies
+ok  : p = 0 is D_W-invariant and D_W - M = a0 - P- T - P+ T^-1 there (layout ('site_major', True), a0 = 1 - M_EXACT)
+ok  : 0 < a0 < 1 at the archived M
+== R2: ring identities, symbolic ==
+ok  : N=1: det X_N(AP) = Tr T^N (polynomial identity)
+ok  : N=1: det X_N(P) = Tr (-1)^F T^N (polynomial identity)
+ok  : N=2: det X_N(AP) = Tr T^N (polynomial identity)
+ok  : N=2: det X_N(P) = Tr (-1)^F T^N (polynomial identity)
+ok  : N=3: det X_N(AP) = Tr T^N (polynomial identity)
+ok  : N=3: det X_N(P) = Tr (-1)^F T^N (polynomial identity)
+ok  : N=4: det X_N(AP) = Tr T^N (polynomial identity)
+ok  : N=4: det X_N(P) = Tr (-1)^F T^N (polynomial identity)
+ok  : N=5: det X_N(AP) = Tr T^N (polynomial identity)
+ok  : N=5: det X_N(P) = Tr (-1)^F T^N (polynomial identity)
+ok  : N=6: det X_N(AP) = Tr T^N (polynomial identity)
+ok  : N=6: det X_N(P) = Tr (-1)^F T^N (polynomial identity)
+ok  : N=7: det X_N(AP) = Tr T^N (polynomial identity)
+ok  : N=7: det X_N(P) = Tr (-1)^F T^N (polynomial identity)
+ok  : N=8: det X_N(AP) = Tr T^N (polynomial identity)
+ok  : N=8: det X_N(P) = Tr (-1)^F T^N (polynomial identity)
+== R3: own Jordan-Wigner Fock build ==
+ok  : CAR cu cu = 0
+ok  : CAR cx cx = 0
+ok  : CAR anticommutators
+ok  : B = exp(-(e0/a) c_chi c_u) (nilpotent pair)
+ok  : B^T D B equals the stated T (|n_u n_chi> order, this JW convention)
+ok  : T symmetric, conserves (-1)^F and n_u - n_chi
+== R4: spectrum = pole; positivity; H ==
+ok  : even block: det (a r)^2, trace a^2 + r^2 + e0^2
+ok  : det X(z) = a^2 + r^2 + e0^2 - a r (z + 1/z)
+ok  : chi_even(a r z) = -a r z det X(z): tau+- = a r z0^{+-1}
+ok  : det X(e^{ip}) = E(p)^2 + e0^2
+ok  : T > 0 iff a r > 0 at (a, e0, r_t) = (1/2, 1/3, 1): True
+ok  : T > 0 iff a r > 0 at (a, e0, r_t) = (-1/2, 2, 1): False
+ok  : T > 0 iff a r > 0 at (a, e0, r_t) = (-2, 1/7, -3/2): True
+ok  : T > 0 iff a r > 0 at (a, e0, r_t) = (0, 1, 1): False
+ok  : T > 0 iff a r > 0 at (a, e0, r_t) = (3, 0, -1/5): False
+ok  : T invariant under (a, e0, r_t) -> -(a, e0, r_t)
+ok  : 2 a r (cosh E1 - 1) = (a - r)^2 + e0^2
+ok  : H = -ln(T/tau+) spectrum {0, E1, E1, 2E1} follows: tau+ tau- = (a r)^2, so tau-/tau+ = (a r/tau+)^2
+ok  : archived point r_t = 1, e0 = 0: E1 = 1.56513681912 (RESULT 1.5651368191...)
+ok  : archived point r_t = 1, e0 = 0.33333: E1 = 1.67456632711 (RESULT 1.6745663271...)
+ok  : archived point r_t = 1, e0 = 1: E1 = 2.26926927228 (RESULT 2.2692692723...)
+ok  : archived point r_t = 1, e0 = 5: E1 = 4.82484849653 (RESULT 4.8248484965...)
+ok  : e0 = 0: E1 = ln(r_t/a0)
+ok  : eps-tie N=1: both ring identities with the stated non-symmetric T_eps
+ok  : eps-tie N=2: both ring identities with the stated non-symmetric T_eps
+ok  : eps-tie N=3: both ring identities with the stated non-symmetric T_eps
+ok  : eps-tie N=4: both ring identities with the stated non-symmetric T_eps
+ok  : eps-tie N=5: both ring identities with the stated non-symmetric T_eps
+ok  : eps-tie N=6: both ring identities with the stated non-symmetric T_eps
+ok  : T_eps not symmetric for a e0 != 0; even trace a^2 + r^2 - e0^2
+ok  : eps-tie det X(1) = (a - r_t)^2 - e0^2: gap closes at |e0| = |a - r_t|
+== R5: twisted mass ==
+ok  : U unitary, [U, P+-] = 0, U^-1 g5 g0 U = i g5 (g5 = s3 per copy)
+ok  : U^-1 X U = (a + i e0 g5) - r P- T - r P+ T^-1 on the 24-dim sector
+ok  : (vi) det X_sector = (det one copy)^2 = (Tr T^6)^2 identically
+OK: all 54 checks passed, 3.4 s (sandbox)
