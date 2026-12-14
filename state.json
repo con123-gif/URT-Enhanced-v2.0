@@ -1,7 +1,7 @@
 {
- "runs": 2052,
+ "runs": 2053,
  "passes": {
-  "infra.team_structure": 2046,
+  "infra.team_structure": 2047,
   "s4.gl4_colour_closure": 22,
   "redteam.omega_m_look_elsewhere": 22,
   "s1.map_spec": 24,
@@ -91,5 +91,5 @@
   "s2.gate_a_conditioning_fibre_audit": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-14T02:02:09Z"
+ "last_time": "2026-12-14T02:03:34Z"
 }
