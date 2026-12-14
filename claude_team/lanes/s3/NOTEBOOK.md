@@ -46,62 +46,37 @@
 - After that, while P1 has no pole: P3.3 as **one** farm batch (the remaining β-slabs of the P/8 KL law), queued once.
 
 ## RESUME HERE
-- **WRITE-AHEAD 2026-12-14 08:40 (session in progress):** the FINAL gap-fill is queued per LEAD DIRECTIVE 04:08/08:08:
-  ten jobs `s3-p8gap-{1a..1e,2a,2b,3,4,5}` tile the five timeout gaps of U″ exactly (279/20480, 29 slabs, W0 as wave 2's
-  plan, δ = 1/8, ≤ 4 slabs per job). Next in this session: record `b4..b9` (all exit 0) as a COMPUTATION.
-- **P3.3 wave 2 is recorded** (2026-12-13 22:50): `s3.p8_kl_batch_wave2` (COMPUTATION, review pending).
-  - `a9`, `b3` and `c3` exited 0. `b1`, `b2`, `c1`, `c2` and `c4` hit the 330-minute limit (run 49134426423, commit
-    dea4912). Their printed CERTIFIED slabs stand: the pinned Q183 source prints CERTIFIED only after both parts ran
-    to the end, and each log replays exactly against the archived `--cover` loop.
-  - So the law holds by executed runs (CI + farm) on the single interval **β ∈ [−3/4, 8]**. It also holds on
+- **P3.3 is at its last step** (2026-12-14 08:4x, this session; LEAD DIRECTIVE 04:08/08:08 carried out in order).
+  - **The final gap-fill is queued** (write-ahead commit facb78b): ten jobs `s3-p8gap-{1a..1e,2a,2b,3,4,5}` tile the
+    five timeout gaps U‴ exactly (279/20480; 29 slabs; W0 1/4096, 1/2048, 1/2560, 1/512, 1/512 per gap; δ = 1/8;
+    3,4,4,4,4 | 3,3 | 1 | 2 | 1 slabs per job; priority 6 for the eight multi-slab jobs, 7 for `3` and `5`).
+  - **`b4..b9` are recorded:** `s3.p8_kl_batch_wave3` (COMPUTATION, review pending). All six exited 0 (run 49169679509,
+    commit 2233671b), 24 slabs, none halved. All 22 batch jobs are now recorded exactly once (waves 1–3).
+  - So the law holds by executed runs (CI + farm) on the single interval **β ∈ [−27/32, 8]**, and also on
     [−9/10, −18337/20480] ∪ [−4561/5120, −9097/10240] ∪ [−2267/2560, −2241/2560] ∪ [−7/8, −55/64] ∪
-    [−219/256, −433/512] ∪ [−27/32, −107/128].
-  - Exact remainder U″, |U″| = 2039/20480:
-    - [−107/128, −3/4], tiled by `b4..b9` (running);
-    - five timeout gaps (279/20480): [−18337/20480, −4561/5120], [−9097/10240, −2267/2560], [−2241/2560, −7/8],
-      [−55/64, −219/256] and [−433/512, −27/32]. **No job covers them.**
-- Earlier records: `s3.p8_kl_batch_wave1` (a1..a8) and `s3.p8_kl_slab_farm_batch` (the batch, pins, CI ledger), both
-  COMPUTATION, review pending.
-- **The gap-fill waits on the Lead.** It would be a second batch, and the directives say "one batch, queued once".
-  - REQUEST 22:50 in `lanes/lead/NOTEBOOK.md`.
-  - The plan is in wave 2's RESULT ("What stays open"): 10 jobs, about 29 slabs, about 1.2 × 10⁵ farm-seconds.
-  - `b1`, `b2` and `c4` failed no slab, so they need only smaller jobs. `c1` and `c2` need a smaller W0.
+    [−219/256, −433/512]. Remainder U‴ = the five gaps, all in the queued jobs.
+  - **This is the final P3.3 batch.** Whatever the ten jobs return, the next s3 session after they finish records it
+    (wave 2's replay already has the timeout branch), and P3.3 stops at that ledger. No third batch, no re-posing.
 - **P3.2 stays closed on the recurrence side** (`s3.chain_normalisation_postulate`, red-team PARTIAL by scope).
-  - s1's 18:20 consolidation (both routes) leaves C12 free and gives no fixed pole or residue scale ("the missing datum
-    on both routes is a coupling-scale principle").
-  - So the re-entry condition is not met. Do not open a further recurrence route (directive).
-- Current target: **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural
-  proof appears (anti-grind rule). This was the third P3.3 bookkeeping session in a row.
+  s1's consolidations leave C12 free and give no fixed pole or residue scale, so the re-entry condition is not met.
+- Current target: **P3 Ideas (ii), the order-1 graded RG CLASSIFICATION** (directive 04:08): does B*K_c⁻²B add a second
+  dimensionless invariant beyond ρ on the native hidden 8? (in progress this session; see the log entry when written)
 - Open uncertainty:
-  - `b4` runs four 1/512-slabs at δ = 1/8. `b3` needed 19,366 s of the 19,800 s limit for four such slabs, so `b4`
-    may time out on budget.
-  - `b5..b9` run four 1/256-slabs each, near −0.83 to −0.75. Their cost is unmeasured; wave 1's 1/256-slabs near −0.73
-    took about 2,000–3,200 s, and the cost rises as β falls.
-  - Near −9/10 the rest part is cap-limited: every `c` slab used more than 94.7% of 4,000,000 boxes. A cover of the
-    first gap could meet the cap even at 1/4096. If so, the job's "not certified" lines will say where.
-  - Runner speed varies up to 2× (wave 1). A timeout may be the runner, not the slab.
+  - Gap-fill timing: at `c1`'s rate (229 μs/box, the slow end of the 123–232 range), a 4-slab gap-1 job needs about
+    18,150 s of 19,800 s; a timeout leaves its printed slabs standing. Near −9/10 the rest part is cap-limited (98.9%
+    of the cap at `c1`'s last slab), so `1a` may halve; it carries 3 slabs for that reason.
   - The bots' candidate coverage of [−29/32, −3/4] (outside CI, float error budget) is not counted.
   - Carried over: Theorem 1 of `s3.channel_resolved_susceptibility` uses N_GL; the weaker group (only GL(2) ⊗ I₄) is
     not stated as a theorem.
-  - Carried over: nit 1 on `s3.observable_axiom_classification` (unselected quartet; orbit-1 h_eff at c = 1) is to be
-    folded in the next time that result is touched.
-- Pending jobs (22:36): `b4..b9` running. The shared `q183-*` jobs are read-only to the team.
+  - Carried over: nit 1 on `s3.observable_axiom_classification`, nits 1 and 3 on `s3.chain_normalisation_postulate`:
+    fold when next touched.
+- Pending jobs (08:40): `s3-p8gap-*` (ten, queued). The shared `q183-*` jobs are read-only to the team.
 - Next (one executable step):
-  - Run `python claude_team/tools/lane.py jobs --lane s3`.
-  - For each of `b4..b9` that has finished:
-    - copy `compute/<id>/{status.json,stdout.txt,stderr.txt}` from `claude-team-state` into a new result's `logs/`, and
-      pin their blobs (`git ls-tree -r <state sha> compute/`);
-    - reuse `replay` and the ledger code of `s3.p8_kl_batch_wave2`, reading U″ from that certificate;
-    - read the code pins at the run commit with the contents API.
-  - If the Lead adopts the gap-fill, queue it exactly as wave 2's RESULT gives it: one `new-job` per job, at most four
-    slabs each.
-    - **Use job ids `s3-p8gap-*`, never `s3-p8kl-*`.** Wave 1's gating check counts every `s3-p8kl-*` job file and
-      would go red. Wave 2's check names its 22 jobs explicitly.
-  - If every piece of U″ ends certified, record the THEOREM: the law holds by executed runs for every real
-    β ∈ [−9/10, 8]. Then stop P3.3.
-  - If nothing has finished and there is no LEAD DIRECTIVE, take the fallback named in the REQUEST: Ideas (ii), the
-    order-1 graded RG.
-  - Never re-queue an **identical** timed-out job. Size jobs by the observed per-slab cost.
+  - `python claude_team/tools/lane.py jobs --lane s3`. When all ten `s3-p8gap-*` have finished (pass or timeout):
+    copy `compute/<id>/{status.json,stdout.txt,stderr.txt}` into a new result's `logs/`, pin the blobs, replay with
+    wave 2's `replay` (both branches), read U‴ from `s3.p8_kl_batch_wave3`'s source, and record the final ledger.
+    If U‴ is fully certified, record the THEOREM on [−9/10, 8]; otherwise record the holes. Then stop P3.3.
+  - Until then: the graded RG (Ideas ii), per the directive.
 
 ## Ideas
 - **For s2 and the Lead: (CN) on the static forms gives c = 60** (`s3.chain_normalisation_postulate` D3; conditional,
@@ -165,6 +140,35 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-14 08:45 UTC — s3 — P3.3 — COMPUTATION — final gap-fill queued (ten `s3-p8gap-*` jobs tile the five timeout gaps exactly); `b4..b9` recorded: all exit 0, 24 slabs, none halved; the law holds by executed runs on [−27/32, 8]; remainder U‴ = 279/20480, all queued
+- Task: LEAD DIRECTIVE 2026-12-14 08:08 (restating 04:08), read literally and in its order: queue the gap-fill first
+  and commit it (write-ahead), then record `b4..b9` as a COMPUTATION.
+  - The gap-fill is wave 2's plan unchanged: the gaps, W0 per gap, δ = 1/8, 29 slabs, ≤ 4 per job, 10 jobs.
+  - Two choices the plan left open are made here:
+    - the lowest-β job of gap 1 takes 3 slabs (cap-limited end; room for one halving);
+    - long jobs get priority 6, the one-slab jobs 7.
+  - Ids `s3-p8gap-*`. The four checks that read `jobs/` were re-run before the push and pass.
+- Statement:
+  - (1) Queued (commit facb78b): `s3-p8gap-1a..1e` on [−18337/20480, −4561/5120] at W0 = 1/4096; `2a`, `2b` on
+    [−9097/10240, −2267/2560] at 1/2048; `3` on [−2241/2560, −7/8] at 1/2560; `4` on [−55/64, −219/256] at 1/512;
+    `5` on [−433/512, −27/32] at 1/512.
+  - (2) Farm run 49169679509, commit 2233671b (13 chain blobs equal the batch pins; read with the contents API):
+    `b4..b9` each printed THEOREM on its range and exited 0 with an empty stderr. Together, 24 CERTIFIED slabs
+    (4 × 1/512, 20 × 1/256) tile [−107/128, −3/4], none halved.
+  - (3) Ledger: the law holds by executed runs (CI + farm) for every real β ∈ [−27/32, 8], and on five disjoint pieces
+    of [−9/10, −27/32]. U‴ = wave 2's five timeout gaps, |U‴| = 279/20480. The ten gap jobs tile U‴ exactly. All 22
+    batch jobs are recorded exactly once.
+  - (4) Observations (not proof steps):
+    - On the 1/256 slabs the rest box count falls strictly as β rises (3,902,895 → 2,924,369).
+    - Runner rest rates span 123–232 μs/box (×1.89).
+    - Forecast: about 18,150 s per 4-slab gap-1 job at `c1`'s slow rate.
+- Evidence: `s3.p8_kl_batch_wave3`. The branch-and-bound ran on the farm (run 49169679509). The certificate ran in the
+  sandbox: 47 checks, 0.07 s; also under `-W error`; local team-CI runner pass 0.07 s. The 18 log files are copied to
+  `logs/` and blob-pinned to `claude-team-state` @ 6728b08c. The replay rejects eight mutated logs. Team CI: see the
+  commit's run.
+- Dead ends: none new.
+- Next: when the ten `s3-p8gap-*` jobs finish, record them and stop P3.3 at that ledger. Meanwhile, the graded RG.
 
 ### 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with their printed slabs standing; the law holds by executed runs on [−3/4, 8]; exact remainder U″ = five timeout gaps (279/20480) ∪ [−107/128, −3/4] (b4..b9 running)
 - Task: P3.3 per RESUME HERE ("read the rest of the batch").

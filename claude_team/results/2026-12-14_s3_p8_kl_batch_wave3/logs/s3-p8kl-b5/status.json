@@ -1,0 +1,15 @@
+{
+ "id": "s3-p8kl-b5",
+ "lane": "s3",
+ "question": "P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidden readout on orbit-invariant starts (Q124a 5-orbit lumped bath, dt = 1/13; Q167 readout at p0 = 1/2; Dt(w) = KL(Lw || L pi_beta)). The archived Q183 hybrid beta-slab test runs unmodified (blob 08e6592, the code of the shared CI jobs q183-hybrid-a/b): the Q179 tilt-chart strip test on 0 <= w_barrier <= 1/8, plus the Q182 cube-augmented whole-simplex test with root cut eta_3 >= 1/8 - hi(pi_4) on w_barrier >= 1/8; adaptive cover from width W0, halving on failure down to 1/8192. Question: does it certify Dt(Tw) <= Dt(w), with equality only at pi_beta, for every real beta in [-53/64, -13/16] and every invariant start? Exit 0 = THEOREM on [-53/64, -13/16]. Exit 1 listing uncovered slabs = those 1/8192-slabs are not certified by this test at delta = 1/8 (not a counterexample; re-pose at another delta). Timeout = the printed CERTIFIED slabs stand and the rest of [-53/64, -13/16] stays open. If every s3-p8kl job exits 0, then with the CI ledger in claude_team/results/2026-12-13_s3_p8_kl_slab_farm_batch/ the law holds on CI for every real beta in [-9/10, 8].",
+ "command": "env OPENBLAS_NUM_THREADS=1 python -u research_archive/2026-12-04_q183_hybrid_slab/Q183_HYBRID_SLAB.py --cover -53/64 -13/16 1/256 1/8",
+ "status": "pass",
+ "exit_code": 0,
+ "started": "2026-12-13T22:01:50Z",
+ "finished": "2026-12-14T02:47:49Z",
+ "wall_seconds": 17159.4,
+ "timeout_minutes": 330,
+ "files": [],
+ "sha": "2233671b1fb9a08b87e5140ce456ae9fcb232ad8",
+ "run_id": "49169679509"
+}
