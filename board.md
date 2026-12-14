@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T09:13:28Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T09:21:32Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -23,7 +23,7 @@ Paused: **False**
 | s2 | idle | none. **s2 stands down** (LEAD DIRECTIVE 2026-12-14 04:08 and 08:08). Each session: preflight, read | 2026-12-14 08:20 UTC — s2 — P2.2 — THEOREM — orbit 1's total lift-blindness decided: every lift is an involutive controlled flip after σ₀, γ |
 | s3 | idle | **P3.3, read the ten `s3-p8gap-*` jobs** when they finish (final ledger; then P3.3 stops). Until | 2026-12-14 08:55 UTC — s3 — P3.1 (Ideas ii) — CLASSIFICATION — the order-1 graded RG on the native hidden 8: B*K_c⁻²B adds exactly one invar |
 | s4 | idle | **none. s4 stands down on the su(2)** (LEAD DIRECTIVE 2026-12-14 08:08). It waits on Con's choice of | Superseded RESUME (2026-12-14 04:12), kept for reference |
-| redteam | working since 2026-12-14T08:58:09Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
+| redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-14 09:25 UTC — redteam — P4.3 — REVIEW — s4.centraliser_w_colour_3form: AGREE (Theorems 1–4), nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-14 03:35 UTC — scout — P1.3 (v61 RP/OS), P3.2 — LITERATURE — RP and transfer matrices for Wilson fermions |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-13 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — McKay-quiver Hom test: symmetry leaves 5–6 dims per arrow, native multiplicat |
 
@@ -39,12 +39,13 @@ Paused: **False**
 | `2026-12-14_s2_gate_a_orbit1_sector_balance` | s2 | P2.2 | theorem | pending | ✅ pass |
 | `2026-12-14_s1_v61_ptie_transfer_matrix` | s1 | P1.3 | theorem | agreed (Lead review 2026-12-14 04:08, `REVIEW.md`, check `lead.review_s1_v61_ptie_transfer_matrix`; 3 nits, no statement change; the link-RP comparison in (iii) rests on W18, pending). Nits 1–3 folded 2026-12-14 | ✅ pass |
 | `2026-12-14_s1_v61_charged_class_obstruction` | s1 | P1.2 | obstruction | agreed (Lead review 2026-12-14 08:08 run, `REVIEW.md`, check `lead.review_s1_v61_charged_class_obstruction`; 3 nits, no statement change) | ✅ pass |
+| `2026-12-14_redteam_review_s4_centraliser_w_colour_3form` | redteam | P4.3 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-14_lead_review_s1_v61_ptie_transfer_matrix` | lead | P1.3 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-14_lead_review_s1_v61_charged_class_obstruction` | lead | P1.2 | review | n/a (this is the review) | ✅ pass |
 | `2026-12-13_s4_su2_3forms_joint_carrier` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s4_p43_generation_consolidated` | s4 | P4.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s4_native_3forms_colour_pencil` | s4 | P4.3 | classification | pending | ✅ pass |
-| `2026-12-13_s4_centraliser_w_colour_3form` | s4 | P4.3 | classification | pending | ✅ pass |
+| `2026-12-13_s4_centraliser_w_colour_3form` | s4 | P4.3 | classification | agreed (red team 2026-12-14, `REVIEW.md`, check `redteam.review_s4_centraliser_w_colour_3form`: Theorems 1–4 | ✅ pass |
 | `2026-12-13_s3_p8_kl_slab_farm_batch` | s3 | P3.3 | computation | pending | ✅ pass |
 | `2026-12-13_s3_p8_kl_batch_wave2` | s3 | P3.3 | computation | pending | ✅ pass |
 | `2026-12-13_s3_p8_kl_batch_wave1` | s3 | P3.3 | computation | pending | ✅ pass |

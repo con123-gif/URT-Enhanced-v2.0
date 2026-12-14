@@ -1,7 +1,7 @@
 {
- "runs": 2188,
+ "runs": 2189,
  "passes": {
-  "infra.team_structure": 2181,
+  "infra.team_structure": 2182,
   "s4.gl4_colour_closure": 23,
   "redteam.omega_m_look_elsewhere": 23,
   "s1.map_spec": 25,
@@ -65,7 +65,7 @@
   "redteam.review_s1_v61_chain": 13,
   "s1.hopf_h64_weight_classes": 3,
   "s2.gate_a_ft_native_six_cycle": 5,
-  "s4.centraliser_w_colour_3form": 3,
+  "s4.centraliser_w_colour_3form": 4,
   "lead.review_s2_ft_native_six_cycle": 3,
   "s1.hopf_h64_cap_degree1": 3,
   "s2.gate_a_base_slot_obstruction": 3,
@@ -98,8 +98,9 @@
   "s2.gate_a_orbit1_sector_balance": 2,
   "s3.p8_kl_batch_wave3": 1,
   "s3.order1_graded_rg": 1,
-  "s4.su2_selection_table": 2
+  "s4.su2_selection_table": 2,
+  "redteam.review_s4_centraliser_w_colour_3form": 1
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-14T09:13:28Z"
+ "last_time": "2026-12-14T09:21:32Z"
 }

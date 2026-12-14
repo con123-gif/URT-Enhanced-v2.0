@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T09:13:28Z",
- "run_id": "49251533542",
- "sha": "ba08ad106cac9ae93db385307613aa8a7f092085",
+ "time": "2026-12-14T09:21:32Z",
+ "run_id": "49252932354",
+ "sha": "17dd4333795578a97968d527702280ba8330756f",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.06,
-   "tail": "team structure: 8 lanes, 98 checks, 37 jobs, 0 violations",
-   "run_id": "49251533542",
+   "wall": 0.08,
+   "tail": "team structure: 8 lanes, 99 checks, 37 jobs, 0 violations",
+   "run_id": "49252932354",
    "carried": false
   },
   {
@@ -227,6 +227,20 @@
    "tail": "  ok   RGW: m0 and m_-1 are unchanged by the explicit Schur complement on all three instances (1-dim, 3-of-5-dim, 1-of-2-dim)\n  ok   RGW counterexample: H = [[2,1],[1,2]], B = e1: (m1, m2) = (2, 5) -> (3/2, 9/4), m_-1 = 2/3 kept\n  ok   RGW, all instances of that shape: (H^-1)_ss = (H/H_hh)^-1 symbolically for a generic symmetric 3x3 with dim V_s = 2\n  ok   Theorem A row chi  : PPP--P-P- (RGc with Delta = -1)\n  ok   Theorem A row m1   : PPP--P--- (RGc with Delta = 1)\n  ok   Theorem A row m2   : PPP--P--- (RGc with Delta = 2)\n  ok   Theorem A row kappa: PP---P-P- (RGc with Delta = 1)\n  ok   Theorem A row mean : PP-PPP--- (RGc with Delta = 1)\n  ok   Theorem A row var  : PP--PP--- (RGc with Delta = 2)\n  ok   Theorem A row heff : PP-PPP-P- (RGc with Delta = 1)\nD. Theorem B: all 511 non-empty subsets of the nine axioms\n  ok   exactly two minimal subsets leave exactly one of the six: {CLi} -> mean, {CLe, RGW} -> chi (24 subsets leave exactly one)\n  ok   no other single axiom leaves exactly one; none of the six satisfies RGi, or P, or both RGW and N\nE. Theorem C: executable steps\n  ok   C1: the archived measure, realised with r = 1, Schur-reduces onto span(b) to 8*delta_{h_eff}, h_eff = 80916668/4356285 (the static Schur stiffness of the source line)\n  ok   C4: d_1 + 9 d_{27/7} and 3 d_2 + 7 d_{42/11} share their lowest atom and weight with d_1 and 3 d_2 (P) and both have (m0, m_-1) = (10, 10/3) = that of 10 d_3 (RGW): so F(d_1) = F(10 d_3) = F(3 d_2); in general kappa = (M-w)/(M/lp - w/lambda) gives m0 = M, m_-1 = M/lp (symbolic)\n  ok   C5: alpha m0 + beta chi is RGW, CLe, RP; with RGc it is alpha m0 (Delta = 0, H-independent) or beta chi (Delta = -1)\n  ok   C6: power means p = -1, 1, 2 (h_eff < mean < RMS, RMS^2 = 500201/1440) are three different CLi values on the archived data\nF. h_eff(c) on the selected orbit 1\n  ok   h_eff(c) = 72(c+12)(3c+40)(11c+120)/(1691c^2 + 40800c + 244800) on orbit 1, for every c >= 0\n  ok   strictly increasing on c >= 0 (dh/dc numerator 4017816*c**4 + 193881600*c**3 + 3505075200*c**2 + 28134604800*c + 84602880000 has positive coefficients); h_eff(0) = 288/17\n  ok   at c = 1 (the 2026-11-10 Kbar) the selected-orbit value is 5272488/287291 ~ 18.352, not the archived 18.575\n\n34 checks passed, 0 failed (6.0 s)\nREVIEW CERTIFICATE PASSED: s3.observable_axiom_classification statement re-derived (see REVIEW.md for the nits)",
    "run_id": "49239989422",
    "carried": true
+  },
+  {
+   "id": "redteam.review_s4_centraliser_w_colour_3form",
+   "lane": "redteam",
+   "problem": "P4.3",
+   "claim": "review",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-14_redteam_review_s4_centraliser_w_colour_3form",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 42.55,
+   "tail": "[   0.1 s] A: own face space, A5, projectors, W built; W^2 = -15 P_H\n[   0.1 s] A: K = O7:3' + E9:5 coordinatised; |u|^2 = 70+-30*sqrt5, Phi-scale 1128+-504*sqrt5\n[   0.3 s] A: so(3)_rot on K built (L_a antisymmetric, so(3) relations, A5-normalised)\n[   1.1 s] A: g3' := so(3)_rot + D2 is an 8-dim perfect subalgebra of so(K)\n[   2.9 s] A: typings of so(K) and g3' confirmed\n[   4.4 s] A: Theorem 1 re-derived (47 = 3 + 16 + 28, typing, z^A5 = RW)\n[   6.3 s] A: Theorem 2 inputs: f1, f3, f4 su(2)s; centralisers in u(4)_J; z_{so(K)}(g3') = 0; su(3) uniqueness\n[   9.1 s] A: Theorem 3 bound: any h containing W and g3' has z(h) inside so(1+iota3)+u(4)_J, so so(K) <= z(z(h))\n[  32.6 s] A: Theorem 3 table re-derived (16/32, 7/32, 4/35, 7/32); the diagonal row needs no explicit f1 -> f3 map\n[  32.7 s] A: all four h_s are I_h-stable\n[  39.3 s] B: (a) dim of invariant 3-forms = 2 (A5 by characters; so(3)_rot by direct solve)\n[  39.7 s] B: (b) the unique g3'-invariant ray is c_vol + (-1) c_omega in the intrinsic normalisation\n      d(t) factors (factor, multiplicity, degree): [('x', 20, 1), ('1664*x^4 + (-164)*x^3 + 81*x^2 + 2*x + 1', 1, 4), ('40*x^2 + (-4)*x + 1', 2, 2), ('1224*x^4 + (-116)*x^3 + 57*x^2 + 2*x + 1', 2, 4), ('16*x^2 + (-4)*x + 1', 2, 2), ('x + 1', 10, 1)]\n[  42.4 s] B: (c) complete real jump set {0, kappa}; generic stabiliser so(3)_rot; t = infinity also so(3)_rot\n\nREVIEW CERTIFICATE PASSED: 1406 exact checks, 42.4 s\nRe-derived independently (own face space, own W, own g3', own f3/f4, rational model for Th. 4):\n  Th 1: z_S(W) = so(iota3) + u(4)_J + so(K), dim 47; typing; z^A5 = RW  [S taken as so(iota3)+so(E9+O7)]\n  Th 2: exactly four A5-stable u(1)+su(2)+su(3) in z: RW + s + g3', s in {f1, f3, diag, f4}; all I_h-stable\n  Th 3: z_a(h) <= so(1+iota3) + u(4)_J for every h with W, g3' (a = so(20), S); table 16/32, 7/32, 4/35, 7/32\n  Th 4: (a) dim 2; (b) one g3'-invariant ray, kappa = -1 intrinsically; (c) stabilisers 8 / 13 / 3, real jumps\n        exactly {0, kappa} from the full 25-dim complement determinant (degree 50)",
+   "run_id": "49252932354",
+   "carried": false
   },
   {
    "id": "redteam.review_s4_gl4_colour_closure",
@@ -1175,10 +1189,10 @@
    "folder": "claude_team/results/2026-12-13_s4_centraliser_w_colour_3form",
    "status": "pass",
    "returncode": 0,
-   "wall": 18.27,
-   "tail": "[12.5s] Part C done\n    h_f1 = RW + f1 + g3': dim z_S = 16, dim z_S z_S = 32\n    h_f3 = RW + f3 + g3': dim z_S = 7, dim z_S z_S = 32\n    h_f13 = RW + f13 + g3': dim z_S = 4, dim z_S z_S = 35\n    h_f4 = RW + f4 + g3': dim z_S = 7, dim z_S z_S = 32\n[17.0s] Part O done\n    dim stab_so(K)(c_C) = 8\n    dim stab_so(K)(c_vol) = 13\n    dim stab_so(K)(c_om) = 3\n    dim stab_so(K)(c_vol + (1) c_om) = 3\n    dim stab_so(K)(c_vol + (-1) c_om) = 3\n    dim stab_so(K)(c_vol + (2) c_om) = 3\n    dim stab_so(K)(c_vol + (1/2) c_om) = 3\n    dim stab_so(K)(c_vol + (-3) c_om) = 3\n[17.7s] Part F done\n    p(t) = lc t^4 (t - kappa)^2 q4(t), q4 without real roots; real jumps exactly t = 0 (c_vol) and t = kappa (c_C)\n[18.1s] Part J done\nPASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 18.1 s\n  exact: z_S(W) = so(iota3) + u(4)_J + so(3'+5), dim 47, typed 3 | 1+3+3'+4+5 | 2.3+3.3'+2.4+5;\n  exact: its A5-stable u(1)+su(2)+su(3) are exactly 4: RW + {f1, f3, mu3 f1 + mu1 f3, f4} + g3' (all I_h-stable);\n  exact: every centraliser (in so(20) or S) containing W and g3' contains so(3'+5): no centraliser principle can\n         cut so(3'+5) to su(3); z_S of the four = 16 / 7 / 4 / 7, double centralisers 32 / 32 / 35 / 32;\n  exact: A5-invariant 3-forms on 3'+5 = a 2-dim pencil; the g3'-invariant (Cartan) ray is unique and its\n         so(3'+5)-stabiliser is exactly g3' (8); c_vol gives so(3')+so(5) (13); every other member of the\n         real pencil (all t != 0, kappa, and c_om) gives exactly the rotation so(3) (3): the complete jump set.",
-   "run_id": "49239989422",
-   "carried": true
+   "wall": 28.06,
+   "tail": "[19.7s] Part C done\n    h_f1 = RW + f1 + g3': dim z_S = 16, dim z_S z_S = 32\n    h_f3 = RW + f3 + g3': dim z_S = 7, dim z_S z_S = 32\n    h_f13 = RW + f13 + g3': dim z_S = 4, dim z_S z_S = 35\n    h_f4 = RW + f4 + g3': dim z_S = 7, dim z_S z_S = 32\n[25.9s] Part O done\n    dim stab_so(K)(c_C) = 8\n    dim stab_so(K)(c_vol) = 13\n    dim stab_so(K)(c_om) = 3\n    dim stab_so(K)(c_vol + (1) c_om) = 3\n    dim stab_so(K)(c_vol + (-1) c_om) = 3\n    dim stab_so(K)(c_vol + (2) c_om) = 3\n    dim stab_so(K)(c_vol + (1/2) c_om) = 3\n    dim stab_so(K)(c_vol + (-3) c_om) = 3\n[27.0s] Part F done\n    p(t) = lc t^4 (t - kappa)^2 q4(t), q4 without real roots; real jumps exactly t = 0 (c_vol) and t = kappa (c_C)\n[27.9s] Part J done\nPASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 27.9 s\n  exact: z_S(W) = so(iota3) + u(4)_J + so(3'+5), dim 47, typed 3 | 1+3+3'+4+5 | 2.3+3.3'+2.4+5;\n  exact: its A5-stable u(1)+su(2)+su(3) are exactly 4: RW + {f1, f3, mu3 f1 + mu1 f3, f4} + g3' (all I_h-stable);\n  exact: every centraliser (in so(20) or S) containing W and g3' contains so(3'+5): no centraliser principle can\n         cut so(3'+5) to su(3); z_S of the four = 16 / 7 / 4 / 7, double centralisers 32 / 32 / 35 / 32;\n  exact: A5-invariant 3-forms on 3'+5 = a 2-dim pencil; the g3'-invariant (Cartan) ray is unique and its\n         so(3'+5)-stabiliser is exactly g3' (8); c_vol gives so(3')+so(5) (13); every other member of the\n         real pencil (all t != 0, kappa, and c_om) gives exactly the rotation so(3) (3): the complete jump set.",
+   "run_id": "49252932354",
+   "carried": false
   },
   {
    "id": "s4.face_circulation_lie_algebras",
@@ -1346,7 +1360,7 @@
    "wall": 69.25,
    "tail": "        evidence: s4.pencil_jump_algebras, s4.vc_full_family_stabiliser\n  ok   VC    (VC) vector operator, z-projected native family            -> f13; full families: none\n        evidence: s4.ih_selection_face_su2, s4.vc_full_family_stabiliser\n  ok   N3    (N3) preserves the native 3-forms on C                     -> f13 (and the 3'-typed f4)\n        evidence: s4.su2_3forms_joint_carrier\n  ok   N4    (N4) preserves the native 4-forms on C                     -> none\n        evidence: s4.su2_4forms_hidden8\n  ok   IS_H  (IS on H) su(2) ideal of an irreducible stabiliser on H    -> f3 only via typing / sqrt5 weights\n        evidence: s4.su2_4forms_hidden8\n  ok   IS_C  (IS on C) irreducible stabiliser of an invariant form on C -> none\n        evidence: s4.su2_3forms_joint_carrier\n  ok   I_h   (I_h) I_h-stability                                        -> {f1, f3, f13}: all three\n        evidence: s4.ih_selection_face_su2\n  ok   NA    (NA) inside the native face algebra so(1^perp)             -> {f1, f3, f13}: the same three\n        evidence: s4.ih_selection_face_su2\n  ok   CZ    (CZ) a centraliser or double centraliser                   -> none\n        evidence: s4.su2_3forms_joint_carrier, s4.su2_4forms_hidden8\n  ok   Gen   (Gen) generated by a listed native set                     -> none (no 12-dim algebra)\n        evidence: s4.p43_generation_consolidated\n  n/a  Z_W   (Z_W) minimal connected overgroup of A5 on C in Z(W)        -> f13 = (VC) at group level: written argument (RESULT.md section 2), NOT executed here\n\nPASS s4.su2_selection_table: 51 named checks, 6 cited certificates re-executed (+ s4.centraliser_w_colour_3form, s4.pencil_generation_with_w, s4.native_3forms_colour_pencil, s4.a5_stable_su3_census chained), 69.2 s\n  exact (by the re-executed certificates): (GI) -> f1 off a finite tau-set (none at -phi; two ideals at +-1/phi); (VC) -> f13 on the z-projections, none on the full families; (N3) -> f13 and f4; (N4) -> none;\n  (IS on H) -> f3 never from a rational native form (Galois mirror f4; u(4)_J has no su(2) ideal); (IS on C) -> none; (I_h) = (NA) -> {f1, f3, f13}; (CZ) -> none; (Gen) -> none.\n  not executed: the (Z_W) row (written argument only).",
    "run_id": "49251533542",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s4.vc_full_family_stabiliser",
