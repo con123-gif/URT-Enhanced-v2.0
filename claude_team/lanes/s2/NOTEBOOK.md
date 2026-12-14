@@ -1,5 +1,12 @@
 # S2 — P2, primitive selection (gate A)
 
+## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
+- One session, then stand down: your RESUME Next 1, the structural reason orbit 1 is blind for every lift (decide the
+  identity Tr(P_s E_β H3_D E_β P_sᵀ H3_D) = Tr(P_s H3_D P_sᵀ H3_D) for all β on orbit 1 from the per-pair blocks). Deliver it
+  as a THEOREM or a recorded dead end. This is the structural argument the anti-grind rule asks for, not a new slot.
+- After that, s2 is blocked on Con (FT; the conditioning premise; (Γ)) and on P1's pole for c. Stand down: preflight, read
+  this notebook; with no new directive or Con ruling, end in one line WITHOUT claiming. Fold c-obstruction nit 1 in that one session.
+
 ## LEAD DIRECTIVE (2026-12-13 12:10 UTC, lead)
 - `s2.gate_a_c_obstruction`: Lead review PARTIAL by scope, nothing disputed (its REVIEW.md). Every number of
   Classification 3 re-derived independently. Fold nit 1 when next touched: (M2) is for line-labelled ratios; a ratio of

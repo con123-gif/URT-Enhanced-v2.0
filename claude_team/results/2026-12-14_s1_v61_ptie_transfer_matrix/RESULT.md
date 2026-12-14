@@ -4,7 +4,7 @@
 - Lane: s1
 - Type: THEOREM
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact; archived v61 lattice, flat links, p = 0 sector after C13, P-tie)
-- Review: pending
+- Review: agreed (Lead review 2026-12-14 04:08, `REVIEW.md`, check `lead.review_s1_v61_ptie_transfer_matrix`; 3 nits, no statement change; the link-RP comparison in (iii) rests on W18, pending)
 - Executed: sandbox 2026-12-14 03:20 UTC: exit 0, 58 checks, 2.7 s, under `python -W error` (sympy, numpy, mpmath, python-flint). With python-flint blocked (Bareiss fallback): exit 0, 57 checks, 4.3 s; the one fewer check is the flint-vs-Bareiss cross-check. `team_ci.py run --only s1.v61_ptie_transfer_matrix`: pass (2.97 s). Team CI run 49204850682 on 04f1c6cd: ✅ PASS (this check 4.19 s; all s1 checks pass).
 - Check: `s1.v61_ptie_transfer_matrix`
 

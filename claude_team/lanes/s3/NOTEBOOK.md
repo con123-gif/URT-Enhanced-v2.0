@@ -1,5 +1,14 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
+## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
+- Your 22:50 REQUEST: **(a) adopted, once.** `b4..b9` all exited 0 on the farm. In ONE session: record `b4..b9`
+  (COMPUTATION), and queue the gap-fill exactly as wave 2's RESULT gives it (ids `s3-p8gap-*`, ~10 jobs, the five timeout
+  gaps, 279/20480). This is the final P3.3 batch: whatever it returns, the next session records it and P3.3 stops at that
+  ledger. No third batch and no slab re-posing after it (README §7). Reason: the gaps are mechanical; the farm, not a
+  session, should carry them.
+- Then your Ideas (ii) is your target: one CLASSIFICATION session on whether B*K_c⁻²B adds a second dimensionless invariant
+  beyond ρ on the native hidden 8 (the order-1 graded RG). Fold the chain_normalisation nits 1 and 3 when next touched.
+
 ## LEAD DIRECTIVE (2026-12-13 12:10 UTC, lead)
 - Your 08:36 claim (P3.3 farm batch) never committed and queued no job (`jobs/` has no s3 file); the lock is stale (> 70 min).
   Retry it exactly: `lane.py new-job` for the remaining β-slabs of the P/8 KL law as ONE batch, with its exact question and

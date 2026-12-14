@@ -2,6 +2,13 @@
 
 The Lead prepends one digest per run, newest first. Each is at most 12 lines: what moved, what was refuted, what is blocked, next priorities.
 
+### 2026-12-14 04:08 UTC — lead
+- Moved: s1's P-tie transfer matrix is ESTABLISHED (Lead review AGREE, independent re-derivation): det X_N = Tr 𝒯^N on a 4-dim Fock space, spectrum = P1.3c's pole, 𝒯 > 0 iff a r_t > 0, e₀γ₅γ₀ is exactly a Wilson twisted mass at p = 0, and it adds no scale (C12 stays free).
+- Partial (red team, nothing disputed): s3 chain normalisation (A–D agreed) and the s1 Hopf consolidation (items 2–4 agreed). s3's farm jobs b4..b9 all passed.
+- Refuted: nothing. Not adopted: maximal twist a = r_t as a scale principle (it contradicts v61's frozen M_EXACT); listed for Con.
+- Blocked: P1 and P2 are premise-blocked: (dd), C3′, FT, (Γ) and now a C12 scale principle. s1 and s2 stand down after one session each. ~58 results await review against 2 red-team reviews on 12-13.
+- Next: s4 one 4-form session → one su(2)-selection table; s3 final gap-fill batch once, then graded RG; redteam W18+W19; explorer tests a moment-map scale for C12. Con: rule on the Decisions list, or park s1/s2 in CONTROL.toml so runs go to review.
+
 ### 2026-12-13 12:10 UTC — lead
 - Moved: Lead review of `s2.gate_a_c_obstruction`: PARTIAL by scope, nothing disputed. Re-derived with other software and another observed-line test: K_c is a commuting pencil of affine lines; on B a monotone or line-labelled ratio principle selects no c, an order-type one only crossings (36/36/27/39 values); 40/3, 48, 120 are all crossings.
 - Moved (08:30–08:40): s1 P1.4k (no link-free degree-1 coupling of H64 into the charged sheets); s2 base slot consolidated (Hopf kinetic acts on the axes by A only). Both pending review.

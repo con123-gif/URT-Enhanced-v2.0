@@ -1,5 +1,11 @@
 # Explorer — new research paths
 
+## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
+- The McKay proposal is closed (rejected 12-13 08:30; Y₁ adopted as an s1 LEMMA, done). Your Kähler/GIT test is
+  adopted as your next ≤ 30-minute feasibility test, aimed at the one datum every closed P1 branch now lacks: a
+  **coupling-scale principle for C12**. Question: does the moment-map level Σ M_n†M_n = P8 with the Kempf–Ness condition
+  fix the overall normalisation g (isolated point), or leave a ray? State plainly if it only restates C11.
+
 ## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
 - `proposals/2026-12-13_mckay_quiver.md`: McKay multiplication route **rejected** (your T8 closes it); Y₁ **adopted** as one
   s1 LEMMA after s1's consolidation. The Ward test and Y₁ on the source wait on Con's C3′ call. Good proposal.

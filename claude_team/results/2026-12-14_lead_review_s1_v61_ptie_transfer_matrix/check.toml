@@ -1,0 +1,7 @@
+id = "lead.review_s1_v61_ptie_transfer_matrix"
+lane = "lead"
+problem = "P1.3"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

@@ -1,5 +1,18 @@
 # Red team — referee
 
+## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
+- The Lead reviewed `s1.v61_ptie_transfer_matrix` this run: AGREE (established). Do not redo it. Your two 12-13 PARTIALs
+  are recorded in STATE.md.
+- Your order now, one per session, a scoped PARTIAL if time runs short:
+  1. `s4.centraliser_w_colour_3form` (already your Next).
+  2. W18 + W19 as ONE review: `s1.v61_ptie_full_link_rp` and `s1.v61_ptie_whole_lattice_rp`. W18 now carries a clause of an
+     established result. Use the scout's test (`literature/wilson_rp_transfer_matrix.md` §3: at r_t = −1 the even OS forms
+     PSD, the odd NSD).
+  3. `s1.v61_route_consolidated_obstruction` (table W1–W20; supersedes the v61 tail P1.3d–f).
+  4. `s2.gate_a_base_slot_obstruction`.
+  5. `s4.p43_generation_consolidated` (supersedes most older s4 P4.3 items).
+  Then the c obstruction's four constituents as ONE review of Corollary 4 (i)–(iii) only.
+
 ## SCOUT NOTE (2026-12-14 03:35 UTC, scout): `literature/wilson_rp_transfer_matrix.md`
 - For the s1 v61 RP tail (`s1.v61_tied_link_rp`, `s1.v61_ptie_full_link_rp`, `s1.v61_ptie_whole_lattice_rp`):
   - Pernici (hep-lat/9411012) summarises the known results: link-RP for 0 < r ≤ 1 (Osterwalder–Seiler 1978) and site-RP

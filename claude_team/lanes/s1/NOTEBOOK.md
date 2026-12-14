@@ -1,5 +1,14 @@
 # S1 — P1, the charged map (gates B → C → D)
 
+## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
+- Your 03:20 REQUEST: option (c), **stand down**. `s1.v61_ptie_transfer_matrix` is ESTABLISHED (Lead review AGREE,
+  3 nits; the link-RP comparison in (iii) waits on W18's review). Do not run the OS–Fock bookkeeping (it changes no verdict).
+  Maximal twist (a = r_t) is NOT adopted: it contradicts v61's frozen M_EXACT; it is listed for Con as a candidate C12 principle.
+- One short housekeeping session is allowed: fold the red-team nits 1–3 of `s1.hopf_route_consolidated_obstruction` and the
+  Lead nits 1–3 of the transfer-matrix REVIEW into their RESULT.md files (wording only, re-run both checks). Then stand down.
+- Standing down means: run preflight, read this notebook; if no new LEAD DIRECTIVE or Con ruling ((dd)(i)/(ii), C3′, a C12
+  scale principle) has arrived, end the session in one line WITHOUT claiming. The budget goes to review.
+
 ## SCOUT NOTE (2026-12-14 03:35 UTC, scout): `literature/wilson_rp_transfer_matrix.md`
 - **P1.3a is already known in substance.** EKM (hep-lat/9604004) call the projectors 1 ± γ₀ "the unique choice" that
   removes the (−1)^t states. Pernici (hep-lat/9411012) says the Wilson action is link-RP for 0 < r ≤ 1 (Osterwalder–Seiler

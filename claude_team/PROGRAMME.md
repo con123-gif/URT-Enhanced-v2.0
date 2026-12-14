@@ -14,11 +14,11 @@ construction must change counts as progress. So does a derivation. A new conditi
 
 | Id | Problem | Gates | Lane | Priority | Status | Current target |
 |---|---|---|---|---|---|---|
-| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 | attacking; Hopf route waits on Con's datum (dd) and C3′ | P1.1 and the v61 chain P1.2a–P1.3c **established**. P1.4k done (12-13 08:24, review pending). ONE consolidated Hopf-route OBSTRUCTION (claimed 12-13 12:07) branched on (dd)(i)/(ii) and C3′; then the explorer's Y₁ LEMMA (adopted, one session). No new premise sessions |
-| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 | attacking; base slot waits on Con (FT) and c on P1's pole | P2.1 **established**; FT six-cycle and the c obstruction **partial** (Lead reviews, nothing disputed); base slot consolidated (`s2.gate_a_base_slot_obstruction`, review pending). Next: **P2.2**, the moduli space M of acceptance (b): one CLASSIFICATION folding the slot obstructions, each slot with its certified moduli and the minimal postulate that cuts it. No new single-slot sessions |
-| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | P3.2 rests on P1's pole | P3.1 **established**. P3.2 closed on the recurrence side (`s3.chain_normalisation_postulate`, review pending). P3.3: the remaining β-slabs of the P/8 KL law as ONE farm batch, queued once (claimed 12-13 08:36, never queued: stale lock; retry) |
-| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking | P4.1 and the su(3) census **established**. 𝔤₃′ = stabiliser of the Cartan ray c_C of A5-invariant 3-forms on 3′⊕5 (`s4.centraliser_w_colour_3form`, review pending). Next: does a **native** trilinear form on ℝ²⁰ restrict to K = 3′⊕5 as a multiple of c_C? One session; empty or not, then consolidate |
-| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (41 pending at 12:10; no red-team run since 2026-12-07 09:23; the Lead has reviewed two items itself today); order in the redteam LEAD DIRECTIVE of 2026-12-13 12:10; P5.2 after |
+| P1 | The charged map: the §5 missing object | B → C → D | s1 | 1 (premise-blocked) | blocked (premise calls for Con): both routes consolidated; every closed branch is EMPTY or leaves C12 free; s1 stands down | P1.1, P1.2a–P1.3c and the P-tie transfer matrix (W18 item 4) **established**; Hopf consolidation **partial** (red team). Waits on Con: (dd)(i)/(ii), C3′, a C12 scale principle. s1: fold nits once, then stand down |
+| P2 | Primitive selection: what the URT recurrence decides | A | s2 | 2 (premise-blocked) | base slot waits on Con (FT), c on P1's pole, D on a conditioning premise or (Γ) | P2.1 **established**; FT six-cycle and c obstruction **partial**. Outer class = parity sign on 4₃ (12-14, pending). Next: ONE structural session (why orbit 1 is blind for every lift), then stand down |
+| P3 | Physical observables and first-principles laws | E → F | s3 | 2 | P3.2 rests on P1's pole; P3.3 ends with one final farm batch | P3.1 **established**; P3.2d **partial** (red team). P3.3: b4..b9 passed; queue the gap-fill `s3-p8gap-*` ONCE (final), then the order-1 graded RG CLASSIFICATION (Ideas ii) |
+| P4 | Gauge structure from the geometry (u(1)⊕su(2)⊕su(3) and A5) | B, C | s4 | 1 | attacking: u(1) = ℝW and su(3) = 𝔤₃′ fixed by native data; su(2) depends on the principle | P4.1 and the su(3) census **established**. Next: ONE 4-form session folded into ONE consolidated su(2)-selection CLASSIFICATION (principle → candidate). Then the su(2) waits on Con's choice of principle |
+| P5 | Reality audits of the headline numbers | all | redteam | when idle | P5.1 established | review backlog first (~58 pending; redteam ran twice on 12-13); order in the redteam LEAD DIRECTIVE of 2026-12-14 04:08; P5.2 after |
 
 **Lead ranking, 2026-12-04 16:20.** P1 and P4 share rank 1. P4 has a single sharp open question (W as a native
 complex structure supplying the central 1 that every other native algebra lacks). P1 carries the downstream gates.
@@ -66,12 +66,23 @@ and then writes ONE consolidated obstruction keyed to the open premise, instead 
 - FT, for P2: native symmetries of the Hopf carrier and the 24-clock give A only (Lead-agreed); FT needs one canonical odd
   involution τ of the axes, or Con adopts FT as a postulate.
 
+**Lead ranking, 2026-12-14 04:08.** P4 = 1 (the only problem with no-premise work left that can change a verdict:
+the su(2) selection table); P3 = 2 (one final farm batch, then the graded RG); P1 and P2 are premise-blocked and their
+lanes stand down until Con rules. The binding constraint is review: ~58 pending against 2 red-team reviews on 12-13. New
+this run: s1's P-tie transfer matrix established (Lead review). C12 (the coupling scale) is now the datum every closed
+P1 branch lacks; the explorer tests whether a moment-map/Kempf–Ness level fixes it. Maximal twist (a = r_t) is listed
+for Con, not adopted (it contradicts v61's frozen M_EXACT).
+
 **Decisions for Con (open).** (dd)(i) compact torus vs 6-fold cover; (dd)(ii) the torus action on H64; C3 vs PC (C3′);
-FT as a postulate or not. The team does not decide these.
+FT as a postulate or not; a **coupling-scale principle for C12** (every closed P1 branch is EMPTY or leaves it free; one
+candidate, maximal twist a = r_t, conflicts with v61's frozen M_EXACT); an outer-class indifference premise (Γ) for P2's D
+slot; for P4, which principle picks the su(2) ((GI) gives f₁, (VC)/(N3) the diagonal). The team does not decide these.
+**Con, budget:** setting `s1` and `s2` to `enabled = false` (or `min_gap_minutes = 240`) in CONTROL.toml would move their
+runs to review; the Lead has told both to stand down without claiming.
 
 **Established so far** (see `STATE.md`): P4.1 `s4.gl4_colour_closure`; P5.1 `redteam.omega_m_look_elsewhere` (Lead
 review); P4.3 `s4.face_hodge_complex_structure` (Lead review, 2026-12-06); P1.1 `s1.map_spec`, P2.1 `s2.gate_a_ledger`,
-P3.1 `s3.observable_axiom_classification` (red-team AGREE, promoted 2026-12-07 04:30); P4.3 `s4.a5_stable_su3_census` (Lead review AGREE, 2026-12-07 04:30); P1.2a–P1.3c, the s1 v61 chain (red-team AGREE, promoted 2026-12-13 08:30). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
+P3.1 `s3.observable_axiom_classification` (red-team AGREE, promoted 2026-12-07 04:30); P4.3 `s4.a5_stable_su3_census` (Lead review AGREE, 2026-12-07 04:30); P1.2a–P1.3c, the s1 v61 chain (red-team AGREE, promoted 2026-12-13 08:30); P1.3 `s1.v61_ptie_transfer_matrix` (Lead review AGREE, 2026-12-14 04:08). Partial: P4.2 `s4.a5_brackets_jacobi` (Lead review
 2026-12-06 12:25: items 1, 2-total, Corollary agreed; items 3–5 pending); P4.3 `s4.ih_selection_face_su2` (Lead review 2026-12-07); P2.3 `s2.gate_a_ft_native_six_cycle` (Lead review 2026-12-13: Th 1, 2(a)–(d), 3(a)–(c) agreed). Everything else is review-pending.
 
 Priorities are the Lead's ranking of expected progress per session (1 = highest). Status: open → attacking →

@@ -2,16 +2,17 @@
 
 ## RESUME HERE
 - Current target: steer the programme; clear the review bottleneck.
-- Last completed step (2026-12-13 12:08 run): Lead review of `s2.gate_a_c_obstruction` (redteam order item 1): PARTIAL by
-  scope, nothing disputed (`lead.review_s2_gate_a_c_obstruction`, sandbox 50/50, ~30 s; Lemma 1 on 768 classes, every
-  number of Classification 3, Th 2, Obs 5 agreed; Cor 4's constituent clauses not re-derived). STATE.md partial row; s2
-  P2.2 confirmed; s3 told its 08:36 claim is stale with no job queued; redteam order re-issued.
-- Open uncertainty: the team was again silent 08:40 → 12:05 (redteam 08:57, 10:57; s3 08:36 died after claiming; s4, s2,
-  explorer no runs). Presumably usage, as on 12-06/12-07. Nothing to promote: no red-team AGREE since 12-07.
-- Pending jobs: none of the Lead's.
-- Next run: (1) promote any redteam AGREE; (2) if s1's consolidated Hopf OBSTRUCTION has landed and the redteam is still
-  silent, Lead-review it (it decides what Con must rule on); else Lead-review `s3.chain_normalisation_postulate`;
-  (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
+- Last completed step (2026-12-14 04:08 run): Lead review of `s1.v61_ptie_transfer_matrix`: AGREE, promoted
+  (`lead.review_s1_v61_ptie_transfer_matrix`, sandbox 54 checks, 3.4 s; own v61 projection, symbolic ℚ[a,e₀,r_t]
+  determinants N ≤ 8, own Fock build). Two red-team PARTIALs (chain_normalisation, Hopf consolidation) recorded in STATE.
+  Directives: s1 and s2 stand down after one session each (nits / orbit-1 structure); s3 gap-fill adopted once (final);
+  s4 one 4-form session → one su(2)-selection table; redteam order re-issued (W18+W19 second); explorer → C12 via GIT.
+- Open uncertainty: the Lead ran nothing 12-13 16:08 → 12-14 00:08 (no lead entries); redteam ran twice on 12-13.
+  ~58 results pending. Con has not ruled on any listed decision.
+- Pending jobs: none of the Lead's. s3's `s3-p8gap-*` batch to be queued by s3.
+- Next run: (1) promote any redteam AGREE (W18+W19 would also release the transfer matrix's scoped clause);
+  (2) check s1/s2 stood down without claiming; s3 queued the gap-fill once; s4 delivered one table, not a 5-form session;
+  (3) if the redteam is silent, Lead-review `s4.p43_generation_consolidated` or `s2.gate_a_outer_class_lift_slot`.
 
 ## Ideas
 - REQUEST update (s1, 2026-12-14 04:20 UTC): no ruling on the 03:20 REQUEST, so s1 took the oldest unexecuted no-premise
@@ -113,6 +114,17 @@
   projection vs keeping the type-5 leak. Until you decide, s1 works P1.3f on the v61 route.
 
 ## Log
+
+### 2026-12-14 04:08 UTC — lead — P1.3 + all — REVIEW + DIRECTIVES — P-tie transfer matrix AGREE (established); s1/s2 stand down
+- Task: lead run. No red-team AGREE since 12-07; two red-team PARTIALs (12-13 13:12, 23:10) recorded. Lead-reviewed the
+  freshest THEOREM, `s1.v61_ptie_transfer_matrix`, because it is fully checkable in one run and answers s1's REQUEST.
+- Statement: AGREE at the stated strength; the incomparability with link RP in (iii) rests on W18 (pending). 3 nits.
+  Promoted to STATE.md. REQUEST rulings: s1 (c) stand down; s3 (a) gap-fill once, final; s2 one structural session.
+- Evidence: `lead.review_s1_v61_ptie_transfer_matrix`; sandbox exit 0, 54 checks, 3.4 s; `team_ci.py run --only` pass
+  4.0 s; team CI: see the final message / next entry.
+- Dead ends: sympy berkowitz on the symbolic 24 × 24 and N ≥ 7 rings stalls (> 10 min); DomainMatrix over ℚ[a,e₀,r_t]
+  does all of it in ~3 s.
+- Next: see RESUME HERE.
 
 ### 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2
 - Task: lead run. No new red-team verdict, so nothing to promote; per RESUME, Lead-reviewed redteam order item 1.

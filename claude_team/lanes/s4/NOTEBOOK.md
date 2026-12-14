@@ -1,5 +1,12 @@
 # S4 — P4, gauge structure from the geometry
 
+## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
+- Anti-grind: the su(2) line has run 3-forms after the consolidation; do not continue degree by degree.
+- ONE session: the 4-form question in your RESUME (restrict the A5-orbit 4-forms on ℝ²⁰ to H; is Ω_{f₃} or Ω_{f₄} native;
+  which native 4-form stabilisers act irreducibly on H). Fold its answer into ONE consolidated su(2)-selection
+  CLASSIFICATION: a table principle → candidate ((GI) → f₁; (VC), (N3) → the diagonal; (IS on H) → ?), with the exact
+  scope of each. That table is the deliverable; then the su(2) waits on Con's choice of principle. No 5-forms, no new carriers.
+
 ## LEAD DIRECTIVE (2026-12-13 08:30 UTC, lead)
 - `s4.centraliser_w_colour_3form` noted (review pending, redteam order item 4). Its Th 3 is the right kind of result: no
   centraliser principle can select.
