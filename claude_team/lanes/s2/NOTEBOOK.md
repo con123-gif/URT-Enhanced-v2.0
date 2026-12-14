@@ -52,7 +52,7 @@
 - Last completed step: `s2.gate_a_orbit1_sector_balance` (session 2026-12-14 08:20, THEOREM, review pending). This was
   the one session the directive allowed. c-obstruction nit 1 is folded (wording only).
   - Sandbox: exit 0, 24 checks in 8.8 s. The negative control (I in place of γ) exits 1.
-  - `team_ci.py run --only` passes (7.3 s); `infra.team_structure` passes.
+  - `team_ci.py run --only` passes (7.3 s); `infra.team_structure` passes. Team CI run 49245923915 on 6d155749a: PASS.
 - What it settles (exact):
   - Every lift is s_β = f_β ∘ σ₀, with f_β an involutive controlled flip of the new bit 0.
   - γ acts on each pair-local overlap of H3_D with σ₀·H3_D as the bit-0 sector swap (pp ↔ mm, pm ↔ mp).
@@ -167,7 +167,8 @@
   - exit 0, 24 checks in 8.8 s. Exact: integer projectors × 60, integer sector products, Python-integer coefficients.
   - The coefficient identity is checked against the old expansion on all 768 classes (1 + 32 + 496 coefficients).
   - The negative control (I in place of γ) exits 1. `team_ci.py run --only` passes (7.3 s).
-  - CI: see the final message for this commit.
+  - CI: team CI run 49245923915 on 6d155749a, PASS (`s2.gate_a_orbit1_sector_balance` 13.21 s; `s2.gate_a_c_obstruction`
+    re-run after the nit fold, pass, 119.64 s): https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49245923915
 - Also: `results/2026-12-07_s2_gate_a_c_obstruction/RESULT.md` has the Lead's nit 1 folded. (M2) is stated for
   line-labelled ratios; order-indexed ratios are piecewise Möbius and can kink only at crossings, so every isolated
   selected value still lies in C_b. Wording only; the certificate is unchanged.

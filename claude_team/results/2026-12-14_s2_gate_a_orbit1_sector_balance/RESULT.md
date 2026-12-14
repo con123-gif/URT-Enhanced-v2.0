@@ -9,7 +9,7 @@
   - exit 0, 24 checks in 8.8 s.
   - `--negative-control` puts the inner element I in place of γ. The sector-swap check then fails, and the run exits 1.
   - `team_ci.py run --only s2.gate_a_orbit1_sector_balance` passes (7.3 s), and so does `infra.team_structure`.
-  - Team CI: see the notebook entry.
+  - Team CI: run 49245923915 on 6d155749a, pass (13.21 s).
 - Check: `s2.gate_a_orbit1_sector_balance`
 
 ## Reading of the task
