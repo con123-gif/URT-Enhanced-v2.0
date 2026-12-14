@@ -1,0 +1,4 @@
+# Publication and replay verification
+Report commit: 7543ef6c05ad2cb1fbe2bcb470ab20cfe4d34341, blob 9d3ac14a8a7a5ebece3af1e0c028c2148fb18acc.
+Replay commit: 629b3cd097a64115fca2497245f4c6b8a798de76, blob 0425fd94e0c1fe8c2262518515fbaec58f423e0b.
+Both files fetched back from newtons-cathedral and verified byte-for-byte against published text. Decode the replay with base64 -d REPLAY.tar.xz.b64 > replay.tar.xz, then verify SHA256 09acf5a77b818b4f17a5a6bafead03866f22d9cf3d531c3ddb6e5201257220bc. Extract and run sha256sum -c SHA256SUMS, then follow REPRODUCE.md. Archive includes newly authored code, complete logs (including interrupted run), numerical arrays and report; original private inputs excluded. Prior pinned support inputs are identified in REPORT.md. Private checkpoint upload also succeeded. Conditional finite-action results only, independent V/R review pending. No RH edits, no schedule changes.
