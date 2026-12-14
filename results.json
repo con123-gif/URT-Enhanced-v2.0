@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T03:38:33Z",
- "run_id": "49206567798",
- "sha": "b3de9c5a4a1ee55dcb3595ddf0bde5bd01d247ed",
+ "time": "2026-12-14T03:40:39Z",
+ "run_id": "49206878412",
+ "sha": "2641f21161dcdc4c18003bbdd4b323a27ac6dad9",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.06,
+   "wall": 0.04,
    "tail": "team structure: 8 lanes, 90 checks, 27 jobs, 0 violations",
-   "run_id": "49206567798",
+   "run_id": "49206878412",
    "carried": false
   },
   {
@@ -842,7 +842,7 @@
    "wall": 38.4,
    "tail": "Part D: the lift-free functional Tr(Q X_D Q^T X_D) of the original two-successor transfer Q\n  ok  Q = P_sigma_0 + P_sigma_1 (row h of Q marks the two successors sigma_0(h), sigma_1(h))\n  ok  Tr(Q H3_{gD} Q^T H3_{gD}) - Tr(Q H3_D Q^T H3_D) = -4 Tr(P_sigma_0 H3_D P_sigma_1^T H3_D) on all 768 classes\n  ok  P8: the transfer overlap separates D from gamma.D on exactly 400 classes (50 whole Q24 orbits), the same set as the uniform lift average\n     P8: base orbits separated by the transfer overlap: []\n  ok  H3: the transfer overlap separates D from gamma.D on exactly 400 classes (50 whole Q24 orbits), the same set as the uniform lift average\n     H3: base orbits separated by the transfer overlap: []\n  ok  so the transfer sees the outer class exactly where the mixed overlap Tr(P_sigma_0 H3_D P_sigma_1^T H3_D) is non-zero\nPart E: the separation by Q24 orbit; self-paired orbits (B among them) are reached only by non-uniform lifts\n  ok  the 16 self-paired Q24 orbits (unions of S_D-fibres, as in the fibre audit) are exactly the gamma-stable orbits; B lies among them\n  ok  P8: the transfer overlap and the lift average are constant on all 96 Q24 orbits (values only), so on a self-paired orbit (gamma.D in the same Q24 orbit) neither can separate D from gamma.D\n  ok  H3: the transfer overlap and the lift average are constant on all 96 Q24 orbits (values only), so on a self-paired orbit (gamma.D in the same Q24 orbit) neither can separate D from gamma.D\n  ok  the first differing order is constant on every Q24 orbit\n     self-paired orbits by first differing order: {'lin': 9, 'quad': 6, 'none': 1}; the other 80: {'const': 50, 'lin': 16, 'quad': 14}\n     base orbits: {1: none, 3: lin, 5: lin, X: lin}\n  ok  self-paired: 9 orbits first separated at linear order, 6 only at quadratic order, 1 never (orbit 1); the other 80: 50 by the lift average / transfer (25 partner pairs), 16 at linear order, 14 at quadratic order\n  ok  gamma maps each of the 50 lift-average-separated orbits onto a different one of them: 25 partner pairs\n  ok  on B: orbit 1 is never separated; orbits 3, 5, X are separated by lifts with a non-zero linear term, never by the average\n\ns2.gate_a_outer_class_lift_slot: all 30 checks passed in 38.3 s\nCLASSIFICATION: the outer class acts on the hidden 4_3 carrier as the parity sign K (H3_gD = K H3_D K, H5 fixed).\n  Signed-permutation lifts (sigma_0, sigma_1) commute with K up to sign, so they are blind; the lift slot as a\n  whole is not: Tr(P_s X_D P_s^T X_D) is gamma-blind for all 2^32 lifts exactly on Q65's orbit 1 (8 classes) and\n  separates D from gamma.D somewhere on the lift slot for the other 760 classes; the lift-free transfer overlap\n  Tr(Q X_D Q^T X_D) already separates them on 400 classes (50 Q24 orbits).",
    "run_id": "49206567798",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_sigma_principles",
