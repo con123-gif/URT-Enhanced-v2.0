@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T08:44:26Z",
- "run_id": "49246861709",
- "sha": "eb8d80fc8fd1eab9aba5ffb722400fafe1c7546f",
+ "time": "2026-12-14T08:52:08Z",
+ "run_id": "49248135647",
+ "sha": "b91d55999359bc0d00aa2e8c4531d975d7417ae0",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.04,
-   "tail": "team structure: 8 lanes, 96 checks, 37 jobs, 0 violations",
-   "run_id": "49246861709",
+   "wall": 0.07,
+   "tail": "team structure: 8 lanes, 97 checks, 37 jobs, 0 violations",
+   "run_id": "49248135647",
    "carried": false
   },
   {
@@ -1041,6 +1041,20 @@
    "carried": true
   },
   {
+   "id": "s3.order1_graded_rg",
+   "lane": "s3",
+   "problem": "P3.1",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-14_s3_order1_graded_rg",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 5.01,
+   "tail": "  ok H S5 = 16 S5, Abar S5 = (4/3) S5: the P5 source spans a K_c-invariant space for every c (one pole, l5 = 16 + 4c/3)\n  ok H S3 = 18 S3, H Abar S3 = 18 Abar S3, Abar^2 S3 = 3 Abar S3 - (891/400) S3: span{S3, Abar S3} is K_c-invariant\n  ok S3^T Abar S3 = (3/2) S3^T S3 (equal 2+2 split) and S5^T Abar S3 = 0\n  ok whole resolvent, P3 channel: (1/2)S3^T (K_c - z)^-1 S3 = (1/2)[1/(l+ - z) + 1/(l- - z)] P3, l+ = 18 + 27c/20, l- = 18 + 33c/20 (equal weights)\n  ok order 0 (reproduces s3.channel_resolved_susceptibility): y3 = 10/(360+27c) + 10/(360+33c), y5 = 3/(4(c+12))\n  ok order 1: Y1 = B*K_c^-2 B = y3^(2) P3 + y5^(2) P5, y3^(2) = 200/(360+27c)^2 + 200/(360+33c)^2, y5^(2) = 9/(16(c+12)^2); cross block 0 (S5 is a K_c eigenvector and S5^T S3 = S5^T Abar S3 = 0)\n  ok ran U_h|hidden8 lies in V = Walsh 2 (+) 3 (35-dim)\n  ok c = 0: K_c on V positive definite (exact LDL pivots)\n  ok c = 0: direct exact (U^T K_c^-2 U) on hidden 8 = 1/324 P3 + 1/256 P5 (20x20 rational, entrywise)\n  ok c = 1: K_c on V positive definite (exact LDL pivots)\n  ok c = 1: direct exact (U^T K_c^-2 U) on hidden 8 = 6760400/2570185809 P3 + 9/2704 P5 (20x20 rational, entrywise)\n  ok c = 3: K_c on V positive definite (exact LDL pivots)\n  ok c = 3: direct exact (U^T K_c^-2 U) on hidden 8 = 1000400/505845081 P3 + 1/400 P5 (20x20 rational, entrywise)\nPart C: the order-1 invariants on the native source\n  ok sigma5 = y5^(2)/y5^2 = 1 for every c (single-pole channel)\n  ok sigma3 = y3^(2)/y3^2 = 1 + eps^2, eps = c/(10(c+12)) in [0, 1/10)\n  ok rho = (9/8)(1 - eps^2)  [= 9/8 - 9c^2/(800(c+12)^2)]\n  ok c-free sum rule: rho = (9/8)(2 - sigma3), i.e. rho + (9/8) sigma3 = 9/4 for every c\n  ok pole ratios l-+/l5 = (9/8)(1 +- eps); the mean Walsh-3 pole is exactly 9/8 x l5 for every c\n  ok equivalently U_h^T (12 Abar - H) U_h = 0 on the hidden 8 for D0 [S8^T (240 Abar - 20 H) S8 = 0], although (12 Abar - H) S3 != 0 (the census identity: first moments only)\n  ok sigma3 strictly increasing for c > 0, sigma3(0) = 1, sigma3 -> 101/100: 1 <= sigma3 < 101/100\n  ok over the universe sigma3 is not a function of rho: poles (16 | 18, 18) and (16 | 12, 36) both give rho = 9/8, sigma3 = 1 vs 5/4 (so the order-1 RG admits one more number than the static RG on two-channel sources)\n  ok admissible rules F = max/min spec(X^-1 Y0) and F = tr(Y0~^-2 Y1~ Pi_min)/tr Pi_min (congruence- and scale-invariant) return rho(1) = 152091/135200 and sigma3(1) = 16901/16900; Y0, Y1 commute (joint spectrum is the complete orbit invariant)\n  ok eps determines c: c = 120 eps/(1 - 10 eps); so on the native family (rho, sigma3) = ((9/8)(1 - eps^2), 1 + eps^2) carries exactly 9/8 and eps^2, and the full resolvent (poles (9/8)(1 +- eps) x l5) adds nothing at orders >= 2\nALL CHECKS PASSED: s3.order1_graded_rg (32 checks, 4.5 s). On the native hidden 8 the order-1 graded RG adds exactly one dimensionless invariant beyond rho: sigma3 = 1 + eps^2 (sigma5 = 1); rho = (9/8)(1 - eps^2), so rho/(2 - sigma3) = 9/8 for every c; the whole resolvent adds nothing further.",
+   "run_id": "49248135647",
+   "carried": false
+  },
+  {
    "id": "s3.p8_kl_batch_wave1",
    "lane": "s3",
    "problem": "P3.3",
@@ -1080,7 +1094,7 @@
    "wall": 0.05,
    "tail": "  ok   rejects a CERTIFIED slab with a moved endpoint (b7)\n  ok   rejects a CERTIFIED slab at another delta (b7)\n  ok   rejects a slab relabelled 'not certified' with no halving after it (b7)\n  ok   rejects a truncated (unfinished) log presented as a pass (b9)\n  ok   rejects a wrong certified count in the cover line (b9)\n[5] LEDGER: what b4..b9 add, and the exact remainder\n  ok   all six records and logs accepted\n  ok   U'' read from s3.p8_kl_batch_wave2 = five timeout gaps u [-107/128, -3/4], |U''| = 2039/20480\n  ok   every one of the 24 CERTIFIED slabs lies in U'' (nothing is counted outside the open set)\n  ok   the 24 CERTIFIED slabs tile [-107/128, -3/4] exactly (1760/20480): 4 x 1/512 (b4) and 20 x 1/256 (b5..b9)\n  ok   U''' = U'' minus b4..b9 = [-18337/20480, -4561/5120] u [-9097/10240, -2267/2560] u [-2241/2560, -7/8] u [-55/64, -219/256] u [-433/512, -27/32], |U'''| = 279/20480 (exactly wave 2's five timeout gaps)\n  ok   certified part of [-9/10, -1/2] by executed runs (CI ledger + farm waves 1-3): [-9/10, -18337/20480] u [-4561/5120, -9097/10240] u [-2267/2560, -2241/2560] u [-7/8, -55/64] u [-219/256, -433/512] u [-27/32, -1/2]\n  ok   with [-1/2, 8] on CI (the batch ledger), the law now holds by executed runs on the single interval [-27/32, 8]\n  ok   every one of the 22 batch jobs is now recorded exactly once: a1..a8 (wave 1), a9, b1..b3, c1..c4 (wave 2), b4..b9 (this record)\n[6] GAP-FILL: the ten s3-p8gap-* job files (named, not globbed) against U'''\n  ok   each of the ten files: id = file name, lane s3, timeout 330 min, the archived --cover command unmodified at delta = 1/8, its range inside its own gap, W0 as wave 2's plan (1/4096, 1/2048, 1/2560, 1/512, 1/512)\n  ok   the ten job ranges tile U''' exactly: 1a..1e gap 1, 2a..2b gap 2, then gaps 3, 4, 5 one job each\n  ok   the archived loop's first slicing gives 29 slabs, at most 4 per job (3,4,4,4,4 | 3,3 | 1 | 2 | 1); the lowest-beta job of gap 1 (the most cap-limited) takes 3\n[7] OBSERVATIONS (not proof steps)\n  ok   no slab of b4..b9 failed: 24 CERTIFIED at their W0, none halved\n  ok   on the twenty 1/256 slabs (b5..b9, beta rising from -53/64 to -3/4) the rest box count falls strictly, 3,902,895 -> 2,924,369 (cap 4,000,000)\n      rest-part rate per runner (microseconds per box): b4 231, b5 168, b6 199, b7 123, b8 232, b9 230; max/min = 1.89\n      gap-fill forecast (not a claim): wave 2's c1 certified 1/4096 slabs at the low end of gap 1 in 4384-4401 s each (rest 3957371-3964237 boxes; rate 229 us/box), chain 546 s; at that rate a 4-slab gap job needs about 18150 s of the 19800 s limit, and 1a (3 slabs) about 13749 s, leaving room for one halving\n      per job (s): b4 chain 548 + rest 3217 + strip 14927 = wall 18693; b5 chain 421 + rest 2564 + strip 14174 = wall 17159; b6 chain 473 + rest 2850 + strip 14986 = wall 18310; b7 chain 306 + rest 1664 + strip 9254 = wall 11224; b8 chain 547 + rest 2959 + strip 15735 = wall 19244; b9 chain 548 + rest 2756 + strip 14809 = wall 18116\nALL CHECKS PASSED: s3.p8_kl_batch_wave3 (the farm record of s3-p8kl-b4..b9 is exact; all 22 batch jobs are recorded; the law holds, as executed on CI and the farm, for every real beta in [-27/32, 8] and in five disjoint pieces of [-9/10, -27/32]; remainder U''' = the five timeout gaps (279/20480), tiled exactly by the ten queued s3-p8gap-* jobs)",
    "run_id": "49246861709",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.p8_kl_slab_farm_batch",

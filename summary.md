@@ -1,12 +1,12 @@
 # Claude team CI — ✅ PASS
 
-2026-12-14T08:44:26Z · [run 49246861709](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49246861709) · `eb8d80f` · push · checkpoint #2185
+2026-12-14T08:52:08Z · [run 49248135647](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49248135647) · `b91d559` · push · checkpoint #2186
 
-96 checks · 2 run now · 96 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+97 checks · 2 run now · 97 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2179 | 0.04s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2180 | 0.07s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 20 | 0.62s |
 | lead | `lead.review_s1_v61_charged_class_obstruction` | P1.2 | review | yes | ✅ pass ↻ | 1 | 0.27s |
 | lead | `lead.review_s1_v61_ptie_transfer_matrix` | P1.3 | review | yes | ✅ pass ↻ | 2 | 4.16s |
@@ -80,9 +80,10 @@
 | s3 | `s3.joint_clock_history_defect` | P3.2c | obstruction | yes | ✅ pass ↻ | 14 | 2.3s |
 | s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass ↻ | 15 | 0.87s |
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 24 | 2.76s |
+| s3 | `s3.order1_graded_rg` | P3.1 | classification | yes | ✅ pass | 1 | 5.01s |
 | s3 | `s3.p8_kl_batch_wave1` | P3.3 | computation | yes | ✅ pass ↻ | 2 | 0.05s |
 | s3 | `s3.p8_kl_batch_wave2` | P3.3 | computation | yes | ✅ pass ↻ | 3 | 0.07s |
-| s3 | `s3.p8_kl_batch_wave3` | P3.3 | computation | yes | ✅ pass | 1 | 0.05s |
+| s3 | `s3.p8_kl_batch_wave3` | P3.3 | computation | yes | ✅ pass ↻ | 1 | 0.05s |
 | s3 | `s3.p8_kl_slab_farm_batch` | P3.3 | computation | yes | ✅ pass ↻ | 3 | 0.04s |
 | s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 20 | 9.34s |
 | s3 | `s3.urt_step_clock_kinetic` | P3.2b | obstruction | yes | ✅ pass ↻ | 14 | 0.72s |

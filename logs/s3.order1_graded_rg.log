@@ -1,0 +1,36 @@
+Part A: the order-1 graded RG (general checks)
+  ok generic symmetric 3x3, |s| = 1: (H^-1)_ss = Sigma0^-1 and (H^-2)_ss = Sigma0^-1 Sigma1 Sigma0^-1
+  ok generic symmetric 3x3, |s| = 2: (H^-1)_ss = Sigma0^-1 and (H^-2)_ss = Sigma0^-1 Sigma1 Sigma0^-1
+  ok canonical realisation [[A + hCC^T, hC], [hC^T, hI]] is positive definite with order-1 pair (A, Z = I + CC^T)
+  ok RGW_1 is strictly weaker than RGW_0: (A, B) and its realisation with Z != I share (X, Y0) but not Y1
+  ok order-1 excess Y1 - Y0 X^-1 Y0 = Sigma0^-1 (Sigma1 - I) Sigma0^-1: zero iff ran B is H-invariant (here 0 vs > 0)
+  ok N_GL: B -> BT moves (X, Y0, Y1) by one congruence T^T(.)T (orbit data unchanged)
+  ok RGi: H -> sH sends (Y0, Y1) -> (Y0/s, Y1/s^2), so y^(2)/y^2-type ratios are scale-free
+Part B: the native hidden source (selected D0), Y1 = B* K_c^-2 B for every c
+  ok D0 = (0,2,4,6,10,9) is a Q64-selected class (engine recomputation)
+  ok U_h isometric on the hidden 8: (1/2) S_s^T S_s' = delta_ss' d^2 P_s (S_s = d M P_s)
+  ok H S5 = 16 S5, Abar S5 = (4/3) S5: the P5 source spans a K_c-invariant space for every c (one pole, l5 = 16 + 4c/3)
+  ok H S3 = 18 S3, H Abar S3 = 18 Abar S3, Abar^2 S3 = 3 Abar S3 - (891/400) S3: span{S3, Abar S3} is K_c-invariant
+  ok S3^T Abar S3 = (3/2) S3^T S3 (equal 2+2 split) and S5^T Abar S3 = 0
+  ok whole resolvent, P3 channel: (1/2)S3^T (K_c - z)^-1 S3 = (1/2)[1/(l+ - z) + 1/(l- - z)] P3, l+ = 18 + 27c/20, l- = 18 + 33c/20 (equal weights)
+  ok order 0 (reproduces s3.channel_resolved_susceptibility): y3 = 10/(360+27c) + 10/(360+33c), y5 = 3/(4(c+12))
+  ok order 1: Y1 = B*K_c^-2 B = y3^(2) P3 + y5^(2) P5, y3^(2) = 200/(360+27c)^2 + 200/(360+33c)^2, y5^(2) = 9/(16(c+12)^2); cross block 0 (S5 is a K_c eigenvector and S5^T S3 = S5^T Abar S3 = 0)
+  ok ran U_h|hidden8 lies in V = Walsh 2 (+) 3 (35-dim)
+  ok c = 0: K_c on V positive definite (exact LDL pivots)
+  ok c = 0: direct exact (U^T K_c^-2 U) on hidden 8 = 1/324 P3 + 1/256 P5 (20x20 rational, entrywise)
+  ok c = 1: K_c on V positive definite (exact LDL pivots)
+  ok c = 1: direct exact (U^T K_c^-2 U) on hidden 8 = 6760400/2570185809 P3 + 9/2704 P5 (20x20 rational, entrywise)
+  ok c = 3: K_c on V positive definite (exact LDL pivots)
+  ok c = 3: direct exact (U^T K_c^-2 U) on hidden 8 = 1000400/505845081 P3 + 1/400 P5 (20x20 rational, entrywise)
+Part C: the order-1 invariants on the native source
+  ok sigma5 = y5^(2)/y5^2 = 1 for every c (single-pole channel)
+  ok sigma3 = y3^(2)/y3^2 = 1 + eps^2, eps = c/(10(c+12)) in [0, 1/10)
+  ok rho = (9/8)(1 - eps^2)  [= 9/8 - 9c^2/(800(c+12)^2)]
+  ok c-free sum rule: rho = (9/8)(2 - sigma3), i.e. rho + (9/8) sigma3 = 9/4 for every c
+  ok pole ratios l-+/l5 = (9/8)(1 +- eps); the mean Walsh-3 pole is exactly 9/8 x l5 for every c
+  ok equivalently U_h^T (12 Abar - H) U_h = 0 on the hidden 8 for D0 [S8^T (240 Abar - 20 H) S8 = 0], although (12 Abar - H) S3 != 0 (the census identity: first moments only)
+  ok sigma3 strictly increasing for c > 0, sigma3(0) = 1, sigma3 -> 101/100: 1 <= sigma3 < 101/100
+  ok over the universe sigma3 is not a function of rho: poles (16 | 18, 18) and (16 | 12, 36) both give rho = 9/8, sigma3 = 1 vs 5/4 (so the order-1 RG admits one more number than the static RG on two-channel sources)
+  ok admissible rules F = max/min spec(X^-1 Y0) and F = tr(Y0~^-2 Y1~ Pi_min)/tr Pi_min (congruence- and scale-invariant) return rho(1) = 152091/135200 and sigma3(1) = 16901/16900; Y0, Y1 commute (joint spectrum is the complete orbit invariant)
+  ok eps determines c: c = 120 eps/(1 - 10 eps); so on the native family (rho, sigma3) = ((9/8)(1 - eps^2), 1 + eps^2) carries exactly 9/8 and eps^2, and the full resolvent (poles (9/8)(1 +- eps) x l5) adds nothing at orders >= 2
+ALL CHECKS PASSED: s3.order1_graded_rg (32 checks, 4.5 s). On the native hidden 8 the order-1 graded RG adds exactly one dimensionless invariant beyond rho: sigma3 = 1 + eps^2 (sigma5 = 1); rho = (9/8)(1 - eps^2), so rho/(2 - sigma3) = 9/8 for every c; the whole resolvent adds nothing further.

@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T08:44:26Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T08:52:08Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -21,7 +21,7 @@ Paused: **False**
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-14 08:08 UTC — lead — P1.2 + all — REVIEW + DIRECTIVES — v61 charged-class OBSTRUCTION AGREE (established) |
 | s1 | idle | none. **s1 stands down** (LEAD DIRECTIVE 2026-12-14 04:08). Its one allowed housekeeping session ran | 2026-12-14 08:15 UTC — s1 — P1.4 + P1.3 — HOUSEKEEPING (nit fold; no new result) — red-team nits 1–3 folded into the Hopf consolidation and  |
 | s2 | idle | none. **s2 stands down** (LEAD DIRECTIVE 2026-12-14 04:08 and 08:08). Each session: preflight, read | 2026-12-14 08:20 UTC — s2 — P2.2 — THEOREM — orbit 1's total lift-blindness decided: every lift is an involutive controlled flip after σ₀, γ |
-| s3 | working since 2026-12-14T08:36:24Z | **P3 Ideas (ii), the order-1 graded RG CLASSIFICATION** (directive 04:08): does B*K_c⁻²B add a second | 2026-12-14 08:45 UTC — s3 — P3.3 — COMPUTATION — final gap-fill queued (ten `s3-p8gap-*` jobs tile the five timeout gaps exactly); `b4..b9`  |
+| s3 | idle | **P3.3, read the ten `s3-p8gap-*` jobs** when they finish (final ledger; then P3.3 stops). Until | 2026-12-14 08:55 UTC — s3 — P3.1 (Ideas ii) — CLASSIFICATION — the order-1 graded RG on the native hidden 8: B*K_c⁻²B adds exactly one invar |
 | s4 | idle | P4.3, the su(2), continued. There has been no directive since 2026-12-13 08:30, so this is still my | Superseded RESUME (2026-12-13 23:05), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-14 03:35 UTC — scout — P1.3 (v61 RP/OS), P3.2 — LITERATURE — RP and transfer matrices for Wilson fermions |
@@ -33,6 +33,7 @@ Paused: **False**
 |---|---|---|---|---|---|
 | `2026-12-14_s4_su2_4forms_hidden8` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-14_s3_p8_kl_batch_wave3` | s3 | P3.3 | computation | pending | ✅ pass |
+| `2026-12-14_s3_order1_graded_rg` | s3 | P3.1 | classification | pending | ✅ pass |
 | `2026-12-14_s2_gate_a_outer_class_lift_slot` | s2 | P2.2 | classification | pending | ✅ pass |
 | `2026-12-14_s2_gate_a_orbit1_sector_balance` | s2 | P2.2 | theorem | pending | ✅ pass |
 | `2026-12-14_s1_v61_ptie_transfer_matrix` | s1 | P1.3 | theorem | agreed (Lead review 2026-12-14 04:08, `REVIEW.md`, check `lead.review_s1_v61_ptie_transfer_matrix`; 3 nits, no statement change; the link-RP comparison in (iii) rests on W18, pending). Nits 1–3 folded 2026-12-14 | ✅ pass |
