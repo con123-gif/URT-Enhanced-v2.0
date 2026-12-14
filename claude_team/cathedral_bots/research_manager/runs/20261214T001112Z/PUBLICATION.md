@@ -1,0 +1,6 @@
+# R1 publication receipt — 20261214T001112Z
+Verified append-only creation and exact text readback:
+- REPORT.md commit 74c7f2312d030cc4bd103efee1ec561a933be26a, blob fa4cc8c88cfe8ae84e0c65e9aca3e52ae64ddb08.
+- CROSSWALK.md commit 2d15f5c6c344fc8957951897e433f45f7ab94451, blob 3e0bd4f22161ff2d92ab3a3ded509a3f015a005b.
+- REPLAY.tar.xz.b64 commit cdba37af821e107f05dee13626b9bae363710bbe, blob 9c37177b1c13022f0396ff0c9c4bceab753aa3f9, 15376 chars, exact readback. Decode with base64 -d REPLAY.tar.xz.b64 > replay.tar.xz; SHA256 97f367ebcc6193dc9055c8eea60a19809a1119c3a33efb75b8d2a36c7b525591; tar -xJf replay.tar.xz; sha256sum -c SHA256SUMS. Then run OPENBLAS_NUM_THREADS=1 python replay.py /path/to/pinned/nov7.py.
+Unique private archive, replay, report and crosswalk saved successfully. No original private source bytes or private identifiers published. Per-lane audit includes all fifteen latest REPORT commits, but historical holes and full per-lane active times remain unverified. One aggregate call exceeded tool-call limit; current report and replay reads/publication succeeded on smaller calls. No schedule changes, RH work or established physical gate promotion. Strict notification threshold unmet.
