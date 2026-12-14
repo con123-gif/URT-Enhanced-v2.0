@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T03:36:01Z",
- "run_id": "49206304034",
- "sha": "47512745a3c88a62fbe117054a20a9e31a91efb7",
+ "time": "2026-12-14T03:38:33Z",
+ "run_id": "49206567798",
+ "sha": "b3de9c5a4a1ee55dcb3595ddf0bde5bd01d247ed",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.05,
-   "tail": "team structure: 8 lanes, 89 checks, 27 jobs, 0 violations",
-   "run_id": "49206304034",
+   "wall": 0.06,
+   "tail": "team structure: 8 lanes, 90 checks, 27 jobs, 0 violations",
+   "run_id": "49206567798",
    "carried": false
   },
   {
@@ -829,6 +829,20 @@
    "tail": "  ok  det: e^{2a} = (pi/e)^2 forces the real a = ln pi - 1\n  ok  b = theta + 2 pi n gives exp(L_n) = M for every integer n; b = -theta is excluded by sin theta != 0\n  ok  ||L_n||_F^2 > ||L_0||_F^2 for 0 < |n| <= 5\n  ok  2 pi - theta > theta, so |theta + 2 pi n| > theta for every n != 0: n = 0 is the unique minimiser\nPart T: the transport slot (clock-gauge covariance of real-linear transports)\n  ok  T(e^{i alpha} y) - e^{i alpha} T y = (e^{-i alpha} - e^{i alpha}) B conj(y)\n  ok  at alpha = pi/2, y = e_j the defect is -2i times column j of B: covariance for all alpha iff B = 0\nPart M: the 24 clock modes\n  ok  psi_m = 2 theta - 2 pi m/24 is never 0 mod 2 pi (m = 0..23): the golden holonomy excludes no mode\n  ok  the 24 modes are pairwise distinct mod 2 pi\nPart P: the slot table of M\n  ok  nine slots: D, sigma, c, T, m, n, R, a, dt\n  ok  every slot names its minimal cut (a postulate or an external number)\n     slot | moduli | minimal cut\n     D     | 768 proper-A5 classes = 96 Q24 orbits; each recorded conditioning prem | one conditioning premise (one-step likelihood or uniform bri\n     sigma | 2^32 URT lifts; every recorded selection is sigma_1 (jointly with D);  | the same premise that cuts D (joint likelihood), except over\n     c     | (0, inf) on every base orbit; a spectral principle sees c only through | a postulate naming one crossing value (36, 36, 27, 39 candid\n     T     | End_C(C^64) (covariant real-linear transports); unitary URT transports | a named transport postulate (T = I; T = Q; T = P_sigma; T = \n     m     | Z/24: 24 distinct modes psi_m, none excluded by the golden holonomy | Q57's fixed-norm minimum gives m = 9, conditional on the uni\n     n     | Z: the real logarithms L_n = (ln pi - 1) I + (2 pi/phi^2 + 2 pi n) J | minimal Frobenius norm (principal branch) -> n = 0 uniquely\n     R     | >= 2 points (Euclidean time vs Hamiltonian flow), a lower bound, not a | reflection positivity / Wick rotation -> A; the complex stru\n     a     | (0, inf): the 60 minimisers are scale-blind, the gap is a(sqrt5 - 1) | unit contact gap -> a = phi/2 (a normalisation postulate)\n     dt    | every 0 < dt <= 1/13 valid (record); exact fibre (0, 1/r_max] pending | a normalisation postulate (largest stochastic step, or the a\n     coupled block of the record: (D, sigma, chronology); non-singleton slots: ['D', 'sigma', 'c', 'T', 'm', 'n', 'R', 'a', 'dt']\nPASS: 123 checks in 13.3 s (sandbox).",
    "run_id": "49143487570",
    "carried": true
+  },
+  {
+   "id": "s2.gate_a_outer_class_lift_slot",
+   "lane": "s2",
+   "problem": "P2.2",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-14_s2_gate_a_outer_class_lift_slot",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 38.4,
+   "tail": "Part D: the lift-free functional Tr(Q X_D Q^T X_D) of the original two-successor transfer Q\n  ok  Q = P_sigma_0 + P_sigma_1 (row h of Q marks the two successors sigma_0(h), sigma_1(h))\n  ok  Tr(Q H3_{gD} Q^T H3_{gD}) - Tr(Q H3_D Q^T H3_D) = -4 Tr(P_sigma_0 H3_D P_sigma_1^T H3_D) on all 768 classes\n  ok  P8: the transfer overlap separates D from gamma.D on exactly 400 classes (50 whole Q24 orbits), the same set as the uniform lift average\n     P8: base orbits separated by the transfer overlap: []\n  ok  H3: the transfer overlap separates D from gamma.D on exactly 400 classes (50 whole Q24 orbits), the same set as the uniform lift average\n     H3: base orbits separated by the transfer overlap: []\n  ok  so the transfer sees the outer class exactly where the mixed overlap Tr(P_sigma_0 H3_D P_sigma_1^T H3_D) is non-zero\nPart E: the separation by Q24 orbit; self-paired orbits (B among them) are reached only by non-uniform lifts\n  ok  the 16 self-paired Q24 orbits (unions of S_D-fibres, as in the fibre audit) are exactly the gamma-stable orbits; B lies among them\n  ok  P8: the transfer overlap and the lift average are constant on all 96 Q24 orbits (values only), so on a self-paired orbit (gamma.D in the same Q24 orbit) neither can separate D from gamma.D\n  ok  H3: the transfer overlap and the lift average are constant on all 96 Q24 orbits (values only), so on a self-paired orbit (gamma.D in the same Q24 orbit) neither can separate D from gamma.D\n  ok  the first differing order is constant on every Q24 orbit\n     self-paired orbits by first differing order: {'lin': 9, 'quad': 6, 'none': 1}; the other 80: {'const': 50, 'lin': 16, 'quad': 14}\n     base orbits: {1: none, 3: lin, 5: lin, X: lin}\n  ok  self-paired: 9 orbits first separated at linear order, 6 only at quadratic order, 1 never (orbit 1); the other 80: 50 by the lift average / transfer (25 partner pairs), 16 at linear order, 14 at quadratic order\n  ok  gamma maps each of the 50 lift-average-separated orbits onto a different one of them: 25 partner pairs\n  ok  on B: orbit 1 is never separated; orbits 3, 5, X are separated by lifts with a non-zero linear term, never by the average\n\ns2.gate_a_outer_class_lift_slot: all 30 checks passed in 38.3 s\nCLASSIFICATION: the outer class acts on the hidden 4_3 carrier as the parity sign K (H3_gD = K H3_D K, H5 fixed).\n  Signed-permutation lifts (sigma_0, sigma_1) commute with K up to sign, so they are blind; the lift slot as a\n  whole is not: Tr(P_s X_D P_s^T X_D) is gamma-blind for all 2^32 lifts exactly on Q65's orbit 1 (8 classes) and\n  separates D from gamma.D somewhere on the lift slot for the other 760 classes; the lift-free transfer overlap\n  Tr(Q X_D Q^T X_D) already separates them on 400 classes (50 Q24 orbits).",
+   "run_id": "49206567798",
+   "carried": false
   },
   {
    "id": "s2.gate_a_sigma_principles",

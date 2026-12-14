@@ -1,0 +1,56 @@
+  ok  768 proper-A5 classes, 96 Q24 orbits (engine)
+  ok  N: 240 signed axis permutations normalising A5 (120 inner, 120 outer)
+  ok  P8 = H3 + H5 exactly (common denominator 60)
+Part A: every outer element acts on the 4_3 carrier as the code-parity sign K
+  ok  q^-1 H3 q = K H3 K for all 120 outer q, = H3 for all 120 inner q  (K = diag((-1)^|c|), code coordinates)
+  ok  H5 is fixed by all 240; K H3 K != H3 (so P8 is not N-stable, as in the fibre audit)
+  ok  history coordinates, all 768 classes: H3_{gamma D} = K H3_D K (K = diag((-1)^|h|), D-independent), H5_{gamma D} = H5_D
+  ok  every lift s_beta: |s(h)| = |h| + beta_{h mod 32} (mod 2), so K P_s K = P_s E_beta, E_beta = diag((-1)^{beta_{h mod 32}})
+Part B: Walsh degrees and the signed axis permutations (why sigma_0, sigma_1 are blind)
+  ok  H3 lies in Walsh degree 3 (the 20-dim W_3), H5 in Walsh degree 2 (W_2)
+  ok  Tr(Pi P8 Pi^T P8) is gamma-blind for ALL 46080 signed axis permutations Pi (direct, code coordinates)
+  ok  sigma_0 and sigma_1 are signed coordinate permutations of the history bits, so under every dictionary they transport to signed axis permutations: Part B covers them on all 768 classes
+Part C: O_D(beta) on all 2^32 lifts, as an exact quadratic pseudo-Boolean function, all 768 classes
+  ok  the expansion reproduces the direct overlap exactly (7 classes incl. B, 39 lifts incl. sigma_0, sigma_1 and all one-bit lifts)
+     P8: O_D == O_(gamma D) on all 2^32 lifts for 8 classes, Q24 orbits [5]
+  ok  P8: O_D == O_(gamma D) for EVERY lift exactly on the 8 classes of Q65's orbit 1 (engine orbit 5); on each of the other 760 classes some lift separates D from gamma.D
+  ok  P8: first differing order: constant (the uniform lift average) on 400 classes, linear on 200, quadratic only on 160
+     P8, base orbit 1: blind for every lift on 8 of 8 classes
+     P8, base orbit 3: blind for every lift on 0 of 8 classes
+     P8, base orbit 5: blind for every lift on 0 of 8 classes
+     P8, base orbit X: blind for every lift on 0 of 8 classes
+     H3: O_D == O_(gamma D) on all 2^32 lifts for 8 classes, Q24 orbits [5]
+  ok  H3: O_D == O_(gamma D) for EVERY lift exactly on the 8 classes of Q65's orbit 1 (engine orbit 5); on each of the other 760 classes some lift separates D from gamma.D
+  ok  H3: first differing order: constant (the uniform lift average) on 400 classes, linear on 200, quadratic only on 160
+     H3, base orbit 1: blind for every lift on 8 of 8 classes
+     H3, base orbit 3: blind for every lift on 0 of 8 classes
+     H3, base orbit 5: blind for every lift on 0 of 8 classes
+     H3, base orbit X: blind for every lift on 0 of 8 classes
+  ok  every coefficient is equal on D and I.D (so the blind set is a union of fibres)
+  ok  600 classes are already separated by a one-bit lift beta = 2^i (P8)
+  ok  consistent with Part B: sigma_0 and sigma_1 are blind on all 768 classes
+Part D: the lift-free functional Tr(Q X_D Q^T X_D) of the original two-successor transfer Q
+  ok  Q = P_sigma_0 + P_sigma_1 (row h of Q marks the two successors sigma_0(h), sigma_1(h))
+  ok  Tr(Q H3_{gD} Q^T H3_{gD}) - Tr(Q H3_D Q^T H3_D) = -4 Tr(P_sigma_0 H3_D P_sigma_1^T H3_D) on all 768 classes
+  ok  P8: the transfer overlap separates D from gamma.D on exactly 400 classes (50 whole Q24 orbits), the same set as the uniform lift average
+     P8: base orbits separated by the transfer overlap: []
+  ok  H3: the transfer overlap separates D from gamma.D on exactly 400 classes (50 whole Q24 orbits), the same set as the uniform lift average
+     H3: base orbits separated by the transfer overlap: []
+  ok  so the transfer sees the outer class exactly where the mixed overlap Tr(P_sigma_0 H3_D P_sigma_1^T H3_D) is non-zero
+Part E: the separation by Q24 orbit; self-paired orbits (B among them) are reached only by non-uniform lifts
+  ok  the 16 self-paired Q24 orbits (unions of S_D-fibres, as in the fibre audit) are exactly the gamma-stable orbits; B lies among them
+  ok  P8: the transfer overlap and the lift average are constant on all 96 Q24 orbits (values only), so on a self-paired orbit (gamma.D in the same Q24 orbit) neither can separate D from gamma.D
+  ok  H3: the transfer overlap and the lift average are constant on all 96 Q24 orbits (values only), so on a self-paired orbit (gamma.D in the same Q24 orbit) neither can separate D from gamma.D
+  ok  the first differing order is constant on every Q24 orbit
+     self-paired orbits by first differing order: {'lin': 9, 'quad': 6, 'none': 1}; the other 80: {'const': 50, 'lin': 16, 'quad': 14}
+     base orbits: {1: none, 3: lin, 5: lin, X: lin}
+  ok  self-paired: 9 orbits first separated at linear order, 6 only at quadratic order, 1 never (orbit 1); the other 80: 50 by the lift average / transfer (25 partner pairs), 16 at linear order, 14 at quadratic order
+  ok  gamma maps each of the 50 lift-average-separated orbits onto a different one of them: 25 partner pairs
+  ok  on B: orbit 1 is never separated; orbits 3, 5, X are separated by lifts with a non-zero linear term, never by the average
+
+s2.gate_a_outer_class_lift_slot: all 30 checks passed in 38.3 s
+CLASSIFICATION: the outer class acts on the hidden 4_3 carrier as the parity sign K (H3_gD = K H3_D K, H5 fixed).
+  Signed-permutation lifts (sigma_0, sigma_1) commute with K up to sign, so they are blind; the lift slot as a
+  whole is not: Tr(P_s X_D P_s^T X_D) is gamma-blind for all 2^32 lifts exactly on Q65's orbit 1 (8 classes) and
+  separates D from gamma.D somewhere on the lift slot for the other 760 classes; the lift-free transfer overlap
+  Tr(Q X_D Q^T X_D) already separates them on 400 classes (50 Q24 orbits).
