@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T03:25:28Z",
- "run_id": "49205068224",
- "sha": "688da0b2e623a09cffe9a2390550a4689d32ef71",
+ "time": "2026-12-14T03:26:42Z",
+ "run_id": "49205251646",
+ "sha": "dc663de9134017b72a90caea8400bf91e245bd98",
  "results": [
   {
    "id": "infra.team_structure",
@@ -15,7 +15,7 @@
    "returncode": 0,
    "wall": 0.04,
    "tail": "team structure: 8 lanes, 89 checks, 27 jobs, 0 violations",
-   "run_id": "49205068224",
+   "run_id": "49205251646",
    "carried": false
   },
   {
@@ -506,7 +506,7 @@
    "wall": 3.6,
    "tail": "ok  :   e0 = 1: cosh E1 = (a^2 + r_t^2 + e0^2)/(2 a r_t), i.e. 2 a r_t (cosh E1 - 1) = (a - r_t)^2 + e0^2\nok  :   e0 = 1: z0 = e^E1 solves P1.3c's pole equation (transfer gap = pole energy)\nok  : archived point a0 = 1 - M, r_t = 1, e0 = 5: T > 0 and H = -ln(T/tau+) has spectrum {0, E1, E1, 2 E1}, E1 = 4.8248484965284\nok  :   e0 = 5: cosh E1 = (a^2 + r_t^2 + e0^2)/(2 a r_t), i.e. 2 a r_t (cosh E1 - 1) = (a - r_t)^2 + e0^2\nok  :   e0 = 5: z0 = e^E1 solves P1.3c's pole equation (transfer gap = pole energy)\n== Part E: e0 g5 g0 is the Wilson twisted mass at p = 0; the eps-tie is not ==\nok  : U = (1 + i g0)/sqrt2 = exp(i pi g0 / 4) is unitary and commutes with P+- (so with both temporal hops)\nok  : U^-1 (g5 g0) U = i g5 exactly\nok  : whole p = 0 sector (24 x 24, archived ring): U^-1 X_P U = (a + i e0 g5) - r_t P- T6 - r_t P+ T6^-1, the Wilson twisted-mass operator with mu = e0 (both copies twisted alike), identically in (a, e0, r_t)\nok  : eps-tie: det X_eps(z) = a^2 + r_t^2 - e0^2 - a r_t (z + 1/z), P1.3c's eps pole equation (a level SHIFT)\nok  : eps-tie: the same construction gives T_eps (even block [[a^2, -a e0], [a e0, r_t^2 - e0^2]]) with det X_N = Tr T_eps^N (AP) and Tr (-1)^F T_eps^N (P), N = 1..6, exact grids\nok  : teeth: T_eps is NOT symmetric for a e0 != 0 (anti-Hermitian pair term; P1.3e: the eps-tie fails link RP)\nok  : eps-tie even block: tau+ + tau- = a^2 + r_t^2 - e0^2: e0 lowers the gap (closes at |e0| = |a - r_t|), unlike the P-tie\n== Part F: the p = 0 sector (two copies) ==\nok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/3, 1): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly\nok  : (a, e0, r_t) = (2, -1/7, 3/2): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly\nok  : (a, e0, r_t) = (-1/2, 3, 1): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly\nnote: dim F = 4, dim F (x) F = 16, so End(F) = 16 and End(F (x) F) = 256, the OS ranks W18 (iii), (v) executed;\n      that identification is the standard OS-Fock correspondence and is not executed here (RESULT, scope).\n\nPROVED (executed, exact): 58 checks; 3.3 s.\nOn the archived v61 p = 0 sector at flat links, after C13, the P-tie has the transfer matrix T (Part B) on the\n4-dim Fock space of each copy: det X_N = Tr T^N (AP) for N = 1..8 as polynomial identities. Its spectrum is\n{tau+, a r_t, a r_t, tau-} with tau+- = a r_t z0^{+-1}, z0 P1.3c's pole; T > 0 iff a r_t > 0; e0 g5 g0 is the\nWilson twisted mass at p = 0 (U = exp(i pi g0/4)), entering T only through a Bogoliubov pair operator.",
    "run_id": "49205068224",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s1.v61_ptie_whole_lattice_rp",
