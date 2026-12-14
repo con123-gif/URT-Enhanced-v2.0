@@ -1,0 +1,11 @@
+import sympy as s
+c=s.symbols('c',real=True);r=s.sqrt(5);c1=(2+r)/3;c2=r-s.Rational(8,3)
+u=s.factor((9*r/350+s.Rational(3,50))*(c-c2)**2/(s.Rational(1,3)*4*(c*c+s.Rational(1,3))/5)/s.Rational(9,14))
+g=s.factor((s.Rational(1,70)-r/210)*(c-c1)**2/(s.Rational(1,15)*4*(c*c+s.Rational(1,3))/5)/s.Rational(25,56))
+print("complement hypothesis fails:",s.simplify(u+g-1),"input overlap numerator",s.simplify(1+3*c1*c2))
+print('unit-normalized response fractions U,G',s.factor(u,extension=r),s.factor(g,extension=r));print('sum',s.simplify(u+g),'orthogonality',s.simplify(1+3*c1*c2))
+print('blind c=0 ratios squared',s.simplify(u.subs(c,0)),s.simplify(g.subs(c,0)),[z.subs(c,0).evalf(14) for z in (u,g)])
+print('dark Gu shape sensitivity',s.simplify(s.diff(u,c,2).subs(c,c2)/2))
+print('dark Gg shape sensitivity',s.simplify(s.diff(g,c,2).subs(c,c1)/2))
+print('Gu worst orientation sensitivity',s.simplify(((243+81*r)/112)/s.Rational(9,14)))
+print('Gg worst orientation sensitivity',s.simplify(((35+15*r)/28)/s.Rational(25,56)))
