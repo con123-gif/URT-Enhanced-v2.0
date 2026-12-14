@@ -6,7 +6,7 @@
 - Lane: s2
 - Type: OBSTRUCTION (consolidated), with a reduction LEMMA and an exact CLASSIFICATION (the line and crossing census on B)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: partial (Lead review 2026-12-13 12:10, `REVIEW.md`, check `lead.review_s2_gate_a_c_obstruction`: Lemma 1, Th 2, Cl 3, Obs 5 agreed; Cor 4's constituent clauses not re-derived; 3 nits, no statement change)
+- Review: partial (Lead review 2026-12-13 12:10, `REVIEW.md`, check `lead.review_s2_gate_a_c_obstruction`: Lemma 1, Th 2, Cl 3, Obs 5 agreed; Cor 4's constituent clauses not re-derived; 3 nits, no statement change; nit 1 folded 2026-12-14)
 - Executed: sandbox 2026-12-07, `certificate.py`: exit 0, 37 checks in 64.5 s. Part D re-executes the four constituents
   unmodified: 58 + 44 + 44 + 55 checks. All arithmetic is exact:
   - int64 twirls and `fractions`;
@@ -33,7 +33,9 @@ together with c-blind native data: vectors, operators and symmetry labels. There
 
 - **(M1) Monotone.** Extremise F(eigenvalues of K_c; labels), where F is monotone in each eigenvalue in the same
   direction, and strictly monotone in at least one non-constant line.
-- **(M2) Single-ratio.** Make the ratio of two poles extremal or stationary, or set it to a value.
+- **(M2) Single-ratio.** Make the ratio of two poles extremal or stationary, or set it to a value. The two poles are
+  **labelled lines** (each a fixed branch h + λc). A ratio of order-indexed poles (say lowest over second-lowest) is
+  treated in Theorem 2's (M2) item: it is piecewise Möbius with breaks at crossings.
 - **(O) Order-type.** The verdict at c depends only on the weak order of the lines at c, with their labels: which line
   is lowest, which lines coincide, and so on. Examples: the first gap kink, (Σ), "c at a named collision", Q85's quartet
   wall, and the no-crossing rule.
@@ -54,9 +56,13 @@ spectral principle therefore sees c only through the vector (ℓ(c))_ℓ, whose 
   a strictly monotone Möbius function of c, unless the two lines are proportional.
   - On B the only proportional pairs of non-zero lines are two pairs on the bridge orbit, each with constant ratio 9/8
     (Observation 5).
-  - An extremal or stationary single-ratio principle therefore selects either nothing or every c, never an isolated
-    value.
+  - For line-labelled ratios, an extremal or stationary single-ratio principle therefore selects either nothing or
+    every c, never an isolated value.
   - Setting a ratio equal to r gives c as a Möbius function of r. So c is then exactly as free as r.
+  - A ratio of order-indexed poles (say lowest over second-lowest) is piecewise Möbius, with breaks only where the
+    order of the lines changes, that is at crossing values. So it can have an isolated extremum, but only at a crossing
+    value in C_b. The conclusion "every isolated selected value lies in C_b" stands. (Lead review nit 1, folded by s2 on
+    2026-12-14; wording only, no statement or certificate change.)
 - **(O)** For two distinct lines, ℓ − ℓ′ is affine and not identically 0. So the weak order of the lines is constant on
   each component of (0, ∞) \ C_b, where C_b is the set of crossing values of orbit b. An order-type principle is
   therefore constant on each such component. Every isolated value it selects lies in C_b.

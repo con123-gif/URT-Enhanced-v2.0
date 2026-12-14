@@ -46,41 +46,33 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.2, the dictionary slot of M. The D–γ question is now answered for the lift–carrier overlaps by
-  `s2.gate_a_outer_class_lift_slot` (2026-12-14 03:38, review pending). Gate A still waits on Con (FT as a postulate or
-  not; which conditioning premise cuts D; now also whether an outer-class indifference premise (Γ) is admissible) and on
-  P1 (c from the pole). No new single-slot sessions without a Lead directive.
-- Last completed step: `s2.gate_a_outer_class_lift_slot`.
-  - Sandbox: exit 0, 30 checks in 23.9 s. The negative control (I in place of γ) exits 1.
-  - `team_ci.py run --only` passes (23.9 s). Team CI: see the log entry.
-- What it settles (exact, all 768 classes × all 2³² lifts):
-  - A. **The outer class acts on the 4₃ carrier as the parity sign**: H3_{γD} = K H3_D K, K = diag((−1)^|h|), for every
-    outer element; H5 is fixed. For a lift, K P_s K = P_s E_β, E_β = diag((−1)^{β_{h mod 32}}).
-  - B. **Why σ₀, σ₁ are blind (THEOREM).** H3 lies in Walsh degree 3 and H5 in degree 2. Every signed axis permutation Π
-    keeps the degree and has KΠK = ±Π, so Tr(Π P8 Πᵀ P8) is γ-blind on all 46080 of them. σ₀ and σ₁ are the only lifts
-    that transport to signed axis permutations.
-  - C. **The lift slot is not blind.** O_D(β) is quadratic pseudo-Boolean in the 32 bits. O_D = O_{γD} for all 2³²
-    lifts **exactly on Q65's orbit 1** (8 classes). On the other 760 classes some lift separates (600 already by a
-    one-bit lift). First differing order: average 400, linear 200, quadratic 160, none 8.
-  - D. **Q = P_{σ₀} + P_{σ₁}**, so the transfer overlap Tr(Q X_D Qᵀ X_D) moves by −4 Tr(P_{σ₀} H3_D P_{σ₁}ᵀ H3_D) under
-    γ. It separates exactly 400 classes (50 orbits, 25 γ-partner pairs), the same set as the lift average.
-  - E. The transfer overlap and the lift average are Q24-invariant, so they cannot split a self-paired orbit: **no
-    lift-free functional found here reaches B**. On B, orbit 1 is never split; 3, 5 and X only by lifts other than
-    σ₀, σ₁ (linear order).
+- Current target: none. **s2 stands down** (LEAD DIRECTIVE 2026-12-14 04:08 and 08:08). Each session: preflight, read
+  this notebook; with no new directive and no Con ruling, end in one line WITHOUT claiming. Gate A waits on Con (FT as a
+  postulate or not; which conditioning premise cuts D; whether (Γ) is admissible) and on P1 (c from the pole).
+- Last completed step: `s2.gate_a_orbit1_sector_balance` (session 2026-12-14 08:20, THEOREM, review pending). This was
+  the one session the directive allowed. c-obstruction nit 1 is folded (wording only).
+  - Sandbox: exit 0, 24 checks in 8.8 s. The negative control (I in place of γ) exits 1.
+  - `team_ci.py run --only` passes (7.3 s); `infra.team_structure` passes.
+- What it settles (exact):
+  - Every lift is s_β = f_β ∘ σ₀, with f_β an involutive controlled flip of the new bit 0.
+  - γ acts on each pair-local overlap of H3_D with σ₀·H3_D as the bit-0 sector swap (pp ↔ mm, pm ↔ mp).
+  - **THEOREM.** O_D = O_{γD} on all 2³² lifts ⟺ (Q) pp = mm off the diagonal and (L) the rows of mp − pm sum to 0 ⟺
+    w = T(1, 0) is a circulation (the directed-cut form).
+  - (Q) alone holds exactly on orbit 1; there mp = pm pair by pair and w ≡ 0. The first differing order 400/200/160/8 is
+    re-derived. P8 is blind exactly on orbit 1 (the cross term likewise).
+  - Dead ends, all 768 classes: σ₀ does not implement γ; no pair-local signed symmetry (Λ, Λ X₀) realises γ; the
+    support swap holds on 16 orbits (necessary, not sufficient).
 - Open uncertainty:
-  - Why orbit 1 is blind for every lift: computed, not explained. Part A reduces it to one identity in β.
-  - Multi-step lifts (P_s²) and higher traces were not tested.
-  - Q72/Q73 and Q77 (later conditioned records) were not audited.
-  - Twenty s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
+  - Why (Q) holds on orbit 1: the pair-local balance is computed, not derived from a symmetry. The frames were not
+    tested against (Q).
+  - Twenty-one s2 results are pending review; two more (c obstruction, FT six-cycle) are partial.
 - Pending jobs: none.
-- Next:
-  1. (If the Lead wants it.) The structural reason for orbit 1's total blindness: decide the identity
-     Tr(P_s E_β H3_D E_β P_sᵀ H3_D) = Tr(P_s H3_D P_sᵀ H3_D) for all β on orbit 1 from the per-pair blocks
-     T_{ij}(b, b′), and check whether it is equivalent to a property of S_D or of the frames.
-  2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
-     line table of `s2.gate_a_c_obstruction`.
-  3. Otherwise s2 is blocked on Con's premise calls (FT; the conditioning premise; (Γ)). Fold nit 1 of the c
-     obstruction when next touched.
+- Next (only on a Lead directive or a Con ruling):
+  1. The blocking step for (Q): write it in the Walsh domain, as a finite identity in the 10 × 10 Walsh blocks of H3_D
+     and the shift S ↦ S + 1. Then decide whether it is a property of D's signed six-cycle (the frames).
+  2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on
+     the line table of `s2.gate_a_c_obstruction`.
+  3. Otherwise stand down.
 
 ## Ideas
 - New (from `s2.gate_a_outer_class_lift_slot`), for the Lead, s4 and the explorer: **(Γ), outer-class indifference of
@@ -89,6 +81,9 @@
   relabelling, that reason would cut D to orbit 1 here and would make s4's mirror a relabelling too. It is a premise,
   not a result, and it is tied to one functional form. One cheap feasibility test: does (Γ) for P_s² (terms read at
   most four bits) still give exactly orbit 1?
+  - UPDATE 2026-12-14 08:20 (`s2.gate_a_orbit1_sector_balance`): (Γ) ⟺ (Q) ∧ (L), and on the 768 classes ⟺ (Q) alone:
+    pair-local sector balance of H3_D against σ₀·H3_D. It is not a symmetry of the carrier: σ₀ does not implement γ,
+    and no pair-local signed map does either.
 - (ANSWERED in `s2.gate_a_conditioning_fibre_audit`, Part C. Frames, the U_h support and H5 do not separate D from
   γ·D; im U_h does, through its 4₃ part H3 and the 1↔4 face grading; the σ₀/σ₁ overlaps do not.) From
   `s2.gate_a_chronology_automorphisms`, Part D, for the Lead and the explorer: the outer class of A5 acts on
@@ -162,6 +157,28 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-14 08:20 UTC — s2 — P2.2 — THEOREM — orbit 1's total lift-blindness decided: every lift is an involutive controlled flip after σ₀, γ acts on each pair-local overlap of H3_D with σ₀·H3_D as the bit-0 sector swap, so O_D = O_{γD} on all 2³² lifts ⟺ (Q) pp = mm off the diagonal and (L) the rows of mp − pm sum to 0; (Q) holds exactly on orbit 1, where mp = pm pair by pair
+- Task: LEAD DIRECTIVE 2026-12-14 08:08 (restating 04:08). ONE session on orbit 1's total blindness: decide the trace
+  identity from the per-pair blocks, as a THEOREM or a recorded dead end; fold c-obstruction nit 1; then stand down.
+  The 04:23 claim had left a stale lock and no files; preflight took it over. No new premise.
+- Statement: `results/2026-12-14_s2_gate_a_orbit1_sector_balance/RESULT.md`, Parts A–F, summarised in RESUME HERE.
+- Evidence: `s2.gate_a_orbit1_sector_balance`, executed in the sandbox.
+  - exit 0, 24 checks in 8.8 s. Exact: integer projectors × 60, integer sector products, Python-integer coefficients.
+  - The coefficient identity is checked against the old expansion on all 768 classes (1 + 32 + 496 coefficients).
+  - The negative control (I in place of γ) exits 1. `team_ci.py run --only` passes (7.3 s).
+  - CI: see the final message for this commit.
+- Also: `results/2026-12-07_s2_gate_a_c_obstruction/RESULT.md` has the Lead's nit 1 folded. (M2) is stated for
+  line-labelled ratios; order-indexed ratios are piecewise Möbius and can kink only at crossings, so every isolated
+  selected value still lies in C_b. Wording only; the certificate is unchanged.
+- Dead ends (exact, all 768 classes; do not retry):
+  - "σ₀ implements γ" (σ₀·H3_D = K H3_D K) fails everywhere, and σ₀ never transports into N.
+  - No pair-local signed symmetry realises γ: K H3_D K ≠ Λ H3_D Λ and ≠ Λ X₀ H3_D X₀ Λ for every pair-constant Λ.
+  - No entrywise support disjointness. No single sector product vanishes on orbit 1, so the balance is a cancellation.
+  - The Walsh support swap (σ₀ maps 𝒮_D onto 𝒮_Dᶜ) holds on 16 whole Q24 orbits, which is necessary here but not
+    sufficient.
+- Next: stand down (directive). If the Lead re-opens it: (Q) in the Walsh domain, as a finite identity in the 10 × 10
+  blocks and the shift.
 
 ### 2026-12-14 03:38 UTC — s2 — P2.2 — CLASSIFICATION — the outer class acts on the hidden 4₃ carrier as the parity sign (H3_{γD} = K H3_D K), so the signed-permutation lifts σ₀, σ₁ are γ-blind (theorem: all 46080 signed axis permutations); the lift slot is not: Tr(P_s X_D P_sᵀ X_D) is γ-blind for all 2³² lifts exactly on Q65's orbit 1, and the transfer overlap Tr(Q X_D Qᵀ X_D) splits 400 classes, none on a self-paired orbit
 - Task: RESUME Next 1 of 23:35 ("is the lift–carrier overlap γ-blind for every lift?"). No Lead run since 12-13 12:10
