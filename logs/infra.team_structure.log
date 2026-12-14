@@ -1,2 +1,1 @@
-VIOLATION: results/2026-12-14_s4_su2_selection_table/check.toml: gating checks must have timeout_seconds <= 300
-team structure: 8 lanes, 98 checks, 37 jobs, 1 violations
+team structure: 8 lanes, 98 checks, 37 jobs, 0 violations

@@ -2185,3 +2185,4 @@
 {"time": "2026-12-14T08:44:26Z", "run_id": "49246861709", "sha": "eb8d80fc8fd1eab9aba5ffb722400fafe1c7546f", "verdict": "PASS", "ran": ["infra.team_structure", "s3.p8_kl_batch_wave3"], "failing": []}
 {"time": "2026-12-14T08:52:08Z", "run_id": "49248135647", "sha": "b91d55999359bc0d00aa2e8c4531d975d7417ae0", "verdict": "PASS", "ran": ["infra.team_structure", "s3.order1_graded_rg"], "failing": []}
 {"time": "2026-12-14T09:10:35Z", "run_id": "49251090591", "sha": "7dac49900e1b2a075063b0f47b9f6c8ab8c855d6", "verdict": "FAIL", "ran": ["infra.team_structure", "s4.su2_selection_table"], "failing": ["infra.team_structure"]}
+{"time": "2026-12-14T09:13:28Z", "run_id": "49251533542", "sha": "ba08ad106cac9ae93db385307613aa8a7f092085", "verdict": "PASS", "ran": ["infra.team_structure", "s4.su2_selection_table"], "failing": []}

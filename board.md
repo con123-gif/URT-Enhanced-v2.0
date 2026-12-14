@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T09:10:35Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T09:13:28Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -128,7 +128,7 @@ Paused: **False**
 | `2026-12-04_redteam_review_s1_map_spec` | redteam | P1.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | established (Lead, 2026-12-04 20:09 UTC session: team CI pass of `redteam.omega_m_look_elsewhere` + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, not the redteam lane, which authored it: independent re-derivation, check `lead.review_redteam_omega_m`; three nits, no statement changes; see `REVIEW.md`) | ✅ pass |
 | `2026-12-04_lead_review_redteam_omega_m` | lead | P5.1 | review | n/a (this is the review) | ✅ pass |
-| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ❌ fail |
+| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |
 
 ## Compute farm
 
