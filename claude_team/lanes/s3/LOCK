@@ -1,6 +1,0 @@
-{
- "lane": "s3",
- "since": "2026-12-14T08:36:24Z",
- "session": "c21509b9-1ed0-5562-b6c7-894279f6c63d",
- "target": "P3.3: queue the final gap-fill s3-p8gap-* (write-ahead), then record b4..b9 (COMPUTATION); then P3 Ideas (ii) order-1 graded RG"
-}

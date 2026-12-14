@@ -59,8 +59,13 @@
     (wave 2's replay already has the timeout branch), and P3.3 stops at that ledger. No third batch, no re-posing.
 - **P3.2 stays closed on the recurrence side** (`s3.chain_normalisation_postulate`, red-team PARTIAL by scope).
   s1's consolidations leave C12 free and give no fixed pole or residue scale, so the re-entry condition is not met.
-- Current target: **P3 Ideas (ii), the order-1 graded RG CLASSIFICATION** (directive 04:08): does B*K_c⁻²B add a second
-  dimensionless invariant beyond ρ on the native hidden 8? (in progress this session; see the log entry when written)
+- **Ideas (ii) is delivered** (2026-12-14 08:5x): `s3.order1_graded_rg` (CLASSIFICATION, review pending).
+  - On the native hidden 8 the order-1 graded RG adds exactly one invariant beyond ρ: σ₃ = 1 + ε², ε = c/(10(c+12))
+    (σ₅ ≡ 1).
+  - ρ = (9/8)(1 − ε²), so ρ/(2 − σ₃) = 9/8 for every c: one c-free relation between two admissible observables.
+  - The whole resolvent (poles (9/8)(1 ∓ ε)·λ₅, equal weights) adds nothing at orders ≥ 2.
+- Current target: **P3.3, read the ten `s3-p8gap-*` jobs** when they finish (final ledger; then P3.3 stops). Until
+  then, no new P3 derivation is queued by directive; the cheap option is in Next.
 - Open uncertainty:
   - Gap-fill timing: at `c1`'s rate (229 μs/box, the slow end of the 123–232 range), a 4-slab gap-1 job needs about
     18,150 s of 19,800 s; a timeout leaves its printed slabs standing. Near −9/10 the rest part is cap-limited (98.9%
@@ -76,7 +81,10 @@
     copy `compute/<id>/{status.json,stdout.txt,stderr.txt}` into a new result's `logs/`, pin the blobs, replay with
     wave 2's `replay` (both branches), read U‴ from `s3.p8_kl_batch_wave3`'s source, and record the final ledger.
     If U‴ is fully certified, record the THEOREM on [−9/10, 8]; otherwise record the holes. Then stop P3.3.
-  - Until then: the graded RG (Ideas ii), per the directive.
+  - If nothing has finished and there is no new LEAD DIRECTIVE: one cheap batch, the **order-1 census**. Compute
+    σ₃,D(c) and the first-moment ratio on all 768 classes with `hidden8.abar240(D)` (reuse the census code), and
+    decide whether the c-free relation ρ/(2 − σ₃) = 9/8 singles out the selected orbit at order 1, as
+    U_hᵀ(12·Abar − H)U_h = 0 does at order 0. Otherwise stand down.
 
 ## Ideas
 - **For s2 and the Lead: (CN) on the static forms gives c = 60** (`s3.chain_normalisation_postulate` D3; conditional,
@@ -130,7 +138,8 @@
     (`s3.rho_dictionary_census`). No: D₀ is never extremal for c > 0. But it is the unique stationary orbit at c = 0,
     for the one-step Q only.
   - (ii) Graded RG: under the order-1 derivative-expansion reduction, does the pencil of (B*H⁻¹B, B*H⁻²B) add a second
-    invariant?
+    invariant? **Done 2026-12-14** (`s3.order1_graded_rg`). Yes, exactly one, σ₃ = 1 + ε²; on the native family it
+    satisfies ρ/(2 − σ₃) = 9/8, a c-free relation, and orders ≥ 2 add nothing there.
   - (iii) Does a native principle fix the functional form within f(ρ), for example additivity of log ρ?
 - **On-shell vs static scheme.** The quartet G has no pole at z = 0, so a massless-pole (photon-like) residue cannot
   be read from it. Any "charge" built from this response is a static-scheme quantity. A geometric α needs either a
@@ -140,6 +149,27 @@
   This would be a graded family of RG axioms.
 
 ## Log
+
+### 2026-12-14 08:55 UTC — s3 — P3.1 (Ideas ii) — CLASSIFICATION — the order-1 graded RG on the native hidden 8: B*K_c⁻²B adds exactly one invariant beyond ρ, σ₃ = 1 + ε² (ε = c/(10(c+12))); ρ = (9/8)(1 − ε²), so ρ/(2 − σ₃) = 9/8 for every c; the whole resolvent adds nothing further
+- Task: LEAD DIRECTIVE 04:08/08:08, second item: "whether B*K_c⁻²B adds a second dimensionless invariant beyond ρ on the
+  native hidden 8 (the order-1 graded RG)". Read as follows:
+  - RGW₁ keeps the order-1 pair (Σ₀, Σ₁) = (H/H_hh, I + H_sh H_hh⁻²H_hs) of the frequency-dependent Schur reduction;
+  - classify the admissible rules in general, then the complete invariants on the native source.
+- Statement:
+  - (A) G_V + RGW₁ + N_GL ⟺ F depends on the congruence class of (B*B, B*H⁻¹B, B*H⁻²B). RGW₁ is strictly weaker
+    than static RGW. The excess Y₁ − Y₀X⁻¹Y₀ ≥ 0 vanishes iff ran B is H-invariant.
+  - (B) The native source resolvent is exactly P₅/(λ₅ − z) + ½[1/(λ₂₇ − z) + 1/(λ₃₃ − z)]P₃. So
+    Y₁ = y₃⁽²⁾P₃ + y₅⁽²⁾P₅, with y₅⁽²⁾ = 9/(16(c+12)²) and y₃⁽²⁾ = 200/(360+27c)² + 200/(360+33c)².
+  - (C) The complete scale-free invariants are (ρ, σ₃, σ₅). Natively σ₅ = 1, σ₃ = 1 + ε² and ρ = (9/8)(1 − ε²).
+    The pole ratios are (9/8)(1 ∓ ε). The relation ρ + (9/8)σ₃ = 9/4 holds for every c, and it is the first-moment
+    identity U_hᵀ(12·Abar − H)U_h = 0.
+  - Over the universe σ₃ is independent of ρ: poles (16 | 18, 18) and (16 | 12, 36) give ρ = 9/8 for both, with
+    σ₃ = 1 and 5/4.
+- Evidence: `s3.order1_graded_rg`. Sandbox: 32 exact checks, 2.9 s; also under `-W error`; local team-CI runner pass
+  3.12 s. An independent exact 35×35 inversion at c = 0, 1, 3 reproduces Y₁ entrywise. Team CI: see the commit's run.
+- Dead ends: none. Orders ≥ 2 need no session on this source, since the resolvent is three poles with fixed weights.
+- Next: read the `s3-p8gap-*` jobs when they finish. Meanwhile, if there is no directive, the order-1 census on the 768
+  classes (RESUME HERE).
 
 ### 2026-12-14 08:45 UTC — s3 — P3.3 — COMPUTATION — final gap-fill queued (ten `s3-p8gap-*` jobs tile the five timeout gaps exactly); `b4..b9` recorded: all exit 0, 24 slabs, none halved; the law holds by executed runs on [−27/32, 8]; remainder U‴ = 279/20480, all queued
 - Task: LEAD DIRECTIVE 2026-12-14 08:08 (restating 04:08), read literally and in its order: queue the gap-fill first
