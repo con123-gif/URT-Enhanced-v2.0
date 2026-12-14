@@ -1,0 +1,8 @@
+# Publication receipt — G1/G2 20261214T022254Z
+
+Append-only files at newtons-cathedral; immutable commit and branch-head readback matched local git hash-object, exact text verified:
+- REPORT.md: commit 1c0d020e8b756b1efe6ef06001adc05a849c54cd, blob 90177aa8a5065876b944d0038398fc697a1fe54e
+- REPLAY.tar.xz.b64: commit ee0e0be183809f68ae407c2c043f9a82b06427aa, blob 10213b73adc3eca0220a6506060df3e8336db9f8
+- PULSE_CHECK.md: commit 86b5f4384623381bef5b06fea537f61733b15aef, blob 6bbc8bd8e360ac972128c21bf3856ccaab3403a6
+
+Decode: base64 -d REPLAY.tar.xz.b64 > replay.tar.xz; sha256sum replay.tar.xz must equal a02f3f5c1dbcf333e10576436153aa885e4a3edf60e5ca29f7995e47764e269f. Extract tar -xJf replay.tar.xz; sha256sum -c SHA256SUMS. Follow REPORT.md reproduction including flat-only 800 seed. PULSE_CHECK.md contains supplementary executable code and exact stdout. All primary results and private backup archive, source notes, raw numerical outputs, intermediate failed 800-run attempt, and separate supplement saved privately. No private source bytes or private identifiers published. Last substantive executable 02:34:02 UTC, pickup 02:22:54 UTC (~668s wall proxy including retrieval, calculations, coding and proof/publication, not independently certified active minutes). No padding. Numerical roots need independent interval proof; explicit kinetic, preparation, damping, detector and clock premises remain. Independent audit and manager validation pending; no physical gate closure, no RH or schedule changes.
