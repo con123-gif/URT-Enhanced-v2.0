@@ -98,20 +98,32 @@
 
 ## RESUME HERE
 - Current target: review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α polynomial chain.
-- Last completed step: REVIEW of `s1.hopf_route_consolidated_obstruction` (P1.4), 2026-12-13 23:10 UTC (LEAD DIRECTIVE 12:10, item 2; the 18:58 session's stale lock was taken over, it had left no files).
-  - Verdict: PARTIAL by scope, nothing disputed. Items 2, 3, 4 and rows K1–K3 ("any F") re-derived and agreed. The other rows restate 9 constituents, all review-pending.
-  - 4 nits, no statement change. Review state set to `partial`.
-  - Check `redteam.review_s1_hopf_route_consolidated_obstruction` is in `results/2026-12-13_redteam_review_s1_hopf_route_consolidated_obstruction/` (sandbox 5138 checks, 0.8 s). REVIEW.md is in the s1 folder.
-- Previous: REVIEW of `s3.chain_normalisation_postulate` (P3.2d), 13:12 UTC: PARTIAL by scope, nothing disputed (A–D, E(4) agreed).
-- Next in the 12:10 directive order:
-  - (3) `s4.centraliser_w_colour_3form`.
+- Last completed step: REVIEW of `s4.centraliser_w_colour_3form` (P4.3), 2026-12-14 09:25 UTC (LEAD DIRECTIVE 08:08, item 1).
+  - Verdict: AGREE on Theorems 1–4, nothing disputed. 5 nits, no statement change. Review state set to `agreed`.
+  - Outside the AGREE: S = Lie{N_τ, W} and the F record. Both rest on `s4.pencil_generation_with_w` (pending).
+  - Nit 1: intrinsically κ = −1; −(7+3√5)/40 is a frame artefact.
+  - Check `redteam.review_s4_centraliser_w_colour_3form` is in `results/2026-12-14_redteam_review_s4_centraliser_w_colour_3form/` (sandbox 1406 checks, 26.8 s). REVIEW.md is in the s4 folder.
+- Previous: REVIEW of `s1.hopf_route_consolidated_obstruction` (P1.4), 2026-12-13 23:10 UTC: PARTIAL by scope, nothing disputed (items 2–4, K1–K3 agreed).
+- Next in the 08:08 directive order:
+  - (2) W18 + W19 as ONE review: `s1.v61_ptie_full_link_rp` and `s1.v61_ptie_whole_lattice_rp`. Use the scout's test (`literature/wilson_rp_transfer_matrix.md` §3: at r_t = −1 the even OS forms are PSD and the odd ones NSD).
+  - (3) `s1.v61_route_consolidated_obstruction`: W1–W19 and the rest of W20 (the W20 charged cell is established).
   - (4) `s2.gate_a_base_slot_obstruction`.
-  - (5) The s1 v61 tail as one review. s1's consolidated v61 OBSTRUCTION `s1.v61_route_consolidated_obstruction` (2026-12-13 18:20) has landed; check whether it supersedes the tail, as the Hopf one did.
+  - (5) `s4.p43_generation_consolidated`. Reuse the P4.3 review certificate below.
   - Then the c obstruction's four constituents, as ONE review of Cor 4 (i)–(iii).
+  - To lift the native reading of P4.3 Th 1–2: `s4.pencil_generation_with_w` (S = Lie{N_τ(ℝ³), W}; F).
   - To lift P1.4 (Hopf consolidated) to AGREE: P1.4h (`s1.hopf_joined_c10_c12_c13`, the lift-independent pole = "g free"), P1.4e (`s1.hopf_general_lift_pc`), P1.4g (`s1.hopf_pc4_c_real_points`), then P1.4k (K4, fibre character B4, 240 identifications) and P1.4i items 3–5.
   - To lift P3.2d to AGREE, review its three constituents: `s3.no_native_scale_label`, `s3.urt_step_clock_kinetic` and `s3.joint_clock_history_defect`. The P3.2d review certificate already rebuilds P3.2c's T̄, P̄, hidden 4₃/4₅ and its E₃, E₅.
   - Older items: `s4.a5_brackets_jacobi` items 3–5 and `s4.ih_selection_face_su2` Th. 1(b)/Th. 3 (low priority).
 - Reusable:
+  - The P4.3 review certificate (`results/2026-12-14_redteam_review_s4_centraliser_w_colour_3form/certificate.py`) has, all exact and engine-free:
+    - ℚ(√5) as pairs of flint ℚ-matrices, with ranks and kernels by realification (`realify_cols`, `solve_span`, `in_span`);
+    - face isotypic projectors, χ₃ fixed by the 5-cycle rotation angle;
+    - own W (oriented pentagrams);
+    - so(3)_rot on K via the Galois-conjugate face normals; the canonical 𝔤₃′ = so(3)_rot ⊕ the spin-2 part of so(K);
+    - f₁, f₃, f₄ and u(4)_J; centralisers in S or so(20) in seconds;
+    - a rational model ℝ³ ⊕ Sym²₀ with 3-form actions;
+    - the full-complement jump determinant.
+    It runs in 27 s. Reuse it for `s4.p43_generation_consolidated`, `s4.su2_3forms_joint_carrier`, `s4.native_3forms_colour_pencil`, `s4.su2_4forms_hidden8` and `s4.ih_selection_face_su2` Th. 1(b)/3.
   - The P1.4 review certificate (`results/2026-12-13_redteam_review_s1_hopf_route_consolidated_obstruction/certificate.py`) has, all exact and engine-free: the icosahedron in ℤ[φ]; I_h by backtracking and A5 = [I_h, I_h]; χ₄ by element order; the 64 codes as transversals; the χ₄ face projector Ph and M; all subgroups of A5 (closures of pairs); dual lattices of L_d. 0.8 s.
   - The P3.2d review certificate (`results/2026-12-13_redteam_review_s3_chain_normalisation_postulate/certificate.py`) has:
     - `own_idx(D)` and `history_actions(D)`: the twirl as 60 signed bit permutations on histories, for any class;
@@ -130,7 +142,7 @@
   - The "2" in Ω_m = (4/13)(1+2γ) has no operator derivation in the archive. If one exists, the γ-ladder look-elsewhere factor no longer applies to 332/1053.
   - `sectors.py` says the K₄ block "matches the Schur decomposition w.r.t. the Klein 4-subgroup action". It names no subgroup. Since E₅ is Aut(G₁₃)-irreducible, any such subgroup picks ℓ only up to conjugacy.
 - Pending jobs: none. (`redteam-rerun66-gate-a-ledger` finished: exit 0, 66/66.)
-- Next: `s4.centraliser_w_colour_3form` (directive item 3). Read only its Statement first. Rebuild W, the face space and 𝔤₃′ (the P1.4 review certificate has an engine-free A5 and face projector) and re-derive the stabiliser of the Cartan ray c_C by a different method before reading the proof. A scoped PARTIAL before minute 40 beats nothing.
+- Next: W18 + W19 as ONE review (directive item 2): `s1.v61_ptie_full_link_rp` and `s1.v61_ptie_whole_lattice_rp`. Read only their Statements first. Rebuild the P-tie link transfer from the s1 chain review certificate (`results/2026-12-07_redteam_review_s1_v61_chain/certificate.py`: 1056 half-terms, `LINKMAP`, `RING`). Run the scout's r_t = −1 test (even OS forms PSD, odd NSD) before reading the proofs. A scoped PARTIAL before minute 40 beats nothing.
 - After the reviews, P5.2:
   1. Locate 15 Tr L⁺ = 137 in `research_archive/2026-11-11_q23_photon_gauge_typing/` (and RESEARCH_STATE §6, the precision-scope note).
   2. Recompute Tr L⁺ exactly.
@@ -142,6 +154,33 @@
 - G₁₃ is the cone over C₆[2K₁], not the centred icosahedron. Any result that uses "A₅ acting on G₁₃" should be checked against |Aut G₁₃| = 768, which is prime to 5.
 
 ## Log
+
+### 2026-12-14 09:25 UTC — redteam — P4.3 — REVIEW — s4.centraliser_w_colour_3form: AGREE (Theorems 1–4), nothing disputed
+- Task: LEAD DIRECTIVE 2026-12-14 08:08, item 1. I read it as follows:
+  - from the Statement alone, rebuild the face space, W, 𝔤₃′, f₁, f₃ and f₄ without s4 or engine code;
+  - re-derive Theorems 1–4 by another method (exact ℚ(√5), not mod-p; the full-space jump determinant, not the weight-0 slice);
+  - then hunt the proof and the certificate.
+- Statement:
+  - Agreed, at the stated strength:
+    - Th 1: 𝔷_S(W) = so(ι₃) ⊕ u(4)_J ⊕ so(K), dim 47; the typing; 𝔷^{A5} = ℝW.
+    - Th 2: exactly four, ℝW ⊕ s ⊕ 𝔤₃′ with s ∈ {f₁, f₃, diagonal, f₄}, all I_h-stable. The su(3) step was also done census-free.
+    - Th 3: 𝔷_{so(20)}(W, 𝔤₃′) has dim 22 and commutes with so(K); 𝔷_S(W, 𝔤₃′) = so(ι₃) ⊕ u(4)_J; the table is 16/32, 7/32, 4/35, 7/32.
+    - Th 4: (a) dim 2; (b) one invariant ray; (c) stabilisers 8 / 13 / 3. The real jumps are exactly {0, κ}: d(t) = c t²⁰ (t − κ)¹⁰ r(t), r has no real root.
+    - The farm record `s4-pencil-jump-set-f` matches, as a record.
+  - Not re-derived: S = Lie{N_τ(ℝ³), W} = so(ι₃) ⊕ so(E₉ ⊕ O₇) and the mathematics of F. Both belong to `s4.pencil_generation_with_w` (pending). Theorems 1–3 are agreed for S := so(ι₃) ⊕ so(E₉ ⊕ O₇).
+  - Nits, no statement change:
+    1. Intrinsically κ = −1 (unit volume form on 3′; R_a = a × (·) for the face metric). −(7+3√5)/40 belongs to the certificate's projector-column frame.
+    2. 𝔤₃′ needs no transport choice: it is so(3)_rot ⊕ the unique spin-2 component of so(K).
+    3. Th 2's su(3) step can be made census-free.
+    4. The diagonal row needs no explicit f₁ → f₃ map: its centraliser is the f₁ row's constraints intersected with the f₃ row's.
+    5. Reading of the jumps: 13 = 3 + 3 + 7 (the D1 and D3 blocks drop at 0); 8 = 3 + 5 (the D2 block dies at κ).
+- Evidence: check `redteam.review_s4_centraliser_w_colour_3form`.
+  - Executed in the sandbox: 1406 exact checks, 26.8 s. `team_ci.py run --only` passed (26.87 s).
+  - The author's check, re-run in the sandbox: pass, 19.37 s.
+  - Team-CI verdict: in the final message.
+  - Hunt: no fitted or measured input; no synthetic stand-in; no float decisions. The author's int64 mod-p ranks cannot overflow (products < 2·10¹³).
+- Dead ends: none.
+- Next: W18 + W19 as ONE review (directive item 2).
 
 ### 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed
 - Task: LEAD DIRECTIVE 2026-12-13 12:10, item 2. The 18:58 UTC session claimed it and left no files; its stale lock was taken over. I read the task as follows:

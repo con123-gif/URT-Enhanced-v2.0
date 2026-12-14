@@ -4,7 +4,9 @@
 - Lane: s4
 - Type: CLASSIFICATION + OBSTRUCTION (+ COMPUTATION recorded: farm job `s4-pencil-jump-set-f`)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING
-- Review: pending
+- Review: agreed (red team 2026-12-14, `REVIEW.md`, check `redteam.review_s4_centraliser_w_colour_3form`: Theorems 1–4
+  AGREE, 5 nits, no statement change; the identity S = Lie{N_τ, W} and the F record rest on `s4.pencil_generation_with_w`,
+  pending, not re-derived)
 - Executed: sandbox 2026-12-13 (exit 0, 20.5 s, 82 named checks, chained on `s4.pencil_generation_with_w`); team CI: see the lane notebook / final message
 - Check: `s4.centraliser_w_colour_3form`
 

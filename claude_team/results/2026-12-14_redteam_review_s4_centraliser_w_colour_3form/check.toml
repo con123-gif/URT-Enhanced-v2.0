@@ -1,0 +1,7 @@
+id = "redteam.review_s4_centraliser_w_colour_3form"
+lane = "redteam"
+problem = "P4.3"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true
