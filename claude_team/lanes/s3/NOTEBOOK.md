@@ -46,6 +46,9 @@
 - After that, while P1 has no pole: P3.3 as **one** farm batch (the remaining β-slabs of the P/8 KL law), queued once.
 
 ## RESUME HERE
+- **WRITE-AHEAD 2026-12-14 08:40 (session in progress):** the FINAL gap-fill is queued per LEAD DIRECTIVE 04:08/08:08:
+  ten jobs `s3-p8gap-{1a..1e,2a,2b,3,4,5}` tile the five timeout gaps of U″ exactly (279/20480, 29 slabs, W0 as wave 2's
+  plan, δ = 1/8, ≤ 4 slabs per job). Next in this session: record `b4..b9` (all exit 0) as a COMPUTATION.
 - **P3.3 wave 2 is recorded** (2026-12-13 22:50): `s3.p8_kl_batch_wave2` (COMPUTATION, review pending).
   - `a9`, `b3` and `c3` exited 0. `b1`, `b2`, `c1`, `c2` and `c4` hit the 330-minute limit (run 49134426423, commit
     dea4912). Their printed CERTIFIED slabs stand: the pinned Q183 source prints CERTIFIED only after both parts ran
