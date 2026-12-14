@@ -1,0 +1,9 @@
+# M2 held-out third shape and uncertainty propagation (second addendum)
+The tempting complementary-channel conjecture fails: the two shape directions are not orthogonal in the physical spherical quadrupole metric diag(1,3). 1+3c1c2=(2−2sqrt5)/3. No forced sum-to-one. Initial complement assertion failed, retained as a negative result.
+Define U(c)=||Gu(DQ_c)||²/||Gu(DQ_c1)||² and G(c)=||Gg(EQ_c)||²/||Gg(EQ_c2)||², with unit-normalized inputs throughout and fixed geometry. If a real experiment independently establishes fixed branch susceptibilities and calibrated pilots/readouts at each bright reference, their scalar factors cancel in these ratios at same frequency and geometry. This is a calibration-dependent conventional Ih angular test, not an absolute native physical prediction. Neither reference necessarily maximizes the angular response.
+Exact:
+U(c)=(7+3sqrt5)(c−c2)²/[20(c²+1/3)]
+G(c)=(3−sqrt5)(c−c1)²/[5(c²+1/3)]
+Blind third shape c=0, chosen before seeing any real response: U=43/60−3sqrt5/20=.38125647004170; G=7/15+sqrt5/5=.91388026216662. Their sum >1. No paired real data acquired.
+Quadratic shape leakage in normalized intensity ratio at each null: Gu coefficient (423+189sqrt5)/640 times dc²; Gg coefficient (63−27sqrt5)/40 times dc². Worst-axis orientation coefficients relative to respective bright intensities: Gu (27+9sqrt5)/8, Gg (14+6sqrt5)/5 per squared radian. For simultaneous errors retain full cross Jacobian, not assume independence or simply sum separate upper bounds. Calibrate the input shape and orientation on held-out structural measurement before null tests. 
+Reproduce with python complement.py. The final active calculation completed 04:07:55 UTC, elapsed pickup-to-calculation proxy 581s including retrieval/commit writing, actual active time not metered; target ten minutes not certified. No padding. Manager and independent validation still required; no notification.
