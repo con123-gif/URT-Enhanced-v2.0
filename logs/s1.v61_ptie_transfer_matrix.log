@@ -1,0 +1,73 @@
+== Part A: native anchor ==
+ok  : v61 basis: g0 = sigma1 (x) 1_2, g5 = sigma3 (x) 1_2 exactly
+ok  : P-tie insertion g5 g0 = (sigma3 sigma1) (x) 1_2: the p = 0 ring is (2x2 ring) (x) 1_2, two identical copies
+ok  : archived lattice: 48 sites, 11 directions, 6 antiperiodic time slices
+ok  : v61 D_W - M at flat links leaves p = 0 invariant and equals a0 - P- T6 - P+ T6^-1 there (a0 = 1 - M, r_t = 1)
+ok  : archived a0 = 1 - M lies in (0, 1), so a0 * r_t > 0 at the archived r_t = 1
+== Part B: the transfer matrix on F = Lambda C^2 (one copy) ==
+ok  : c_u, c_chi satisfy the canonical anticommutation relations on F (dim 4)
+ok  : occupation N = diag(0, 1, 1, 2), parity diag(1, -1, -1, 1)
+ok  : T = B^T D B is the polynomial matrix: odd block a r_t 1_2, even block [[a^2, -a e0], [-a e0, r_t^2 + e0^2]]
+ok  : T is real symmetric (Hermitian) identically in (a, e0, r_t)
+ok  : T commutes with the fermion parity and with the U(1) charge n_u - n_chi (the pair term conserves charge)
+ok  : e0 enters T only through the pair operator: T(e0) = B(e0)^T T(0) B(e0), T(0) = a^2 (r_t/a)^N
+ok  : the one-particle (odd) block is a r_t 1_2, independent of e0
+== Part C: det X_N = Tr T^N (antiperiodic) and Tr (-1)^F T^N (periodic), N = 1..8, exact ==
+ok  : flint determinant agrees with the Bareiss fallback (one 12 x 12 check)
+ok  : N = 1: det X_N(AP) = Tr T^N and det X_N(P) = Tr (-1)^F T^N on the 27 points of {-1..1}^3 (per-variable degree <= 2): polynomial identities in Z[a, e0, r_t]
+ok  : N = 2: det X_N(AP) = Tr T^N and det X_N(P) = Tr (-1)^F T^N on the 125 points of {-2..2}^3 (per-variable degree <= 4): polynomial identities in Z[a, e0, r_t]
+ok  : N = 3: det X_N(AP) = Tr T^N and det X_N(P) = Tr (-1)^F T^N on the 343 points of {-3..3}^3 (per-variable degree <= 6): polynomial identities in Z[a, e0, r_t]
+ok  : N = 4: det X_N(AP) = Tr T^N and det X_N(P) = Tr (-1)^F T^N on the 729 points of {-4..4}^3 (per-variable degree <= 8): polynomial identities in Z[a, e0, r_t]
+ok  : N = 5: det X_N(AP) = Tr T^N and det X_N(P) = Tr (-1)^F T^N on the 1331 points of {-5..5}^3 (per-variable degree <= 10): polynomial identities in Z[a, e0, r_t]
+ok  : N = 6: det X_N(AP) = Tr T^N and det X_N(P) = Tr (-1)^F T^N on the 2197 points of {-6..6}^3 (per-variable degree <= 12): polynomial identities in Z[a, e0, r_t]
+ok  : N = 7: det X_N(AP) = Tr T^N and det X_N(P) = Tr (-1)^F T^N on the 3375 points of {-7..7}^3 (per-variable degree <= 14): polynomial identities in Z[a, e0, r_t]
+ok  : N = 8: det X_N(AP) = Tr T^N and det X_N(P) = Tr (-1)^F T^N on the 4913 points of {-8..8}^3 (per-variable degree <= 16): polynomial identities in Z[a, e0, r_t]
+      (13040 grid points, both boundary conditions)
+== Part D: the spectrum of T is P1.3c's pole ==
+ok  : det X(z) = a^2 + r_t^2 + e0^2 - a r_t (z + 1/z): its zeros are P1.3c's P-tie pole equation
+ok  : det X(e^{ip}) = E(p)^2 + e0^2 with P1.3c's archived branch E(p)^2 = a^2 + r_t^2 - 2 a r_t cos p
+ok  : even block: tau+ + tau- = a^2 + r_t^2 + e0^2 and tau+ tau- = (a r_t)^2
+ok  : charpoly_even(a r_t z) = -a r_t z det X(z) identically: the even eigenvalues are tau+- = a r_t z0^{+-1}, z0^{+-1} the poles
+ok  : even block det = (a r_t)^2 and trace = a^2 + r_t^2 + e0^2 (identities); with the odd block a r_t 1_2, Sylvester gives T > 0 iff a r_t > 0, for every real e0
+ok  : census (a, e0, r_t) = (52264851973219/250000000000000, 0, 1): inertia of T (pos, neg, zero) = (4, 0, 0) (exact, Descartes)
+ok  : census (a, e0, r_t) = (52264851973219/250000000000000, 1/3, 1): inertia of T (pos, neg, zero) = (4, 0, 0) (exact, Descartes)
+ok  : census (a, e0, r_t) = (52264851973219/250000000000000, 5, 1): inertia of T (pos, neg, zero) = (4, 0, 0) (exact, Descartes)
+ok  : census (a, e0, r_t) = (2, -1/7, 3/2): inertia of T (pos, neg, zero) = (4, 0, 0) (exact, Descartes)
+ok  : census (a, e0, r_t) = (-1/2, 3, 1): inertia of T (pos, neg, zero) = (2, 2, 0) (exact, Descartes); the negative pair is the one-particle block: a r_t < 0, pole z0 < 0
+ok  : census (a, e0, r_t) = (52264851973219/250000000000000, 1/2, -1): inertia of T (pos, neg, zero) = (2, 2, 0) (exact, Descartes); the negative pair is the one-particle block: a r_t < 0, pole z0 < 0
+ok  : census (a, e0, r_t) = (0, 1/2, 1): inertia of T (pos, neg, zero) = (1, 0, 3) (exact, Descartes)
+ok  : census (a, e0, r_t) = (-1/2, 1/3, -1): inertia of T (pos, neg, zero) = (4, 0, 0) (exact, Descartes)
+ok  : T (so every ring partition function) is invariant under (a, e0, r_t) -> -(a, e0, r_t); W18's link RP is not (it needs r_t >= 0): T > 0 (a r_t > 0) and link RP are incomparable conditions
+ok  : archived point a0 = 1 - M, r_t = 1, e0 = 0: T > 0 and H = -ln(T/tau+) has spectrum {0, E1, E1, 2 E1}, E1 = 1.56513681911695
+ok  :   e0 = 0: cosh E1 = (a^2 + r_t^2 + e0^2)/(2 a r_t), i.e. 2 a r_t (cosh E1 - 1) = (a - r_t)^2 + e0^2
+ok  :   e0 = 0: z0 = e^E1 solves P1.3c's pole equation (transfer gap = pole energy)
+ok  :   e0 = 0: E1 = ln(r_t / a0) (the consolidation's E*)
+ok  : archived point a0 = 1 - M, r_t = 1, e0 = 1/3: T > 0 and H = -ln(T/tau+) has spectrum {0, E1, E1, 2 E1}, E1 = 1.67456632711434
+ok  :   e0 = 1/3: cosh E1 = (a^2 + r_t^2 + e0^2)/(2 a r_t), i.e. 2 a r_t (cosh E1 - 1) = (a - r_t)^2 + e0^2
+ok  :   e0 = 1/3: z0 = e^E1 solves P1.3c's pole equation (transfer gap = pole energy)
+ok  : archived point a0 = 1 - M, r_t = 1, e0 = 1: T > 0 and H = -ln(T/tau+) has spectrum {0, E1, E1, 2 E1}, E1 = 2.26926927228174
+ok  :   e0 = 1: cosh E1 = (a^2 + r_t^2 + e0^2)/(2 a r_t), i.e. 2 a r_t (cosh E1 - 1) = (a - r_t)^2 + e0^2
+ok  :   e0 = 1: z0 = e^E1 solves P1.3c's pole equation (transfer gap = pole energy)
+ok  : archived point a0 = 1 - M, r_t = 1, e0 = 5: T > 0 and H = -ln(T/tau+) has spectrum {0, E1, E1, 2 E1}, E1 = 4.8248484965284
+ok  :   e0 = 5: cosh E1 = (a^2 + r_t^2 + e0^2)/(2 a r_t), i.e. 2 a r_t (cosh E1 - 1) = (a - r_t)^2 + e0^2
+ok  :   e0 = 5: z0 = e^E1 solves P1.3c's pole equation (transfer gap = pole energy)
+== Part E: e0 g5 g0 is the Wilson twisted mass at p = 0; the eps-tie is not ==
+ok  : U = (1 + i g0)/sqrt2 = exp(i pi g0 / 4) is unitary and commutes with P+- (so with both temporal hops)
+ok  : U^-1 (g5 g0) U = i g5 exactly
+ok  : whole p = 0 sector (24 x 24, archived ring): U^-1 X_P U = (a + i e0 g5) - r_t P- T6 - r_t P+ T6^-1, the Wilson twisted-mass operator with mu = e0 (both copies twisted alike), identically in (a, e0, r_t)
+ok  : eps-tie: det X_eps(z) = a^2 + r_t^2 - e0^2 - a r_t (z + 1/z), P1.3c's eps pole equation (a level SHIFT)
+ok  : eps-tie: the same construction gives T_eps (even block [[a^2, -a e0], [a e0, r_t^2 - e0^2]]) with det X_N = Tr T_eps^N (AP) and Tr (-1)^F T_eps^N (P), N = 1..6, exact grids
+ok  : teeth: T_eps is NOT symmetric for a e0 != 0 (anti-Hermitian pair term; P1.3e: the eps-tie fails link RP)
+ok  : eps-tie even block: tau+ + tau- = a^2 + r_t^2 - e0^2: e0 lowers the gap (closes at |e0| = |a - r_t|), unlike the P-tie
+== Part F: the p = 0 sector (two copies) ==
+ok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/3, 1): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly
+ok  : (a, e0, r_t) = (2, -1/7, 3/2): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly
+ok  : (a, e0, r_t) = (-1/2, 3, 1): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly
+note: dim F = 4, dim F (x) F = 16, so End(F) = 16 and End(F (x) F) = 256, the OS ranks W18 (iii), (v) executed;
+      that identification is the standard OS-Fock correspondence and is not executed here (RESULT, scope).
+
+PROVED (executed, exact): 58 checks; 3.8 s.
+On the archived v61 p = 0 sector at flat links, after C13, the P-tie has the transfer matrix T (Part B) on the
+4-dim Fock space of each copy: det X_N = Tr T^N (AP) for N = 1..8 as polynomial identities. Its spectrum is
+{tau+, a r_t, a r_t, tau-} with tau+- = a r_t z0^{+-1}, z0 P1.3c's pole; T > 0 iff a r_t > 0; e0 g5 g0 is the
+Wilson twisted mass at p = 0 (U = exp(i pi g0/4)), entering T only through a Bogoliubov pair operator.

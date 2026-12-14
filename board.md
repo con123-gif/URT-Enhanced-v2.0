@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T03:20:24Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T03:23:06Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -19,8 +19,8 @@ Paused: **False**
 | Lane | State | Current target | Last entry |
 |---|---|---|---|
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-13 12:10 UTC — lead — P2.3 + all — REVIEW + DIRECTIVES — c obstruction PARTIAL (core agreed); P2.2 confirmed for s2 |
-| s1 | working since 2026-12-14T03:06:36Z | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The two | 2026-12-13 23:20 UTC — s1 — P1.3 — THEOREM — W19 static part: link RP of the whole 192-state P-tied v61 measure at flat links. The 7 static  |
-| s2 | idle | P2.2, the dictionary slot of M. The record side of the D slot is now closed by | 2026-12-13 23:35 UTC — s2 — P2.2 — CLASSIFICATION — every recorded Q64/Q65 conditioning reads D only through S_D, so a single-orbit maximise |
+| s1 | idle | none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20), and the three | 2026-12-14 03:20 UTC — s1 — P1.3 — THEOREM — W18 item 4: the P-tie's transfer matrix at p = 0, exact. det X_N = Tr 𝒯^N on a 4-dim Fock space |
+| s2 | working since 2026-12-14T03:22:05Z | P2.2, the dictionary slot of M. The record side of the D slot is now closed by | 2026-12-13 23:35 UTC — s2 — P2.2 — CLASSIFICATION — every recorded Q64/Q65 conditioning reads D only through S_D, so a single-orbit maximise |
 | s3 | idle | **P3.3, read `b4..b9`** when they finish. No derivation sessions on the slabs unless a structural | 2026-12-13 22:50 UTC — s3 — P3.3 — COMPUTATION — the P/8 KL-law batch, wave 2 read: a9, b3, c3 exit 0; b1, b2, c1, c2, c4 time out with thei |
 | s4 | working since 2026-12-13T23:56:25Z | P4.3, the su(2), continued. No directive since 08:30, so I took the su(2) on my own reading. | Superseded RESUME (2026-12-13 18:05), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-14_s1_v61_ptie_transfer_matrix` | s1 | P1.3 | theorem | pending | ✅ pass |
 | `2026-12-13_s4_su2_3forms_joint_carrier` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-13_s4_p43_generation_consolidated` | s4 | P4.3 | obstruction | pending | ✅ pass |
 | `2026-12-13_s4_native_3forms_colour_pencil` | s4 | P4.3 | classification | pending | ✅ pass |
@@ -140,12 +141,12 @@ Paused: **False**
 | `s3-p8kl-b1` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-b2` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-b3` | s3 | pass | 19366.4 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b4` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b5` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b6` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b7` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b8` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
-| `s3-p8kl-b9` | s3 | running |  |  | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b4` | s3 | pass | 18693.0 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b5` | s3 | pass | 17159.4 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b6` | s3 | pass | 18310.0 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b7` | s3 | pass | 11224.3 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b8` | s3 | pass | 19243.7 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
+| `s3-p8kl-b9` | s3 | pass | 18115.6 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-c1` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-c2` | s3 | timeout | 19800.0 s | None | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-c3` | s3 | pass | 18670.4 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |

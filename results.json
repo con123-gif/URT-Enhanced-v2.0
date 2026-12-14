@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T03:20:24Z",
- "run_id": "49204426391",
- "sha": "8172d4e43df0462411c43886ae57ceaadffc77a7",
+ "time": "2026-12-14T03:23:06Z",
+ "run_id": "49204850682",
+ "sha": "04f1c6cdeeba165a4665ed44f8e84e05cd688519",
  "results": [
   {
    "id": "infra.team_structure",
@@ -14,8 +14,8 @@
    "status": "pass",
    "returncode": 0,
    "wall": 0.05,
-   "tail": "team structure: 8 lanes, 88 checks, 27 jobs, 0 violations",
-   "run_id": "49204426391",
+   "tail": "team structure: 8 lanes, 89 checks, 27 jobs, 0 violations",
+   "run_id": "49204850682",
    "carried": false
   },
   {
@@ -493,6 +493,20 @@
    "tail": "ok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/2, -1): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1\n== Part E: RP iff r_t >= 0; rank; negative vector; one-particle restriction; factor order ==\nok  : kernel diagonal (r_t/2)^|K|: all entries >= 0 iff r_t >= 0; kappa / Z = 1 / sum_K (r_t/2)^|K| W[1,K]^2 > 0 for r_t >= 0\nok  : diagonal <Y_K theta(Y_K)> is negative exactly at the r_t < 0 census point (|K| = [1, 3]): RP fails\nok  : identically in (a, e0, r_t): the W-row of Y_K is +-e_K for |K| = 1 and supported on {K, empty} for |K| = 2, so the unnormalised form is kappa r_t/2 on Y_K (|K| = 1) and kappa((r_t/2)^2 + W[Y_K, empty]^2) on Y_K (|K| = 2): for r_t < 0 these have opposite signs, so RP fails for every real (a, e0) whatever the sign of Z\nok  : Z = det X'' identically (both of degree <= 12 in each variable, equal on the 13^3 grid {-6..6}^3); hence det X = 4^6 det X'' = 4^6 sum_K (r_t/2)^|K| W[1,K]^2 >= 0 for all real a, e0 and r_t >= 0\nok  : archived point: the psi-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)\nok  : archived point: the psibar-linear degree-1 block of B is symmetric PSD of rank 2 (P1.3e's one-particle form, recovered)\nok  : archived point: the 16 x 16 minor has det +-1, so rank B = 16 = dim End(Fock(C^2))\nok  : factor order: <u(1) theta u(1)> > 0 and <theta u(1) u(1)> = -<u(1) theta u(1)> < 0 at the archived point (P1.3e's calibration, now one entry of the full form)\n== Part F: the full p = 0 sector (two copies, 48 generators) ==\nok  : two copies: theta(S+) = S- on the 48-generator p = 0 sector (32 + 32 terms), 8 cross-plane terms\nok  : two copies: -C = (r_t/2) sum over the 8 boundary generators of beta theta(beta)\nok  : two copies: theta(top+) = kappa2 top-, kappa2 = 1\nok  : two copies: the kernel identity M[K,Y'] = kappa2 (r_t/2)^|K| W[Y',K] holds for all 256 K on every Y' of degree <= 3 or >= 21 (4650 monomials, 23145 non-zero entries), as polynomials\nok  : two copies: W has a unitriangular 256 x 256 minor (rows Y_K), identically; rank 256 = dim End(Fock(C^4))\n     Part F time 12.9 s\n\nPROVED (executed, exact): on the archived v61 p = 0 sector at flat links, after C13, the P-tied Grassmann measure\n(X = (a + e0 g5 g0) - r_t P- T6 - r_t P+ T6^-1) is reflection positive for the link reflection (planes 0|1, 3|4,\ng0 twist, antilinear anti-multiplicative, form <Y theta(Y')>) on the WHOLE positive-half algebra iff r_t >= 0, for\nevery real a and e0: B = (kappa/Z) W diag((r_t/2)^|K|) W^T with rank W = 16 (one copy; 256 for the sector).\nOne copy: every kernel entry executed. Two copies: hypotheses + derivation + the identity on 4650 x 256 entries.\nRP imposes no condition on e0 or a: W7's e0 stays free, and RP adds no scale (C12 still free).\n36 checks passed in 19.1 s",
    "run_id": "49172696795",
    "carried": true
+  },
+  {
+   "id": "s1.v61_ptie_transfer_matrix",
+   "lane": "s1",
+   "problem": "P1.3",
+   "claim": "theorem",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-14_s1_v61_ptie_transfer_matrix",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 4.19,
+   "tail": "ok  :   e0 = 1: cosh E1 = (a^2 + r_t^2 + e0^2)/(2 a r_t), i.e. 2 a r_t (cosh E1 - 1) = (a - r_t)^2 + e0^2\nok  :   e0 = 1: z0 = e^E1 solves P1.3c's pole equation (transfer gap = pole energy)\nok  : archived point a0 = 1 - M, r_t = 1, e0 = 5: T > 0 and H = -ln(T/tau+) has spectrum {0, E1, E1, 2 E1}, E1 = 4.8248484965284\nok  :   e0 = 5: cosh E1 = (a^2 + r_t^2 + e0^2)/(2 a r_t), i.e. 2 a r_t (cosh E1 - 1) = (a - r_t)^2 + e0^2\nok  :   e0 = 5: z0 = e^E1 solves P1.3c's pole equation (transfer gap = pole energy)\n== Part E: e0 g5 g0 is the Wilson twisted mass at p = 0; the eps-tie is not ==\nok  : U = (1 + i g0)/sqrt2 = exp(i pi g0 / 4) is unitary and commutes with P+- (so with both temporal hops)\nok  : U^-1 (g5 g0) U = i g5 exactly\nok  : whole p = 0 sector (24 x 24, archived ring): U^-1 X_P U = (a + i e0 g5) - r_t P- T6 - r_t P+ T6^-1, the Wilson twisted-mass operator with mu = e0 (both copies twisted alike), identically in (a, e0, r_t)\nok  : eps-tie: det X_eps(z) = a^2 + r_t^2 - e0^2 - a r_t (z + 1/z), P1.3c's eps pole equation (a level SHIFT)\nok  : eps-tie: the same construction gives T_eps (even block [[a^2, -a e0], [a e0, r_t^2 - e0^2]]) with det X_N = Tr T_eps^N (AP) and Tr (-1)^F T_eps^N (P), N = 1..6, exact grids\nok  : teeth: T_eps is NOT symmetric for a e0 != 0 (anti-Hermitian pair term; P1.3e: the eps-tie fails link RP)\nok  : eps-tie even block: tau+ + tau- = a^2 + r_t^2 - e0^2: e0 lowers the gap (closes at |e0| = |a - r_t|), unlike the P-tie\n== Part F: the p = 0 sector (two copies) ==\nok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/3, 1): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly\nok  : (a, e0, r_t) = (2, -1/7, 3/2): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly\nok  : (a, e0, r_t) = (-1/2, 3, 1): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr T^6)^2 exactly\nnote: dim F = 4, dim F (x) F = 16, so End(F) = 16 and End(F (x) F) = 256, the OS ranks W18 (iii), (v) executed;\n      that identification is the standard OS-Fock correspondence and is not executed here (RESULT, scope).\n\nPROVED (executed, exact): 58 checks; 3.8 s.\nOn the archived v61 p = 0 sector at flat links, after C13, the P-tie has the transfer matrix T (Part B) on the\n4-dim Fock space of each copy: det X_N = Tr T^N (AP) for N = 1..8 as polynomial identities. Its spectrum is\n{tau+, a r_t, a r_t, tau-} with tau+- = a r_t z0^{+-1}, z0 P1.3c's pole; T > 0 iff a r_t > 0; e0 g5 g0 is the\nWilson twisted mass at p = 0 (U = exp(i pi g0/4)), entering T only through a Bogoliubov pair operator.",
+   "run_id": "49204850682",
+   "carried": false
   },
   {
    "id": "s1.v61_ptie_whole_lattice_rp",
