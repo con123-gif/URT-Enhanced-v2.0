@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T08:40:47Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T08:41:49Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -135,6 +135,16 @@ Paused: **False**
 | `redteam-rerun66-gate-a-ledger` | redteam | pass | 294.3 s | 0 | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |
 | `s1-pc4-c11-groebner` | s1 | timeout | 18000.0 s | None | P1.4f(i): do C (charge conjugation) and C11-Q60 cut the 2-dim PC_4 families (farm s1-pc4-g |
 | `s1-pc4-groebner-dim` | s1 | pass | 1165.6 s | 0 | P1.4e follow-up: the global Krull dimension of PC_4 (product compatibility on the charge + |
+| `s3-p8gap-1a` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1b` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1c` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1d` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1e` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-2a` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-2b` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-3` | s3 | queued |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-4` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-5` | s3 | queued |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
 | `s3-p8kl-a1` | s3 | pass | 12904.6 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a2` | s3 | pass | 8215.9 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a3` | s3 | pass | 11403.8 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |

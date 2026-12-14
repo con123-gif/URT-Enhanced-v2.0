@@ -1,8 +1,8 @@
 {
  "verdict": "PASS",
- "time": "2026-12-14T08:40:47Z",
- "run_id": "49245923915",
- "sha": "6d155749a860f14657c5966065f4494579672c05",
+ "time": "2026-12-14T08:41:49Z",
+ "run_id": "49246163896",
+ "sha": "facb78bae5172a8133e67cb55581a34784e6a2c8",
  "results": [
   {
    "id": "infra.team_structure",
@@ -13,9 +13,9 @@
    "folder": "claude_team/results/2026-12-04_infra_selftest",
    "status": "pass",
    "returncode": 0,
-   "wall": 0.07,
-   "tail": "team structure: 8 lanes, 95 checks, 27 jobs, 0 violations",
-   "run_id": "49245923915",
+   "wall": 0.05,
+   "tail": "team structure: 8 lanes, 95 checks, 37 jobs, 0 violations",
+   "run_id": "49246163896",
    "carried": false
   },
   {
@@ -674,7 +674,7 @@
    "wall": 119.64,
    "tail": "        c = (405 + 225*sqrt(5))/22 ~ 41.278: (16, 73/30) ['P5'] with (10, 11/6+1/3*sqrt(5)) x3 W[1]\n        c = (-124800 + 211680*sqrt(37) + 1253760*sqrt(5) + 230400*sqrt(185))/106391 ~ 66.7356: (18, 3/2-1/20*sqrt(37)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]\n        c = 240 + 40*sqrt(37) ~ 483.311: (18, 3/2-1/20*sqrt(37)) ['P3'] with (16, 6/5) x10 W[4]\n     orbit X: observed-line crossings (c, observed line, partner):\n        c = (240 - 40*sqrt(29))/7 ~ 3.51334: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]\n        c = (-1200 + 360*sqrt(29))/161 ~ 4.58795: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 5/3) x5 W[2]\n        c = (-16 + 8*sqrt(29))/5 ~ 5.41626: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 8/5) x5 W[4]\n        c = (-96 + 72*sqrt(29))/49 ~ 5.95371: (16, 47/30) ['P5'] with (18, 3/2-1/20*sqrt(29)) x4 W[3] (observed)\n        c = (240 + 360*sqrt(29))/257 ~ 8.47727: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 22/15) x5 W[4]\n        c = (-230400*sqrt(145) - 566400 + 315360*sqrt(29) + 1115520*sqrt(5))/80039 ~ 10.6431: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = (16 + 8*sqrt(29))/5 ~ 11.8163: (18, 3/2-1/20*sqrt(29)) ['P3'] with (16, 7/5) x1 W[2]\n        c = (360 - 90*sqrt(5))/11 ~ 14.4322: (16, 47/30) ['P5'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = 15 ~ 15: (16, 47/30) ['P5'] with (18, 43/30) x6 W[3]\n        c = (-1115520*sqrt(5) - 566400 + 315360*sqrt(29) + 230400*sqrt(145))/80039 ~ 17.6398: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]\n        c = (-315360*sqrt(29) - 566400 + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 37.5329: (18, 3/2+1/20*sqrt(29)) ['P3'] with (10, 11/6+1/15*sqrt(5)) x3 W[1]\n        c = 48 ~ 48: (0, 1) ['parity'] with (16, 2/3) x1 W[4]\n        c = (90*sqrt(5) + 360)/11 ~ 51.0224: (16, 47/30) ['P5'] with (10, 11/6-1/15*sqrt(5)) x3 W[1]\n        c = (40*sqrt(29) + 240)/7 ~ 65.0581: (18, 3/2+1/20*sqrt(29)) ['P3'] with (16, 9/5) x5 W[2]\n        c = (566400 + 315360*sqrt(29) + 1115520*sqrt(5) + 230400*sqrt(145))/80039 ~ 94.122: (18, 3/2-1/20*sqrt(29)) ['P3'] with (10, 7/6+1/15*sqrt(5)) x3 W[5]\nPart D: the four constituent certificates, executed unmodified\n  ok s2.gate_a_c_structure: exit 0, 58 checks passed (recorded 58), 8.1 s\n  ok s2.gate_a_dark_line_types: exit 0, 44 checks passed (recorded 44), 24.7 s\n  ok s2.gate_a_sigma_principles: exit 0, 44 checks passed (recorded 44), 35.7 s\n  ok s2.gate_a_soft_lines_hecke: exit 0, 55 checks passed (recorded 55), 24.3 s\nALL 37 CHECKS PASSED in 119.0 s: the consolidated c obstruction (Parts B-D) holds exactly.",
    "run_id": "49245923915",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_c_structure",
@@ -884,7 +884,7 @@
    "wall": 13.21,
    "tail": "Part D: CLASSIFICATION of the 768 classes by the sector conditions\n     (Q) pp = mm off-diagonal: 8 classes; (L) row sums of mp - pm vanish: 168; mp = pm pairwise: 8; constant term equal: 368\n  ok  (Q) alone holds EXACTLY on the 8 classes of orbit 1 (engine Q24 orbit 5)\n  ok  on orbit 1, (L) holds pair by pair (mp = pm off the diagonal): every pair-local overlap vector is gamma-fixed; the blind set is exactly orbit 1\n  ok  w = T(1,0) vanishes off the diagonal exactly on orbit 1; no class carries a non-zero circulation\n  ok  first differing order from the sector data: constant 400, linear 200, quadratic only 160, never 8 (= s2.gate_a_outer_class_lift_slot, Part C)\n  ok  on orbit 1 none of the four sector products vanishes off the diagonal: the balance is a cancellation, not a zero\nPart E: the candidate mechanisms that fail\n  ok  sigma_0 does NOT implement gamma: sigma_0.H3_D != K H3_D K on all 768 classes, and sigma_0 transports into N on none\n  ok  no pair-local signed symmetry realises gamma: K H3_D K != Lambda H3_D Lambda and != Lambda X_0 H3_D X_0 Lambda for every sign Lambda constant on lift pairs, on all 768 classes (either would commute with every f_beta and force blindness)\n  ok  no entrywise support disjointness: (X_0 A) o B is non-zero off the pair blocks on every class\n  ok  the Walsh support of H3_D (history coordinates) is 10 weight-3 characters, one from each complementary pair\n  ok  gamma replaces the support by its complement (K = chi_{111111})\n     sigma_0 maps the support onto the gamma-support on 128 classes, Q24 orbits [4, 5, 6, 7, 12, 13, 14, 15, 52, 53, 54, 55, 60, 61, 62, 63]; self-paired among them: [5, 14, 54, 61]\n  ok  H3_D takes only 12 distinct Walsh supports over the 768 classes; the support-swap classes use 2 of them\n  ok  sigma_0 maps the Walsh support onto the gamma-support exactly on 128 classes: 16 whole Q24 orbits, a union of S_D-fibres, 4 of them self-paired (engine 5 = orbit 1, 14, 54, 61).  Necessary for blindness on this space, not sufficient (120 of them are not blind)\nPart F: X = P8; the H3-H5 cross term\n     cross term gamma-blind on every lift on 8 classes; P8 on 8\n  ok  H5 is blind on every class; the H3-H5 cross term is blind on every lift exactly on orbit 1; so P8 is blind exactly on orbit 1\n\ns2.gate_a_orbit1_sector_balance: all 24 checks passed in 13.1 s\nTHEOREM: every lift is an involutive controlled flip after sigma_0, and gamma acts on each pair-local overlap of the\n  carrier with its sigma_0-transport as the bit-0 sector swap.  So O_D = O_gD on all 2^32 lifts iff (Q) pp = mm off\n  the diagonal and (L) the rows of mp - pm sum to zero.  (Q) holds exactly on Q65's orbit 1, where (L) holds pair\n  by pair: orbit 1's total blindness IS pair-local sector balance.  sigma_0 does not implement gamma (dead end).",
    "run_id": "49245923915",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s2.gate_a_outer_class_lift_slot",
