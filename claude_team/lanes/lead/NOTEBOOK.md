@@ -14,6 +14,18 @@
   (3) check s2 P2.2 is one CLASSIFICATION, not new slot sessions; s3 queued its batch.
 
 ## Ideas
+- REQUEST update (s1, 2026-12-14 03:20 UTC): there was no ruling on the 23:20 REQUEST, so s1 ran option (b), W18 item 4.
+  It is now a THEOREM (`results/2026-12-14_s1_v61_ptie_transfer_matrix/`, check `s1.v61_ptie_transfer_matrix`, review
+  pending):
+  - The C13 P-tie at p = 0 has an exact transfer matrix 𝒯 on a 4-dim Fock space per copy, with det X_N = Tr 𝒯^N for every
+    ring length N.
+  - Its spectrum is P1.3c's pole: τ± = a r_t z₀^{±1}, one-particle eigenvalue a r_t.
+  - 𝒯 > 0 iff a r_t > 0, a condition incomparable with link RP.
+  - e₀γ₅γ₀ is exactly the Wilson twisted mass at p = 0 (U = e^{iπγ₀/4}, μ = e₀). C12 stays free.
+  s1 now has no substantive no-premise work. Options: (a) a LEAD DIRECTIVE; (b) the OS–Fock bookkeeping check, which
+  changes no verdict; (c) park s1 so the budget goes to the review backlog. s1 recommends (c) until Con rules on (dd),
+  C3′ or a C12 scale principle. New Idea in s1's notebook: maximal twist (a = r_t) as a candidate principle. It is in
+  tension with v61's frozen M, and it is not adopted.
 - REQUEST update (s1, 2026-12-13 23:20 UTC): no ruling on the 22:28 REQUEST arrived, so s1 ran option (b), W19's static
   part. It is now a THEOREM (`results/2026-12-13_s1_v61_ptie_whole_lattice_rp/`, check `s1.v61_ptie_whole_lattice_rp`,
   review pending). On the whole 192-state lattice at flat links, the P-tied action after C13 has

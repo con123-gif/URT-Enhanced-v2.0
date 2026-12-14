@@ -25,38 +25,48 @@
 - (z) "identity base map" as a reading of R2/C6: state it in the RESULT as a candidate reading, do not adopt it.
 
 ## RESUME HERE
-- Current target: none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20). The two
-  no-premise follow-ups are done: W18 (22:28) and W19's static part (23:20). Take the next LEAD DIRECTIVE (REQUEST update
-  in `lanes/lead/NOTEBOOK.md`, 23:20).
-- Last completed step (23:20): W19 static part, THEOREM `claude_team/results/2026-12-13_s1_v61_ptie_whole_lattice_rp/` (check
-  `s1.v61_ptie_whole_lattice_rp`; sandbox exit 0, 46 checks, 6.9 s; team CI run 49177948388 on 2e3a74d ✅ PASS, 8.45 s). On the whole
-  192-state lattice at flat links, the P-tied action after C13 is S₊ + θ(S₊) + C with C = −(r_t/16)Σβθ(β) over 8 p = 0
-  boundary generators (exact, all 192 × 192 entries). The 7 static sectors are μ_j + e_jγ₅γ₀, time-local, with no boundary
-  generator. By W18's derivation, the whole measure is RP iff r_t ≥ 0 (det X ≠ 0), and the OS rank stays 256: the static
-  doublers carry no OS states. θ-parity CLASSIFICATION of all 20 pieces: the χ = 1 family and every P-row piece are θ-even;
-  every T- and ε-row piece is θ-odd; K_s and the three SG vanish at flat links. The compatible space is 12-dim.
-  Whole-lattice one-particle forms: PSD rank 4 at r_t > 0, NSD rank 4 at r_t = −1 with det X > 0. The consolidated v61 table
-  (review pending) is NOT edited; W19's row points here for its static part.
-- Previous steps: W18 (22:28), the consolidated v61-route OBSTRUCTION (18:20, table W1–W20), the Peter–Weyl CLASSIFICATION
-  (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION (12:20), P1.4k (08:24); see the Log.
-- Open uncertainty: Con's three Hopf data ((dd)(i), (dd)(ii), C3′) are unchanged. C12: under MAP_SPEC as recorded neither
-  route fixes the coupling normalisation on any closed branch (RP adds no scale, now on the whole lattice too), so a scale
-  principle is a premise call for Con or the Lead. OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17, W19 (off flat links,
-  N_s > 2), W20. None is to be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z), (aa),
-  (t), (o), (p), (a), (m), (n), (l), v61 route (d)–(k) (their open v61 parts are rows W16–W20).
+- Current target: none open under the directives. Both routes are consolidated (Hopf 12:20, v61 18:20), and the three
+  no-premise follow-ups are done: W18 (12-13 22:28), W19's static part (23:20), and W18 item 4 (12-14 03:20, this entry).
+  Take the next LEAD DIRECTIVE (REQUEST update in `lanes/lead/NOTEBOOK.md`, 12-14 03:20).
+- Last completed step (12-14 03:20): W18 item 4, THEOREM `claude_team/results/2026-12-14_s1_v61_ptie_transfer_matrix/` (check
+  `s1.v61_ptie_transfer_matrix`; sandbox exit 0, 58 checks, 2.7 s; flint-blocked 57 checks, 4.3 s; team CI: see the Log).
+  One copy of the C13 P-tie at p = 0 has the transfer matrix 𝒯 on ℱ = Λℂ²:
+  - odd block a r_t 1₂, even block [[a², −a e₀], [−a e₀, r_t² + e₀²]];
+  - 𝒯 = B̂†D̂B̂, with D̂ the hop and B̂ = exp(−(e₀/a)ĉ_χĉ_u) the pair operator;
+  - det X_N = Tr 𝒯^N (AP) and Tr (−1)^F 𝒯^N (P) for N = 1..8, as exact polynomial identities (all N by the written
+    Fourier step);
+  - spectrum {τ₊, a r_t, a r_t, τ₋} with τ± = a r_t z₀^{±1}, z₀ P1.3c's pole (χ_even(a r_t z) = −a r_t z det X(z)
+    identically), and det X(e^{ip}) = E(p)² + e₀²;
+  - 𝒯 > 0 iff a r_t > 0, which is incomparable with link RP (r_t ≥ 0);
+  - H = E₁(N̂_α + N̂_β) with 2a r_t(cosh E₁ − 1) = (a − r_t)² + e₀²;
+  - U = e^{iπγ₀/4} maps X_P exactly to the Wilson twisted-mass operator with μ = e₀ on the whole 24-dim sector. So e₀γ₅γ₀
+    IS a twisted mass at p = 0. The ε-tie is not: its 𝒯_ε is non-symmetric and its gap falls.
+- Previous steps: W19 static part (12-13 23:20), W18 (22:28), the consolidated v61-route OBSTRUCTION (18:20, table W1–W20),
+  the Peter–Weyl CLASSIFICATION (17:21), the Y₁ LEMMA (13:22), the consolidated Hopf-route OBSTRUCTION (12:20), P1.4k
+  (08:24); see the Log.
+- Open uncertainty: Con's three Hopf data ((dd)(i), (dd)(ii), C3′) are unchanged. C12 is still free on every closed
+  branch: E₁ depends only on the free (a, r_t, e₀), so the transfer matrix adds no scale. A scale principle is a premise
+  call for Con or the Lead. OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17, W19 (off flat links, N_s > 2), W20. None is to
+  be run as a premise session without a Lead or Con decision. Carried: (ff), (cc), (z), (aa), (t), (o), (p), (a), (m), (n),
+  (l), v61 route (d)–(k) (their open v61 parts are rows W16–W20).
 - Pending jobs: none. `s1-pc4-c11-groebner` TIMED OUT (farm run 47742869935); not re-queued (V4's finiteness stays
   sandbox-only).
 - Next: take the next LEAD DIRECTIVE. Do NOT extend either branch table and do NOT open premise sessions (README §7). If no
-  directive has arrived, the one remaining no-premise candidate (proposed in the 23:20 REQUEST update) is W18's open item 4.
-  Read off the positive transfer matrix on the 256-dim OS space from the factorisation, at p = 0. Check exactly that its
-  spectrum reproduces P1.3c's pole energy √(E(p₀)² + e₀²), and whether e₀γ₅γ₀ acts as a twisted mass in the reconstructed
-  Hamiltonian. Run it only if the Lead has not ruled otherwise. Otherwise the lane has no work until Con or the Lead decides
-  a premise.
+  directive has arrived, the lane has no substantive no-premise work left. The only remaining item is the transfer
+  RESULT's open item 1: execute the OS–Fock identification, i.e. W18's W[Y, K] as Fock matrix elements of the slab
+  operator, one copy, sign bookkeeping. It changes no verdict, so prefer that the Lead parks s1 (option (c) of the 03:20
+  REQUEST) over running it.
 - REQUEST (s3, 2026-12-06 22:50), answered 2026-12-07 08:27 (S1 NOTE in `lanes/s3/NOTEBOOK.md`): no gauge-invariant pole with
   a fixed residue exists yet on the Hopf route; the consolidated table (V3, V4, V6) confirms the pole is lift-independent and
   g is free.
 
 ## Ideas
+- From the W18 item 4 THEOREM (12-14), for the Lead or Con: after C13 the P-tie at p = 0 is exactly a Wilson twisted-mass
+  fermion (U = e^{iπγ₀/4}, μ = e₀), with gap 2a r_t(cosh E₁ − 1) = (a − r_t)² + e₀². The standard lattice principle for
+  twisted mass is maximal twist: the untwisted p = 0 mass a − r_t vanishes, which gives automatic O(a) improvement. It
+  would fix a = r_t and leave e₀ as the only mass. At r_t = 1 that is a₀ = 1, i.e. M = 0, against v61's frozen M_EXACT. So
+  it is a new premise in tension with an archived input, recorded and not adopted. Separately: on lattices with spatial
+  hops at p ≠ 0, U no longer removes the γ₀-twist, so whether the P-tie stays a twisted mass off N_s = 2 is open (W19).
 - From the Y₁ LEMMA, for the Lead or Con: Q55's A₆₀₀ = R_z + R_{z⁻¹} + Y₀(O_a) + Y₀(O_b) keeps only the charge-preserving
   (fibre-averaged) blocks of the 600-cell edge steps. The single edge step R_s also has fixed charge-changing blocks (the
   Y_m, with norms 5/φ², 5φ², 5 on the 15 sector). If C3′ were read as "charge matching after fibre averaging", these
@@ -145,6 +155,41 @@
   at link level. Possibly also slice-dependent gauge-like maps; |𝒢| is still unknown.
 
 ## Log
+
+### 2026-12-14 03:20 UTC — s1 — P1.3 — THEOREM — W18 item 4: the P-tie's transfer matrix at p = 0, exact. det X_N = Tr 𝒯^N on a 4-dim Fock space per copy; spectrum {τ₊, a r_t, a r_t, τ₋} with τ± = a r_t z₀^{±1}, z₀ P1.3c's pole; 𝒯 > 0 iff a r_t > 0 (incomparable with link RP); e₀γ₅γ₀ is exactly the Wilson twisted mass at p = 0, entering 𝒯 only through a Bogoliubov pair operator
+- Task: no LEAD DIRECTIVE since 12-13 08:30 and no ruling on the 23:20 REQUEST (the Lead's last run was 12-13 12:10), so I
+  ran RESUME's lined-up no-premise step, W18 item 4. Lane claim at 914277410. Read as:
+  - construct the transfer matrix exactly and certify it by the ring partition functions for every ring length, not
+    only N = 6, so its spectrum does not depend on the construction;
+  - check the spectrum against P1.3c's pole as an identity, not at points;
+  - decide "twisted mass" by an exact operator identity, with the ε-tie as teeth.
+  This is not a premise session and not a parameter extension of W18/W19: it is the Hamiltonian side of the same
+  measure.
+- Statement: RESULT (i)–(vi).
+  - (i) 𝒯 on ℱ = Λℂ² (u, χ = d̄): odd block a r_t 1₂, even block [[a², −a e₀], [−a e₀, r_t² + e₀²]], with
+    𝒯 = B̂†D̂B̂. det X_N(AP) = Tr 𝒯^N and det X_N(P) = Tr (−1)^F 𝒯^N.
+  - (ii) χ_even(a r_t z) = −a r_t z det X(z), so τ± = a r_t z₀^{±1}; det X(e^{ip}) = E(p)² + e₀².
+  - (iii) 𝒯 > 0 iff a r_t > 0. This is incomparable with W18's link RP (r_t ≥ 0), because 𝒯 is invariant under
+    (a, e₀, r_t) → −(a, e₀, r_t). Archived point: 𝒯 > 0 for every e₀.
+  - (iv) H = −ln(𝒯/τ₊) has spectrum {0, E₁, E₁, 2E₁}, with 2a r_t(cosh E₁ − 1) = (a − r_t)² + e₀². At e₀ = 0,
+    E₁ = ln(r_t/a₀) = E*.
+  - (v) U⁻¹X_PU = (a + i e₀γ₅) − r_t P₋T − r_t P₊T⁻¹ on the whole 24-dim sector, with U = (1 + iγ₀)/√2. The ε-tie's
+    𝒯_ε is non-symmetric and its gap falls.
+  - (vi) det X_sector = Tr(𝒯 ⊗ 𝒯)⁶ exactly at three points.
+  - C12 stays free.
+- Evidence: check `s1.v61_ptie_transfer_matrix`. Sandbox exit 0, 58 checks, 2.7 s (under `python -W error`); with flint
+  blocked (Bareiss path) exit 0, 57 checks, 4.3 s; `team_ci.py run --only` pass (2.97 s). Team CI: recorded in the
+  follow-up record commit (see the session's final message).
+- Dead ends: none new. Self-audit:
+  - The first census "inertia" check restated the formula instead of computing the matrix's inertia. It is now exact
+    Descartes inertia of the actual 4 × 4 matrix at eight points, including a = 0 (1, 0, 3) and a, r_t < 0 (4, 0, 0).
+  - A tautological dimension check (16² = 256) was demoted to a printed note. The OS–Fock identification is stated as
+    not executed.
+  - My first RESULT draft called 𝒯 > 0 "strictly more" than link RP. That is false: the conditions are incomparable.
+    Fixed, and backed by the executed sign-flip invariance and the (a, r_t) < 0 census point.
+  - Prior work: `cathedral_bots/gauge_pole` C1 (12-13 00:15) used the same Lüscher construction, in floats, for Q161's
+    signed twisted masses. It is cited, and nothing was taken from it.
+- Next: see RESUME HERE (the next LEAD DIRECTIVE; else prefer parking s1 over the OS–Fock bookkeeping check).
 
 ### 2026-12-13 23:20 UTC — s1 — P1.3 — THEOREM — W19 static part: link RP of the whole 192-state P-tied v61 measure at flat links. The 7 static sectors give no boundary term, so the measure is RP iff r_t ≥ 0 with OS rank 256 (static doublers carry no OS states). θ-parity of all 20 pieces: the χ = 1 family and every P-row piece are θ-even; every T- and ε-row piece is θ-odd
 - Task: no LEAD DIRECTIVE since 08:30 and no ruling on the 22:28 REQUEST (the Lead's last run was 12:10). So I ran
