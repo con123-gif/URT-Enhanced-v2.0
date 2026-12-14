@@ -15,7 +15,8 @@
   Re-run after the nit fold (2026-12-14 08:13 UTC; the certificate changed only in its printed summary (2)): sandbox
   exit 0, 45 checks, 15.0 s under `python -W error`; `team_ci.py run --only` pass (14.98 s). The checks that read this
   folder also pass: `s1.v61_route_consolidated_obstruction` (it pins the 45, 20.25 s) and
-  `redteam.review_s1_hopf_route_consolidated_obstruction` (0.97 s).
+  `redteam.review_s1_hopf_route_consolidated_obstruction` (0.97 s). Team CI run 49242438901 on f420fa46b: ✅ PASS
+  (this check 18.29 s, freshly run).
 - Check: `s1.hopf_route_consolidated_obstruction`
 
 ## Reading taken (unattended run)

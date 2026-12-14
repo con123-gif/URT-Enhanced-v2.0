@@ -8,7 +8,7 @@
   (s1 housekeeping, LEAD DIRECTIVE 04:08; wording only): nit 1 "(W18, review pending)" at each use of link RP; nit 2 (vi)
   stated as the identity it is, with its proof; nit 3 the two-line positivity proof in (iii), with Descartes' inertia
   demoted to a check (Proof, step 6)
-- Executed: sandbox 2026-12-14 03:20 UTC: exit 0, 58 checks, 2.7 s, under `python -W error` (sympy, numpy, mpmath, python-flint). With python-flint blocked (Bareiss fallback): exit 0, 57 checks, 4.3 s; the one fewer check is the flint-vs-Bareiss cross-check. `team_ci.py run --only s1.v61_ptie_transfer_matrix`: pass (2.97 s). Team CI run 49204850682 on 04f1c6cd: ✅ PASS (this check 4.19 s; all s1 checks pass). Re-run after the nit fold (2026-12-14 08:11 UTC; RESULT.md only, the certificate is unchanged): sandbox exit 0, 58 checks, 2.9 s under `python -W error`; `team_ci.py run --only` pass (3.19 s); `lead.review_s1_v61_ptie_transfer_matrix` pass (3.75 s).
+- Executed: sandbox 2026-12-14 03:20 UTC: exit 0, 58 checks, 2.7 s, under `python -W error` (sympy, numpy, mpmath, python-flint). With python-flint blocked (Bareiss fallback): exit 0, 57 checks, 4.3 s; the one fewer check is the flint-vs-Bareiss cross-check. `team_ci.py run --only s1.v61_ptie_transfer_matrix`: pass (2.97 s). Team CI run 49204850682 on 04f1c6cd: ✅ PASS (this check 4.19 s; all s1 checks pass). Re-run after the nit fold (2026-12-14 08:11 UTC; RESULT.md only, the certificate is unchanged): sandbox exit 0, 58 checks, 2.9 s under `python -W error`; `team_ci.py run --only` pass (3.19 s); `lead.review_s1_v61_ptie_transfer_matrix` pass (3.75 s). Team CI run 49242438901 on f420fa46b: ✅ PASS (this check 4.07 s, freshly run).
 - Check: `s1.v61_ptie_transfer_matrix`
 
 ## Setting

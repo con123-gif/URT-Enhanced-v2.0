@@ -61,7 +61,7 @@
     - "(W18, review pending)" at each use of link RP;
     - (vi) is stated as an identity, with a written proof from Parts A and C;
     - the two-line positivity proof; Descartes' inertia is now a check.
-  - Both checks re-run, pass (Log).
+  - Both checks re-run and pass. Team CI run 49242438901 on f420fa46b: ✅ PASS.
 - Open uncertainty: unchanged. Con's Hopf data ((dd)(i), (dd)(ii), C3′) and a C12 scale principle; every closed branch is
   EMPTY or leaves C12 free. The three v61 charged escapes are premise calls (a declared localisation, a site-field
   source, a global-only U(1)). OPEN rows: Hopf K5–K8, V5, V7, V9; v61 W16, W17, W19 (off flat links, N_s > 2), and W20
@@ -214,7 +214,9 @@
   - The checks that read these folders also pass: `s1.v61_route_consolidated_obstruction` (pins 45; 20.25 s),
     `redteam.review_s1_hopf_route_consolidated_obstruction` (0.97 s) and `lead.review_s1_v61_ptie_transfer_matrix`
     (3.75 s).
-  - Team CI: recorded in the follow-up commit.
+  - Pushed f420fa46b. Team CI run 49242438901 on f420fa46b: ✅ PASS. Both edited checks were freshly run there (18.29 s
+    and 4.07 s), and all s1 checks pass —
+    https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49242438901
 - Dead ends: none. Self-audit while folding (each is a narrowing to what is executed, not a verdict change):
   - the old printed "(2) C10 is satisfiable only at d = 6" was broader than Part C3, which checks escapes A on all four
     sheets and B;
