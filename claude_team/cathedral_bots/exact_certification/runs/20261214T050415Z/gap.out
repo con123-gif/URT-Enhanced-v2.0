@@ -1,0 +1,14 @@
+barrier and currents 222 Counter({(Fraction(0, 1), Fraction(0, 1)): 120, (Fraction(0, 1), Fraction(8, 5)): 120, (Fraction(0, 1), Fraction(-8, 5)): 120, (Fraction(-4, 1), Fraction(-12, 5)): 60, (Fraction(4, 1), Fraction(12, 5)): 60})
+exact split and A5 chars: ranks 5,5; inversion -,+
+quartic r**3*z*(-396361728/125 - 176160768*sqrt(5)/125) + r**3*(38050725888*sqrt(5)/625 + 85161148416/625) + r**2*z**2*(30720*sqrt(5) + 71680) + r**2*z*(-561512448/125 - 248512512*sqrt(5)/125) + r*z**3*(-2016/5 - 672*sqrt(5)/5) + r*z**2*(258048*sqrt(5)/25 + 684032/25) + z**4 - 384*z**3/5 tangent derivatives 128*sqrt(5)/5 + 384/5 19456/33 + 3072*sqrt(5)/11
+quartic r**3*z*(-84934656/125 - 37748736*sqrt(5)/125) + r**3*(8455716864*sqrt(5)/625 + 18924699648/625) + r**2*z**2*(325632*sqrt(5)/25 + 759808/25) + r**2*z*(-305135616/125 - 135266304*sqrt(5)/125) + r**2*(2113929216*sqrt(5)/125 + 4731174912/125) + r*z**3*(-288 - 96*sqrt(5)) + r*z**2*(49152*sqrt(5)/5 + 638976/25) + r*z*(-11010048/25 - 4718592*sqrt(5)/25) + z**4 - 512*z**3/5 + 49152*z**2/25 tangent derivatives 128*sqrt(5)/5 + 384/5 104320/199 + 146560*sqrt(5)/597
+tangent curvature difference 429184/6567 + 221824*sqrt(5)/6567
+D complement bound strictly below 384 C5 1 dim 11
+C5 1 dim 12 PSD nullities D,rc,r0 (1, 2, 1)
+D complement bound strictly below 384 C5 -1 dim 12
+C5 -1 dim 12 PSD nullities D,rc,r0 (0, 0, 1)
+D complement bound strictly below 384 A4 1 dim 5
+A4 1 dim 6 PSD nullities D,rc,r0 (1, 1, 0)
+D complement bound strictly below 384 A4 -1 dim 4
+A4 -1 dim 4 PSD nullities D,rc,r0 (0, 0, 0)
+PASS all-sector exact certificate
