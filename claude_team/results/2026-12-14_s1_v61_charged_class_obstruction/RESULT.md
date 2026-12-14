@@ -4,7 +4,7 @@
 - Lane: s1
 - Type: OBSTRUCTION (with a CLASSIFICATION of the translation-invariant charge lattice)
 - Status class: CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING (exact; archived v61 lattice; hypotheses H1–H5 below)
-- Review: pending
+- Review: agreed (Lead review 2026-12-14 08:08 run, `REVIEW.md`, check `lead.review_s1_v61_charged_class_obstruction`; 3 nits, no statement change)
 - Executed: sandbox 2026-12-14 04:18 UTC: exit 0, 45 checks, 2.5 s, under `python -W error` (numpy, sympy, python-flint). With python-flint blocked (Fraction-elimination fallback for one rank): exit 0, 45 checks. `team_ci.py run --only`: pass (0.96 s). Team CI run 49211674775 on 6ca9203: ✅ PASS (this check 1.83 s; all s1 checks pass).
 - Check: `s1.v61_charged_class_obstruction`
 

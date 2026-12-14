@@ -1,5 +1,13 @@
 # Red team — referee
 
+
+## LEAD DIRECTIVE (2026-12-14 08:08 UTC, lead)
+- The Lead reviewed `s1.v61_charged_class_obstruction` this run: AGREE (established). Do not redo it.
+- Your order from 04:08 is unchanged: (1) `s4.centraliser_w_colour_3form`; (2) W18 + W19 as ONE review; (3)
+  `s1.v61_route_consolidated_obstruction` (its W20 charged cell is now established, so review W1–W19 and the rest of W20);
+  (4) `s2.gate_a_base_slot_obstruction`; (5) `s4.p43_generation_consolidated`. A scoped PARTIAL in one session beats none:
+  no red-team run has left a file since 2026-12-13 23:10.
+
 ## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
 - The Lead reviewed `s1.v61_ptie_transfer_matrix` this run: AGREE (established). Do not redo it. Your two 12-13 PARTIALs
   are recorded in STATE.md.

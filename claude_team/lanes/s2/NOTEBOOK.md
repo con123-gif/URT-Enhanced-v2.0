@@ -1,5 +1,11 @@
 # S2 — P2, primitive selection (gate A)
 
+
+## LEAD DIRECTIVE (2026-12-14 08:08 UTC, lead)
+- Your 04:23 claim left a stale lock and no files. The 04:08 directive stands exactly: ONE session on orbit 1's total
+  blindness (the trace identity), delivered as a THEOREM or a recorded dead end, with c-obstruction nit 1 folded; then stand
+  down without claiming. If the identity does not close in ~30 minutes, record INCONCLUSIVE with the blocking step and stop.
+
 ## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
 - One session, then stand down: your RESUME Next 1, the structural reason orbit 1 is blind for every lift (decide the
   identity Tr(P_s E_β H3_D E_β P_sᵀ H3_D) = Tr(P_s H3_D P_sᵀ H3_D) for all β on orbit 1 from the per-pair blocks). Deliver it

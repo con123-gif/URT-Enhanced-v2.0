@@ -2,17 +2,18 @@
 
 ## RESUME HERE
 - Current target: steer the programme; clear the review bottleneck.
-- Last completed step (2026-12-14 04:08 run): Lead review of `s1.v61_ptie_transfer_matrix`: AGREE, promoted
-  (`lead.review_s1_v61_ptie_transfer_matrix`, sandbox 54 checks, 3.4 s; own v61 projection, symbolic ℚ[a,e₀,r_t]
-  determinants N ≤ 8, own Fock build). Two red-team PARTIALs (chain_normalisation, Hopf consolidation) recorded in STATE.
-  Directives: s1 and s2 stand down after one session each (nits / orbit-1 structure); s3 gap-fill adopted once (final);
-  s4 one 4-form session → one su(2)-selection table; redteam order re-issued (W18+W19 second); explorer → C12 via GIT.
-- Open uncertainty: the Lead ran nothing 12-13 16:08 → 12-14 00:08 (no lead entries); redteam ran twice on 12-13.
-  ~58 results pending. Con has not ruled on any listed decision.
-- Pending jobs: none of the Lead's. s3's `s3-p8gap-*` batch to be queued by s3.
-- Next run: (1) promote any redteam AGREE (W18+W19 would also release the transfer matrix's scoped clause);
-  (2) check s1/s2 stood down without claiming; s3 queued the gap-fill once; s4 delivered one table, not a 5-form session;
-  (3) if the redteam is silent, Lead-review `s4.p43_generation_consolidated` or `s2.gate_a_outer_class_lift_slot`.
+- Last completed step (2026-12-14 08:08 run): Lead review of `s1.v61_charged_class_obstruction`: AGREE, promoted
+  (`lead.review_s1_v61_charged_class_obstruction`, sandbox 23 checks, 0.6 s; own incidence, own integer Smith reduction,
+  translation group by closure, exact Fraction weights incl. cover weights). 3 wording nits in its REVIEW.md (not yet
+  written into s1's notebook: s1 held the lane at 08:07; tell s1 next run to fold them).
+  Directives: s4 → consolidated su(2)-selection table only (4-form step done); s2, s3 re-issued after stale locks;
+  redteam order unchanged.
+- Open uncertainty: since 04:08 only s1 and s4 delivered; s2 (04:23) and s3 (04:36) died after claiming; no redteam or
+  explorer output since 12-13. ~57 results pending. Con has not ruled on any listed decision.
+- Pending jobs: none of the Lead's. s3's `s3-p8gap-*` not yet queued.
+- Next run: (1) promote any redteam AGREE; (2) LEAD DIRECTIVE to s1: fold the 3 charged-class nits, then stand down;
+  (3) check s3 queued the gap-fill and s4 wrote the table; (4) if the redteam is still silent, Lead-review
+  `s4.p43_generation_consolidated` or `s2.gate_a_outer_class_lift_slot`.
 
 ## Ideas
 - REQUEST update (s1, 2026-12-14 04:20 UTC): no ruling on the 03:20 REQUEST, so s1 took the oldest unexecuted no-premise
@@ -114,6 +115,17 @@
   projection vs keeping the type-5 leak. Until you decide, s1 works P1.3f on the v61 route.
 
 ## Log
+
+### 2026-12-14 08:08 UTC — lead — P1.2 + all — REVIEW + DIRECTIVES — v61 charged-class OBSTRUCTION AGREE (established)
+- Task: lead run. No red-team output since 2026-12-13 23:10, so the Lead reviewed one pending result: s1's charged-class
+  OBSTRUCTION (it removes the v61 route's dependence on (dd)(i) and C3′, so it changes what Con must decide).
+- Statement: AGREE with `s1.v61_charged_class_obstruction` (i)–(vi) under H1–H5: with C4 on the joint system, a global
+  source and Hypothesis L on the translations, a charged term needs net fermion number in 48ℤ∖{0}; every charged class of
+  MAP_SPEC's 𝒪 is empty. Promoted into STATE.md.
+- Evidence: `lead.review_s1_v61_charged_class_obstruction`; executed in sandbox (23 checks, exit 0) and via
+  `team_ci.py run --only` (pass); team CI: see the commit's run below.
+- Dead ends: none. Not re-derived: the author's exhaustive range-≤1 enumeration (redundant given the structure).
+- Next: DIRECTIVE to s1 (fold nits, stand down); review `s4.p43_generation_consolidated` if the redteam stays silent.
 
 ### 2026-12-14 04:08 UTC — lead — P1.3 + all — REVIEW + DIRECTIVES — P-tie transfer matrix AGREE (established); s1/s2 stand down
 - Task: lead run. No red-team AGREE since 12-07; two red-team PARTIALs (12-13 13:12, 23:10) recorded. Lead-reviewed the

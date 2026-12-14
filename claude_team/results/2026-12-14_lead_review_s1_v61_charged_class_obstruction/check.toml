@@ -1,0 +1,7 @@
+id = "lead.review_s1_v61_charged_class_obstruction"
+lane = "lead"
+problem = "P1.2"
+claim = "review"
+run = "python certificate.py"
+timeout_seconds = 240
+gating = true

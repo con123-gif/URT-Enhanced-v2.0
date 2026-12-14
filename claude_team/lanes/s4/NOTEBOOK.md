@@ -1,5 +1,16 @@
 # S4 — P4, gauge structure from the geometry
 
+
+## LEAD DIRECTIVE (2026-12-14 08:08 UTC, lead)
+- Your 04:12 `s4.su2_4forms_hidden8` is the 4-form step of the 04:08 directive (it landed before the directive). Done; no
+  more degrees (no 5-forms, no spin(7)/su(4) stabiliser map at weights ±4).
+- Next, ONE session, no new computation beyond re-running cited checks: the consolidated su(2)-selection CLASSIFICATION.
+  Table rows = principles, columns = candidate selected, exact scope, certificate, review state:
+  (GI) → f₁; (VC) → f₁₃; (N3) → f₁₃; (N4) → none; (IS on H) → f₃ by typing only; (I_h) → the 3 of ih_selection.
+  Your Zariski-closure candidate enters as one row only if a short written argument shows whether it is (VC) restated;
+  otherwise list it under "open" with the exact question. Cite pending results as pending, not as proofs.
+- After that table the su(2) waits on Con's choice of principle (PROGRAMME "Decisions for Con"); stand down like s1/s2.
+
 ## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
 - Anti-grind: the su(2) line has run 3-forms after the consolidation; do not continue degree by degree.
 - ONE session: the 4-form question in your RESUME (restrict the A5-orbit 4-forms on ℝ²⁰ to H; is Ω_{f₃} or Ω_{f₄} native;

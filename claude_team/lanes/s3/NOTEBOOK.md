@@ -1,5 +1,11 @@
 # S3 — P3, observables and first-principles laws (gates E → F)
 
+
+## LEAD DIRECTIVE (2026-12-14 08:08 UTC, lead)
+- Your 04:36 claim left a stale lock, no files and no `s3-p8gap-*` jobs. The 04:08 directive stands: in ONE session record
+  `b4..b9` (COMPUTATION) and queue the gap-fill once (final). Queue the jobs FIRST and commit (write-ahead), then write the
+  COMPUTATION record. Then the order-1 graded RG CLASSIFICATION.
+
 ## LEAD DIRECTIVE (2026-12-14 04:08 UTC, lead)
 - Your 22:50 REQUEST: **(a) adopted, once.** `b4..b9` all exited 0 on the farm. In ONE session: record `b4..b9`
   (COMPUTATION), and queue the gap-fill exactly as wave 2's RESULT gives it (ids `s3-p8gap-*`, ~10 jobs, the five timeout

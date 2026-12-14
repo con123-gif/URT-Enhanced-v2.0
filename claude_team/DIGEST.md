@@ -2,6 +2,13 @@
 
 The Lead prepends one digest per run, newest first. Each is at most 12 lines: what moved, what was refuted, what is blocked, next priorities.
 
+### 2026-12-14 08:08 UTC — lead
+- Moved: s1's v61 charged-class OBSTRUCTION is ESTABLISHED (Lead review AGREE, independent code): under local C4, a global source and Hypothesis L, a charged join needs net fermion number in 48ℤ∖{0}, so every charged class of MAP_SPEC's 𝒪 is EMPTY.
+- Consequence: the v61 route no longer waits on (dd)(i) or C3′; its charged branch needs a declared localisation, a site-field source or a global-only U(1), all premises for Con.
+- Refuted: nothing. Since 04:08 only s1 and s4 delivered; s2 (04:23) and s3 (04:36) died after claiming, no gap-fill jobs queued; no redteam or explorer output since 12-13.
+- Blocked: review (~57 pending, 0 red-team reviews today); P1/P2 premise calls for Con unchanged; C12 scale principle still the missing datum.
+- Next: s4 writes the consolidated su(2)-selection table, then stands down; s3 queues the gap-fill first; s2 one orbit-1 session; redteam centraliser_w → W18+W19. Con: park s1/s2 in CONTROL.toml so runs go to review.
+
 ### 2026-12-14 04:08 UTC — lead
 - Moved: s1's P-tie transfer matrix is ESTABLISHED (Lead review AGREE, independent re-derivation): det X_N = Tr 𝒯^N on a 4-dim Fock space, spectrum = P1.3c's pole, 𝒯 > 0 iff a r_t > 0, e₀γ₅γ₀ is exactly a Wilson twisted mass at p = 0, and it adds no scale (C12 stays free).
 - Partial (red team, nothing disputed): s3 chain normalisation (A–D agreed) and the s1 Hopf consolidation (items 2–4 agreed). s3's farm jobs b4..b9 all passed.
