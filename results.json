@@ -1,8 +1,8 @@
 {
- "verdict": "PASS",
- "time": "2026-12-14T08:52:08Z",
- "run_id": "49248135647",
- "sha": "b91d55999359bc0d00aa2e8c4531d975d7417ae0",
+ "verdict": "FAIL",
+ "time": "2026-12-14T09:10:35Z",
+ "run_id": "49251090591",
+ "sha": "7dac49900e1b2a075063b0f47b9f6c8ab8c855d6",
  "results": [
   {
    "id": "infra.team_structure",
@@ -11,11 +11,11 @@
    "claim": "regression",
    "gating": true,
    "folder": "claude_team/results/2026-12-04_infra_selftest",
-   "status": "pass",
-   "returncode": 0,
-   "wall": 0.07,
-   "tail": "team structure: 8 lanes, 97 checks, 37 jobs, 0 violations",
-   "run_id": "49248135647",
+   "status": "fail",
+   "returncode": 1,
+   "wall": 0.04,
+   "tail": "VIOLATION: results/2026-12-14_s4_su2_selection_table/check.toml: gating checks must have timeout_seconds <= 300\nteam structure: 8 lanes, 98 checks, 37 jobs, 1 violations",
+   "run_id": "49251090591",
    "carried": false
   },
   {
@@ -1052,7 +1052,7 @@
    "wall": 5.01,
    "tail": "  ok H S5 = 16 S5, Abar S5 = (4/3) S5: the P5 source spans a K_c-invariant space for every c (one pole, l5 = 16 + 4c/3)\n  ok H S3 = 18 S3, H Abar S3 = 18 Abar S3, Abar^2 S3 = 3 Abar S3 - (891/400) S3: span{S3, Abar S3} is K_c-invariant\n  ok S3^T Abar S3 = (3/2) S3^T S3 (equal 2+2 split) and S5^T Abar S3 = 0\n  ok whole resolvent, P3 channel: (1/2)S3^T (K_c - z)^-1 S3 = (1/2)[1/(l+ - z) + 1/(l- - z)] P3, l+ = 18 + 27c/20, l- = 18 + 33c/20 (equal weights)\n  ok order 0 (reproduces s3.channel_resolved_susceptibility): y3 = 10/(360+27c) + 10/(360+33c), y5 = 3/(4(c+12))\n  ok order 1: Y1 = B*K_c^-2 B = y3^(2) P3 + y5^(2) P5, y3^(2) = 200/(360+27c)^2 + 200/(360+33c)^2, y5^(2) = 9/(16(c+12)^2); cross block 0 (S5 is a K_c eigenvector and S5^T S3 = S5^T Abar S3 = 0)\n  ok ran U_h|hidden8 lies in V = Walsh 2 (+) 3 (35-dim)\n  ok c = 0: K_c on V positive definite (exact LDL pivots)\n  ok c = 0: direct exact (U^T K_c^-2 U) on hidden 8 = 1/324 P3 + 1/256 P5 (20x20 rational, entrywise)\n  ok c = 1: K_c on V positive definite (exact LDL pivots)\n  ok c = 1: direct exact (U^T K_c^-2 U) on hidden 8 = 6760400/2570185809 P3 + 9/2704 P5 (20x20 rational, entrywise)\n  ok c = 3: K_c on V positive definite (exact LDL pivots)\n  ok c = 3: direct exact (U^T K_c^-2 U) on hidden 8 = 1000400/505845081 P3 + 1/400 P5 (20x20 rational, entrywise)\nPart C: the order-1 invariants on the native source\n  ok sigma5 = y5^(2)/y5^2 = 1 for every c (single-pole channel)\n  ok sigma3 = y3^(2)/y3^2 = 1 + eps^2, eps = c/(10(c+12)) in [0, 1/10)\n  ok rho = (9/8)(1 - eps^2)  [= 9/8 - 9c^2/(800(c+12)^2)]\n  ok c-free sum rule: rho = (9/8)(2 - sigma3), i.e. rho + (9/8) sigma3 = 9/4 for every c\n  ok pole ratios l-+/l5 = (9/8)(1 +- eps); the mean Walsh-3 pole is exactly 9/8 x l5 for every c\n  ok equivalently U_h^T (12 Abar - H) U_h = 0 on the hidden 8 for D0 [S8^T (240 Abar - 20 H) S8 = 0], although (12 Abar - H) S3 != 0 (the census identity: first moments only)\n  ok sigma3 strictly increasing for c > 0, sigma3(0) = 1, sigma3 -> 101/100: 1 <= sigma3 < 101/100\n  ok over the universe sigma3 is not a function of rho: poles (16 | 18, 18) and (16 | 12, 36) both give rho = 9/8, sigma3 = 1 vs 5/4 (so the order-1 RG admits one more number than the static RG on two-channel sources)\n  ok admissible rules F = max/min spec(X^-1 Y0) and F = tr(Y0~^-2 Y1~ Pi_min)/tr Pi_min (congruence- and scale-invariant) return rho(1) = 152091/135200 and sigma3(1) = 16901/16900; Y0, Y1 commute (joint spectrum is the complete orbit invariant)\n  ok eps determines c: c = 120 eps/(1 - 10 eps); so on the native family (rho, sigma3) = ((9/8)(1 - eps^2), 1 + eps^2) carries exactly 9/8 and eps^2, and the full resolvent (poles (9/8)(1 +- eps) x l5) adds nothing at orders >= 2\nALL CHECKS PASSED: s3.order1_graded_rg (32 checks, 4.5 s). On the native hidden 8 the order-1 graded RG adds exactly one dimensionless invariant beyond rho: sigma3 = 1 + eps^2 (sigma5 = 1); rho = (9/8)(1 - eps^2), so rho/(2 - sigma3) = 9/8 for every c; the whole resolvent adds nothing further.",
    "run_id": "49248135647",
-   "carried": false
+   "carried": true
   },
   {
    "id": "s3.p8_kl_batch_wave1",
@@ -1333,6 +1333,20 @@
    "tail": "[21.6s] chained: PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 21.5 s\n[21.6s] Part A done\n    dim (Lambda^k H*)^A5, k = 1..8: {1: 0, 2: 1, 3: 0, 4: 6, 5: 0, 6: 1, 7: 0, 8: 1}\n[21.8s] Part B done\n    96 A5-orbits on face quadruples, 96 with nonzero oriented sum; character dim 96.0\n    restricted native forms: 94 nonzero of 96; rank of the image = 6\n[22.1s] Part C done\n    multiplicities of W^2 eigenvalues 0, -60, -240 on (Lambda^4 H*)^A5: {0: 2, -60: 2, -240: 2}\n[22.1s] Part D done\n    native orbit-form stabilisers: dim -> count: {6: 90, 16: 4}\n    (dim, irreducible, contains W, f3 ideal, f4 ideal) -> count: {(6, False, False, True, True): 90, (16, True, True, False, False): 4}\n    native orbit forms with an irreducible stabiliser: 4\n[24.2s] Part E done\n    dim (iota3 x Lambda^3 H)^A5 = 2\n    native orbit 4-forms with a nonzero iota3 x Lambda^3 H part on C: 96; rank of that part = 2\n[25.0s] Part F done\nPASS s4.su2_4forms_hidden8: 3500 named checks (160 distinct), 25.0s\n  exact: (Lambda^k H*)^A5 = (Lambda^k H*)^{f3+f4} for every k; Poincare 1 + t^2 + 6t^4 + t^6 + t^8;\n  exact: 96 native orbit 4-forms on R^20 restrict ONTO the 6-dim (Lambda^4 H*)^A5;\n  exact: Omega_f3 (stab f3 + sp(2), dim 13) is a Q(sqrt5)-combination of native forms but not a multiple of a\n         rational one; for every native orbit form, f3 is an ideal of its stabiliser iff f4 is;\n  exact: native stabilisers on H: so(4)_V (reducible) x 90, u(4)_J (irreducible, no su(2) ideal) x 4; weight-0 plane: k = f3+f4+RW off three rays;\n  exact: on C = iota3 + H every native 4-form has a nonzero iota3 x Lambda^3 H part (rank 2) moved by f1, f3, f4\n         and the diagonal f13: '(N4) preserves the native 4-forms on C' selects none (control: (N3) gives f13).",
    "run_id": "49239989422",
    "carried": true
+  },
+  {
+   "id": "s4.su2_selection_table",
+   "lane": "s4",
+   "problem": "P4.3",
+   "claim": "classification",
+   "gating": true,
+   "folder": "claude_team/results/2026-12-14_s4_su2_selection_table",
+   "status": "pass",
+   "returncode": 0,
+   "wall": 49.28,
+   "tail": "        evidence: s4.pencil_jump_algebras, s4.vc_full_family_stabiliser\n  ok   VC    (VC) vector operator, z-projected native family            -> f13; full families: none\n        evidence: s4.ih_selection_face_su2, s4.vc_full_family_stabiliser\n  ok   N3    (N3) preserves the native 3-forms on C                     -> f13 (and the 3'-typed f4)\n        evidence: s4.su2_3forms_joint_carrier\n  ok   N4    (N4) preserves the native 4-forms on C                     -> none\n        evidence: s4.su2_4forms_hidden8\n  ok   IS_H  (IS on H) su(2) ideal of an irreducible stabiliser on H    -> f3 only via typing / sqrt5 weights\n        evidence: s4.su2_4forms_hidden8\n  ok   IS_C  (IS on C) irreducible stabiliser of an invariant form on C -> none\n        evidence: s4.su2_3forms_joint_carrier\n  ok   I_h   (I_h) I_h-stability                                        -> {f1, f3, f13}: all three\n        evidence: s4.ih_selection_face_su2\n  ok   NA    (NA) inside the native face algebra so(1^perp)             -> {f1, f3, f13}: the same three\n        evidence: s4.ih_selection_face_su2\n  ok   CZ    (CZ) a centraliser or double centraliser                   -> none\n        evidence: s4.su2_3forms_joint_carrier, s4.su2_4forms_hidden8\n  ok   Gen   (Gen) generated by a listed native set                     -> none (no 12-dim algebra)\n        evidence: s4.p43_generation_consolidated\n  n/a  Z_W   (Z_W) minimal connected overgroup of A5 on C in Z(W)        -> f13 = (VC) at group level: written argument (RESULT.md section 2), NOT executed here\n\nPASS s4.su2_selection_table: 51 named checks, 6 cited certificates re-executed (+ s4.centraliser_w_colour_3form, s4.pencil_generation_with_w, s4.native_3forms_colour_pencil, s4.a5_stable_su3_census chained), 49.2 s\n  exact (by the re-executed certificates): (GI) -> f1 off a finite tau-set (none at -phi; two ideals at +-1/phi); (VC) -> f13 on the z-projections, none on the full families; (N3) -> f13 and f4; (N4) -> none;\n  (IS on H) -> f3 never from a rational native form (Galois mirror f4; u(4)_J has no su(2) ideal); (IS on C) -> none; (I_h) = (NA) -> {f1, f3, f13}; (CZ) -> none; (Gen) -> none.\n  not executed: the (Z_W) row (written argument only).",
+   "run_id": "49251090591",
+   "carried": false
   },
   {
    "id": "s4.vc_full_family_stabiliser",

@@ -1,12 +1,12 @@
-# Claude team CI — ✅ PASS
+# Claude team CI — ❌ FAIL
 
-2026-12-14T08:52:08Z · [run 49248135647](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49248135647) · `b91d559` · push · checkpoint #2186
+2026-12-14T09:10:35Z · [run 49251090591](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49251090591) · `7dac499` · push · checkpoint #2187
 
-97 checks · 2 run now · 97 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+98 checks · 2 run now · 97 passing · 1 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2180 | 0.07s |
+| infra | `infra.team_structure` | infra | regression | yes | ❌ fail | 2180 | 0.04s |
 | lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 20 | 0.62s |
 | lead | `lead.review_s1_v61_charged_class_obstruction` | P1.2 | review | yes | ✅ pass ↻ | 1 | 0.27s |
 | lead | `lead.review_s1_v61_ptie_transfer_matrix` | P1.3 | review | yes | ✅ pass ↻ | 2 | 4.16s |
@@ -80,7 +80,7 @@
 | s3 | `s3.joint_clock_history_defect` | P3.2c | obstruction | yes | ✅ pass ↻ | 14 | 2.3s |
 | s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass ↻ | 15 | 0.87s |
 | s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 24 | 2.76s |
-| s3 | `s3.order1_graded_rg` | P3.1 | classification | yes | ✅ pass | 1 | 5.01s |
+| s3 | `s3.order1_graded_rg` | P3.1 | classification | yes | ✅ pass ↻ | 1 | 5.01s |
 | s3 | `s3.p8_kl_batch_wave1` | P3.3 | computation | yes | ✅ pass ↻ | 2 | 0.05s |
 | s3 | `s3.p8_kl_batch_wave2` | P3.3 | computation | yes | ✅ pass ↻ | 3 | 0.07s |
 | s3 | `s3.p8_kl_batch_wave3` | P3.3 | computation | yes | ✅ pass ↻ | 1 | 0.05s |
@@ -101,5 +101,15 @@
 | s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 15 | 40.44s |
 | s4 | `s4.su2_3forms_joint_carrier` | P4.3 | classification | yes | ✅ pass ↻ | 2 | 38.68s |
 | s4 | `s4.su2_4forms_hidden8` | P4.3 | classification | yes | ✅ pass ↻ | 2 | 25.14s |
+| s4 | `s4.su2_selection_table` | P4.3 | classification | yes | ✅ pass | 1 | 49.28s |
 | s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 15 | 24.27s |
 | lead | `lead.review_s4_ih_selection_face_su2` | P4.3 | review | no | ✅ pass ↻ | 13 | 280.1s |
+
+## Failures
+
+### `infra.team_structure` — fail (exit 1, run 49251090591)
+
+```
+VIOLATION: results/2026-12-14_s4_su2_selection_table/check.toml: gating checks must have timeout_seconds <= 300
+team structure: 8 lanes, 98 checks, 37 jobs, 1 violations
+```

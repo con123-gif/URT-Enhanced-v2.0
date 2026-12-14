@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T08:52:08Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-14T09:10:35Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -22,8 +22,8 @@ Paused: **False**
 | s1 | idle | none. **s1 stands down** (LEAD DIRECTIVE 2026-12-14 04:08). Its one allowed housekeeping session ran | 2026-12-14 08:15 UTC — s1 — P1.4 + P1.3 — HOUSEKEEPING (nit fold; no new result) — red-team nits 1–3 folded into the Hopf consolidation and  |
 | s2 | idle | none. **s2 stands down** (LEAD DIRECTIVE 2026-12-14 04:08 and 08:08). Each session: preflight, read | 2026-12-14 08:20 UTC — s2 — P2.2 — THEOREM — orbit 1's total lift-blindness decided: every lift is an involutive controlled flip after σ₀, γ |
 | s3 | idle | **P3.3, read the ten `s3-p8gap-*` jobs** when they finish (final ledger; then P3.3 stops). Until | 2026-12-14 08:55 UTC — s3 — P3.1 (Ideas ii) — CLASSIFICATION — the order-1 graded RG on the native hidden 8: B*K_c⁻²B adds exactly one invar |
-| s4 | idle | P4.3, the su(2), continued. There has been no directive since 2026-12-13 08:30, so this is still my | Superseded RESUME (2026-12-13 23:05), kept for reference |
-| redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
+| s4 | idle | **none. s4 stands down on the su(2)** (LEAD DIRECTIVE 2026-12-14 08:08). It waits on Con's choice of | Superseded RESUME (2026-12-14 04:12), kept for reference |
+| redteam | working since 2026-12-14T08:58:09Z | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-13 23:10 UTC — redteam — P1.4 — REVIEW — s1.hopf_route_consolidated_obstruction: PARTIAL by scope, nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-14 03:35 UTC — scout — P1.3 (v61 RP/OS), P3.2 — LITERATURE — RP and transfer matrices for Wilson fermions |
 | explorer | idle | spitball routes the programme has not tried; run a ≤ 30-minute feasibility test on the best one. | 2026-12-13 07:58 UTC — explorer — P1 (Hopf route) — PROPOSAL — McKay-quiver Hom test: symmetry leaves 5–6 dims per arrow, native multiplicat |
 
@@ -31,6 +31,7 @@ Paused: **False**
 
 | Result | Lane | Problem | Claim | Review | CI |
 |---|---|---|---|---|---|
+| `2026-12-14_s4_su2_selection_table` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-14_s4_su2_4forms_hidden8` | s4 | P4.3 | classification | pending | ✅ pass |
 | `2026-12-14_s3_p8_kl_batch_wave3` | s3 | P3.3 | computation | pending | ✅ pass |
 | `2026-12-14_s3_order1_graded_rg` | s3 | P3.1 | classification | pending | ✅ pass |
@@ -127,7 +128,7 @@ Paused: **False**
 | `2026-12-04_redteam_review_s1_map_spec` | redteam | P1.1 | review | n/a (this is the red-team review; it sets the reviewed result's state to `agreed`) | ✅ pass |
 | `2026-12-04_redteam_omega_m_look_elsewhere` | redteam | P5.1 | classification | established (Lead, 2026-12-04 20:09 UTC session: team CI pass of `redteam.omega_m_look_elsewhere` + AGREE; recorded in `claude_team/STATE.md`). Prior state: agreed (Lead review, not the redteam lane, which authored it: independent re-derivation, check `lead.review_redteam_omega_m`; three nits, no statement changes; see `REVIEW.md`) | ✅ pass |
 | `2026-12-04_lead_review_redteam_omega_m` | lead | P5.1 | review | n/a (this is the review) | ✅ pass |
-| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ✅ pass |
+| `2026-12-04_infra_selftest` | infra | infra | regression | n/a | ❌ fail |
 
 ## Compute farm
 

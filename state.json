@@ -1,5 +1,5 @@
 {
- "runs": 2186,
+ "runs": 2187,
  "passes": {
   "infra.team_structure": 2180,
   "s4.gl4_colour_closure": 23,
@@ -97,8 +97,9 @@
   "lead.review_s1_v61_charged_class_obstruction": 1,
   "s2.gate_a_orbit1_sector_balance": 2,
   "s3.p8_kl_batch_wave3": 1,
-  "s3.order1_graded_rg": 1
+  "s3.order1_graded_rg": 1,
+  "s4.su2_selection_table": 1
  },
- "last_verdict": "PASS",
- "last_time": "2026-12-14T08:52:08Z"
+ "last_verdict": "FAIL",
+ "last_time": "2026-12-14T09:10:35Z"
 }
