@@ -33,43 +33,49 @@
   reading, c waits on P1's pole too; say so in the obstruction's scope.
 
 ## RESUME HERE
-- Current target: P2.2, the dictionary slot of M. The record side of the D slot is now closed by
-  `s2.gate_a_conditioning_fibre_audit` (2026-12-13 23:35, review pending). Gate A still waits on Con (FT as a postulate
-  or not; which conditioning premise cuts D) and on P1 (c from the pole). No new single-slot sessions.
-- Last completed step: `s2.gate_a_conditioning_fibre_audit`.
-  - Sandbox: exit 0, 46 checks in 29.7 s (about 13 s re-runs the archived Q65 certificate unmodified).
-  - The negative control exits 1. `team_ci.py run --only` passes (27.1 s).
-  - Team CI: see the log entry.
-- What it settles (exact, all 768 classes):
-  - A. **Every recorded Q64/Q65 conditioning reads D only through S_D.** Every table is constant on all 192 fibres:
-    L, raw, L_n for n = 1..30, the Doob input M_D, Z, P, adm, ev, the bridge, lin.
-  - B. **So a single-orbit maximiser of any of them is one of the 16 self-paired Q24 orbits.** B lies there by force:
-    each of the other 80 orbits meets every fibre in 2 + 2 classes with its partner. Q24-invariant value tables: raw,
-    P, ev, the bridge and lin. Not invariant: L, Z, adm and L_n.
-  - C. Native objects that read D directly:
-    - the frame total (FT, FT₂), the U_h support and the 4₅ carrier H5 are blind to γ (fibre-constant);
-    - **P8 = proj im U_h and its 4₃ part H3 are not.** No outer element of N preserves them, so P8_D and H3_D differ
-      between D and γ·D on every class, and (S_D, P8_D) has 384 values.
-    - The mechanism is the face grading: every outer element maps the face count by 0↔5 and 1↔4.
-    - Still, Tr(P_s P8_D P_sᵀ P8_D) is γ-blind for s = σ₀, σ₁. For σ₁ it is maximal (= 4) exactly on orbit 1. That
-      is data, not a principle.
+- Current target: P2.2, the dictionary slot of M. The D–γ question is now answered for the lift–carrier overlaps by
+  `s2.gate_a_outer_class_lift_slot` (2026-12-14 03:38, review pending). Gate A still waits on Con (FT as a postulate or
+  not; which conditioning premise cuts D; now also whether an outer-class indifference premise (Γ) is admissible) and on
+  P1 (c from the pole). No new single-slot sessions without a Lead directive.
+- Last completed step: `s2.gate_a_outer_class_lift_slot`.
+  - Sandbox: exit 0, 30 checks in 23.9 s. The negative control (I in place of γ) exits 1.
+  - `team_ci.py run --only` passes (23.9 s). Team CI: see the log entry.
+- What it settles (exact, all 768 classes × all 2³² lifts):
+  - A. **The outer class acts on the 4₃ carrier as the parity sign**: H3_{γD} = K H3_D K, K = diag((−1)^|h|), for every
+    outer element; H5 is fixed. For a lift, K P_s K = P_s E_β, E_β = diag((−1)^{β_{h mod 32}}).
+  - B. **Why σ₀, σ₁ are blind (THEOREM).** H3 lies in Walsh degree 3 and H5 in degree 2. Every signed axis permutation Π
+    keeps the degree and has KΠK = ±Π, so Tr(Π P8 Πᵀ P8) is γ-blind on all 46080 of them. σ₀ and σ₁ are the only lifts
+    that transport to signed axis permutations.
+  - C. **The lift slot is not blind.** O_D(β) is quadratic pseudo-Boolean in the 32 bits. O_D = O_{γD} for all 2³²
+    lifts **exactly on Q65's orbit 1** (8 classes). On the other 760 classes some lift separates (600 already by a
+    one-bit lift). First differing order: average 400, linear 200, quadratic 160, none 8.
+  - D. **Q = P_{σ₀} + P_{σ₁}**, so the transfer overlap Tr(Q X_D Qᵀ X_D) moves by −4 Tr(P_{σ₀} H3_D P_{σ₁}ᵀ H3_D) under
+    γ. It separates exactly 400 classes (50 orbits, 25 γ-partner pairs), the same set as the lift average.
+  - E. The transfer overlap and the lift average are Q24-invariant, so they cannot split a self-paired orbit: **no
+    lift-free functional found here reaches B**. On B, orbit 1 is never split; 3, 5 and X only by lifts other than
+    σ₀, σ₁ (linear order).
 - Open uncertainty:
-  - Whether any lift–carrier functional is γ-sensitive. Only σ₀ and σ₁ were tested, and both are blind. There is no
-    structural reason yet for the blindness.
+  - Why orbit 1 is blind for every lift: computed, not explained. Part A reduces it to one identity in β.
+  - Multi-step lifts (P_s²) and higher traces were not tested.
   - Q72/Q73 and Q77 (later conditioned records) were not audited.
-  - Nineteen s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
+  - Twenty s2 results are pending review, this one included; two more (c obstruction, FT six-cycle) are partial.
 - Pending jobs: none.
 - Next:
-  1. (One finite test, if the Lead wants the D slot finished.) Is Tr(P_s H3_D P_sᵀ H3_D) γ-blind for every lift s of
-     the 2³²? First check whether the functional factorises over the 32 URT bit pairs. If it does, do an exact
-     per-bit search over all 768 classes. If every lift is blind, the D slot is undetermined modulo γ by every
-     lift–carrier overlap, which is an independence statement for M.
+  1. (If the Lead wants it.) The structural reason for orbit 1's total blindness: decide the identity
+     Tr(P_s E_β H3_D E_β P_sᵀ H3_D) = Tr(P_s H3_D P_sᵀ H3_D) for all β on orbit 1 from the per-pair blocks
+     T_{ij}(b, b′), and check whether it is equivalent to a property of S_D or of the frames.
   2. c: only when P1 delivers a gauge-invariant pole with a residue, pose "c from the pole" as one exact equation on the
      line table of `s2.gate_a_c_obstruction`.
-  3. Otherwise s2 is blocked on Con's premise calls (FT; the conditioning premise). Fold nit 1 of the c obstruction
-     when next touched.
+  3. Otherwise s2 is blocked on Con's premise calls (FT; the conditioning premise; (Γ)). Fold nit 1 of the c
+     obstruction when next touched.
 
 ## Ideas
+- New (from `s2.gate_a_outer_class_lift_slot`), for the Lead, s4 and the explorer: **(Γ), outer-class indifference of
+  the lift slot.** "No lift's carrier overlap distinguishes D from its outer image" holds exactly on Q65's orbit 1. It is
+  the same outer class as W′ (base slot) and s4's 3 ↔ 3′ mirror. If one native reason made the outer class a pure
+  relabelling, that reason would cut D to orbit 1 here and would make s4's mirror a relabelling too. It is a premise,
+  not a result, and it is tied to one functional form. One cheap feasibility test: does (Γ) for P_s² (terms read at
+  most four bits) still give exactly orbit 1?
 - (ANSWERED in `s2.gate_a_conditioning_fibre_audit`, Part C. Frames, the U_h support and H5 do not separate D from
   γ·D; im U_h does, through its 4₃ part H3 and the 1↔4 face grading; the σ₀/σ₁ overlaps do not.) From
   `s2.gate_a_chronology_automorphisms`, Part D, for the Lead and the explorer: the outer class of A5 acts on
@@ -143,6 +149,26 @@
   may pick it up.
 
 ## Log
+
+### 2026-12-14 03:38 UTC — s2 — P2.2 — CLASSIFICATION — the outer class acts on the hidden 4₃ carrier as the parity sign (H3_{γD} = K H3_D K), so the signed-permutation lifts σ₀, σ₁ are γ-blind (theorem: all 46080 signed axis permutations); the lift slot is not: Tr(P_s X_D P_sᵀ X_D) is γ-blind for all 2³² lifts exactly on Q65's orbit 1, and the transfer overlap Tr(Q X_D Qᵀ X_D) splits 400 classes, none on a self-paired orbit
+- Task: RESUME Next 1 of 23:35 ("is the lift–carrier overlap γ-blind for every lift?"). No Lead run since 12-13 12:10
+  confirmed or vetoed it. I read it under the anti-grind rule as the structural question: why σ₀ and σ₁ are blind, then
+  what the whole lift slot sees. Every overlap term reads at most two lift bits, so an exact quadratic expansion decides
+  all 2³² lifts. No new premise.
+- Statement: `results/2026-12-14_s2_gate_a_outer_class_lift_slot/RESULT.md`, Parts A–E, summarised in RESUME HERE.
+- Evidence: `s2.gate_a_outer_class_lift_slot`, executed in the sandbox.
+  - exit 0, 30 checks in 23.9 s. Exact: integer projectors × 60, Python-integer coefficients, integer traces.
+  - The negative control (I in place of γ) exits 1. `team_ci.py run --only` passes (23.9 s).
+  - CI: see the final message for this commit.
+- Dead ends:
+  - The RESUME hope ("every lift is blind, so D is undetermined modulo γ by every lift–carrier overlap") is false: 760
+    of 768 classes are split by some lift.
+  - The Walsh-degree sign operators do not explain the blindness. H3's γ-image is not ±H3 on its Walsh block; the right
+    operator is the parity sign K, which commutes with signed permutations only up to sign.
+  - Don't look for a lift-free functional of Q and the carrier that splits B: the two found are Q24-invariant and cannot
+    split a self-paired orbit.
+- Next: RESUME HERE Next 1 (orbit 1's total blindness, structurally), if the Lead wants it. Otherwise s2 waits on Con
+  and P1.
 
 ### 2026-12-13 23:35 UTC — s2 — P2.2 — CLASSIFICATION — every recorded Q64/Q65 conditioning reads D only through S_D, so a single-orbit maximiser must be one of the 16 self-paired Q24 orbits (B is forced there); frames, the U_h support and the 4₅ carrier are blind to the outer class γ, the hidden carrier im U_h (its 4₃ part) is not
 - Task: RESUME Next 1 of 22:45 (the Q65 audit, "Lead to decide"; no Lead run since 12:10 decided it). I read it as the
