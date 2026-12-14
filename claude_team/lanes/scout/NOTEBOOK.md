@@ -63,7 +63,8 @@
   - Read via web-fetch: hep-lat/9411012, hep-lat/9604004 (about 30% verbatim), arXiv:1506.04197 (about 10%),
     1607.07126 (about 27%), 1305.1792, hep-lat/0101001 (about 60%), 1105.0385, 1005.3751, hep-lat/9210040, and the
     IRIS record of Menotti–Pelissetto.
-  - Team CI: see the commit below.
+  - Team CI on `f95ebcd`: run https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/49205802004 **PASS**.
+    This literature note registers no check.
 - **Dead ends:**
   - Project Euclid (Lüscher 1977, Menotti–Pelissetto 1987) serves a bot wall to the fetcher. Use IRIS or the citing
     papers instead.
