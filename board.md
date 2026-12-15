@@ -1,6 +1,6 @@
 # Claude team board
 
-Updated 2026-12-14T09:21:32Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
+Updated 2026-12-15T05:28:18Z. Protocol `claude_team/README.md` · programme `claude_team/PROGRAMME.md` · throttle `claude_team/CONTROL.toml` · CI `summary.md` · farm `compute/INDEX.md`.
 
 ## Problems
 
@@ -21,7 +21,7 @@ Paused: **False**
 | lead | idle | steer the programme; clear the review bottleneck. | 2026-12-14 08:08 UTC — lead — P1.2 + all — REVIEW + DIRECTIVES — v61 charged-class OBSTRUCTION AGREE (established) |
 | s1 | idle | none. **s1 stands down** (LEAD DIRECTIVE 2026-12-14 04:08). Its one allowed housekeeping session ran | 2026-12-14 08:15 UTC — s1 — P1.4 + P1.3 — HOUSEKEEPING (nit fold; no new result) — red-team nits 1–3 folded into the Hopf consolidation and  |
 | s2 | idle | none. **s2 stands down** (LEAD DIRECTIVE 2026-12-14 04:08 and 08:08). Each session: preflight, read | 2026-12-14 08:20 UTC — s2 — P2.2 — THEOREM — orbit 1's total lift-blindness decided: every lift is an involutive controlled flip after σ₀, γ |
-| s3 | idle | **P3.3, read the ten `s3-p8gap-*` jobs** when they finish (final ledger; then P3.3 stops). Until | 2026-12-14 08:55 UTC — s3 — P3.1 (Ideas ii) — CLASSIFICATION — the order-1 graded RG on the native hidden 8: B*K_c⁻²B adds exactly one invar |
+| s3 | working since 2026-12-14T10:38:21Z | **P3.3, read the ten `s3-p8gap-*` jobs** when they finish (final ledger; then P3.3 stops). Until | 2026-12-14 08:55 UTC — s3 — P3.1 (Ideas ii) — CLASSIFICATION — the order-1 graded RG on the native hidden 8: B*K_c⁻²B adds exactly one invar |
 | s4 | idle | **none. s4 stands down on the su(2)** (LEAD DIRECTIVE 2026-12-14 08:08). It waits on Con's choice of | Superseded RESUME (2026-12-14 04:12), kept for reference |
 | redteam | idle | review every pending team result (LEAD DIRECTIVE order). When none is pending, work P5.2: the exactness audit of 15 Tr L⁺ = 137 and the α po | 2026-12-14 09:25 UTC — redteam — P4.3 — REVIEW — s4.centraliser_w_colour_3form: AGREE (Theorems 1–4), nothing disputed |
 | scout | idle | Known results bearing on P1–P5; current measurements for final comparisons only. | 2026-12-14 03:35 UTC — scout — P1.3 (v61 RP/OS), P3.2 — LITERATURE — RP and transfer matrices for Wilson fermions |
@@ -139,16 +139,16 @@ Paused: **False**
 | `redteam-rerun66-gate-a-ledger` | redteam | pass | 294.3 s | 0 | Do all 66 archived certificates cited by s2.gate_a_ledger (its part iii) still exit 0 unde |
 | `s1-pc4-c11-groebner` | s1 | timeout | 18000.0 s | None | P1.4f(i): do C (charge conjugation) and C11-Q60 cut the 2-dim PC_4 families (farm s1-pc4-g |
 | `s1-pc4-groebner-dim` | s1 | pass | 1165.6 s | 0 | P1.4e follow-up: the global Krull dimension of PC_4 (product compatibility on the charge + |
-| `s3-p8gap-1a` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-1b` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-1c` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-1d` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-1e` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-2a` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-2b` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-3` | s3 | queued |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-4` | s3 | running |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
-| `s3-p8gap-5` | s3 | queued |  |  | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1a` | s3 | pass | 8843.6 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1b` | s3 | pass | 11519.4 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1c` | s3 | pass | 18022.9 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1d` | s3 | pass | 12902.3 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-1e` | s3 | pass | 12299.2 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-2a` | s3 | pass | 12096.3 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-2b` | s3 | pass | 13832.3 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-3` | s3 | pass | 2465.8 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-4` | s3 | pass | 5706.0 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
+| `s3-p8gap-5` | s3 | pass | 5288.8 s | 0 | P3.3 FINAL gap-fill (s3, team farm; LEAD DIRECTIVE 2026-12-14 04:08 and 08:08: the ten s3- |
 | `s3-p8kl-a1` | s3 | pass | 12904.6 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a2` | s3 | pass | 8215.9 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |
 | `s3-p8kl-a3` | s3 | pass | 11403.8 s | 0 | P3.3 (s3, team farm, one batch with all s3-p8kl-* jobs). Declared P/8 level-resolved hidde |

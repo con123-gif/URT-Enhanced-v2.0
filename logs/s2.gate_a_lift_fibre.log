@@ -1,5 +1,5 @@
 Part A — archived Q65 (re-executes Q64 and Q61), unmodified
-  Q65 executed unmodified, all its assertions passed (11.7 s)
+  Q65 executed unmodified, all its assertions passed (11.8 s)
 Part B — per-block reduction of every archived lift principle
   B: Lik (raw, cond, L_n, Doob, bridge, Bayes mode, admissibility-as-data posterior mode) = per-block ad vs bc; Lin = a+d vs b+c; U = per-block support condition; all cross-checked against Q64's optimiser
 Part C — CLASSIFICATION: Sigma_b under every conjunction of {Lik, Lin, C3, Fix, U}
