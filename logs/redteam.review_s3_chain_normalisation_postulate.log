@@ -1,4 +1,4 @@
-redteam.review_s3_chain_normalisation_postulate: all 81 checks pass (12.3 s).
+redteam.review_s3_chain_normalisation_postulate: all 81 checks pass (12.1 s).
 Re-derived independently: A1 (768 classes, exhaustive + 2-transitivity proof), A2 (scaling lemma, d_n),
 B (kappa_J = 60|alpha|^2, arb), C (E3K/E5K symbolic on exact invariant subspaces + full-space flint solves;
 profiles disjoint at all 24 modes; table), D1 (R3 range, 16/8), D3 (Gbar(1) = Abar, c = 60).
