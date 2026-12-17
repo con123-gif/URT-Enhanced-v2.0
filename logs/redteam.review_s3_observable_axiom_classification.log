@@ -39,5 +39,5 @@ F. h_eff(c) on the selected orbit 1
   ok   strictly increasing on c >= 0 (dh/dc numerator 4017816*c**4 + 193881600*c**3 + 3505075200*c**2 + 28134604800*c + 84602880000 has positive coefficients); h_eff(0) = 288/17
   ok   at c = 1 (the 2026-11-10 Kbar) the selected-orbit value is 5272488/287291 ~ 18.352, not the archived 18.575
 
-34 checks passed, 0 failed (6.7 s)
+34 checks passed, 0 failed (6.6 s)
 REVIEW CERTIFICATE PASSED: s3.observable_axiom_classification statement re-derived (see REVIEW.md for the nits)

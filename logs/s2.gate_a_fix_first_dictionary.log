@@ -54,6 +54,6 @@ SUMMARY  THEOREM: every Fix-first winner is an exceptional orbit carrying its ow
 SUMMARY  orbit X (no C3 lift, 16 tied lifts) wins nothing once the lift is <I,R,S>-fixed.
 SUMMARY  orbit 4 (the new branch): gap(K_c) = c for all c > 0; source-pole collisions at c = 120/17, 120/11;
 SUMMARY  source weights (4,2,2,0) on all 8 classes. Under Fix-first, (4,2,2,0) holds on branches 1 and 4.
-total 50.9 s
+total 50.8 s
 
 PASS (Fix-first dictionary selection classified as stated)

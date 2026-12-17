@@ -1,107 +1,107 @@
 # Claude team CI — ✅ PASS
 
-2026-12-17T21:09:01Z · [run 50157885981](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/50157885981) · `a92d4ed` · push · checkpoint #2221
+2026-12-17T21:32:49Z · [run 50160369793](https://github.com/con123-gif/URT-Enhanced-v2.0/actions/runs/50160369793) · `a92d4ed` · schedule · checkpoint #2222
 
-99 checks · 1 run now · 99 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
+99 checks · 99 run now · 99 passing · 0 gating not passing · 0 registry problems · ↻ = status carried from an earlier run
 
 | Lane | Check | Problem | Claim | Gating | Status | Passing runs | Wall |
 |---|---|---|---|---|---|---|---|
-| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2214 | 0.04s |
-| lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass ↻ | 27 | 0.71s |
-| lead | `lead.review_s1_v61_charged_class_obstruction` | P1.2 | review | yes | ✅ pass ↻ | 8 | 0.36s |
-| lead | `lead.review_s1_v61_ptie_transfer_matrix` | P1.3 | review | yes | ✅ pass ↻ | 9 | 4.82s |
-| lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass ↻ | 10 | 5.07s |
-| lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass ↻ | 10 | 43.33s |
-| lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass ↻ | 22 | 2.28s |
-| lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass ↻ | 20 | 5.85s |
-| lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass ↻ | 22 | 6.43s |
-| redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass ↻ | 30 | 0.15s |
-| redteam | `redteam.review_s1_hopf_route_consolidated_obstruction` | P1.4 | review | yes | ✅ pass ↻ | 9 | 1.07s |
-| redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass ↻ | 27 | 0.47s |
-| redteam | `redteam.review_s1_v61_chain` | P1.2 | review | yes | ✅ pass ↻ | 20 | 9.43s |
-| redteam | `redteam.review_s2_gate_a_ledger` | P2.1 | review | yes | ✅ pass ↻ | 16 | 10.61s |
-| redteam | `redteam.review_s3_chain_normalisation_postulate` | P3.2d | review | yes | ✅ pass ↻ | 10 | 10.0s |
-| redteam | `redteam.review_s3_observable_axiom_classification` | P3.1 | review | yes | ✅ pass ↻ | 21 | 7.03s |
-| redteam | `redteam.review_s4_centraliser_w_colour_3form` | P4.3 | review | yes | ✅ pass ↻ | 8 | 35.5s |
-| redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass ↻ | 29 | 4.81s |
-| s1 | `s1.hopf_c11_frame_section_scale` | P1.4c | obstruction | yes | ✅ pass ↻ | 22 | 29.44s |
-| s1 | `s1.hopf_c4_native_lines_j_weights` | P1.4b | lemma | yes | ✅ pass ↻ | 22 | 6.5s |
-| s1 | `s1.hopf_c_product_compatibility` | P1.4d | obstruction | yes | ✅ pass ↻ | 22 | 19.19s |
-| s1 | `s1.hopf_central_element_c10` | P1.4i | obstruction | yes | ✅ pass ↻ | 21 | 2.57s |
-| s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass ↻ | 22 | 1.58s |
-| s1 | `s1.hopf_fibre_star_c3` | P1.4f | classification | yes | ✅ pass ↻ | 21 | 141.7s |
-| s1 | `s1.hopf_general_lift_pc` | P1.4e | classification | yes | ✅ pass ↻ | 20 | 139.02s |
-| s1 | `s1.hopf_h64_cap_degree1` | P1.4k | classification | yes | ✅ pass ↻ | 10 | 4.6s |
-| s1 | `s1.hopf_h64_weight_classes` | P1.4j | classification | yes | ✅ pass ↻ | 10 | 3.23s |
-| s1 | `s1.hopf_joined_c10_c12_c13` | P1.4h | obstruction | yes | ✅ pass ↻ | 21 | 7.7s |
-| s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass ↻ | 21 | 1.43s |
-| s1 | `s1.hopf_peter_weyl_15_sector` | P1.4 | classification | yes | ✅ pass ↻ | 11 | 4.43s |
-| s1 | `s1.hopf_route_consolidated_obstruction` | P1.4 | obstruction | yes | ✅ pass ↻ | 14 | 18.09s |
-| s1 | `s1.hopf_y1_sheet_isomorphism` | P1.4 | lemma | yes | ✅ pass ↻ | 11 | 2.86s |
-| s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass ↻ | 32 | 31.17s |
-| s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass ↻ | 30 | 2.24s |
-| s1 | `s1.v61_c11_source_scale` | P1.3 | obstruction | yes | ✅ pass ↻ | 22 | 12.41s |
-| s1 | `s1.v61_charged_class_obstruction` | P1.2 | obstruction | yes | ✅ pass ↻ | 11 | 1.23s |
-| s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass ↻ | 30 | 25.95s |
-| s1 | `s1.v61_os_single_pole_clock` | P1.3 | classification | yes | ✅ pass ↻ | 24 | 15.85s |
-| s1 | `s1.v61_ptie_full_link_rp` | P1.3 | theorem | yes | ✅ pass ↻ | 10 | 15.89s |
-| s1 | `s1.v61_ptie_transfer_matrix` | P1.3 | theorem | yes | ✅ pass ↻ | 13 | 4.07s |
-| s1 | `s1.v61_ptie_whole_lattice_rp` | P1.3 | theorem | yes | ✅ pass ↻ | 10 | 9.0s |
-| s1 | `s1.v61_route_consolidated_obstruction` | P1.3 | obstruction | yes | ✅ pass ↻ | 10 | 36.31s |
-| s1 | `s1.v61_site_matter_factor` | P1.2 | classification | yes | ✅ pass ↻ | 31 | 6.18s |
-| s1 | `s1.v61_t_tie_holonomy_pole` | P1.3 | classification | yes | ✅ pass ↻ | 30 | 21.46s |
-| s1 | `s1.v61_tied_link_rp` | P1.3 | classification | yes | ✅ pass ↻ | 23 | 2.29s |
-| s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass ↻ | 31 | 23.58s |
-| s2 | `s2.gate_a_base_slot_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 10 | 25.04s |
-| s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 30 | 37.78s |
-| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass ↻ | 22 | 87.55s |
-| s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass ↻ | 22 | 8.17s |
-| s2 | `s2.gate_a_chronology_automorphisms` | P2.2 | classification | yes | ✅ pass ↻ | 9 | 92.81s |
-| s2 | `s2.gate_a_conditioning_fibre_audit` | P2.2 | classification | yes | ✅ pass ↻ | 9 | 31.25s |
-| s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass ↻ | 21 | 17.32s |
-| s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass ↻ | 29 | 51.15s |
-| s2 | `s2.gate_a_frame_rule` | P2.3 | classification | yes | ✅ pass ↻ | 20 | 22.75s |
-| s2 | `s2.gate_a_ft2_not_rho2_symmetry` | P2.2 | obstruction | yes | ✅ pass ↻ | 11 | 39.58s |
-| s2 | `s2.gate_a_ft_native_six_cycle` | P2.3 | obstruction | yes | ✅ pass ↻ | 12 | 1.57s |
-| s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass ↻ | 28 | 55.31s |
-| s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass ↻ | 35 | 38.5s |
-| s2 | `s2.gate_a_lift_covariance_all_lifts` | P2.2 | classification | yes | ✅ pass ↻ | 9 | 19.56s |
-| s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass ↻ | 21 | 12.66s |
-| s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass ↻ | 30 | 28.08s |
-| s2 | `s2.gate_a_moduli_space` | P2.2 | classification | yes | ✅ pass ↻ | 11 | 17.74s |
-| s2 | `s2.gate_a_orbit1_sector_balance` | P2.2 | theorem | yes | ✅ pass ↻ | 9 | 9.95s |
-| s2 | `s2.gate_a_outer_class_lift_slot` | P2.2 | classification | yes | ✅ pass ↻ | 9 | 27.07s |
-| s2 | `s2.gate_a_sigma_principles` | P2.3 | obstruction | yes | ✅ pass ↻ | 21 | 36.1s |
-| s2 | `s2.gate_a_soft_lines_hecke` | P2.3 | classification | yes | ✅ pass ↻ | 20 | 19.49s |
-| s2 | `s2.gate_a_source_direction_range` | P2.3 | obstruction | yes | ✅ pass ↻ | 22 | 3.15s |
-| s2 | `s2.gate_a_static_mode_orbits` | P2.3 | classification | yes | ✅ pass ↻ | 22 | 40.26s |
-| s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass ↻ | 27 | 22.24s |
-| s3 | `s3.chain_normalisation_postulate` | P3.2d | obstruction | yes | ✅ pass ↻ | 21 | 8.5s |
-| s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass ↻ | 28 | 1.82s |
-| s3 | `s3.joint_clock_history_defect` | P3.2c | obstruction | yes | ✅ pass ↻ | 21 | 2.19s |
-| s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass ↻ | 22 | 1.31s |
-| s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass ↻ | 31 | 3.76s |
-| s3 | `s3.order1_graded_rg` | P3.1 | classification | yes | ✅ pass ↻ | 8 | 3.04s |
-| s3 | `s3.p8_kl_batch_wave1` | P3.3 | computation | yes | ✅ pass ↻ | 9 | 0.06s |
-| s3 | `s3.p8_kl_batch_wave2` | P3.3 | computation | yes | ✅ pass ↻ | 10 | 0.07s |
-| s3 | `s3.p8_kl_batch_wave3` | P3.3 | computation | yes | ✅ pass ↻ | 8 | 0.07s |
-| s3 | `s3.p8_kl_slab_farm_batch` | P3.3 | computation | yes | ✅ pass ↻ | 10 | 0.04s |
-| s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass ↻ | 27 | 12.92s |
-| s3 | `s3.urt_step_clock_kinetic` | P3.2b | obstruction | yes | ✅ pass ↻ | 21 | 0.99s |
-| s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass ↻ | 31 | 23.44s |
-| s4 | `s4.a5_stable_su3_census` | P4.3 | classification | yes | ✅ pass ↻ | 24 | 12.7s |
-| s4 | `s4.centraliser_w_colour_3form` | P4.3 | classification | yes | ✅ pass ↻ | 11 | 25.85s |
-| s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 30 | 0.92s |
-| s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass ↻ | 28 | 1.97s |
-| s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass ↻ | 30 | 1.63s |
-| s4 | `s4.ih_selection_face_su2` | P4.3 | classification | yes | ✅ pass ↻ | 25 | 3.81s |
-| s4 | `s4.native_3forms_colour_pencil` | P4.3 | classification | yes | ✅ pass ↻ | 11 | 30.69s |
-| s4 | `s4.p43_generation_consolidated` | P4.3 | obstruction | yes | ✅ pass ↻ | 9 | 43.65s |
-| s4 | `s4.pencil_generation_with_w` | P4.3 | classification | yes | ✅ pass ↻ | 20 | 12.91s |
-| s4 | `s4.pencil_jump_algebras` | P4.3 | classification | yes | ✅ pass ↻ | 21 | 7.8s |
-| s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 22 | 50.54s |
-| s4 | `s4.su2_3forms_joint_carrier` | P4.3 | classification | yes | ✅ pass ↻ | 9 | 31.94s |
-| s4 | `s4.su2_4forms_hidden8` | P4.3 | classification | yes | ✅ pass ↻ | 9 | 26.05s |
-| s4 | `s4.su2_selection_table` | P4.3 | classification | yes | ✅ pass ↻ | 9 | 70.97s |
-| s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass ↻ | 22 | 40.15s |
-| lead | `lead.review_s4_ih_selection_face_su2` | P4.3 | review | no | ✅ pass ↻ | 20 | 283.63s |
+| infra | `infra.team_structure` | infra | regression | yes | ✅ pass | 2215 | 0.04s |
+| lead | `lead.review_redteam_omega_m` | P5.1 | review | yes | ✅ pass | 28 | 0.73s |
+| lead | `lead.review_s1_v61_charged_class_obstruction` | P1.2 | review | yes | ✅ pass | 9 | 0.35s |
+| lead | `lead.review_s1_v61_ptie_transfer_matrix` | P1.3 | review | yes | ✅ pass | 10 | 4.82s |
+| lead | `lead.review_s2_ft_native_six_cycle` | P2.3 | review | yes | ✅ pass | 11 | 4.78s |
+| lead | `lead.review_s2_gate_a_c_obstruction` | P2.3 | review | yes | ✅ pass | 11 | 42.58s |
+| lead | `lead.review_s4_a5_brackets` | P4.2 | review | yes | ✅ pass | 23 | 2.39s |
+| lead | `lead.review_s4_a5_stable_su3_census` | P4.3 | review | yes | ✅ pass | 21 | 5.85s |
+| lead | `lead.review_s4_face_hodge` | P4.3 | review | yes | ✅ pass | 23 | 5.89s |
+| redteam | `redteam.omega_m_look_elsewhere` | P5.1 | classification | yes | ✅ pass | 31 | 0.15s |
+| redteam | `redteam.review_s1_hopf_route_consolidated_obstruction` | P1.4 | review | yes | ✅ pass | 10 | 1.11s |
+| redteam | `redteam.review_s1_map_spec` | P1.1 | review | yes | ✅ pass | 28 | 0.47s |
+| redteam | `redteam.review_s1_v61_chain` | P1.2 | review | yes | ✅ pass | 21 | 7.19s |
+| redteam | `redteam.review_s2_gate_a_ledger` | P2.1 | review | yes | ✅ pass | 17 | 10.29s |
+| redteam | `redteam.review_s3_chain_normalisation_postulate` | P3.2d | review | yes | ✅ pass | 11 | 9.86s |
+| redteam | `redteam.review_s3_observable_axiom_classification` | P3.1 | review | yes | ✅ pass | 22 | 7.03s |
+| redteam | `redteam.review_s4_centraliser_w_colour_3form` | P4.3 | review | yes | ✅ pass | 9 | 30.74s |
+| redteam | `redteam.review_s4_gl4_colour_closure` | P4.1 | review | yes | ✅ pass | 30 | 4.81s |
+| s1 | `s1.hopf_c11_frame_section_scale` | P1.4c | obstruction | yes | ✅ pass | 23 | 27.79s |
+| s1 | `s1.hopf_c4_native_lines_j_weights` | P1.4b | lemma | yes | ✅ pass | 23 | 6.53s |
+| s1 | `s1.hopf_c_product_compatibility` | P1.4d | obstruction | yes | ✅ pass | 23 | 15.69s |
+| s1 | `s1.hopf_central_element_c10` | P1.4i | obstruction | yes | ✅ pass | 22 | 2.59s |
+| s1 | `s1.hopf_eigen15_a5_type` | P1.4a | lemma | yes | ✅ pass | 23 | 1.55s |
+| s1 | `s1.hopf_fibre_star_c3` | P1.4f | classification | yes | ✅ pass | 22 | 142.25s |
+| s1 | `s1.hopf_general_lift_pc` | P1.4e | classification | yes | ✅ pass | 21 | 110.74s |
+| s1 | `s1.hopf_h64_cap_degree1` | P1.4k | classification | yes | ✅ pass | 11 | 4.58s |
+| s1 | `s1.hopf_h64_weight_classes` | P1.4j | classification | yes | ✅ pass | 11 | 3.09s |
+| s1 | `s1.hopf_joined_c10_c12_c13` | P1.4h | obstruction | yes | ✅ pass | 22 | 8.08s |
+| s1 | `s1.hopf_pc4_c_real_points` | P1.4g | obstruction | yes | ✅ pass | 22 | 1.15s |
+| s1 | `s1.hopf_peter_weyl_15_sector` | P1.4 | classification | yes | ✅ pass | 12 | 4.43s |
+| s1 | `s1.hopf_route_consolidated_obstruction` | P1.4 | obstruction | yes | ✅ pass | 15 | 17.8s |
+| s1 | `s1.hopf_y1_sheet_isomorphism` | P1.4 | lemma | yes | ✅ pass | 12 | 2.81s |
+| s1 | `s1.map_spec` | P1.1 | lemma | yes | ✅ pass | 33 | 27.86s |
+| s1 | `s1.v61_all_ties_reduced_norm` | P1.3 | classification | yes | ✅ pass | 31 | 2.22s |
+| s1 | `s1.v61_c11_source_scale` | P1.3 | obstruction | yes | ✅ pass | 23 | 12.18s |
+| s1 | `s1.v61_charged_class_obstruction` | P1.2 | obstruction | yes | ✅ pass | 12 | 1.25s |
+| s1 | `s1.v61_link_dressed_deformations` | P1.2b | classification | yes | ✅ pass | 31 | 20.79s |
+| s1 | `s1.v61_os_single_pole_clock` | P1.3 | classification | yes | ✅ pass | 25 | 15.29s |
+| s1 | `s1.v61_ptie_full_link_rp` | P1.3 | theorem | yes | ✅ pass | 11 | 15.38s |
+| s1 | `s1.v61_ptie_transfer_matrix` | P1.3 | theorem | yes | ✅ pass | 14 | 4.09s |
+| s1 | `s1.v61_ptie_whole_lattice_rp` | P1.3 | theorem | yes | ✅ pass | 11 | 7.44s |
+| s1 | `s1.v61_route_consolidated_obstruction` | P1.3 | obstruction | yes | ✅ pass | 11 | 35.51s |
+| s1 | `s1.v61_site_matter_factor` | P1.2 | classification | yes | ✅ pass | 32 | 6.12s |
+| s1 | `s1.v61_t_tie_holonomy_pole` | P1.3 | classification | yes | ✅ pass | 31 | 21.98s |
+| s1 | `s1.v61_tied_link_rp` | P1.3 | classification | yes | ✅ pass | 24 | 1.88s |
+| s1 | `s1.v61_wilson_family_pole` | P1.3 | classification | yes | ✅ pass | 32 | 23.14s |
+| s2 | `s2.gate_a_base_slot_obstruction` | P2.3 | obstruction | yes | ✅ pass | 11 | 24.36s |
+| s2 | `s2.gate_a_c_fibre` | P2.2 | classification | yes | ✅ pass | 31 | 37.89s |
+| s2 | `s2.gate_a_c_obstruction` | P2.3 | obstruction | yes | ✅ pass | 23 | 77.37s |
+| s2 | `s2.gate_a_c_structure` | P2.3 | obstruction | yes | ✅ pass | 23 | 7.98s |
+| s2 | `s2.gate_a_chronology_automorphisms` | P2.2 | classification | yes | ✅ pass | 10 | 91.06s |
+| s2 | `s2.gate_a_conditioning_fibre_audit` | P2.2 | classification | yes | ✅ pass | 10 | 31.48s |
+| s2 | `s2.gate_a_dark_line_types` | P2.3 | classification | yes | ✅ pass | 22 | 15.4s |
+| s2 | `s2.gate_a_fix_first_dictionary` | P2.2 | classification | yes | ✅ pass | 30 | 50.96s |
+| s2 | `s2.gate_a_frame_rule` | P2.3 | classification | yes | ✅ pass | 21 | 21.59s |
+| s2 | `s2.gate_a_ft2_not_rho2_symmetry` | P2.2 | obstruction | yes | ✅ pass | 12 | 39.98s |
+| s2 | `s2.gate_a_ft_native_six_cycle` | P2.3 | obstruction | yes | ✅ pass | 13 | 1.52s |
+| s2 | `s2.gate_a_independence` | P2.2 | theorem | yes | ✅ pass | 29 | 54.26s |
+| s2 | `s2.gate_a_ledger` | P2.1 | classification | yes | ✅ pass | 36 | 36.63s |
+| s2 | `s2.gate_a_lift_covariance_all_lifts` | P2.2 | classification | yes | ✅ pass | 10 | 20.0s |
+| s2 | `s2.gate_a_lift_criterion` | P2.3 | obstruction | yes | ✅ pass | 22 | 11.4s |
+| s2 | `s2.gate_a_lift_fibre` | P2.2 | classification | yes | ✅ pass | 31 | 28.01s |
+| s2 | `s2.gate_a_moduli_space` | P2.2 | classification | yes | ✅ pass | 12 | 16.93s |
+| s2 | `s2.gate_a_orbit1_sector_balance` | P2.2 | theorem | yes | ✅ pass | 10 | 9.81s |
+| s2 | `s2.gate_a_outer_class_lift_slot` | P2.2 | classification | yes | ✅ pass | 10 | 24.32s |
+| s2 | `s2.gate_a_sigma_principles` | P2.3 | obstruction | yes | ✅ pass | 22 | 35.87s |
+| s2 | `s2.gate_a_soft_lines_hecke` | P2.3 | classification | yes | ✅ pass | 21 | 18.64s |
+| s2 | `s2.gate_a_source_direction_range` | P2.3 | obstruction | yes | ✅ pass | 23 | 2.89s |
+| s2 | `s2.gate_a_static_mode_orbits` | P2.3 | classification | yes | ✅ pass | 23 | 32.12s |
+| s2 | `s2.gate_a_symmetry_sweep` | P2.3 | theorem | yes | ✅ pass | 28 | 21.8s |
+| s3 | `s3.chain_normalisation_postulate` | P3.2d | obstruction | yes | ✅ pass | 22 | 7.84s |
+| s3 | `s3.channel_resolved_susceptibility` | P3.1 | classification | yes | ✅ pass | 29 | 1.91s |
+| s3 | `s3.joint_clock_history_defect` | P3.2c | obstruction | yes | ✅ pass | 22 | 1.68s |
+| s3 | `s3.no_native_scale_label` | P3.2 | obstruction | yes | ✅ pass | 23 | 1.27s |
+| s3 | `s3.observable_axiom_classification` | P3.1 | classification | yes | ✅ pass | 32 | 3.52s |
+| s3 | `s3.order1_graded_rg` | P3.1 | classification | yes | ✅ pass | 9 | 3.29s |
+| s3 | `s3.p8_kl_batch_wave1` | P3.3 | computation | yes | ✅ pass | 10 | 0.04s |
+| s3 | `s3.p8_kl_batch_wave2` | P3.3 | computation | yes | ✅ pass | 11 | 0.07s |
+| s3 | `s3.p8_kl_batch_wave3` | P3.3 | computation | yes | ✅ pass | 9 | 0.07s |
+| s3 | `s3.p8_kl_slab_farm_batch` | P3.3 | computation | yes | ✅ pass | 11 | 0.07s |
+| s3 | `s3.rho_dictionary_census` | P3.1 | classification | yes | ✅ pass | 28 | 10.37s |
+| s3 | `s3.urt_step_clock_kinetic` | P3.2b | obstruction | yes | ✅ pass | 22 | 0.96s |
+| s4 | `s4.a5_brackets_jacobi` | P4.2 | classification | yes | ✅ pass | 32 | 22.86s |
+| s4 | `s4.a5_stable_su3_census` | P4.3 | classification | yes | ✅ pass | 25 | 12.9s |
+| s4 | `s4.centraliser_w_colour_3form` | P4.3 | classification | yes | ✅ pass | 12 | 21.7s |
+| s4 | `s4.face_circulation_lie_algebras` | P4.3 | classification | yes | ✅ pass | 31 | 0.93s |
+| s4 | `s4.face_hodge_complex_structure` | P4.3 | classification | yes | ✅ pass | 29 | 1.9s |
+| s4 | `s4.gl4_colour_closure` | P4.1 | classification | yes | ✅ pass | 31 | 1.6s |
+| s4 | `s4.ih_selection_face_su2` | P4.3 | classification | yes | ✅ pass | 26 | 3.05s |
+| s4 | `s4.native_3forms_colour_pencil` | P4.3 | classification | yes | ✅ pass | 12 | 30.09s |
+| s4 | `s4.p43_generation_consolidated` | P4.3 | obstruction | yes | ✅ pass | 10 | 41.03s |
+| s4 | `s4.pencil_generation_with_w` | P4.3 | classification | yes | ✅ pass | 21 | 13.28s |
+| s4 | `s4.pencil_jump_algebras` | P4.3 | classification | yes | ✅ pass | 22 | 5.84s |
+| s4 | `s4.pencil_stabiliser` | P4.3 | obstruction | yes | ✅ pass | 23 | 49.76s |
+| s4 | `s4.su2_3forms_joint_carrier` | P4.3 | classification | yes | ✅ pass | 10 | 30.07s |
+| s4 | `s4.su2_4forms_hidden8` | P4.3 | classification | yes | ✅ pass | 10 | 26.5s |
+| s4 | `s4.su2_selection_table` | P4.3 | classification | yes | ✅ pass | 10 | 56.26s |
+| s4 | `s4.vc_full_family_stabiliser` | P4.3 | obstruction | yes | ✅ pass | 23 | 39.25s |
+| lead | `lead.review_s4_ih_selection_face_su2` | P4.3 | review | no | ✅ pass | 21 | 277.81s |
