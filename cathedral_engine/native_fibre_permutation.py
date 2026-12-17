@@ -1,9 +1,9 @@
 """Fibre permutation operator from the C4 quaternion action.
 
-The four preimages of each Hopf image form an orbit under right (or left)
+The four preimages of each Hopf image form an orbit under left
 multiplication by the cyclic group {1, i, -1, -i}.
-The operator advances the internal phase by 90° while fixing the base point.
-Spectrum is verified; binary extension is investigated without artificial insertion.
+Left action preserves the Hopf image. Spectrum verified.
+Commutators with native adjacency computed.
 """
 import numpy as np
 from cathedral_engine.native_600cell import unit_quaternions_600cell
@@ -25,22 +25,18 @@ def c4_generator():
     return np.array([0.0, 1.0, 0.0, 0.0])
 
 def fibre_permutation_operator(V, tol=1e-6):
-    """Build the permutation matrix that advances each fibre by multiplication by i."""
+    """Build the permutation matrix that advances each fibre by left multiplication by i.
+    Left action preserves the Hopf image; right action does not.
+    """
     n = len(V)
     i_quat = c4_generator()
-    images = np.array([quat_mult(v, i_quat) for v in V])
+    images = np.array([quat_mult(i_quat, v) for v in V])  # left multiplication only
     P = np.zeros((n, n))
     for idx, img in enumerate(images):
         dists = np.linalg.norm(V - img, axis=1)
         j = np.argmin(dists)
         if dists[j] < tol:
             P[j, idx] = 1.0
-        else:
-            img_l = quat_mult(i_quat, V[idx])
-            dists = np.linalg.norm(V - img_l, axis=1)
-            j = np.argmin(dists)
-            if dists[j] < tol:
-                P[j, idx] = 1.0
     return P
 
 def spectrum_of_permutation(P):
@@ -62,3 +58,12 @@ if __name__ == "__main__":
     P4 = np.linalg.matrix_power(P, 4)
     print(f"P^4 ≈ I? {np.allclose(P4, np.eye(len(V)), atol=1e-5)}")
     print("Fibre permutation operator constructed and spectrum verified.")
+    # Commutator with native adjacency
+    from cathedral_engine.native_600cell import adjacency_600cell
+    A, _ = adjacency_600cell(V)
+    comm = A @ P - P @ A
+    print(f"||[A, P]||_F = {np.linalg.norm(comm):.6e}")
+    # Fibre averaging projector
+    C = (np.eye(len(V)) + P + P@P + P@P@P) / 4.0
+    print(f"C^2 = C? {np.allclose(C@C, C)}")
+    print(f"||[A, C]||_F = {np.linalg.norm(A@C - C@A):.6e}")
