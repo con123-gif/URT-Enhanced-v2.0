@@ -109,7 +109,7 @@ Part B: the base slot on all 768 classes (synthematic totals rebuilt from the co
   ok  each of the 6 totals occurs on exactly 128 classes
   ok  FT (T_D = T0) is a union of Q24 orbits: exactly 16 of the 96 (128 classes)
   ok  the bridge orbit (Q64 / Q65 orbit 1, engine) satisfies FT
-     archived Q65 certificate executed unmodified (11.3 s)
+     archived Q65 certificate executed unmodified (16.1 s)
   ok  Q65's base B: four orbits of 8 classes, orbit 1 = bridge orbit
   ok  the base orbits are sets of engine class representatives
   ok  inside B, FT holds on orbit 1 only (none of 3, 5, X meets it)
@@ -156,4 +156,4 @@ Part P: the slot table of M
      a     | (0, inf): the 60 minimisers are scale-blind, the gap is a(sqrt5 - 1) | unit contact gap -> a = phi/2 (a normalisation postulate)
      dt    | every 0 < dt <= 1/13 valid (record); exact fibre (0, 1/r_max] pending | a normalisation postulate (largest stochastic step, or the a
      coupled block of the record: (D, sigma, chronology); non-singleton slots: ['D', 'sigma', 'c', 'T', 'm', 'n', 'R', 'a', 'dt']
-PASS: 123 checks in 12.3 s (sandbox).
+PASS: 123 checks in 17.5 s (sandbox).

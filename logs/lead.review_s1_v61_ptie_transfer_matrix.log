@@ -57,4 +57,4 @@ ok  : eps-tie det X(1) = (a - r_t)^2 - e0^2: gap closes at |e0| = |a - r_t|
 ok  : U unitary, [U, P+-] = 0, U^-1 g5 g0 U = i g5 (g5 = s3 per copy)
 ok  : U^-1 X U = (a + i e0 g5) - r P- T - r P+ T^-1 on the 24-dim sector
 ok  : (vi) det X_sector = (det one copy)^2 = (Tr T^6)^2 identically
-OK: all 54 checks passed, 3.8 s (sandbox)
+OK: all 54 checks passed, 4.4 s (sandbox)

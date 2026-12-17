@@ -44,5 +44,5 @@ E  P1.4h's hypothesis (ee), executed: the only matter gauge actions compatible w
 F  the escapes as a group datum: on which cover of the torus are the fractional charges characters?
   ok    both escapes are characters exactly of the 6-fold cover R^12/Lambda_6, Lambda_6 = {2 pi k : k in Z^12, sum k = 0 mod 6} (index 6 in 2 pi Z^12), and of no cover in between: a total winding sum(k) = 1..5 already breaks them
 
-29 checks, 0 failures, 1.8 s
+29 checks, 0 failures, 2.5 s
 PASS (executed): under C10 with the compact torus U(1)^12, A5-covariant integral charges on matter (sheet-wise shifts) and source (any representation), the central element eps forbids every coupling of the global H8 source into the charged sheets +-2, +-4, at every degree: the P1.4i class is empty, independently of PC, C11 and the finite set.  In the R^12 reading the escapes are classified: integral matter needs fractional source weight; the minimal such pattern is Q60's (1,1,2,2) with source charge +-2.
