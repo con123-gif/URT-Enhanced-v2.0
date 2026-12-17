@@ -1,7 +1,7 @@
 {
- "runs": 2219,
+ "runs": 2220,
  "passes": {
-  "infra.team_structure": 2212,
+  "infra.team_structure": 2213,
   "s4.gl4_colour_closure": 30,
   "redteam.omega_m_look_elsewhere": 30,
   "s1.map_spec": 32,
@@ -102,5 +102,5 @@
   "redteam.review_s4_centraliser_w_colour_3form": 8
  },
  "last_verdict": "PASS",
- "last_time": "2026-12-17T20:46:05Z"
+ "last_time": "2026-12-17T20:58:42Z"
 }
