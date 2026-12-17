@@ -1,8 +1,8 @@
-[  55.5s] re-executed s4.ih_selection_face_su2 (2026-12-06_s4_ih_selection_face_su2): exit 0, 7.3 s
-[  55.5s] re-executed s4.vc_full_family_stabiliser (2026-12-06_s4_vc_full_family_stabiliser): exit 0, 46.0 s
-[  55.5s] re-executed s4.pencil_jump_algebras (2026-12-07_s4_pencil_jump_algebras): exit 0, 14.1 s
-[  55.5s] re-executed s4.su2_3forms_joint_carrier (2026-12-13_s4_su2_3forms_joint_carrier): exit 0, 45.4 s
-[  55.5s] re-executed s4.su2_4forms_hidden8 (2026-12-14_s4_su2_4forms_hidden8): exit 0, 43.2 s
+[  55.5s] re-executed s4.ih_selection_face_su2 (2026-12-06_s4_ih_selection_face_su2): exit 0, 7.6 s
+[  55.5s] re-executed s4.vc_full_family_stabiliser (2026-12-06_s4_vc_full_family_stabiliser): exit 0, 45.6 s
+[  55.5s] re-executed s4.pencil_jump_algebras (2026-12-07_s4_pencil_jump_algebras): exit 0, 11.3 s
+[  55.5s] re-executed s4.su2_3forms_joint_carrier (2026-12-13_s4_su2_3forms_joint_carrier): exit 0, 46.1 s
+[  55.5s] re-executed s4.su2_4forms_hidden8 (2026-12-14_s4_su2_4forms_hidden8): exit 0, 41.5 s
 [  55.5s] re-executed s4.p43_generation_consolidated (2026-12-13_s4_p43_generation_consolidated): exit 0, 55.5 s
 
 su(2)-SELECTION TABLE (rows keyed to re-executed certificates; exact statements and scopes in RESULT.md)

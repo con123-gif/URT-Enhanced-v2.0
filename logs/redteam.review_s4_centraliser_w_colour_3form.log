@@ -8,8 +8,8 @@
 [   7.1 s] A: Theorem 3 bound: any h containing W and g3' has z(h) inside so(1+iota3)+u(4)_J, so so(K) <= z(z(h))
 [  24.6 s] A: Theorem 3 table re-derived (16/32, 7/32, 4/35, 7/32); the diagonal row needs no explicit f1 -> f3 map
 [  24.7 s] A: all four h_s are I_h-stable
-[  28.8 s] B: (a) dim of invariant 3-forms = 2 (A5 by characters; so(3)_rot by direct solve)
-[  29.0 s] B: (b) the unique g3'-invariant ray is c_vol + (-1) c_omega in the intrinsic normalisation
+[  28.7 s] B: (a) dim of invariant 3-forms = 2 (A5 by characters; so(3)_rot by direct solve)
+[  28.9 s] B: (b) the unique g3'-invariant ray is c_vol + (-1) c_omega in the intrinsic normalisation
       d(t) factors (factor, multiplicity, degree): [('x', 20, 1), ('1664*x^4 + (-164)*x^3 + 81*x^2 + 2*x + 1', 1, 4), ('40*x^2 + (-4)*x + 1', 2, 2), ('1224*x^4 + (-116)*x^3 + 57*x^2 + 2*x + 1', 2, 4), ('16*x^2 + (-4)*x + 1', 2, 2), ('x + 1', 10, 1)]
 [  30.6 s] B: (c) complete real jump set {0, kappa}; generic stabiliser so(3)_rot; t = infinity also so(3)_rot
 

@@ -24,7 +24,7 @@
     tau = (7-sqrt5)/11: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
     tau = -(5+sqrt5)/2: Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
     tau = -3/(2phi): Lie of blocks E9 36, iota3 3, O7 14; Lie{N_tau} 53 (mod-p lower bounds)
-PASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 5.5 s
+PASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 5.6 s
   exact: generic members (controls incl. 0, oo, phi, +-1, 2 and four special tau): Lie{N_tau} = so(9) + f1 + g2 (53);
          only su(2) ideal f1, so (GI) selects f1 there;
   exact: tau = -phi: Lie = so(9) + g2 (50), no su(2) ideal: (GI) selects nothing;
@@ -53,7 +53,7 @@ PASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 5.5 s
     p = 1000081, root 59212 of q mod p: dim L_O >= 3 (exact: 3); dim Lie{N_tau, W} >= 123 (S(generic) = 123)
     p = 1000099, root 84920 of q mod p: dim L_O >= 3 (exact: 3); dim Lie{N_tau, W} >= 123 (S(generic) = 123)
     p = 1000099, root 497 of q mod p: dim L_O >= 3 (exact: 3); dim Lie{N_tau, W} >= 123 (S(generic) = 123)
-PASS s4.pencil_generation_with_w: 80 named checks (78 distinct), 11.1 s
+PASS s4.pencil_generation_with_w: 80 named checks (78 distinct), 11.2 s
   exact: every pencil member is P-even; W is P-odd; P fixes only so(3) in g3 and g3' (no P-even set generates them);
   exact: controls 0, oo, 1, 2, phi, -1: Lie{N_tau, W} = Lie{N_tau, g3'} = so(iota3) + so(E9 + O7) (123),
          containing W, f1, f3, g3' and not g3, not f2: the mirror colour algebra is excluded;
@@ -71,7 +71,7 @@ PASS s4.pencil_generation_with_w: 80 named checks (78 distinct), 11.1 s
     h_f3 = RW + f3 + g3': dim z_S = 7, dim z_S z_S = 32
     h_f13 = RW + f13 + g3': dim z_S = 4, dim z_S z_S = 35
     h_f4 = RW + f4 + g3': dim z_S = 7, dim z_S z_S = 32
-[20.0s] Part O done
+[20.1s] Part O done
     dim stab_so(K)(c_C) = 8
     dim stab_so(K)(c_vol) = 13
     dim stab_so(K)(c_om) = 3
@@ -80,7 +80,7 @@ PASS s4.pencil_generation_with_w: 80 named checks (78 distinct), 11.1 s
     dim stab_so(K)(c_vol + (2) c_om) = 3
     dim stab_so(K)(c_vol + (1/2) c_om) = 3
     dim stab_so(K)(c_vol + (-3) c_om) = 3
-[20.7s] Part F done
+[20.8s] Part F done
     p(t) = lc t^4 (t - kappa)^2 q4(t), q4 without real roots; real jumps exactly t = 0 (c_vol) and t = kappa (c_C)
 [21.3s] Part J done
 PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 21.3 s
