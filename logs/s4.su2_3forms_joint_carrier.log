@@ -30,8 +30,8 @@
     stab_so(C): ('O19', 12, 12, '')
     stab_so(C): ('O20', 12, 12, '')
     stab_so(C): ('generic (sum (o+1) T_o)', 9, 9, '')
-[28.9s] Part E done
-PASS s4.su2_3forms_joint_carrier: 125 named checks (25 distinct), 28.9s
+[28.8s] Part E done
+PASS s4.su2_3forms_joint_carrier: 125 named checks (25 distinct), 28.8s
   exact: dim (Lambda^3 C*)^A5 = 4 on C = iota3 + H (vol_iota3 + 3 mixed iota3 x Lambda^2 H); native forms reach all 4;
   exact: f1 and f3 preserve only the vol_iota3 line; the diagonal mu3 f1 + mu1 f3 (and the 3'-typed f4) preserve
          every native 3-form on C; in the pencil a f1 + c f3 only the Lie diagonal does;
