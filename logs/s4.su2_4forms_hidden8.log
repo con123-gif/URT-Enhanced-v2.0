@@ -1,20 +1,20 @@
-[22.6s] chained: PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 22.5 s
-[22.6s] Part A done
+[21.5s] chained: PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 21.4 s
+[21.5s] Part A done
     dim (Lambda^k H*)^A5, k = 1..8: {1: 0, 2: 1, 3: 0, 4: 6, 5: 0, 6: 1, 7: 0, 8: 1}
-[22.8s] Part B done
+[21.7s] Part B done
     96 A5-orbits on face quadruples, 96 with nonzero oriented sum; character dim 96.0
     restricted native forms: 94 nonzero of 96; rank of the image = 6
-[23.2s] Part C done
+[22.0s] Part C done
     multiplicities of W^2 eigenvalues 0, -60, -240 on (Lambda^4 H*)^A5: {0: 2, -60: 2, -240: 2}
-[23.2s] Part D done
+[22.0s] Part D done
     native orbit-form stabilisers: dim -> count: {6: 90, 16: 4}
     (dim, irreducible, contains W, f3 ideal, f4 ideal) -> count: {(6, False, False, True, True): 90, (16, True, True, False, False): 4}
     native orbit forms with an irreducible stabiliser: 4
-[25.4s] Part E done
+[24.0s] Part E done
     dim (iota3 x Lambda^3 H)^A5 = 2
     native orbit 4-forms with a nonzero iota3 x Lambda^3 H part on C: 96; rank of that part = 2
-[26.4s] Part F done
-PASS s4.su2_4forms_hidden8: 3500 named checks (160 distinct), 26.4s
+[24.8s] Part F done
+PASS s4.su2_4forms_hidden8: 3500 named checks (160 distinct), 24.8s
   exact: (Lambda^k H*)^A5 = (Lambda^k H*)^{f3+f4} for every k; Poincare 1 + t^2 + 6t^4 + t^6 + t^8;
   exact: 96 native orbit 4-forms on R^20 restrict ONTO the 6-dim (Lambda^4 H*)^A5;
   exact: Omega_f3 (stab f3 + sp(2), dim 13) is a Q(sqrt5)-combination of native forms but not a multiple of a
