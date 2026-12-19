@@ -55,6 +55,6 @@ Part 5b: the URT map x -> 2x + phi^-2 read in Z[phi]/(sqrt5) = F_5 (archived 202
   ok   F_5: phi = 3, phi^-2 = 4; PGL(2,5) (120) > PSL(2,5) (60) on the six points of P^1(F_5)
   ok   x -> 2x + 4 lies in PGL(2,5) - PSL(2,5) (det 2, a non-square) with cycle type 4.1^2: odd, but neither a six-cycle nor an involution; its square is in PSL
 Part 6: consolidation, the constituent certificates re-executed unmodified
-  ok   2026-12-07_s2_gate_a_frame_rule/certificate.py exit 0 in 19.2 s: PASS-local: 37 checks in 19.0 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; 
-  ok   2026-12-13_s2_gate_a_ft_native_six_cycle/certificate.py exit 0 in 1.5 s: certificate: 48 checks passed, 0 failed, 1.4 s
-certificate: 52 checks passed, 0 failed, 20.9 s (sandbox or CI, wherever this ran). Q55's kinetic W confines every axis action to A; FT's six-cycle (N - A) moves W to its Galois twin.
+  ok   2026-12-07_s2_gate_a_frame_rule/certificate.py exit 0 in 22.6 s: PASS-local: 37 checks in 22.3 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; 
+  ok   2026-12-13_s2_gate_a_ft_native_six_cycle/certificate.py exit 0 in 1.6 s: certificate: 48 checks passed, 0 failed, 1.5 s
+certificate: 52 checks passed, 0 failed, 24.4 s (sandbox or CI, wherever this ran). Q55's kinetic W confines every axis action to A; FT's six-cycle (N - A) moves W to its Galois twin.
