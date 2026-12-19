@@ -3,8 +3,8 @@
 [   0.3 s] A: so(3)_rot on K built (L_a antisymmetric, so(3) relations, A5-normalised)
 [   1.1 s] A: g3' := so(3)_rot + D2 is an 8-dim perfect subalgebra of so(K)
 [   2.9 s] A: typings of so(K) and g3' confirmed
-[   4.4 s] A: Theorem 1 re-derived (47 = 3 + 16 + 28, typing, z^A5 = RW)
-[   6.3 s] A: Theorem 2 inputs: f1, f3, f4 su(2)s; centralisers in u(4)_J; z_{so(K)}(g3') = 0; su(3) uniqueness
+[   4.5 s] A: Theorem 1 re-derived (47 = 3 + 16 + 28, typing, z^A5 = RW)
+[   6.4 s] A: Theorem 2 inputs: f1, f3, f4 su(2)s; centralisers in u(4)_J; z_{so(K)}(g3') = 0; su(3) uniqueness
 [   9.1 s] A: Theorem 3 bound: any h containing W and g3' has z(h) inside so(1+iota3)+u(4)_J, so so(K) <= z(z(h))
 [  32.4 s] A: Theorem 3 table re-derived (16/32, 7/32, 4/35, 7/32); the diagonal row needs no explicit f1 -> f3 map
 [  32.6 s] A: all four h_s are I_h-stable
