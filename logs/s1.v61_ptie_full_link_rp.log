@@ -20,7 +20,7 @@ ok  : 16 boundary subsets K (Phi_K = ordered product of the boundary generators 
 ok  : all 16 x 4096 kernel entries: Top-[(R theta(Y'))_K] = kappa (r_t/2)^|K| Top+[E+ Y' Phi_K] as polynomials in (a, e0, r_t) (2646 non-zero), so Top[e^-S Y theta(Y')] = kappa sum_K (r_t/2)^|K| W[Y,K] W[Y',K]
 ok  : rows Y_K = (all positive generators except K): W[Y_K, K'] = 0 unless K' within K, and +-1 at K' = K, identically; so W has a unitriangular 16 x 16 minor and rank W = 16 for every (a, e0, r_t)
 ok  : Z = Top[e^-S] = kappa sum_K (r_t/2)^|K| W[1,K]^2 (a non-zero polynomial)
-     Part C time 0.2 s
+     Part C time 0.4 s
 == Part D: Wick (X^-1 determinants) vs the factorisation, every entry with deg <= 3 ==
 ok  : (a, e0, r_t) = (52264851973219/250000000000000, 1/3, 1): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1
 ok  : (a, e0, r_t) = (2, -1/7, 3/2): all 89401 entries <Y theta(Y')> with deg <= 3 agree (factorisation = Wick); Z / det X'' = 1
@@ -41,7 +41,7 @@ ok  : two copies: -C = (r_t/2) sum over the 8 boundary generators of beta theta(
 ok  : two copies: theta(top+) = kappa2 top-, kappa2 = 1
 ok  : two copies: the kernel identity M[K,Y'] = kappa2 (r_t/2)^|K| W[Y',K] holds for all 256 K on every Y' of degree <= 3 or >= 21 (4650 monomials, 23145 non-zero entries), as polynomials
 ok  : two copies: W has a unitriangular 256 x 256 minor (rows Y_K), identically; rank 256 = dim End(Fock(C^4))
-     Part F time 8.3 s
+     Part F time 13.1 s
 
 PROVED (executed, exact): on the archived v61 p = 0 sector at flat links, after C13, the P-tied Grassmann measure
 (X = (a + e0 g5 g0) - r_t P- T6 - r_t P+ T6^-1) is reflection positive for the link reflection (planes 0|1, 3|4,
@@ -49,4 +49,4 @@ g0 twist, antilinear anti-multiplicative, form <Y theta(Y')>) on the WHOLE posit
 every real a and e0: B = (kappa/Z) W diag((r_t/2)^|K|) W^T with rank W = 16 (one copy; 256 for the sector).
 One copy: every kernel entry executed. Two copies: hypotheses + derivation + the identity on 4650 x 256 entries.
 RP imposes no condition on e0 or a: W7's e0 stays free, and RP adds no scale (C12 still free).
-36 checks passed in 12.4 s
+36 checks passed in 19.4 s
