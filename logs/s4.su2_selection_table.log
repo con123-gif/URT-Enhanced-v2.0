@@ -1,9 +1,9 @@
-[  53.8s] re-executed s4.ih_selection_face_su2 (2026-12-06_s4_ih_selection_face_su2): exit 0, 7.4 s
-[  53.8s] re-executed s4.vc_full_family_stabiliser (2026-12-06_s4_vc_full_family_stabiliser): exit 0, 45.4 s
-[  53.8s] re-executed s4.pencil_jump_algebras (2026-12-07_s4_pencil_jump_algebras): exit 0, 12.6 s
-[  53.8s] re-executed s4.su2_3forms_joint_carrier (2026-12-13_s4_su2_3forms_joint_carrier): exit 0, 47.3 s
-[  53.8s] re-executed s4.su2_4forms_hidden8 (2026-12-14_s4_su2_4forms_hidden8): exit 0, 41.0 s
-[  53.8s] re-executed s4.p43_generation_consolidated (2026-12-13_s4_p43_generation_consolidated): exit 0, 53.8 s
+[  55.2s] re-executed s4.ih_selection_face_su2 (2026-12-06_s4_ih_selection_face_su2): exit 0, 5.8 s
+[  55.2s] re-executed s4.vc_full_family_stabiliser (2026-12-06_s4_vc_full_family_stabiliser): exit 0, 45.0 s
+[  55.2s] re-executed s4.pencil_jump_algebras (2026-12-07_s4_pencil_jump_algebras): exit 0, 14.4 s
+[  55.2s] re-executed s4.su2_3forms_joint_carrier (2026-12-13_s4_su2_3forms_joint_carrier): exit 0, 47.4 s
+[  55.2s] re-executed s4.su2_4forms_hidden8 (2026-12-14_s4_su2_4forms_hidden8): exit 0, 41.0 s
+[  55.2s] re-executed s4.p43_generation_consolidated (2026-12-13_s4_p43_generation_consolidated): exit 0, 55.2 s
 
 su(2)-SELECTION TABLE (rows keyed to re-executed certificates; exact statements and scopes in RESULT.md)
   ok   CAND  candidate set (z_S(W), registry typing 3)                  -> {f1, f3, f13} (+ f4, typed 3')
@@ -30,7 +30,7 @@ su(2)-SELECTION TABLE (rows keyed to re-executed certificates; exact statements 
         evidence: s4.p43_generation_consolidated
   n/a  Z_W   (Z_W) minimal connected overgroup of A5 on C in Z(W)        -> f13 = (VC) at group level: written argument (RESULT.md section 2), NOT executed here
 
-PASS s4.su2_selection_table: 51 named checks, 6 cited certificates re-executed (+ s4.centraliser_w_colour_3form, s4.pencil_generation_with_w, s4.native_3forms_colour_pencil, s4.a5_stable_su3_census chained), 53.8 s
+PASS s4.su2_selection_table: 51 named checks, 6 cited certificates re-executed (+ s4.centraliser_w_colour_3form, s4.pencil_generation_with_w, s4.native_3forms_colour_pencil, s4.a5_stable_su3_census chained), 55.2 s
   exact (by the re-executed certificates): (GI) -> f1 off a finite tau-set (none at -phi; two ideals at +-1/phi); (VC) -> f13 on the z-projections, none on the full families; (N3) -> f13 and f4; (N4) -> none;
   (IS on H) -> f3 never from a rational native form (Galois mirror f4; u(4)_J has no su(2) ideal); (IS on C) -> none; (I_h) = (NA) -> {f1, f3, f13}; (CZ) -> none; (Gen) -> none.
   not executed: the (Z_W) row (written argument only).

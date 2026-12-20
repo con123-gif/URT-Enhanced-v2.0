@@ -52,7 +52,7 @@ Part E: the clock-dressed extension runs only through kappa = r^2/s_H
   ok archive range reproduced: R_6 = [1.09375324868301572, 1.09375324868301572], R_18 = [1.12492013913953492, 1.12492013913953492]
   ok R_m < 9/8 = R(l = 0) = rho(0) at every clock mode, in every convention: the convention-free endpoint is not a mode
   (kappa values, archive r = pi/e: s_H = 1 -> kappa = r^2 = [1.33570570705, 1.33570570705] ; s_H = 1/2 -> 2 r^2; s_H = 1/15 -> 15 r^2)
-PASS s3.no_native_scale_label: 48 checks, 0.6 s
+PASS s3.no_native_scale_label: 48 checks, 0.7 s
 Proved (sandbox): admissible weight-w observables are Lambda^(-w) x (ratios); the native static constraint set is a
 cone, H's unit is not fixed by integrality (H vs H/2) or by the graph (H, H/2, H/15); pi/e and the 24-clock do not
 enter the static configuration; the clock-dressed running depends only on kappa = r^2/s_H and moves at all 24 modes
