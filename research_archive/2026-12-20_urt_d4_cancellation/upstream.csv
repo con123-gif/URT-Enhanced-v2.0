@@ -1,0 +1,4 @@
+tag,vertices,edges,length,tested,kept,total_kept,uncovered_links,rank,extra_nullity
+upstream,3000,12001,3,3979,3979,3979,4056,3815,5187
+upstream,3000,12001,4,16127,10704,14683,73,8868,134
+upstream,3000,12001,5,71046,1641,16324,0,9002,0

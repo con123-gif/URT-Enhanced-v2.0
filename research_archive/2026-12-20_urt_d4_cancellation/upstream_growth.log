@@ -1,0 +1,13 @@
+  N=250 candidates=5025 5s
+  N=500 candidates=11253 12s
+  N=750 candidates=17869 21s
+  N=1000 candidates=24621 31s
+  N=1250 candidates=31453 42s
+  N=1500 candidates=38549 51s
+  N=1750 candidates=45591 61s
+  N=2000 candidates=52679 74s
+  N=2250 candidates=59827 86s
+  N=2500 candidates=66963 98s
+  N=2750 candidates=74179 109s
+  N=3000 candidates=81363 119s
+D=4 N=3000 E=12001 (tree count 11990) mean degree 8.0007 [119s]

@@ -1,0 +1,10 @@
+all 24 bonds give a Proca expansion 12 I + 2(q^2 I - qq^T) to second order
+D4 longitudinal determinant divided by 16: -(C*c - C - c + 4)*(C*c + C + c - 6)
+m*a quadratic approximation 2.449489742783178 exact coordinate time 2.215788730442201 exact bond time 2.1655391228452467
+coordinate time coefficient of p^2 in E^2 1.1966626837041878 scalar 1
+256 spatial component axis time C(2),C(3),C(4) [1.89312923e-03 2.83141564e-04 4.07921113e-05] determinant -2.944406704614508e-09
+256 time component bond time C(2),C(3),C(4) [-0.00075738 -0.00091556 -0.00015799] determinant -7.185968246645716e-07
+1024 spatial component axis time C(2),C(3),C(4) [1.89312923e-03 2.83141564e-04 4.07921113e-05] determinant -2.94440670461432e-09
+1024 time component bond time C(2),C(3),C(4) [-0.00075738 -0.00091556 -0.00015799] determinant -7.185968246645703e-07
+4096 spatial component axis time C(2),C(3),C(4) [1.89312923e-03 2.83141564e-04 4.07921113e-05] determinant -2.944406704614456e-09
+4096 time component bond time C(2),C(3),C(4) [-0.00075738 -0.00091556 -0.00015799] determinant -7.185968246645728e-07

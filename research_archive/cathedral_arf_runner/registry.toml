@@ -5284,3 +5284,11 @@ claim = "conditional"
 gating = true
 run = "python research_archive/2026-12-08_icosahedral_cage_data/model/sign_blind_check.py"
 timeout = 120
+
+[[check]]
+id = "research.urt_d4_cancellation"
+stage = "research"
+claim = "conditional"
+gating = false
+run = "python research_archive/2026-12-20_urt_d4_cancellation/verify.py"
+timeout = 240

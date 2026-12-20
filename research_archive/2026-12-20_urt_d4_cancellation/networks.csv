@@ -1,0 +1,9 @@
+tag,sites,edges,triangles,edges_in_no_triangle,largest_coupled_edge_component,min_nongradient_curl_nullity
+points,500,2002,1040,419,1330,463
+points,1000,4002,1679,1089,2026,1324
+points,2000,8002,2825,2575,2893,3178
+points,4000,16002,5002,5697,3481,7001
+reverse,500,2002,1025,429,1242,478
+reverse,1000,4002,1699,1030,1969,1304
+reverse,2000,8002,2870,2482,2737,3133
+reverse,4000,16002,5042,5579,3283,6961

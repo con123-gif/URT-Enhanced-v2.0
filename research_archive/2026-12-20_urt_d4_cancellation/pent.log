@@ -1,0 +1,18 @@
+length 3 cycles 32 triangulations with chords or a cone Counter({True: 32})
+low-momentum coeff 0.3333333333333334 matched mass coefficient 2.0000000000000004
+length 4 cycles 282 triangulations with chords or a cone Counter({True: 282})
+low-momentum coeff 8.000000000000002 matched mass coefficient 48.000000000000014
+length 5 cycles 2976 triangulations with chords or a cone Counter({True: 2976})
+low-momentum coeff 151.00000000000006 matched mass coefficient 906.0000000000003
+p,component,min reflected eigenvalue,det2 0 0 -4.897283259573392e-09 1.6785796129853188e-08
+p,component,min reflected eigenvalue,det2 0 1 -4.897283258760645e-09 1.6785796129859928e-08
+p,component,min reflected eigenvalue,det2 0 3 -4.75005015220975e-18 -5.4851765732988075e-37
+p,component,min reflected eigenvalue,det2 1.0471975511965976 0 -1.901568506572846e-09 4.959822024887481e-09
+p,component,min reflected eigenvalue,det2 1.0471975511965976 1 -1.9982894457124945e-09 3.860670137961163e-09
+p,component,min reflected eigenvalue,det2 1.0471975511965976 3 -6.680361182503232e-08 -7.133894510305733e-11
+p,component,min reflected eigenvalue,det2 1.5 0 -7.745981158487219e-10 1.57604559522695e-09
+p,component,min reflected eigenvalue,det2 1.5 1 -8.494007129536046e-10 1.0891638291548316e-09
+p,component,min reflected eigenvalue,det2 1.5 3 -5.501065396970958e-08 -5.6725197811113315e-11
+p,component,min reflected eigenvalue,det2 2.5 0 -4.039009217087813e-11 5.240566658721131e-11
+p,component,min reflected eigenvalue,det2 2.5 1 -6.698338689747058e-11 4.866986121358788e-11
+p,component,min reflected eigenvalue,det2 2.5 3 -1.2143602982191472e-08 -5.3203569570296596e-12

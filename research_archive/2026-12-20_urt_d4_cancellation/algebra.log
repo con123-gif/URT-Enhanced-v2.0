@@ -1,0 +1,5 @@
+Integer coefficient tests passed. Spectrum at zero for D^T D is 0 x 4 and 12 x 8.
+G11 (9*C**2*c**2 + C**2*c - 10*C**2 + 37*C*c**2 - 51*C*c - 63*C + 38*c**2 - 97*c - 158)/(36*(9*C*c + 19*C + 19*c - 96))
+at c=1/2, contact and pole coefficient, pole -(1363*C + 19916)/159048 72030/103823 173/47
+Ea at rest 2.361622141122156 d(Ea)^2/d(pa)^2 1.0185463148554679
+Reduced block and readout checked at 121 momenta

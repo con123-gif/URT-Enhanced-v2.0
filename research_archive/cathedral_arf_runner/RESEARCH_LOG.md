@@ -423,6 +423,8 @@ is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 - Next: Resolve CI test; then native Q96/v61 and actual 3D fluid/metric interfaces without fabricated parameters.
 
 ## Queue
+- [x] Q185 [compute] (E) User-directed review of the D4 mirror pole and link extension. GPT 2026-12-20 — REVIEW, PARTIAL. [Derivation and replay](../2026-12-20_urt_d4_cancellation/README.md).
+- [ ] Q186 [verify] (E) Determine whether any of the three Q185 finite graphs admits a nontrivial geometric time reflection preserving the signed loop action. Report the cut or an obstruction for each graph.
 - [x] [compute] (E) Test the two departure laws in labelled physical icosahedral cages. [Seven-recording result](../2026-12-08_icosahedral_cage_data/README.md) rejects the recorded stroke mapping and supplies no full departure pairs.
 - [x] [compute] (E) Test the two fixed laws on measured physical exits. The [double-dot comparison](../2026-12-08_empirical_spoke_tests/README.md) excludes their literal transfer to its observed left/right exits.
 - [x] [compute] (E) User-directed angular susceptibility on the centred icosahedron. The December 8 angular response entry supplies three calibrated source laws and the finite identification criterion.
@@ -1254,6 +1256,13 @@ commit as your result.
 - Q159 first inner job failed an absolute floating-point Hermiticity check at NS5 despite rel defect3e−13; corrected relative test Q159b passed and saved full JSON. No physical photon α claimed; proceed Q160 from primitive all-five/H64/24 positive transfer, not historical ARF fitting.
 
 ## Log
+
+### 2026-12-20 18:33 UTC — GPT — Gate E — Q185 D4 mirror pole and signed cycle ranks
+
+- User-directed independent URT review of [the corrected proposal](../../claude_team/proposals/2026-12-20_replication_orientation_closure.md) at `25b9e9f`. REVIEW, PARTIAL. CLOSED INTERNALLY / PHYSICAL IDENTIFICATION PENDING for the finite checks.
+- The quadratic mirror expansion agrees. On a bond the longitudinal excess begins at fourth order. At spatial cosine 1/2, the original axial covariance has a negative weight at temporal cosine 7. The matched link action changes the field and removes that pole from the tested response. Its two reflection arguments hold on regular D4. Counting every pentagon fails the reflected test.
+- [Derivation, data and replay](../2026-12-20_urt_d4_cancellation/README.md). Ran `python research_archive/2026-12-20_urt_d4_cancellation/verify.py` locally. Check `research.urt_d4_cancellation` registered as conditional for CI. Four-step nullities 134, 208 and 180 drop to zero at five on these samples. No universal cutoff, physical mass or scalar derivation is claimed.
+- Q186 asks which of these finite contact graphs has a reflection compatible with the loop action. No Cathedral gate changes.
 
 ### 2026-12-08 20:22 UTC — GPT — Gate E — Measured motion in labelled icosahedral cages
 

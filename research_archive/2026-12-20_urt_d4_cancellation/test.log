@@ -1,0 +1,8 @@
+low-q tensor and absence of first-order mixing verified
+4096 gradient tests, max absolute deviation per norm 7.185210917887009e-15
+1681 direct site-readout comparisons with the one-pole expression, max error 2.63686105364415e-16
+positive-time spatial readout 64 g(2..4) [3.75365654e-03 5.19662352e-04 7.19429062e-05] det 1.4752744326307307e-21
+positive-time spatial readout 256 g(2..4) [3.75365654e-03 5.19662352e-04 7.19429062e-05] det 6.4606845842794374e-21
+positive-time spatial readout 1024 g(2..4) [3.75365654e-03 5.19662352e-04 7.19429062e-05] det 1.7296320934291395e-21
+Reflection axis 36 by 36 matrices 102 lowest eigenvalue -2.0661552942469006e-16
+Reflection bond 36 by 36 matrices 102 lowest eigenvalue -7.252926413904626e-17
