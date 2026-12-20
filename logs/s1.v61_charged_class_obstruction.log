@@ -5,7 +5,7 @@ ok  : every column of B is e_start - e_end (sum 0, two non-zero entries)
 ok  : 1056 = 2 x 528 link terms
 ok  : C4 exactly on all 1056 terms: e_row - e_col = +B[:, l] (forward) or -B[:, l] (backward)
 ok  : the archived kernel's off-diagonal block support is exactly the term list (912 blocks)
-ok  : C4 on the full archived 192x192 kernel: G h(theta) G^dagger = h(theta + B^T lam) (max diff 2.8e-16)
+ok  : C4 on the full archived 192x192 kernel: G h(theta) G^dagger = h(theta + B^T lam) (max diff 3.1e-16)
 == Part B: link dressing moves charge but never creates it: B Z^528 = {v : sum v = 0} ==
 ok  : the link graph is connected (BFS from site 0 reaches all 48 sites; spanning tree of 47 links)
 ok  : for each of the 47 sites x != 0 an explicit integer link vector c_x with B c_x = e_x - e_0 (checked by product)
