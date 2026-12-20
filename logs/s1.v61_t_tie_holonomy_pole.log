@@ -38,25 +38,25 @@ ok  : holonomy identity (exact, block level, any link field): d/dphi K_t(theta_t
 ok  : float cross-check at non-flat links: d/dphi X(c0; theta_t + phi) == TB - TA (max diff 1.1e-11)
 == Part B: closed-form spectrum and exact determinant of the T-tied family at flat links ==
 ok  : G1 generic T-tie, flat: h Hermitian
-ok  : G1 generic T-tie, flat links: spectrum == closed form (max diff 5.3e-15); gapped, sea 96/96
+ok  : G1 generic T-tie, flat links: spectrum == closed form (max diff 5.6e-15); gapped, sea 96/96
 ok  : G1 generic T-tie, pure gauge: h Hermitian
-ok  : G1 generic T-tie, pure gauge links: spectrum == closed form (max diff 8.9e-15); gapped, sea 96/96
+ok  : G1 generic T-tie, pure gauge links: spectrum == closed form (max diff 5.1e-15); gapped, sea 96/96
 ok  : G2 archived c0 + C13-compatible T-tie, flat: h Hermitian
-ok  : G2 archived c0 + C13-compatible T-tie, flat links: spectrum == closed form (max diff 1.2e-14); gapped, sea 96/96
+ok  : G2 archived c0 + C13-compatible T-tie, flat links: spectrum == closed form (max diff 7.5e-15); gapped, sea 96/96
 ok  : G2 archived c0 + C13-compatible T-tie, pure gauge: h Hermitian
-ok  : G2 archived c0 + C13-compatible T-tie, pure gauge links: spectrum == closed form (max diff 8.0e-15); gapped, sea 96/96
+ok  : G2 archived c0 + C13-compatible T-tie, pure gauge links: spectrum == closed form (max diff 7.8e-15); gapped, sea 96/96
 ok  : G3 C13-compatible, kt = rt = 3/2, flat: h Hermitian
-ok  : G3 C13-compatible, kt = rt = 3/2, flat links: spectrum == closed form (max diff 1.1e-14); gapped, sea 96/96
+ok  : G3 C13-compatible, kt = rt = 3/2, flat links: spectrum == closed form (max diff 1.2e-14); gapped, sea 96/96
 ok  : G3 C13-compatible, kt = rt = 3/2, pure gauge: h Hermitian
-ok  : G3 C13-compatible, kt = rt = 3/2, pure gauge links: spectrum == closed form (max diff 1.0e-14); gapped, sea 96/96
+ok  : G3 C13-compatible, kt = rt = 3/2, pure gauge links: spectrum == closed form (max diff 1.2e-14); gapped, sea 96/96
 ok  : G4 r_t = -k_t branch, eta = etb, flat: h Hermitian
-ok  : G4 r_t = -k_t branch, eta = etb, flat links: spectrum == closed form (max diff 7.1e-15); gapped, sea 96/96
+ok  : G4 r_t = -k_t branch, eta = etb, flat links: spectrum == closed form (max diff 8.0e-15); gapped, sea 96/96
 ok  : G4 r_t = -k_t branch, eta = etb, pure gauge: h Hermitian
-ok  : G4 r_t = -k_t branch, eta = etb, pure gauge links: spectrum == closed form (max diff 8.9e-15); gapped, sea 96/96
+ok  : G4 r_t = -k_t branch, eta = etb, pure gauge links: spectrum == closed form (max diff 6.9e-15); gapped, sea 96/96
 ok  : G5 archived c0, pure T-tie temporal TA only, flat: h Hermitian
-ok  : G5 archived c0, pure T-tie temporal TA only, flat links: spectrum == closed form (max diff 8.4e-15); gapped, sea 96/96
+ok  : G5 archived c0, pure T-tie temporal TA only, flat links: spectrum == closed form (max diff 9.8e-15); gapped, sea 96/96
 ok  : G5 archived c0, pure T-tie temporal TA only, pure gauge: h Hermitian
-ok  : G5 archived c0, pure T-tie temporal TA only, pure gauge links: spectrum == closed form (max diff 1.1e-14); gapped, sea 96/96
+ok  : G5 archived c0, pure T-tie temporal TA only, pure gauge links: spectrum == closed form (max diff 7.5e-15); gapped, sea 96/96
 ok  :   det X_- = conj(det X_+) (exact)
 ok  : exact determinant at G1 generic T-tie: |det X|^2 (flint, 384 x 384) == formula^2 (det X = nonzero, > 0)
 ok  :   det X_- = conj(det X_+) (exact)
