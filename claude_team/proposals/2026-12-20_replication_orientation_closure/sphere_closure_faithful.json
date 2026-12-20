@@ -1,0 +1,83 @@
+[
+ {
+  "rho": 0.6324555320336759,
+  "N": 5,
+  "E": 10,
+  "extra_relations": 1,
+  "min_degree": 4,
+  "max_degree": 4,
+  "stopped": true
+ },
+ {
+  "rho": 0.7071067811865475,
+  "N": 8,
+  "E": 24,
+  "extra_relations": 6,
+  "min_degree": 6,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 1.0,
+  "N": 21,
+  "E": 68,
+  "extra_relations": 11,
+  "min_degree": 3,
+  "max_degree": 9,
+  "stopped": true
+ },
+ {
+  "rho": 1.4,
+  "N": 60,
+  "E": 178,
+  "extra_relations": 4,
+  "min_degree": 3,
+  "max_degree": 10,
+  "stopped": true
+ },
+ {
+  "rho": 1.6,
+  "N": 95,
+  "E": 283,
+  "extra_relations": 4,
+  "min_degree": 3,
+  "max_degree": 10,
+  "stopped": true
+ },
+ {
+  "rho": 1.618033988749895,
+  "N": 120,
+  "E": 720,
+  "extra_relations": 366,
+  "min_degree": 12,
+  "max_degree": 12,
+  "stopped": true
+ },
+ {
+  "rho": 1.62,
+  "N": 120,
+  "E": 354,
+  "extra_relations": 0,
+  "min_degree": 3,
+  "max_degree": 12,
+  "stopped": true
+ },
+ {
+  "rho": 1.65,
+  "N": 120,
+  "E": 354,
+  "extra_relations": 0,
+  "min_degree": 3,
+  "max_degree": 12,
+  "stopped": true
+ },
+ {
+  "rho": 2.0,
+  "N": 177,
+  "E": 525,
+  "extra_relations": 0,
+  "min_degree": 3,
+  "max_degree": 12,
+  "stopped": true
+ }
+]

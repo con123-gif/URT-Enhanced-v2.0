@@ -1,0 +1,16 @@
+== faithful N=8000 ==
+scalar            q=0.00 S: peak=  0.153 centroid=  0.193 rms width= 0.277
+scalar            q=0.30 S: peak=  0.153 centroid=  0.300 rms width= 0.374
+scalar            q=0.60 S: peak=  0.267 centroid=  0.615 rms width= 0.570
+scalar            q=0.90 S: peak=  0.646 centroid=  1.121 rms width= 0.786
+scalar            q=1.20 S: peak=  1.357 centroid=  1.791 rms width= 0.998
+scalar            q=1.50 S: peak=  2.504 centroid=  2.592 rms width= 1.198
+scalar            q=1.80 S: peak=  2.803 centroid=  3.481 rms width= 1.383
+== restricted N=8000 ==
+scalar            q=0.00 S: peak=  0.032 centroid=  0.201 rms width= 0.582
+scalar            q=0.30 S: peak=  0.032 centroid=  0.304 rms width= 0.767
+scalar            q=0.60 S: peak=  0.081 centroid=  0.608 rms width= 1.142
+scalar            q=0.90 S: peak=  0.081 centroid=  1.095 rms width= 1.548
+scalar            q=1.20 S: peak=  0.081 centroid=  1.740 rms width= 1.931
+scalar            q=1.50 S: peak=  1.050 centroid=  2.510 rms width= 2.269
+scalar            q=1.80 S: peak=  1.050 centroid=  3.364 rms width= 2.551

@@ -1,0 +1,5 @@
+vector family: m^2 = z[(1-a)+(D-1)(1-b)]/D, c_T^2/c0^2 = (b(D+1)+a)/(D+2), c_L^2/c0^2 = (b(D-1)+3a)/(D+2); max deviation over 400 random (a,b) = 1.1e-14
+  c_T = c_L = c0  <=>  b(D+1)+a = D+2 and b(D-1)+3a = D+2  <=>  a = b = 1  =>  U = I, m^2 = 0
+  c_T = c_L only  <=>  a = b (U = aI): c^2 = a c0^2, m^2 = z(1-a): mass forces c < c0 (and a non-isometric copy)
+spinor family: lambda(k) = z(1-cos t/2) + cos(t/2) (z/2D) k^2 +- sin(t/2) (z/D) |k| + O(k^3); max deviation (60 angles, k = 1e-3, 2e-3) = 3.2e-09
+  a gap needs cos(t/2) < 1, i.e. sin(t/2) != 0, which adds a term linear in |k|: never omega^2 = m^2 + c^2 k^2

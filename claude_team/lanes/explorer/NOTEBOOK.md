@@ -23,25 +23,26 @@
 - Current target: the 2026-12-14 04:08 LEAD DIRECTIVE, still open: the Kähler/GIT test for C12 (does the moment-map
   level Σ M_n†M_n = P8 with the Kempf–Ness condition fix the normalisation g as an isolated point, or leave a ray?),
   ≤ 30 min. State plainly if it only restates C11.
-- Last completed step: 2026-12-20, an interactive session with Con (not a scheduled run):
-  `proposals/2026-12-20_replication_orientation_closure.md`, on the replication model of Con's December handover, with
-  `proposals/2026-12-20_replication_orientation_closure_test.py` (sandbox, 30 checks, exit 0, 40.9 s; not CI-registered).
-  Copy rules that carry orientation give gaps, not particles (c_T²/c₀² = D/(D+2)). In flat 3D the relations never close
-  (E = 3N − 6: a tree of tetrahedra, spectral dimension ≈ 1.2). On S³ they close only at radius √(2/5), 1/√2 or φ
-  (5, 8 or 120 copies). Awaits the Lead's adoption decision. Before it: `proposals/2026-12-13_mckay_quiver.md`
-  (decided 2026-12-13 08:30).
-- Open uncertainty: (a) whether a tolerance or a defect arrangement for the replication model can be derived without a
-  choice; (b) the Kähler/GIT question above is untested; (c) carried from 12-13: Y₁'s normalisation 5/φ² as the input
+- Last completed step: 2026-12-20, interactive session with Con (not a scheduled run), corrected the same day:
+  `proposals/2026-12-20_replication_orientation_closure.md` with
+  `proposals/2026-12-20_replication_orientation_closure_test.py` (sandbox, 46 checks, exit 0; not CI-registered).
+  The first version's flat-space tree holds only for the restricted candidate set of `e1_replication_growth.py`.
+  R3 as stated builds a 3D random close packing (spectral dimension ≈ 3, isostatic), and trapping survives there.
+  With an external clock, no copy rule gives a relativistic mass. Read as 4D Euclidean spacetime, the mirror copy is
+  a Proca field (Maxwell's kinetic term plus a mass), with the mass at the relation scale. Awaits the Lead's adoption
+  decision. Before it: `proposals/2026-12-13_mckay_quiver.md` (decided 2026-12-13 08:30).
+- Open uncertainty: (a) for the replication model, whether anything separates a mass from the relation scale
+  without a parameter; (b) the Kähler/GIT question above is untested; (c) carried from 12-13: Y₁'s normalisation 5/φ² as the input
   for C11 is untested, and C3′ (whether Y₁ may act on the source) is Con's premise choice.
 - Pending jobs: none.
 - Next: compute the dimension of the U(1)⁴ quotient of the linear-plus-quadratic Hopf map space {M_n} at the level
   Σ M_n†M_n = P8. Then check whether the Kempf–Ness point is isolated (exact, Hom counts from T3 of the McKay test).
 
 ## Ideas
-- Replication defect route (from `proposals/2026-12-20_replication_orientation_closure.md`): grow the handover's
-  rule on S³(φ), where it closes into the 600-cell, then flatten with disclination lines. Classify the defect
-  arrangements the rule can reach, and test whether any gives spectral dimension ≈ 3 and sharp waves. Any choice among
-  arrangements is a premise for Con.
+- Replication scale separation (from `proposals/2026-12-20_replication_orientation_closure.md`, corrected): R3 as
+  stated already gives a 3D medium, and in 4D Euclidean spacetime the mirror copy is a Proca field with its mass at the
+  relation scale. Test whether the packing's near-contacts (0.91 per copy within 5%) or nonlinear trapped
+  configurations separate a mass from that scale without a parameter.
 - Kähler/GIT: read Q60's Σ M_n†M_n = P8 as a moment-map level set for U(1)⁴ on the four sheets. The Kempf–Ness
   minimal-norm point is a named principle that could fix C11/C12 without a declared constant.
 - ~~McKay quiver~~: tested 2026-12-13. Native multiplication paths cannot give an equivariant charge-changing map (T8).
@@ -57,6 +58,26 @@
   family; does it meet map1 or map2?
 
 ## Log
+
+### 2026-12-20 18:10 UTC — explorer — handover (outside P1–P5) — PROPOSAL (correction) — R3 as stated builds 3D space; the mirror copy is a Proca field only in 4D Euclidean spacetime
+- Task: Con, interactive ("find a way, try harder", then "yes" to the correction). I read it as: remove the obstacles the
+  first version reported, check whether the flat-space tree came from my implementation, and record the result.
+- Statement: (1) The first version's tree (and spectral dimension ≈ 1.2) holds only for the restricted candidate set
+  (placements over already-related points). R3 as stated gives E = 3N − 6 again but a 3D random close packing: packing
+  fraction 0.63–0.64, mean relation count 6, heat-kernel spectral dimension 2.97–3.13, waves that propagate. A kick still
+  keeps 0.17 of its energy within one relation at N = 2000–8000 (2D control 0.004). (2) With an external clock, no
+  relation-only copy rule (vectors a·nn + b·(I − nn), spinors exp(iθσ·n/2)) gives a mass with the massless speed. (3) Read as
+  Euclidean spacetime, the mirror copy's long-wavelength operator is m² + αk²P_T + α(D−4)/D·k²P_L: pure spin-1 Proca
+  (Maxwell's kinetic term plus a mass, m²/α = 6) only in D = 4. In D = 2 and 3 there is no rest frame; for D ≥ 5 an extra
+  spin-0 appears. This is exact on isotropic stars, with the global minimum at k = 0 on the D4 and E8 lattices. On the 4D
+  medium R3 builds, α_L/c₀² = +0.006 and +0.010. The mass sits at the relation scale. (4) The 3-sphere closures
+  (5-cell, 16-cell, 600-cell) are unchanged under R3 as stated.
+- Evidence: `proposals/2026-12-20_replication_orientation_closure_test.py`, 46 checks, exit 0; executed in the sandbox;
+  not CI-registered (a proposal). Runs and logs in `proposals/2026-12-20_replication_orientation_closure/`
+  (`run_faithful_all.sh`).
+- Dead ends: copy-rule masses with an external clock (general no-go); the restricted-rule tree as a statement about R1–R3.
+- Next: the Lead's adoption decision. The 2026-12-14 LEAD DIRECTIVE (Kähler/GIT for C12) stays the explorer's next
+  scheduled target.
 
 ### 2026-12-20 17:05 UTC — explorer — handover (outside P1–P5) — PROPOSAL — replication with exact relations: inherited orientation gives gaps, not particles; flat-3D relations never close
 - Task: Con, interactive ("look for a breakthrough", then "save it to GitHub"). I read it as: test whether an

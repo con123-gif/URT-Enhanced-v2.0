@@ -1,0 +1,14 @@
+== long-wavelength coefficients on isotropic stars (exact) ==
+D=2 z=  6 iso4=True  mirror: m^2=6.0000 alpha_T/c0^2=+0.5000 alpha_L/c0^2=-0.5000  -> longitudinal branch curves DOWN: minimum away from k=0 (no rest frame, modulated)
+D=2 z=  6 iso4=True  screw : m^2=6.0000 alpha_T/c0^2=-0.5000 alpha_L/c0^2=+0.5000  -> transverse branch curves DOWN: unhealthy
+D=3 z= 12 iso4=True  mirror: m^2=8.0000 alpha_T/c0^2=+0.6000 alpha_L/c0^2=-0.2000  -> longitudinal branch curves DOWN: minimum away from k=0 (no rest frame, modulated)
+D=3 z= 12 iso4=True  screw : m^2=16.0000 alpha_T/c0^2=-0.6000 alpha_L/c0^2=+0.2000  -> transverse branch curves DOWN: unhealthy
+D=4 z= 24 iso4=True  mirror: m^2=12.0000 alpha_T/c0^2=+0.6667 alpha_L/c0^2=+0.0000  -> PURE SPIN-1 (Proca): kinetic term is Maxwell's, m^2 = 6.000000 in units of alpha
+D=4 z= 24 iso4=True  screw : m^2=36.0000 alpha_T/c0^2=-0.6667 alpha_L/c0^2=-0.0000  -> transverse branch curves DOWN: unhealthy
+D=8 z=240 iso4=True  mirror: m^2=60.0000 alpha_T/c0^2=+0.8000 alpha_L/c0^2=+0.4000  -> spin-1 m^2=5.0000 (formula 4(D+2)/D=5.0000) + spin-0 m^2=10.0000 (4(D+2)/(D-4)=10.0000)
+D=8 z=240 iso4=True  screw : m^2=420.0000 alpha_T/c0^2=-0.8000 alpha_L/c0^2=-0.4000  -> transverse branch curves DOWN: unhealthy
+
+== global band minimum of the mirror rule on lattices whose shortest vectors are the stars ==
+D4 (z=24): value at k=0 = 12.000000 (2z/D = 12); grid min 12.000000; refined min 12.000000 at reduced k [0.1 0.9 0.  0.1]
+D4 longitudinal branch: k^2 coefficient |.| <= 1.33e-10 (Maxwell: 0); k^4 coefficient in [0.0148, 0.0541]
+E8 (z=240): value at k=0 = 60.000000 (2z/D = 60); sampled min 77.970841; refined min 60.000000

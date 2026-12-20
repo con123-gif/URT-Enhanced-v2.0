@@ -1,0 +1,8 @@
+restricted N=2000: lambda1=0.00487  ds(t2-20)=1.244  ds(t5-50)=1.357  chem/euclid at r=2..: [1.16 1.24 1.27]
+            plane waves (q, centroid, rms width): (0.0, 0.304, 0.725), (0.6, 0.719, 1.233), (1.2, 1.878, 2.004)
+restricted N=4000: lambda1=0.00219  ds(t2-20)=1.217  ds(t5-50)=1.245  chem/euclid at r=2..: [1.16 1.24 1.27 1.28 1.29]
+            plane waves (q, centroid, rms width): (0.0, 0.188, 0.563), (0.6, 0.593, 1.132), (1.2, 1.722, 1.922)
+faithful   N=2000: lambda1=0.07930  ds(t2-20)=3.127  ds(t5-50)=3.979  chem/euclid at r=2..: [1.28 1.28 1.28]
+            plane waves (q, centroid, rms width): (0.0, 0.370, 0.450), (0.6, 0.811, 0.759), (1.2, 2.044, 1.238)
+faithful   N=4000: lambda1=0.04899  ds(t2-20)=2.967  ds(t5-50)=3.280  chem/euclid at r=2..: [1.28 1.28 1.28 1.27]
+            plane waves (q, centroid, rms width): (0.0, 0.225, 0.310), (0.6, 0.651, 0.606), (1.2, 1.841, 1.044)

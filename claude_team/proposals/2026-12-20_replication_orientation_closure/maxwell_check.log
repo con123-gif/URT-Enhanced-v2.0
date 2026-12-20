@@ -1,0 +1,6 @@
+D=3 N=8000 (radius 11.72, mean degree 5.998, heat-kernel ds(t 1-8) = 3.10); k=0 mirror value 4.815
+   q=0.4: c0^2=1.160  mirror alpha_T/c0^2=+0.565 (law +0.600)  alpha_L/c0^2=-0.198 (law -0.200)
+   q=0.7: c0^2=1.141  mirror alpha_T/c0^2=+0.582 (law +0.600)  alpha_L/c0^2=-0.194 (law -0.200)
+D=4 N=3000 (radius 4.51, mean degree 8.001, heat-kernel ds(t 1-8) = 4.47); k=0 mirror value 7.167
+   q=0.4: c0^2=1.412  mirror alpha_T/c0^2=+0.692 (law +0.667)  alpha_L/c0^2=+0.006 (law +0.000)
+   q=0.7: c0^2=1.393  mirror alpha_T/c0^2=+0.638 (law +0.667)  alpha_L/c0^2=+0.010 (law +0.000)

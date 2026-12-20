@@ -1,0 +1,4 @@
+D=2 N=600: E=1715  (tree count D*N - D(D+1)/2 = 1197)  mean degree 5.7167, core mean degree 6.0000, core packing fraction 0.9136  [0s]
+D=3 N=2000: E=5994  (tree count D*N - D(D+1)/2 = 5994)  mean degree 5.9940, core mean degree 7.4125, core packing fraction 0.6443  [2s]
+D=3 N=4000: E=11994  (tree count D*N - D(D+1)/2 = 11994)  mean degree 5.9970, core mean degree 7.1515, core packing fraction 0.6422  [8s]
+D=3 N=8000: E=23994  (tree count D*N - D(D+1)/2 = 23994)  mean degree 5.9985, core mean degree 6.8741, core packing fraction 0.6365  [30s]

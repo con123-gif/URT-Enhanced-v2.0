@@ -1,0 +1,5 @@
+|k|=0.2221: longitudinal 12.000000 (overlap with k 1.0000); transverse 12.098493 x3 vs 12 + 2k^2 = 12.098696
+|k|=0.4443: longitudinal 12.000000 (overlap with k 1.0000); transverse 12.391548 x3 vs 12 + 2k^2 = 12.394784
+|k|=0.6664: longitudinal 12.000000 (overlap with k 1.0000); transverse 12.871948 x3 vs 12 + 2k^2 = 12.888264
+|k|=0.8886: longitudinal 12.000000 (overlap with k 1.0000); transverse 13.527864 x3 vs 12 + 2k^2 = 13.579137
+random k (|k| < 4.5): lowest eigenvalue min 12.000000000; share within 1e-6 of 12: 0.0173

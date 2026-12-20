@@ -1,0 +1,6 @@
+faithful   N=2000: kept within one relation = 0.1746; median mode participation 0.1810
+faithful   N=4000: kept within one relation = 0.1715; median mode participation 0.1863
+faithful   N=8000: kept within one relation = 0.1706; median mode participation 0.1921
+restricted N=4000: kept within one relation = 0.1654; median mode participation 0.0029
+2D control N=4000: kept within one relation = 0.0042; median mode participation 0.3361
+ALL_DONE

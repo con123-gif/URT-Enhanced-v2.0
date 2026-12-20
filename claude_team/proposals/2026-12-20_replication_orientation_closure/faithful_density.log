@@ -1,0 +1,8 @@
+faithful N=8000: R_max = 11.72
+  inside r < 3: 141 copies, packing fraction 0.6528
+  inside r < 4: 337 copies, packing fraction 0.6582
+  inside r < 5: 639 copies, packing fraction 0.6390
+  inside r < 6: 1103 copies, packing fraction 0.6383
+  inside r < 7: 1735 copies, packing fraction 0.6323
+  relations (separation exactly 1) per core copy: 6.874
+  near-contacts in (1, 1.05] per core copy: 0.910
