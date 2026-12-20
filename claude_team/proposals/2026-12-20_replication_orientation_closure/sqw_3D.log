@@ -1,0 +1,151 @@
+scalar            q=0.00 S: peak=  0.032 centroid=  0.147 rms width= 0.497
+scalar            q=0.30 S: peak=  0.032 centroid=  0.248 rms width= 0.702
+scalar            q=0.60 S: peak=  0.081 centroid=  0.546 rms width= 1.096
+scalar            q=0.90 S: peak=  0.081 centroid=  1.025 rms width= 1.509
+scalar            q=1.20 S: peak=  0.081 centroid=  1.660 rms width= 1.894
+scalar            q=1.50 S: peak=  1.042 centroid=  2.417 rms width= 2.233
+scalar            q=1.80 S: peak=  1.050 centroid=  3.257 rms width= 2.515
+scalar            q=2.10 S: peak=  2.359 centroid=  4.138 rms width= 2.738
+scalar            q=2.40 S: peak=  2.359 centroid=  5.016 rms width= 2.904
+scalar            q=2.70 S: peak=  4.475 centroid=  5.851 rms width= 3.019
+scalar            q=3.00 S: peak=  4.475 centroid=  6.605 rms width= 3.092
+scalar            q=3.30 S: peak=  4.483 centroid=  7.249 rms width= 3.136
+scalar            q=3.60 S: peak= 10.395 centroid=  7.759 rms width= 3.160
+scalar            q=3.90 S: peak= 10.404 centroid=  8.122 rms width= 3.175
+scalar            q=4.20 S: peak= 11.817 centroid=  8.336 rms width= 3.188
+scalar            q=4.50 S: peak= 11.817 centroid=  8.405 rms width= 3.203
+scalar            q=4.80 S: peak= 11.114 centroid=  8.344 rms width= 3.222
+scalar            q=5.10 S: peak= 11.114 centroid=  8.173 rms width= 3.245
+scalar            q=5.40 S: peak= 10.395 centroid=  7.918 rms width= 3.272
+scalar            q=5.70 S: peak=  9.402 centroid=  7.610 rms width= 3.306
+scalar            q=6.00 S: peak=  4.483 centroid=  7.278 rms width= 3.347
+  [scalar: 10s]
+mirror I-2nn      q=0.00 L: peak=  2.318 centroid=  4.665 rms width= 2.251
+mirror I-2nn      q=0.00 T: peak=  2.318 centroid=  4.665 rms width= 2.251
+mirror I-2nn      q=0.30 L: peak=  2.318 centroid=  4.645 rms width= 2.252
+mirror I-2nn      q=0.30 T: peak=  2.318 centroid=  4.726 rms width= 2.283
+mirror I-2nn      q=0.60 L: peak=  2.308 centroid=  4.587 rms width= 2.256
+mirror I-2nn      q=0.60 T: peak=  2.308 centroid=  4.904 rms width= 2.374
+mirror I-2nn      q=0.90 L: peak=  2.308 centroid=  4.497 rms width= 2.260
+mirror I-2nn      q=0.90 T: peak=  2.401 centroid=  5.189 rms width= 2.506
+mirror I-2nn      q=1.20 L: peak=  2.297 centroid=  4.387 rms width= 2.263
+mirror I-2nn      q=1.20 T: peak=  2.287 centroid=  5.561 rms width= 2.659
+mirror I-2nn      q=1.50 L: peak=  2.297 centroid=  4.270 rms width= 2.265
+mirror I-2nn      q=1.50 T: peak=  2.287 centroid=  5.998 rms width= 2.816
+mirror I-2nn      q=1.80 L: peak=  2.287 centroid=  4.162 rms width= 2.267
+mirror I-2nn      q=1.80 T: peak=  2.297 centroid=  6.472 rms width= 2.961
+mirror I-2nn      q=2.10 L: peak=  2.277 centroid=  4.080 rms width= 2.270
+mirror I-2nn      q=2.10 T: peak=  2.401 centroid=  6.954 rms width= 3.086
+mirror I-2nn      q=2.40 L: peak=  2.277 centroid=  4.038 rms width= 2.283
+mirror I-2nn      q=2.40 T: peak=  2.411 centroid=  7.414 rms width= 3.187
+mirror I-2nn      q=2.70 L: peak=  2.277 centroid=  4.050 rms width= 2.313
+mirror I-2nn      q=2.70 T: peak=  2.411 centroid=  7.825 rms width= 3.267
+mirror I-2nn      q=3.00 L: peak=  2.287 centroid=  4.126 rms width= 2.367
+mirror I-2nn      q=3.00 T: peak=  2.411 centroid=  8.164 rms width= 3.327
+mirror I-2nn      q=3.30 L: peak=  2.287 centroid=  4.272 rms width= 2.454
+mirror I-2nn      q=3.30 T: peak=  9.987 centroid=  8.413 rms width= 3.374
+mirror I-2nn      q=3.60 L: peak=  2.422 centroid=  4.488 rms width= 2.574
+mirror I-2nn      q=3.60 T: peak=  9.987 centroid=  8.560 rms width= 3.414
+mirror I-2nn      q=3.90 L: peak=  2.422 centroid=  4.770 rms width= 2.724
+mirror I-2nn      q=3.90 T: peak= 10.535 centroid=  8.601 rms width= 3.450
+mirror I-2nn      q=4.20 L: peak=  2.422 centroid=  5.108 rms width= 2.895
+mirror I-2nn      q=4.20 T: peak= 10.535 centroid=  8.539 rms width= 3.485
+mirror I-2nn      q=4.50 L: peak=  2.411 centroid=  5.491 rms width= 3.074
+mirror I-2nn      q=4.50 T: peak= 10.525 centroid=  8.382 rms width= 3.517
+mirror I-2nn      q=4.80 L: peak=  2.401 centroid=  5.900 rms width= 3.248
+mirror I-2nn      q=4.80 T: peak=  2.411 centroid=  8.147 rms width= 3.543
+mirror I-2nn      q=5.10 L: peak=  2.401 centroid=  6.316 rms width= 3.403
+mirror I-2nn      q=5.10 T: peak=  2.401 centroid=  7.853 rms width= 3.561
+mirror I-2nn      q=5.40 L: peak=  2.277 centroid=  6.719 rms width= 3.528
+mirror I-2nn      q=5.40 T: peak=  2.401 centroid=  7.525 rms width= 3.566
+mirror I-2nn      q=5.70 L: peak=  2.277 centroid=  7.089 rms width= 3.615
+mirror I-2nn      q=5.70 T: peak=  2.401 centroid=  7.185 rms width= 3.557
+mirror I-2nn      q=6.00 L: peak=  2.287 centroid=  7.410 rms width= 3.661
+mirror I-2nn      q=6.00 T: peak=  2.401 centroid=  6.859 rms width= 3.534
+  [mirror I-2nn: 130s]
+screw 2nn-I       q=0.00 L: peak=  2.536 centroid=  9.184 rms width= 3.488
+screw 2nn-I       q=0.00 T: peak=  2.536 centroid=  9.184 rms width= 3.488
+screw 2nn-I       q=0.30 L: peak=  2.536 centroid=  9.204 rms width= 3.498
+screw 2nn-I       q=0.30 T: peak=  2.525 centroid=  9.123 rms width= 3.482
+screw 2nn-I       q=0.60 L: peak=  2.546 centroid=  9.263 rms width= 3.527
+screw 2nn-I       q=0.60 T: peak=  2.525 centroid=  8.945 rms width= 3.462
+screw 2nn-I       q=0.90 L: peak=  2.556 centroid=  9.352 rms width= 3.570
+screw 2nn-I       q=0.90 T: peak=  2.525 centroid=  8.661 rms width= 3.425
+screw 2nn-I       q=1.20 L: peak=  2.556 centroid=  9.462 rms width= 3.621
+screw 2nn-I       q=1.20 T: peak=  2.525 centroid=  8.288 rms width= 3.369
+screw 2nn-I       q=1.50 L: peak=  2.546 centroid=  9.579 rms width= 3.674
+screw 2nn-I       q=1.50 T: peak=  2.525 centroid=  7.851 rms width= 3.291
+screw 2nn-I       q=1.80 L: peak= 13.795 centroid=  9.687 rms width= 3.721
+screw 2nn-I       q=1.80 T: peak=  2.525 centroid=  7.377 rms width= 3.190
+screw 2nn-I       q=2.10 L: peak= 13.785 centroid=  9.769 rms width= 3.760
+screw 2nn-I       q=2.10 T: peak=  2.525 centroid=  6.896 rms width= 3.068
+screw 2nn-I       q=2.40 L: peak= 13.785 centroid=  9.811 rms width= 3.787
+screw 2nn-I       q=2.40 T: peak=  2.525 centroid=  6.436 rms width= 2.933
+screw 2nn-I       q=2.70 L: peak= 13.909 centroid=  9.799 rms width= 3.801
+screw 2nn-I       q=2.70 T: peak=  2.525 centroid=  6.024 rms width= 2.796
+screw 2nn-I       q=3.00 L: peak= 13.878 centroid=  9.723 rms width= 3.805
+screw 2nn-I       q=3.00 T: peak=  2.525 centroid=  5.685 rms width= 2.673
+screw 2nn-I       q=3.30 L: peak= 13.847 centroid=  9.578 rms width= 3.802
+screw 2nn-I       q=3.30 T: peak=  2.525 centroid=  5.436 rms width= 2.584
+screw 2nn-I       q=3.60 L: peak=  2.484 centroid=  9.362 rms width= 3.794
+screw 2nn-I       q=3.60 T: peak=  2.442 centroid=  5.289 rms width= 2.547
+screw 2nn-I       q=3.90 L: peak=  2.484 centroid=  9.080 rms width= 3.784
+screw 2nn-I       q=3.90 T: peak=  2.432 centroid=  5.248 rms width= 2.570
+screw 2nn-I       q=4.20 L: peak=  2.494 centroid=  8.741 rms width= 3.772
+screw 2nn-I       q=4.20 T: peak=  2.432 centroid=  5.311 rms width= 2.654
+screw 2nn-I       q=4.50 L: peak=  2.494 centroid=  8.359 rms width= 3.756
+screw 2nn-I       q=4.50 T: peak=  2.453 centroid=  5.467 rms width= 2.787
+screw 2nn-I       q=4.80 L: peak=  2.494 centroid=  7.950 rms width= 3.732
+screw 2nn-I       q=4.80 T: peak=  2.473 centroid=  5.703 rms width= 2.950
+screw 2nn-I       q=5.10 L: peak=  2.504 centroid=  7.534 rms width= 3.696
+screw 2nn-I       q=5.10 T: peak=  2.473 centroid=  5.996 rms width= 3.124
+screw 2nn-I       q=5.40 L: peak=  2.515 centroid=  7.131 rms width= 3.641
+screw 2nn-I       q=5.40 T: peak=  2.473 centroid=  6.325 rms width= 3.293
+screw 2nn-I       q=5.70 L: peak=  2.515 centroid=  6.760 rms width= 3.565
+screw 2nn-I       q=5.70 T: peak=  2.473 centroid=  6.664 rms width= 3.443
+screw 2nn-I       q=6.00 L: peak=  2.515 centroid=  6.440 rms width= 3.468
+screw 2nn-I       q=6.00 T: peak=  2.473 centroid=  6.990 rms width= 3.569
+  [screw 2nn-I: 116s]
+point-reflect -I  q=0.00 L: peak= 18.344 centroid= 13.703 rms width= 4.642
+point-reflect -I  q=0.00 T: peak= 18.344 centroid= 13.703 rms width= 4.642
+point-reflect -I  q=0.30 L: peak= 18.344 centroid= 13.601 rms width= 4.634
+point-reflect -I  q=0.30 T: peak= 18.344 centroid= 13.601 rms width= 4.634
+point-reflect -I  q=0.60 L: peak= 18.344 centroid= 13.303 rms width= 4.609
+point-reflect -I  q=0.60 T: peak= 18.344 centroid= 13.303 rms width= 4.609
+point-reflect -I  q=0.90 L: peak= 18.344 centroid= 12.824 rms width= 4.563
+point-reflect -I  q=0.90 T: peak= 18.344 centroid= 12.824 rms width= 4.563
+point-reflect -I  q=1.20 L: peak= 18.344 centroid= 12.189 rms width= 4.487
+point-reflect -I  q=1.20 T: peak= 18.344 centroid= 12.189 rms width= 4.487
+point-reflect -I  q=1.50 L: peak= 15.201 centroid= 11.432 rms width= 4.376
+point-reflect -I  q=1.50 T: peak= 15.201 centroid= 11.432 rms width= 4.376
+point-reflect -I  q=1.80 L: peak= 14.345 centroid= 10.592 rms width= 4.226
+point-reflect -I  q=1.80 T: peak= 14.345 centroid= 10.592 rms width= 4.226
+point-reflect -I  q=2.10 L: peak=  2.262 centroid=  9.711 rms width= 4.033
+point-reflect -I  q=2.10 T: peak=  2.262 centroid=  9.711 rms width= 4.033
+point-reflect -I  q=2.40 L: peak=  2.254 centroid=  8.833 rms width= 3.800
+point-reflect -I  q=2.40 T: peak=  2.254 centroid=  8.833 rms width= 3.800
+point-reflect -I  q=2.70 L: peak=  2.254 centroid=  7.998 rms width= 3.536
+point-reflect -I  q=2.70 T: peak=  2.254 centroid=  7.998 rms width= 3.536
+point-reflect -I  q=3.00 L: peak=  2.456 centroid=  7.244 rms width= 3.255
+point-reflect -I  q=3.00 T: peak=  2.456 centroid=  7.244 rms width= 3.255
+point-reflect -I  q=3.30 L: peak=  2.464 centroid=  6.601 rms width= 2.975
+point-reflect -I  q=3.30 T: peak=  2.464 centroid=  6.601 rms width= 2.975
+point-reflect -I  q=3.60 L: peak=  2.464 centroid=  6.091 rms width= 2.723
+point-reflect -I  q=3.60 T: peak=  2.464 centroid=  6.091 rms width= 2.723
+point-reflect -I  q=3.90 L: peak=  2.464 centroid=  5.727 rms width= 2.527
+point-reflect -I  q=3.90 T: peak=  2.464 centroid=  5.727 rms width= 2.527
+point-reflect -I  q=4.20 L: peak=  2.472 centroid=  5.513 rms width= 2.412
+point-reflect -I  q=4.20 T: peak=  2.472 centroid=  5.513 rms width= 2.412
+point-reflect -I  q=4.50 L: peak=  2.472 centroid=  5.444 rms width= 2.391
+point-reflect -I  q=4.50 T: peak=  2.472 centroid=  5.444 rms width= 2.391
+point-reflect -I  q=4.80 L: peak=  2.464 centroid=  5.506 rms width= 2.460
+point-reflect -I  q=4.80 T: peak=  2.464 centroid=  5.506 rms width= 2.460
+point-reflect -I  q=5.10 L: peak=  2.456 centroid=  5.677 rms width= 2.601
+point-reflect -I  q=5.10 T: peak=  2.456 centroid=  5.677 rms width= 2.601
+point-reflect -I  q=5.40 L: peak=  2.447 centroid=  5.931 rms width= 2.787
+point-reflect -I  q=5.40 T: peak=  2.447 centroid=  5.931 rms width= 2.787
+point-reflect -I  q=5.70 L: peak=  2.447 centroid=  6.239 rms width= 2.997
+point-reflect -I  q=5.70 T: peak=  2.447 centroid=  6.239 rms width= 2.997
+point-reflect -I  q=6.00 L: peak=  2.439 centroid=  6.571 rms width= 3.213
+point-reflect -I  q=6.00 T: peak=  2.439 centroid=  6.571 rms width= 3.213
+  [point-reflect -I: 128s]

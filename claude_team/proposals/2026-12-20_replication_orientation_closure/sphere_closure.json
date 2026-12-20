@@ -1,0 +1,172 @@
+[
+ {
+  "rho": 0.6324555320336759,
+  "N": 5,
+  "E": 10,
+  "extra_relations": 1,
+  "mean_degree": 4.0,
+  "min_degree": 4,
+  "max_degree": 4,
+  "stopped": true
+ },
+ {
+  "rho": 0.65,
+  "N": 5,
+  "E": 9,
+  "extra_relations": 0,
+  "mean_degree": 3.6,
+  "min_degree": 3,
+  "max_degree": 4,
+  "stopped": true
+ },
+ {
+  "rho": 0.7071067811865475,
+  "N": 8,
+  "E": 24,
+  "extra_relations": 6,
+  "mean_degree": 6.0,
+  "min_degree": 6,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 0.75,
+  "N": 8,
+  "E": 18,
+  "extra_relations": 0,
+  "mean_degree": 4.5,
+  "min_degree": 3,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 0.9,
+  "N": 8,
+  "E": 18,
+  "extra_relations": 0,
+  "mean_degree": 4.5,
+  "min_degree": 3,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 1.0,
+  "N": 8,
+  "E": 18,
+  "extra_relations": 0,
+  "mean_degree": 4.5,
+  "min_degree": 3,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 1.2,
+  "N": 8,
+  "E": 18,
+  "extra_relations": 0,
+  "mean_degree": 4.5,
+  "min_degree": 3,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 1.4,
+  "N": 8,
+  "E": 18,
+  "extra_relations": 0,
+  "mean_degree": 4.5,
+  "min_degree": 3,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 1.55,
+  "N": 8,
+  "E": 18,
+  "extra_relations": 0,
+  "mean_degree": 4.5,
+  "min_degree": 3,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 1.6,
+  "N": 8,
+  "E": 18,
+  "extra_relations": 0,
+  "mean_degree": 4.5,
+  "min_degree": 3,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 1.615,
+  "N": 8,
+  "E": 18,
+  "extra_relations": 0,
+  "mean_degree": 4.5,
+  "min_degree": 3,
+  "max_degree": 6,
+  "stopped": true
+ },
+ {
+  "rho": 1.618033988749895,
+  "N": 120,
+  "E": 720,
+  "extra_relations": 366,
+  "mean_degree": 12.0,
+  "min_degree": 12,
+  "max_degree": 12,
+  "stopped": true
+ },
+ {
+  "rho": 1.62,
+  "N": 117,
+  "E": 345,
+  "extra_relations": 0,
+  "mean_degree": 5.897435897435898,
+  "min_degree": 3,
+  "max_degree": 12,
+  "stopped": true
+ },
+ {
+  "rho": 1.65,
+  "N": 116,
+  "E": 342,
+  "extra_relations": 0,
+  "mean_degree": 5.896551724137931,
+  "min_degree": 3,
+  "max_degree": 12,
+  "stopped": true
+ },
+ {
+  "rho": 1.7,
+  "N": 116,
+  "E": 342,
+  "extra_relations": 0,
+  "mean_degree": 5.896551724137931,
+  "min_degree": 3,
+  "max_degree": 12,
+  "stopped": true
+ },
+ {
+  "rho": 2.0,
+  "N": 145,
+  "E": 429,
+  "extra_relations": 0,
+  "mean_degree": 5.917241379310345,
+  "min_degree": 3,
+  "max_degree": 12,
+  "stopped": true
+ },
+ {
+  "rho": 2.5,
+  "N": 267,
+  "E": 795,
+  "extra_relations": 0,
+  "mean_degree": 5.955056179775281,
+  "min_degree": 3,
+  "max_degree": 12,
+  "stopped": true
+ }
+]

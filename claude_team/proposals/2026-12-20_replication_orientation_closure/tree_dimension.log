@@ -1,0 +1,6 @@
+D=2 N=4000 tau=0.00: edges=11780 (E-(3N-6)=-214) <z>=5.890 comps=1 ds(t2-20)=1.932 ds(t5-50)=1.908 lambda1=0.00452 energy kept within 1 relation=0.0071
+D=3 N=4000 tau=0.00: edges=11994 (E-(3N-6)=0) <z>=5.997 comps=1 ds(t2-20)=1.217 ds(t5-50)=1.244 lambda1=0.00219 energy kept within 1 relation=0.5848
+D=3 N=4000 tau=0.02: edges=12134 (E-(3N-6)=140) <z>=6.067 comps=1 ds(t2-20)=1.598 ds(t5-50)=1.902 lambda1=0.00752 energy kept within 1 relation=0.5821
+D=3 N=4000 tau=0.05: edges=12338 (E-(3N-6)=344) <z>=6.169 comps=1 ds(t2-20)=1.965 ds(t5-50)=2.403 lambda1=0.01298 energy kept within 1 relation=0.5800
+D=3 N=4000 tau=0.10: edges=13556 (E-(3N-6)=1562) <z>=6.778 comps=1 ds(t2-20)=2.349 ds(t5-50)=2.877 lambda1=0.02100 energy kept within 1 relation=0.3356
+D=3 N=4000 tau=0.20: edges=14964 (E-(3N-6)=2970) <z>=7.482 comps=1 ds(t2-20)=2.754 ds(t5-50)=3.219 lambda1=0.03442 energy kept within 1 relation=0.2793
