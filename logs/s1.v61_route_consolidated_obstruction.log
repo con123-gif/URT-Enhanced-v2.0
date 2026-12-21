@@ -16,9 +16,9 @@ Part B: re-execution of the cited certificates (review-pending set)
   --   B P1.3a (s1.v61_wilson_family_pole) not re-run here; it is a gating team-CI check of its own; use --full
   --   B P1.3b (s1.v61_t_tie_holonomy_pole) not re-run here; it is a gating team-CI check of its own; use --full
   --   B P1.3c (s1.v61_all_ties_reduced_norm) not re-run here; it is a gating team-CI check of its own; use --full
-  ok   B P1.3d (s1.v61_os_single_pole_clock) re-executed: exit 0, summary 80 (pinned 80), 0 FAIL/Traceback lines, 11.5 s
-  ok   B P1.3e (s1.v61_tied_link_rp) re-executed: exit 0, summary 20 (pinned 20), 0 FAIL/Traceback lines, 2.1 s
-  ok   B P1.3f (s1.v61_c11_source_scale) re-executed: exit 0, summary 42 (pinned 42), 0 FAIL/Traceback lines, 11.8 s
+  ok   B P1.3d (s1.v61_os_single_pole_clock) re-executed: exit 0, summary 80 (pinned 80), 0 FAIL/Traceback lines, 10.0 s
+  ok   B P1.3e (s1.v61_tied_link_rp) re-executed: exit 0, summary 20 (pinned 20), 0 FAIL/Traceback lines, 1.9 s
+  ok   B P1.3f (s1.v61_c11_source_scale) re-executed: exit 0, summary 42 (pinned 42), 0 FAIL/Traceback lines, 11.4 s
   --   B P1.4 (Hopf, consolidated) (s1.hopf_route_consolidated_obstruction) not re-run here; it is a gating team-CI check of its own; use --full
 Part C1: the untied p = 0 ring (P1.3a/c criterion, P1.3d (ii)) re-derived symbolically
   ok   C1 hop block (r_t - kappa_t g0)/2 has eigenvalues (r_t -+ kappa_t)/2, each twice, and det = N(B)^2, N(B) = (r_t^2 - kappa_t^2)/4
@@ -73,7 +73,7 @@ Part D: the branch table
   W19 | untied,P,eps,T   | any class                                         | off flat links (uncertainty (h)); R_p on larger lattices | OPEN       | open | NEXT: C13 at a non-flat link background; R_p >= 0 at N_s > 2
   W20 | untied,P,eps,T   | (2,2) neutral (29 inv., 12 parity-odd), charged c | C13, RP                                                  | OPEN       | open | NEXT: W14 still applies there (no isolated coupling); C13/RP not built
 
-OBSTRUCTION CERTIFIED (38 checks, 26.2 s), executed:
+OBSTRUCTION CERTIFIED (38 checks, 24.0 s), executed:
   v61 route: C13 + O fix the clock (c_t = r_t; v61's declared c_t = 1 and a = d = 1/2 derived); after C13 and
   one-particle link RP only the P-tie's e0 g5 g0 acts on the p = 0 pole; no closed branch fixes C12: every
   source-function join leaves no isolated coupling, C11-Q60 is unsatisfiable on them, C11-Q53 adds no equation;
