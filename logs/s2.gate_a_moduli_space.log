@@ -156,4 +156,4 @@ Part P: the slot table of M
      a     | (0, inf): the 60 minimisers are scale-blind, the gap is a(sqrt5 - 1) | unit contact gap -> a = phi/2 (a normalisation postulate)
      dt    | every 0 < dt <= 1/13 valid (record); exact fibre (0, 1/r_max] pending | a normalisation postulate (largest stochastic step, or the a
      coupled block of the record: (D, sigma, chronology); non-singleton slots: ['D', 'sigma', 'c', 'T', 'm', 'n', 'R', 'a', 'dt']
-PASS: 123 checks in 14.1 s (sandbox).
+PASS: 123 checks in 14.0 s (sandbox).
