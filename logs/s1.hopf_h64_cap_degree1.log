@@ -64,5 +64,5 @@ F. link-dressed couplings of the centre grading w(x) = Q e_c(x), link order <= 2
   ok   F4[n=-4]: A5 acts simply transitively on the one-link paths (one free coefficient: a unique line) and freely on the two-link paths with 2 orbits (two free coefficients: a plane); no holonomy obstruction
   ok   F5[n=-4]: at the vacuum a = 0 the one-link line restricts to D's N(c) line, and each two-link orbit (one path per endpoint) restricts to D's N(-c) line: the vacuum restriction (link order <= 2) -> Hom_A5(C[B], V_n) is onto (rank 2) with a 1-dim kernel (the difference of the two path orbits)
 
-59 checks, 0 failures, 2.7 s
+59 checks, 0 failures, 3.3 s
 PASS (executed): degree 1 on the H64 cap/anti-cap codes under the compact torus.  Every A5-equivariant map C[cap] -> V_n (n = +-2, +-4) has dimension-2 freedom and vanishes at the centre and its antipode, because C5 acts faithfully on the fibre there.  Hence no link-free coupling of H64 into the charged sheets exists for ANY code-monomial grading and any sheet shift; with the centre grading the couplings exist only link-dressed: one link to N(c) (a unique line per sheet), two links to N(-c) (a plane), gauge covariant iff Q = n and c_n = 0.
