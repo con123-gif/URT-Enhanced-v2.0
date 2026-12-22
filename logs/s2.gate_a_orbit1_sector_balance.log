@@ -32,7 +32,7 @@ Part F: X = P8; the H3-H5 cross term
      cross term gamma-blind on every lift on 8 classes; P8 on 8
   ok  H5 is blind on every class; the H3-H5 cross term is blind on every lift exactly on orbit 1; so P8 is blind exactly on orbit 1
 
-s2.gate_a_orbit1_sector_balance: all 24 checks passed in 8.1 s
+s2.gate_a_orbit1_sector_balance: all 24 checks passed in 6.9 s
 THEOREM: every lift is an involutive controlled flip after sigma_0, and gamma acts on each pair-local overlap of the
   carrier with its sigma_0-transport as the bit-0 sector swap.  So O_D = O_gD on all 2^32 lifts iff (Q) pp = mm off
   the diagonal and (L) the rows of mp - pm sum to zero.  (Q) holds exactly on Q65's orbit 1, where (L) holds pair
