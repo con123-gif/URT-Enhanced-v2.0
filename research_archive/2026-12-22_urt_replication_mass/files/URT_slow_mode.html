@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URT • The slow beat</title>
+<style>
+*{box-sizing:border-box} body{background:#07171d;color:#edf8f6;font:16px/1.48 system-ui,sans-serif;margin:0}main{max-width:1020px;margin:auto;padding:32px 26px}
+h1{font-size:clamp(30px,4.2vw,49px);line-height:1.1;letter-spacing:-.04em;margin:10px 0} p{color:#bad0d2;margin:12px 0}
+.over{font-size:12px;letter-spacing:2.5px;color:#8be4c8;font-weight:700}
+.layout{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:24px;margin:20px 0}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:18px;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 50%,#15333d,#0a2028)}canvas:active{cursor:grabbing}
+label,h2{font-size:15px;font-weight:600;margin:0 0 6px;display:block}select,button{border:1px solid #395761;color:inherit;background:#102932;padding:12px;font:inherit;border-radius:10px;cursor:pointer}select{width:100%;margin-bottom:18px}button{background:#9de9d4;border:0;color:#081d23;font-weight:700;min-width:90px}
+.line{display:flex;align-items:center;gap:14px;margin:14px 0}input{width:100%;accent-color:#9de9d4;min-width:40px}
+.k{font-size:14px;color:#a6c2c5}b{font-variant-numeric:tabular-nums}.bars{padding:6px 0 10px}.track{height:8px;border-radius:8px;background:#1d3840;margin:5px 0 12px}.track div{height:8px;border-radius:8px}.name{display:flex;justify-content:space-between}
+footer{border-top:1px solid #315059;padding-top:15px;font-size:14px;color:#b1cbcc}#period{font-size:26px;font-weight:600;letter-spacing:-.03em}#caption{font-size:15px;margin-top:12px}
+@media(max-width:680px){main{padding:22px 16px}.layout{grid-template-columns:1fr;gap:15px}canvas{max-width:440px;margin:auto}h1{font-size:32px}.over{font-size:11px}}
+</style>
+<main><div class="over">URT &nbsp; / &nbsp; FIVE-SOLID MODEL</div>
+<h1>One slow beat across 12 vertices</h1>
+<p>Two fast rotations overlap. Watch the brightest set of four move around the dodecahedron. Drag the shape to see the back.</p>
+<div class="layout"><section><canvas width="900" height="900" id="c" aria-label="Dodecahedron with three changing sets of four vertices and eight nodes"></canvas>
+<div class="line"><button id="go">Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Cycle position" id="slider"><b id="pct">0%</b></div>
+<div class="k">The animation shows one slow cycle in 12 seconds. The real model period depends on the starting amplitudes.</div></section>
+<section><label for="prep">Starting amplitudes</label><select id="prep">
+<option>1 and ½ · forward</option><option>½ and 1 · reverse</option><option>½ and ¼ · slower</option><option>1 and 1 · equal</option><option>1 and 0 · single rotation</option></select>
+<h2>Share of dodecahedron intensity</h2><div class="bars" id="bars"></div>
+<p class="k">Each colour marks four vertices. The eight grey vertices stay at zero for this exact pattern. The bars show squared field amplitudes, not total energy.</p>
+<div class="k">Slow period in model time units</div><div id="period"></div><p id="caption"></p>
+</section></div>
+<footer>Conditional conservative model · Exact phase formula evaluated with computed frequencies. The motion requires a prepared state. The slow beat measures the difference between two frequencies. It does not establish a particle rest mass. The energy bound for disturbed states applies to five modes collectively, including patterns outside this display.</footer></main>
+<script>
+const $=s=>document.getElementById(s),canvas=$('c'),ctx=canvas.getContext('2d'),p=(Math.sqrt(5)+1)/2,ta=2*Math.PI;
+const colors=['#64e2ce','#ffb56a','#c5a2ff'],names=['A','B','C'],P=[],edges=[];
+for(let a of [-1,1])for(let b of [-1,1]){
+ for(let d of [-1,1])P.push([a,b,d,-1]);
+ P.push([0,a/p,b*p,0],[a/p,b*p,0,2],[a*p,0,b/p,1]);}
+P.forEach((a,i)=>P.slice(0,i).forEach((b,j)=>{if(Math.hypot(...[0,1,2].map(k=>a[k]-b[k]))<1.3)edges.push([i,j])}));
+$('bars').innerHTML=colors.map((c,i)=>'<div class="name"><span style="color:'+c+'">Set '+names[i]+'</span><b id="v'+i+'"></b></div><div class="track"><div id="t'+i+'" style="background:'+c+'"></div></div>').join('');
+const cases=[[1,.5,46961830.64498663,'A → C → B. The lead changes every third of the cycle.'],[.5,1,-46961830.64498663,'A → B → C. Exchanging the amplitudes reverses the beat.'],[.5,.25,187847274.06098363,'The same shape takes almost four times as long when both amplitudes are halved.'],[1,1,0,'The frequencies coincide. The intensity pattern stays fixed.'],[1,0,0,'Only one rotation is present. All three groups are equally bright.']];
+let yaw=.36,pitch=-.27,drag=null,play=true,t=0,last=performance.now();
+function draw(){
+ let [a,b,T,cap]=cases[$('prep').selectedIndex],q=ta*t*Math.sign(T),I=[0,1,2].map(k=>(1+2*a*b*Math.cos(q-2*ta*k/3)/(a*a+b*b))/3);
+ $('period').textContent=T?Math.abs(T).toLocaleString('en-GB',{maximumFractionDigits:0}):'No beat';$('caption').textContent=cap;
+ $('go').disabled=$('slider').disabled=!T;$('go').textContent=!T?'Static':play?'Pause':'Play';$('slider').value=Math.round(1000*t);$('pct').textContent=Math.round(100*t)+'%';
+ I.forEach((v,i)=>{$('v'+i).textContent=(100*v).toFixed(1)+'%';$('t'+i).style.width=(100*v)+'%'});
+ const Q=P.map(([x,y,z,g])=>{let X=x*Math.cos(yaw)+z*Math.sin(yaw),Z=-x*Math.sin(yaw)+z*Math.cos(yaw),Y=y*Math.cos(pitch)-Z*Math.sin(pitch);Z=y*Math.sin(pitch)+Z*Math.cos(pitch);return [450+208*X,450-208*Y,Z,g]});
+ ctx.clearRect(0,0,900,900);ctx.lineWidth=3;
+ for(let [i,j] of edges){let a=Q[i],b=Q[j];ctx.strokeStyle='rgba(173,215,224,'+(.44+.1*(a[2]+b[2]))+')';ctx.beginPath();ctx.moveTo(...a.slice(0,2));ctx.lineTo(...b.slice(0,2));ctx.stroke()}
+ Q.sort((a,b)=>a[2]-b[2]).forEach(([x,y,z,g])=>{let v=g<0?0:I[g],c=g<0?'#879ba5':colors[g];ctx.globalAlpha=.8+z*.1;ctx.shadowColor=c;ctx.shadowBlur=60*v;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,g<0?8:13+28*Math.sqrt(v),0,ta);ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=1;if(g>=0){ctx.fillStyle='#0c1d26';ctx.font='bold 19px system-ui';ctx.textAlign='center';ctx.fillText(names[g],x,y+6)}});
+}
+$('go').onclick=()=>{play=!play;draw()};$('prep').onchange=()=>{play=true;t=0;draw()};$('slider').oninput=()=>{t=+$('slider').value/1000;play=false;draw()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.008;pitch+=(e.clientY-drag[1])*.008;drag=[e.clientX,e.clientY];draw()}};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+function animate(n){if(play&&cases[$('prep').selectedIndex][2]){t=(t+Math.min(80,n-last)/12000)%1;draw()}last=n;requestAnimationFrame(animate)}
+draw();requestAnimationFrame(animate);
+</script></html>

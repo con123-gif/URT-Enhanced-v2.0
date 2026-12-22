@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URT · One point holds five shares</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#142f37;font:16px/1.45 system-ui;margin:0}main{max-width:890px;margin:auto;padding:24px}h1{font:normal clamp(32px,5vw,48px)/1.06 Georgia;margin:10px 0 12px}small{color:#44656b;font-size:13px}p{margin:6px 0 16px}section{display:grid;grid-template-columns:1.2fr 1fr;gap:25px;align-items:center}svg{width:100%;display:block;touch-action:none;cursor:crosshair}button{border:none;border-radius:6px;background:#165b57;padding:12px 15px;color:white;font:bold 14px system-ui;cursor:pointer}button+button{background:#e3eae4;color:#154744}nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}h2{font-size:16px;margin:14px 0 6px}#shares div{display:grid;align-items:center;grid-template-columns:18px 1fr 80px;gap:12px;padding:7px 0;font-variant-numeric:tabular-nums}i,b{border-radius:3px;height:11px;display:block;background:#e5e5d9}b{background:#17817c;transition:width .15s}#shares span{text-align:right}hr{border:none;border-top:1px solid #c6cfc7;margin:21px 0 15px}#ratio{color:#963d19;font:36px Georgia}.note{color:#486266;font-size:14px}label{display:block;font-weight:650}#state{min-height:2.8em}strong{color:#135e5a}footer{font-size:14px;padding-top:4px}
+@media(max-width:650px){main{padding:16px}section{grid-template-columns:1fr;gap:5px}svg{max-width:340px;margin:auto}h1{font-size:32px}#shares div{padding:4px 0}}
+</style>
+<main><small>URT &nbsp; / &nbsp; INTERACTIVE PROOF &nbsp; · &nbsp; 01</small>
+<h1>One point holds five shares</h1>
+<p>Drag the orange point anywhere in the pentagon. Each step moves it 144° around the centre. Watch the five shares change places.</p>
+<section><div>
+<svg id="g" viewBox="-1.18 -1.17 2.36 2.27" role="img" aria-label="The regular pentagon of all closed share states and a selected orbit"></svg>
+<nav><button id="step">Step 144°</button><button id="centre">Centre</button><button id="corner">Corner</button><button id="reset">Reset</button></nav>
+</div><div><h2>Five shares</h2><div id="shares"></div><hr>
+<label>Weaker ÷ stronger amplitude</label><div id="ratio"></div>
+<div id="state" class="note"></div>
+<small id="error"></small></div></section>
+<hr><footer><p><strong>Try this.</strong> Move halfway towards the centre. Near the centre, the stronger pattern halves and the weaker one falls to about a quarter. Step five times and both return.</p>
+<p>The orange point is the 144° component of the five shares. The rule determines the 72° component from that point. The outer edges contain a zero. Stepping there cycles the stored loop, since forward division through zero can be undefined.</p>
+<p class="note">The plotted coordinates describe the shares. Physical rotation, energy and a particle mass would require a separate physical interpretation.</p></footer></main>
+<script>
+const $=x=>document.getElementById(x),phi=(1+Math.sqrt(5))/2,r=phi-1,t=2*Math.PI/5,R=phi/5
+const rot=([x,y],a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]
+const scale=([x,y],k)=>[x*k,y*k],dot=([x,y],[a,b])=>a*x+b*y
+const sum=([x,y],[a,b])=>[x+a,y+b],mul=([x,y],[a,b])=>[x*a-y*b,x*b+y*a]
+const fifth=f=>Array.from({length:5},(_,i)=>f(i)),mag=a=>Math.hypot(...a)
+const B=scale(sum([1,0],rot([1,0],-4*t)),-1/phi)
+const angle=Math.atan2(B[1],B[0])
+const coords=p=>{let [x,y]=rot(p,Math.PI/2-angle);return [x,-y]}
+const pts=a=>a.map(v=>coords(v).join(',')).join(' ')
+const corners=fifth(i=>rot(B,i*t)), sides=fifth(i=>rot(B,(i+.5)*t))
+let base=rot(scale(B,.69),.29),n=0
+function recover(v){
+ let [a,b]=v,h=a*a+b*b,z2=mul([a,-b],[a,-b]),z3=mul(v,mul(v,v))
+ function first(m){let A=1+r*m;return scale(sum(scale(z2,A),scale(z3,phi)),-1/(A*A-phi*phi*h))}
+ let low=.6,high=r
+ for(let k=0;k<56;k++){let m=(low+high)/2,u=first(m);if(m+m*m-phi*dot(u,u)+r*h<1)low=m;else high=m}
+ let m=(low+high)/2,u=first(m)
+ let x=fifth(i=>Math.max(0,Math.min(1,m+2*(rot(u,i*t)[0]+rot(v,i*2*t)[0]))))
+ return {u,x}
+}
+function draw(){
+ let p=rot(base,2*t*n),v=scale(p,R),{u,x}=recover(v)
+ let order=fifth(i=>rot(p,2*t*i))
+ let circle=(a,r,col)=>{let [x,y]=coords(a);return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+ $('g').innerHTML='<polygon points="'+pts(corners)+'" fill="#dfebe2" stroke="#17615e" stroke-width=".014"/>'+corners.map(c=>circle(c,.022,'#17615e')).join('')+
+ '<circle r="'+mag(p)+'" fill="none" stroke="#81a39a" stroke-width=".006" stroke-dasharray=".023 .021"/>'+
+ '<polygon points="'+pts(order)+'" fill="none" stroke="#bc572a" stroke-width=".013"/>'+circle([0,0],.018,'#376061')+
+ order.map(a=>circle(a,.034,'#bc572a')).join('')+circle(p,.076,'white')+circle(p,.059,'#df5520')
+ $('shares').innerHTML=x.map((a,i)=>'<div>'+(i+1)+'<i><b style="width:'+a*100+'%"></b></i><span>'+a.toFixed(6)+'</span></div>').join('')
+ $('ratio').textContent=mag(v)<1e-12?'Undefined':(mag(u)/mag(v)).toFixed(6)
+ $('state').textContent=mag(v)<1e-12?'The centre is stationary. Both amplitudes vanish.':Math.min(...x)<1e-10?'Zero boundary. This cycles the full stored loop.':'Step '+n+' of 5. The ratio stays fixed along this orbit.'
+ $('error').textContent='Largest rule error  '+Math.max(...x.map((a,i)=>Math.abs(a+x[(i+4)%5]*x[(i+1)%5]-1))).toExponential(1)
+}
+function drag(e){
+ let q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('g').getScreenCTM().inverse())
+ let p=rot([q.x,-q.y],angle-Math.PI/2)
+ let f=Math.max(1,...sides.map(s=>dot(s,p)/Math.cos(t/2)))
+ base=scale(p,1/f);n=0;draw()
+}
+$('g').onpointerdown=e=>{$('g').setPointerCapture(e.pointerId);drag(e)}
+$('g').onpointermove=e=>{if($('g').hasPointerCapture(e.pointerId))drag(e)}
+$('step').onclick=()=>{n=(n+1)%5;draw()}
+$('centre').onclick=()=>{base=[0,0];n=0;draw()}
+$('corner').onclick=()=>{base=B;n=0;draw()}
+$('reset').onclick=()=>{base=rot(scale(B,.69),.29);n=0;draw()}
+draw()
+</script></html>

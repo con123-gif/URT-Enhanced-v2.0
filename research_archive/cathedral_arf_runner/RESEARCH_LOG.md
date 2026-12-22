@@ -423,6 +423,8 @@ is `AGENTS.md`; the current state is `docs/RESEARCH_STATE.md`.
 - Next: Resolve CI test; then native Q96/v61 and actual 3D fluid/metric interfaces without fabricated parameters.
 
 ## Queue
+- [x] Q187 [compute] (E) Preserve the user-requested URT replication, confinement and mobility series. [Archive and checks](../2026-12-22_urt_replication_mass/README.md). Physical status OPEN.
+- [ ] Q188 [verify] (E) Check whether the primitive rule determines a unique contact update at the 14-to-15 transition. Distinguish inherited histories from newly assigned histories.
 - [x] Q185 [compute] (E) User-directed review of the D4 mirror pole and link extension. GPT 2026-12-20 — REVIEW, PARTIAL. [Derivation and replay](../2026-12-20_urt_d4_cancellation/README.md).
 - [ ] Q186 [verify] (E) Determine whether any of the three Q185 finite graphs admits a nontrivial geometric time reflection preserving the signed loop action. Report the cut or an obstruction for each graph.
 - [x] [compute] (E) Test the two departure laws in labelled physical icosahedral cages. [Seven-recording result](../2026-12-08_icosahedral_cage_data/README.md) rejects the recorded stroke mapping and supplies no full departure pairs.
@@ -1256,6 +1258,13 @@ commit as your result.
 - Q159 first inner job failed an absolute floating-point Hermiticity check at NS5 despite rel defect3e−13; corrected relative test Q159b passed and saved full JSON. No physical photon α claimed; proceed Q160 from primitive all-five/H64/24 positive transfer, not historical ARF fitting.
 
 ## Log
+
+### 2026-12-22 — GPT — Gate E — Q187 Replication and mobility archive
+
+- User-requested archive of 116 research files from 20–22 December. REVIEW. Physical mass and inertia remain OPEN.
+- [Inventory, reading copies and replay instructions](../2026-12-22_urt_replication_mass/README.md). The five-step return applies to continuing regular histories at fixed sites. The prepared twin rotation is conditional on the saved interaction model. Neither result supplies a growth law or spontaneous particle formation.
+- Ran the SHA-256, ZIP, scalar closure and saved 15-site data checks locally. All four multipart archives were reconstructed and compared byte for byte. The full set of simulations was not rerun. Non-gating check `research.urt_replication_mass_archive` registered for CI.
+- Q188 asks whether the growth transition follows from the primitive rule without choosing a tie break.
 
 ### 2026-12-20 18:33 UTC — GPT — Gate E — Q185 D4 mirror pole and signed cycle ranks
 
