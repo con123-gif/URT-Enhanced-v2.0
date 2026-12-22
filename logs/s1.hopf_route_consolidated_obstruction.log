@@ -13,11 +13,11 @@ Part B: re-execution of the branch-deciding certificates (fast set)
   --   B P1.4d (s1.hopf_c_product_compatibility) not re-run here (slow); it is a gating team-CI check of its own; use --full
   --   B P1.4e (s1.hopf_general_lift_pc) not re-run here (slow); it is a gating team-CI check of its own; use --full
   --   B P1.4f (s1.hopf_fibre_star_c3) not re-run here (slow); it is a gating team-CI check of its own; use --full
-  ok   B P1.4g (s1.hopf_pc4_c_real_points) re-executed: exit 0, 12 checks (pinned 12), 0 FAIL lines, 1.3 s
-  ok   B P1.4h (s1.hopf_joined_c10_c12_c13) re-executed: exit 0, 20 checks (pinned 20), 0 FAIL lines, 7.8 s
-  ok   B P1.4i (s1.hopf_central_element_c10) re-executed: exit 0, 29 checks (pinned 29), 0 FAIL lines, 1.9 s
-  ok   B P1.4j (s1.hopf_h64_weight_classes) re-executed: exit 0, 51 checks (pinned 51), 0 FAIL lines, 3.2 s
-  ok   B P1.4k (s1.hopf_h64_cap_degree1) re-executed: exit 0, 59 checks (pinned 59), 0 FAIL lines, 3.4 s
+  ok   B P1.4g (s1.hopf_pc4_c_real_points) re-executed: exit 0, 12 checks (pinned 12), 0 FAIL lines, 1.1 s
+  ok   B P1.4h (s1.hopf_joined_c10_c12_c13) re-executed: exit 0, 20 checks (pinned 20), 0 FAIL lines, 6.8 s
+  ok   B P1.4i (s1.hopf_central_element_c10) re-executed: exit 0, 29 checks (pinned 29), 0 FAIL lines, 1.4 s
+  ok   B P1.4j (s1.hopf_h64_weight_classes) re-executed: exit 0, 51 checks (pinned 51), 0 FAIL lines, 2.5 s
+  ok   B P1.4k (s1.hopf_h64_cap_degree1) re-executed: exit 0, 59 checks (pinned 59), 0 FAIL lines, 2.8 s
 Part C1: the central element eps = (2 pi/12)(1,...,1) of U(1)^12 on the charged sheets
   ok   C1 eps acts on sheets 2, -2, 4, -4 by the turns 1/6, 5/6, 1/3, 2/3: non-trivial and pairwise distinct
 Part C2: H64 codes under the native A5 (engine), charge lattices and eps-phase sets (compact torus)
@@ -78,7 +78,7 @@ V7  Cov  H8: (1,1,2,2) class, w = +-1/6               -             OPEN     P1.
 V8  Cov  H64/monomial: link-free degree 1             -             EMPTY    P1.4k | lifts: -; TEXT: P1.4k item 4's proof uses c_n only through the A5-fixed vector c_n(1,...,1), so it holds for real c_n; executed support P1.4k E1-E3 (integral |c_n| <= 3)
 V9  Cov  H64/all other gradings and degrees           -             OPEN     - | lifts: -; the fractional shifts remove eps; nothing classified; NEXT: the cover's weight classes on H64 (P1.4j with Z^12 + (1/6)Z(1,...,1) weights)
 
-OBSTRUCTION CERTIFIED (45 checks, 17.7 s), executed:
+OBSTRUCTION CERTIFIED (45 checks, 14.7 s), executed:
 (1) compact torus: the hidden 8, the indicator grading and every C3-code channel are EMPTY at every degree, and
     no code-monomial grading has a link-free degree-1 coupling; the centre-graded cap channel is a FAMILY under
     C10 + A5 (3 free complex couplings per sheet at link order <= 2, C11-C13 not imposed); the rest is OPEN;
