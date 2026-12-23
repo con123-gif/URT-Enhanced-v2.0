@@ -1,13 +1,13 @@
-[27.9s] chained: PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 27.9 s
-[28.0s] Part A done
+[17.9s] chained: PASS s4.centraliser_w_colour_3form: 82 named checks (78 distinct), 17.8 s
+[17.9s] Part A done
     dims of A5-invariant 3-forms: {'C': '4', 'I3': '1', 'I2H': '0', 'IH2': '3', 'H3': '0'}
     dim (Lambda^4 C*)^A5 = 11, dim (Lambda^4 H*)^A5 = 6
-[28.0s] Part B done
+[17.9s] Part B done
     rank of the restriction of the 21 orbit forms to C: 4
     orbit forms with a vol_iota3 part: 18; with a mixed iota3 x Lambda^2 H part: 21; restricting to 0: 0
-[28.3s] Part C done
+[18.1s] Part C done
     rank of c -> (X.r(T_c))_X for each candidate: {'f1': 3, 'f3': 3, 'f13': 0, 'f4': 0}
-[29.7s] Part D done
+[19.0s] Part D done
     stab_so(C): ('O0', 9, 9, '')
     stab_so(C): ('O1', 9, 9, '')
     stab_so(C): ('O2', 9, 9, '')
@@ -30,8 +30,8 @@
     stab_so(C): ('O19', 12, 12, '')
     stab_so(C): ('O20', 12, 12, '')
     stab_so(C): ('generic (sum (o+1) T_o)', 9, 9, '')
-[37.4s] Part E done
-PASS s4.su2_3forms_joint_carrier: 125 named checks (25 distinct), 37.4s
+[24.0s] Part E done
+PASS s4.su2_3forms_joint_carrier: 125 named checks (25 distinct), 24.0s
   exact: dim (Lambda^3 C*)^A5 = 4 on C = iota3 + H (vol_iota3 + 3 mixed iota3 x Lambda^2 H); native forms reach all 4;
   exact: f1 and f3 preserve only the vol_iota3 line; the diagonal mu3 f1 + mu1 f3 (and the 3'-typed f4) preserve
          every native 3-form on C; in the pencil a f1 + c f3 only the Lie diagonal does;
