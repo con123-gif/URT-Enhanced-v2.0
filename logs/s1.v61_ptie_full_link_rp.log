@@ -49,4 +49,4 @@ g0 twist, antilinear anti-multiplicative, form <Y theta(Y')>) on the WHOLE posit
 every real a and e0: B = (kappa/Z) W diag((r_t/2)^|K|) W^T with rank W = 16 (one copy; 256 for the sector).
 One copy: every kernel entry executed. Two copies: hypotheses + derivation + the identity on 4650 x 256 entries.
 RP imposes no condition on e0 or a: W7's e0 stays free, and RP adds no scale (C12 still free).
-36 checks passed in 15.7 s
+36 checks passed in 16.5 s

@@ -14,7 +14,7 @@
   ok orbit 1: 36 distinct crossing values
   ok orbit 1: 2 proportional pairs of non-zero lines
   ok orbit 1: first gap kink min h/(1−λ) over λ < 1 = 48
-     orbit 1: 2.7 s
+     orbit 1: 2.0 s
   ok orbit 3: the 7 Walsh-block charpolys are equal on all 8 classes
   ok orbit 3: multiplicities sum to 64 (all factors of degree ≤ 2)
   ok orbit 3: 18 distinct lines (h, λ)
@@ -25,7 +25,7 @@
   ok orbit 3: 0 proportional pairs of non-zero lines
   ok orbit 3: first gap kink min h/(1−λ) over λ < 1 = 120
   ok orbit 3: obs–obs crossings = [40/(sqrt(37) + 12), 40/(12 - sqrt(37))]
-     orbit 3: 5.0 s
+     orbit 3: 3.5 s
   ok orbit 5: the 7 Walsh-block charpolys are equal on all 8 classes
   ok orbit 5: multiplicities sum to 64 (all factors of degree ≤ 2)
   ok orbit 5: 16 distinct lines (h, λ)
@@ -36,7 +36,7 @@
   ok orbit 5: 0 proportional pairs of non-zero lines
   ok orbit 5: first gap kink min h/(1−λ) over λ < 1 = None
   ok orbit 5: obs–obs crossings = [120/(3*sqrt(37) + 56), 120/(56 - 3*sqrt(37))]
-     orbit 5: 4.5 s
+     orbit 5: 3.2 s
   ok orbit X: the 7 Walsh-block charpolys are equal on all 8 classes
   ok orbit X: multiplicities sum to 64 (all factors of degree ≤ 2)
   ok orbit X: 18 distinct lines (h, λ)
@@ -47,9 +47,9 @@
   ok orbit X: 0 proportional pairs of non-zero lines
   ok orbit X: first gap kink min h/(1−λ) over λ < 1 = 48
   ok orbit X: obs–obs crossings = [120/(4 + 3*sqrt(29))]
-     orbit X: 3.8 s
+     orbit X: 2.7 s
   ok named values: 40/3 and 48 ∈ C_1, 48 ∈ C_X, 120 ∈ C_3
   ok orbit 1: exactly two values carry two pairs each, 6/(1/2 ± √5/15)  (38 pairs → 36 values)
   ok orbit X: the 4 coincidences 60/7, 60, 180 ∓ 72√5 are dark–dark, two pairs each (43 → 39)
   ok Observation 5: P3∓ = (9/8)(16 + 6c/5), (9/8)(16 + 22c/15), both dark Walsh-4 partners present on orbit 1
-ALL 50 CHECKS PASSED (42.4 s): Lemma 1 on 768 classes and Classification 3 on B re-derived independently (sympy/mpmath, Krylov observed flags, Gram-expanded engine twirl).
+ALL 50 CHECKS PASSED (30.3 s): Lemma 1 on 768 classes and Classification 3 on B re-derived independently (sympy/mpmath, Krylov observed flags, Gram-expanded engine twirl).
