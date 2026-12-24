@@ -12,4 +12,4 @@ I_h TEST ON THE FACE-SPACE u(1)+su(2)+su(3) (exact over Q(sqrt5)):
   native projections onto z: pentagons [a:c] = [-2 : 1] -> not a subalgebra direction; pentagrams [(1 + -1*sqrt5) : (23/4 + 11/4*sqrt5)] -> not a subalgebra direction
 THEOREM (exact): of the 7 registry-typed u(1)+su(2)+su(3) in so(face 20), exactly 3 are I_h-stable (su(2) = f1, f3/mu, f1 + f3/mu); inversion swaps su(2)_L <-> su(2)_R; it acts on R W by -1 and on g_3' by its outer involution; Lie{O1_k} = Lie{O2_k} = so(1^perp) and an su(2) of the 7 lies in it iff it is I_h-stable; neither native pentagon nor pentagram family projects onto any su(2) direction; the z-projected native families are vector operators for exactly one of the 7 (the diagonal f1 + f3/mu), the full families for none.
   native face algebra (mod-p dims, lower bounds; cap 171 = dim so(1^perp)): {'pentagons O1': 171, 'pentagrams O2': 171, 'pentagons + pentagrams': 171}
-PASS: 1052 checks in 4.4 s (sandbox or CI, exact over Q and Q(sqrt5))
+PASS: 1052 checks in 3.4 s (sandbox or CI, exact over Q and Q(sqrt5))

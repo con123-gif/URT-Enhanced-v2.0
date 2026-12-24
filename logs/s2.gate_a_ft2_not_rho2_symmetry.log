@@ -63,7 +63,7 @@ Part F: the square of each base class's own maximising lift (raw argmax = every 
   ok  orbit 5: every class has the unique maximising lift sigma_1; sigma_1 is not a symmetry of S_D, its square is
   ok  orbit X: 16 tied maximising lifts per class, none is sigma_1, and neither any of them nor its square is a symmetry of S_D
 
-s2.gate_a_ft2_not_rho2_symmetry: all 57 checks passed in 39.5 s
+s2.gate_a_ft2_not_rho2_symmetry: all 57 checks passed in 39.7 s
 OBSTRUCTION: no recorded conditioning objective is invariant under rho^2 or sigma_1^2; no base orbit is rho^2-stable.
 LEMMA: FT2 <=> rho^2 lies in the digit action of the twirl group G_D; FT is never a twirl symmetry.
 CLASSIFICATION: S_D is sigma_1^2-symmetric on exactly the 24 classes of record orbits 1, 3, 5.

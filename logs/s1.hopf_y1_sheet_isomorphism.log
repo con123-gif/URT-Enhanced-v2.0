@@ -57,7 +57,7 @@ G  Y_1 on the whole sheet V_2 = 3 + 4 + 5
   ok    on the 5-part Y_1^dag Y_1 = 4 + 4 phi (exact, non-zero): the 5-part maps isomorphically onto the 5-part of V_4
   ok    rank Y_1|V_2 = 9 = 4 + 5 (exact): ker Y_1|V_2 is exactly the 3-part; Y_1 is not a multiple of an isometry on V_2 (norms 5/phi^2 on the 4-part, 4 + 4 phi on the 5-part)
 
-LEMMA CERTIFIED (41 checks, 2.4 s), exact over Q(zeta_10) on the archived 2I (Q55 carrier):
+LEMMA CERTIFIED (41 checks, 2.5 s), exact over Q(zeta_10) on the archived 2I (Q55 carrier):
   Y_1 = sum_{j=0}^{4} zeta^{2j} R_{z^j s_0 z^-j} (one z-orbit of 600-cell edges at 1) maps V_2^15 onto V_4^15,
   commutes with A5 and with L_600, and Y_1^dag Y_1 = 10 - 5 phi = 5/phi^2 on V_2^15 (Y_1 Y_1^dag likewise on V_4^15).
   Orbit and base point change it only by a 5th root of unity; the full 15-sector table obeys sum_m lambda = 25.

@@ -57,4 +57,4 @@ Part 6: structure: the digit rotation rho (i -> i+1 mod 6) acting on the six tot
   ok the orders with T_D = T0 are exactly the 120 orders read off the 20 six-cycles of the normaliser N_S6(A5) ≅ PGL(2,5) (none of them in A5): this executes §3 of the archived Hopf note (2026-11-12, WIP, never on CI)
   ok the Hopf note's mod-5 reduction of the URT map, x -> 2x + 4 on P^1(F_5), has cycle type (4,1,1): it is not a six-cycle, so it does not supply rho by itself
   ok FR(W4) ⟺ T_D ∈ {T0, T2} (256 classes, any signs)
-PASS-local: 37 checks in 27.8 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; classification by the pulled-back total recorded.
+PASS-local: 37 checks in 27.5 s (sandbox). FR(W2) = zero net adjacency sign of the in-frame time-shift steps; classification by the pulled-back total recorded.
