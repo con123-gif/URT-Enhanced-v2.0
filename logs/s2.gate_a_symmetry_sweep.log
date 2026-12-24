@@ -1,6 +1,6 @@
 Part A — archived Q65 (re-executes Q64 and Q61), unmodified, via the s2.gate_a_lift_fibre loader
 Part A — archived Q65 (re-executes Q64 and Q61), unmodified
-  Q65 executed unmodified, all its assertions passed (20.0 s)
+  Q65 executed unmodified, all its assertions passed (19.9 s)
 Part I — the lift involutions (Z2)^32
   tau_x Q2 = Q2; (Z2)^32 is simply transitive on the 2^32 lifts; its only fixed point in [0,1]^32 is Q2/2
 Part E — maximum entropy rate (no potential), as a corollary of Part I
