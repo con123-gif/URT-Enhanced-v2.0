@@ -85,4 +85,4 @@ D. part (iv): recount from ledger.toml with an independent parser
      rows downstream of Q64/Q72: 17 ['Q104', 'Q112-Q118', 'Q118b', 'Q64-A2C', 'Q64-A2D', 'Q73', 'Q75-Q81', 'Q77', 'Q82', 'Q83', 'Q85', 'Q86', 'Q87', 'Q88-Q90', 'Q91', 'Q92', 'Q99'] ; with a conditional selection: ['Q73', 'Q77', 'Q82']
   ok   (iv)4: 17 rows conditional (transitively) on the Q64/Q72 selection; found 17
   ok   (ii): 372 log headings (>= 366 at review); 47 Gate-A-tagged Q-numbers in [58,127]; every one is a row or a recorded exclusion
-review certificate: 76 checks passed, 0 failed, 7.1 s
+review certificate: 76 checks passed, 0 failed, 7.0 s
