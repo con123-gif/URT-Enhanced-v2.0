@@ -4,17 +4,17 @@ Part A: |Aut(S_D)| on all 768 classes (orbit-stabiliser; stabiliser enumerated e
   ok  every class: K_D = G_D x <I> is 120 distinct symmetries of S_D (all 4096 entries), I not in G_D
      classes where colour refinement leaves v1's cell larger than K_D v1 (existence searches needed): 32, Q24 orbits [5, 14, 21, 30], whole orbits: True
      (|Aut|, |cell(v1)|, |K v1|, extra cell points reached, |Aut_v1|) -> classes: {(120, 12, 12, 0, 10): 736, (120, 24, 12, 0, 10): 32}
-     31.8 s
+     38.1 s
   ok  on every class Aut v1 = K_D v1: no point of v1's refined cell outside K_D v1 is reachable
   ok  CLASSIFICATION: |Aut(S_D)| = 120 on all 768 classes, hence Aut(S_D) = G_D x <I> exactly (K_D is inside it)
-     archived Q65 certificate executed unmodified (17.5 s)
+     archived Q65 certificate executed unmodified (19.9 s)
   ok  Q65 base B: four orbits of 8 engine classes
   ok  the 24 rho^2-fixed classes form three Q24 orbits
 Part B: complete enumeration (no use of K_D) on the seven named Q24 orbits, and networkx VF2
   ok  the seven named orbits: 56 classes
   ok  on all 56 classes the complete search returns exactly 120 automorphisms, equal to G_D x <I> as a set
-     21.8 s
-     VF2 automorphism counts on the minimal classes: {'1': 120, '3': 120, '5': 120, 'X': 120, 'engine 1': 120, 'engine 42': 120, 'engine 61': 120} (10.8 s)
+     26.4 s
+     VF2 automorphism counts on the minimal classes: {'1': 120, '3': 120, '5': 120, 'X': 120, 'engine 1': 120, 'engine 42': 120, 'engine 61': 120} (13.2 s)
   ok  VF2 (second, independent method): |Aut(S_D)| = 120 on all seven minimal classes
   ok  the URT digraph Q2 (h -> 2h, 2h+1 mod 64): Aut(Q2) = {1, I} (complete search and VF2)
 Part C: structure of Aut(S_D) = G_D x <I> on all 768 classes
@@ -48,7 +48,7 @@ Part D: which classes share S_D; the normaliser of the A5 code action explains e
   ok  the record base B and the three rho^2-fixed orbits are among the 16: each is two fibres of 4 classes
      engine indices: record base {'1': 5, '3': 57, '5': 82, 'X': 10}; rho^2-fixed [1, 42, 61]
 
-s2.gate_a_chronology_automorphisms: all 35 checks passed in 102.3 s
+s2.gate_a_chronology_automorphisms: all 35 checks passed in 121.3 s
 CLASSIFICATION: on all 768 classes Aut_S64(S_D) = G_D x <I> (order 120): every permutation symmetry of the
   twirled chronology is a twirl element or its complement.  It acts on the digits as a transitive PSL(2,5)
   with kernel <I>, meets the URT graph's Aut(Q2) = {1, I} only in <I>, contains no lift, and its 2-step successor

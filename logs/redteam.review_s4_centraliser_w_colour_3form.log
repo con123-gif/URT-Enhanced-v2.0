@@ -1,19 +1,19 @@
 [   0.1 s] A: own face space, A5, projectors, W built; W^2 = -15 P_H
 [   0.1 s] A: K = O7:3' + E9:5 coordinatised; |u|^2 = 70+-30*sqrt5, Phi-scale 1128+-504*sqrt5
 [   0.2 s] A: so(3)_rot on K built (L_a antisymmetric, so(3) relations, A5-normalised)
-[   0.8 s] A: g3' := so(3)_rot + D2 is an 8-dim perfect subalgebra of so(K)
+[   0.9 s] A: g3' := so(3)_rot + D2 is an 8-dim perfect subalgebra of so(K)
 [   2.3 s] A: typings of so(K) and g3' confirmed
 [   3.5 s] A: Theorem 1 re-derived (47 = 3 + 16 + 28, typing, z^A5 = RW)
-[   5.1 s] A: Theorem 2 inputs: f1, f3, f4 su(2)s; centralisers in u(4)_J; z_{so(K)}(g3') = 0; su(3) uniqueness
+[   5.0 s] A: Theorem 2 inputs: f1, f3, f4 su(2)s; centralisers in u(4)_J; z_{so(K)}(g3') = 0; su(3) uniqueness
 [   7.2 s] A: Theorem 3 bound: any h containing W and g3' has z(h) inside so(1+iota3)+u(4)_J, so so(K) <= z(z(h))
-[  24.6 s] A: Theorem 3 table re-derived (16/32, 7/32, 4/35, 7/32); the diagonal row needs no explicit f1 -> f3 map
-[  24.7 s] A: all four h_s are I_h-stable
-[  28.7 s] B: (a) dim of invariant 3-forms = 2 (A5 by characters; so(3)_rot by direct solve)
-[  28.9 s] B: (b) the unique g3'-invariant ray is c_vol + (-1) c_omega in the intrinsic normalisation
+[  26.3 s] A: Theorem 3 table re-derived (16/32, 7/32, 4/35, 7/32); the diagonal row needs no explicit f1 -> f3 map
+[  26.4 s] A: all four h_s are I_h-stable
+[  31.4 s] B: (a) dim of invariant 3-forms = 2 (A5 by characters; so(3)_rot by direct solve)
+[  31.6 s] B: (b) the unique g3'-invariant ray is c_vol + (-1) c_omega in the intrinsic normalisation
       d(t) factors (factor, multiplicity, degree): [('x', 20, 1), ('1664*x^4 + (-164)*x^3 + 81*x^2 + 2*x + 1', 1, 4), ('40*x^2 + (-4)*x + 1', 2, 2), ('1224*x^4 + (-116)*x^3 + 57*x^2 + 2*x + 1', 2, 4), ('16*x^2 + (-4)*x + 1', 2, 2), ('x + 1', 10, 1)]
-[  30.6 s] B: (c) complete real jump set {0, kappa}; generic stabiliser so(3)_rot; t = infinity also so(3)_rot
+[  33.7 s] B: (c) complete real jump set {0, kappa}; generic stabiliser so(3)_rot; t = infinity also so(3)_rot
 
-REVIEW CERTIFICATE PASSED: 1406 exact checks, 30.6 s
+REVIEW CERTIFICATE PASSED: 1406 exact checks, 33.7 s
 Re-derived independently (own face space, own W, own g3', own f3/f4, rational model for Th. 4):
   Th 1: z_S(W) = so(iota3) + u(4)_J + so(K), dim 47; typing; z^A5 = RW  [S taken as so(iota3)+so(E9+O7)]
   Th 2: exactly four A5-stable u(1)+su(2)+su(3) in z: RW + s + g3', s in {f1, f3, diag, f4}; all I_h-stable
