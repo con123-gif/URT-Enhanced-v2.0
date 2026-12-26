@@ -48,7 +48,7 @@ Part E: the separation by Q24 orbit; self-paired orbits (B among them) are reach
   ok  gamma maps each of the 50 lift-average-separated orbits onto a different one of them: 25 partner pairs
   ok  on B: orbit 1 is never separated; orbits 3, 5, X are separated by lifts with a non-zero linear term, never by the average
 
-s2.gate_a_outer_class_lift_slot: all 30 checks passed in 32.2 s
+s2.gate_a_outer_class_lift_slot: all 30 checks passed in 37.4 s
 CLASSIFICATION: the outer class acts on the hidden 4_3 carrier as the parity sign K (H3_gD = K H3_D K, H5 fixed).
   Signed-permutation lifts (sigma_0, sigma_1) commute with K up to sign, so they are blind; the lift slot as a
   whole is not: Tr(P_s X_D P_s^T X_D) is gamma-blind for all 2^32 lifts exactly on Q65's orbit 1 (8 classes) and
