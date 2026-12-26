@@ -71,5 +71,5 @@ F  closed form at one edge: lambda_s(n -> n') = |sum_{j in Z5} omega^{k' pi_s(j)
   ok    for ALL 120 g and all 16 (k,k'): S_{k'k}(g) = omega^c . r with r in {0, 5, +-sqrt5, sqrt5 phi, sqrt5/phi} (unique r): every Hopf-weight matrix element of the irrep 4 is mu_10 x {0, 1, 1/sqrt5, phi/sqrt5, 1/(phi sqrt5)}
   ok    the normaliser cosets use only {0, 5}; both generic cosets use exactly {+-sqrt5, sqrt5 phi, sqrt5/phi}: |D| = 1/sqrt5 (n' = +-n), 1/(phi sqrt5) and phi/sqrt5 (the two modulus-changing channels)
 
-42 checks, 0 failures, 2.7 s
+42 checks, 0 failures, 3.7 s
 PASS (executed): Peter-Weyl form of every right-translation block on the Q55 15 sector; four double-coset tables; the Y_1 table is the G_e table of the A5 irrep 4
