@@ -37,4 +37,4 @@ D. Theorem 3(a)-(c): the charge-2 Wilson clock on Z24
   ok   the 48 elements of D24 preserve the 24-cycle (graph automorphism group of the support, order 2n)
   ok   exactly the 24 translations fix S (commute with L); the 24 reflections send S to S^-1, i.e. lambda to conj(lambda) (Th 3(b))
   ok   on tick mod 6 the translations act as <rho>, cyclic of order 6 (Th 3(c))
-Lead review certificate: 35 checks passed, 0 failed, 4.8 s
+Lead review certificate: 35 checks passed, 0 failed, 3.6 s

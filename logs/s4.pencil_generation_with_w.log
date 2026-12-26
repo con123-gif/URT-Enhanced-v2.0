@@ -31,8 +31,8 @@ PASS s4.pencil_jump_algebras: 452 named checks (126 distinct), 5.7 s
   exact: tau = -1/phi: Lie = su(2)_A (spin 1/2 on E9:4) + d (spin 1 on iota3 + spin 2 on E9:5, one mu) + g2 (20);
          f1 is not in it; two su(2) ideals, neither f1;
   exact: tau = 1/phi: Lie = so(9) + f1 + su(2)_O (spin 1/2 on O7:4) (42); two su(2) ideals, f1 and su(2)_O.
-[5.8s] Part A: s4.pencil_jump_algebras re-executed (PASS above); its exact objects reused
-[6.5s] Part P done
+[5.7s] Part A: s4.pencil_jump_algebras re-executed (PASS above); its exact objects reused
+[6.4s] Part P done
     tau = 0: dim Lie{N_tau(R^3), W} >= 123 (mod p); dim S(generic) = 123
     tau = inf: dim Lie{N_tau(R^3), W} >= 123 (mod p); dim S(generic) = 123
     tau = 1: dim Lie{N_tau(R^3), W} >= 123 (mod p); dim S(generic) = 123
