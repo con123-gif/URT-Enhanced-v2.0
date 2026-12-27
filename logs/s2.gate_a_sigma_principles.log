@@ -81,4 +81,4 @@ Part 3: KMS / Gibbs on the A5-invariant sector
   ok orbit 3: at c = 120 K_c - c is PSD on 1-perp with zero modes = parity (Walsh 6, 1) + a 4-dim Walsh-4 line; the sector levels there are 16 + (29/15)c = 248 and 16 + (6/5)c = 160, so the partner is not A5-invariant: gap(c) = c up to 120 and the kink is a non-sector (quartet) crossing
      classes where (Sigma) and the first gap kink disagree: 8 of 768 (orbit 3)
 
-ALL 44 CHECKS PASSED (27.4 s)
+ALL 44 CHECKS PASSED (27.0 s)
