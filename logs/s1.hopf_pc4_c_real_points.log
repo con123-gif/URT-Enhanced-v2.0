@@ -35,7 +35,7 @@ D  Z5-orbits: the 14 are distinct; at a = 6, 4 are the P1.4e pullbacks and 4 are
   ok    P1-P4 each contain a Z5-translate of exactly one exact pullback representative, and all 4 pullback orbits are hit: the 20 pullbacks are among the certified C points
   ok    N1-N4 (a = 6) are separated from all 4 pullback orbits by the charge-0 invariants: 20 C-real PC_4 & C11-Q60 lifts with c = d/6 that are NOT pullbacks (so they violate PC on the +-2 channels, by P1.4e's completeness)
 
-OBSTRUCTION + LEMMA CERTIFIED (12 checks, 1.5 s), exact symmetries + arb Krawczyk:
+OBSTRUCTION + LEMMA CERTIFIED (12 checks, 1.0 s), exact symmetries + arb Krawczyk:
 (1) PC_4 & C & C11-Q60 has C-real solutions with d/c = a for a in {6, ~3.7727, ~9.4116, ~50.4158} (enclosures above):
     PC on the +-4 channels with charge conjugation and the Q60 frame does NOT fix the 2I metric c; c = d/6 needs
     PC on +-2 as well (P1.4e: PC_all => pullbacks, all c = d/6);
