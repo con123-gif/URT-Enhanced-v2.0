@@ -51,4 +51,4 @@ Values:
   selected orbit: rho(0) = 9/8, rho(1) = 152091/135200 ~ 1.124933432 , inf_c rho = 891/800
   archived unselected-dictionary Kbar (c = 1; poles cited from the 2026-11-10 note): 152099/138320 ~ 1.099616831
   ok recorded values
-PASS: s3.channel_resolved_susceptibility, 45 exact checks, 1.9 s
+PASS: s3.channel_resolved_susceptibility, 45 exact checks, 1.2 s
