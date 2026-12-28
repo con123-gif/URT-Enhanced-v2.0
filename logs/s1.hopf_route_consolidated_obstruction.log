@@ -78,7 +78,7 @@ V7  Cov  H8: (1,1,2,2) class, w = +-1/6               -             OPEN     P1.
 V8  Cov  H64/monomial: link-free degree 1             -             EMPTY    P1.4k | lifts: -; TEXT: P1.4k item 4's proof uses c_n only through the A5-fixed vector c_n(1,...,1), so it holds for real c_n; executed support P1.4k E1-E3 (integral |c_n| <= 3)
 V9  Cov  H64/all other gradings and degrees           -             OPEN     - | lifts: -; the fractional shifts remove eps; nothing classified; NEXT: the cover's weight classes on H64 (P1.4j with Z^12 + (1/6)Z(1,...,1) weights)
 
-OBSTRUCTION CERTIFIED (45 checks, 20.4 s), executed:
+OBSTRUCTION CERTIFIED (45 checks, 20.3 s), executed:
 (1) compact torus: the hidden 8, the indicator grading and every C3-code channel are EMPTY at every degree, and
     no code-monomial grading has a link-free degree-1 coupling; the centre-graded cap channel is a FAMILY under
     C10 + A5 (3 free complex couplings per sheet at link order <= 2, C11-C13 not imposed); the rest is OPEN;
