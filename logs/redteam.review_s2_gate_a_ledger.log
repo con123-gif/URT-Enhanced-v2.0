@@ -54,7 +54,7 @@ B. quartet branches of K = H + c Abar from its minimal polynomial on the chi_4-i
   ok   orbit 3: unequal split on all 8 classes, larger P3 weight on the upper pole for exactly 4
   ok   orbit X: unequal split on all 8 classes, larger P3 weight on the upper pole for exactly 4
   ok   orbit 5: unequal split on all 8 classes, larger P3 weight on the upper pole for exactly 4
-  ok   Q82 census re-derived: (4,2,2,0) on 272/768 classes, 34 Q24 orbits, 14 pole sets; no degenerate class (5.1 s)
+  ok   Q82 census re-derived: (4,2,2,0) on 272/768 classes, 34 Q24 orbits, 14 pole sets; no degenerate class (5.2 s)
   ok   orbit 1 inside the census; orbits 3, X, 5 outside it
   ok   orbit 3: the P3-split sign is swapped exactly by S, RS, SR, IS (kept by e, I, R, IR: the 4+4 split is not the forward/reverse R split); found ['IS', 'RS', 'S', 'SR']
   ok   orbit X: the P3-split sign is swapped exactly by S, RS, SR, IS (kept by e, I, R, IR: the 4+4 split is not the forward/reverse R split); found ['IS', 'RS', 'S', 'SR']
