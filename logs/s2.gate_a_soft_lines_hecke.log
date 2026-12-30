@@ -65,4 +65,4 @@ Part 8: base orbits (Q65 labels, archived certificate executed unmodified) and t
   ok frame rule (FR: <chi_P, Abar_D chi_Q> = 0 for the two other pairs Q of P's octahedral frame; sign-independent): holds on W2 for 192 classes (24 whole Q24 orbits), on W4 for 256, on both for the same 192
   ok within the recorded base B = {1, 3, 5, X}, FR holds exactly on orbit 1 (the bridge orbit), on W2 alone and on W4 alone
   ok FR and A60-naming on both blocks hold together on 40 classes (5 Q24 orbits), the bridge orbit among them
-PASS-local: 55 checks in 13.0 s (sandbox). The soft 5-lines on the bridge orbit are the eigenlines of the single native orbital A60; class-wide census recorded.
+PASS-local: 55 checks in 12.9 s (sandbox). The soft 5-lines on the bridge orbit are the eigenlines of the single native orbital A60; class-wide census recorded.
