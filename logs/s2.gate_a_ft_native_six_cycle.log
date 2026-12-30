@@ -55,4 +55,4 @@ Part 5: T0's two order classes and the one-digit shift
      time reversal j -> 5-j exchanges the classes
   ok   Q65's orbit-1 dictionary D0 = (0,2,4,6,10,9) has a T0 order (agrees with frame_rule)
   ok   orbit 1 (the 8 classes of D0's Q24 orbit, engine q24_orbit_classes) meets both T0 order classes, 4 + 4 (found {1: 4, 0: 4}): R (reversal) moves it across
-certificate: 48 checks passed, 0 failed, 2.0 s
+certificate: 48 checks passed, 0 failed, 1.4 s
