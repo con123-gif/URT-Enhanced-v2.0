@@ -63,7 +63,7 @@ Part F (for the next attempt): the native history transfer Q2 does not square to
   ok Q2[h, h'] = 1 iff h' = 2h + b mod 64 (b in {0,1}), from cathedral_engine.histories
   ok Q2^T Q2 = 2(I + X_0) and Q2 Q2^T = 2(I + X_5): single bit flips, no pair flips
   ok Walsh basis: H and X_0 are diagonal; Walsh characters 1 and 2 share H-eigenvalue 10 but have X_0 = -1, +1: X_0 (hence Q2^T Q2) is not a function of H
-PASS s3.urt_step_clock_kinetic: 46 checks, 0.6 s
+PASS s3.urt_step_clock_kinetic: 46 checks, 0.3 s
 Proved (sandbox): the URT step as a Gaussian clock kinetic term is exactly |a| L(arg a) + (1-|a|)^2 I; the one-step
 class is the cone {alpha L + beta I}, seeing |a| only through |a| + 1/|a| - 2; the archived (pi/e)^2 L with no mass is
 the |a| = 1 point (URT phase, modulus re-entered as a declared weight); with the modulus in the transport a mass

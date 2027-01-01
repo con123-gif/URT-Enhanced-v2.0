@@ -66,7 +66,7 @@ ok  : (a, e0, r_t) = (-1/2, 3, 1): det X_sector (24 x 24) = Tr (T (x) T)^6 = (Tr
 note: dim F = 4, dim F (x) F = 16, so End(F) = 16 and End(F (x) F) = 256, the OS ranks W18 (iii), (v) executed;
       that identification is the standard OS-Fock correspondence and is not executed here (RESULT, scope).
 
-PROVED (executed, exact): 58 checks; 3.7 s.
+PROVED (executed, exact): 58 checks; 5.0 s.
 On the archived v61 p = 0 sector at flat links, after C13, the P-tie has the transfer matrix T (Part B) on the
 4-dim Fock space of each copy: det X_N = Tr T^N (AP) for N = 1..8 as polynomial identities. Its spectrum is
 {tau+, a r_t, a r_t, tau-} with tau+- = a r_t z0^{+-1}, z0 P1.3c's pole; T > 0 iff a r_t > 0; e0 g5 g0 is the
